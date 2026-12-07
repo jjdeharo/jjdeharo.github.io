@@ -18,13 +18,18 @@
     const fijo = el('div', { class: 'fijo' }, el('ul', { 'aria-label': 'Otros temas' }, ...temas.filter((o) => o !== t).map((o) => el('li', {}, el('a', { href: '#' + o.id }, o.nombre)))));
     fijo.insertAdjacentHTML('afterbegin', `<svg class="dibujo" viewBox="0 0 400 250" aria-hidden="true"><use href="#d-${t.id}"/></svg>`);
     lado.replaceChildren(fijo);
-    const franja = el('div', { class: 'franja' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, t.nombre), el('p', {}, t.frase));
-    if (t.apartados) franja.append(el('div', { class: 'apartados' }, ...t.apartados.map(([id, nombre]) => { const b = el('button', { type: 'button' }, nombre); b.onclick = () => document.getElementById('apartado-' + id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return b; })));
-    const deEste = (f, apartado) => f.dataset.temas.split(' ').some((x) => apartado ? x === `${t.id}:${apartado}` : x.split(':')[0] === t.id);
+    const fichasDe = (t) => [true, false].flatMap((si) => fichas.filter((f) => f.dataset.temas.split(' ').some((x) => x.split(':')[0] === t.id) && (f.dataset.temas.split(/[ :]/)[0] === t.id) === si)); // primero, las que tienen este tema como principal
     const apps = el('div', { class: 'apps' });
-    if (t.apartados) apps.append(...t.apartados.flatMap(([id, nombre]) => [el('h3', { id: 'apartado-' + id }, nombre), rejilla(fichas.filter((f) => deEste(f, id)))]));
-    // Primero, las que tienen este tema como principal
-    else apps.append(rejilla([true, false].flatMap((si) => fichas.filter((f) => deEste(f) && (f.dataset.temas.split(/[ :]/)[0] === t.id) === si))));
+    const franja = el('div', { class: 'franja' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, t.nombre));
+    if (t.apartados) {
+      const suyas = fichasDe(t);
+      const es = (f, id) => f.dataset.temas.split(' ').includes(`${t.id}:${id}`);
+      const grupos = t.apartados.map(([id, nombre]) => [id, nombre, suyas.filter((f) => es(f, id))]);
+      grupos.push(['otras', 'Otras', suyas.filter((f) => !t.apartados.some(([id]) => es(f, id)))]); // las recién llegadas
+      const llenos = grupos.filter((g) => g[2].length);
+      franja.append(el('div', { class: 'apartados' }, ...llenos.map(([id, nombre]) => { const b = el('button', { type: 'button' }, nombre); b.onclick = () => document.getElementById('apartado-' + id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return b; })));
+      apps.append(...llenos.flatMap(([id, nombre, lista]) => [el('h3', { id: 'apartado-' + id }, nombre), rejilla(lista)]));
+    } else { franja.append(el('p', {}, t.frase)); apps.append(rejilla(fichasDe(t))); }
     contenido.replaceChildren(franja, apps);
     document.title = `${t.nombre}. Aplicaciones educativas`;
   }
