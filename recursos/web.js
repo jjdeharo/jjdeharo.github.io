@@ -9,7 +9,7 @@
   const llano = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   const el = (etiqueta, atributos = {}, ...hijos) => { const n = document.createElement(etiqueta); for (const k in atributos) n.setAttribute(k, atributos[k]); n.append(...hijos); return n; };
   const volver = () => { const a = el('a', { class: 'volver', href: '#' }); a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>Todas las aulas'; return a; };
-  const rejilla = (lista) => el('div', { class: 'rejilla' }, ...lista);
+  const rejilla = (lista, clase = '') => el('div', { class: ('rejilla ' + clase).trim() }, ...lista);
   const alfabetico = (a, b) => a.dataset.nombre.localeCompare(b.dataset.nombre, 'es');
 
   const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -68,10 +68,11 @@
     document.title = `${t.nombre}. IES Bilateria`;
   }
 
-  function verLista(rotulo, lista, nota) {
+  // En los resultados del buscador, cada aplicación dice en qué temas y apartados está (con-temas)
+  function verLista(rotulo, lista, nota, clase) {
     vista.classList.add('ancha');
     lado.replaceChildren();
-    contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), el('p', { class: 'nota' }, ...(nota || [])), rejilla(lista)));
+    contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), el('p', { class: 'nota' }, ...(nota || [])), rejilla(lista, clase)));
     document.title = `${rotulo}. IES Bilateria`;
   }
 
@@ -96,7 +97,7 @@
     else if (texto) {
       const r = buscar(texto);
       const nota = r.length ? [] : ['Prueba con otra palabra o entra en un aula.'];
-      verLista(r.length ? `${r.length} ${r.length === 1 ? 'aplicación' : 'aplicaciones'} con «${texto}»` : `Ninguna aplicación con «${texto}»`, r, nota);
+      verLista(r.length ? `${r.length} ${r.length === 1 ? 'aplicación' : 'aplicaciones'} con «${texto}»` : `Ninguna aplicación con «${texto}»`, r, nota, 'con-temas');
     } else document.title = 'IES Bilateria · aplicaciones gratuitas';
     antes = h;
   }

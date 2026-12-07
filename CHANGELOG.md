@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.5.0 · 2026-12-07
+
+En el buscador, cada aplicación dice en qué temas y apartados está, con el color de su aula.
+
 ## 1.4.3 · 2026-12-07
 
 El botón del tema enseña una luna con el tema claro y un sol con el oscuro.

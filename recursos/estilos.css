@@ -167,6 +167,9 @@ main { flex: 1; display: flex; flex-direction: column; }
 .app strong { display: block; line-height: 1.25; }
 .app span { display: block; margin-top: 3px; font-size: .9rem; color: var(--tinta-suave); }
 .app:hover .captura { outline: 4px solid var(--fachada); }
+.app .donde { display: none; }
+.con-temas .app .donde { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+.donde i { font-style: normal; font-size: .76rem; font-weight: 600; line-height: 1.3; padding: 2px 7px; border-radius: 5px; background: var(--pared); color: var(--letra); }
 .app:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 #fichas { padding: 26px clamp(16px, 3vw, 44px); background: var(--papel); }
 .con-js #fichas { display: none; }
