@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.4.3 · 2026-12-07
+
+El botón del tema enseña una luna con el tema claro y un sol con el oscuro.
+
 ## 1.4.2 · 2026-12-07
 
 Fuera Cantem junts y la Calculadora de pan.

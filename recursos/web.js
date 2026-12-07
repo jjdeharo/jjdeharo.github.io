@@ -128,8 +128,15 @@
   $('#buscador').addEventListener('submit', (e) => { e.preventDefault(); q.blur(); });
 
   const raiz = document.documentElement;
-  $('#tema').addEventListener('click', () => { raiz.dataset.tema = raiz.dataset.tema === 'oscuro' ? 'claro' : 'oscuro'; });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => { raiz.dataset.tema = e.matches ? 'oscuro' : 'claro'; });
+  // El botón enseña adonde lleva: la luna con el tema claro, el sol con el oscuro (los dibujos, en estilos.css)
+  const ponTema = (t) => {
+    raiz.dataset.tema = t;
+    const rotulo = t === 'oscuro' ? 'Pasar al tema claro' : 'Pasar al tema oscuro';
+    $('#tema').setAttribute('aria-label', rotulo); $('#tema').title = rotulo;
+  };
+  ponTema(raiz.dataset.tema);
+  $('#tema').addEventListener('click', () => ponTema(raiz.dataset.tema === 'oscuro' ? 'claro' : 'oscuro'));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => ponTema(e.matches ? 'oscuro' : 'claro'));
 
   for (const a of document.querySelectorAll('footer a')) { a.target = '_blank'; a.rel = 'noopener'; }
   pintar();
