@@ -5,7 +5,7 @@
  {"id":"crear","nombre":"Crear materiales","frase":"Fichas, diagramas, líneas de tiempo, cuestionarios y códigos QR.","pared":"#ff9d7e","texto":"#1d2b4a"},
  {"id":"mates","nombre":"Matemáticas","frase":"Simulaciones, calculadoras y ejercicios que se corrigen solos.","pared":"#a9cdf2","texto":"#1d2b4a",
   "apartados":[["numeros","Números, álgebra y geometría"],["azar","Probabilidad y estadística"],["funciones","Funciones y derivadas"]]},
- {"id":"ciencias","nombre":"Naturales y sociales","frase":"Genética, evolución, física, ecología, historia y mapas.","pared":"#c5e3a1","texto":"#1d2b4a"},
+ {"id":"ciencias","nombre":"Ciencias","frase":"Ciencias naturales y sociales: genética, evolución, física, ecología, historia y mapas.","pared":"#c5e3a1","texto":"#1d2b4a"},
  {"id":"estudiar","nombre":"Estudiar y practicar","frase":"Temporizadores, tutores, mecanografía y ejercicios que se adaptan a cada estudiante.","pared":"#8c5733","texto":"#ffffff"},
  {"id":"ia","nombre":"Inteligencia artificial","frase":"Aplicaciones que usan IA, comparativas, prompts y guías.","pared":"#555bb5","texto":"#ffffff"},
  {"id":"textos","nombre":"Textos y fórmulas","frase":"Editores, conversores y análisis de textos.","pared":"#c9bdf0","texto":"#1d2b4a"},

@@ -14,24 +14,25 @@
 
   function verTema(t) {
     vista.classList.remove('ancha');
-    lado.style.setProperty('--pared', t.pared); lado.style.setProperty('--letra', t.texto);
-    const dentro = el('div', { class: 'dentro' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, t.nombre), el('p', {}, t.frase),
-      el('ul', { 'aria-label': 'Otros temas' }, ...temas.filter((o) => o !== t).map((o) => el('li', {}, el('a', { href: '#' + o.id }, o.nombre)))));
-    if (t.apartados) dentro.querySelector('p').after(el('p', { class: 'apartados' }, ...t.apartados.map(([id, nombre]) => { const b = el('button', { type: 'button' }, nombre); b.onclick = () => document.getElementById('apartado-' + id).scrollIntoView({ behavior: 'smooth' }); return b; })));
-    const fijo = el('div', { class: 'fijo' }, dentro);
+    vista.style.setProperty('--pared', t.pared); vista.style.setProperty('--letra', t.texto);
+    const fijo = el('div', { class: 'fijo' }, el('ul', { 'aria-label': 'Otros temas' }, ...temas.filter((o) => o !== t).map((o) => el('li', {}, el('a', { href: '#' + o.id }, o.nombre)))));
     fijo.insertAdjacentHTML('afterbegin', `<svg class="dibujo" viewBox="0 0 400 250" aria-hidden="true"><use href="#d-${t.id}"/></svg>`);
     lado.replaceChildren(fijo);
+    const franja = el('div', { class: 'franja' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, t.nombre), el('p', {}, t.frase));
+    if (t.apartados) franja.append(el('div', { class: 'apartados' }, ...t.apartados.map(([id, nombre]) => { const b = el('button', { type: 'button' }, nombre); b.onclick = () => document.getElementById('apartado-' + id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return b; })));
     const deEste = (f, apartado) => f.dataset.temas.split(' ').some((x) => apartado ? x === `${t.id}:${apartado}` : x.split(':')[0] === t.id);
-    if (t.apartados) contenido.replaceChildren(...t.apartados.flatMap(([id, nombre]) => [el('h3', { id: 'apartado-' + id }, nombre), rejilla(fichas.filter((f) => deEste(f, id)))]));
+    const apps = el('div', { class: 'apps' });
+    if (t.apartados) apps.append(...t.apartados.flatMap(([id, nombre]) => [el('h3', { id: 'apartado-' + id }, nombre), rejilla(fichas.filter((f) => deEste(f, id)))]));
     // Primero, las que tienen este tema como principal
-    else contenido.replaceChildren(rejilla([true, false].flatMap((si) => fichas.filter((f) => deEste(f) && f.dataset.temas.split(/[ :]/)[0] === t.id === si))));
+    else apps.append(rejilla([true, false].flatMap((si) => fichas.filter((f) => deEste(f) && (f.dataset.temas.split(/[ :]/)[0] === t.id) === si))));
+    contenido.replaceChildren(franja, apps);
     document.title = `${t.nombre}. Aplicaciones educativas`;
   }
 
   function verLista(rotulo, lista, nota) {
     vista.classList.add('ancha');
     lado.replaceChildren();
-    contenido.replaceChildren(volver(), el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), el('p', { class: 'nota' }, ...(nota || [])), rejilla(lista));
+    contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), el('p', { class: 'nota' }, ...(nota || [])), rejilla(lista)));
     document.title = `${rotulo}. Aplicaciones educativas`;
   }
 
