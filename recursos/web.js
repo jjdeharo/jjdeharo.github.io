@@ -12,6 +12,33 @@
   const rejilla = (lista) => el('div', { class: 'rejilla' }, ...lista);
   const alfabetico = (a, b) => a.dataset.nombre.localeCompare(b.dataset.nombre, 'es');
 
+  const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // La franja del tema se queda fija arriba: se mide para que los saltos no dejen nada debajo de ella
+  const medir = () => {
+    const cabeza = $('.cabeza'), fila = $('.apartados');
+    const fijo = cabeza && getComputedStyle(cabeza).display !== 'contents' ? cabeza : fila;
+    document.documentElement.style.setProperty('--fijo', (fijo ? fijo.offsetHeight : 0) + 'px');
+  };
+  // El botón del apartado que se está viendo. Si se ha pulsado uno, ese, hasta que la persona vuelva a desplazarse
+  let elegido = '';
+  function marcar() {
+    const titulos = [...contenido.querySelectorAll('h3[id^=apartado-]')];
+    if (!titulos.length) return;
+    const limite = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fijo')) + innerHeight * 0.25;
+    const visto = titulos.filter((h) => h.getBoundingClientRect().top <= limite).pop() || titulos[0];
+    const id = elegido || visto.id.slice(9);
+    for (const b of contenido.querySelectorAll('.apartados button')) {
+      const si = b.dataset.apartado === id;
+      if (si === b.hasAttribute('aria-current')) continue;
+      b.toggleAttribute('aria-current', si);
+      if (si) { b.setAttribute('aria-current', 'true'); const f = b.parentElement; f.scrollTo({ left: b.offsetLeft - f.offsetLeft - 16, behavior: quieto() ? 'auto' : 'smooth' }); }
+    }
+  }
+  addEventListener('scroll', marcar, { passive: true });
+  addEventListener('resize', () => { medir(); marcar(); });
+  for (const e of ['wheel', 'touchmove', 'pointerdown', 'mousedown', 'keydown']) addEventListener(e, (ev) => { if (ev.type !== 'keydown' || /^(Arrow|Page|Home|End)/.test(ev.key)) elegido = ''; }, { passive: true });
+
   function verTema(t) {
     vista.classList.remove('ancha');
     vista.style.setProperty('--pared', t.pared); vista.style.setProperty('--letra', t.texto);
@@ -21,16 +48,23 @@
     const fichasDe = (t) => [true, false].flatMap((si) => fichas.filter((f) => f.dataset.temas.split(' ').some((x) => x.split(':')[0] === t.id) && (f.dataset.temas.split(/[ :]/)[0] === t.id) === si)); // primero, las que tienen este tema como principal
     const apps = el('div', { class: 'apps' });
     const franja = el('div', { class: 'franja' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, t.nombre));
+    const cabeza = el('div', { class: 'cabeza' }, franja);
+    elegido = '';
     if (t.apartados) {
       const suyas = fichasDe(t);
       const es = (f, id) => f.dataset.temas.split(' ').includes(`${t.id}:${id}`);
       const grupos = t.apartados.map(([id, nombre]) => [id, nombre, suyas.filter((f) => es(f, id))]);
       grupos.push(['otras', 'Otras', suyas.filter((f) => !t.apartados.some(([id]) => es(f, id)))]); // las recién llegadas
       const llenos = grupos.filter((g) => g[2].length);
-      franja.append(el('div', { class: 'apartados' }, ...llenos.map(([id, nombre]) => { const b = el('button', { type: 'button' }, nombre); b.onclick = () => document.getElementById('apartado-' + id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return b; })));
+      cabeza.append(el('nav', { class: 'apartados', 'aria-label': 'Apartados' }, ...llenos.map(([id, nombre]) => {
+        const b = el('button', { type: 'button', 'data-apartado': id }, nombre);
+        b.onclick = () => { elegido = id; marcar(); document.getElementById('apartado-' + id).scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth' }); };
+        return b;
+      })));
       apps.append(...llenos.flatMap(([id, nombre, lista]) => [el('h3', { id: 'apartado-' + id }, nombre), rejilla(lista)]));
     } else { franja.append(el('p', {}, t.frase)); apps.append(rejilla(fichasDe(t))); }
-    contenido.replaceChildren(franja, apps);
+    contenido.replaceChildren(cabeza, apps);
+    medir(); marcar();
     document.title = `${t.nombre}. Aplicaciones educativas`;
   }
 
@@ -74,7 +108,7 @@
     const aula = document.getElementById('aula-' + h) || document.getElementById('aula-' + antes);
     const dibujo = aula && aula.querySelector('svg');
     const despues = () => { if (!buscando) { scrollTo(0, 0); const r = $('#rotulo'); if (r && !vista.hidden && document.activeElement !== q) r.focus({ preventScroll: true }); } };
-    if (buscando || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { pintar(); despues(); return; }
+    if (buscando || !document.startViewTransition || quieto()) { pintar(); despues(); return; }
     const nombrar = (si) => { if (dibujo) dibujo.style.viewTransitionName = si && !portada.hidden ? 'aula' : ''; };
     nombrar(true);
     const tr = document.startViewTransition(() => { nombrar(false); pintar(); despues(); nombrar(true); });
