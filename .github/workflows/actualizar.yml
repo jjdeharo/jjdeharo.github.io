@@ -6,7 +6,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  pages: write
   actions: write
 concurrency: actualizar
 jobs:
@@ -15,8 +14,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Aplicaciones nuevas en GitHub
@@ -47,7 +46,5 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m 'Puesta al día del índice'
           git push
-          # Lo que sube una acción no siempre pone en marcha la publicación: se pide
-          gh api -X POST "repos/${{ github.repository }}/pages/builds"
       - name: Que GitHub no desactive esta tarea a los 60 días sin cambios
         run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/actualizar.yml/enable"
