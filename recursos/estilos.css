@@ -96,10 +96,10 @@ main { flex: 1; display: flex; flex-direction: column; }
 #lado { background: var(--pared); color: var(--letra); }
 #lado .fijo { position: sticky; top: 0; max-height: 100svh; overflow: auto; }
 #lado .dibujo { display: block; width: 100%; aspect-ratio: 400 / 250; view-transition-name: aula; }
-.cabeza { position: sticky; top: 0; z-index: 3; background: var(--pared); color: var(--letra); padding: 14px clamp(16px, 3vw, 44px); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
-.franja { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.cabeza { position: sticky; top: 0; z-index: 3; background: var(--pared); color: var(--letra); padding: 14px clamp(16px, 3vw, 44px); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.franja { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .franja .volver { margin: 0; }
-.franja h2 { margin: 0; font-size: clamp(2rem, 3.2vw, 3.2rem); line-height: 1.1; letter-spacing: -.03em; }
+.franja h2 { margin: 0; font-size: clamp(2rem, 2.7vw, 2.7rem); line-height: 1.1; letter-spacing: -.03em; }
 .franja p { margin: 0; font-size: 1.05rem; }
 .apps { padding: 30px clamp(16px, 3vw, 44px) 48px; }
 .apps h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1.1; letter-spacing: -.025em; }
@@ -115,7 +115,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 .volver svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 #contenido { min-width: 0; }
 .apartados { display: flex; flex-wrap: wrap; gap: 8px; }
-.apartados button { font: 700 .88rem/1.2 Lexend, sans-serif; color: inherit; padding: 8px 12px; border: 2px solid currentColor; border-radius: 8px; background: none; cursor: pointer; }
+.apartados button { font: 700 .88rem/1.2 Lexend, sans-serif; color: inherit; padding: 8px 11px; border: 2px solid currentColor; border-radius: 8px; background: none; cursor: pointer; }
 .apartados button:hover { background: color-mix(in srgb, currentColor, transparent 84%); }
 .apartados button[aria-current] { background: var(--letra); border-color: var(--letra); color: var(--pared); }
 #contenido h3 { margin: 34px 0 16px; font-size: 1.2rem; }
