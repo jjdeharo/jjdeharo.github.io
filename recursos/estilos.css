@@ -54,8 +54,8 @@ h1 a { text-decoration: none; }
 
 /* El edificio. El ancho de un aula sale del alto y del ancho de la pantalla, para que quepa entero */
 main { flex: 1; display: flex; flex-direction: column; }
-#portada { --an: max(168px, min(calc((100svh - 392px) / 3 * 1.6), calc((100vw - 90px) / 4.4)));
-  flex: 1; display: flex; justify-content: center; align-items: flex-end; padding-top: 76px; position: relative; overflow: hidden; }
+#portada { --an: max(168px, min(calc((100svh - 400px) / 3 * 1.6), calc((100vw - 90px) / 4.4)));
+  flex: 1; display: flex; justify-content: center; align-items: flex-end; padding-top: 84px; position: relative; overflow: hidden; }
 .arboles { flex: 1 1 0; min-width: 0; max-width: 260px; height: 230px; overflow: hidden; }
 /* De noche, los árboles por colores: WebKit no aplica filtros dentro de un SVG */
 [data-tema=oscuro] .arboles :is([fill="#4c9a5e"], [fill="#58a35a"], [fill="#3f8a52"]) { fill: #2c4d3c; }
@@ -71,8 +71,18 @@ main { flex: 1; display: flex; flex-direction: column; }
 [data-tema=oscuro] .tejado { filter: brightness(.72); }
 .tejado svg { position: absolute; bottom: 100%; margin-bottom: -2px; }
 .campana { width: 106px; left: calc(50% - 53px); }
-.placas { width: 150px; left: 9%; }
-.antena { width: 88px; right: 10%; }
+.placas { width: 150px; left: 63%; }
+.antena { width: 88px; right: 5%; }
+/* El blog, en un letrero del tejado que de noche se enciende */
+.letrero { position: absolute; left: 5%; bottom: calc(100% + 9px); z-index: 1; padding: 5px 18px 6px; border: 3px solid #1d2b4a; border-radius: 6px; background: #fffdf4; color: #1d2b4a; text-align: center; text-decoration: none; line-height: 1.15; white-space: nowrap; }
+.letrero::before { content: ''; position: absolute; left: 18%; right: 18%; top: 100%; height: 13px; border: solid #1d2b4a; border-width: 0 5px; }
+.letrero b { display: block; font-size: 1.3rem; letter-spacing: -.01em; }
+.letrero span { display: block; font-size: .88rem; }
+.letrero:hover { background: #ffe08a; }
+[data-tema=oscuro] .letrero { background: #141d3f; border-color: #55659c; color: #ffe08a; box-shadow: 0 0 26px #ffd24d66; }
+[data-tema=oscuro] .letrero::before { border-color: #55659c; }
+[data-tema=oscuro] .letrero b { text-shadow: 0 0 12px #ffc93c; }
+[data-tema=oscuro] .letrero:hover { background: #ffe08a; color: #1d2b4a; }
 .plantas { display: grid; grid-template-columns: repeat(2, var(--an)) calc(var(--an) * .375) repeat(2, var(--an)); column-gap: 8px; padding: 0 8px; background: var(--fachada); }
 .aula, .hueco { display: flex; flex-direction: column; text-decoration: none; position: relative; color: #fff; }
 .aula > svg { display: block; width: 100%; aspect-ratio: 400 / 250; }
@@ -138,7 +148,7 @@ footer p { margin: 0; text-align: center; }
 
 /* Tableta: tres aulas por planta, sin escalera */
 @media (max-width: 1000px) {
-  #portada { --an: calc((100vw - 92px) / 3); padding-top: 70px; }
+  #portada { --an: calc((100vw - 92px) / 3); padding-top: 84px; }
   .arboles { display: none; }
   .plantas { grid-template-columns: repeat(3, var(--an)); }
   .hueco { display: none; }
@@ -168,7 +178,7 @@ footer p { margin: 0; text-align: center; }
   #portada { --an: calc((100vw - 56px) / 2); padding-top: 62px; }
   .plantas { grid-template-columns: repeat(2, var(--an)); }
   .tejado { margin: 0 -14px; }
-  .placas { width: 92px; left: 6%; } .campana { width: 84px; left: calc(50% - 42px); } .antena { width: 66px; right: 7%; }
+  .placas { display: none; } .letrero { left: 0; padding: 3px 7px 4px; bottom: calc(100% + 7px); } .letrero::before { height: 9px; } .letrero b { font-size: 1.05rem; } .letrero span { font-size: .74rem; } .campana { width: 84px; left: calc(50% - 42px); } .antena { width: 66px; right: 7%; }
   .losa { height: 42px; padding: 0 12px; font-size: .86rem; }
   .rejilla { grid-template-columns: 1fr 1fr; gap: 24px 14px; }
   .app strong { font-size: .93rem; } .app span { font-size: .82rem; }
