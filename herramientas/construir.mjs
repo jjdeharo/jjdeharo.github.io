@@ -82,9 +82,9 @@ const imagen = (a) => {
 const busca = (v) => llano(v.filter(Boolean).join(' ')).replace(/\s+/g, ' ');
 const ficha = (a) => `<a class="app" href="${esc(a.url)}" target="_blank" rel="noopener" data-temas="${a.temas.join(' ')}" data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${imagen(a)}<strong>${esc(a.nombre)}</strong><span>${esc(a.frase)}</span></a>`;
 
-const aula = (t) => `<a class="aula" href="#${t.id}" id="aula-${t.id}" title="${esc(t.frase)}"><svg viewBox="0 0 400 250" aria-hidden="true"><use href="#d-${t.id}"/></svg><span class="losa"><b>${esc(t.nombre)}</b> <small>${cuenta(t.id)}<span class="oculto"> aplicaciones</span></small></span></a>`;
+const aula = (t) => `<a class="aula${t.id === 'casa' ? ' casa' : ''}" href="#${t.id}" id="aula-${t.id}" title="${esc(t.frase)}"><svg viewBox="0 0 400 250" aria-hidden="true"><use href="#d-${t.id}"/></svg><span class="losa"><b>${esc(t.nombre)}</b> <small>${cuenta(t.id)}<span class="oculto"> aplicaciones</span></small></span></a>`;
 const hueco = (d) => `<div class="hueco" aria-hidden="true"><svg viewBox="0 0 150 250" preserveAspectRatio="xMidYMax slice"><use href="#d-${d}"/></svg><span class="losa"></span></div>`;
-const puerta = `<a class="hueco puerta" href="#todas" title="Todas las aplicaciones, por orden alfabético"><svg viewBox="0 0 150 250" aria-hidden="true" preserveAspectRatio="xMidYMax slice"><use href="#d-puerta"/></svg><span class="losa"><b>Todas</b></span></a>`;
+const puerta = `<a class="hueco puerta" href="#todas" title="Todas las aplicaciones, por orden alfabético"><svg viewBox="0 0 150 250" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><use href="#d-puerta"/></svg><span class="losa"><b>Todas</b></span></a>`;
 const A = temas.map(aula);
 const plantas = [...A.slice(0, 2), hueco('escalera'), ...A.slice(2, 4), ...A.slice(4, 6), hueco('escalera2'), ...A.slice(6, 8), ...A.slice(8, 10), puerta, ...A.slice(10)].join('\n');
 const defs = Object.entries(AULAS).map(([id, f]) => `<symbol id="d-${id}" viewBox="0 0 ${/escalera|puerta/.test(id) ? 150 : 400} 250">${f().replace(/(\d\.\d)0+(?=\D)/g, '$1')}</symbol>`).join('\n');

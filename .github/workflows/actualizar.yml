@@ -21,7 +21,6 @@ jobs:
       - name: Aplicaciones nuevas en GitHub
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          EXCLUIR: ${{ secrets.EXCLUIR }}
         run: node herramientas/descubrir.mjs || echo "::warning::No se ha podido mirar GitHub; se sigue con lo que hay"
       - name: Montar la página
         run: node herramientas/construir.mjs

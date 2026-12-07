@@ -15,6 +15,9 @@ por tema. Los dibujos son SVG propios y siguen el tema claro u oscuro: de noche,
 aulas se iluminan. Dentro de un tema, su nombre va arriba y en grande, en una franja
 baja que queda fija al desplazarse. Los temas con unas 15 aplicaciones o más se
 parten en apartados. Una aplicación puede estar en dos temas.
+Lo que no es de clase (el tiempo, el barrio, la cocina) está en una casa junto al
+instituto, «Casa y barrio»; en pantallas pequeñas es un aula más. El blog es un
+letrero del tejado, y los grupos de Telegram, globos.
 
 El tema claro u oscuro es el del sistema al abrir la página; el botón lo cambia solo
 para esa visita.

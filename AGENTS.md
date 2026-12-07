@@ -6,6 +6,8 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
 - `index.html`, `datos/vce.json`, `datos/descubiertas.json` y `datos/sin-captura.json`
   se generan: no se editan. Antes de subir algo, `git pull`, porque la tarea diaria
   también publica.
+- Entran todos los programas de Juanjo, educativos o no. Solo quedan fuera los
+  privados, los ajenos, las pruebas y las versiones antiguas de otro que ya está.
 - Al crear, mudar o retirar una aplicación, se pone al día su entrada en
   `datos/catalogo.json` en el mismo trabajo: nombre corto, una frase que diga qué
   hace (sin tono publicitario) y sus temas. Si su imagen ha cambiado, `node herramientas/capturar.mjs ID`.

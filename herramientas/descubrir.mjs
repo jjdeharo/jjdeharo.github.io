@@ -2,11 +2,10 @@
 // Busca en GitHub las aplicaciones nuevas de Juan José de Haro, también las de sus organizaciones, y las
 // apunta en datos/descubiertas.json. Son los repositorios públicos con página propia, creados desde que
 // existe el índice y en los que la mayor parte de los cambios son suyos (ADR 3).
-// EXCLUIR: cuentas o repositorios que no entran, separados por comas. GITHUB_TOKEN: opcional, para el límite de consultas.
+// GITHUB_TOKEN: opcional, para el límite de consultas.
 import fs from 'node:fs';
 const CUENTA = 'jjdeharo';
 const DESDE = process.env.DESDE || '2026-12-07';
-const excluir = (process.env.EXCLUIR || '').toLowerCase().split(',').map((x) => x.trim()).filter(Boolean);
 const archivo = new URL('../datos/descubiertas.json', import.meta.url);
 const antes = fs.existsSync(archivo) ? JSON.parse(fs.readFileSync(archivo)) : [];
 
@@ -30,7 +29,7 @@ for (let pagina = 1; pagina <= 10; pagina++) {
 const nuevas = [];
 for (const nombre of nombres) {
   const [dueno, repo] = nombre.split('/');
-  if (excluir.includes(dueno.toLowerCase()) || excluir.includes(nombre.toLowerCase()) || nombre === `${CUENTA}/${CUENTA}.github.io`) continue;
+  if (nombre === `${CUENTA}/${CUENTA}.github.io`) continue;
   const x = await api(`repos/${nombre}`);
   if (x.created_at.slice(0, 10) < DESDE || !x.has_pages || x.fork || x.archived || !x.description) continue;
   if (x.topics?.includes('fuera-del-indice') || /^(prueba|test|img|gist)/i.test(repo)) continue;

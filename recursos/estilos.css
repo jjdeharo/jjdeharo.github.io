@@ -7,6 +7,7 @@
   --tinta: #1d2b4a; --tinta-suave: #475573; --papel: #fff; --borde: #1d2b4a;
   --fachada: #f3b73b; --losa: #1d2b4a; --cesped: #6fb35c; --pie: #24503a;
   --foco: #c4281b; --luz: 0;
+  --tejas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='17'%3E%3Cpath d='M0 0H24V5A12 11 0 0 1 0 5z' fill='%23d85a3f'/%3E%3Cpath d='M0 5A12 11 0 0 0 24 5' fill='none' stroke='%23a33622' stroke-width='1.5'/%3E%3C/svg%3E");
 }
 :root[data-tema=oscuro] {
   color-scheme: dark;
@@ -40,7 +41,7 @@ a { color: inherit; }
 /* Cabecera */
 header { display: flex; align-items: center; gap: 16px 24px; padding: 18px clamp(16px, 3vw, 44px) 0; position: relative; z-index: 2; }
 .titulo { flex: 1; }
-h1 { margin: 0; font-size: clamp(1.6rem, 2.7vw, 2.5rem); line-height: 1.1; letter-spacing: -.025em; }
+h1 { margin: 0; font-size: clamp(1.6rem, 2.7vw, 2.5rem); line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; }
 h1 a { text-decoration: none; }
 .titulo p { margin: 4px 0 0; color: var(--tinta); }
 #buscador { position: relative; width: min(440px, 42vw); }
@@ -58,7 +59,7 @@ main { flex: 1; display: flex; flex-direction: column; }
   flex: 1; display: flex; justify-content: center; align-items: flex-end; padding-top: 84px; position: relative; overflow: hidden; }
 /* A los lados, el cielo con los grupos de Telegram en globo y, abajo, los árboles */
 .cielo { flex: 1 1 0; min-width: 0; align-self: stretch; position: relative; display: flex; align-items: flex-end; }
-.cielo.izquierda { justify-content: flex-end; }
+.cielo.izquierda { justify-content: flex-start; }
 .arboles { width: min(100%, 260px); height: 230px; }
 .globo { --g: clamp(72px, 12.5svh, 128px); position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; width: 140px; margin-left: -70px; text-decoration: none; transition: transform .35s ease-out; }
 .globo:hover { transform: translateY(-8px); }
@@ -82,7 +83,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 .arboles.izquierda { margin-right: -6px; } .arboles.derecha { margin-left: -6px; }
 .edificio { flex: none; position: relative; }
 .tejado { position: relative; height: 34px; margin: 0 -18px; }
-.tejado::before { content: ''; position: absolute; inset: 0; clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 100%, 0 100%); background: #c4472f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='17'%3E%3Cpath d='M0 0H24V5A12 11 0 0 1 0 5z' fill='%23d85a3f'/%3E%3Cpath d='M0 5A12 11 0 0 0 24 5' fill='none' stroke='%23a33622' stroke-width='1.5'/%3E%3C/svg%3E"); }
+.tejado::before { content: ''; position: absolute; inset: 0; clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 100%, 0 100%); background: #c4472f var(--tejas); }
 [data-tema=oscuro] .tejado { filter: brightness(.72); }
 .tejado svg { position: absolute; bottom: 100%; margin-bottom: -2px; }
 .campana { width: 106px; left: calc(50% - 53px); }
@@ -106,6 +107,10 @@ main { flex: 1; display: flex; flex-direction: column; }
 .losa b { font-weight: 700; }
 .losa small { font-size: 1em; opacity: .85; }
 .puerta .losa { justify-content: center; padding: 0 4px; }
+/* La casa, fuera del instituto */
+.casa { position: absolute; right: calc(100% + 28px); bottom: 0; width: clamp(112px, 15vw - 52px, 212px); padding: 6px 8px 0; background: var(--fachada); z-index: 1; }
+.casa::before { content: ''; position: absolute; left: -16px; right: -16px; bottom: 100%; height: clamp(38px, 3.4vw, 62px); clip-path: polygon(50% 0, 100% 100%, 0 100%); background: #c4472f var(--tejas); }
+[data-tema=oscuro] .casa::before { filter: brightness(.72); }
 /* Al pasar por encima se enciende el aula */
 .aula > svg, .hueco > svg { filter: brightness(calc(1 - var(--luz) * .16)); transition: filter .15s; }
 .aula:hover > svg, .aula:focus-visible > svg, .puerta:hover > svg { filter: brightness(1.07) saturate(1.06); }
@@ -173,9 +178,12 @@ footer p { margin: 0; text-align: center; }
   #portada + .cesped { border: 0; }
   .plantas { grid-template-columns: repeat(3, var(--an)); }
   .hueco { display: none; }
-  .puerta { display: flex; grid-column: 1 / -1; order: 1; }
-  .puerta > svg { display: none; }
-  .puerta .losa { border-top: 3px solid var(--fachada); height: 46px; }
+  .casa { position: relative; inset: auto; width: auto; padding: 0; }
+  .casa::before { display: none; }
+  .puerta { display: flex; order: 1; background: linear-gradient(#f4ead2 0 calc(100% - 50px), #cdb98f 0); }
+  .plantas > .puerta { grid-column: span 2; }
+  .puerta > svg { position: absolute; top: 0; left: 0; height: calc(100% - 38px); }
+  .puerta .losa { margin-top: auto; }
   .puerta b::after { content: ' las aplicaciones'; }
   #vista { display: flex; flex-direction: column; }
   #contenido { display: contents; }
@@ -198,6 +206,8 @@ footer p { margin: 0; text-align: center; }
   #tema, #q { height: 46px; } #tema { width: 46px; } #buscador svg { top: 12px; }
   #portada { --an: calc((100vw - 56px) / 2); padding-top: 62px; }
   .plantas { grid-template-columns: repeat(2, var(--an)); }
+  .plantas > .puerta { grid-column: auto; }
+  .puerta b::after { content: ''; }
   .tejado { margin: 0 -14px; }
   .placas { display: none; } .cielo { padding: 16px 2px 0; } .cielo .globo { flex: 1 1 0; } .globo b { font-size: .72rem; padding: 3px 5px 4px; } .letrero { left: 0; padding: 3px 7px 4px; bottom: calc(100% + 7px); } .letrero::before { height: 9px; } .letrero b { font-size: 1.05rem; } .letrero span { font-size: .74rem; } .campana { width: 84px; left: calc(50% - 42px); } .antena { width: 66px; right: 7%; }
   .losa { height: 42px; padding: 0 12px; font-size: .86rem; }

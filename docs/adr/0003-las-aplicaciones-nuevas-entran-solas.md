@@ -16,8 +16,8 @@ Una tarea diaria de GitHub (`.github/workflows/actualizar.yml`):
    de alta hace de identificador, porque la dirección y el título pueden cambiar.
 2. Busca los cambios subidos por jjdeharo en los últimos días a cualquier
    repositorio público. Entran los creados desde el 7 de diciembre de 2026 que
-   tienen página, descripción y a jjdeharo como principal autor. Las cuentas
-   personales se dejan fuera con el secreto `EXCLUIR`.
+   tienen página, descripción y a jjdeharo como principal autor. Entran todas,
+   educativas o no; una se deja fuera con el tema `fuera-del-indice` en su repositorio.
 3. Asigna un tema por reglas, saca la captura, comprueba la página y la publica.
 
 ## Alternativas descartadas

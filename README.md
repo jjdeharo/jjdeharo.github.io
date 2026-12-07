@@ -1,7 +1,8 @@
-# Aplicaciones educativas
+# Aplicaciones de Juanjo de Haro
 
-Índice de las aplicaciones educativas de Juan José de Haro, con buscador y
-ordenadas por temas. Cada tema es un aula de un instituto dibujado en corte.
+Índice de todas las aplicaciones de Juan José de Haro, educativas o no, con buscador
+y ordenadas por temas. Cada tema es un aula de un instituto dibujado en corte; lo que
+no es de clase está en la casa de al lado.
 
 **Abrir el índice:** https://jjdeharo.github.io/
 
