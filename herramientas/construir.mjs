@@ -2,6 +2,7 @@
 // Monta index.html con el catálogo propio (datos/catalogo.json) y el repositorio de Vibe Coding Educativo.
 // Uso: node herramientas/construir.mjs [--sin-red]   (con --sin-red usa la última copia del repositorio)
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { AULAS } from '../dibujos/aulas.mjs';
 import { campana, placas, antena, arboles } from '../dibujos/exterior.mjs';
 
@@ -90,6 +91,8 @@ const defs = Object.entries(AULAS).map(([id, f]) => `<symbol id="d-${id}" viewBo
 
 const salida = leer('herramientas/plantilla.html')
   .replaceAll('{{TOTAL}}', apps.length).replaceAll('{{VERSION}}', version)
+  // El sello cambia con los estilos y el programa, para que el navegador no muestre los de antes
+  .replaceAll('{{SELLO}}', createHash('sha1').update(leer('recursos/estilos.css') + leer('recursos/web.js')).digest('hex').slice(0, 8))
   .replace('{{PLANTAS}}', () => plantas).replace('{{DIBUJOS}}', () => defs)
   .replace('{{TEJADO}}', () => placas + campana + antena).replace('{{IZQUIERDA}}', () => arboles('izquierda')).replace('{{DERECHA}}', () => arboles('derecha'))
   .replace('{{FICHAS}}', () => apps.map(ficha).join('\n'))

@@ -1,6 +1,5 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
-@font-face { font-family: Lexend; font-weight: 400; src: url(fuentes/lexend-400-latin.woff2) format('woff2'); font-display: swap; }
-@font-face { font-family: Lexend; font-weight: 700; src: url(fuentes/lexend-700-latin.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Lexend; font-weight: 100 900; src: url(fuentes/lexend-latin.woff2) format('woff2'); font-display: swap; }
 
 :root {
   color-scheme: light;
@@ -98,10 +97,10 @@ main { flex: 1; display: flex; flex-direction: column; }
 #lado .fijo { position: sticky; top: 0; max-height: 100svh; overflow: auto; }
 #lado .dibujo { display: block; width: 100%; aspect-ratio: 400 / 250; view-transition-name: aula; }
 .franja { background: var(--pared); color: var(--letra); padding: 24px clamp(16px, 3vw, 44px) 28px; }
-.franja h2 { margin: 0; font-size: clamp(2.3rem, 4.6vw, 4.4rem); line-height: 1.02; letter-spacing: -.035em; }
+.franja h2 { margin: 0; font-size: clamp(2.3rem, 4.6vw, 4.4rem); line-height: 1.05; letter-spacing: -.03em; font-weight: 500; }
 .franja p { margin: 10px 0 0; font-size: 1.1rem; }
 .apps { padding: 30px clamp(16px, 3vw, 44px) 48px; }
-.apps h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1.1; letter-spacing: -.025em; }
+.apps h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1.1; letter-spacing: -.025em; font-weight: 500; }
 #contenido h2:focus { outline: none; }
 /* Dentro de un tema, su nombre manda: el del sitio va más pequeño */
 .dentro h1 { font-size: 1.4rem; }
