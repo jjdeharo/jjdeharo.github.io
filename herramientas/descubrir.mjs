@@ -42,7 +42,7 @@ for (const nombre of nombres) {
   if (!r.ok) continue;
   const html = await r.text();
   if (/http-equiv=["']?refresh|location\.replace\(/i.test(html.slice(0, 3000)) && html.length < 5000) continue; // solo redirige
-  const titulo = (html.match(/<title>([^<]+)/i)?.[1] || repo).split(/\s[|·—–-]\s|:\s/)[0].trim();
+  const titulo = (html.match(/<title>([^<]+)/i)?.[1] || repo).split(/\s[|·—–-]\s|[:.]\s/)[0].trim();
   nuevas.push({ repo: nombre, url, nombre: titulo, frase: x.description.replace(/\s*\.?$/, '.') });
 }
 // Las de antes se mantienen: con el tiempo dejan de salir entre los cambios recientes

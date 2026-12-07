@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Comprueba la página montada: que cada tema muestra sus aplicaciones, que el buscador funciona, que nada se sale
+// de la pantalla y que no hay fallos de accesibilidad (axe). Termina con error si algo falla.
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+const require = createRequire(import.meta.url);
+const playwright = require(process.env.PLAYWRIGHT || 'playwright');
+const axe = fs.readFileSync(process.env.AXE || require.resolve('axe-core/axe.min.js'), 'utf8');
+const RAIZ = fileURLToPath(new URL('..', import.meta.url));
+const tipos = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const servidor = http.createServer((q, r) => {
+  const f = path.join(RAIZ, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  if (!f.startsWith(RAIZ) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { 'content-type': tipos[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
+}).listen(0);
+const base = `http://localhost:${servidor.address().port}/`;
+const fallos = [];
+const temas = JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos/temas.json')));
+for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
+  const b = await playwright[nav].launch();
+  for (const [ancho, alto] of [[1366, 768], [820, 1180], [390, 844]]) for (const colorScheme of ['light', 'dark']) {
+    const p = await b.newPage({ viewport: { width: ancho, height: alto }, colorScheme, reducedMotion: 'reduce' });
+    const donde = `${nav} ${ancho} ${colorScheme}`;
+    const mal = (x) => fallos.push(`${donde}: ${x}`);
+    p.on('pageerror', (e) => mal(e.message));
+    p.on('response', (r) => r.status() >= 400 && mal(`${r.status()} ${r.url()}`));
+    const revisar = async (vista) => {
+      await p.waitForTimeout(150);
+      if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) mal(`${vista} se sale de la pantalla`);
+      await p.evaluate(axe);
+      for (const v of await p.evaluate(async () => (await window.axe.run()).violations.map((x) => `${x.id} (${x.nodes.length}): ${x.nodes[0].html.slice(0, 120)} ${x.nodes[0].any?.[0]?.message || ''}`))) mal(`${vista}, accesibilidad: ${v}`);
+    };
+    await p.goto(base);
+    await revisar('portada');
+    for (const t of temas) {
+      const total = Number(await p.locator(`#aula-${t.id} small`).evaluate((x) => parseInt(x.textContent)));
+      await p.evaluate((h) => { location.hash = h; }, t.id);
+      await p.waitForTimeout(80);
+      const vistas = await p.locator('#contenido .app').count();
+      if (!total || vistas !== total) mal(`${t.id}: anuncia ${total} y muestra ${vistas}`);
+      await revisar(t.id);
+    }
+    await p.fill('#q', 'estadística');
+    await p.waitForTimeout(150);
+    if (!(await p.locator('#contenido .app').count())) mal('el buscador no encuentra «estadística»');
+    await p.fill('#q', 'zzzz');
+    await p.waitForTimeout(150);
+    if (!/Ninguna/.test(await p.locator('#rotulo').innerText())) mal('el buscador no avisa cuando no hay resultados');
+    await p.close();
+  }
+  await b.close();
+}
+servidor.close();
+if (fallos.length) { console.error([...new Set(fallos)].join('\n')); process.exit(1); }
+console.log('Todo correcto');

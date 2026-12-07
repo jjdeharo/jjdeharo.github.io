@@ -4,5 +4,12 @@
  "private": true,
  "type": "module",
  "license": "AGPL-3.0-or-later",
- "scripts": { "construir": "node herramientas/construir.mjs" }
+ "scripts": {
+  "construir": "node herramientas/construir.mjs",
+  "comprobar": "node herramientas/comprobar.mjs"
+ },
+ "devDependencies": {
+  "axe-core": "^4.10.0",
+  "playwright": "^1.50.0"
+ }
 }

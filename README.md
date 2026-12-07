@@ -1,7 +1,51 @@
-# jjdeharo.github.io
+# Aplicaciones educativas
 
-Només fa que les adreces antigues `https://jjdeharo.github.io/meteo-local/…`
-portin a [Temps a Montflorit](https://meteo-montflorit.github.io/). El codi del
-projecte és a <https://github.com/meteo-montflorit/meteo-local>.
+Índice de las aplicaciones educativas de Juan José de Haro, con buscador y
+ordenadas por temas. Cada tema es un aula de un instituto dibujado en corte.
 
-© 2026 Juan José de Haro · Codi sota AGPL v3.
+**Abrir el índice:** https://jjdeharo.github.io/
+
+No guarda nada, no pide datos y no se comunica con ningún otro servidor.
+
+## De dónde salen las aplicaciones
+
+- **Del repositorio de [Vibe Coding Educativo](https://vibe-coding-educativo.github.io/app_edu/)**:
+  las que firma Juanjo de Haro.
+- **De GitHub**: los repositorios nuevos con página propia, de su cuenta y de sus
+  organizaciones.
+- **De `datos/catalogo.json`**: el nombre, la frase y los temas de cada una, y las
+  que no están en los otros dos sitios.
+
+Una tarea diaria de GitHub lo mira, saca las capturas que faltan y publica los
+cambios. Una aplicación nueva entra sola, con un tema asignado por reglas; se afina
+después en el catálogo.
+
+## Cambiar algo
+
+| Para | Se edita |
+|---|---|
+| El nombre, la frase o los temas de una aplicación | `datos/catalogo.json` |
+| Los temas y sus apartados | `datos/temas.json` |
+| Los dibujos | `dibujos/` |
+| La página | `herramientas/plantilla.html`, `recursos/estilos.css` y `recursos/web.js` |
+
+Después, `node herramientas/construir.mjs` rehace `index.html`, que no se edita a
+mano. Con `npm install`, `npx playwright install chromium firefox` y
+`npm run comprobar` se pasan las pruebas.
+
+En el catálogo, `vce` es la fecha con la que la aplicación figura en Vibe Coding
+Educativo, de donde se toma su dirección; `temas`, uno o más, el primero el
+principal (`"ciencias:genetica"` es el tema y su apartado); `buscar`, palabras que
+no salen en la ficha y deben encontrarla; y `recorte`, el trozo de dibujo que hace
+de imagen cuando no se puede hacer una captura.
+
+El porqué de cada decisión está en [docs/adr](docs/adr/README.md).
+
+La carpeta `meteo-local` y `404.html` redirigen direcciones antiguas.
+
+## Licencias
+
+© 2026 [Juan José de Haro](https://bilateria.org). Código, AGPL v3 ([LICENSE](LICENSE));
+textos, dibujos y capturas, CC BY-SA 4.0 ([LICENSE-CONTENIDOS](LICENSE-CONTENIDOS)).
+Tipografía Lexend (OFL) e iconos de [Lucide](https://lucide.dev) (ISC). Hecho con IA,
+[nivel 4 del MIAE](https://jjdeharo.github.io/miae/?nivel=4), con Claude.

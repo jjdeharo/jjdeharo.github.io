@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Rehace recursos/og.png, la imagen que muestran las redes al compartir la página.
+// Uso: node herramientas/imagen-redes.mjs   (PLAYWRIGHT: ruta de Playwright, si no está instalado aquí)
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || 'playwright');
+const ruta = (f) => fileURLToPath(new URL('../' + f, import.meta.url));
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: 'light' });
+await p.goto('file://' + ruta('index.html'));
+await p.addStyleTag({ content: `
+  header, footer { display: none !important; }
+  body { height: 630px; overflow: hidden; }
+  #portada { --an: 172px !important; padding-top: 60px !important; overflow: visible !important; }
+  .losa { font-size: 11.8px !important; height: 33px !important; padding: 0 12px !important; }
+  .cesped { height: 96px !important; display: flex; align-items: center; justify-content: space-between; padding: 0 44px; color: #12301c; }
+  .cesped::before { content: 'Aplicaciones educativas'; font-size: 46px; font-weight: 700; letter-spacing: -.025em; }
+  .cesped::after { content: '@jjdeharo · CC BY-SA 4.0'; font-size: 20px; }` });
+await p.evaluate(() => document.fonts.ready);
+await p.waitForTimeout(400);
+await p.screenshot({ path: ruta('recursos/og.png') });
+await b.close();

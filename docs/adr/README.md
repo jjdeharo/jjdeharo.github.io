@@ -1,0 +1,11 @@
+# Registro de decisiones (ADR)
+
+Cada archivo recoge una decisión que condiciona el trabajo futuro: su contexto,
+las alternativas descartadas y sus consecuencias. Para añadir una:
+`nuevo-adr "Título de la decisión"` desde la raíz del repositorio.
+
+| Nº | Decisión | Estado |
+|---|---|---|
+| [1](0001-el-indice-esta-en-la-raiz-y-es-una-pagina-estatica-generada.md) | El índice está en la raíz de jjdeharo.github.io y es una página estática generada | aceptado |
+| [2](0002-las-aplicaciones-se-exploran-en-un-instituto-dibujado.md) | Las aplicaciones se exploran por temas en un instituto dibujado | aceptado |
+| [3](0003-las-aplicaciones-nuevas-entran-solas.md) | Las aplicaciones nuevas entran solas | aceptado |

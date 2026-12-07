@@ -1,0 +1,16 @@
+# Índice de aplicaciones: instrucciones para agentes
+
+Lee el [README](README.md): dice de dónde salen las aplicaciones y qué archivo se
+edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
+
+- `index.html`, `datos/vce.json`, `datos/descubiertas.json` y `datos/sin-captura.json`
+  se generan: no se editan. Antes de subir algo, `git pull`, porque la tarea diaria
+  también publica.
+- Al crear, mudar o retirar una aplicación, se pone al día su entrada en
+  `datos/catalogo.json` en el mismo trabajo: nombre corto, una frase que diga qué
+  hace (sin tono publicitario) y sus temas. Si su imagen ha cambiado, `node herramientas/capturar.mjs ID`.
+- Una que no deba salir: el tema (*topic*) `fuera-del-indice` en su repositorio.
+- Un tema con unas 15 aplicaciones o más se parte en apartados; las que no tienen
+  apartado salen en «Otras».
+- El repositorio es público: nada personal.
+- Antes de dar un cambio por terminado, `npm run comprobar`.

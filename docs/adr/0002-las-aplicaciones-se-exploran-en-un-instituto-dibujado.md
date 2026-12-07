@@ -1,0 +1,33 @@
+# 2. Las aplicaciones se exploran por temas en un instituto dibujado
+
+Fecha: 2026-12-07 · Estado: aceptado
+
+## Contexto
+
+El índice tiene que servir a dos personas: la que sabe lo que busca y la que quiere
+ver qué hay. Son más de 150 aplicaciones, y una lista alfabética no ayuda a la
+segunda.
+
+## Decisión
+
+Un buscador para la primera y, para la segunda, un instituto en corte con un aula
+por tema. Los dibujos son SVG propios y siguen el tema claro u oscuro: de noche, las
+aulas se iluminan. Dentro de un tema, su nombre va arriba y en grande, en una franja
+baja que queda fija al desplazarse. Los temas con unas 15 aplicaciones o más se
+parten en apartados. Una aplicación puede estar en dos temas.
+
+El tema claro u oscuro es el del sistema al abrir la página; el botón lo cambia solo
+para esa visita.
+
+## Alternativas descartadas
+
+- **Índice alfabético**: solo sirve a quien ya conoce el nombre. Queda como vista
+  secundaria, tras la puerta del edificio.
+- **Tarjetas con un icono por tema**: funcionan, pero no invitan a explorar.
+- **Imágenes de bancos de fotos**: pesan más y no cambian con el tema.
+
+## Consecuencias
+
+Un tema nuevo pide un dibujo nuevo y un hueco en el edificio, que tiene doce aulas.
+Las aplicaciones de Gemini no dejan hacer una captura sin cuenta, así que llevan un
+recorte del dibujo de su aula.

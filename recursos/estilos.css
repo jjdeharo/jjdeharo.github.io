@@ -110,8 +110,8 @@ main { flex: 1; display: flex; flex-direction: column; }
 #lado ul { list-style: none; margin: 0; padding: 16px 24px 24px; }
 #lado li a { display: block; padding: 5px 10px; margin: 0 -10px; border-radius: 6px; text-decoration: none; font-size: .95rem; }
 #lado li a:hover { background: color-mix(in srgb, var(--letra), transparent 84%); }
-.volver { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 7px 14px 7px 10px; border-radius: 8px; font-weight: 700; text-decoration: none; background: color-mix(in srgb, currentColor, transparent 88%); }
-.volver:hover { background: color-mix(in srgb, currentColor, transparent 76%); }
+.volver { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 7px 14px 7px 10px; border-radius: 8px; font-weight: 700; text-decoration: none; background: color-mix(in srgb, currentColor, transparent 91%); }
+.volver:hover { text-decoration: underline; text-underline-offset: 3px; }
 .volver svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 #contenido { min-width: 0; }
 .apartados { display: flex; flex-wrap: wrap; gap: 8px; }

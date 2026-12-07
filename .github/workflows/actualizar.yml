@@ -1,0 +1,53 @@
+# Cada día mira si hay aplicaciones nuevas o cambiadas, rehace la página y la publica si ha cambiado algo.
+name: Actualizar
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  actions: write
+concurrency: actualizar
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Aplicaciones nuevas en GitHub
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EXCLUIR: ${{ secrets.EXCLUIR }}
+        run: node herramientas/descubrir.mjs || echo "::warning::No se ha podido mirar GitHub; se sigue con lo que hay"
+      - name: Montar la página
+        run: node herramientas/construir.mjs
+      - name: ¿Ha cambiado algo?
+        id: cambios
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then echo "hay=si" >> "$GITHUB_OUTPUT"; git status --short; fi
+      - name: Capturas que faltan y comprobación
+        if: steps.cambios.outputs.hay == 'si'
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          node herramientas/capturar.mjs
+          node herramientas/construir.mjs --sin-red
+          NAVEGADORES=chromium node herramientas/comprobar.mjs
+      - name: Publicar
+        if: steps.cambios.outputs.hay == 'si'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m 'Puesta al día del índice'
+          git push
+          # Lo que sube una acción no siempre pone en marcha la publicación: se pide
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
+      - name: Que GitHub no desactive esta tarea a los 60 días sin cambios
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/actualizar.yml/enable"
