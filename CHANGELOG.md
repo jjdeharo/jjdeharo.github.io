@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.4.2 · 2026-12-07
+
+Fuera Cantem junts y la Calculadora de pan.
+
 ## 1.4.1 · 2026-12-07
 
 El índice se llama «IES Bilateria», como el blog del letrero del tejado.
