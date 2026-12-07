@@ -1,0 +1,96 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// La portada, los temas y el buscador. La dirección dice qué se ve: #mates (un tema), #todas o #buscar=palabras.
+'use strict';
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const temas = JSON.parse($('#temas').textContent);
+  const fichas = [...document.querySelectorAll('#fichas .app')];
+  const q = $('#q'), portada = $('#portada'), cesped = $('.cesped'), vista = $('#vista'), lado = $('#lado'), contenido = $('#contenido');
+  const llano = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  const el = (etiqueta, atributos = {}, ...hijos) => { const n = document.createElement(etiqueta); for (const k in atributos) n.setAttribute(k, atributos[k]); n.append(...hijos); return n; };
+  const volver = () => { const a = el('a', { class: 'volver', href: '#' }); a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>Todas las aulas'; return a; };
+  const rejilla = (lista) => el('div', { class: 'rejilla' }, ...lista);
+  const alfabetico = (a, b) => a.dataset.nombre.localeCompare(b.dataset.nombre, 'es');
+
+  function verTema(t) {
+    vista.classList.remove('ancha');
+    lado.style.setProperty('--pared', t.pared); lado.style.setProperty('--letra', t.texto);
+    const dentro = el('div', { class: 'dentro' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, t.nombre), el('p', {}, t.frase),
+      el('ul', { 'aria-label': 'Otros temas' }, ...temas.filter((o) => o !== t).map((o) => el('li', {}, el('a', { href: '#' + o.id }, o.nombre)))));
+    if (t.apartados) dentro.querySelector('p').after(el('p', { class: 'apartados' }, ...t.apartados.map(([id, nombre]) => { const b = el('button', { type: 'button' }, nombre); b.onclick = () => document.getElementById('apartado-' + id).scrollIntoView({ behavior: 'smooth' }); return b; })));
+    const fijo = el('div', { class: 'fijo' }, dentro);
+    fijo.insertAdjacentHTML('afterbegin', `<svg class="dibujo" viewBox="0 0 400 250" aria-hidden="true"><use href="#d-${t.id}"/></svg>`);
+    lado.replaceChildren(fijo);
+    const deEste = (f, apartado) => f.dataset.temas.split(' ').some((x) => apartado ? x === `${t.id}:${apartado}` : x.split(':')[0] === t.id);
+    if (t.apartados) contenido.replaceChildren(...t.apartados.flatMap(([id, nombre]) => [el('h3', { id: 'apartado-' + id }, nombre), rejilla(fichas.filter((f) => deEste(f, id)))]));
+    // Primero, las que tienen este tema como principal
+    else contenido.replaceChildren(rejilla([true, false].flatMap((si) => fichas.filter((f) => deEste(f) && f.dataset.temas.split(/[ :]/)[0] === t.id === si))));
+    document.title = `${t.nombre}. Aplicaciones educativas`;
+  }
+
+  function verLista(rotulo, lista, nota) {
+    vista.classList.add('ancha');
+    lado.replaceChildren();
+    contenido.replaceChildren(volver(), el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), el('p', { class: 'nota' }, ...(nota || [])), rejilla(lista));
+    document.title = `${rotulo}. Aplicaciones educativas`;
+  }
+
+  // Todas las palabras tienen que estar; primero las que las llevan en el nombre
+  const con = (s, p) => new RegExp('(^|[^a-z0-9])' + p.replace(/[^a-z0-9]/g, '.')).test(s);
+  function buscar(texto) {
+    const palabras = llano(texto).split(/\s+/).filter(Boolean);
+    const puntos = (f) => palabras.reduce((s, p) => s + (f.dataset.nombre.startsWith(p) ? 5 : con(f.dataset.nombre, p) ? 4 : con(f.dataset.cerca, p) ? 3 : con(f.dataset.buscar, p) ? 1 : 0), 0);
+    return fichas.filter((f) => palabras.every((p) => f.dataset.buscar.includes(p))).map((f) => [puntos(f), f]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
+  }
+
+  let antes = '';
+  function pintar() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    const t = temas.find((x) => x.id === h);
+    const texto = h.startsWith('buscar=') ? h.slice(7) : '';
+    const dentro = Boolean(t || texto || h === 'todas');
+    portada.hidden = cesped.hidden = dentro; vista.hidden = !dentro; document.body.classList.toggle('dentro', dentro);
+    if (document.activeElement !== q) q.value = texto;
+    if (t) verTema(t);
+    else if (h === 'todas') verLista('Todas las aplicaciones', [...fichas].sort(alfabetico), [`${fichas.length}, por orden alfabético.`]);
+    else if (texto) {
+      const r = buscar(texto);
+      const nota = r.length ? [] : ['Prueba con otra palabra o entra en un aula.'];
+      verLista(r.length ? `${r.length} ${r.length === 1 ? 'aplicación' : 'aplicaciones'} con «${texto}»` : `Ninguna aplicación con «${texto}»`, r, nota);
+    } else document.title = 'Aplicaciones educativas';
+    antes = h;
+  }
+
+  // Al entrar en un aula o salir de ella, el dibujo crece o vuelve a su sitio
+  function cambiar() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    const buscando = h.startsWith('buscar=') && (antes.startsWith('buscar=') || document.activeElement === q);
+    const aula = document.getElementById('aula-' + h) || document.getElementById('aula-' + antes);
+    const dibujo = aula && aula.querySelector('svg');
+    const despues = () => { if (!buscando) { scrollTo(0, 0); const r = $('#rotulo'); if (r && !vista.hidden && document.activeElement !== q) r.focus({ preventScroll: true }); } };
+    if (buscando || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { pintar(); despues(); return; }
+    const nombrar = (si) => { if (dibujo) dibujo.style.viewTransitionName = si && !portada.hidden ? 'aula' : ''; };
+    nombrar(true);
+    const tr = document.startViewTransition(() => { nombrar(false); pintar(); despues(); nombrar(true); });
+    tr.finished.finally(() => nombrar(false));
+  }
+  addEventListener('hashchange', cambiar);
+
+  let volverA = '';
+  q.addEventListener('input', () => {
+    const v = q.value.trim();
+    const h = location.hash;
+    if (!h.startsWith('#buscar=')) volverA = h;
+    if (v.length >= 2) { const n = '#buscar=' + encodeURIComponent(v); if (h.startsWith('#buscar=')) { history.replaceState(null, '', n); pintar(); } else location.hash = n; }
+    else if (!v && h.startsWith('#buscar=')) location.hash = volverA || '#';
+  });
+  q.addEventListener('keydown', (e) => { if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); } });
+  $('#buscador').addEventListener('submit', (e) => { e.preventDefault(); q.blur(); });
+
+  const raiz = document.documentElement;
+  $('#tema').addEventListener('click', () => { raiz.dataset.tema = raiz.dataset.tema === 'oscuro' ? 'claro' : 'oscuro'; });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => { raiz.dataset.tema = e.matches ? 'oscuro' : 'claro'; });
+
+  for (const a of document.querySelectorAll('footer a')) { a.target = '_blank'; a.rel = 'noopener'; }
+  pintar();
+})();

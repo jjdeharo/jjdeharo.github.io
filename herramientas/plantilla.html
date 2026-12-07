@@ -1,0 +1,84 @@
+<!doctype html>
+<!--
+  Índice de las aplicaciones educativas de Juan José de Haro
+  SPDX-License-Identifier: AGPL-3.0-or-later
+  Textos y dibujos: CC-BY-SA-4.0
+  © 2026 Juan José de Haro
+  Este archivo lo genera herramientas/construir.mjs: los cambios van en herramientas/plantilla.html.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicaciones educativas</title>
+<meta name="description" content="{{TOTAL}} aplicaciones gratuitas para la enseñanza, con buscador y ordenadas por temas.">
+<meta name="author" content="Juan José de Haro">
+<link rel="canonical" href="https://jjdeharo.github.io/">
+<link rel="icon" href="recursos/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="recursos/fuentes/lexend-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="recursos/estilos.css?v={{VERSION}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jjdeharo.github.io/">
+<meta property="og:title" content="Aplicaciones educativas">
+<meta property="og:description" content="Aplicaciones gratuitas para la enseñanza, con buscador y ordenadas por temas.">
+<meta property="og:image" content="https://jjdeharo.github.io/recursos/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un instituto dibujado en corte, con un aula para cada tema">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // El tema es siempre el del sistema al abrir la página
+  document.documentElement.dataset.tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+  document.documentElement.classList.add('con-js');
+</script>
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true"><defs>
+{{DIBUJOS}}
+</defs></svg>
+
+<header>
+  <div class="titulo">
+    <h1><a href="#">Aplicaciones educativas</a></h1>
+    <p>{{TOTAL}} aplicaciones gratuitas, cada una en el aula de su tema</p>
+  </div>
+  <form role="search" id="buscador">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+    <input type="search" id="q" aria-label="Buscar una aplicación" placeholder="Buscar: grupos, examen…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+  </form>
+  <button type="button" id="tema" aria-label="Cambiar entre el tema claro y el oscuro" title="Cambiar entre el tema claro y el oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z" fill="currentColor"/></svg></button>
+</header>
+
+<main>
+  <div id="portada">
+    {{IZQUIERDA}}
+    <nav class="edificio" aria-label="Temas">
+      <div class="tejado" aria-hidden="true">{{TEJADO}}</div>
+      <div class="plantas">
+{{PLANTAS}}
+      </div>
+    </nav>
+    {{DERECHA}}
+  </div>
+  <div class="cesped" aria-hidden="true"></div>
+
+  <div id="vista" hidden>
+    <aside id="lado"></aside>
+    <section id="contenido" aria-labelledby="rotulo"></section>
+  </div>
+
+  <div id="fichas" class="rejilla">
+{{FICHAS}}
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 <a href="https://bilateria.org">Juan José de Haro</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versión {{VERSION}}</a>. Código <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, textos y dibujos <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Código fuente</a>.
+  Hecho con IA, <a href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a>, con Claude. Tipografía Lexend (OFL) e iconos de <a href="https://lucide.dev">Lucide</a> (ISC).</p>
+</footer>
+
+<script id="temas" type="application/json">{{TEMAS}}</script>
+<script src="recursos/web.js?v={{VERSION}}"></script>
+</body>
+</html>

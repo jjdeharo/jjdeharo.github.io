@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Dibujos: CC BY-SA 4.0, © 2026 Juan José de Haro
+// El tejado, los árboles y la farola que rodean el edificio.
+import { r, c, e, p, l, g, TINTA } from './piezas.mjs';
+
+// Espadaña con la campana, en el centro del tejado (140 × 92)
+export const campana = `<svg class="campana" viewBox="0 0 140 92" aria-hidden="true">` +
+  l('M70 14V0', TINTA, 2.5) + p('M70 1L92 7L70 13z', '#e2574c') + p('M22 44L70 14L118 44z', '#c4472f') + p('M16 44H124V50H16z', '#8f2f1f') +
+  r(28, 50, 84, 42, '#fbe6b4') + p('M50 92V70A20 20 0 0 1 90 70V92z', '#23304f') +
+  `<g class="badajo">${l('M70 52V58', '#8c5a34', 3)}${p('M70 57C60 57 60 70 56 78H84C80 70 80 57 70 57z', '#f2b632')}${c(70, 81, 4, '#b98549')}</g>` + '</svg>';
+
+// Placas solares (170 × 46) y antena con un gato (150 × 92)
+export const placas = `<svg class="placas" viewBox="0 0 170 46" aria-hidden="true">` + [0, 56, 112].map(x => l(`M${x + 14} 46V30M${x + 44} 46V12`, '#5e6b84', 3) +
+  p(`M${x + 4} 36L${x + 14} 6H${x + 56}L${x + 46} 36z`, '#2f4a7d') + l(`M${x + 7.500} 26H${x + 49.500}M${x + 11} 16H${x + 53}M${x + 18} 36L${x + 28} 6M${x + 32} 36L${x + 42} 6`, '#7fa3dd', 1.500)).join('') + '</svg>';
+export const antena = `<svg class="antena" viewBox="0 0 150 92" aria-hidden="true">` + l('M112 92V8M92 16H132M96 28H128M100 40H124', '#5e6b84', 3.500) +
+  g('translate(44 92)', p('M-16 0C-18-20-8-30 0-32C10-30 16-18 16 0z', '#3a3240') + c(-4, -38, 12, '#3a3240') + p('M-15-42L-14-56L-5-48zM-2-49L8-55L8-41z', '#3a3240') + l('M15-4Q32-2 30-18Q29-26 34-28', '#3a3240', 6) + c(-8, -39, 1.800, '#ffe08a') + c(0, -39, 1.800, '#ffe08a')) + '</svg>';
+
+const copa = (x, y, esc, a, b) => g(`translate(${x} ${y}) scale(${esc})`, r(-7, -60, 14, 60, '#7a5136', 3) + l('M0-50L-18-72M0-56L16-76', '#7a5136', 6) +
+  c(-26, -84, 30, a) + c(26, -86, 32, a) + c(0, -112, 38, a) + c(-10, -78, 26, b) + c(18, -108, 20, b) + c(-18, -108, 12, b));
+const cipres = (x, y, esc) => g(`translate(${x} ${y}) scale(${esc})`, r(-5, -16, 10, 16, '#7a5136') + p('M0-168C22-120 26-60 18-14Q0-4-18-14C-26-60-22-120 0-168z', '#2f6b4a') + p('M0-150C10-110 12-60 8-20Q-4-30-6-60C-8-100-4-130 0-150z', '#3b7f59'));
+export const arboles = (lado) => `<svg class="arboles ${lado}" viewBox="0 0 260 210" preserveAspectRatio="xMidYMax meet" aria-hidden="true">` + (lado === 'izquierda'
+  ? cipres(54, 210, 1.05) + copa(164, 210, 1.12, '#4c9a5e', '#63b374') + e(232, 206, 26, 14, '#3f8a52')
+  : g('translate(52 210)', l('M0 0V-128Q0-146 18-146', '#33415f', 6) + r(-9, -8, 18, 8, '#33415f', 2) + p('M8-146H40L34-134H14z', '#33415f') + `<circle class="farola" cx="24" cy="-130" r="9" fill="#fff3c4"/>` + `<path class="haz" d="M14-130L-46 0H94L34-130z" fill="#ffe9a0"/>`) + copa(146, 210, 1.2, '#58a35a', '#74ba70') + cipres(226, 210, 0.8)) + '</svg>';

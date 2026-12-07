@@ -1,0 +1,2263 @@
+[
+ {
+  "fecha": "2025-06-28T06:04:23.700Z",
+  "titulo": "Generación de formularios de Google con IA",
+  "url": "https://bilateria.org/app/utils_clas/formularios",
+  "descripcion": "Aplicación educativa que permite generar o extraer preguntas a partir de un texto, tema o nivel educativo, y crear cuestionarios automáticos en Google Forms. El profesorado puede configurar el número y tipo de preguntas, activar el modo cuestionario con puntuaciones y revisar o editar los resultados. Admite texto de contexto, varios idiomas y exportación directa a Forms mediante código, facilitando la creación rápida de evaluaciones personalizadas.",
+  "tipo": [
+   "Herramienta de creación",
+   "Asistente / Tutor con IA"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "formularios",
+   "google forms"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T08:13:58.292Z",
+  "titulo": "Navegador de repositorios GitHub",
+  "url": "https://jjdeharo.github.io/app/github_navega.html",
+  "descripcion": "Muestra las URL de la web, repositorios, etc, a partir de una URL de GitHub",
+  "tipo": [
+   "Visualización de datos / Mapa interactivo"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "GitHub",
+   "URL"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T09:19:46.519Z",
+  "titulo": "Calculadora de intervalos de confianza de una media",
+  "url": "https://bilateria.org/app/estadistica/calculadora_ic_mitjana_app.html",
+  "descripcion": "Explica y calcula los intervalos de confianza de una media",
+  "tipo": [
+   "Simulador / Laboratorio virtual",
+   "Tutorial / Guía paso a paso"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "intervalo de confianza",
+   "media aritmétrica"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T09:24:25.047Z",
+  "titulo": "Calculadora de intervalos de confianza de una proporción",
+  "url": "https://bilateria.org/app/estadistica/calculadora_ic_proporcio_app.html",
+  "descripcion": "Aplicación interactiva para calcular intervalos de confianza de una proporción, con explicaciones visuales, fórmulas en LaTeX y ejemplos generados automáticamente. Permite elegir nivel de confianza y cambiar entre catalán y castellano. Pensada para facilitar la comprensión estadística en el aula.",
+  "tipo": [
+   "Tutorial / Guía paso a paso"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "intervalo de confianza",
+   "proporción"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T09:29:07.398Z",
+  "titulo": "Simulador de órbitas planetarias",
+  "url": "https://bilateria.org/app/cn/simulador_orbitas_planetarias.html",
+  "descripcion": "Simulador visual del sistema solar que representa òrbitas el·líptiques i el moviment dels planetes en temps real. Permite ajustar la velocidad y seleccionar planetas individualmente. Multilingüe (CA/ES), interactivo y responsivo, ideal para trabajar astronomía de forma manipulativa en secundaria.",
+  "tipo": [
+   "Simulador / Laboratorio virtual"
+  ],
+  "areas": [
+   "Ciencia y Tecnología"
+  ],
+  "palabras_clave": [
+   "planetas",
+   "órbitas"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T09:33:51.165Z",
+  "titulo": "Leyes de Mendel",
+  "url": "https://bilateria.org/app/bio/leyes-mendel-app.html",
+  "descripcion": "Esta aplicación es un recurso interactivo para aprender y practicar las leyes de Mendel de forma visual y autocorregible. Presenta una introducción a los conceptos básicos de la genética mendeliana y desarrolla cada una de las tres leyes mediante ejemplos con esquemas, alelos, fenotipos y cuadros de Punnett, además de incluir ejercicios de respuesta múltiple que se generan automáticamente y ofrecen corrección inmediata con explicación de la solución. Su diseño adaptable permite usarla cómodamente en ordenador, tableta o móvil, lo que la hace adecuada tanto para el estudio autónomo como para el trabajo en clase.",
+  "tipo": [
+   "Simulador / Laboratorio virtual",
+   "Tutorial / Guía paso a paso"
+  ],
+  "areas": [
+   "Ciencia y Tecnología"
+  ],
+  "palabras_clave": [
+   "genética",
+   "leyes de Mendel"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T09:37:14.101Z",
+  "titulo": "Test de tipos metabólicos",
+  "url": "https://bilateria.org/app/bio/tipus_metabolics_app.html",
+  "descripcion": "Test interactivo para practicar los tipos metabólicos según su fuente de energía, carbono y reductora. Ofrece dos modos: identificar características a partir del tipo o identificar el tipo a partir de sus características. Bilingüe (CA/ES), con retroalimentación visual inmediata. Diseñado para reforzar contenidos de biología en bachillerato.",
+  "tipo": [
+   "Cuestionario / Test / Evaluación"
+  ],
+  "areas": [
+   "Ciencia y Tecnología"
+  ],
+  "palabras_clave": [
+   "tipos metabólicos",
+   "fuente de energía",
+   "fuente de carbono",
+   "fuente reductora",
+   "fotótrofos",
+   "quimiótrofos",
+   "autótrofos",
+   "heterótrofos."
+  ]
+ },
+ {
+  "fecha": "2025-06-28T09:41:35.365Z",
+  "titulo": "Clave dicotómica de los órdenes de insectos",
+  "url": "https://bilateria.org/docs/bilateria/clave-dicotomica-insectos.html",
+  "descripcion": "Clave dicotómica interactiva y bilingüe para identificar órdenes de insectos mediante observación guiada. Incluye imágenes, explicaciones y curiosidades. Ideal para aprender entomología de forma visual y lúdica.",
+  "tipo": [
+   "Juego / Gamificación",
+   "Tutorial / Guía paso a paso"
+  ],
+  "areas": [
+   "Ciencia y Tecnología"
+  ],
+  "palabras_clave": [
+   "clave dicotómica",
+   "insectos",
+   "identificación",
+   "biología",
+   "entomología",
+   "órdenes"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T09:45:09.530Z",
+  "titulo": "Generador de sonidos por edad",
+  "url": "https://jjdeharo.github.io/generador-sonidos-edad/",
+  "descripcion": "Aplicación interactiva que genera sonidos de distintas frecuencias para evaluar la audición según la edad. Incluye un test automático y un modo manual para explorar el rango auditivo. Requiere auriculares para mayor precisión.",
+  "tipo": [
+   "Simulador / Laboratorio virtual"
+  ],
+  "areas": [
+   "Ciencia y Tecnología"
+  ],
+  "palabras_clave": [
+   "audición",
+   "edad",
+   "frecuencia",
+   "test",
+   "sonido",
+   "oído"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T10:02:16.486Z",
+  "titulo": "Asistente de diseño experimental - Tutor IA",
+  "url": "https://bilateria.org/app/bio/ia_de",
+  "descripcion": "Este programa crea una página web que funciona como un tutor de inteligencia artificial. Está diseñado para enseñar el método científico a estudiantes de bachillerato. El tutor utiliza un documento externo como base de conocimiento para explicar conceptos, dar ejemplos, proponer ejercicios y responder a las preguntas del usuario en español o catalán.",
+  "tipo": [
+   "Simulador / Laboratorio virtual",
+   "Tutorial / Guía paso a paso",
+   "Asistente / Tutor con IA"
+  ],
+  "areas": [
+   "Ciencia y Tecnología"
+  ],
+  "palabras_clave": [
+   "método científico",
+   "diseño experimental",
+   "hipótesis",
+   "variables",
+   "observación",
+   "experimentación",
+   "investigación científica",
+   "análisis de resultados"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T10:17:09.341Z",
+  "titulo": "EdiMarkdown",
+  "url": "https://edimarkdown.github.io/",
+  "descripcion": "Editor de Markdown libre para llevar a un documento las respuestas de la IA, con sus fórmulas. Se escribe viendo la página tal como saldrá impresa y se exporta a Word, LibreOffice, EPUB, HTML, LaTeX y PDF, con fórmulas que se pueden seguir editando en Word, LibreOffice o Google Docs. Importa también PDF, con reconocimiento de texto para los escaneados. Dibuja los diagramas Mermaid del documento, que se pueden editar con Sirena sin escribir su código. Funciona en el navegador y como aplicación de escritorio para Linux, Windows y macOS.",
+  "tipo": [
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "Markdown",
+   "LaTeX",
+   "fórmulas",
+   "IA",
+   "exportación",
+   "DOCX",
+   "ODT",
+   "EPUB",
+   "PDF",
+   "Mermaid",
+   "diagramas"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T14:28:07.695Z",
+  "titulo": "Pomodoro App para Estudiar",
+  "url": "https://bilateria.org/app/estudio/pomodoro-app.html",
+  "descripcion": "Aplicación web simple que implementa la técnica Pomodoro para la gestión del tiempo de estudio. Ayuda a mejorar la concentración dividiendo las sesiones de trabajo en intervalos cortos con descansos programados, optimizando la productividad.",
+  "tipo": [
+   "Otro"
+  ],
+  "areas": [
+   "Desarrollo Personal y Social"
+  ],
+  "palabras_clave": [
+   "pomodoro",
+   "estudio",
+   "gestión del tiempo",
+   "productividad",
+   "concentración"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T14:34:37.274Z",
+  "titulo": "Tutor IA",
+  "url": "https://bilateria.org/app/estudio/tutor_ia_estudio/",
+  "descripcion": "Aplicación de tutoría basada en inteligencia artificial diseñada para mejorar la comprensión de diversas materias. Permite a los estudiantes cargar documentos de texto o pegar contenido directamente para recibir explicaciones y ayuda personalizada.",
+  "tipo": [
+   "Asistente / Tutor con IA"
+  ],
+  "areas": [
+   "Ciencia y Tecnología",
+   "Pensamiento Lógico-Matemático",
+   "Lenguaje y Comunicación",
+   "Ciencias Sociales y Cívicas",
+   "Artes y Humanidades",
+   "Desarrollo Personal y Social"
+  ],
+  "palabras_clave": [
+   "Tutor IA",
+   "inteligencia artificial",
+   "estudio",
+   "comprensión",
+   "explicación"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T14:45:46.086Z",
+  "titulo": "Asistente de Estudio Inteligente",
+  "url": "https://bilateria.org/aeim",
+  "descripcion": "Este asistente ayuda al alumnado a estudiar y repasar transformando apuntes y documentos en experiencias de aprendizaje interactivas. Permite obtener preguntas personalizadas, resúmenes, mapas conceptuales y flashcards. También incluye un chat con IA para resolver dudas y un informe de progreso del estudio.",
+  "tipo": [
+   "Asistente / Tutor con IA",
+   "Herramienta de creación",
+   "Cuestionario / Test / Evaluación"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "estudio",
+   "repaso",
+   "inteligencia artificial",
+   "apuntes",
+   "aprendizaje interactivo"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T14:47:43.794Z",
+  "titulo": "Tutor Socrático IA",
+  "url": "https://bilateria.org/app/estudio/socrates",
+  "descripcion": "Aplicación de tutoría con inteligencia artificial que facilita la comprensión lectora. Emplea un método socrático, adaptando las preguntas al estudiante en función de sus respuestas previas sobre un texto. Finaliza la sesión con un breve informe de rendimiento.",
+  "tipo": [
+   "Asistente / Tutor con IA"
+  ],
+  "areas": [
+   "Ciencia y Tecnología",
+   "Pensamiento Lógico-Matemático",
+   "Lenguaje y Comunicación",
+   "Ciencias Sociales y Cívicas",
+   "Artes y Humanidades",
+   "Desarrollo Personal y Social"
+  ],
+  "palabras_clave": [
+   "tutor IA",
+   "comprensión lectora",
+   "socrático",
+   "evaluación adaptativa"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T14:49:18.334Z",
+  "titulo": "Study Timer App",
+  "url": "https://bilateria.org/app/estudio/study-timer-app.html",
+  "descripcion": "Esta aplicación online utiliza la técnica Pomodoro para ayudarte a gestionar tu tiempo de estudio y mejorar la concentración. Configura intervalos personalizables de trabajo y descanso para optimizar tus sesiones de aprendizaje.",
+  "tipo": [
+   "Otro"
+  ],
+  "areas": [
+   "Desarrollo Personal y Social"
+  ],
+  "palabras_clave": [
+   "estudio",
+   "pomodoro",
+   "temporizador",
+   "productividad",
+   "concentración"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T14:51:00.180Z",
+  "titulo": "Juego de Ajedrez Interactivo Online",
+  "url": "https://jjdeharo.github.io/ajedrez/",
+  "descripcion": "Juega partidas de ajedrez online directamente en tu navegador. Este recurso interactivo te permite practicar y mejorar tus habilidades estratégicas y pensamiento lógico. Para jugar entre dos jugadores.",
+  "tipo": [
+   "Juego / Gamificación"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "ajedrez",
+   "juego",
+   "estrategia",
+   "lógica",
+   "online"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T14:52:19.078Z",
+  "titulo": "Mecanografía App",
+  "url": "https://bilateria.org/app/mecanografia/mecanografia-app.html",
+  "descripcion": "Mecanografía App es una herramienta interactiva diseñada para enseñar y mejorar las habilidades de mecanografía. Ofrece lecciones estructuradas, ejercicios prácticos y tests para aprender la disposición del teclado y desarrollar la escritura a ciegas. Es un recurso ideal para el autoaprendizaje y la práctica continua.",
+  "tipo": [
+   "Juego / Gamificación",
+   "Tutorial / Guía paso a paso"
+  ],
+  "areas": [
+   "Ciencia y Tecnología",
+   "Lenguaje y Comunicación"
+  ],
+  "palabras_clave": [
+   "mecanografía",
+   "escritura a ciegas",
+   "teclado",
+   "typing",
+   "aprender a escribir"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T14:54:48.534Z",
+  "titulo": "Ruleta Interactiva de Preguntas con IA",
+  "url": "https://bilateria.org/apps/juegos/ruleta/",
+  "descripcion": "Aplicación interactiva para crear juegos de preguntas y respuestas personalizables por tema y nivel. Utiliza IA para generar y validar preguntas, diseñada para jugar en equipos en el aula.",
+  "tipo": [
+   "Juego / Gamificación",
+   "Cuestionario / Test / Evaluación",
+   "Asistente / Tutor con IA"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "Juego educativo",
+   "Preguntas IA",
+   "Gamificación",
+   "Aula interactiva"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T15:11:59.549Z",
+  "titulo": "Práctica Interactiva de Derivada Compuesta (Regla de la Cadena)",
+  "url": "https://bilateria.org/app/mat/deriva_composta.html",
+  "descripcion": "Aplicación web interactiva para practicar la regla de la cadena en el cálculo de derivadas de funciones compuestas. Presenta ejercicios variados y guía al usuario paso a paso en la aplicación de la fórmula, verificando los resultados intermedios y finales.",
+  "tipo": [
+   "Simulador / Laboratorio virtual"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "derivada",
+   "regla de la cadena",
+   "función compuesta",
+   "cálculo",
+   "matemáticas"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T15:13:45.139Z",
+  "titulo": "Practica Derivadas Simples: Calculadora Interactiva",
+  "url": "https://bilateria.org/app/mat/deriva_simple.html",
+  "descripcion": "Aplicación interactiva para practicar el cálculo de derivadas simples de funciones polinómicas. Permite introducir la función, calcular la derivada paso a paso y verificar el resultado, proporcionando retroalimentación inmediata.",
+  "tipo": [
+   "Simulador / Laboratorio virtual",
+   "Juego / Gamificación"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "derivadas",
+   "cálculo",
+   "matemáticas",
+   "ejercicio",
+   "interactivo"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T15:14:36.204Z",
+  "titulo": "Derivadas de Funciones: Producto y Cociente",
+  "url": "https://bilateria.org/app/mat/deriva_mult_div.html",
+  "descripcion": "Aplicación interactiva para practicar el cálculo de derivadas de funciones, centrándose en las reglas del producto y del cociente. Guía al usuario paso a paso, proporcionando feedback inmediato en cada etapa del proceso.",
+  "tipo": [
+   "Cuestionario / Test / Evaluación",
+   "Tutorial / Guía paso a paso"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "Derivadas",
+   "Cálculo",
+   "Matemáticas",
+   "Regla del producto",
+   "Regla del cociente"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T15:16:42.479Z",
+  "titulo": "Practicador de Derivadas",
+  "url": "https://bilateria.org/app/mat/derivades-app.html",
+  "descripcion": "Aplicación interactiva para practicar el cálculo de derivadas de funciones matemáticas. Ofrece ejercicios variados con retroalimentación instantánea para reforzar el aprendizaje y la habilidad en derivación.",
+  "tipo": [
+   "Simulador / Laboratorio virtual",
+   "Cuestionario / Test / Evaluación"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "derivadas",
+   "cálculo",
+   "funciones",
+   "matemáticas",
+   "práctica"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T15:19:21.611Z",
+  "titulo": "Calculadora y Visualizador de Tasa de Variación Media",
+  "url": "https://bilateria.org/app/mat/tvm-app.html",
+  "descripcion": "Esta aplicación interactiva calcula y visualiza la tasa de variación media (TVM) de una función definida por el usuario en un intervalo [a,b]. Muestra la fórmula, los cálculos paso a paso y una gráfica que representa la función y la recta secante cuya pendiente es la TVM.",
+  "tipo": [
+   "Simulador / Laboratorio virtual",
+   "Visualización de datos / Mapa interactivo"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "Tasa de variación media",
+   "función",
+   "cálculo",
+   "gráfica"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T15:21:12.418Z",
+  "titulo": "Edicuatex - Editor de ejercicios matemáticos",
+  "url": "https://edicuatex.github.io/",
+  "descripcion": "EdiCuaTeX es un editor web diseñado para crear ecuaciones con expresiones matemáticas utilizando LaTeX.",
+  "tipo": [
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Ciencia y Tecnología",
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "Editor",
+   "LaTeX",
+   "ecuaciones",
+   "fórmulas",
+   "Matemáticas"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T15:22:22.333Z",
+  "titulo": "Simulador de la Convergencia de la Media",
+  "url": "https://bilateria.org/app/estadistica/convergencia-media.html",
+  "descripcion": "Explora visualmente la Ley de los Grandes Números. Genera muestras aleatorias y observa cómo la media muestral converge hacia la media poblacional a medida que aumenta el tamaño de la muestra.",
+  "tipo": [
+   "Simulador / Laboratorio virtual"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "estadística",
+   "convergencia",
+   "media",
+   "ley de los grandes números",
+   "simulación"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T15:23:15.575Z",
+  "titulo": "Visualizador Interactivo de Asíntotas de Funciones",
+  "url": "https://bilateria.org/app/mat/funciones/asintotas/asintotas-app.html",
+  "descripcion": "Esta aplicación interactiva permite a los usuarios introducir la expresión de una función matemática y visualizar su gráfica junto con sus asíntotas (verticales, horizontales y oblicuas). Facilita la comprensión del concepto de asíntota y su relación con el comportamiento gráfico de la función.",
+  "tipo": [
+   "Simulador / Laboratorio virtual"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "asíntotas",
+   "funciones",
+   "gráficas",
+   "análisis matemático",
+   "visualización"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T15:24:08.814Z",
+  "titulo": "Ejercicios Interactivos de Dominio de Funciones Logarítmicas",
+  "url": "https://bilateria.org/app/mat/funciones/domini_funcions_logaritmiques.html",
+  "descripcion": "Esta aplicación ofrece ejercicios interactivos para practicar el cálculo del dominio de funciones logarítmicas. Los usuarios introducen sus respuestas y reciben retroalimentación inmediata, facilitando la comprensión y aplicación de las reglas matemáticas.",
+  "tipo": [
+   "Cuestionario / Test / Evaluación"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "Dominio",
+   "Funciones logarítmicas",
+   "Matemáticas",
+   "Bachillerato",
+   "Ejercicios"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T15:24:54.626Z",
+  "titulo": "Calculador de Dominio de Funciones Racionales",
+  "url": "https://bilateria.org/app/mat/funciones/domni_racionals_app.html",
+  "descripcion": "Aplicación interactiva para calcular el dominio de funciones racionales. Permite introducir una función y obtener su dominio de manera rápida y eficiente.",
+  "tipo": [
+   "Cuestionario / Test / Evaluación"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "dominio",
+   "funciones racionales",
+   "matemáticas",
+   "álgebra",
+   "cálculo"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T15:25:42.938Z",
+  "titulo": "Práctica Interactiva: Monotonía de Funciones Exponenciales",
+  "url": "https://bilateria.org/app/mat/funciones/monotonia/practica_monotonia_exponencials_app.html",
+  "descripcion": "Esta aplicación ofrece ejercicios interactivos para practicar la determinación de la monotonía (creciente o decreciente) de funciones exponenciales. Los usuarios analizan ejemplos gráficos o algebraicos para identificar el comportamiento de la función, reforzando su comprensión del concepto.",
+  "tipo": [
+   "Cuestionario / Test / Evaluación"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "monotonía",
+   "funciones exponenciales",
+   "matemáticas",
+   "bachillerato",
+   "ejercicios"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T15:26:52.352Z",
+  "titulo": "Práctica de Monotonía en Funciones Logarítmicas",
+  "url": "https://bilateria.org/app/mat/funciones/monotonia/practica_monotonia_logaritmiques.html",
+  "descripcion": "Aplicación interactiva para practicar la identificación de la monotonía (intervalos de crecimiento y decrecimiento) de funciones logarítmicas. Permite a los estudiantes analizar gráficos y comprobar su comprensión sobre este concepto fundamental del cálculo.",
+  "tipo": [
+   "Cuestionario / Test / Evaluación"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "Monotonía",
+   "Funciones logarítmicas",
+   "Análisis gráfico",
+   "Cálculo",
+   "Matemáticas"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T15:27:29.316Z",
+  "titulo": "Practica la Monotonía de Funciones Polinómicas",
+  "url": "https://bilateria.org/app/mat/funciones/monotonia/practica_monotonia_polinomis_app.html",
+  "descripcion": "Herramienta interactiva diseñada para que los estudiantes practiquen la determinación de los intervalos donde una función polinómica es creciente o decreciente. Proporciona ejercicios variados y feedback inmediato para reforzar el aprendizaje del concepto de monotonía.",
+  "tipo": [
+   "Cuestionario / Test / Evaluación"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "monotonía",
+   "funciones",
+   "polinomios",
+   "práctica",
+   "matemáticas"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T15:39:53.720Z",
+  "titulo": "Práctica de Monotonía de Funciones Racionales",
+  "url": "https://bilateria.org/app/mat/funciones/monotonia/practica_monotonia_racionals_app.html",
+  "descripcion": "Aplicación interactiva para practicar la determinación de los intervalos de monotonía (crecimiento y decrecimiento) de funciones racionales. Presenta ejercicios prácticos donde el usuario introduce los intervalos y recibe retroalimentación inmediata.",
+  "tipo": [
+   "Cuestionario / Test / Evaluación"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "monotonía",
+   "funciones racionales",
+   "crecimiento",
+   "decrecimiento",
+   "práctica"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T15:41:06.932Z",
+  "titulo": "Signo de Funciones Exponenciales - Simulador Interactivo",
+  "url": "https://bilateria.org/app/mat/funciones/signos/signes_funcions_exponencials_app.html",
+  "descripcion": "Explora interactivamente el signo de las funciones exponenciales variando los parámetros base y exponente. Visualiza cómo cambian los valores de la función y su signo al modificar la expresión, facilitando la comprensión de su comportamiento.",
+  "tipo": [
+   "Cuestionario / Test / Evaluación"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "funciones exponenciales",
+   "signo funciones",
+   "base",
+   "exponente",
+   "matemáticas"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T15:41:47.184Z",
+  "titulo": "Visualizador Interactivo del Signo de Funciones Logarítmicas",
+  "url": "https://bilateria.org/app/mat/funciones/signos/signes_funcions_logaritmiques.html",
+  "descripcion": "Esta aplicación interactiva permite explorar visualmente cómo el signo de una función logarítmica cambia según su base y argumento. Los usuarios pueden ajustar parámetros y observar el impacto directo en la gráfica y los intervalos donde la función es positiva o negativa.",
+  "tipo": [
+   "Cuestionario / Test / Evaluación"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "logaritmos",
+   "funciones",
+   "signo",
+   "visualización",
+   "matemáticas"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T15:42:40.731Z",
+  "titulo": "Explorador Interactivo de Signos de Polinomios",
+  "url": "https://bilateria.org/app/mat/funciones/signos/signes_polinomis_app.html",
+  "descripcion": "Esta aplicación interactiva permite explorar cómo cambia el signo de un polinomio en diferentes intervalos. Visualiza las raíces del polinomio y observa cómo estas dividen la recta numérica, determinando los signos en cada sección.",
+  "tipo": [
+   "Cuestionario / Test / Evaluación"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "polinomios",
+   "signos",
+   "raíces",
+   "intervalos",
+   "matemáticas"
+  ]
+ },
+ {
+  "fecha": "2025-06-28T15:43:53.083Z",
+  "titulo": "Análisis del Signo de Funciones Racionales",
+  "url": "https://bilateria.org/app/mat/funciones/signos/signes_funcions_racionals_app.html",
+  "descripcion": "Esta aplicación interactiva permite analizar el signo de funciones racionales. Los usuarios pueden introducir una función y visualizar gráficamente los intervalos donde es positiva, negativa o cero. Es una herramienta útil para comprender las desigualdades y el comportamiento de este tipo de funciones.",
+  "tipo": [
+   "Cuestionario / Test / Evaluación"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "funciones racionales",
+   "signo",
+   "desigualdades",
+   "análisis matemático",
+   "bachillerato"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T03:26:36.597Z",
+  "titulo": "Tutor IA: Teorema de Bayes",
+  "url": "https://bilateria.org/app/probabilidad/bayes",
+  "descripcion": "Este tutor interactivo con IA guía en el aprendizaje del Teorema de Bayes. Ofrece explicaciones, ejemplos y problemas con soluciones paso a paso, ideal para estudiantes y profesores que buscan un recurso dinámico.",
+  "tipo": [
+   "Asistente / Tutor con IA",
+   "Tutorial / Guía paso a paso"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático",
+   "Ciencia y Tecnología"
+  ],
+  "palabras_clave": [
+   "Teorema de Bayes",
+   "probabilidad",
+   "estadística",
+   "tutor IA",
+   "aprendizaje"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T03:29:20.073Z",
+  "titulo": "Simulador Interactivo de Distribución Binomial",
+  "url": "https://bilateria.org/app/probabilidad/distribucio_binomial_app.html",
+  "descripcion": "Explora la distribución de probabilidad binomial de forma interactiva. Modifica los parámetros 'n' (número de ensayos) y 'p' (probabilidad de éxito) para visualizar la función de probabilidad y calcular probabilidades acumuladas.",
+  "tipo": [
+   "Simulador / Laboratorio virtual",
+   "Visualización de datos / Mapa interactivo"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "distribución binomial",
+   "probabilidad",
+   "estadística",
+   "simulación",
+   "parámetros"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T03:30:50.543Z",
+  "titulo": "Simulador de Distribución Normal",
+  "url": "https://bilateria.org/app/probabilidad/distribucion-normal.html",
+  "descripcion": "Esta aplicación interactiva permite explorar la distribución normal (campana de Gauss). Los usuarios pueden ajustar la media y la desviación estándar, calcular probabilidades para rangos específicos y visualizar el área bajo la curva correspondiente.",
+  "tipo": [
+   "Simulador / Laboratorio virtual",
+   "Visualización de datos / Mapa interactivo"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "distribución normal",
+   "probabilidad",
+   "estadística",
+   "campana de Gauss",
+   "simulador"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T03:32:51.308Z",
+  "titulo": "Explorador Interactivo del Teorema de Bayes",
+  "url": "https://bilateria.org/app/probabilidad/bayes_app.html",
+  "descripcion": "Esta aplicación interactiva permite explorar y visualizar el Teorema de Bayes. Los usuarios pueden modificar parámetros como prevalencia, sensibilidad y especificidad en diversos escenarios para comprender cómo se actualizan las probabilidades ante nueva evidencia, facilitando la comprensión de la inferencia bayesiana.",
+  "tipo": [
+   "Simulador / Laboratorio virtual",
+   "Visualización de datos / Mapa interactivo"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático",
+   "Ciencia y Tecnología"
+  ],
+  "palabras_clave": [
+   "Teorema de Bayes",
+   "Probabilidad",
+   "Estadística",
+   "Inferencia Bayesiana"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T03:34:25.632Z",
+  "titulo": "Simulador de Probabilidad Total",
+  "url": "https://bilateria.org/app/probabilidad/probabilidad_total_app.html",
+  "descripcion": "Explora el Teorema de la Probabilidad Total mediante un simulador interactivo. Visualiza diagramas de árbol y calcula probabilidades condicionales y totales cambiando los valores de entrada. Ideal para comprender el funcionamiento de este teorema fundamental.",
+  "tipo": [
+   "Simulador / Laboratorio virtual"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "Probabilidad",
+   "Teorema Probabilidad Total",
+   "Diagrama Árbol",
+   "Probabilidad Condicional",
+   "Estadística"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T03:39:03.955Z",
+  "titulo": "Resolución Interactiva de Sistemas de Ecuaciones Lineales",
+  "url": "https://bilateria.org/app/mat/sistemes-equacions-final.html",
+  "descripcion": "Aplicación interactiva para aprender a resolver sistemas de dos ecuaciones lineales con dos incógnitas. Explora los métodos gráfico y de sustitución, visualizando cada paso y practicando la resolución.",
+  "tipo": [
+   "Simulador / Laboratorio virtual",
+   "Tutorial / Guía paso a paso"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "Sistemas de ecuaciones",
+   "Ecuaciones lineales",
+   "Álgebra",
+   "Matemáticas",
+   "Resolución gráfica"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T03:40:58.745Z",
+  "titulo": "Resolución de Sistemas de Ecuaciones",
+  "url": "https://bilateria.org/app/mat/sistemes_app.html",
+  "descripcion": "Aplicación interactiva para resolver sistemas de ecuaciones lineales de 2x2 y 3x3. Permite introducir coeficientes manualmente o generar sistemas aleatorios (determinados, indeterminados o incompatibles), mostrando el análisis basado en rangos y la solución.",
+  "tipo": [
+   "Simulador / Laboratorio virtual"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "sistemas de ecuaciones",
+   "álgebra lineal",
+   "matemáticas",
+   "resolución",
+   "matrices"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T03:53:38.942Z",
+  "titulo": "KeyTrainer - Práctica de mecanografía",
+  "url": "https://bilateria.org/app/mecanografia/keytrainer.html",
+  "descripcion": "KeyTrainer es una aplicación web para practicar y mejorar las habilidades de mecanografía. Permite al usuario escribir texto generado aleatoriamente con diferentes niveles de complejidad o cargar su propio archivo de texto, y proporciona métricas en tiempo real como palabras por minuto, precisión, errores y tiempo transcurrido.",
+  "tipo": [
+   "Simulador / Laboratorio virtual",
+   "Otro"
+  ],
+  "areas": [
+   "Lenguaje y Comunicación",
+   "Ciencia y Tecnología"
+  ],
+  "palabras_clave": [
+   "mecanografía",
+   "typing",
+   "velocidad",
+   "precisión",
+   "práctica"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T04:06:32.097Z",
+  "titulo": "Calendario ODS",
+  "url": "https://jjdeharo.github.io/calendario-ods/",
+  "descripcion": "Calendario escolar interactivo que presenta efemérides y días internacionales vinculados a los Objetivos de Desarrollo Sostenible (ODS). Permite filtrar eventos por ODS, consultar ideas de actividades para el aula, marcar favoritos y generar con un chatbot una actividad didáctica sobre cada fecha.",
+  "tipo": [
+   "Colección / Repositorio / Biblioteca",
+   "Otro"
+  ],
+  "areas": [
+   "Ciencias Sociales y Cívicas",
+   "Desarrollo Personal y Social",
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "ODS",
+   "calendario escolar",
+   "efemérides",
+   "días internacionales"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T04:15:02.733Z",
+  "titulo": "Comparador interactivo de chatbots gratuitos",
+  "url": "https://bilateria.org/docs/bilateria/comparacion_chatbots.html",
+  "descripcion": "Herramienta interactiva que permite comparar y seleccionar chatbots gratuitos. Los usuarios asignan importancia a diversas características (generación de imágenes, carga de documentos, etc.) para obtener una clasificación personalizada según sus preferencias.",
+  "tipo": [
+   "Otro"
+  ],
+  "areas": [
+   "Ciencia y Tecnología",
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "chatbots",
+   "inteligencia artificial",
+   "comparativa",
+   "herramientas",
+   "selección"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T04:33:50.016Z",
+  "titulo": "Multiprompt",
+  "url": "https://jjdeharo.github.io/multiprompt/",
+  "descripcion": "Herramienta web que permite enviar un mismo prompt de texto a múltiples chatbots de inteligencia artificial simultáneamente. Facilita la comparación de respuestas o el uso concurrente de diferentes modelos de IA abriendo sus interfaces en pestañas separadas.",
+  "tipo": [
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Ciencia y Tecnología",
+   "Lenguaje y Comunicación",
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "IA",
+   "chatbots",
+   "prompts",
+   "herramienta",
+   "inteligencia artificial"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T04:38:30.013Z",
+  "titulo": "Editor JSON Web Interactivo",
+  "url": "https://bilateria.org/app/utils_infor/json-editor.html",
+  "descripcion": "Aplicación web interactiva para visualizar, editar y validar archivos JSON de forma jerárquica. Permite modificar valores, añadir o eliminar propiedades/elementos, buscar contenido y guardar los datos en formato JSON o Markdown. Ideal para trabajar con estructuras de datos.",
+  "tipo": [
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Ciencia y Tecnología"
+  ],
+  "palabras_clave": [
+   "JSON",
+   "Editor",
+   "Datos Estructurados",
+   "Web",
+   "Herramienta"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T04:39:59.742Z",
+  "titulo": "Generador de enlaces de Google Drive",
+  "url": "https://jjdeharo.github.io/labia/utils_inf/generador_enlaces_google.html",
+  "descripcion": "Herramienta que permite generar enlaces directos de descarga o acceso a datos para documentos de Google Drive (Docs, Sheets, Slides, Drawings). Simplemente pega la URL del documento público y selecciona el formato deseado para obtener el enlace directo.",
+  "tipo": [
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Ciencia y Tecnología",
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "Google Drive",
+   "enlaces directos",
+   "descarga",
+   "datos",
+   "documentos"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T04:41:28.992Z",
+  "titulo": "Selector de Colores",
+  "url": "https://bilateria.org/app/utils_infor/color-selector.html",
+  "descripcion": "Herramienta interactiva que permite seleccionar un color mediante un selector gráfico o sliders RGB y visualizar sus valores equivalentes en formato Hexadecimal, RGB, RGBA y HSL. Incluye funcionalidad para copiar los valores al portapapeles y soporte para múltiples idiomas (ES, CA).",
+  "tipo": [
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Artes y Humanidades",
+   "Ciencia y Tecnología"
+  ],
+  "palabras_clave": [
+   "selector colores",
+   "RGB",
+   "Hex",
+   "HSL",
+   "diseño web",
+   "herramienta"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T04:44:42.083Z",
+  "titulo": "Contador Regresivo TempoCero",
+  "url": "https://bilateria.org/app/utils_clas/contador-regresivo.html",
+  "descripcion": "Herramienta web sencilla para gestionar el tiempo mediante una cuenta regresiva. Permite configurar el tiempo, usar presets, pausar, reanudar y añadir tiempo. Ideal para actividades con límite de tiempo en el aula o estudio personal.",
+  "tipo": [
+   "Juego / Gamificación",
+   "Otro"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "contador regresivo",
+   "temporizador",
+   "gestión tiempo",
+   "aula",
+   "productividad"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T04:47:47.193Z",
+  "titulo": "Generador aleatorio de grupos (GAG)",
+  "url": "https://bilateria.org/app/utils_clas/generador_aleatorio_grupos.html",
+  "descripcion": "Herramienta web para crear grupos aleatorios a partir de una lista de nombres. Permite definir el tamaño de los grupos y decidir qué hacer con los alumnos restantes, facilitando la organización de actividades en el aula de forma rápida y sencilla.",
+  "tipo": [
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "generador de grupos",
+   "trabajo en grupo",
+   "aleatorio",
+   "gestión de aula",
+   "dinámicas de aula"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T04:49:28.155Z",
+  "titulo": "GeCo - Generador de Equipos Cooperativos",
+  "url": "https://bilateria.org/app/utils_clas/geco/",
+  "descripcion": "Aplicación web para generar equipos de trabajo cooperativo para estudiantes. Permite introducir alumnos por tipologías, definir el número de miembros por equipo y elegir entre diferentes estrategias de agrupación (heterogénea, homogénea, temporal), gestionando automáticamente los alumnos sobrantes.",
+  "tipo": [
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "Equipos cooperativos",
+   "Generador de grupos",
+   "Organización aula",
+   "Trabajo colaborativo",
+   "Diferenciación"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T04:51:17.462Z",
+  "titulo": "Lanzador de dados",
+  "url": "https://bilateria.org/app/utils_clas/dados-juego.html",
+  "descripcion": "Esta aplicación web simula el lanzamiento de uno o dos dados de seis caras, mostrando el resultado numérico. Es una herramienta útil para generar números aleatorios o apoyar actividades de juego y probabilidad en el aula.",
+  "tipo": [
+   "Simulador / Laboratorio virtual",
+   "Juego / Gamificación"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "dados",
+   "simulación",
+   "probabilidad",
+   "juego",
+   "azar"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T04:54:22.064Z",
+  "titulo": "Generador de Parejas Aleatorias",
+  "url": "https://bilateria.org/app/utils_clas/Parejas%20Aleatorias",
+  "descripcion": "Herramienta simple para crear parejas aleatorias entre dos listas de elementos introducidos por el usuario. Permite emparejar nombres, conceptos o cualquier conjunto de ítems y muestra los elementos que quedan sin pareja.",
+  "tipo": [
+   "Juego / Gamificación",
+   "Otro"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "parejas aleatorias",
+   "emparejamiento",
+   "grupos",
+   "sorteo",
+   "herramienta"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T04:56:38.838Z",
+  "titulo": "Simulación de Presión Osmótica",
+  "url": "https://bilateria.org/app/bio/osmosis-simulation.html",
+  "descripcion": "Simulación interactiva que permite explorar el fenómeno de la presión osmótica. Permite ajustar la concentración de soluto y disolvente, el tamaño de los poros de la membrana y la temperatura para observar el movimiento de partículas, el flujo de disolvente y calcular la presión osmótica resultante.",
+  "tipo": [
+   "Simulador / Laboratorio virtual"
+  ],
+  "areas": [
+   "Ciencia y Tecnología"
+  ],
+  "palabras_clave": [
+   "Osmosis",
+   "Presión osmótica",
+   "Simulación",
+   "Membrana semipermeable",
+   "Disoluciones"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T04:58:43.289Z",
+  "titulo": "Rúbrica interactiva",
+  "url": "https://bilateria.org/app/utils_clas/rubrica-interactiva.html",
+  "descripcion": "Aplicación web interactiva para crear, configurar, previsualizar y utilizar rúbricas de evaluación personalizadas. Permite definir criterios, niveles de desempeño con puntuaciones, añadir descripciones detalladas en una matriz, evaluar alumnos individualmente guardando su calificación y comentarios, y generar informes imprimibles de la rúbrica o las evaluaciones de los alumnos.",
+  "tipo": [
+   "Cuestionario / Test / Evaluación",
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "rúbrica",
+   "evaluación",
+   "calificación",
+   "docencia",
+   "personalizable"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T05:00:10.678Z",
+  "titulo": "Selector aleatorio de nombres",
+  "url": "https://bilateria.org/app/utils_clas/selector_aleatorio_nombres.html",
+  "descripcion": "Herramienta web interactiva que permite introducir una lista de nombres y seleccionar uno de ellos al azar mediante una animación visual y sonora. Es útil para realizar sorteos, seleccionar participantes o dinamizar actividades en grupo.",
+  "tipo": [
+   "Juego / Gamificación",
+   "Otro"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "selector",
+   "aleatorio",
+   "nombres",
+   "sorteo",
+   "lista",
+   "herramienta docente"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T05:01:53.915Z",
+  "titulo": "Generador de códigos QR online",
+  "url": "https://bilateria.org/app/utils_clas/qr.html",
+  "descripcion": "Aplicación web simple para generar códigos QR a partir de diversos tipos de datos, como URLs, texto libre, información de contacto, correos electrónicos, números de teléfono, mensajes SMS, eventos, credenciales de Wi-Fi y ubicaciones geográficas. Permite descargar el código QR generado como una imagen.",
+  "tipo": [
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "generador QR",
+   "códigos QR",
+   "crear QR",
+   "herramienta online",
+   "utilidad educativa"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T05:03:10.824Z",
+  "titulo": "Calculadora de Entropía, Redundancia y Densidad del Léxico",
+  "url": "https://jjdeharo.github.io/utilidades/entropia/",
+  "descripcion": "Esta herramienta web analiza la riqueza y complejidad léxica de textos, calculando métricas como la entropía, redundancia y densidad del léxico. Ayuda a los educadores a adaptar materiales escritos para apoyar el Diseño Universal para el Aprendizaje (DUA), permitiendo subir archivos de texto o pegar directamente el contenido.",
+  "tipo": [
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Lenguaje y Comunicación",
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "análisis léxico",
+   "DUA",
+   "entropía",
+   "redundancia",
+   "densidad léxica"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T05:04:27.962Z",
+  "titulo": "Analizador de Legibilidad de Textos",
+  "url": "https://jjdeharo.github.io/utilidades/legibilidad/",
+  "descripcion": "Herramienta online que analiza la legibilidad de textos en varios idiomas (castellano, catalán, gallego, inglés) utilizando fórmulas específicas. Permite determinar si un texto es adecuado para diferentes niveles educativos (Primaria, Secundaria, Bachillerato, Adultos) basándose en principios del Diseño Universal para el Aprendizaje (DUA), calculando puntuaciones e interpretaciones.",
+  "tipo": [
+   "Otro"
+  ],
+  "areas": [
+   "Lenguaje y Comunicación",
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "legibilidad",
+   "texto",
+   "DUA",
+   "análisis",
+   "enseñanza"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T05:05:39.426Z",
+  "titulo": "Contador de caracteres, palabras y bytes",
+  "url": "https://bilateria.org/app/utils_text/contador_palabras.html",
+  "descripcion": "Herramienta en línea sencilla que permite contar caracteres, palabras, párrafos y bytes en un texto dado. También calcula el tiempo estimado de lectura y la longitud media de las palabras. Útil para estudiantes, escritores o cualquier persona que necesite analizar la longitud y estructura de un texto.",
+  "tipo": [
+   "Otro"
+  ],
+  "areas": [
+   "Lenguaje y Comunicación",
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "contador de texto",
+   "contar palabras",
+   "contar caracteres",
+   "longitud texto",
+   "análisis de texto",
+   "herramienta de escritura"
+  ]
+ },
+ {
+  "fecha": "2025-06-29T05:06:43.383Z",
+  "titulo": "Generador de Nubes de Palabras",
+  "url": "https://bilateria.org/app/utils_text/nube-palabras.html",
+  "descripcion": "Herramienta web que permite generar nubes de palabras interactivas a partir de texto proporcionado por el usuario (pegado o cargado desde un archivo TXT). Ayuda a visualizar la frecuencia de los términos en un texto, excluyendo palabras comunes y personalizando la apariencia de la nube.",
+  "tipo": [
+   "Herramienta de creación",
+   "Visualización de datos / Mapa interactivo"
+  ],
+  "areas": [
+   "Lenguaje y Comunicación",
+   "Ciencia y Tecnología",
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "nube de palabras",
+   "visualización de texto",
+   "frecuencia de palabras",
+   "análisis de contenido",
+   "herramienta educativa"
+  ]
+ },
+ {
+  "fecha": "2025-06-30T07:13:47.201Z",
+  "titulo": "Rueda de palabras IA",
+  "url": "https://bilateria.org/app/juegos/rueda",
+  "descripcion": "Juego educativo online estilo \"Rueda de palabras\" que genera preguntas y respuestas para un tema, nivel y dificultad especificados por el usuario, utilizando inteligencia artificial. Permite practicar vocabulario y conceptos de diversas áreas de conocimiento.",
+  "tipo": [
+   "Juego / Gamificación",
+   "Cuestionario / Test / Evaluación",
+   "Asistente / Tutor con IA"
+  ],
+  "areas": [
+   "Ciencia y Tecnología",
+   "Pensamiento Lógico-Matemático",
+   "Lenguaje y Comunicación",
+   "Ciencias Sociales y Cívicas",
+   "Artes y Humanidades"
+  ],
+  "palabras_clave": [
+   "Rueda de palabras",
+   "Juego educativo",
+   "IA generativa",
+   "Pasapalabra",
+   "Cuestionario"
+  ]
+ },
+ {
+  "fecha": "2025-06-30T07:58:32.812Z",
+  "titulo": "El gran reto (versión integral con IA)",
+  "url": "https://bilateria.org/app/juegos/reto/",
+  "descripcion": "Aplicación educativa tipo juego de preguntas y respuestas (\"El gran reto\") que permite generar cuestionarios personalizados sobre cualquier tema o nivel educativo, o a partir de documentos cargados por el usuario (TXT, MD, DOCX, PDF), utilizando inteligencia artificial (Gemini).",
+  "tipo": [
+   "Juego / Gamificación",
+   "Cuestionario / Test / Evaluación",
+   "Herramienta de creación",
+   "Asistente / Tutor con IA"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "Quiz",
+   "Juego educativo",
+   "Generador de preguntas",
+   "Inteligencia Artificial",
+   "Evaluación"
+  ]
+ },
+ {
+  "fecha": "2025-06-30T08:12:49.796Z",
+  "titulo": "El gran reto",
+  "url": "https://jjdeharo.github.io/millonario/",
+  "descripcion": "Aplicación web que simula un concurso de preguntas y respuestas. Permite cargar conjuntos de preguntas desde un archivo JSON externo, adaptándose a diversos temas y niveles educativos. Incluye comodines (50:50, llamada, público) y una escala de premios para gamificar el aprendizaje y la evaluación de conocimientos.",
+  "tipo": [
+   "Juego / Gamificación",
+   "Cuestionario / Test / Evaluación"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización",
+   "Ciencia y Tecnología",
+   "Pensamiento Lógico-Matemático",
+   "Lenguaje y Comunicación",
+   "Ciencias Sociales y Cívicas",
+   "Artes y Humanidades",
+   "Desarrollo Personal y Social"
+  ],
+  "palabras_clave": [
+   "quiz",
+   "juego educativo",
+   "gamificación",
+   "evaluación",
+   "preguntas y respuestas",
+   "millonario"
+  ]
+ },
+ {
+  "fecha": "2025-06-30T08:19:02.503Z",
+  "titulo": "Diagrama de Voronoi interactivo",
+  "url": "https://jjdeharo.github.io/voronoi/",
+  "descripcion": "Permite entender qué es un diagrama de Voronoi: al hacer clic en un lienzo se añaden puntos y la aplicación colorea cada zona del plano que queda más cerca de cada uno, actualizando el diagrama en cada clic. Un modal explica la definición y aplicaciones prácticas como áreas de influencia de servicios, territorios de especies, distribución de antenas o texturas por ordenador. Se usa abriendo la página en el navegador, sin registro ni envío de datos.",
+  "tipo": [
+   "Visualización de datos / Mapa interactivo"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "Voronoi",
+   "diagramas",
+   "geometría computacional",
+   "visualización",
+   "interactivo"
+  ]
+ },
+ {
+  "fecha": "2025-07-02T16:02:50.238Z",
+  "titulo": "Planificador de Rutas con OpenStreetMap",
+  "url": "https://jjdeharo.github.io/app/open_ruta/index.html",
+  "descripcion": "Herramienta web interactiva para planificar rutas en un mapa basado en OpenStreetMap. Permite añadir y reordenar paradas, seleccionar el modo de transporte y visualizar la ruta calculada con distancia y tiempo estimados. Ideal para proyectos de geografía y planificación.",
+  "tipo": [
+   "Visualización de datos / Mapa interactivo"
+  ],
+  "areas": [
+   "Ciencias Sociales y Cívicas",
+   "Ciencia y Tecnología"
+  ],
+  "palabras_clave": [
+   "Mapas",
+   "Rutas",
+   "Geografía",
+   "Planificación",
+   "OpenStreetMap"
+  ]
+ },
+ {
+  "fecha": "2025-07-04T08:51:13.848Z",
+  "titulo": "Calculadora de MCD y mcm",
+  "url": "https://jjdeharo.github.io/app/calc_mcd_mcm/index.html",
+  "descripcion": "Esta herramienta interactiva calcula el Máximo Común Divisor (MCD) y el Mínimo Común Múltiplo (mcm) de varios números, mostrando el proceso paso a paso mediante la descomposición simultánea en factores primos. Permite a los usuarios visualizar los factores comunes y no comunes para comprender el cálculo.",
+  "tipo": [
+   "Tutorial / Guía paso a paso",
+   "Otro"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "MCD",
+   "mcm",
+   "GCD",
+   "LCM",
+   "descomposición",
+   "factores primos",
+   "matemáticas",
+   "calculadora"
+  ]
+ },
+ {
+  "fecha": "2025-07-04T09:57:16.485Z",
+  "titulo": "Boletín Semanal Vibe Coding Educativo",
+  "url": "https://vibe-coding-educativo.github.io/boletin/",
+  "descripcion": "Aplicación web que actúa como un archivo consultable de los boletines semanales del grupo de Telegram Vibe Coding Educativo. Permite a los usuarios navegar, buscar y filtrar resúmenes de conversaciones por fecha y palabras clave, así como leer el contenido completo de cada boletín, incluyendo enlaces multimedia y secciones de preguntas frecuentes.",
+  "tipo": [
+   "Colección / Repositorio / Biblioteca"
+  ],
+  "areas": [
+   "Ciencia y Tecnología",
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "boletín",
+   "newsletter",
+   "tecnología educativa",
+   "programación",
+   "archivo",
+   "repositorio"
+  ]
+ },
+ {
+  "fecha": "2025-07-06T05:20:58.643Z",
+  "titulo": "BoletinIA - Resumen semanal y pódcats de ChatGPT-IA-edu",
+  "url": "https://chatgpt-ia-edu.github.io/boletin/",
+  "descripcion": "Boletín informativo centrado en el uso de la inteligencia artificial en el ámbito educativo a partir de los resúmenes de las conversaciones semanales del grupo. Proporciona recursos, noticias y reflexiones para educadores interesados en integrar la IA en sus prácticas.",
+  "tipo": [
+   "Colección / Repositorio / Biblioteca"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "IA",
+   "educación",
+   "ChatGPT-IA-edu",
+   "tecnología educativa",
+   "boletín"
+  ]
+ },
+ {
+  "fecha": "2025-07-16T17:27:26.274Z",
+  "titulo": "Diario de clase",
+  "url": "https://jjdeharo.github.io/diario/",
+  "descripcion": "Aplicación web diseñada para ayudar a los docentes a organizar su día a día. Permite gestionar horarios de clases, listar alumnos y tomar anotaciones tanto de la planificación de sus clases como del alumnado, facilitando la administración educativa. No es un gestor de notas",
+  "tipo": [
+   "Herramienta de creación",
+   "Visualización de datos / Mapa interactivo"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "Gestión de aula",
+   "Horario escolar",
+   "Organización docente",
+   "Cuaderno digital",
+   "Herramienta para profesores"
+  ]
+ },
+ {
+  "fecha": "2025-07-20T15:31:12.351Z",
+  "titulo": "Asistente de Diseño Experimental con IA",
+  "url": "https://ja.cat/adexper",
+  "descripcion": "Herramienta interactiva que guía a los usuarios en la creación de diseños experimentales rigurosos, siguiendo el método científico. Utiliza inteligencia artificial para generar un diseño inicial y ofrecer asesoramiento personalizado en cada paso, permitiendo también refinar el resultado.",
+  "tipo": [
+   "Asistente / Tutor con IA",
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Ciencia y Tecnología"
+  ],
+  "palabras_clave": [
+   "diseño experimental",
+   "método científico",
+   "inteligencia artificial",
+   "investigación",
+   "laboratorio"
+  ]
+ },
+ {
+  "fecha": "2025-07-27T16:08:01.411Z",
+  "titulo": "Conexión en Directo",
+  "url": "https://jjdeharo.github.io/directo/",
+  "descripcion": "Conexión en Directo es una suite de herramientas interactivas diseñada para fomentar la participación simultánea de los estudiantes en el aula. Incluye funcionalidades como votaciones en tiempo real, creación de nubes de palabras dinámicas, sesiones de lluvia de ideas con votación, muros interactivos para enviar mensajes cortos y el programa QPlay para hacer concursos en clase. Programas estilo mentimeter, padlet y kahoot",
+  "tipo": [
+   "Juego / Gamificación",
+   "Cuestionario / Test / Evaluación",
+   "Herramienta de creación",
+   "Presentación / Infografía interactiva",
+   "Visualización de datos / Mapa interactivo"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "participación",
+   "votación",
+   "lluvia de ideas",
+   "aula",
+   "herramientas interactivas"
+  ]
+ },
+ {
+  "fecha": "2025-08-02T06:18:34.755Z",
+  "titulo": "QPlay: Concursos Interactivos para el Aula",
+  "url": "https://jjdeharo.github.io/qplay/",
+  "descripcion": "QPlay es una herramienta para crear concursos tipo Kahoot, permitiendo generar cuestionarios con IA o desde cero. Ofrece un editor completo para personalizar preguntas y respuestas con imágenes, fórmulas LaTeX y formato Markdown. Ideal para dinamizar el aprendizaje y la evaluación en el aula.",
+  "tipo": [
+   "Juego / Gamificación",
+   "Cuestionario / Test / Evaluación",
+   "Herramienta de creación",
+   "Asistente / Tutor con IA"
+  ],
+  "areas": [
+   "Ciencia y Tecnología",
+   "Pensamiento Lógico-Matemático",
+   "Lenguaje y Comunicación",
+   "Idiomas",
+   "Ciencias Sociales y Cívicas",
+   "Artes y Humanidades",
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "concursos",
+   "cuestionarios",
+   "IA",
+   "gamificación",
+   "editor"
+  ]
+ },
+ {
+  "fecha": "2025-08-08T23:35:54.738Z",
+  "titulo": "Escritorio Digital",
+  "url": "https://escritorio-digital.github.io/",
+  "descripcion": "Esta caja de herramientas digital ofrece un escritorio personalizable con widgets interactivos para organizar, gestionar y dinamizar el aula. Incluye desde calculadoras y cronómetros hasta herramientas de participación, juegos y gestión de tareas, fomentando un entorno de aprendizaje dinámico.",
+  "tipo": [
+   "Juego / Gamificación",
+   "Simulador / Laboratorio virtual",
+   "Herramienta de creación",
+   "Colección / Repositorio / Biblioteca"
+  ],
+  "areas": [
+   "Ciencia y Tecnología",
+   "Pensamiento Lógico-Matemático",
+   "Lenguaje y Comunicación",
+   "Idiomas",
+   "Ciencias Sociales y Cívicas",
+   "Artes y Humanidades",
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "herramientas educativas",
+   "gestión aula",
+   "widgets interactivos",
+   "productividad docente",
+   "recursos didácticos"
+  ]
+ },
+ {
+  "fecha": "2025-09-06T15:17:00.438Z",
+  "titulo": "Generador de licencias para recursos educativos abiertos (REA)",
+  "url": "https://jjdeharo.github.io/licencias-libres/",
+  "descripcion": "Aplicación web que guía a educadores y desarrolladores para seleccionar licencias abiertas y\n  Creative Commons, generar prompts para IA, obtener textos listos para README u HTML, incluir\n  detalles de atribución y mostrar enlaces para código y contenidos en múltiples idiomas.",
+  "tipo": [
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "licencias",
+   "Creative Commons",
+   "software libre",
+   "contenido abierto",
+   "tecnología educativa",
+   "GPL",
+   "MIT",
+   "Apache",
+   "MPL"
+  ]
+ },
+ {
+  "fecha": "2025-09-28T10:06:31.148Z",
+  "titulo": "Boletín Semanal EduMedia-IAG",
+  "url": "https://edumedia-iag.github.io/boletin_semanal/",
+  "descripcion": "Esta aplicación web organiza y almacena los boletines semanales del grupo de Telegram IAG-Multimedia, facilitando el acceso al conocimiento compartido. Permite a los usuarios navegar, buscar y filtrar resúmenes por fecha o palabras clave, y leer el contenido completo incluyendo enlaces y preguntas frecuentes, funcionando como una valiosa biblioteca de recursos.",
+  "tipo": [
+   "Colección / Repositorio / Biblioteca"
+  ],
+  "areas": [
+   "Ciencia y Tecnología",
+   "Lenguaje y Comunicación"
+  ],
+  "palabras_clave": [
+   "Boletines",
+   "Telegram",
+   "archivo",
+   "multimedia",
+   "repositorio"
+  ]
+ },
+ {
+  "fecha": "2025-09-30T16:40:39.756Z",
+  "titulo": "Plantilla Correctora Digital para Exámenes Tipo Test",
+  "url": "https://jjdeharo.github.io/pcd/",
+  "descripcion": "Herramienta web que permite al profesorado recoger y corregir automáticamente las respuestas de exámenes tipo test de elección múltiple. El test se entrega en papel, pero se responde usando la aplicación. Se integra con Google Sheets para almacenar datos, configurar pruebas y generar informes detallados con análisis estadísticos.",
+  "tipo": [
+   "Cuestionario / Test / Evaluación"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "Evaluación online",
+   "Exámenes tipo test",
+   "Google Sheets",
+   "Corrección automática",
+   "Herramienta docente"
+  ]
+ },
+ {
+  "fecha": "2025-10-03T07:47:57.189Z",
+  "titulo": "Anonimizador de PDF e imágenes",
+  "url": "https://jjdeharo.github.io/anonim-pdf/",
+  "descripcion": "Esta aplicación web permite a los usuarios anonimizar documentos PDF e imágenes de forma local, garantizando la privacidad al no subir archivos a servidores externos. Los usuarios pueden dibujar rectángulos sobre áreas sensibles para ocultar texto o imágenes, generando un nuevo PDF o imagen con el contenido anonimizado permanentemente.",
+  "tipo": [
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "PDF",
+   "anonimización",
+   "privacidad",
+   "documentos",
+   "edición"
+  ]
+ },
+ {
+  "fecha": "2025-10-08T15:03:57.083Z",
+  "titulo": "Ruta científica del HMS Beagle",
+  "url": "https://jjdeharo.github.io/viaje-beagle/",
+  "descripcion": "Esta aplicación interactiva permite explorar la histórica ruta del HMS Beagle y el viaje de Charles Darwin. Los usuarios pueden visualizar el trayecto en un mapa, filtrar las escalas por año, buscar puntos específicos y acceder a información histórica y científica detallada de cada ubicación.",
+  "tipo": [
+   "Visualización de datos / Mapa interactivo"
+  ],
+  "areas": [
+   "Ciencia y Tecnología",
+   "Ciencias Sociales y Cívicas"
+  ],
+  "palabras_clave": [
+   "HMS Beagle",
+   "Charles Darwin",
+   "mapa interactivo",
+   "historia de la ciencia",
+   "geografía"
+  ]
+ },
+ {
+  "fecha": "2025-10-10T10:12:24.761Z",
+  "titulo": "Conversor de JSON de Telegram a Markdown",
+  "url": "https://jjdeharo.github.io/telegram-json2md/",
+  "descripcion": "Esta herramienta web de código abierto permite convertir conversaciones exportadas de Telegram (en formato JSON) a archivos Markdown. Facilita la organización, previsualización mensual y descarga de los chats para su archivo, análisis o repurposing.",
+  "tipo": [
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "Telegram",
+   "JSON",
+   "Markdown",
+   "conversor",
+   "chat",
+   "exportar",
+   "comunicación"
+  ]
+ },
+ {
+  "fecha": "2025-10-16T17:23:54.007Z",
+  "titulo": "Divisor de Prompts para NotebookLM",
+  "url": "https://jjdeharo.github.io/divisor-prompts/",
+  "descripcion": "Esta aplicación web fragmenta textos largos (prompts) en partes optimizadas para sistemas de chat con IA, superando límites de caracteres como los de NotebookLM. Permite añadir instrucciones de entrada diferida, asegurando que la IA procese el contenido completo solo al recibir la orden final 'EJECUTAR', mejorando la gestión de conversaciones complejas.",
+  "tipo": [
+   "Herramienta de creación",
+   "Otro"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "Fragmentación de texto",
+   "Prompts para IA",
+   "NotebookLM",
+   "Productividad digital",
+   "Ingeniería de prompts"
+  ]
+ },
+ {
+  "fecha": "2025-10-29T09:07:05.257Z",
+  "titulo": "BoardLive - Pizarra Digital Colaborativa",
+  "url": "https://boardlive.github.io/",
+  "descripcion": "Pizarra digital colaborativa en tiempo real para clases, tutorías y talleres, que se usa desde el navegador sin instalar nada. Permite dibujar, escribir texto, insertar imágenes y PDF multipágina, y guardar el resultado en PDF, con permisos para que los invitados dibujen o solo lean. Sirve para practicar la colaboración y la lluvia de ideas, y para resolver explicaciones compartidas a distancia o en el aula.",
+  "tipo": [
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "Pizarra digital",
+   "colaboración",
+   "tiempo real",
+   "lluvia de ideas",
+   "enseñanza remota"
+  ]
+ },
+ {
+  "fecha": "2025-11-27T10:55:28.053Z",
+  "titulo": "Evaluador automático de calidad de Situaciones de Aprendizaje (REA) que están publicadas como página web",
+  "url": "https://ja.cat/evarea",
+  "descripcion": "Herramienta de inteligencia artificial conversacional desarrollada que permite evaluar situaciones de aprendizaje que han sido publicadas en Internet en formato de página web, basada en los criterios del CEDEC. Proporciona una descripción detallada de la evaluación y un chat para hacer preguntas sobre el REA",
+  "tipo": [
+   "Cuestionario / Test / Evaluación",
+   "Asistente / Tutor con IA"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "Inteligencia artificial",
+   "IA generativa",
+   "Asistente virtual",
+   "Situación de aprendizaje",
+   "Evaluación"
+  ]
+ },
+ {
+  "fecha": "2025-12-11T08:35:56.165Z",
+  "titulo": "Generador de texto realista",
+  "url": "https://jjdeharo.github.io/generador_texto/",
+  "descripcion": "Generador web de texto ficticio basado en cadenas de Markov entrenadas con obras clásicas   (Cervantes, Guimerà, Rosalía, Estatutu 1931, Carroll, Lorem Ipsum). Permite elegir idioma,   cantidad y tipo de salida (párrafos, frases, palabras o caracteres), copiar el resultado y ver   un contador resumido del contenido. Incluye un botón de ayuda que explica para qué sirven estos   textos de ejemplo dentro de tareas de maquetación o pruebas.",
+  "tipo": [
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Ciencia y Tecnología",
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "Generador de texto",
+   "Lorem ipsum"
+  ]
+ },
+ {
+  "fecha": "2025-12-19T05:57:09.632Z",
+  "titulo": "Máquina de Galton Interactiva",
+  "url": "https://jjdeharo.github.io/maquina_galton/",
+  "descripcion": "Simulador interactivo del Tablero de Galton (Quincunx) para demostrar la Distribución Binomial y su convergencia a la Distribución Normal (Teorema del Límite Central). Permite a los usuarios ajustar parámetros clave como el número de filas (N), la probabilidad de desviación (p), la gravedad y el rebote para observar su impacto directo en la forma de la distribución y las métricas estadísticas.",
+  "tipo": [
+   "Simulador / Laboratorio virtual",
+   "Visualización de datos / Mapa interactivo"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático",
+   "Ciencia y Tecnología"
+  ],
+  "palabras_clave": [
+   "Probabilidad",
+   "Estadística",
+   "Distribución Normal",
+   "Máquina de Galton",
+   "Simulación"
+  ]
+ },
+ {
+  "fecha": "2026-01-28T07:03:03.373Z",
+  "titulo": "Visor Web-ZIP: Herramienta para Compartir Recursos Educativos",
+  "url": "https://visor-webzip.github.io/",
+  "descripcion": "Herramienta web que permite visualizar materiales educativos empaquetados en un archivo ZIP y alojados en la nube (como Drive o Dropbox). Transforma el enlace público del ZIP en un enlace permanente para compartir recursos web (como proyectos de eXeLearning) con el alumnado. Incluye una utilidad para crear el ZIP desde archivos o carpetas locales.",
+  "tipo": [
+   "Herramienta de creación",
+   "Otro"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "Visor ZIP",
+   "Recursos educativos",
+   "Compartir materiales",
+   "eXeLearning",
+   "Herramienta web",
+   "eXeLearning"
+  ]
+ },
+ {
+  "fecha": "2026-03-16T16:19:49.825Z",
+  "titulo": "eXeConvert: Conversor Versátil de Proyectos eXeLearning",
+  "url": "https://execonvert.github.io/",
+  "descripcion": "Potente herramienta web que permite transformar proyectos de eXeLearning entre formatos .elp, .docx, .md y .pdf de forma estática y segura desde el navegador. Facilita la actualización y portabilidad de contenidos educativos digitales, permitiendo a los autores gestionar y exportar materiales sin depender de servidores externos.",
+  "tipo": [
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "eXeLearning",
+   "conversión de formatos",
+   "recursos educativos",
+   "autoría",
+   "portabilidad"
+  ]
+ },
+ {
+  "fecha": "2026-03-16T16:23:09.528Z",
+  "titulo": "EdEX: Editor de Estilos para eXeLearning",
+  "url": "https://exe-style-editor.github.io/",
+  "descripcion": "El Editor de Estilos para eXeLearning es una herramienta web innovadora diseñada para crear, personalizar y exportar temas visuales compatibles con eXeLearning. Permite cargar estilos oficiales o archivos ZIP, editar CSS, configurar fuentes y logotipos, y ajustar elementos visuales directamente desde una previsualización interactiva. Con soporte para estilos modernos y antiguos, facilita la modernización de contenidos educativos de forma intuitiva, exportando paquetes listos para usar que mejoran la experiencia de aprendizaje digital.",
+  "tipo": [
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "eXeLearning",
+   "diseño web",
+   "CSS",
+   "personalización",
+   "REA"
+  ]
+ },
+ {
+  "fecha": "2026-03-17T10:09:42.587Z",
+  "titulo": "Puntual: Alarma y cuenta atrás",
+  "url": "https://jjdeharo.github.io/puntual/",
+  "descripcion": "Herramienta de escritorio diseñada para configurar alarmas y cuentas atrás con persistencia real, manteniendo su funcionamiento incluso tras el cierre o reinicio del sistema. Resulta ideal para fomentar la autorregulación del tiempo en el estudio y la organización de tareas académicas.",
+  "tipo": [
+   "Otro"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización",
+   "Desarrollo Personal y Social"
+  ],
+  "palabras_clave": [
+   "productividad",
+   "gestión del tiempo",
+   "alarma",
+   "organización",
+   "autonomía"
+  ]
+ },
+ {
+  "fecha": "2026-03-25T16:29:11.415Z",
+  "titulo": "eXeLearning Translator Desktop",
+  "url": "https://elpx-translator-desktop.github.io/",
+  "descripcion": "Aplicación de escritorio diseñada para automatizar la traducción de archivos .elpx creados con eXeLearning mediante el uso de diversos modelos de inteligencia artificial. Facilita a los docentes la internacionalización y adaptación de recursos educativos abiertos a diferentes lenguas de manera rápida y eficiente. Funcionamiento local.",
+  "tipo": [
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Idiomas",
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "eXeLearning",
+   "traducción",
+   "REA",
+   "internacionalización",
+   "e-learning"
+  ]
+ },
+ {
+  "fecha": "2026-04-07T09:45:48.228Z",
+  "titulo": "Transcribe: Herramienta Local de Transcripción de Audio y Vídeo",
+  "url": "https://jjdeharo.github.io/transcribe/",
+  "descripcion": "Aplicación web que permite convertir archivos multimedia en texto y subtítulos de forma privada y sin instalaciones. Facilita la creación de materiales accesibles y la toma de notas mediante un editor integrado que sincroniza el contenido multimedia con la transcripción.",
+  "tipo": [
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Lenguaje y Comunicación",
+   "Recursos para la docencia y la organización",
+   "Idiomas"
+  ],
+  "palabras_clave": [
+   "transcripción",
+   "subtitulación",
+   "accesibilidad",
+   "herramientas de autor",
+   "edición de texto"
+  ]
+ },
+ {
+  "fecha": "2026-04-12T18:17:43.633Z",
+  "titulo": "MotionTrackLab",
+  "url": "https://motiontracklab.github.io",
+  "descripcion": "Herramienta de análisis de vídeo que permite realizar el seguimiento manual o automático de objetos para estudiar su movimiento. Genera gráficas de posición y velocidad en tiempo real, facilitando la comprensión de conceptos cinemáticos mediante la experimentación digital.",
+  "tipo": [
+   "Simulador / Laboratorio virtual",
+   "Visualización de datos / Mapa interactivo"
+  ],
+  "areas": [
+   "Ciencia y Tecnología",
+   "Pensamiento Lógico-Matemático"
+  ],
+  "palabras_clave": [
+   "cinemática",
+   "física experimental",
+   "análisis de vídeo",
+   "gráficas",
+   "trayectorias"
+  ]
+ },
+ {
+  "fecha": "2026-04-27T10:46:33.766Z",
+  "titulo": "Reloj de Citas Cooperativo",
+  "url": "https://reloj-citas.github.io",
+  "descripcion": "Herramienta digital diseñada para implementar la técnica de aprendizaje cooperativo 'Reloj de Citas', facilitando el emparejamiento dinámico y estructurado de estudiantes en el aula. Permite a los alumnos concertar citas virtuales en diferentes franjas horarias para realizar tareas colaborativas coordinadas en tiempo real por el docente.",
+  "tipo": [
+   "Otro"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización",
+   "Desarrollo Personal y Social"
+  ],
+  "palabras_clave": [
+   "aprendizaje cooperativo",
+   "dinámicas de aula",
+   "gestión de grupos",
+   "emparejamiento",
+   "colaboración"
+  ]
+ },
+ {
+  "fecha": "2026-05-04T08:55:37.099Z",
+  "titulo": "MendelSim — Simulador de Genética",
+  "url": "https://mendelsim.github.io/",
+  "descripcion": "Simulador interactivo diseñado para el aprendizaje de la genética mendeliana mediante la visualización de cuadros de Punnett animados y análisis de pedigríes. La herramienta permite practicar cruces monohíbridos, dihíbridos y herencia ligada al sexo de forma práctica y guiada en el navegador. Dispone de un editor de pedigrís para editar los existentes o crear nuevos.",
+  "tipo": [
+   "Simulador / Laboratorio virtual",
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Ciencia y Tecnología"
+  ],
+  "palabras_clave": [
+   "genética",
+   "leyes de Mendel",
+   "biología",
+   "herencia",
+   "cuadros de Punnett"
+  ]
+ },
+ {
+  "fecha": "2026-05-25T17:10:27.689Z",
+  "titulo": "Recursos Educativos Adaptativos Bayesianos",
+  "url": "https://jjdeharo.github.io/recursos-adaptativos/",
+  "descripcion": "Protocolo y herramientas para crear materiales educativos que se ajustan dinámicamente al nivel del alumno mediante inferencia bayesiana y entropía de Shannon. Permite generar evaluaciones e itinerarios personalizados que seleccionan las actividades con mayor utilidad pedagógica basándose en el estado de aprendizaje estimado.",
+  "tipo": [
+   "Tutorial / Guía paso a paso",
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "aprendizaje adaptativo",
+   "inferencia bayesiana",
+   "inteligencia artificial",
+   "evaluación diagnóstica",
+   "pedagogía"
+  ]
+ },
+ {
+  "fecha": "2026-06-01T08:09:46.010Z",
+  "titulo": "Recursos metodológicos para el aula",
+  "url": "https://metaceval.github.io",
+  "descripcion": "Plataforma digital que recopila más de doscientas técnicas de aprendizaje activo y evaluación educativa mediante fichas detalladas y un mapa visual interactivo. Facilita la selección de instrumentos pedagógicos a través de filtros avanzados, búsqueda libre y la exploración de relaciones entre evidencias y dimensiones transversales.",
+  "tipo": [
+   "Asistente / Tutor con IA",
+   "Colección / Repositorio / Biblioteca",
+   "Visualización de datos / Mapa interactivo"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "aprendizaje activo",
+   "evaluación educativa",
+   "innovación pedagógica",
+   "técnicas didácticas",
+   "mapa interactivo"
+  ]
+ },
+ {
+  "fecha": "2026-06-12T12:06:42.559Z",
+  "titulo": "OpenWorksheets: Creación de Fichas Interactivas y Autocorregibles",
+  "url": "https://openworksheets.github.io/",
+  "descripcion": "OpenWorksheets es una herramienta web que permite transformar documentos PDF e imágenes en fichas digitales dinámicas con diversos tipos de respuestas autocorregibles. El profesorado puede diseñar actividades personalizadas que se exportan como paquetes autónomos, facilitando la autoevaluación del alumnado sin necesidad de servidores ni registros de usuario. Es del estilo de Liveworksheets y TopWorksheets-",
+  "tipo": [
+   "Herramienta de creación",
+   "Cuestionario / Test / Evaluación"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "fichas interactivas",
+   "autoevaluación",
+   "recursos educativos",
+   "PDF dinámico",
+   "herramienta docente"
+  ]
+ },
+ {
+  "fecha": "2026-06-26T15:52:25.890Z",
+  "titulo": "Laboratorio de Combinatoria",
+  "url": "https://jjdeharo.github.io/labcom/",
+  "descripcion": "Plataforma educativa interactiva diseñada para el aprendizaje de la combinatoria mediante lecciones guiadas, simulaciones y un sistema de práctica adaptativa. Permite identificar fórmulas matemáticas a través de un árbol de decisiones lógico y visualizar todas las posibilidades de permutaciones, variaciones y combinaciones en un entorno experimental.",
+  "tipo": [
+   "Simulador / Laboratorio virtual",
+   "Cuestionario / Test / Evaluación",
+   "Tutorial / Guía paso a paso",
+   "Asistente / Tutor con IA"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático",
+   "Ciencia y Tecnología"
+  ],
+  "palabras_clave": [
+   "combinatoria",
+   "matemáticas",
+   "probabilidad",
+   "estadística",
+   "permutaciones"
+  ]
+ },
+ {
+  "fecha": "2026-07-11T11:22:57.480Z",
+  "titulo": "BayesLab: Laboratorio Interactivo de Probabilidad Bayesiana",
+  "url": "https://jjdeharo.github.io/bayeslab/",
+  "descripcion": "Recurso web interactivo para el aprendizaje del Teorema de Bayes mediante diagnósticos adaptativos y práctica guiada personalizada. Utiliza inferencia bayesiana y modelos IRT para ajustar automáticamente el itinerario educativo según las necesidades y el progreso del estudiante.",
+  "tipo": [
+   "Simulador / Laboratorio virtual",
+   "Cuestionario / Test / Evaluación",
+   "Asistente / Tutor con IA"
+  ],
+  "areas": [
+   "Pensamiento Lógico-Matemático",
+   "Ciencia y Tecnología"
+  ],
+  "palabras_clave": [
+   "Teorema de Bayes",
+   "Probabilidad",
+   "Aprendizaje Adaptativo",
+   "Matemáticas",
+   "Inferencia"
+  ]
+ },
+ {
+  "fecha": "2026-07-18T08:49:13.878Z",
+  "titulo": "PageKeeper: Lector de libros y biblioteca personal sync",
+  "url": "https://pagekeeper.github.io/",
+  "descripcion": "Lector web de archivos PDF y EPUB que permite gestionar una biblioteca personal y sincronizar el progreso de lectura entre dispositivos mediante WebDAV. Ofrece herramientas de accesibilidad como modo noche, ajuste de márgenes y soporte para fórmulas matemáticas, facilitando el estudio digital.",
+  "tipo": [
+   "Colección / Repositorio / Biblioteca"
+  ],
+  "areas": [
+   "Lenguaje y Comunicación",
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "lector de libros",
+   "EPUB",
+   "PDF",
+   "biblioteca digital",
+   "sincronización WebDAV"
+  ]
+ },
+ {
+  "fecha": "2026-09-16T09:14:19.931Z",
+  "titulo": "AulaMap: Diseño y Organización del Plano de Clase",
+  "url": "https://aulamap.github.io/",
+  "descripcion": "AulaMap permite dibujar el plano del aula con mesas, sillas y mobiliario, y colocar en él al alumnado de forma manual o aleatoria, importando las listas desde texto. También organiza equipos heterogéneos, homogéneos o temporales y puede imprimir o compartir el plano. Sirve al profesorado para ordenar el espacio, distribuir al grupo con criterios pedagógicos y preparar la tutoría sin necesidad de instalar nada.",
+  "tipo": [
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "gestión de aula",
+   "plano de clase",
+   "organización escolar",
+   "diseño de espacios",
+   "tutoría"
+  ]
+ },
+ {
+  "fecha": "2026-09-20T18:28:24.866Z",
+  "titulo": "Sirena: Editor de diagramas Mermaid",
+  "url": "https://sirenaapp.github.io/",
+  "descripcion": "Sirena es una potente herramienta de creación que permite diseñar diagramas profesionales mediante la sintaxis Mermaid directamente en el navegador. Facilita la visualización de procesos complejos y la organización de ideas sin necesidad de registros ni servidores externos.",
+  "tipo": [
+   "Herramienta de creación",
+   "Visualización de datos / Mapa interactivo"
+  ],
+  "areas": [
+   "Ciencia y Tecnología",
+   "Pensamiento Lógico-Matemático",
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "diagramas",
+   "Mermaid",
+   "flujogramas",
+   "pensamiento lógico",
+   "organización visual"
+  ]
+ },
+ {
+  "fecha": "2026-10-27T09:27:38.735Z",
+  "titulo": "Rompecabezas – Técnica Jigsaw",
+  "url": "https://jigsawcoop.github.io/",
+  "descripcion": "Herramienta para organizar en el aula la técnica cooperativa del puzle (Jigsaw). El docente introduce la lista de alumnos y los subtemas, y la aplicación forma grupos base y grupos de expertos de forma aleatoria y equilibrada, gestionando los sobrantes como co-expertos. Guía las tres fases (grupos base, grupos de expertos y vuelta al grupo base) con indicaciones, un temporizador y vista imprimible.",
+  "tipo": [
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "aprendizaje cooperativo",
+   "jigsaw",
+   "rompecabezas",
+   "grupos de expertos",
+   "formación de grupos",
+   "temporizador"
+  ]
+ },
+ {
+  "fecha": "2026-10-27T09:30:04.397Z",
+  "titulo": "Subasta de frases",
+  "url": "https://jjdeharo.github.io/subasta_frases/",
+  "descripcion": "Dinámica participativa en la que el profesorado crea una subasta y el alumnado se une con un código de sesión para pujar por frases, y las conexiones entre navegadores son en directo. Permite contrastar conocimientos (pujar por las afirmaciones correctas y defender la decisión), descubrir los valores y prioridades de un grupo repartiendo un presupuesto limitado, o relacionar frases con roles, donde acertar suma puntos y equivocarse resta. No requiere registro y los datos son efímeros.",
+  "tipo": [
+   "Juego / Gamificación",
+   "Herramienta de creación"
+  ],
+  "areas": [
+   "Desarrollo Personal y Social",
+   "Ciencias Sociales y Cívicas",
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "subasta",
+   "debate",
+   "valores",
+   "participación",
+   "gamificación",
+   "evaluación"
+  ]
+ },
+ {
+  "fecha": "2026-10-27T09:39:36.853Z",
+  "titulo": "Vibe coding responsable",
+  "url": "https://vibe-coding-educativo.github.io/vibe-responsable",
+  "descripcion": "Guía ética y de responsabilidad, no técnica, para docentes que publican materiales educativos creados con vibe coding. Desarrolla diez recomendaciones, cada una con su capítulo: contenido correcto, protección de datos del alumnado, código comprensible, accesibilidad, atribución, registro de decisiones, declaración del uso de IA y licencia libre. Incluye infografía, una animación, instrucciones descargables para crear con IA y una rúbrica (VCER) para evaluar un recurso. Se lee en la web, está disponible en PDF y se ofrece en cinco idiomas.",
+  "tipo": [
+   "Tutorial / Guía paso a paso",
+   "Colección / Repositorio / Biblioteca",
+   "Presentación / Infografía interactiva"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización",
+   "Ciencias Sociales y Cívicas"
+  ],
+  "palabras_clave": [
+   "vibe coding",
+   "licencias libres",
+   "protección de datos",
+   "accesibilidad",
+   "transparencia IA",
+   "evaluación de recursos"
+  ]
+ },
+ {
+  "fecha": "2026-11-23T17:08:43.928Z",
+  "titulo": "Guía de privacidad de herramientas educativas",
+  "url": "https://guia-privacidad-edu.github.io/",
+  "descripcion": "Buscador interactivo de las 1.144 herramientas digitales analizadas por el INTEF (Orientaciones v3.0) según su protección de datos. Un semáforo verde, amarillo o rojo indica si pueden usarse con el alumnado, y se puede filtrar por categoría, registro, software libre o accesibilidad. Incluye un asistente «Ayúdame a elegir» y las advertencias oficiales, para que el profesorado decida con criterio qué herramienta llevar al aula.",
+  "tipo": [
+   "Herramienta de creación",
+   "Colección / Repositorio / Biblioteca"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "privacidad",
+   "protección de datos",
+   "INTEF",
+   "herramientas digitales",
+   "RGPD",
+   "semáforo"
+  ]
+ },
+ {
+  "fecha": "2026-12-07T08:17:14.067Z",
+  "titulo": "Cronografía",
+  "url": "https://cronografia.github.io/",
+  "descripcion": "Aplicación web libre para crear líneas de tiempo, a mano o con ayuda de una IA, y compartirlas sin servidor ni cuentas. El visor ofrece eje con zoom (de millones de años a días), presentación hecho a hecho y lista accesible por eras. Sirve para trabajar historia, ciencias u otros temas cronológicos; las líneas se guardan en el navegador, se comparten por enlace, se incrustan o se descargan como paquete zip que funciona sin conexión.",
+  "tipo": [
+   "Herramienta de creación",
+   "Presentación / Infografía interactiva",
+   "Visualización de datos / Mapa interactivo"
+  ],
+  "areas": [
+   "Ciencias Sociales y Cívicas",
+   "Artes y Humanidades",
+   "Ciencia y Tecnología",
+   "Recursos para la docencia y la organización"
+  ],
+  "palabras_clave": [
+   "líneas de tiempo",
+   "cronología",
+   "historia",
+   "presentación",
+   "IA",
+   "sin servidor"
+  ]
+ },
+ {
+  "fecha": "2026-12-07T08:20:43.545Z",
+  "titulo": "Memoria expandida",
+  "url": "https://jjdeharo.github.io/memoria-expandida/",
+  "descripcion": "Sistema que da una memoria compartida a los agentes de IA instalados en el ordenador del docente (Claude Code, Codex, Antigravity). Organiza el conocimiento en cuatro capas (perfil, notas, wiki de proyectos y conversaciones) que un repaso diario mantiene al día, de modo que una corrección hecha a un agente sirva a los demás. Se monta o actualiza pegando un prompt en el agente, que descarga el paquete y sigue las instrucciones; sirve al profesorado que trabaja con agentes de IA para preparar materiales y proyectos.",
+  "tipo": [
+   "Herramienta de creación",
+   "Tutorial / Guía paso a paso"
+  ],
+  "areas": [
+   "Recursos para la docencia y la organización",
+   "Ciencia y Tecnología"
+  ],
+  "palabras_clave": [
+   "agentes de IA",
+   "memoria compartida",
+   "Claude Code",
+   "Codex",
+   "vibe coding",
+   "automatización"
+  ]
+ }
+]

@@ -1,0 +1,14 @@
+[
+ {
+  "repo": "jjdeharo/memoria-expandida",
+  "url": "https://jjdeharo.github.io/memoria-expandida/",
+  "nombre": "Memoria expandida. Memoria compartida para los agentes de inteligencia artificial del ordenador",
+  "frase": "Memoria compartida para los agentes de inteligencia artificial del ordenador."
+ },
+ {
+  "repo": "jjdeharo/voronoi",
+  "url": "https://jjdeharo.github.io/voronoi/",
+  "nombre": "Diagrama de Voronoi Interactivo",
+  "frase": "Diagrama de Voronoi interactivo: cada clic añade un punto y se colorea la zona más cercana a cada uno."
+ }
+]
