@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.4.1 · 2026-12-07
+
+El índice se llama «IES Bilateria», como el blog del letrero del tejado.
+
 ## 1.4.0 · 2026-12-07
 
 El índice se llama «Instituto Abierto»: un instituto dibujado en corte, abierto para verlo por dentro, con aplicaciones gratuitas y libres.
