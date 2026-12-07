@@ -9,9 +9,7 @@ export const campana = `<svg class="campana" viewBox="0 0 140 92" aria-hidden="t
   r(28, 50, 84, 42, '#fbe6b4') + p('M50 92V70A20 20 0 0 1 90 70V92z', '#23304f') +
   `<g class="badajo">${l('M70 52V58', '#8c5a34', 3)}${p('M70 57C60 57 60 70 56 78H84C80 70 80 57 70 57z', '#f2b632')}${c(70, 81, 4, '#b98549')}</g>` + '</svg>';
 
-// Placas solares (170 × 46) y antena con un gato (150 × 92)
-export const placas = `<svg class="placas" viewBox="0 0 170 46" aria-hidden="true">` + [0, 56, 112].map(x => l(`M${x + 14} 46V30M${x + 44} 46V12`, '#5e6b84', 3) +
-  p(`M${x + 4} 36L${x + 14} 6H${x + 56}L${x + 46} 36z`, '#2f4a7d') + l(`M${x + 7.500} 26H${x + 49.500}M${x + 11} 16H${x + 53}M${x + 18} 36L${x + 28} 6M${x + 32} 36L${x + 42} 6`, '#7fa3dd', 1.500)).join('') + '</svg>';
+// Antena con un gato (150 × 92)
 export const antena = `<svg class="antena" viewBox="0 0 150 92" aria-hidden="true">` + l('M112 92V8M92 16H132M96 28H128M100 40H124', '#5e6b84', 3.500) +
   g('translate(44 92)', p('M-16 0C-18-20-8-30 0-32C10-30 16-18 16 0z', '#3a3240') + c(-4, -38, 12, '#3a3240') + p('M-15-42L-14-56L-5-48zM-2-49L8-55L8-41z', '#3a3240') + l('M15-4Q32-2 30-18Q29-26 34-28', '#3a3240', 6) + c(-8, -39, 1.800, '#ffe08a') + c(0, -39, 1.800, '#ffe08a')) + '</svg>';
 

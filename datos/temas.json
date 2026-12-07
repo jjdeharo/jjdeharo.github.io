@@ -11,5 +11,5 @@
  {"id": "medios", "nombre": "Audio, vídeo e imagen", "frase": "Transcripción, sonido, libros electrónicos y fotografías en 360°.", "pared": "#2f6d7a", "texto": "#ffffff"},
  {"id": "exe", "nombre": "eXeLearning", "frase": "Estilos, conversores y otros complementos para el programa eXeLearning.", "pared": "#8fd3d8", "texto": "#1d2b4a"},
  {"id": "leer", "nombre": "Boletines y guías", "frase": "Publicaciones periódicas y documentos de consulta.", "pared": "#f6b7c4", "texto": "#1d2b4a"},
- {"id": "casa", "nombre": "Casa y barrio", "frase": "El tiempo, el barrio, la cocina y la música.", "pared": "#f3c9a5", "texto": "#1d2b4a"}
+ {"id": "casa", "nombre": "Fuera de clase", "frase": "El tiempo, el barrio, la cocina y la música.", "pared": "#f3c9a5", "texto": "#1d2b4a"}
 ]

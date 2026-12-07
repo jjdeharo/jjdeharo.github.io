@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.3.1 · 2026-12-07
+
+Los grupos de Telegram pasan de los globos a un letrero del tejado, sin EduMedia-IAG, y la casa se llama «Fuera de clase».
+
 ## 1.3.0 · 2026-12-07
 
 Entran todos los programas, no solo los educativos: veinte más, y un tema nuevo, «Casa y barrio», en una casa junto al instituto. El índice pasa a llamarse «Aplicaciones de Juanjo de Haro».

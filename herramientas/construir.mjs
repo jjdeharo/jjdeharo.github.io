@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { AULAS } from '../dibujos/aulas.mjs';
-import { campana, placas, antena, arboles } from '../dibujos/exterior.mjs';
+import { campana, antena, arboles } from '../dibujos/exterior.mjs';
 
 const RAIZ = new URL('..', import.meta.url);
 const leer = (f) => fs.readFileSync(new URL(f, RAIZ), 'utf8');
@@ -89,17 +89,18 @@ const A = temas.map(aula);
 const plantas = [...A.slice(0, 2), hueco('escalera'), ...A.slice(2, 4), ...A.slice(4, 6), hueco('escalera2'), ...A.slice(6, 8), ...A.slice(8, 10), puerta, ...A.slice(10)].join('\n');
 const defs = Object.entries(AULAS).map(([id, f]) => `<symbol id="d-${id}" viewBox="0 0 ${/escalera|puerta/.test(id) ? 150 : 400} 250">${f().replace(/(\d\.\d)0+(?=\D)/g, '$1')}</symbol>`).join('\n');
 
-// Los grupos de Telegram, en globos: la foto del grupo, el icono de Telegram y el nombre
+// Los grupos de Telegram, en un letrero del tejado: el icono de Telegram y, de cada grupo, su foto y su nombre
 const TELEGRAM = 'M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z';
-const globos = [['chatgpt', 'ChatGPT-IA-edu', 'ChatGPTedu'], ['vce', 'Vibe Coding Educativo', 'vceduca'], ['exelearning', 'eXeLearning', 'eXeLearning'], ['edumedia', 'EduMedia-IAG', 'EduMediaIAG']].map(([id, nombre, tg]) =>
-  `<a class="globo" href="https://t.me/${tg}" target="_blank" rel="noopener" title="Grupo de Telegram ${nombre}"><span class="tela"><img src="recursos/grupos/${id}.webp" width="160" height="160" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path fill="#229ed9" d="${TELEGRAM}"/></svg></span><span class="cuerdas"></span><b><span class="oculto">Grupo de Telegram </span>${nombre}</b></a>`);
+const grupos = `<div class="letrero grupos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path fill="#229ed9" d="${TELEGRAM}"/></svg>` +
+  [['chatgpt', 'ChatGPT-IA-edu', 'ChatGPTedu'], ['vce', 'Vibe Coding Educativo', 'vceduca'], ['exelearning', 'eXeLearning', 'eXeLearning']].map(([id, nombre, tg]) =>
+    `<a href="https://t.me/${tg}" target="_blank" rel="noopener" title="Grupo de Telegram ${nombre}"><img src="recursos/grupos/${id}.webp" width="160" height="160" alt=""><i class="oculto">Grupo de Telegram </i><span>${nombre}</span></a>`).join('') + '</div>';
 
 const salida = leer('herramientas/plantilla.html')
   .replaceAll('{{TOTAL}}', apps.length).replaceAll('{{VERSION}}', version)
   // El sello cambia con los estilos y el programa, para que el navegador no muestre los de antes
   .replaceAll('{{SELLO}}', createHash('sha1').update(leer('recursos/estilos.css') + leer('recursos/web.js')).digest('hex').slice(0, 8))
   .replace('{{PLANTAS}}', () => plantas).replace('{{DIBUJOS}}', () => defs)
-  .replace('{{TEJADO}}', () => placas + campana + antena).replace('{{GLOBOS_1}}', () => globos.slice(0, 2).join('')).replace('{{GLOBOS_2}}', () => globos.slice(2).join(''))
+  .replace('{{TEJADO}}', () => campana + antena).replace('{{GRUPOS}}', () => grupos)
   .replace('{{IZQUIERDA}}', () => arboles('izquierda')).replace('{{DERECHA}}', () => arboles('derecha'))
   .replace('{{FICHAS}}', () => apps.map(ficha).join('\n'))
   .replace('{{TEMAS}}', () => JSON.stringify(temas.map((t) => ({ ...t, total: cuenta(t.id) }))));
