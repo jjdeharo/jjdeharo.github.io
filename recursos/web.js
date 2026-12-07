@@ -65,14 +65,14 @@
     } else { franja.append(el('p', {}, t.frase)); apps.append(rejilla(fichasDe(t))); }
     contenido.replaceChildren(cabeza, apps);
     medir(); marcar();
-    document.title = `${t.nombre}. Aplicaciones de Juanjo de Haro`;
+    document.title = `${t.nombre}. Instituto Abierto`;
   }
 
   function verLista(rotulo, lista, nota) {
     vista.classList.add('ancha');
     lado.replaceChildren();
     contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), el('p', { class: 'nota' }, ...(nota || [])), rejilla(lista)));
-    document.title = `${rotulo}. Aplicaciones de Juanjo de Haro`;
+    document.title = `${rotulo}. Instituto Abierto`;
   }
 
   // Todas las palabras tienen que estar; primero las que las llevan en el nombre
@@ -97,7 +97,7 @@
       const r = buscar(texto);
       const nota = r.length ? [] : ['Prueba con otra palabra o entra en un aula.'];
       verLista(r.length ? `${r.length} ${r.length === 1 ? 'aplicación' : 'aplicaciones'} con «${texto}»` : `Ninguna aplicación con «${texto}»`, r, nota);
-    } else document.title = 'Aplicaciones de Juanjo de Haro';
+    } else document.title = 'Instituto Abierto · aplicaciones gratuitas';
     antes = h;
   }
 

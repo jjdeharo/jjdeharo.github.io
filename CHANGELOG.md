@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.4.0 · 2026-12-07
+
+El índice se llama «Instituto Abierto»: un instituto dibujado en corte, abierto para verlo por dentro, con aplicaciones gratuitas y libres.
+
 ## 1.3.1 · 2026-12-07
 
 Los grupos de Telegram pasan de los globos a un letrero del tejado, sin EduMedia-IAG, y la casa se llama «Fuera de clase».

@@ -1,4 +1,4 @@
-# Aplicaciones de Juanjo de Haro
+# Instituto Abierto
 
 Índice de todas las aplicaciones de Juan José de Haro, educativas o no, con buscador
 y ordenadas por temas. Cada tema es un aula de un instituto dibujado en corte; lo que

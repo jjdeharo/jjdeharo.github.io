@@ -14,7 +14,7 @@ await p.addStyleTag({ content: `
   #portada { --an: 172px !important; padding-top: 60px !important; overflow: visible !important; }
   .losa { font-size: 11.8px !important; height: 33px !important; padding: 0 12px !important; }
   .cesped { height: 96px !important; display: flex; align-items: center; justify-content: space-between; padding: 0 44px; color: #12301c; }
-  .cesped::before { content: 'Aplicaciones de Juanjo de Haro'; font-size: 46px; font-weight: 700; letter-spacing: -.025em; }
+  .cesped::before { content: 'Instituto Abierto'; font-size: 46px; font-weight: 700; letter-spacing: -.025em; }
   .cesped::after { content: '@jjdeharo · CC BY-SA 4.0'; font-size: 20px; }` });
 await p.evaluate(() => document.fonts.ready);
 await p.waitForTimeout(400);
