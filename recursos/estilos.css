@@ -4,7 +4,7 @@
 :root {
   color-scheme: light;
   --cielo-alto: #8fd0ef; --cielo-bajo: #e8f7fc; --cielo-aula: #bfe4f6;
-  --tinta: #1d2b4a; --tinta-suave: #475573; --papel: #fff; --borde: #1d2b4a;
+  --tinta: #1d2b4a; --tinta-suave: #475573; --papel: #fff; --hoja: #fff; --borde: #1d2b4a;
   --fachada: #f3b73b; --losa: #1d2b4a; --cesped: #6fb35c; --pie: #24503a;
   --foco: #1d2b4a; --foco-borde: #fff; --luz: 0;
   --tejas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='17'%3E%3Cpath d='M0 0H24V5A12 11 0 0 1 0 5z' fill='%23d85a3f'/%3E%3Cpath d='M0 5A12 11 0 0 0 24 5' fill='none' stroke='%23a33622' stroke-width='1.5'/%3E%3C/svg%3E");
@@ -12,7 +12,7 @@
 :root[data-tema=oscuro] {
   color-scheme: dark;
   --cielo-alto: #0a1230; --cielo-bajo: #2b3d78; --cielo-aula: #1c2a5c;
-  --tinta: #eef2ff; --tinta-suave: #b8c3e4; --papel: #131d3d; --borde: #4a5b92;
+  --tinta: #eef2ff; --tinta-suave: #b8c3e4; --papel: #131d3d; --hoja: #1c2850; --borde: #4a5b92;
   --fachada: #b5852a; --losa: #0a1128; --cesped: #234a33; --pie: #10281c;
   --foco: #ffd24d; --foco-borde: #0a1230; --luz: 1;
 }
@@ -150,7 +150,9 @@ main { flex: 1; display: flex; flex-direction: column; }
 .cesped { height: 30px; background: var(--cesped); border-top: 5px solid color-mix(in srgb, var(--cesped), #fff 18%); }
 
 /* Un tema por dentro */
-#vista { flex: 1; display: grid; grid-template-columns: minmax(280px, 25vw) 1fr; margin-top: 18px; background: var(--papel); }
+/* El fondo es la pared del aula, en suave; cada apartado lleva su rótulo y cada aplicación va en su hoja */
+#vista { --suelo: color-mix(in srgb, var(--pared, #8fd0ef) 20%, var(--papel)); flex: 1; display: grid; grid-template-columns: minmax(280px, 25vw) 1fr; margin-top: 18px; background: var(--suelo); }
+#vista.ancha { --suelo: color-mix(in srgb, var(--tinta) 6%, var(--papel)); }
 #vista.ancha { grid-template-columns: 1fr; }
 #vista.ancha #lado { display: none; }
 #lado { background: var(--pared); color: var(--letra); }
@@ -179,16 +181,17 @@ main { flex: 1; display: flex; flex-direction: column; }
 .apartados button { font: 700 .88rem/1.2 Lexend, sans-serif; color: inherit; padding: 8px 11px; border: 2px solid currentColor; border-radius: 8px; background: none; cursor: pointer; }
 .apartados button:hover { background: color-mix(in srgb, currentColor, transparent 84%); }
 .apartados button[aria-current] { background: var(--letra); border-color: var(--letra); color: var(--pared); }
-#contenido h3 { margin: 34px 0 16px; font-size: 1.2rem; }
+#contenido h3 { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 44px 0 18px; padding: 9px 16px; border-radius: 8px; background: var(--pared); color: var(--letra); font-size: 1.2rem; }
+#contenido h3 small { font-size: 1rem; font-weight: 400; }
 #contenido h3:first-child { margin-top: 0; }
 #contenido .nota { margin: 8px 0 22px; }
-.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 30px 24px; align-items: start; }
-.app { display: block; text-decoration: none; }
-.app .captura { display: block; width: 100%; height: auto; aspect-ratio: 640 / 400; border: 2px solid var(--borde); border-radius: 8px; background: #fff; margin-bottom: 10px; }
-.app strong { display: block; line-height: 1.25; }
-.app span { display: block; margin-top: 3px; font-size: .9rem; color: var(--tinta-suave); }
-.app:hover .captura { outline: 4px solid var(--fachada); }
-.app .donde { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 7px; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 24px 20px; }
+.app { display: flex; flex-direction: column; padding-bottom: 12px; background: var(--hoja); border: 2px solid var(--borde); border-radius: 10px; overflow: hidden; text-decoration: none; }
+.app .captura { display: block; width: 100%; height: auto; aspect-ratio: 640 / 400; border-bottom: 2px solid var(--borde); background: #fff; margin-bottom: 10px; }
+.app strong { display: block; padding: 0 12px; line-height: 1.25; }
+.app > span { display: block; margin-top: 3px; padding: 0 12px; font-size: .9rem; color: var(--tinta-suave); }
+.app:hover { outline: 4px solid var(--fachada); }
+.app .donde { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: auto; padding: 10px 12px 0; }
 /* Dentro de un aula solo salen las otras aulas donde también está */
 .donde.tambien::before { content: 'También en'; font-size: .76rem; color: var(--tinta-suave); }
 .donde i { font-style: normal; font-size: .76rem; font-weight: 600; line-height: 1.3; padding: 2px 7px; border-radius: 5px; background: var(--pared); color: var(--letra); }
@@ -240,8 +243,8 @@ footer p { margin: 0; text-align: center; }
   .tejado { margin: 0 -14px; }
   .letrero { left: 0; padding: 3px 7px 4px; bottom: calc(100% + 7px); } .letrero::before { height: 9px; } .letrero b { font-size: 1.05rem; } .letrero span { font-size: .74rem; } .campana { width: 84px; left: 54%; } .antena { width: 66px; left: auto; right: 5%; }
   .losa { height: 42px; padding: 0 12px; font-size: .86rem; }
-  .rejilla { grid-template-columns: 1fr 1fr; gap: 24px 14px; }
-  .app strong { font-size: .93rem; } .app span { font-size: .82rem; }
+  .rejilla { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+  .app strong { font-size: .93rem; padding: 0 9px; } .app > span { font-size: .82rem; padding: 0 9px; } .app .donde { padding: 8px 9px 0; }
 }
 /* Donde no cabe en el tejado, el letrero de los grupos está plantado en el césped */
 @media (max-width: 800px) {

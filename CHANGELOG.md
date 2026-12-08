@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.8.0 · 2026-12-08
+
+Dentro de un aula, el fondo toma su color, cada apartado tiene su rótulo con el número de aplicaciones y cada aplicación va en una tarjeta.
+
 ## 1.7.0 · 2026-12-08
 
 Cada aplicación dice siempre en qué temas y apartados está; dentro de un aula, solo las otras aulas donde también está.

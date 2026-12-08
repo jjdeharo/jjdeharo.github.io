@@ -61,7 +61,7 @@
         b.onclick = () => { elegido = id; marcar(); document.getElementById('apartado-' + id).scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth' }); };
         return b;
       })));
-      apps.append(...llenos.flatMap(([id, nombre, lista]) => [el('h3', { id: 'apartado-' + id }, nombre), rejilla(lista)]));
+      apps.append(...llenos.flatMap(([id, nombre, lista]) => [el('h3', { id: 'apartado-' + id }, nombre, el('small', {}, String(lista.length), el('span', { class: 'oculto' }, ' aplicaciones'))), rejilla(lista)]));
     } else { franja.append(el('p', {}, t.frase)); apps.append(rejilla(fichasDe(t))); }
     etiquetas(t.id);
     contenido.replaceChildren(cabeza, apps);

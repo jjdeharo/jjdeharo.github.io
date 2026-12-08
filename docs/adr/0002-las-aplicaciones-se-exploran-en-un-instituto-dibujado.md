@@ -17,6 +17,9 @@ baja que queda fija al desplazarse. Los temas con unas 15 aplicaciones o más se
 parten en apartados. Una aplicación puede estar en dos temas, y cada una lleva
 etiquetas con los temas y apartados en que está; dentro de un aula solo salen las de
 las otras aulas («También en»), porque la propia ya la dicen el título y el apartado.
+Dentro, el fondo toma en suave el color de la pared del aula, cada apartado empieza
+con un rótulo de ese color y cada aplicación va en una tarjeta blanca, para que se
+distinga dónde acaba una cosa y empieza otra.
 Lo que no es de clase (el tiempo, el barrio, la cocina) está en una casa junto al
 instituto, «Fuera de clase»; en pantallas pequeñas es un aula más. El blog y los
 grupos de Telegram son letreros del tejado (en el móvil, el de los grupos está en el
