@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.5.2 · 2026-12-08
+
+La descripción emergente de los grupos de Telegram no se sale de la pantalla.
+
 ## 1.5.1 · 2026-12-08
 
 La descripción emergente de cada grupo de Telegram dice de qué trata.

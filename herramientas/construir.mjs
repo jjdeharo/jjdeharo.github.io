@@ -102,7 +102,7 @@ const grupos = `<div class="letrero grupos"><svg viewBox="0 0 24 24" aria-hidden
   [['chatgpt', 'ChatGPT-IA-edu', 'ChatGPTedu', 'Uso de la inteligencia artificial en educación: experiencias, herramientas y dudas.'],
     ['vce', 'Vibe Coding Educativo', 'vceduca', 'Creación de aplicaciones educativas con IA, describiendo con palabras lo que se quiere.'],
     ['exelearning', 'eXeLearning', 'eXeLearning', 'Ayuda y recursos para quienes crean materiales didácticos con el programa eXeLearning.']].map(([id, nombre, tg, trata]) =>
-    `<a href="https://t.me/${tg}" target="_blank" rel="noopener" title="Grupo de Telegram ${nombre}&#10;${trata}"><img src="recursos/grupos/${id}.webp" width="160" height="160" alt=""><i class="oculto">Grupo de Telegram </i><span>${nombre}</span></a>`).join('') + '</div>';
+    `<a href="https://t.me/${tg}" target="_blank" rel="noopener" aria-describedby="trata-${id}"><img src="recursos/grupos/${id}.webp" width="160" height="160" alt=""><i class="oculto">Grupo de Telegram </i><span>${nombre}</span><small id="trata-${id}" aria-hidden="true"><b>${nombre}</b>${trata}</small></a>`).join('') + '</div>';
 
 const salida = leer('herramientas/plantilla.html')
   .replaceAll('{{TOTAL}}', apps.length).replaceAll('{{VERSION}}', version)
