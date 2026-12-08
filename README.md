@@ -48,6 +48,26 @@ La carpeta `meteo-local` y `404.html` redirigen direcciones antiguas.
 ## Licencias
 
 © 2026 [Juan José de Haro](https://bilateria.org). Código, AGPL v3 ([LICENSE](LICENSE));
-textos, dibujos y capturas, CC BY-SA 4.0 ([LICENSE-CONTENIDOS](LICENSE-CONTENIDOS)).
-Tipografía Lexend (OFL) e iconos de [Lucide](https://lucide.dev) (ISC). Hecho con IA,
-[nivel 4 del MIAE](https://jjdeharo.github.io/miae/?nivel=4), con Claude.
+textos, dibujos y capturas, CC BY-SA 4.0 ([LICENSE-CONTENIDOS](LICENSE-CONTENIDOS)),
+salvo el material de otros.
+
+### Material de otros
+
+| Qué | De quién | Licencia |
+|---|---|---|
+| Tipografía [Lexend](https://github.com/googlefonts/lexend) | The Lexend Project Authors | [OFL 1.1](recursos/fuentes/OFL.txt) |
+| Iconos de los botones | [Lucide](https://lucide.dev) | ISC |
+| Icono de Telegram | [Simple Icons](https://simpleicons.org) | CC0; la marca es de Telegram |
+| Logotipo de [eXeLearning](https://github.com/exelearning/exelearning) | Proyecto eXeLearning | AGPL v3, como el programa |
+| Mapas en las capturas del Planificador de rutas y de El viaje del Beagle | [OpenStreetMap](https://www.openstreetmap.org/copyright) y quienes colaboran en él | ODbL |
+| Emojis en las capturas | [Noto Emoji](https://github.com/googlefonts/noto-emoji), de Google | OFL 1.1 |
+
+La imagen del grupo ChatGPT-IA-edu y la foto de la captura del Visor 360° están
+generadas con IA.
+
+## Uso de IA
+
+Hecho con IA, en el [nivel 4 del MIAE](https://jjdeharo.github.io/miae/?nivel=4)
+(cocreación), con Claude: el autor ha decidido la organización y el diseño, y ha probado
+la página para detectar errores y aspectos que mejorar. La accesibilidad y el
+funcionamiento se comprueban además con pruebas automáticas en cada cambio.

@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.9.1 · 2026-12-08
+
+Correcciones de la evaluación VCER: créditos del material ajeno, qué ha comprobado el autor y fichas de los boletines y de Presión osmótica.
+
 ## 1.9.0 · 2026-12-08
 
 - Se puede compartir un aula, un apartado, una aplicación o varias elegidas.
