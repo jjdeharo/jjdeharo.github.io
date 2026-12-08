@@ -1,6 +1,6 @@
 # Cambios
 
-## 1.3.2 · 2026-12-08
+## 1.5.1 · 2026-12-08
 
 La descripción emergente de cada grupo de Telegram dice de qué trata.
 
