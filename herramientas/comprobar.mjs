@@ -71,9 +71,9 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.waitForTimeout(150);
     if (!(await p.evaluate(() => document.getElementById('apartado-' + location.hash.split('/')[1])?.getBoundingClientRect().top < innerHeight / 2))) mal('la etiqueta no lleva a su apartado');
     await p.locator('.linea .compartir').click();
-    await p.getByText('Elegir varias aplicaciones').click();
+    await p.getByText('Elegir varios recursos').click();
     for (const i of [0, 1]) await p.locator('#contenido .app .abrir').nth(i).click();
-    if ((await p.locator('#barra p').innerText()) !== '2 aplicaciones') mal('no se pueden elegir varias');
+    if ((await p.locator('#barra p').innerText()) !== '2 recursos') mal('no se pueden elegir varias');
     await revisar('eligiendo');
     const dos = await p.locator('#contenido .app').evaluateAll((x) => x.slice(0, 2).map((y) => y.dataset.id).join(','));
     await p.getByText('Salir', { exact: true }).click();
@@ -86,7 +86,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     if (!(await p.locator('#contenido .app').count())) mal('el buscador no encuentra «estadística»');
     await p.fill('#q', 'zzzz');
     await p.waitForTimeout(150);
-    if (!/Ninguna/.test(await p.locator('#rotulo').innerText())) mal('el buscador no avisa cuando no hay resultados');
+    if (!/Ningún/.test(await p.locator('#rotulo').innerText())) mal('el buscador no avisa cuando no hay resultados');
     await p.close();
   }
   await b.close();

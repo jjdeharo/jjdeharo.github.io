@@ -318,7 +318,7 @@ footer p { margin: 0; text-align: center; }
   .puerta { order: 2; background: linear-gradient(#f4ead2 0 calc(100% - 50px), #cdb98f 0); }
   .plantas > .puerta { grid-column: 1 / -1; }
   .puerta > svg { height: 112px; aspect-ratio: auto; }
-  .puerta b::after { content: ' las aplicaciones'; }
+  .puerta b::after { content: ' el instituto'; }
   #vista { display: flex; flex-direction: column; }
   #contenido { display: contents; }
   .cabeza { display: contents; }

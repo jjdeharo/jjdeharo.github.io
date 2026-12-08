@@ -11,3 +11,4 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [3](0003-las-aplicaciones-nuevas-entran-solas.md) | Las aplicaciones nuevas entran solas | aceptado |
 | [4](0004-se-comparte-con-un-enlace-que-lleva-dentro-lo-elegido.md) | Se comparte con un enlace que lleva dentro lo elegido | aceptado |
 | [5](0005-los-articulos-del-blog-se-copian-en-la-pagina.md) | Los artículos del blog se copian en la página | aceptado |
+| [6](0006-los-textos-estan-en-la-biblioteca.md) | Los textos están en la Biblioteca | aceptado |

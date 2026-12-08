@@ -63,7 +63,7 @@
         b.onclick = () => { elegido = id; marcar(); document.getElementById('apartado-' + id).scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth' }); };
         return b;
       })));
-      apps.append(...llenos.flatMap(([id, nombre, lista]) => [el('div', { class: 'rotulo', id: 'apartado-' + id }, el('h3', {}, nombre), el('small', {}, String(lista.length), el('span', { class: 'oculto' }, ' aplicaciones')), botonCompartir(nombre, () => enlace(`${t.id}/${id}`), true)), rejilla(lista)]));
+      apps.append(...llenos.flatMap(([id, nombre, lista]) => [el('div', { class: 'rotulo', id: 'apartado-' + id }, el('h3', {}, nombre), el('small', {}, String(lista.length), el('span', { class: 'oculto' }, ' recursos')), botonCompartir(nombre, () => enlace(`${t.id}/${id}`), true)), rejilla(lista)]));
     } else { franja.append(el('p', {}, t.frase)); apps.append(rejilla(fichasDe(t))); }
     etiquetas(t.id);
     contenido.replaceChildren(cabeza, apps);
@@ -88,9 +88,9 @@
     const caja = contenido.querySelector('.rejilla'), porFila = getComputedStyle(caja).gridTemplateColumns.split(' ').length;
     const vistas = [...caja.children].slice(0, porFila < 4 ? porFila * 2 : porFila);
     caja.replaceChildren(...vistas);
-    const otras = el('button', { type: 'button', class: 'otras' }, 'Otras');
+    const otras = el('button', { type: 'button', class: 'otras' }, 'Otros');
     otras.onclick = () => { verAzar(); contenido.querySelector('.otras').focus(); };
-    contenido.querySelector('.linea .compartir').replaceWith(otras, botonCompartir('estas aplicaciones', () => enlace('apps=' + vistas.map((f) => f.dataset.id).join(',')), true));
+    contenido.querySelector('.linea .compartir').replaceWith(otras, botonCompartir('estos recursos', () => enlace('apps=' + vistas.map((f) => f.dataset.id).join(',')), true));
   }
   const creditos = $('#texto-creditos');
   creditos.remove();
@@ -146,7 +146,7 @@
         o.innerHTML = icono('hecho'); o.append(el('span', { role: 'status' }, 'Enlace copiado'));
         setTimeout(() => { if (o.isConnected && menu.matches(':popover-open')) menu.hidePopover(); }, 1300);
       }),
-      ...(varias ? [opcion('varias', 'Elegir varias aplicaciones', () => { menu.hidePopover(); elegirVarias(varias === true ? null : varias); })] : []));
+      ...(varias ? [opcion('varias', 'Elegir varios recursos', () => { menu.hidePopover(); elegirVarias(varias === true ? null : varias); })] : []));
     menu.showPopover();
     abridor = b; desde = scrollY; b.setAttribute('aria-expanded', 'true');
     // Junto al botón y siempre dentro de la pantalla
@@ -176,10 +176,10 @@
   const bCompartir = el('button', { type: 'button', class: 'si', 'aria-expanded': 'false' }, 'Compartir');
   const bSalir = el('button', { type: 'button' }, 'Salir');
   barra.append(queda, bCompartir, bSalir);
-  const cuantas = (n) => `${n} ${n === 1 ? 'aplicación' : 'aplicaciones'}`;
+  const cuantas = (n) => `${n} ${n === 1 ? 'recurso' : 'recursos'}`;
   function contar() {
     const n = elegidas().length;
-    queda.textContent = n ? cuantas(n) : 'Marca las que quieras';
+    queda.textContent = n ? cuantas(n) : 'Marca los que quieras';
     bCompartir.disabled = !n;
   }
   function elegirVarias(f) { document.body.classList.add('eligiendo'); barra.hidden = false; if (f) casilla(f).checked = true; contar(); }
@@ -229,17 +229,17 @@
     portada.hidden = cesped.hidden = dentro; vista.hidden = !dentro; document.body.classList.toggle('dentro', dentro);
     if (document.activeElement !== q) q.value = texto;
     if (t) verTema(t);
-    else if (h === 'todas') verLista('Todas las aplicaciones', [...fichas].sort(alfabetico), [`${fichas.length}, por orden alfabético.`]);
+    else if (h === 'todas') verLista('Todo el instituto', [...fichas].sort(alfabetico), [`${fichas.length}, por orden alfabético.`]);
     else if (h === 'nuevas') verLista('Últimas aplicaciones', fichas.filter((f) => f.dataset.alta).sort((a, b) => b.dataset.alta.localeCompare(a.dataset.alta)).slice(0, 15));
     else if (h === 'azar') verAzar();
     else if (h === 'creditos') verCreditos();
     else if (ids.length) {
       const r = ids.map((id) => fichas.find((f) => f.dataset.id === id)).filter(Boolean);
-      verLista(r.length ? `Selección de ${r.length} ${r.length === 1 ? 'aplicación' : 'aplicaciones'}` : 'Estas aplicaciones ya no están', r);
+      verLista(r.length ? `Selección de ${cuantas(r.length)}` : 'Estos recursos ya no están', r);
     } else if (texto) {
       const r = buscar(texto);
       const nota = r.length ? [] : ['Prueba con otra palabra o entra en un aula.'];
-      verLista(r.length ? `${r.length} ${r.length === 1 ? 'aplicación' : 'aplicaciones'} con «${texto}»` : `Ninguna aplicación con «${texto}»`, r, nota);
+      verLista(r.length ? `${cuantas(r.length)} con «${texto}»` : `Ningún recurso con «${texto}»`, r, nota);
     } else document.title = 'IES Bilateria · aplicaciones gratuitas';
     antes = h;
     if (h === 'blog') abrirTablon();

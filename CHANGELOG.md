@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.12.0 · 2026-12-08
+
+- El aula «Boletines y guías» es ahora la Biblioteca, con 31 guías, libros, apuntes y artículos nuevos.
+- Dibujo nuevo en «Estudiar y practicar».
+- La colección de prompts, ya finalizada, deja de salir.
+
 ## 1.11.1 · 2026-12-08
 
 La colección de prompts consta como finalizada.

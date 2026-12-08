@@ -1,7 +1,7 @@
 # IES Bilateria
 
-Índice de todas las aplicaciones de Juan José de Haro, educativas o no, con buscador
-y ordenadas por temas. Cada tema es un aula de un instituto dibujado en corte; lo que
+Índice de todas las aplicaciones de Juan José de Haro, educativas o no, y de sus guías,
+libros y apuntes, con buscador y por temas. Cada tema es un aula de un instituto dibujado en corte; lo que
 no es de clase está en la casa de al lado.
 
 **Abrir el índice:** https://jjdeharo.github.io/
@@ -23,6 +23,9 @@ Los artículos del tablón de anuncios, que abre el letrero del tejado, son los 
 Una tarea de GitHub lo mira cuatro veces al día, saca las capturas que faltan y publica los
 cambios. Una aplicación nueva entra sola, con un tema asignado por reglas; se afina
 después en el catálogo.
+
+Los textos de la Biblioteca se añaden a mano en el catálogo. Su imagen la hace
+`herramientas/cubiertas.mjs`, con la cubierta de `dibujos/cubiertas/` o una dibujada.
 
 ## Cambiar algo
 

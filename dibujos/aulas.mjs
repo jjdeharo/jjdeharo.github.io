@@ -187,7 +187,31 @@ A.ia = () => sala('#7f86d9', '#6a70c7', '#4a4f8f') + lampara(162, 4) +
   portatilConCara(196, 178, 0.135, '#5a3fb5', undefined, -14) + portatilConCara(268, 178, 0.17, '#e0562f', 'M-30,-120q30,52 60,0', -14) + portatilConCara(336, 178, 0.125, '#23749c', 'M-28,-110q28,20 56,0', -14) +
   g('translate(144 177)', p('M-8-18H8L6 0H-6z', '#fff') + l('M8-14q8 0 6 6t-7 4', '#fff', 3) + l('M-3-23q-3-4 0-8M3-23q-3-4 0-8', 'rgba(255,255,255,.7)', 1.800)) + g('translate(58 177)', r(-12, -4, 30, 4, '#3f7fd0') + r(-10, -8, 26, 4, '#f2b632'));
 
-A.estudiar = () => r(0, 0, 400, 250, '#b4764a') + r(0, 226, 400, 24, '#6d4630') +
+A.estudiar = () => sala('#f6b7c4', '#ec9caf', '#9d8577') + lampara(292, 4) + ventana(26, 34, 60, 66) +
+  // El camino de ejercicios, que se abre según se acierta o no
+  r(116, 22, 138, 92, '#8c5a34', 4) + r(121, 27, 128, 82, '#fffdf4') +
+  l('M138 68H162M162 68L188 46H214M162 68L188 90H214', '#b8c2d3', 4) + l('M138 68H162L188 46H214', '#3fa66b', 4) +
+  c(138, 68, 10, '#3f7fd0') + c(170, 61, 9, '#3fa66b') + c(196, 46, 10, '#3fa66b') + c(196, 90, 9, '#d8dee8') + c(228, 90, 9, '#d8dee8') + p('M228 33l4 8.400 9.200 1.200-6.700 6.400 1.700 9.200-8.200-4.500-8.200 4.500 1.700-9.200-6.700-6.400 9.200-1.200z', '#f2b632') +
+  l('M134 68l3 3 6-6M166 61l3 3 5-5M192 46l3 3 6-6', '#fff', 2.200) +
+  // La pregunta del tutor
+  p('M318 46H374Q384 46 384 56V92Q384 102 374 102H362L352 118L346 102H318Q308 102 308 92V56Q308 46 318 46z', '#fff') + t(346, 91, '?', 46, '#5a3fb5', 'font-weight="700" text-anchor="middle"') +
+  // Quien practica mecanografía
+  persona({ x: 62, piel: PIEL.oscura, pelo: PELO.negro, peinado: 'rizado', ropa: '#2f6d7a', mira: 1, cascos: true, bi: [-24, -60, 22, -54], bd: [34, -66, 48, -54] }) +
+  // Quien estudia con el tutor
+  persona({ x: 268, piel: PIEL.clara, pelo: PELO.pelirrojo, peinado: 'coleta', ropa: '#3fa66b', mira: 1, gafas: true, bi: [-26, -62, -8, -53], bd: [28, -62, 14, -53] }) +
+  mesa(18, 184, 172, 44, '#f0c58a', '#a96f43', 30) + mesa(212, 184, 176, 44, '#f0c58a', '#a96f43', 30) +
+  // Ordenador, con las letras que hay que teclear
+  r(146, 166, 10, 12, '#6b7284') + r(134, 174, 34, 4, '#5b6273', 2) + r(112, 116, 76, 52, TINTA, 4) + r(116, 120, 68, 44, '#0f7f86', 2) +
+  [['a', '#fff'], ['s', '#ffe08a'], ['d', '#fff'], ['f', '#fff']].map(([x, col], i) => r(120 + i * 15.500, [130, 138, 126, 134][i], 13, 14, 'rgba(255,255,255,.18)', 2) + t(126.500 + i * 15.500, [141, 149, 137, 145][i], x, 12, col, 'font-weight="700" text-anchor="middle"')).join('') +
+  p('M84 176L90 168H132L128 176z', '#e7ebf2') + p('M84 176H128V179H84z', '#b8c2d3') + l('M92 171H128M90 174H126', '#8a97ab', 1.600, 'stroke-dasharray="3 2" stroke-linecap="butt"') +
+  // Portátil del tutor, cuaderno y temporizador con forma de tomate
+  portatilConCara(346, 177, 0.15, '#5a3fb5', undefined, -14) +
+  g('translate(271 177)', p('M-22 0L-18-8H24L28 0z', '#fff') + l('M3-8V0', '#b8c2d3', 1.500) + l('M-12-5H-2M-14-2H-2M8-5H18', '#9db7dc', 1.300)) +
+  g('translate(228 177) scale(.8)', e(0, -15, 18, 16, '#e2432f') + p('M-18-15A18 16 0 0 0 18-15z', '#cb3524') + r(-18, -16, 36, 2, '#a82a1b') + p('M0-28L-11-34L-3-34L0-40L3-34L11-34z', '#3f8f5b') + l('M0-12V-7M-7-12.500V-9M7-12.500V-9', '#fff', 1.600)) +
+  // Mochila
+  g('translate(200 244)', l('M-8-38Q0-50 8-38', '#24508f', 4) + r(-18, -40, 36, 40, '#3f7fd0', 10) + r(-13, -20, 26, 18, '#2f63b0', 5) + l('M-13-13H13', '#ffe08a', 2));
+
+A.leer = () => r(0, 0, 400, 250, '#b4764a') + r(0, 226, 400, 24, '#6d4630') +
   // Estanterías de pared a pared
   [0, 1, 2, 3].map(f => r(0, 52 + f * 52, 400, 6, '#8c5733') + r(0, 6 + f * 52, 400, 46, '#9a6239')).join('') + [0, 132, 264, 394].map(x => r(x, 0, 6, 226, '#8c5733')).join('') +
   (() => { const col = ['#e2574c', '#2f4a7d', '#f2b632', '#3fa66b', '#8a5cc2', '#f4f1e8', '#3f7fd0', '#d9885c', '#23304f', '#9fdcc0']; let s = ''; let k = 7;
@@ -204,28 +228,11 @@ A.estudiar = () => r(0, 0, 400, 250, '#b4764a') + r(0, 226, 400, 24, '#6d4630') 
   g('translate(224 176)', r(-14, -5, 28, 5, '#a9812f', 2) + r(-2.500, -44, 5, 40, '#c99b3c') + p('M-30-44Q-28-60 0-60T30-44z', '#2f7f4f') + `<path class="luz-mesa" d="M-28-43H28L64 0H-64z" fill="#fff0b0" opacity=".28"/>`) +
   // Portátil con teclado
   g('translate(296 176)', p('M-30-32H30L34 0H-34z', '#5e6b84') + p('M-34 0H34V4H-34z', '#49566f') + c(0, -16, 4, '#8a97ab')) +
-  // Temporizador de cocina con forma de tomate
-  g('translate(78 176)', e(0, -15, 18, 16, '#e2432f') + p('M-18-15A18 16 0 0 0 18-15z', '#cb3524') + r(-18, -16, 36, 2, '#a82a1b') + p('M0-28L-11-34L-3-34L0-40L3-34L11-34z', '#3fa66b') + l('M0-12V-7M-7-12.500V-9M7-12.500V-9', '#fff', 1.600)) +
+  // Periódicos del día
+  g('translate(82 176)', r(-24, -6, 48, 6, '#e7ebf2', 1) + r(-22, -12, 46, 6, '#fff', 1) + r(-25, -18, 48, 6, '#e7ebf2', 1) + p('M-22-18L-14-32H30L23-18z', '#fff') + p('M-11-30H26L25-27H-12.700z', TINTA) + l('M-14-24H4M-16-21H2M9-24H22M8-21H20', '#aeb8cc', 1.400)) +
   g('translate(356 176)', r(-18, -8, 34, 8, '#3f7fd0', 1) + r(-15, -15, 30, 7, '#f2b632', 1) + r(-18, -23, 32, 8, '#8a5cc2', 1)) +
   // Un gato dormido en el suelo
   g('translate(206 244) scale(.95)', e(0, -11, 28, 13, '#3a3240') + c(-22, -15, 11, '#3a3240') + p('M-31-20L-30-31L-23-25zM-21-26L-14-31L-13-20z', '#3a3240') + l('M26-8Q36 2 14 1Q0 2-8 1', '#3a3240', 6) + l('M-28-14q2 2 4 0M-21-14q2 2 4 0', '#f4f1e8', 1.200));
-
-A.leer = () => sala('#f6b7c4', '#ec9caf', '#9d8577') + lampara(60, 10) +
-  // Tablón de anuncios
-  r(112, 22, 140, 88, '#8c5a34', 4) + r(118, 28, 128, 76, '#d9a566') +
-  [[132, 38, 34, 26, '#fff', -4], [176, 36, 26, 34, '#ffe08a', 3], [212, 40, 26, 24, '#9fdcc0', -5], [134, 72, 28, 24, '#a9cdf2', 4], [206, 72, 34, 26, '#fff', 3], [172, 78, 26, 20, '#f6b7c4', -3]].map(([x, y, w, h, col, a], i) =>
-    g(`rotate(${a} ${x + w / 2} ${y + h / 2})`, r(x, y, w, h, col) + [0, 1, 2].map(k => r(x + 4, y + 8 + k * 5, w - (k === 2 ? 16 : 8), 2, 'rgba(35,48,79,.45)')).join('') + c(x + w / 2, y + 2, 2.600, ['#e2574c', '#3f7fd0', '#3fa66b'][i % 3]))).join('') +
-  // Quiosco de prensa
-  r(268, 74, 116, 154, '#2f7f4f', 3) + p('M258 78L270 44H382L394 78z', '#fff') + [0, 1, 2, 3].map(i => p(`M${258 + i * 34} 78L${270 + i * 28} 44H${284 + i * 28}L${275 + i * 34} 78z`, '#e2574c')).join('') +
-  [0, 1, 2, 3].map(i => `<path d="M${258 + i * 34} 78h17a8.500 8.500 0 0 1-17 0z" fill="#e2574c"/><path d="M${275 + i * 34} 78h17a8.500 8.500 0 0 1-17 0z" fill="#fff"/>`).join('') +
-  r(276, 96, 100, 56, '#24633d') + [['#fff', 'BOLETÍN', '#e2574c'], ['#ffe08a', 'GUÍA', '#2f4a7d'], ['#fff', 'DIARIO', '#23304f']].map(([col, txt, ti], i) => g(`translate(${281 + i * 32} 100)`, r(0, 0, 28, 46, col, 1) + t(14, 10, txt, 6.200, ti, 'font-weight="700" text-anchor="middle"') + r(3, 14, 22, 13, ['#a9cdf2', '#f6b7c4', '#c5e3a1'][i]) + r(3, 31, 22, 2, '#b8c2d3') + r(3, 35, 22, 2, '#b8c2d3') + r(3, 39, 14, 2, '#b8c2d3'))).join('') +
-  r(272, 160, 108, 6, '#24633d') + [0, 1, 2].map(i => g(`translate(${280 + i * 34} 172)`, r(0, 0, 28, 46, ['#8fd3d8', '#fff', '#c9bdf0'][i], 1) + r(3, 4, 22, 5, ['#2f4a7d', '#e2574c', '#8a5cc2'][i], 1) + r(3, 13, 22, 14, '#fffdf4') + r(3, 31, 22, 2, 'rgba(35,48,79,.35)') + r(3, 36, 16, 2, 'rgba(35,48,79,.35)'))).join('') +
-  // Banco, con dos personas leyendo
-  r(26, 186, 190, 9, '#a96f43', 2) + r(40, 194, 8, 34, '#8c5a34') + r(194, 194, 8, 34, '#8c5a34') + r(26, 150, 190, 8, '#a96f43', 2) + r(26, 166, 190, 8, '#a96f43', 2) + r(34, 150, 6, 40, '#8c5a34') + r(202, 150, 6, 40, '#8c5a34') +
-  persona({ x: 78, y: 232, sentada: 'frente', piel: PIEL.morena, pelo: PELO.negro, peinado: 'corto', ropa: '#2f4a7d', pantalon: '#5e4a3a', barba: true, mira: 0, bi: [-30, -60, -26, -62], bd: [30, -60, 26, -62],
-    sobre: g('translate(0 -60)', p('M-32-18L0-14L32-18V16L0 20L-32 16z', '#fff') + l('M0-14V20', '#b8c2d3', 1.500) + r(-27, -12, 22, 5, TINTA, 0, 'transform="skewY(6)"') + [0, 1, 2].map(i => r(-27, -2 + i * 6, 22, 2, '#b8c2d3')).join('') + r(6, -9, 20, 12, '#a9cdf2') + r(6, 6, 20, 2, '#b8c2d3') + r(6, 11, 14, 2, '#b8c2d3')) }) +
-  persona({ x: 164, y: 232, sentada: 'frente', piel: PIEL.clara, pelo: PELO.rubio, peinado: 'melena', ropa: '#3fa66b', pantalon: '#33415f', mira: 1, bi: [-26, -60, -4, -60], bd: [26, -60, 18, -62],
-    sobre: g('translate(8 -66) rotate(8)', r(-14, -18, 28, 38, TINTA, 4) + r(-11, -14, 22, 30, '#e6f0fb', 1) + r(-8, -10, 16, 4, '#e2574c') + [0, 1, 2].map(i => r(-8, -2 + i * 5, 16, 2, '#9db7dc')).join('')) });
 
 // El hueco de la escalera, de 150 × 250: con ventana arriba y la puerta de la calle abajo
 const tramo = () => r(0, 0, 150, 250, '#f4ead2') + r(0, 226, 150, 24, '#cdb98f') +

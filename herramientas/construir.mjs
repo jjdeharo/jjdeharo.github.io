@@ -37,7 +37,7 @@ const temaDe = (x) => {
   const s = llano([x.titulo, x.descripcion, ...(x.palabras_clave || [])].join(' '));
   const tiene = (v, t) => (v || []).some((y) => y.includes(t));
   if (/exelearning|elpx/.test(s)) return ['exe'];
-  if (/boletin|guia /.test(s) && tiene(x.tipo, 'Colección')) return ['leer'];
+  if (/boletin|guia /.test(s) && tiene(x.tipo, 'Colección')) return [/boletin/.test(s) ? 'leer:prensa' : 'leer:guias'];
   if (/transcri|audio|video|sonido/.test(s)) return ['medios'];
   if (/inteligencia artificial|chatbot|prompt/.test(s) || tiene(x.tipo, 'Asistente')) return ['ia'];
   if (tiene(x.areas, 'Matemático') && x.areas.length < 3) return ['mates:numeros'];
@@ -67,9 +67,9 @@ for (const x of hay('datos/descubiertas.json') ? json('datos/descubiertas.json')
   apps.push({ id: slug(x.nombre), url: x.url, alta: x.alta, temas: temaDe({ titulo: x.nombre, descripcion: x.frase, tipo: [], areas: [] }), nombre: x.nombre, frase: corta(x.frase), palabras: [] });
 }
 
-// 3. El orden: primero las que tienen sitio propio y, entre ellas, las últimas; los boletines y las guías, al final.
+// 3. El orden: primero las que tienen sitio propio y, entre ellas, las últimas; los textos de la Biblioteca, al final.
 // Las que llevan «orden» van delante de las demás, de menor a mayor (una colección y sus aplicaciones, seguidas)
-const rango = ({ url: u, temas: [t] }) => (t === 'leer' ? 3 : /^https:\/\/(?!jjdeharo)[^/]+\.github\.io/.test(u) ? 0 : /jjdeharo\.github\.io\/(?!utilidades|app\/|labia)/.test(u) ? 1 : 2);
+const rango = ({ url: u, temas: [t] }) => (t.split(':')[0] === 'leer' ? 3 : /^https:\/\/(?!jjdeharo)[^/]+\.github\.io/.test(u) ? 0 : /jjdeharo\.github\.io\/(?!utilidades|app\/|labia)/.test(u) ? 1 : 2);
 apps.reverse().sort((a, b) => (a.orden ? -1 : rango(a)) - (b.orden ? -1 : rango(b)) || (a.orden || 0) - (b.orden || 0));
 
 const nombreTema = new Map(temas.map((t) => [t.id, t.nombre]));
@@ -92,12 +92,12 @@ const donde = (a) => `<small class="donde">${a.temas.map((x) => {
 // Toda la ficha abre la aplicación (.abrir la cubre entera), menos las etiquetas, que llevan a su aula
 const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-alta="${a.alta}"` : ''} data-temas="${a.temas.join(' ')}" data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${imagen(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong>${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${donde(a)}</article>`;
 
-const aula = (t) => `<a class="aula${t.id === 'casa' ? ' casa' : ''}" style="--pared:${t.pared};--letra:${t.texto}" href="#${t.id}" id="aula-${t.id}" aria-describedby="frase-${t.id}"><svg viewBox="0 0 400 250" aria-hidden="true"><use href="#d-${t.id}"/></svg><em class="frase" id="frase-${t.id}" aria-hidden="true">${esc(t.frase)}</em><span class="losa"><b>${esc(t.nombre)}</b> <small>${cuenta(t.id)}<span class="oculto"> aplicaciones</span></small></span></a>`;
+const aula = (t) => `<a class="aula${t.id === 'casa' ? ' casa' : ''}" style="--pared:${t.pared};--letra:${t.texto}" href="#${t.id}" id="aula-${t.id}" aria-describedby="frase-${t.id}"><svg viewBox="0 0 400 250" aria-hidden="true"><use href="#d-${t.id}"/></svg><em class="frase" id="frase-${t.id}" aria-hidden="true">${esc(t.frase)}</em><span class="losa"><b>${esc(t.nombre)}</b> <small>${cuenta(t.id)}<span class="oculto"> recursos</span></small></span></a>`;
 // La escalera recorre todo el instituto: las últimas, unas cuantas al azar y, por la puerta, todas
 const hueco = (d, ir, rotulo, ayuda) => `<a class="hueco" href="#${ir}" title="${ayuda}"><svg viewBox="0 0 150 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use href="#d-${d}"/></svg><span class="losa"><b>${rotulo}</b></span></a>`;
-const puerta = `<a class="hueco puerta" href="#todas" title="Todas las aplicaciones, por orden alfabético"><svg viewBox="0 0 150 250" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><use href="#d-puerta"/></svg><span class="losa"><b>Todas</b></span></a>`;
+const puerta = `<a class="hueco puerta" href="#todas" title="Todo, por orden alfabético"><svg viewBox="0 0 150 250" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><use href="#d-puerta"/></svg><span class="losa"><b>Todo</b></span></a>`;
 const A = temas.map(aula);
-const plantas = [...A.slice(0, 2), hueco('escalera', 'nuevas', 'Nuevas', 'Las últimas aplicaciones'), ...A.slice(2, 4), ...A.slice(4, 6), hueco('escalera2', 'azar', 'Al azar', 'Unas cuantas aplicaciones al azar'), ...A.slice(6, 8), ...A.slice(8, 10), puerta, ...A.slice(10)].join('\n');
+const plantas = [...A.slice(0, 2), hueco('escalera', 'nuevas', 'Nuevas', 'Las últimas aplicaciones'), ...A.slice(2, 4), ...A.slice(4, 6), hueco('escalera2', 'azar', 'Al azar', 'Unos cuantos recursos al azar'), ...A.slice(6, 8), ...A.slice(8, 10), puerta, ...A.slice(10)].join('\n');
 const defs = Object.entries(AULAS).map(([id, f]) => `<symbol id="d-${id}" viewBox="0 0 ${/escalera|puerta/.test(id) ? 150 : 400} 250">${f().replace(/(\d\.\d)0+(?=\D)/g, '$1')}</symbol>`).join('\n');
 
 // Los grupos de Telegram, en un letrero del tejado: el icono de Telegram y, de cada grupo, su foto y su nombre
@@ -127,4 +127,4 @@ const salida = leer('herramientas/plantilla.html')
 fs.writeFileSync(new URL('index.html', RAIZ), salida);
 const sinCaptura = apps.filter((a) => !a.recorte && !hay(`capturas/${a.id}.webp`)).map(({ id, url }) => ({ id, url }));
 fs.writeFileSync(new URL('datos/sin-captura.json', RAIZ), JSON.stringify(sinCaptura, null, 1) + '\n');
-console.log(`${apps.length} aplicaciones · ${sinCaptura.length} sin captura · index.html ${(salida.length / 1024).toFixed(0)} KB`);
+console.log(`${apps.length} recursos · ${sinCaptura.length} sin captura · index.html ${(salida.length / 1024).toFixed(0)} KB`);
