@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.13.0 · 2026-12-08
+
+El sol y la luna forman parte del paisaje y cambian entre el día y la noche.
+
 ## 1.12.1 · 2026-12-08
 
 El boletín de EduMedia-IAG deja de salir.

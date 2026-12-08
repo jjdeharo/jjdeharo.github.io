@@ -287,11 +287,12 @@
   $('#buscador').addEventListener('submit', (e) => { e.preventDefault(); q.blur(); });
 
   const raiz = document.documentElement;
-  // El botón enseña adonde lleva: la luna con el tema claro, el sol con el oscuro (los dibujos, en estilos.css)
+  // En el cielo está el sol con el tema claro y la luna con el oscuro; la nube dice adonde lleva (los dibujos, en estilos.css)
   const ponTema = (t) => {
     raiz.dataset.tema = t;
-    const rotulo = t === 'oscuro' ? 'Pasar al tema claro' : 'Pasar al tema oscuro';
+    const rotulo = t === 'oscuro' ? 'Ver de día' : 'Ver de noche';
     $('#tema').setAttribute('aria-label', rotulo); $('#tema').title = rotulo;
+    $('#tema .nube > span').textContent = rotulo;
   };
   ponTema(raiz.dataset.tema);
   $('#tema').addEventListener('click', () => ponTema(raiz.dataset.tema === 'oscuro' ? 'claro' : 'oscuro'));

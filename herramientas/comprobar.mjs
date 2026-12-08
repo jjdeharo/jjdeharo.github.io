@@ -42,6 +42,15 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       if (fuera.length) mal(`a ${w}×${h} se corta ${fuera.join(', ')}`);
     }
     await p.setViewportSize({ width: ancho, height: alto });
+    // El sol pasa a la noche y la luna vuelve al día
+    const tema = () => p.evaluate(() => document.documentElement.dataset.tema);
+    const alAbrir = await tema();
+    for (const va of [alAbrir === 'claro' ? 'oscuro' : 'claro', alAbrir]) {
+      const rotulo = await p.locator('#tema .nube').innerText();
+      if (rotulo !== (va === 'oscuro' ? 'Ver de noche' : 'Ver de día')) mal(`la nube dice «${rotulo}»`);
+      await p.locator('#tema').click();
+      if ((await tema()) !== va) mal(`el sol y la luna no pasan al tema ${va}`);
+    }
     // El letrero del blog abre el tablón, y Escape lo cierra
     await p.locator('#letrero').click();
     await p.waitForTimeout(500);

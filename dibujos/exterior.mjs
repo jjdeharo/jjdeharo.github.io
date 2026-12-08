@@ -19,3 +19,10 @@ const cipres = (x, y, esc) => g(`translate(${x} ${y}) scale(${esc})`, r(-5, -16,
 export const arboles = (lado) => `<svg class="arboles ${lado}" viewBox="0 0 260 210" preserveAspectRatio="xMidYMax meet" aria-hidden="true">` + (lado === 'izquierda'
   ? cipres(54, 210, 1.05) + copa(164, 210, 1.12, '#4c9a5e', '#63b374') + e(232, 206, 26, 14, '#3f8a52')
   : g('translate(52 210)', l('M0 0V-128Q0-146 18-146', '#33415f', 6) + r(-9, -8, 18, 8, '#33415f', 2) + p('M8-146H40L34-134H14z', '#33415f') + `<circle class="farola" cx="24" cy="-130" r="9" fill="#fff3c4"/>` + `<path class="haz" d="M14-130L-46 0H94L34-130z" fill="#ffe9a0"/>`) + copa(146, 210, 1.2, '#58a35a', '#74ba70') + cipres(226, 210, 0.8)) + '</svg>';
+
+// El sol y la luna, que cambian el tema (100 × 100)
+const doce = (f) => Array.from({ length: 12 }, (_, i) => f(i * 30)).join('');
+export const sol = `<svg class="sol" viewBox="-50 -50 100 100" aria-hidden="true"><g class="rayos">` + doce((a) => `<path transform="rotate(${a})" d="M-5.500-34L0-${a % 60 ? 45 : 49}L5.500-34z" fill="#ffb01f"/>`) + '</g>' +
+  c(0, 0, 30, '#ffb01f') + c(0, 0, 27, '#ffd24d') + p('M-20-4A20 20 0 0 1-4-20Q-12-14-20-4z', '#ffe9a0') + '</svg>';
+export const luna = `<svg class="luna" viewBox="-50 -50 100 100" aria-hidden="true">` + c(0, 0, 36, '#1b2655') + p('M9-34.900A36 36 0 1 0 34.900 9A29 29 0 1 1 9-34.900z', '#fbeebc') +
+  c(-25, 3, 4.500, '#e3cf8e') + c(-14, 22, 3.500, '#e3cf8e') + c(6, 30, 3, '#e3cf8e') + c(-24, -12, 2.500, '#e3cf8e') + '</svg>';

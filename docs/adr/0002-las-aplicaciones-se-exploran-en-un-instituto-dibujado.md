@@ -26,8 +26,11 @@ grupos de Telegram son letreros del tejado (en el móvil, el de los grupos está
 césped, porque arriba no caben los nombres). El nombre del autor no forma parte del
 título: va en la línea pequeña de debajo.
 
-El tema claro u oscuro es el del sistema al abrir la página; el botón lo cambia solo
-para esa visita.
+El tema claro u oscuro es el del sistema al abrir la página. Lo cambian, solo para esa
+visita, el sol y la luna, que forman parte del paisaje: de día está el sol y de noche la
+luna. Una nube dice adonde llevan («Ver de noche», «Ver de día»), para que se vea que se
+pueden pulsar. Dentro de un aula, donde no hay paisaje, son más pequeños y la nube lleva un
+icono.
 
 ## Alternativas descartadas
 

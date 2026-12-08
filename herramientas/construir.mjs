@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { AULAS } from '../dibujos/aulas.mjs';
-import { campana, antena, arboles } from '../dibujos/exterior.mjs';
+import { campana, antena, arboles, sol, luna } from '../dibujos/exterior.mjs';
 
 const RAIZ = new URL('..', import.meta.url);
 const leer = (f) => fs.readFileSync(new URL(f, RAIZ), 'utf8');
@@ -121,7 +121,7 @@ const salida = leer('herramientas/plantilla.html')
   .replaceAll('{{SELLO}}', createHash('sha1').update(leer('recursos/estilos.css') + leer('recursos/web.js')).digest('hex').slice(0, 8))
   .replace('{{PLANTAS}}', () => plantas).replace('{{DIBUJOS}}', () => defs)
   .replace('{{ARTICULOS}}', () => articulos)
-  .replace('{{TEJADO}}', () => campana + antena).replace('{{GRUPOS}}', () => grupos)
+  .replace('{{TEJADO}}', () => campana + antena).replace('{{ASTROS}}', () => sol + luna).replace('{{GRUPOS}}', () => grupos)
   .replace('{{IZQUIERDA}}', () => arboles('izquierda')).replace('{{DERECHA}}', () => arboles('derecha'))
   .replace('{{FICHAS}}', () => apps.map(ficha).join('\n'))
   .replace('{{TEMAS}}', () => JSON.stringify(temas.map((t) => ({ ...t, total: cuenta(t.id) }))));
