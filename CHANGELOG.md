@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.11.1 · 2026-12-08
+
+La colección de prompts consta como finalizada.
+
 ## 1.11.0 · 2026-12-08
 
 El rótulo de cada aula, de su color y separado de la planta de abajo.
