@@ -42,7 +42,7 @@ for (const nombre of nombres) {
   const html = await r.text();
   if (/http-equiv=["']?refresh|location\.replace\(/i.test(html.slice(0, 3000)) && html.length < 5000) continue; // solo redirige
   const titulo = (html.match(/<title>([^<]+)/i)?.[1] || repo).split(/\s[|·—–-]\s|[:.]\s/)[0].trim();
-  nuevas.push({ repo: nombre, url, nombre: titulo, frase: x.description.replace(/\s*\.?$/, '.') });
+  nuevas.push({ repo: nombre, alta: x.created_at.slice(0, 10), url, nombre: titulo, frase: x.description.replace(/\s*\.?$/, '.') });
 }
 // Las de antes se mantienen: con el tiempo dejan de salir entre los cambios recientes
 const todas = [...antes.filter((a) => !nuevas.some((n) => n.repo === a.repo)), ...nuevas].sort((a, b) => a.repo.localeCompare(b.repo));

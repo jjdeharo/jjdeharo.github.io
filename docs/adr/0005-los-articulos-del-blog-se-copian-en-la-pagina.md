@@ -1,0 +1,28 @@
+# 5. Los artículos del blog se copian en la página
+
+Fecha: 2026-12-08 · Estado: aceptado
+
+## Contexto
+
+El letrero del blog enseña los últimos artículos antes de ir a él. La página no se
+conecta con ningún otro servidor (ADR 1).
+
+## Decisión
+
+`herramientas/blog.mjs` lee los seis últimos artículos en la API pública de WordPress y
+guarda sus datos y sus portadas en el repositorio. La tarea de `actualizar.yml` lo
+ejecuta cuatro veces al día; si el blog no responde, se sigue con los que hay.
+
+Se muestran en un tablón de anuncios de corcho, con cada portada entera en una hoja
+clavada con una chincheta, que se abre sobre la portada y tiene su dirección, `#blog`.
+
+## Alternativas
+
+- **Pedirlos al blog al abrir la página**: estarían siempre al momento, pero cada visita
+  se conectaría con otro servidor, y sin él el tablón quedaría vacío.
+- **Incrustar el blog en un marco**: carga la página entera, con otro aspecto.
+
+## Consecuencias
+
+- Un artículo nuevo tarda unas horas en salir. Para que salga antes se ejecuta la tarea
+  a mano: `gh workflow run actualizar.yml`.

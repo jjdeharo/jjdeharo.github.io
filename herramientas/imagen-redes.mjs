@@ -11,8 +11,8 @@ await p.goto('file://' + ruta('index.html'));
 await p.addStyleTag({ content: `
   header, footer { display: none !important; }
   body { height: 630px; overflow: hidden; }
-  #portada { --an: 172px !important; padding-top: 60px !important; overflow: visible !important; }
-  .losa { font-size: 11.8px !important; height: 33px !important; padding: 0 12px !important; }
+  #portada { --an: 160px !important; padding-top: 100px !important; overflow: visible !important; }
+  .losa { font-size: 11.4px !important; height: 33px !important; padding: 0 12px !important; }
   .cesped { height: 96px !important; display: flex; align-items: center; justify-content: space-between; padding: 0 44px; color: #12301c; }
   .cesped::before { content: 'IES Bilateria'; font-size: 46px; font-weight: 700; letter-spacing: -.025em; }
   .cesped::after { content: '@jjdeharo · CC BY-SA 4.0'; font-size: 20px; }` });

@@ -54,7 +54,7 @@
   <div id="portada">
     {{IZQUIERDA}}
     <nav class="edificio" aria-label="Blog, grupos y temas">
-      <a class="letrero" href="https://educacion.bilateria.org/" target="_blank" rel="noopener"><b>Bilateria</b><span>Blog sobre educación</span></a>
+      <a class="letrero" id="letrero" href="https://educacion.bilateria.org/" target="_blank" rel="noopener"><b>Bilateria</b><span>Blog sobre educación</span></a>
       {{GRUPOS}}
       <div class="tejado" aria-hidden="true">{{TEJADO}}</div>
       <div class="plantas">
@@ -70,17 +70,44 @@
     <section id="contenido" aria-labelledby="rotulo"></section>
   </div>
 
+  <section id="texto-creditos">
+    <h3>Uso de IA</h3>
+    <p>Esta página está hecha con IA, en el <a href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a> (cocreación), con Claude. El autor ha decidido la organización y el diseño, y ha probado la página para detectar errores y aspectos que mejorar. La accesibilidad y el funcionamiento se comprueban además con pruebas automáticas en cada cambio.</p>
+    <h3>Privacidad</h3>
+    <p>Esta página no pide ni guarda datos y no se comunica con ningún otro servidor.</p>
+    <h3>Licencias</h3>
+    <p>© 2026 <a href="https://bilateria.org">Juan José de Haro</a>. El <a href="https://github.com/jjdeharo/jjdeharo.github.io">código</a> se publica con la licencia <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, y los textos, los dibujos y las capturas, con <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>, salvo el material de otros:</p>
+    <ul>
+      <li>Tipografía <a href="https://github.com/googlefonts/lexend">Lexend</a>, de The Lexend Project Authors (OFL 1.1).</li>
+      <li>Iconos de los botones, de <a href="https://lucide.dev">Lucide</a> (ISC).</li>
+      <li>Icono de Telegram, de <a href="https://simpleicons.org">Simple Icons</a> (CC0); la marca es de Telegram.</li>
+      <li>Logotipo de <a href="https://github.com/exelearning/exelearning">eXeLearning</a>, del proyecto eXeLearning (AGPL v3).</li>
+      <li>Mapas de las capturas del Planificador de rutas y de El viaje del Beagle, de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> y quienes colaboran en él (ODbL).</li>
+      <li>Emojis de las capturas, de <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a>, de Google (OFL 1.1).</li>
+    </ul>
+    <p>La imagen del grupo ChatGPT-IA-edu y la foto de la captura del Visor 360° están generadas con IA.</p>
+  </section>
+
   <div id="fichas" class="rejilla">
 {{FICHAS}}
   </div>
 </main>
 
+<dialog id="tablon" aria-labelledby="tablon-titulo">
+  <div class="rotulo-tablon">
+    <h2 id="tablon-titulo" tabindex="-1" autofocus><b>Bilateria</b> <span>Últimos artículos del blog</span></h2>
+    <a class="al-blog" href="https://educacion.bilateria.org/" target="_blank" rel="noopener">Ir al blog</a>
+    <button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <ul>
+{{ARTICULOS}}
+  </ul>
+</dialog>
 <div id="menu" popover role="dialog" aria-label="Compartir"></div>
 <div id="barra" role="region" aria-label="Aplicaciones elegidas" hidden></div>
 
 <footer>
-  <p>© 2026 <a href="https://bilateria.org">Juan José de Haro</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versión {{VERSION}}</a>. Código <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, textos y dibujos <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Código fuente</a>.
-  Hecho con IA, <a href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a>, con Claude: el autor ha decidido la organización y el diseño, y ha probado la página para detectar errores y aspectos que mejorar. Tipografía Lexend (OFL), iconos de <a href="https://lucide.dev">Lucide</a> (ISC) y <a href="https://github.com/jjdeharo/jjdeharo.github.io#material-de-otros">otros créditos</a>.</p>
+  <p>© 2026 <a href="https://bilateria.org">Juan José de Haro</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versión {{VERSION}}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Código</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, contenidos <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. <a href="#creditos">Créditos y uso de IA</a>.</p>
 </footer>
 
 <script id="temas" type="application/json">{{TEMAS}}</script>

@@ -1,8 +1,8 @@
-# Cada día mira si hay aplicaciones nuevas o cambiadas, rehace la página y la publica si ha cambiado algo.
+# Cuatro veces al día mira si hay aplicaciones o artículos del blog nuevos, rehace la página y la publica si ha cambiado algo.
 name: Actualizar
 on:
   schedule:
-    - cron: '23 4 * * *'
+    - cron: '23 4,11,15,19 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,6 +22,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node herramientas/descubrir.mjs || echo "::warning::No se ha podido mirar GitHub; se sigue con lo que hay"
+      - name: Últimos artículos del blog
+        run: node herramientas/blog.mjs || echo "::warning::No se ha podido leer el blog; se sigue con los artículos que hay"
       - name: Montar la página
         run: node herramientas/construir.mjs
       - name: ¿Ha cambiado algo?

@@ -230,9 +230,16 @@ A.leer = () => sala('#f6b7c4', '#ec9caf', '#9d8577') + lampara(60, 10) +
 // El hueco de la escalera, de 150 × 250: con ventana arriba y la puerta de la calle abajo
 const tramo = () => r(0, 0, 150, 250, '#f4ead2') + r(0, 226, 150, 24, '#cdb98f') +
   Array.from({ length: 11 }, (_, i) => r(14 + i * 10.5, 226 - (i + 1) * 17, 136 - i * 10.5, 17.500, i % 2 ? '#d8c69d' : '#cfbb8e')).join('');
-A.escalera = () => tramo() + l('M14 190L126 8', '#8c5a34', 5) + Array.from({ length: 6 }, (_, i) => l(`M${20 + i * 21} ${180 - i * 34}V${212 - i * 34}`, '#8c5a34', 2.500)).join('') + ventana(18, 26, 34, 44);
-A.escalera2 = () => tramo() + persona({ x: 62, y: 142, esc: 0.8, piel: PIEL.media, pelo: PELO.castano, peinado: 'coleta', ropa: '#3f7fd0', mira: 1, bi: [-18, -64, -14, -50], bd: [24, -70, 30, -60], sobre: p('M-16-82Q-28-80-27-60V-46H-14z', '#e2574c') }) +
-  l('M14 190L126 8', '#8c5a34', 5) + Array.from({ length: 6 }, (_, i) => l(`M${20 + i * 21} ${180 - i * 34}V${212 - i * 34}`, '#8c5a34', 2.500)).join('');
+const baranda = () => l('M14 190L126 8', '#8c5a34', 5) + Array.from({ length: 6 }, (_, i) => l(`M${20 + i * 21} ${180 - i * 34}V${212 - i * 34}`, '#8c5a34', 2.500)).join('');
+// Quien sube una caja con lo nuevo
+A.escalera = () => tramo() + ventana(18, 18, 30, 38) + baranda() +
+  persona({ x: 56, y: 172, esc: 0.72, piel: PIEL.morena, pelo: PELO.negro, peinado: 'corto', ropa: '#3fa66b', mira: 1, bi: [-22, -62, 6, -46], bd: [20, -74, 34, -46],
+    sobre: r(8, -86, 56, 42, '#c98f52', 2) + r(8, -86, 56, 9, '#dba96b', 2) + p('M36-76l4.200 8.800 9.600 1.300-7 6.700 1.700 9.600-8.500-4.600-8.500 4.600 1.700-9.600-7-6.700 9.600-1.300z', '#ffe08a') });
+// Un dado que cae por los peldaños
+A.escalera2 = () => tramo() + persona({ x: 38, y: 172, esc: 0.72, piel: PIEL.media, pelo: PELO.castano, peinado: 'coleta', ropa: '#3f7fd0', mira: 1, boca: 'abierta', bi: [-18, -64, -14, -50], bd: [26, -84, 30, -102], sobre: p('M-16-82Q-28-80-27-60V-46H-14z', '#e2574c') }) + baranda() +
+  l('M146 74Q132 62 122 84', '#8c5a34', 2, 'stroke-dasharray="1 6"') +
+  g('translate(104 122) rotate(-14) scale(.8)', p('M-24-34L4-42L26-32L0-24z', '#fff') + p('M-24-34L0-24V8L-24-4z', '#e7ebf2') + p('M0-24L26-32V-2L0 8z', '#cdd5e2') +
+    e(1, -33, 5, 3, '#e2574c') + e(-17, -20, 3, 4, TINTA) + e(-7, -4, 3, 4, TINTA) + e(-12, -12, 3, 4, TINTA) + e(8, -18, 3, 4, TINTA) + e(18, -10, 3, 4, TINTA));
 A.puerta = () => r(0, 0, 150, 250, '#f4ead2') + r(0, 226, 150, 24, '#cdb98f') + p('M18 226V92Q18 34 75 34T132 92V226z', '#8c5a34') + p('M26 226V94Q26 42 75 42T124 94V226z', '#2f7f4f') +
   p('M30 94Q30 46 73 46V96H30z', '#fff3c4') + p('M120 94Q120 46 77 46V96H120z', '#fff3c4') + l('M52 60L73 96M98 60L77 96M75 42V226', '#24633d', 3) + r(34, 108, 34, 50, '#24633d', 2) + r(82, 108, 34, 50, '#24633d', 2) + r(34, 168, 34, 48, '#24633d', 2) + r(82, 168, 34, 48, '#24633d', 2) +
   c(70, 146, 3.500, '#f2b632') + c(80, 146, 3.500, '#f2b632') + r(44, 236, 62, 10, '#b4512c', 2) + g('translate(75 18)', c(0, 0, 11, '#f2b632') + c(0, 0, 8, '#fffdf4') + l('M0 0V-5M0 0L4 2', TINTA, 1.600));

@@ -4,7 +4,7 @@ Lee el [README](README.md): dice de dónde salen las aplicaciones y qué archivo
 edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
 
 - `index.html`, `datos/vce.json`, `datos/descubiertas.json` y `datos/sin-captura.json`
-  se generan: no se editan. Antes de subir algo, `git pull`, porque la tarea diaria
+  se generan: no se editan. Antes de subir algo, `git pull`, porque la tarea automática
   también publica.
 - Entran todos los programas de Juanjo, educativos o no. Solo quedan fuera los
   privados, los ajenos, las pruebas y las versiones antiguas de otro que ya está.

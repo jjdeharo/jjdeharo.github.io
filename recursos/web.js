@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // La portada, los temas y el buscador. La dirección dice qué se ve: #mates (un tema), #mates/funciones
-// (uno de sus apartados), #todas, #buscar=palabras o #apps=una,otra (las que alguien ha elegido para compartirlas).
+// (uno de sus apartados), #todas, #nuevas, #azar, #creditos,
+// #blog (el tablón con los últimos artículos), #buscar=palabras o #apps=una,otra (las que alguien ha elegido para compartirlas).
 'use strict';
 (() => {
   const $ = (s) => document.querySelector(s);
@@ -78,6 +79,26 @@
       for (const i of d.children) { i.hidden = i.dataset.t === aula; if (!i.hidden) quedan++; }
       d.hidden = !quedan; d.classList.toggle('tambien', Boolean(aula));
     }
+  }
+  // Una fila de aplicaciones al azar, o dos si caben pocas en cada una, y un botón para cambiarlas
+  function verAzar() {
+    const lista = [...fichas];
+    for (let i = lista.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [lista[i], lista[j]] = [lista[j], lista[i]]; }
+    verLista('Al azar', lista.splice(0, 12));
+    const caja = contenido.querySelector('.rejilla'), porFila = getComputedStyle(caja).gridTemplateColumns.split(' ').length;
+    const vistas = [...caja.children].slice(0, porFila < 4 ? porFila * 2 : porFila);
+    caja.replaceChildren(...vistas);
+    const otras = el('button', { type: 'button', class: 'otras' }, 'Otras');
+    otras.onclick = () => { verAzar(); contenido.querySelector('.otras').focus(); };
+    contenido.querySelector('.linea .compartir').replaceWith(otras, botonCompartir('estas aplicaciones', () => enlace('apps=' + vistas.map((f) => f.dataset.id).join(',')), true));
+  }
+  const creditos = $('#texto-creditos');
+  creditos.remove();
+  for (const a of creditos.querySelectorAll('a')) { a.target = '_blank'; a.rel = 'noopener'; }
+  function verCreditos() {
+    vista.classList.add('ancha'); lado.replaceChildren();
+    contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, 'Créditos y uso de IA'), creditos));
+    document.title = 'Créditos. IES Bilateria';
   }
   function verLista(rotulo, lista, nota, clase) {
     vista.classList.add('ancha');
@@ -173,17 +194,45 @@
     abrir.addEventListener('click', (e) => { if (document.body.classList.contains('eligiendo')) { e.preventDefault(); c.checked = !c.checked; contar(); } });
   }
 
+  // El letrero del blog abre el tablón de anuncios, que crece desde él. Con la dirección #blog, para que el
+  // botón de volver atrás lo cierre y se pueda compartir
+  const tablon = $('#tablon'), letrero = $('#letrero');
+  let desdeAqui = false;
+  letrero.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !tablon.showModal) return;
+    e.preventDefault(); desdeAqui = true; location.hash = 'blog';
+  });
+  function abrirTablon() {
+    if (tablon.open) return;
+    tablon.showModal();
+    const r = letrero.getBoundingClientRect();
+    tablon.style.transformOrigin = `${r.left + r.width / 2 - tablon.offsetLeft}px ${r.top + r.height / 2 - tablon.offsetTop}px`;
+  }
+  tablon.addEventListener('close', () => {
+    if (location.hash === '#blog') { if (desdeAqui) history.back(); else { history.replaceState(null, '', location.pathname + location.search); antes = ''; } }
+    desdeAqui = false;
+  });
+  tablon.querySelector('.cerrar').onclick = () => tablon.close();
+  // Pulsar fuera también lo cierra
+  tablon.addEventListener('click', (e) => {
+    const r = tablon.getBoundingClientRect();
+    if (e.target === tablon && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) tablon.close();
+  });
+
   let antes = '';
   function pintar() {
     const h = decodeURIComponent(location.hash.slice(1));
     const t = temas.find((x) => x.id === h.split('/')[0]);
     const ids = h.startsWith('apps=') ? h.slice(5).split(',') : [];
     const texto = h.startsWith('buscar=') ? h.slice(7) : '';
-    const dentro = Boolean(t || texto || ids.length || h === 'todas');
+    const dentro = Boolean(t || texto || ids.length || ['todas', 'nuevas', 'azar', 'creditos'].includes(h));
     portada.hidden = cesped.hidden = dentro; vista.hidden = !dentro; document.body.classList.toggle('dentro', dentro);
     if (document.activeElement !== q) q.value = texto;
     if (t) verTema(t);
     else if (h === 'todas') verLista('Todas las aplicaciones', [...fichas].sort(alfabetico), [`${fichas.length}, por orden alfabético.`]);
+    else if (h === 'nuevas') verLista('Últimas aplicaciones', fichas.filter((f) => f.dataset.alta).sort((a, b) => b.dataset.alta.localeCompare(a.dataset.alta)).slice(0, 15));
+    else if (h === 'azar') verAzar();
+    else if (h === 'creditos') verCreditos();
     else if (ids.length) {
       const r = ids.map((id) => fichas.find((f) => f.dataset.id === id)).filter(Boolean);
       verLista(r.length ? `Selección de ${r.length} ${r.length === 1 ? 'aplicación' : 'aplicaciones'}` : 'Estas aplicaciones ya no están', r);
@@ -193,11 +242,15 @@
       verLista(r.length ? `${r.length} ${r.length === 1 ? 'aplicación' : 'aplicaciones'} con «${texto}»` : `Ninguna aplicación con «${texto}»`, r, nota);
     } else document.title = 'IES Bilateria · aplicaciones gratuitas';
     antes = h;
+    if (h === 'blog') abrirTablon();
   }
 
   // Al entrar en un aula o salir de ella, el dibujo crece o vuelve a su sitio
   function cambiar() {
     const h = decodeURIComponent(location.hash.slice(1));
+    // El tablón se abre y se cierra sobre la portada, sin más cambios
+    if (tablon.open && h !== 'blog') tablon.close();
+    if ((h === 'blog' && !antes) || (antes === 'blog' && !h)) { pintar(); return; }
     const buscando = h.startsWith('buscar=') && (antes.startsWith('buscar=') || document.activeElement === q);
     const aula = document.getElementById('aula-' + h.split('/')[0]) || document.getElementById('aula-' + antes.split('/')[0]);
     const dibujo = aula && aula.querySelector('svg');
@@ -244,7 +297,7 @@
   $('#tema').addEventListener('click', () => ponTema(raiz.dataset.tema === 'oscuro' ? 'claro' : 'oscuro'));
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => ponTema(e.matches ? 'oscuro' : 'claro'));
 
-  for (const a of document.querySelectorAll('footer a')) { a.target = '_blank'; a.rel = 'noopener'; }
+  for (const a of document.querySelectorAll('footer a:not([href^="#"])')) { a.target = '_blank'; a.rel = 'noopener'; }
   pintar();
   if (location.hash.includes('/')) addEventListener('load', () => setTimeout(irAlApartado, 60));
 })();

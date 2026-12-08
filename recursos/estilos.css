@@ -59,10 +59,10 @@ h1 a { text-decoration: none; }
 
 /* El edificio. El ancho de un aula sale del alto y del ancho de la pantalla, para que quepa entero */
 main { flex: 1; display: flex; flex-direction: column; }
-#portada { --casa: clamp(112px, 15vw - 52px, 212px); --aire: clamp(16px, 2vw, 28px); --alto: 416px;
+#portada { --casa: clamp(112px, 15vw - 52px, 212px); --aire: clamp(16px, 2vw, 28px); --alto: 424px;
   /* A cada lado del edificio cabe la casa con su alero */
   --an: max(146px, min(calc((100svh - var(--alto)) / 3 * 1.6), calc((100vw - 2 * (var(--casa) + var(--aire) + 28px) - 48px) / 4.375)));
-  flex: 1; display: flex; justify-content: center; align-items: flex-end; padding-top: 84px; position: relative; overflow: hidden; }
+  flex: 1; display: flex; justify-content: center; align-items: flex-end; padding-top: 108px; position: relative; overflow: hidden; }
 .arboles { flex: 1 1 0; min-width: 0; max-width: 260px; height: 230px; overflow: hidden; }
 /* De noche, los árboles por colores: WebKit no aplica filtros dentro de un SVG */
 [data-tema=oscuro] .arboles :is([fill="#4c9a5e"], [fill="#58a35a"], [fill="#3f8a52"]) { fill: #2c4d3c; }
@@ -101,7 +101,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 .letrero.grupos a:hover { background: #ffe08a; color: #1d2b4a; }
 /* Donde no caben en una línea, los nombres van en dos */
 @media (min-width: 801px) and (max-width: 1400px), (min-width: 801px) and (max-height: 760px) {
-  #portada { --alto: 432px; padding-top: 100px; }
+  #portada { --alto: 416px; padding-top: 100px; }
   .grupos { gap: 0; padding: 3px 4px; }
   .grupos a { align-self: stretch; padding: 2px 4px; }
   .grupos img { width: 30px; height: 30px; }
@@ -131,7 +131,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 .losa { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 -8px; padding: 0 16px; height: 38px; background: var(--losa); font-size: clamp(.82rem, calc(var(--an) * .062), 1.05rem); line-height: 1.15; }
 .losa b { font-weight: 700; }
 .losa small { font-size: 1em; opacity: .85; }
-.puerta .losa { justify-content: center; padding: 0 4px; }
+.hueco .losa { justify-content: center; padding: 0 4px; white-space: nowrap; }
 /* La casa, fuera del instituto */
 .casa { position: absolute; right: calc(100% + var(--aire)); bottom: 0; width: var(--casa); padding: 6px 8px 0; background: var(--fachada); z-index: 1; }
 .casa::before { content: ''; position: absolute; left: -16px; right: -16px; bottom: 100%; height: clamp(38px, 3.4vw, 62px); clip-path: polygon(50% 0, 100% 100%, 0 100%); background: #c4472f var(--tejas); }
@@ -143,10 +143,10 @@ main { flex: 1; display: flex; flex-direction: column; }
 .aula:focus-visible .frase { opacity: 1; }
 /* Al pasar por encima se enciende el aula */
 .aula > svg, .hueco > svg { filter: brightness(calc(1 - var(--luz) * .16)); transition: filter .15s; }
-.aula:hover > svg, .aula:focus-visible > svg, .puerta:hover > svg { filter: brightness(1.07) saturate(1.06); }
-.aula:hover::after, .puerta:hover::after { content: ''; position: absolute; inset: 0 -8px; border: 4px solid #fff; pointer-events: none; z-index: 1; }
-.aula:hover .losa, .puerta:hover .losa, .aula:focus-visible .losa { background: #fff; color: #1d2b4a; }
-.aula:focus-visible, .puerta:focus-visible { outline-offset: -3px; z-index: 2; }
+.aula:hover > svg, .aula:focus-visible > svg, .hueco:hover > svg { filter: brightness(1.07) saturate(1.06); }
+.aula:hover::after, .hueco:hover::after { content: ''; position: absolute; inset: 0 -8px; border: 4px solid #fff; pointer-events: none; z-index: 1; }
+.aula:hover .losa, .hueco:hover .losa, .aula:focus-visible .losa { background: #fff; color: #1d2b4a; }
+.aula:focus-visible, .hueco:focus-visible { outline-offset: -3px; z-index: 2; }
 .cesped { height: 30px; background: var(--cesped); border-top: 5px solid color-mix(in srgb, var(--cesped), #fff 18%); }
 
 /* Un tema por dentro */
@@ -235,9 +235,67 @@ main { flex: 1; display: flex; flex-direction: column; }
 #barra .si { background: #f3b73b; border-color: #f3b73b; color: #1d2b4a; }
 #barra .si:disabled { opacity: .5; cursor: default; }
 #barra button:not(:disabled):hover { background: #fff; border-color: #fff; color: #1d2b4a; }
+/* El tablón de anuncios: corcho con marco de madera y, clavados, los últimos artículos del blog */
+#tablon { --corcho: #d8a868; --grano: #b98549; --claro: #ebc48c; --marco: #8c5a34; --canto: #5f3a1f;
+  width: min(1080px, 100vw - 32px); max-width: none; max-height: calc(100svh - 32px); padding: 0; border: 14px solid var(--marco); border-radius: 8px; color: var(--tinta); overflow: hidden;
+  background: radial-gradient(3px 2px at 20% 30%, var(--grano), #0000) 0 0 / 37px 29px, radial-gradient(2px 3px at 70% 60%, var(--grano), #0000) 0 0 / 53px 43px, radial-gradient(4px 2px at 45% 85%, var(--grano), #0000) 0 0 / 71px 61px, radial-gradient(2px 2px at 85% 15%, var(--claro), #0000) 0 0 / 41px 47px, radial-gradient(3px 2px at 30% 55%, var(--claro), #0000) 0 0 / 67px 53px, radial-gradient(2px 1.5px at 60% 40%, var(--canto), #0000) 0 0 / 97px 83px, var(--corcho);
+  box-shadow: 0 0 0 3px var(--canto), inset 0 0 0 2px var(--canto), 0 22px 60px #000a;
+  opacity: 0; transform: scale(.12); transition: transform .34s cubic-bezier(.2, .75, .25, 1), opacity .2s, display .34s allow-discrete, overlay .34s allow-discrete; }
+[data-tema=oscuro] #tablon { --corcho: #4b3723; --grano: #36261680; --claro: #634a30; --marco: #3a2617; --canto: #20140b; }
+#tablon[open] { display: flex; flex-direction: column; opacity: 1; transform: none; }
+@starting-style { #tablon[open] { opacity: 0; transform: scale(.12); } }
+#tablon::backdrop { background: #0a1230b8; }
+/* Arriba, el mismo letrero del tejado */
+.rotulo-tablon { flex: none; display: flex; align-items: center; gap: 12px; padding: 16px 18px 0; }
+.rotulo-tablon h2 { margin: 0 auto 0 0; padding: 5px 18px 7px; border: 3px solid #1d2b4a; border-radius: 6px; background: #fffdf4; color: #1d2b4a; font-weight: 400; line-height: 1.15; }
+#tablon-titulo:focus { outline: none; box-shadow: none; }
+.rotulo-tablon b { display: block; font-size: 1.3rem; letter-spacing: -.01em; }
+.rotulo-tablon h2 span { display: block; font-size: .88rem; }
+.al-blog, .cerrar { flex: none; display: grid; place-items: center; min-height: 48px; border: 3px solid #1d2b4a; border-radius: 8px; color: #1d2b4a; font: 700 1rem Lexend, sans-serif; cursor: pointer; }
+.al-blog { padding: 0 18px; background: #f3b73b; text-decoration: none; }
+.cerrar { width: 48px; padding: 0; background: #fffdf4; }
+.cerrar svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.al-blog:hover, .cerrar:hover { background: #1d2b4a; color: #fff; }
+#tablon ul { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 22px; margin: 0; padding: 24px 24px 26px; list-style: none; }
+#tablon li { display: grid; }
+.hoja { --hoja-color: #fff; position: relative; display: flex; gap: 14px; align-items: center; min-height: 152px; padding: 16px 14px 12px; background: var(--hoja-color); text-decoration: none; box-shadow: 1px 3px 7px #0006; transition: transform .15s; }
+#tablon li:nth-child(3n + 2) .hoja { --hoja-color: #fff3cf; }
+#tablon li:nth-child(4n + 3) .hoja { --hoja-color: #e6f4ea; }
+#tablon li:nth-child(odd) .hoja { transform: rotate(-.5deg); }
+#tablon li:nth-child(3n + 1) .hoja { transform: rotate(.4deg); }
+[data-tema=oscuro] #tablon li .hoja { --hoja-color: var(--hoja); }
+#tablon li .hoja:is(:hover, :focus-visible) { transform: scale(1.015); outline: 4px solid var(--fachada); outline-offset: 0; }
+#tablon li .hoja:focus-visible { outline-color: var(--foco); }
+/* La chincheta */
+.hoja::before { content: ''; position: absolute; left: calc(50% - 9px); top: -8px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff9 0 14%, #0000 34%), #e2574c; box-shadow: 1px 4px 4px #0006; }
+#tablon li:nth-child(3n + 2) .hoja::before { background-color: #3f7fd0; }
+#tablon li:nth-child(3n) .hoja::before { background-color: #3fa66b; }
+.hoja img { flex: none; width: 168px; height: 124px; object-fit: contain; }
+.hoja > span { flex: 1; min-width: 0; }
+.hoja time { display: block; font-size: .84rem; color: var(--tinta-suave); }
+.hoja strong { display: block; line-height: 1.22; text-wrap: pretty; }
+.hoja:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.resumen { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 4px; font-size: .88rem; line-height: 1.35; color: var(--tinta-suave); }
+@media (max-width: 860px) { #tablon ul { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 20px; } .hoja { min-height: 0; } }
+@media (max-width: 640px) {
+  #tablon { width: calc(100vw - 16px); max-height: calc(100svh - 16px); border-width: 9px; }
+  .rotulo-tablon { gap: 8px; padding: 10px 10px 0; } .rotulo-tablon h2 { padding: 4px 10px 5px; } .rotulo-tablon h2 b { font-size: 1.1rem; } .rotulo-tablon h2 span { font-size: .76rem; }
+  .al-blog { padding: 0 11px; font-size: .92rem; } .cerrar { width: 46px; } .al-blog, .cerrar { min-height: 46px; }
+  #tablon ul { gap: 18px; padding: 20px 12px 18px; }
+  .hoja { gap: 11px; padding: 13px 11px 11px; } .hoja img { width: 104px; height: 92px; } .hoja strong { font-size: .95rem; } .resumen { display: none; }
+}
 /* Al llegar por un enlace a un apartado, su rótulo se destaca un momento */
 @keyframes destacar { 0%, 60% { outline: 5px solid var(--fachada); outline-offset: 2px; } 100% { outline: 5px solid transparent; outline-offset: 2px; } }
 .rotulo.destacado { animation: destacar 1.8s ease-out; }
+/* Créditos */
+#texto-creditos { max-width: 74ch; padding-bottom: 12px; }
+.apps #texto-creditos { padding-top: 6px; }
+#texto-creditos h3 { margin: 22px 0 4px; font-size: 1.2rem; }
+#texto-creditos p, #texto-creditos ul { margin: 0 0 8px; }
+#texto-creditos li { margin-bottom: 5px; }
+html:not(.con-js) #texto-creditos { margin: 0 auto; padding: 0 16px; }
+.otras { flex: none; min-height: 40px; padding: 0 16px; border: 2px solid var(--borde); border-radius: 8px; background: #f3b73b; color: #1d2b4a; font: 700 1rem Lexend, sans-serif; cursor: pointer; }
+.otras:hover { background: #1d2b4a; color: #fff; }
 #fichas { padding: 26px clamp(16px, 3vw, 44px); background: var(--papel); }
 .con-js #fichas { display: none; }
 
@@ -246,18 +304,18 @@ footer p { margin: 0; text-align: center; }
 
 ::view-transition-group(aula) { animation-duration: .38s; animation-timing-function: cubic-bezier(.3, .7, .2, 1); }
 
-/* Tableta: tres aulas por planta, sin escalera */
+/* Tableta: tres aulas por planta, y la puerta abajo, a todo lo ancho */
 @media (max-width: 1000px) {
   #portada { --an: calc((100vw - 92px) / 3); }
   .arboles { display: none; }
   .plantas { grid-template-columns: repeat(3, var(--an)); }
-  .hueco { display: none; }
+  .hueco { order: 1; }
   .casa { position: relative; inset: auto; width: auto; padding: 0; }
   .casa::before { display: none; }
-  .puerta { display: flex; order: 1; background: linear-gradient(#f4ead2 0 calc(100% - 50px), #cdb98f 0); }
-  .plantas > .puerta { grid-column: span 2; }
-  .puerta > svg { position: absolute; top: 0; left: 0; height: calc(100% - 38px); }
-  .puerta .losa { margin-top: auto; }
+  .hueco > svg { flex: none; height: auto; aspect-ratio: 400 / 250; }
+  .puerta { order: 2; background: linear-gradient(#f4ead2 0 calc(100% - 50px), #cdb98f 0); }
+  .plantas > .puerta { grid-column: 1 / -1; }
+  .puerta > svg { height: 112px; aspect-ratio: auto; }
   .puerta b::after { content: ' las aplicaciones'; }
   #vista { display: flex; flex-direction: column; }
   #contenido { display: contents; }
@@ -281,6 +339,7 @@ footer p { margin: 0; text-align: center; }
   #portada { --an: calc((100vw - 56px) / 2); padding-top: 74px; }
   .plantas { grid-template-columns: repeat(2, var(--an)); }
   .plantas > .puerta { grid-column: auto; }
+  .puerta > svg { height: auto; aspect-ratio: 400 / 250; }
   .puerta b::after { content: ''; }
   .tejado { margin: 0 -14px; }
   .letrero { left: 0; padding: 3px 7px 4px; bottom: calc(100% + 7px); } .letrero::before { height: 9px; } .letrero b { font-size: 1.05rem; } .letrero span { font-size: .74rem; } .campana { width: 84px; left: 54%; } .antena { width: 66px; left: auto; right: 5%; }

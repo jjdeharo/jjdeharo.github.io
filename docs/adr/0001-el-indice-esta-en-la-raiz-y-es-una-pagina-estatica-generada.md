@@ -25,5 +25,5 @@ en el navegador solo se filtran y se ordenan. La vista va en la dirección (`#ma
 ## Consecuencias
 
 La página funciona sin servidor y sin terceros. A cambio, hay que montarla cada vez
-que cambia algo, de lo que se ocupa una tarea diaria (ADR 3). Las redirecciones
+que cambia algo, de lo que se ocupa una tarea de GitHub (ADR 3). Las redirecciones
 antiguas de `meteo-local` siguen en este repositorio.

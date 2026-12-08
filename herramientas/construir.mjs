@@ -53,17 +53,17 @@ const apps = [];
 for (const a of catalogo) {
   const x = a.vce && porFecha.get(a.vce);
   if (a.vce && !x) { console.warn(`Ya no está en Vibe Coding Educativo: ${a.nombre}`); continue; }
-  apps.push({ ...a, url: a.url || x.url, palabras: [a.buscar, ...(x ? [x.titulo, x.descripcion, ...(x.palabras_clave || [])] : [])] });
+  apps.push({ ...a, url: a.url || x.url, alta: a.alta || (a.vce || '').slice(0, 10), palabras: [a.buscar, ...(x ? [x.titulo, x.descripcion, ...(x.palabras_clave || [])] : [])] });
 }
 const vistas = new Set(catalogo.map((a) => a.vce));
 for (const x of mios.filter((y) => !vistas.has(y.fecha))) {
   console.warn(`Nueva en Vibe Coding Educativo: ${x.titulo}`);
-  apps.push({ id: slug(x.titulo), url: x.url, temas: temaDe(x), nombre: x.titulo.split(/:| [-—–] /)[0].trim(), frase: corta(x.descripcion), palabras: [x.titulo, x.descripcion, ...(x.palabras_clave || [])] });
+  apps.push({ id: slug(x.titulo), url: x.url, alta: x.fecha.slice(0, 10), temas: temaDe(x), nombre: x.titulo.split(/:| [-—–] /)[0].trim(), frase: corta(x.descripcion), palabras: [x.titulo, x.descripcion, ...(x.palabras_clave || [])] });
 }
 // Las encontradas por herramientas/descubrir.mjs en GitHub
 for (const x of hay('datos/descubiertas.json') ? json('datos/descubiertas.json') : []) {
   if (apps.some((a) => a.url.replace(/\/$/, '') === x.url.replace(/\/$/, ''))) continue;
-  apps.push({ id: slug(x.nombre), url: x.url, temas: temaDe({ titulo: x.nombre, descripcion: x.frase, tipo: [], areas: [] }), nombre: x.nombre, frase: corta(x.frase), palabras: [] });
+  apps.push({ id: slug(x.nombre), url: x.url, alta: x.alta, temas: temaDe({ titulo: x.nombre, descripcion: x.frase, tipo: [], areas: [] }), nombre: x.nombre, frase: corta(x.frase), palabras: [] });
 }
 
 // 3. El orden: primero las que tienen sitio propio y, entre ellas, las últimas; los boletines y las guías, al final.
@@ -89,13 +89,14 @@ const donde = (a) => `<small class="donde">${a.temas.map((x) => {
   return `<a href="#${id}${apartado ? `/${ap}` : ''}" data-t="${id}" style="--pared:${t.pared};--letra:${t.texto}">${esc(t.nombre)}${apartado ? ` › ${esc(apartado)}` : ''}</a>`;
 }).join('')}</small>`;
 // Toda la ficha abre la aplicación (.abrir la cubre entera), menos las etiquetas, que llevan a su aula
-const ficha = (a) => `<article class="app" data-id="${a.id}" data-temas="${a.temas.join(' ')}" data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${imagen(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong>${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${donde(a)}</article>`;
+const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-alta="${a.alta}"` : ''} data-temas="${a.temas.join(' ')}" data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${imagen(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong>${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${donde(a)}</article>`;
 
 const aula = (t) => `<a class="aula${t.id === 'casa' ? ' casa' : ''}" href="#${t.id}" id="aula-${t.id}" aria-describedby="frase-${t.id}"><svg viewBox="0 0 400 250" aria-hidden="true"><use href="#d-${t.id}"/></svg><em class="frase" id="frase-${t.id}" aria-hidden="true">${esc(t.frase)}</em><span class="losa"><b>${esc(t.nombre)}</b> <small>${cuenta(t.id)}<span class="oculto"> aplicaciones</span></small></span></a>`;
-const hueco = (d) => `<div class="hueco" aria-hidden="true"><svg viewBox="0 0 150 250" preserveAspectRatio="xMidYMax slice"><use href="#d-${d}"/></svg><span class="losa"></span></div>`;
+// La escalera recorre todo el instituto: las últimas, unas cuantas al azar y, por la puerta, todas
+const hueco = (d, ir, rotulo, ayuda) => `<a class="hueco" href="#${ir}" title="${ayuda}"><svg viewBox="0 0 150 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use href="#d-${d}"/></svg><span class="losa"><b>${rotulo}</b></span></a>`;
 const puerta = `<a class="hueco puerta" href="#todas" title="Todas las aplicaciones, por orden alfabético"><svg viewBox="0 0 150 250" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><use href="#d-puerta"/></svg><span class="losa"><b>Todas</b></span></a>`;
 const A = temas.map(aula);
-const plantas = [...A.slice(0, 2), hueco('escalera'), ...A.slice(2, 4), ...A.slice(4, 6), hueco('escalera2'), ...A.slice(6, 8), ...A.slice(8, 10), puerta, ...A.slice(10)].join('\n');
+const plantas = [...A.slice(0, 2), hueco('escalera', 'nuevas', 'Nuevas', 'Las últimas aplicaciones'), ...A.slice(2, 4), ...A.slice(4, 6), hueco('escalera2', 'azar', 'Al azar', 'Unas cuantas aplicaciones al azar'), ...A.slice(6, 8), ...A.slice(8, 10), puerta, ...A.slice(10)].join('\n');
 const defs = Object.entries(AULAS).map(([id, f]) => `<symbol id="d-${id}" viewBox="0 0 ${/escalera|puerta/.test(id) ? 150 : 400} 250">${f().replace(/(\d\.\d)0+(?=\D)/g, '$1')}</symbol>`).join('\n');
 
 // Los grupos de Telegram, en un letrero del tejado: el icono de Telegram y, de cada grupo, su foto y su nombre
@@ -106,11 +107,18 @@ const grupos = `<div class="letrero grupos"><svg viewBox="0 0 24 24" aria-hidden
     ['exelearning', 'eXeLearning', 'eXeLearning', 'Ayuda y recursos para quienes crean materiales didácticos con el programa eXeLearning.']].map(([id, nombre, tg, trata]) =>
     `<a href="https://t.me/${tg}" target="_blank" rel="noopener" aria-describedby="trata-${id}"><img src="recursos/grupos/${id}.webp" width="160" height="160" alt=""><i class="oculto">Grupo de Telegram </i><span>${nombre.replace(/ (?=\w+$)/, ' <br>')}</span><small id="trata-${id}" aria-hidden="true"><b>${nombre}</b>${trata}</small></a>`).join('') + '</div>';
 
+// Los últimos artículos del blog, en el tablón de anuncios que abre el letrero del tejado
+const fecha = (f) => new Date(f + 'T12:00:00Z').toLocaleDateString('es', { day: 'numeric', month: 'long', timeZone: 'UTC', ...(f.slice(0, 4) !== String(new Date().getFullYear()) && { year: 'numeric' }) });
+const articulos = json('datos/articulos.json').map((a) => `<li><a class="hoja" href="${esc(a.url)}" target="_blank" rel="noopener">` +
+  (a.imagen ? `<img src="recursos/blog/${a.imagen}" width="${a.ancho}" height="${a.alto}" loading="lazy" decoding="async" alt="">` : '') +
+  `<span><time datetime="${a.fecha}">${fecha(a.fecha)}</time><strong>${esc(a.titulo)}</strong><span class="resumen">${esc(a.resumen)}</span></span></a></li>`).join('\n');
+
 const salida = leer('herramientas/plantilla.html')
   .replaceAll('{{TOTAL}}', apps.length).replaceAll('{{VERSION}}', version)
   // El sello cambia con los estilos y el programa, para que el navegador no muestre los de antes
   .replaceAll('{{SELLO}}', createHash('sha1').update(leer('recursos/estilos.css') + leer('recursos/web.js')).digest('hex').slice(0, 8))
   .replace('{{PLANTAS}}', () => plantas).replace('{{DIBUJOS}}', () => defs)
+  .replace('{{ARTICULOS}}', () => articulos)
   .replace('{{TEJADO}}', () => campana + antena).replace('{{GRUPOS}}', () => grupos)
   .replace('{{IZQUIERDA}}', () => arboles('izquierda')).replace('{{DERECHA}}', () => arboles('derecha'))
   .replace('{{FICHAS}}', () => apps.map(ficha).join('\n'))

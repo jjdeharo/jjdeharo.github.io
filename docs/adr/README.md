@@ -10,3 +10,4 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [2](0002-las-aplicaciones-se-exploran-en-un-instituto-dibujado.md) | Las aplicaciones se exploran por temas en un instituto dibujado | aceptado |
 | [3](0003-las-aplicaciones-nuevas-entran-solas.md) | Las aplicaciones nuevas entran solas | aceptado |
 | [4](0004-se-comparte-con-un-enlace-que-lleva-dentro-lo-elegido.md) | Se comparte con un enlace que lleva dentro lo elegido | aceptado |
+| [5](0005-los-articulos-del-blog-se-copian-en-la-pagina.md) | Los artículos del blog se copian en la página | aceptado |

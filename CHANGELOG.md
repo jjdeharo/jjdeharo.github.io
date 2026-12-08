@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.10.0 · 2026-12-08
+
+- El letrero del blog abre un tablón de anuncios con los últimos artículos.
+- La escalera lleva a las últimas aplicaciones y a unas cuantas al azar.
+- El pie, más corto, con los créditos y el uso de IA en su propia página.
+- El icono de Telegram ya no se corta en ventanas anchas.
+
 ## 1.9.1 · 2026-12-08
 
 Correcciones de la evaluación VCER: créditos del material ajeno, qué ha comprobado el autor y fichas de los boletines y de Presión osmótica.

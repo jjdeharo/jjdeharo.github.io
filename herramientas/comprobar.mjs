@@ -36,12 +36,20 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.goto(base);
     await revisar('portada');
     // La casa y los letreros, enteros también en ventanas altas o estrechas
-    if (ancho === 1366) for (const [w, h] of [[1920, 1080], [1440, 900], [1280, 720], [1001, 800], [360, 740]]) {
+    if (ancho === 1366) for (const [w, h] of [[1920, 1080], [1920, 950], [1880, 900], [1440, 900], [1280, 720], [1001, 800], [360, 740]]) {
       await p.setViewportSize({ width: w, height: h });
-      const fuera = await p.evaluate(() => ['.casa', 'a.letrero', '.grupos'].filter((s) => { const x = document.querySelector(s).getBoundingClientRect(); return x.left < 0 || x.right > innerWidth; }));
+      const fuera = await p.evaluate(() => ['.casa', 'a.letrero', '.grupos', '.grupos > svg'].filter((s) => { const x = document.querySelector(s).getBoundingClientRect(); return x.left < 0 || x.right > innerWidth || x.top < document.querySelector('#portada').getBoundingClientRect().top; }));
       if (fuera.length) mal(`a ${w}×${h} se corta ${fuera.join(', ')}`);
     }
     await p.setViewportSize({ width: ancho, height: alto });
+    // El letrero del blog abre el tablón, y Escape lo cierra
+    await p.locator('#letrero').click();
+    await p.waitForTimeout(500);
+    if (!(await p.locator('#tablon').isVisible()) || (await p.locator('#tablon li').count()) < 3) mal('el letrero no abre el tablón');
+    await revisar('tablón');
+    await p.keyboard.press('Escape');
+    await p.waitForTimeout(600);
+    if (await p.locator('#tablon').isVisible() || (await p.evaluate(() => location.hash))) mal('el tablón no se cierra');
     for (const t of temas) {
       const total = Number(await p.locator(`#aula-${t.id} small`).evaluate((x) => parseInt(x.textContent)));
       await p.evaluate((h) => { location.hash = h; }, t.id);
@@ -49,6 +57,12 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       const vistas = await p.locator('#contenido .app').count();
       if (!total || vistas !== total) mal(`${t.id}: anuncia ${total} y muestra ${vistas}`);
       await revisar(t.id);
+    }
+    for (const h of ['nuevas', 'azar', 'creditos']) {
+      await p.evaluate((x) => { location.hash = x; }, h);
+      await p.waitForTimeout(80);
+      if (h !== 'creditos' && (await p.locator('#contenido .app').count()) < 3) mal(`${h} no muestra aplicaciones`);
+      await revisar(h);
     }
     // Una etiqueta lleva a su apartado y las elegidas se comparten con un enlace que las muestra
     await p.evaluate(() => { location.hash = 'ia'; });
