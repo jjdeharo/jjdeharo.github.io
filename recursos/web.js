@@ -63,15 +63,25 @@
       })));
       apps.append(...llenos.flatMap(([id, nombre, lista]) => [el('h3', { id: 'apartado-' + id }, nombre), rejilla(lista)]));
     } else { franja.append(el('p', {}, t.frase)); apps.append(rejilla(fichasDe(t))); }
+    etiquetas(t.id);
     contenido.replaceChildren(cabeza, apps);
     medir(); marcar();
     document.title = `${t.nombre}. IES Bilateria`;
   }
 
-  // En los resultados del buscador, cada aplicación dice en qué temas y apartados está (con-temas)
+  // Cada aplicación dice en qué temas y apartados está. Dentro de un aula, solo los de las otras aulas (aula = su id)
+  function etiquetas(aula) {
+    for (const f of fichas) {
+      const d = f.querySelector('.donde');
+      let quedan = 0;
+      for (const i of d.children) { i.hidden = i.dataset.t === aula; if (!i.hidden) quedan++; }
+      d.hidden = !quedan; d.classList.toggle('tambien', Boolean(aula));
+    }
+  }
   function verLista(rotulo, lista, nota, clase) {
     vista.classList.add('ancha');
     lado.replaceChildren();
+    etiquetas('');
     contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), el('p', { class: 'nota' }, ...(nota || [])), rejilla(lista, clase)));
     document.title = `${rotulo}. IES Bilateria`;
   }
@@ -97,7 +107,7 @@
     else if (texto) {
       const r = buscar(texto);
       const nota = r.length ? [] : ['Prueba con otra palabra o entra en un aula.'];
-      verLista(r.length ? `${r.length} ${r.length === 1 ? 'aplicación' : 'aplicaciones'} con «${texto}»` : `Ninguna aplicación con «${texto}»`, r, nota, 'con-temas');
+      verLista(r.length ? `${r.length} ${r.length === 1 ? 'aplicación' : 'aplicaciones'} con «${texto}»` : `Ninguna aplicación con «${texto}»`, r, nota);
     } else document.title = 'IES Bilateria · aplicaciones gratuitas';
     antes = h;
   }

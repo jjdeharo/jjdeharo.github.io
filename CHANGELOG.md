@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.7.0 · 2026-12-08
+
+Cada aplicación dice siempre en qué temas y apartados está; dentro de un aula, solo las otras aulas donde también está.
+
 ## 1.6.0 · 2026-12-08
 
 - En el móvil, las aplicaciones de un aula se ven sin desplazarse.

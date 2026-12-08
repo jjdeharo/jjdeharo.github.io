@@ -80,12 +80,12 @@ const imagen = (a) => {
   return `<svg class="captura" viewBox="0 0 400 250" aria-hidden="true"><use href="#d-${a.temas[0].split(':')[0]}"/></svg>`;
 };
 const busca = (v) => llano(v.filter(Boolean).join(' ')).replace(/\s+/g, ' ');
-// Dónde está cada una: su tema y, si lo tiene, su apartado, con el color del aula. Solo se ve en el buscador
+// Dónde está cada una: su tema y, si lo tiene, su apartado, con el color del aula. Dentro de un aula, web.js oculta la de esa aula
 const temaPorId = new Map(temas.map((t) => [t.id, t]));
 const donde = (a) => `<small class="donde">${a.temas.map((x) => {
   const [id, ap] = x.split(':'), t = temaPorId.get(id);
   const apartado = ap && (t.apartados || []).find(([i]) => i === ap)?.[1];
-  return `<i style="--pared:${t.pared};--letra:${t.texto}">${esc(t.nombre)}${apartado ? ` › ${esc(apartado)}` : ''}</i>`;
+  return `<i data-t="${id}" style="--pared:${t.pared};--letra:${t.texto}">${esc(t.nombre)}${apartado ? ` › ${esc(apartado)}` : ''}</i>`;
 }).join('')}</small>`;
 const ficha = (a) => `<a class="app" href="${esc(a.url)}" target="_blank" rel="noopener" data-temas="${a.temas.join(' ')}" data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${imagen(a)}<strong>${esc(a.nombre)}</strong><span>${esc(a.frase)}</span>${donde(a)}</a>`;
 

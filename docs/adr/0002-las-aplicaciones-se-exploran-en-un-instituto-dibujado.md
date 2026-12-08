@@ -14,7 +14,9 @@ Un buscador para la primera y, para la segunda, un instituto en corte con un aul
 por tema. Los dibujos son SVG propios y siguen el tema claro u oscuro: de noche, las
 aulas se iluminan. Dentro de un tema, su nombre va arriba y en grande, en una franja
 baja que queda fija al desplazarse. Los temas con unas 15 aplicaciones o más se
-parten en apartados. Una aplicación puede estar en dos temas.
+parten en apartados. Una aplicación puede estar en dos temas, y cada una lleva
+etiquetas con los temas y apartados en que está; dentro de un aula solo salen las de
+las otras aulas («También en»), porque la propia ya la dicen el título y el apartado.
 Lo que no es de clase (el tiempo, el barrio, la cocina) está en una casa junto al
 instituto, «Fuera de clase»; en pantallas pequeñas es un aula más. El blog y los
 grupos de Telegram son letreros del tejado (en el móvil, el de los grupos está en el
