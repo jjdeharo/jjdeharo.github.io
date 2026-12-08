@@ -181,9 +181,11 @@ main { flex: 1; display: flex; flex-direction: column; }
 .apartados button { font: 700 .88rem/1.2 Lexend, sans-serif; color: inherit; padding: 8px 11px; border: 2px solid currentColor; border-radius: 8px; background: none; cursor: pointer; }
 .apartados button:hover { background: color-mix(in srgb, currentColor, transparent 84%); }
 .apartados button[aria-current] { background: var(--letra); border-color: var(--letra); color: var(--pared); }
-#contenido h3 { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 44px 0 18px; padding: 9px 16px; border-radius: 8px; background: var(--pared); color: var(--letra); font-size: 1.2rem; }
-#contenido h3 small { font-size: 1rem; font-weight: 400; }
-#contenido h3:first-child { margin-top: 0; }
+.rotulo { display: flex; align-items: center; gap: 8px; margin: 44px 0 18px; padding: 3px 6px 3px 16px; border-radius: 8px; background: var(--pared); color: var(--letra); }
+.rotulo:first-child { margin-top: 0; }
+.rotulo h3 { flex: 1; margin: 0; font-size: 1.2rem; }
+.rotulo small { font-size: 1rem; }
+.linea { display: flex; align-items: center; gap: 8px; }
 #contenido .nota { margin: 8px 0 22px; }
 .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 24px 20px; }
 .app { display: flex; flex-direction: column; padding-bottom: 12px; background: var(--hoja); border: 2px solid var(--borde); border-radius: 10px; overflow: hidden; text-decoration: none; }
@@ -194,8 +196,48 @@ main { flex: 1; display: flex; flex-direction: column; }
 .app .donde { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: auto; padding: 10px 12px 0; }
 /* Dentro de un aula solo salen las otras aulas donde también está */
 .donde.tambien::before { content: 'También en'; font-size: .76rem; color: var(--tinta-suave); }
-.donde i { font-style: normal; font-size: .76rem; font-weight: 600; line-height: 1.3; padding: 2px 7px; border-radius: 5px; background: var(--pared); color: var(--letra); }
-.app:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.donde a { position: relative; z-index: 2; text-decoration: none; font-size: .76rem; font-weight: 600; line-height: 1.3; padding: 2px 7px; border-radius: 5px; background: var(--pared); color: var(--letra); }
+/* Las etiquetas se pulsan aparte de la ficha; en pantallas táctiles, con más sitio alrededor */
+.donde a:hover { text-decoration: underline; text-underline-offset: 2px; outline: 2px solid var(--tinta); }
+@media (pointer: coarse) { .app .donde { gap: 9px 6px; } .donde a { padding: 5px 9px; } .donde a::after { content: ''; position: absolute; inset: -5px -3px; } }
+.app { position: relative; }
+.abrir { text-decoration: none; }
+.abrir::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.abrir:focus-visible { outline: none; box-shadow: none; }
+.app:has(.abrir:focus-visible) { outline: 3px solid var(--foco); outline-offset: 3px; box-shadow: 0 0 0 3px var(--foco-borde); }
+.app:has(.abrir:hover) strong { text-decoration: underline; text-underline-offset: 3px; }
+/* Compartir: un botón en el aula, en cada apartado y en cada ficha, y el menú que abren */
+.compartir { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 8px; background: none; color: inherit; cursor: pointer; }
+.compartir svg, #menu svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.compartir:hover, .compartir[aria-expanded=true] { background: color-mix(in srgb, currentColor, transparent 82%); }
+@media (min-width: 1001px) {
+  .linea { gap: 16px; }
+  .linea .compartir { display: inline-flex; align-items: center; gap: 8px; width: auto; padding: 0 14px; font: 700 1rem Lexend, sans-serif; background: color-mix(in srgb, currentColor, transparent 91%); }
+  .linea .compartir::after { content: 'Compartir'; }
+}
+.app > .compartir { position: absolute; top: 6px; right: 6px; z-index: 2; background: var(--hoja); color: var(--tinta); border: 2px solid var(--borde); }
+.app > .compartir:hover, .app > .compartir[aria-expanded=true] { background: var(--fachada); color: #1d2b4a; }
+@media (hover: hover) { .app > .compartir { opacity: 0; } .app:hover > .compartir, .app > .compartir:focus-visible, .app > .compartir[aria-expanded=true] { opacity: 1; } }
+#menu { position: fixed; inset: auto; margin: 0; width: min(300px, 100vw - 24px); padding: 8px; border: 2px solid var(--borde); border-radius: 10px; background: var(--hoja); color: var(--tinta); box-shadow: 0 8px 26px #0005; }
+#menu p { margin: 4px 10px 6px; font-size: .9rem; color: var(--tinta-suave); overflow-wrap: anywhere; }
+#menu p b { color: var(--tinta); }
+#menu button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 10px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+#menu button:hover { background: color-mix(in srgb, var(--tinta), transparent 90%); }
+/* Elegir varias: cada ficha con su casilla, y abajo cuántas van */
+.elegir { display: none; position: absolute; top: 8px; right: 8px; z-index: 2; width: 34px; height: 34px; margin: 0; accent-color: #1d2b4a; cursor: pointer; }
+.eligiendo .elegir { display: block; }
+.eligiendo .app > .compartir { display: none; }
+.eligiendo .app:has(.elegir:checked) { outline: 5px solid var(--fachada); }
+.eligiendo { padding-bottom: 84px; }
+#barra { position: fixed; left: 50%; bottom: 14px; z-index: 5; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 20px); padding: 9px 9px 9px 18px; border: 2px solid #fff; border-radius: 12px; background: #1d2b4a; color: #fff; box-shadow: 0 8px 26px #0007; }
+#barra p { margin: 0 8px 0 0; line-height: 1.2; }
+#barra button { flex: none; min-height: 44px; padding: 8px 14px; border: 2px solid #fff; border-radius: 8px; background: none; color: #fff; font: 700 .95rem/1.2 Lexend, sans-serif; cursor: pointer; }
+#barra .si { background: #f3b73b; border-color: #f3b73b; color: #1d2b4a; }
+#barra .si:disabled { opacity: .5; cursor: default; }
+#barra button:not(:disabled):hover { background: #fff; border-color: #fff; color: #1d2b4a; }
+/* Al llegar por un enlace a un apartado, su rótulo se destaca un momento */
+@keyframes destacar { 0%, 60% { outline: 5px solid var(--fachada); outline-offset: 2px; } 100% { outline: 5px solid transparent; outline-offset: 2px; } }
+.rotulo.destacado { animation: destacar 1.8s ease-out; }
 #fichas { padding: 26px clamp(16px, 3vw, 44px); background: var(--papel); }
 .con-js #fichas { display: none; }
 

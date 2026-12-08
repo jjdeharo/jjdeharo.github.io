@@ -50,6 +50,23 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       if (!total || vistas !== total) mal(`${t.id}: anuncia ${total} y muestra ${vistas}`);
       await revisar(t.id);
     }
+    // Una etiqueta lleva a su apartado y las elegidas se comparten con un enlace que las muestra
+    await p.evaluate(() => { location.hash = 'ia'; });
+    await p.waitForTimeout(100);
+    await p.locator('#contenido .donde a:visible').first().click();
+    await p.waitForTimeout(150);
+    if (!(await p.evaluate(() => document.getElementById('apartado-' + location.hash.split('/')[1])?.getBoundingClientRect().top < innerHeight / 2))) mal('la etiqueta no lleva a su apartado');
+    await p.locator('.linea .compartir').click();
+    await p.getByText('Elegir varias aplicaciones').click();
+    for (const i of [0, 1]) await p.locator('#contenido .app .abrir').nth(i).click();
+    if ((await p.locator('#barra p').innerText()) !== '2 aplicaciones') mal('no se pueden elegir varias');
+    await revisar('eligiendo');
+    const dos = await p.locator('#contenido .app').evaluateAll((x) => x.slice(0, 2).map((y) => y.dataset.id).join(','));
+    await p.getByText('Salir', { exact: true }).click();
+    await p.evaluate((x) => { location.hash = 'apps=' + x; }, dos);
+    await p.waitForTimeout(100);
+    if ((await p.locator('#contenido .app').count()) !== 2) mal('el enlace de varias no las muestra');
+    await revisar('selección');
     await p.fill('#q', 'estadística');
     await p.waitForTimeout(150);
     if (!(await p.locator('#contenido .app').count())) mal('el buscador no encuentra «estadística»');

@@ -37,8 +37,9 @@ mano. Con `npm install`, `npx playwright install chromium firefox` y
 En el catálogo, `vce` es la fecha con la que la aplicación figura en Vibe Coding
 Educativo, de donde se toma su dirección; `temas`, uno o más, el primero el
 principal (`"ciencias:genetica"` es el tema y su apartado); `buscar`, palabras que
-no salen en la ficha y deben encontrarla; y `recorte`, el trozo de dibujo que hace
-de imagen cuando no se puede hacer una captura.
+no salen en la ficha y deben encontrarla; `recorte`, el trozo de dibujo que hace
+de imagen cuando no se puede hacer una captura; y `orden`, un número para que una
+colección y sus aplicaciones salgan delante y seguidas.
 
 El porqué de cada decisión está en [docs/adr](docs/adr/README.md).
 

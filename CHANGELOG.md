@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.9.0 · 2026-12-08
+
+- Se puede compartir un aula, un apartado, una aplicación o varias elegidas.
+- Las etiquetas de cada ficha llevan a su aula y apartado.
+- Las seis aplicaciones de Conexión en Directo tienen cada una su ficha. Fuera el Generador de EPUB. Tres fichas avisan de que la aplicación está en catalán.
+
 ## 1.8.0 · 2026-12-08
 
 Dentro de un aula, el fondo toma su color, cada apartado tiene su rótulo con el número de aplicaciones y cada aplicación va en una tarjeta.

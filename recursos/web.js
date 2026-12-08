@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// La portada, los temas y el buscador. La dirección dice qué se ve: #mates (un tema), #todas o #buscar=palabras.
+// La portada, los temas y el buscador. La dirección dice qué se ve: #mates (un tema), #mates/funciones
+// (uno de sus apartados), #todas, #buscar=palabras o #apps=una,otra (las que alguien ha elegido para compartirlas).
 'use strict';
 (() => {
   const $ = (s) => document.querySelector(s);
@@ -23,7 +24,7 @@
   // El botón del apartado que se está viendo. Si se ha pulsado uno, ese, hasta que la persona vuelva a desplazarse
   let elegido = '';
   function marcar() {
-    const titulos = [...contenido.querySelectorAll('h3[id^=apartado-]')];
+    const titulos = [...contenido.querySelectorAll('.rotulo')];
     if (!titulos.length) return;
     const limite = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fijo')) + innerHeight * 0.25;
     const visto = titulos.filter((h) => h.getBoundingClientRect().top <= limite).pop() || titulos[0];
@@ -47,7 +48,7 @@
     lado.replaceChildren(fijo);
     const fichasDe = (t) => [true, false].flatMap((si) => fichas.filter((f) => f.dataset.temas.split(' ').some((x) => x.split(':')[0] === t.id) && (f.dataset.temas.split(/[ :]/)[0] === t.id) === si)); // primero, las que tienen este tema como principal
     const apps = el('div', { class: 'apps' });
-    const franja = el('div', { class: 'franja' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, t.nombre));
+    const franja = el('div', { class: 'franja' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, t.nombre), botonCompartir(t.nombre, () => enlace(t.id), true)));
     const cabeza = el('div', { class: 'cabeza' }, franja);
     elegido = '';
     if (t.apartados) {
@@ -61,7 +62,7 @@
         b.onclick = () => { elegido = id; marcar(); document.getElementById('apartado-' + id).scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth' }); };
         return b;
       })));
-      apps.append(...llenos.flatMap(([id, nombre, lista]) => [el('h3', { id: 'apartado-' + id }, nombre, el('small', {}, String(lista.length), el('span', { class: 'oculto' }, ' aplicaciones'))), rejilla(lista)]));
+      apps.append(...llenos.flatMap(([id, nombre, lista]) => [el('div', { class: 'rotulo', id: 'apartado-' + id }, el('h3', {}, nombre), el('small', {}, String(lista.length), el('span', { class: 'oculto' }, ' aplicaciones')), botonCompartir(nombre, () => enlace(`${t.id}/${id}`), true)), rejilla(lista)]));
     } else { franja.append(el('p', {}, t.frase)); apps.append(rejilla(fichasDe(t))); }
     etiquetas(t.id);
     contenido.replaceChildren(cabeza, apps);
@@ -82,7 +83,7 @@
     vista.classList.add('ancha');
     lado.replaceChildren();
     etiquetas('');
-    contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), el('p', { class: 'nota' }, ...(nota || [])), rejilla(lista, clase)));
+    contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), ...(lista.length ? [botonCompartir(rotulo, () => location.href, true)] : [])), el('p', { class: 'nota' }, ...(nota || [])), rejilla(lista, clase)));
     document.title = `${rotulo}. IES Bilateria`;
   }
 
@@ -94,17 +95,99 @@
     return fichas.filter((f) => palabras.every((p) => f.dataset.buscar.includes(p))).map((f) => [puntos(f), f]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
   }
 
+  // Compartir: de una aplicación, su dirección; de lo demás, la de esta página que lo muestra
+  const ICONO = {
+    compartir: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>',
+    enviar: '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11zM21.854 2.147l-10.94 10.939"/>',
+    copiar: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+    hecho: '<path d="M20 6 9 17l-5-5"/>',
+    varias: '<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
+  };
+  const icono = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONO[n]}</svg>`;
+  const enlace = (h) => location.href.split('#')[0] + '#' + h;
+  const menu = $('#menu'), barra = $('#barra');
+  let abridor = null, desde = 0;
+  // que: lo que se comparte; direccion: función que da su enlace; varias: si ofrece elegir más (o la ficha de la que se parte)
+  function botonCompartir(que, direccion, varias) {
+    const b = el('button', { type: 'button', class: 'compartir', 'aria-label': `Compartir ${que}`, title: 'Compartir', 'aria-expanded': 'false' });
+    b.innerHTML = icono('compartir');
+    b.onclick = () => abrirMenu(b, que, direccion, varias);
+    return b;
+  }
+  function abrirMenu(b, que, direccion, varias) {
+    if (b === abridor) { menu.hidePopover(); return; }
+    const opcion = (n, texto, hacer) => { const o = el('button', { type: 'button' }); o.innerHTML = icono(n); o.append(el('span', {}, texto)); o.onclick = () => hacer(o); return o; };
+    const url = direccion();
+    menu.replaceChildren(el('p', {}, 'Compartir ', el('b', {}, que)),
+      ...(navigator.share ? [opcion('enviar', 'Enviar', () => { menu.hidePopover(); navigator.share({ url }).catch(() => {}); })] : []),
+      opcion('copiar', 'Copiar el enlace', async (o) => {
+        await copiar(url);
+        o.innerHTML = icono('hecho'); o.append(el('span', { role: 'status' }, 'Enlace copiado'));
+        setTimeout(() => { if (o.isConnected && menu.matches(':popover-open')) menu.hidePopover(); }, 1300);
+      }),
+      ...(varias ? [opcion('varias', 'Elegir varias aplicaciones', () => { menu.hidePopover(); elegirVarias(varias === true ? null : varias); })] : []));
+    menu.showPopover();
+    abridor = b; desde = scrollY; b.setAttribute('aria-expanded', 'true');
+    // Junto al botón y siempre dentro de la pantalla
+    const r = b.getBoundingClientRect(), m = menu.getBoundingClientRect();
+    menu.style.left = Math.max(12, Math.min(r.right - m.width, innerWidth - m.width - 12)) + 'px';
+    menu.style.top = (r.bottom + 6 + m.height < innerHeight - 8 ? r.bottom + 6 : Math.max(8, r.top - m.height - 6)) + 'px';
+    menu.querySelector('button').focus({ preventScroll: true });
+  }
+  menu.addEventListener('toggle', (e) => {
+    if (e.newState !== 'closed' || !abridor) return;
+    const b = abridor; b.setAttribute('aria-expanded', 'false');
+    if (menu.contains(document.activeElement) || document.activeElement === document.body) b.focus({ preventScroll: true });
+    setTimeout(() => { if (abridor === b) abridor = null; }); // el mismo clic que lo cierra no lo vuelve a abrir
+  });
+  // Al desplazarse se cierra, porque se queda lejos de su botón
+  addEventListener('scroll', () => { if (abridor && Math.abs(scrollY - desde) > 60 && menu.matches(':popover-open')) menu.hidePopover(); }, { passive: true });
+  async function copiar(texto) {
+    try { await navigator.clipboard.writeText(texto); } catch {
+      const a = el('textarea', { style: 'position:fixed;opacity:0' }); a.value = texto; menu.append(a); a.select(); document.execCommand('copy'); a.remove();
+    }
+  }
+
+  // Elegir varias: las casillas se conservan al pasar de un aula a otra
+  const casilla = (f) => f.querySelector('.elegir');
+  const elegidas = () => fichas.filter((f) => casilla(f).checked);
+  const queda = el('p', { 'aria-live': 'polite' });
+  const bCompartir = el('button', { type: 'button', class: 'si', 'aria-expanded': 'false' }, 'Compartir');
+  const bSalir = el('button', { type: 'button' }, 'Salir');
+  barra.append(queda, bCompartir, bSalir);
+  const cuantas = (n) => `${n} ${n === 1 ? 'aplicación' : 'aplicaciones'}`;
+  function contar() {
+    const n = elegidas().length;
+    queda.textContent = n ? cuantas(n) : 'Marca las que quieras';
+    bCompartir.disabled = !n;
+  }
+  function elegirVarias(f) { document.body.classList.add('eligiendo'); barra.hidden = false; if (f) casilla(f).checked = true; contar(); }
+  bCompartir.onclick = () => abrirMenu(bCompartir, cuantas(elegidas().length), () => { const e = elegidas(); return e.length === 1 ? e[0].querySelector('.abrir').href : enlace('apps=' + e.map((f) => f.dataset.id).join(',')); });
+  bSalir.onclick = () => { document.body.classList.remove('eligiendo'); barra.hidden = true; for (const f of fichas) casilla(f).checked = false; };
+  for (const f of fichas) {
+    const nombre = f.querySelector('strong').textContent, abrir = f.querySelector('.abrir');
+    const c = el('input', { type: 'checkbox', class: 'elegir', 'aria-label': `Elegir ${nombre}`, autocomplete: 'off' });
+    c.onchange = contar;
+    f.append(botonCompartir(nombre, () => abrir.href, f), c);
+    // Mientras se eligen, pulsar la ficha la marca en vez de abrirla
+    abrir.addEventListener('click', (e) => { if (document.body.classList.contains('eligiendo')) { e.preventDefault(); c.checked = !c.checked; contar(); } });
+  }
+
   let antes = '';
   function pintar() {
     const h = decodeURIComponent(location.hash.slice(1));
-    const t = temas.find((x) => x.id === h);
+    const t = temas.find((x) => x.id === h.split('/')[0]);
+    const ids = h.startsWith('apps=') ? h.slice(5).split(',') : [];
     const texto = h.startsWith('buscar=') ? h.slice(7) : '';
-    const dentro = Boolean(t || texto || h === 'todas');
+    const dentro = Boolean(t || texto || ids.length || h === 'todas');
     portada.hidden = cesped.hidden = dentro; vista.hidden = !dentro; document.body.classList.toggle('dentro', dentro);
     if (document.activeElement !== q) q.value = texto;
     if (t) verTema(t);
     else if (h === 'todas') verLista('Todas las aplicaciones', [...fichas].sort(alfabetico), [`${fichas.length}, por orden alfabético.`]);
-    else if (texto) {
+    else if (ids.length) {
+      const r = ids.map((id) => fichas.find((f) => f.dataset.id === id)).filter(Boolean);
+      verLista(r.length ? `Selección de ${r.length} ${r.length === 1 ? 'aplicación' : 'aplicaciones'}` : 'Estas aplicaciones ya no están', r);
+    } else if (texto) {
       const r = buscar(texto);
       const nota = r.length ? [] : ['Prueba con otra palabra o entra en un aula.'];
       verLista(r.length ? `${r.length} ${r.length === 1 ? 'aplicación' : 'aplicaciones'} con «${texto}»` : `Ninguna aplicación con «${texto}»`, r, nota);
@@ -116,9 +199,9 @@
   function cambiar() {
     const h = decodeURIComponent(location.hash.slice(1));
     const buscando = h.startsWith('buscar=') && (antes.startsWith('buscar=') || document.activeElement === q);
-    const aula = document.getElementById('aula-' + h) || document.getElementById('aula-' + antes);
+    const aula = document.getElementById('aula-' + h.split('/')[0]) || document.getElementById('aula-' + antes.split('/')[0]);
     const dibujo = aula && aula.querySelector('svg');
-    const despues = () => { if (!buscando) { scrollTo(0, 0); const r = $('#rotulo'); if (r && !vista.hidden && document.activeElement !== q) r.focus({ preventScroll: true }); } };
+    const despues = () => { if (!buscando) { if (irAlApartado()) return; scrollTo(0, 0); const r = $('#rotulo'); if (r && !vista.hidden && document.activeElement !== q) r.focus({ preventScroll: true }); } };
     if (buscando || !document.startViewTransition || quieto()) { pintar(); despues(); return; }
     const nombrar = (si) => { if (dibujo) dibujo.style.viewTransitionName = si && !portada.hidden ? 'aula' : ''; };
     nombrar(true);
@@ -126,6 +209,18 @@
     tr.finished.finally(() => nombrar(false));
   }
   addEventListener('hashchange', cambiar);
+
+  // #mates/funciones: el aula, en ese apartado
+  function irAlApartado() {
+    const id = decodeURIComponent(location.hash.slice(1)).split('/')[1];
+    const r = id && !vista.hidden && document.getElementById('apartado-' + id);
+    if (!r) return false;
+    elegido = id; marcar();
+    r.scrollIntoView({ behavior: 'instant' });
+    r.classList.add('destacado');
+    r.addEventListener('animationend', () => r.classList.remove('destacado'), { once: true });
+    return true;
+  }
 
   let volverA = '';
   q.addEventListener('input', () => {
@@ -151,4 +246,5 @@
 
   for (const a of document.querySelectorAll('footer a')) { a.target = '_blank'; a.rel = 'noopener'; }
   pintar();
+  if (location.hash.includes('/')) addEventListener('load', () => setTimeout(irAlApartado, 60));
 })();

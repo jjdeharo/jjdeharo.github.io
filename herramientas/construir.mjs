@@ -66,9 +66,10 @@ for (const x of hay('datos/descubiertas.json') ? json('datos/descubiertas.json')
   apps.push({ id: slug(x.nombre), url: x.url, temas: temaDe({ titulo: x.nombre, descripcion: x.frase, tipo: [], areas: [] }), nombre: x.nombre, frase: corta(x.frase), palabras: [] });
 }
 
-// 3. El orden: primero las que tienen sitio propio y, entre ellas, las últimas; los boletines y las guías, al final
+// 3. El orden: primero las que tienen sitio propio y, entre ellas, las últimas; los boletines y las guías, al final.
+// Las que llevan «orden» van delante de las demás, de menor a mayor (una colección y sus aplicaciones, seguidas)
 const rango = ({ url: u, temas: [t] }) => (t === 'leer' ? 3 : /^https:\/\/(?!jjdeharo)[^/]+\.github\.io/.test(u) ? 0 : /jjdeharo\.github\.io\/(?!utilidades|app\/|labia)/.test(u) ? 1 : 2);
-apps.reverse().sort((a, b) => rango(a) - rango(b));
+apps.reverse().sort((a, b) => (a.orden ? -1 : rango(a)) - (b.orden ? -1 : rango(b)) || (a.orden || 0) - (b.orden || 0));
 
 const nombreTema = new Map(temas.map((t) => [t.id, t.nombre]));
 for (const a of apps) for (const t of a.temas) if (!nombreTema.has(t.split(':')[0])) throw new Error(`Tema desconocido en ${a.id}: ${t}`);
@@ -85,9 +86,10 @@ const temaPorId = new Map(temas.map((t) => [t.id, t]));
 const donde = (a) => `<small class="donde">${a.temas.map((x) => {
   const [id, ap] = x.split(':'), t = temaPorId.get(id);
   const apartado = ap && (t.apartados || []).find(([i]) => i === ap)?.[1];
-  return `<i data-t="${id}" style="--pared:${t.pared};--letra:${t.texto}">${esc(t.nombre)}${apartado ? ` › ${esc(apartado)}` : ''}</i>`;
+  return `<a href="#${id}${apartado ? `/${ap}` : ''}" data-t="${id}" style="--pared:${t.pared};--letra:${t.texto}">${esc(t.nombre)}${apartado ? ` › ${esc(apartado)}` : ''}</a>`;
 }).join('')}</small>`;
-const ficha = (a) => `<a class="app" href="${esc(a.url)}" target="_blank" rel="noopener" data-temas="${a.temas.join(' ')}" data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${imagen(a)}<strong>${esc(a.nombre)}</strong><span>${esc(a.frase)}</span>${donde(a)}</a>`;
+// Toda la ficha abre la aplicación (.abrir la cubre entera), menos las etiquetas, que llevan a su aula
+const ficha = (a) => `<article class="app" data-id="${a.id}" data-temas="${a.temas.join(' ')}" data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${imagen(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong>${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${donde(a)}</article>`;
 
 const aula = (t) => `<a class="aula${t.id === 'casa' ? ' casa' : ''}" href="#${t.id}" id="aula-${t.id}" aria-describedby="frase-${t.id}"><svg viewBox="0 0 400 250" aria-hidden="true"><use href="#d-${t.id}"/></svg><em class="frase" id="frase-${t.id}" aria-hidden="true">${esc(t.frase)}</em><span class="losa"><b>${esc(t.nombre)}</b> <small>${cuenta(t.id)}<span class="oculto"> aplicaciones</span></small></span></a>`;
 const hueco = (d) => `<div class="hueco" aria-hidden="true"><svg viewBox="0 0 150 250" preserveAspectRatio="xMidYMax slice"><use href="#d-${d}"/></svg><span class="losa"></span></div>`;

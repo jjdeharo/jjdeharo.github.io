@@ -8,6 +8,10 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   también publica.
 - Entran todos los programas de Juanjo, educativos o no. Solo quedan fuera los
   privados, los ajenos, las pruebas y las versiones antiguas de otro que ya está.
+- Si una colección reúne aplicaciones independientes (Conexión en Directo), cada una
+  tiene su ficha, además de la de la colección.
+- Los `id` de `datos/catalogo.json` y de los apartados no se cambian: están en los
+  enlaces que la gente comparte (ADR 4).
 - Al crear, mudar o retirar una aplicación, se pone al día su entrada en
   `datos/catalogo.json` en el mismo trabajo: nombre corto, una frase que diga qué
   hace (sin tono publicitario) y sus temas. Si su imagen ha cambiado, `node herramientas/capturar.mjs ID`.
