@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.11.0 · 2026-12-08
+
+El rótulo de cada aula, de su color y separado de la planta de abajo.
+
 ## 1.10.2 · 2026-12-08
 
 Evaluación VCER en los créditos, con su informe.
