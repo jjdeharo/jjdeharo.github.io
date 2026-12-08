@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.10.2 · 2026-12-08
+
+Evaluación VCER en los créditos, con su informe.
+
 ## 1.10.1 · 2026-12-08
 
 El índice ya no sale como una aplicación más.
