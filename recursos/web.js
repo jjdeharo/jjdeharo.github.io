@@ -42,7 +42,7 @@
   function verTema(t) {
     vista.classList.remove('ancha');
     vista.style.setProperty('--pared', t.pared); vista.style.setProperty('--letra', t.texto);
-    const fijo = el('div', { class: 'fijo' }, el('ul', { 'aria-label': 'Otros temas' }, ...temas.filter((o) => o !== t).map((o) => el('li', {}, el('a', { href: '#' + o.id }, o.nombre)))));
+    const fijo = el('div', { class: 'fijo' }, el('ul', { 'aria-label': 'Temas' }, ...temas.map((o) => el('li', {}, el('a', { href: '#' + o.id, ...(o === t && { 'aria-current': 'page' }) }, o.nombre)))));
     fijo.insertAdjacentHTML('afterbegin', `<svg class="dibujo" viewBox="0 0 400 250" aria-hidden="true"><use href="#d-${t.id}"/></svg>`);
     lado.replaceChildren(fijo);
     const fichasDe = (t) => [true, false].flatMap((si) => fichas.filter((f) => f.dataset.temas.split(' ').some((x) => x.split(':')[0] === t.id) && (f.dataset.temas.split(/[ :]/)[0] === t.id) === si)); // primero, las que tienen este tema como principal

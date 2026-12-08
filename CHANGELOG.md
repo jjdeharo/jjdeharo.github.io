@@ -1,5 +1,13 @@
 # Cambios
 
+## 1.6.0 · 2026-12-08
+
+- En el móvil, las aplicaciones de un aula se ven sin desplazarse.
+- La casa no se corta en ventanas altas, y los grupos de Telegram llevan siempre su nombre.
+- La lista de aulas es la misma en todas, con la actual marcada, y el foco del tema claro deja de ser rojo.
+- «Textos y fórmulas» pasa a «Textos y archivos», con un apartado de lengua; en inteligencia artificial, los prompts y los bots van por separado.
+- Las capturas casi vacías se repiten solas más de cerca.
+
 ## 1.5.2 · 2026-12-08
 
 La descripción emergente de los grupos de Telegram no se sale de la pantalla.

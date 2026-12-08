@@ -17,7 +17,9 @@ baja que queda fija al desplazarse. Los temas con unas 15 aplicaciones o más se
 parten en apartados. Una aplicación puede estar en dos temas.
 Lo que no es de clase (el tiempo, el barrio, la cocina) está en una casa junto al
 instituto, «Fuera de clase»; en pantallas pequeñas es un aula más. El blog y los
-grupos de Telegram son letreros del tejado.
+grupos de Telegram son letreros del tejado (en el móvil, el de los grupos está en el
+césped, porque arriba no caben los nombres). El nombre del autor no forma parte del
+título: va en la línea pequeña de debajo.
 
 El tema claro u oscuro es el del sistema al abrir la página; el botón lo cambia solo
 para esa visita.

@@ -89,7 +89,7 @@ const donde = (a) => `<small class="donde">${a.temas.map((x) => {
 }).join('')}</small>`;
 const ficha = (a) => `<a class="app" href="${esc(a.url)}" target="_blank" rel="noopener" data-temas="${a.temas.join(' ')}" data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${imagen(a)}<strong>${esc(a.nombre)}</strong><span>${esc(a.frase)}</span>${donde(a)}</a>`;
 
-const aula = (t) => `<a class="aula${t.id === 'casa' ? ' casa' : ''}" href="#${t.id}" id="aula-${t.id}" title="${esc(t.frase)}"><svg viewBox="0 0 400 250" aria-hidden="true"><use href="#d-${t.id}"/></svg><span class="losa"><b>${esc(t.nombre)}</b> <small>${cuenta(t.id)}<span class="oculto"> aplicaciones</span></small></span></a>`;
+const aula = (t) => `<a class="aula${t.id === 'casa' ? ' casa' : ''}" href="#${t.id}" id="aula-${t.id}" aria-describedby="frase-${t.id}"><svg viewBox="0 0 400 250" aria-hidden="true"><use href="#d-${t.id}"/></svg><em class="frase" id="frase-${t.id}" aria-hidden="true">${esc(t.frase)}</em><span class="losa"><b>${esc(t.nombre)}</b> <small>${cuenta(t.id)}<span class="oculto"> aplicaciones</span></small></span></a>`;
 const hueco = (d) => `<div class="hueco" aria-hidden="true"><svg viewBox="0 0 150 250" preserveAspectRatio="xMidYMax slice"><use href="#d-${d}"/></svg><span class="losa"></span></div>`;
 const puerta = `<a class="hueco puerta" href="#todas" title="Todas las aplicaciones, por orden alfabético"><svg viewBox="0 0 150 250" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><use href="#d-puerta"/></svg><span class="losa"><b>Todas</b></span></a>`;
 const A = temas.map(aula);
@@ -102,7 +102,7 @@ const grupos = `<div class="letrero grupos"><svg viewBox="0 0 24 24" aria-hidden
   [['chatgpt', 'ChatGPT-IA-edu', 'ChatGPTedu', 'Uso de la inteligencia artificial en educación: experiencias, herramientas y dudas.'],
     ['vce', 'Vibe Coding Educativo', 'vceduca', 'Creación de aplicaciones educativas con IA, describiendo con palabras lo que se quiere.'],
     ['exelearning', 'eXeLearning', 'eXeLearning', 'Ayuda y recursos para quienes crean materiales didácticos con el programa eXeLearning.']].map(([id, nombre, tg, trata]) =>
-    `<a href="https://t.me/${tg}" target="_blank" rel="noopener" aria-describedby="trata-${id}"><img src="recursos/grupos/${id}.webp" width="160" height="160" alt=""><i class="oculto">Grupo de Telegram </i><span>${nombre}</span><small id="trata-${id}" aria-hidden="true"><b>${nombre}</b>${trata}</small></a>`).join('') + '</div>';
+    `<a href="https://t.me/${tg}" target="_blank" rel="noopener" aria-describedby="trata-${id}"><img src="recursos/grupos/${id}.webp" width="160" height="160" alt=""><i class="oculto">Grupo de Telegram </i><span>${nombre.replace(/ (?=\w+$)/, ' <br>')}</span><small id="trata-${id}" aria-hidden="true"><b>${nombre}</b>${trata}</small></a>`).join('') + '</div>';
 
 const salida = leer('herramientas/plantilla.html')
   .replaceAll('{{TOTAL}}', apps.length).replaceAll('{{VERSION}}', version)

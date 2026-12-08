@@ -35,6 +35,13 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     };
     await p.goto(base);
     await revisar('portada');
+    // La casa y los letreros, enteros también en ventanas altas o estrechas
+    if (ancho === 1366) for (const [w, h] of [[1920, 1080], [1440, 900], [1280, 720], [1001, 800], [360, 740]]) {
+      await p.setViewportSize({ width: w, height: h });
+      const fuera = await p.evaluate(() => ['.casa', 'a.letrero', '.grupos'].filter((s) => { const x = document.querySelector(s).getBoundingClientRect(); return x.left < 0 || x.right > innerWidth; }));
+      if (fuera.length) mal(`a ${w}×${h} se corta ${fuera.join(', ')}`);
+    }
+    await p.setViewportSize({ width: ancho, height: alto });
     for (const t of temas) {
       const total = Number(await p.locator(`#aula-${t.id} small`).evaluate((x) => parseInt(x.textContent)));
       await p.evaluate((h) => { location.hash = h; }, t.id);

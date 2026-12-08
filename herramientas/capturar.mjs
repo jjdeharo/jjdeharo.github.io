@@ -24,9 +24,24 @@ for (const { id, url } of lista) {
     if (/accounts\.google|gemini\.google/.test(p.url())) throw new Error('pide una cuenta: se queda con el dibujo de su tema');
     await p.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
     await p.waitForTimeout(1500);
-    const foto = 'data:image/png;base64,' + (await p.screenshot()).toString('base64');
     const q = await c.newPage();
-    const web = await q.evaluate(async (s) => { const i = new Image(); i.src = s; await i.decode(); const k = document.createElement('canvas'); k.width = 640; k.height = 400; const x = k.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, 640, 400); return k.toDataURL('image/webp', 0.8); }, foto);
+    const reducir = async () => q.evaluate(async (s) => { const i = new Image(); i.src = s; await i.decode(); const k = document.createElement('canvas'); k.width = 640; k.height = 400; const x = k.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, 640, 400);
+      // Cuántas de las 40 casillas de la captura tienen algo dentro
+      const d = x.getImageData(0, 0, 640, 400).data; let llenas = 0;
+      for (let f = 0; f < 5; f++) for (let n = 0; n < 8; n++) {
+        let min = 255, max = 0;
+        for (let y = f * 80; y < f * 80 + 80; y += 2) for (let z = n * 80; z < n * 80 + 80; z += 2) { const v = d[(y * 640 + z) * 4 + 1]; if (v < min) min = v; if (v > max) max = v; }
+        if (max - min > 40) llenas++;
+      }
+      return { web: k.toDataURL('image/webp', 0.8), llenas };
+    }, 'data:image/png;base64,' + (await p.screenshot()).toString('base64'));
+    let { web, llenas } = await reducir();
+    if (llenas < 10) { // casi vacía: otra vez, con más espera y más de cerca
+      await p.setViewportSize({ width: 600, height: 375 });
+      await p.waitForTimeout(4000);
+      ({ web, llenas } = await reducir());
+      if (llenas < 10) console.warn(`Casi vacía, conviene hacerla a mano: ${id}`);
+    }
     fs.writeFileSync(new URL(`capturas/${id}.webp`, RAIZ), Buffer.from(web.split(',')[1], 'base64'));
     console.log(`Captura: ${id}`);
   } catch (e) { console.warn(`Sin captura, ${id}: ${e.message.split('\n')[0]}`); }
