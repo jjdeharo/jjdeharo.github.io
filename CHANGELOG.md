@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.10.1 · 2026-12-08
+
+El índice ya no sale como una aplicación más.
+
 ## 1.10.0 · 2026-12-08
 
 - El letrero del blog abre un tablón de anuncios con los últimos artículos.

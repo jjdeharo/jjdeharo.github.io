@@ -56,7 +56,8 @@ for (const a of catalogo) {
   apps.push({ ...a, url: a.url || x.url, alta: a.alta || (a.vce || '').slice(0, 10), palabras: [a.buscar, ...(x ? [x.titulo, x.descripcion, ...(x.palabras_clave || [])] : [])] });
 }
 const vistas = new Set(catalogo.map((a) => a.vce));
-for (const x of mios.filter((y) => !vistas.has(y.fecha))) {
+// El propio índice también está en Vibe Coding Educativo, pero no sale en sí mismo
+for (const x of mios.filter((y) => !vistas.has(y.fecha) && y.url.replace(/\/$/, '') !== 'https://jjdeharo.github.io')) {
   console.warn(`Nueva en Vibe Coding Educativo: ${x.titulo}`);
   apps.push({ id: slug(x.titulo), url: x.url, alta: x.fecha.slice(0, 10), temas: temaDe(x), nombre: x.titulo.split(/:| [-—–] /)[0].trim(), frase: corta(x.descripcion), palabras: [x.titulo, x.descripcion, ...(x.palabras_clave || [])] });
 }
