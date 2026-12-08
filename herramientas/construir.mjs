@@ -51,6 +51,7 @@ const corta = (s) => { const f = s.split(/(?<=\.)\s/)[0]; return f.length <= 140
 
 const apps = [];
 for (const a of catalogo) {
+  if (a.fuera) continue; // está en Vibe Coding Educativo, pero no debe salir
   const x = a.vce && porFecha.get(a.vce);
   if (a.vce && !x) { console.warn(`Ya no está en Vibe Coding Educativo: ${a.nombre}`); continue; }
   apps.push({ ...a, url: a.url || x.url, alta: a.alta || (a.vce || '').slice(0, 10), palabras: [a.buscar, ...(x ? [x.titulo, x.descripcion, ...(x.palabras_clave || [])] : [])] });

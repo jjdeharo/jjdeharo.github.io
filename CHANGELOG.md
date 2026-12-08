@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.12.1 · 2026-12-08
+
+El boletín de EduMedia-IAG deja de salir.
+
 ## 1.12.0 · 2026-12-08
 
 - El aula «Boletines y guías» es ahora la Biblioteca, con 31 guías, libros, apuntes y artículos nuevos.

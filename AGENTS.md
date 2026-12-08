@@ -18,7 +18,9 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
 - Al crear, mudar o retirar una aplicación, se pone al día su entrada en
   `datos/catalogo.json` en el mismo trabajo: nombre corto, una frase que diga qué
   hace (sin tono publicitario) y sus temas. Si su imagen ha cambiado, `node herramientas/capturar.mjs ID`.
-- Una que no deba salir: el tema (*topic*) `fuera-del-indice` en su repositorio.
+- Una que no deba salir: el tema (*topic*) `fuera-del-indice` en su repositorio. Si llega
+  de Vibe Coding Educativo, su entrada de `datos/catalogo.json` se queda con `"fuera": true`:
+  si se borra, vuelve a entrar sola. Así está el boletín de EduMedia-IAG, que no es suyo.
 - Un tema con unas 15 aplicaciones o más se parte en apartados; las que no tienen
   apartado salen en «Otras».
 - El repositorio es público: nada personal.
