@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.3.2 · 2026-12-08
+
+La descripción emergente de cada grupo de Telegram dice de qué trata.
+
 ## 1.5.0 · 2026-12-07
 
 En el buscador, cada aplicación dice en qué temas y apartados está, con el color de su aula.
