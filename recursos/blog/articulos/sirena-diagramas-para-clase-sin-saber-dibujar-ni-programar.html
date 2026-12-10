@@ -1,0 +1,215 @@
+<p>Un esquema de un proceso, un mapa conceptual o una línea del tiempo
+ayudan mucho a entender un tema, pero dibujarlos con un programa de
+dibujo o de presentaciones lleva tiempo: hay que colocar cada caja,
+unirlas con flechas y volver a ordenarlo todo cada vez que se añade
+algo. <a href="https://mermaid.js.org/" target="_blank" rel="noopener">Mermaid</a> propone otra forma
+de hacerlo. El diagrama se describe con unas pocas líneas de texto y el
+programa lo dibuja solo, colocando las cajas y las flechas.</p>
+
+<p>Esta forma de trabajar encaja muy bien con la inteligencia
+artificial. Como se vio en <a href="#blog/ilustracion-cientifica-con-gemini">«Ilustración
+científica con Gemini»</a>, los chats de IA cometen muchos menos errores
+cuando escriben el código de un dibujo que cuando lo generan como
+imagen. Un diagrama de Mermaid es precisamente código. El blog ya trató
+esta idea en <a href="#blog/diagramas-mermaid-en-educacion-y-su-aplicacion-al-dua-a-traves-de-chatgpt">«Diagramas
+MERMAID en educación y su aplicación al DUA a través de ChatGPT»</a>.
+Este artículo presenta <strong>Sirena</strong>, un editor libre de
+diagramas Mermaid con el que se pueden retocar esos diagramas sin
+conocer su sintaxis.</p>
+
+<figure><audio controls preload="none" src="https://archive.org/download/bilateria/sirena-diagramas-para-clase.mp3"></audio><figcaption>Pódcast del artículo realizado por Gemini Notebook</figcaption></figure>
+
+<h2>Qué es Sirena</h2>
+
+<p><a href="https://sirenaapp.github.io/" target="_blank" rel="noopener">Sirena</a> es una página web
+que funciona por completo en el navegador. A la izquierda se escribe el
+código del diagrama y a la derecha aparece dibujado al momento. No pide
+cuenta ni instalación, y se pueden hacer todos los diagramas que se
+quiera.</p>
+
+<figure><img src="recursos/blog/imagenes/1b6de62affae.webp" alt="Sirena con un mapa conceptual de la fotosíntesis: el código a la izquierda y el diagrama dibujado a la derecha" width="1000" height="625" loading="lazy" decoding="async"><figcaption>Sirena con un mapa conceptual sobre la fotosíntesis. A la
+izquierda, el código; a la derecha, el diagrama que dibuja.</figcaption></figure>
+
+<p>La diferencia con otros editores de Mermaid, como el oficial, <a href="https://mermaid.live/" target="_blank" rel="noopener">Mermaid Live Editor</a>, es que <strong>no
+hace falta conocer la sintaxis para cambiar el diagrama</strong>. Encima
+del código hay una barra con todo lo que modifica el dibujo, agrupado
+por temas: el tipo de diagrama, la orientación, los colores, la
+tipografía, el trazo o la forma de las cajas. Cada ajuste se escribe en
+el propio código, de modo que viaja con el diagrama y se ve igual en
+cualquier otro editor de Mermaid. También se puede trabajar sobre el
+dibujo: el botón derecho sobre una caja o una flecha abre sus opciones,
+el doble clic permite escribir encima del texto y, en los diagramas de
+flujo, las flechas se trazan arrastrando desde una caja hasta otra.</p>
+
+<p>El recorrido habitual de un diagrama es el del esquema siguiente:</p>
+
+<figure><img src="recursos/blog/imagenes/d4b623d87e83.webp" alt="Esquema del recorrido de un diagrama: un prompt a un chat de IA escribe el código Mermaid, que se pega en Sirena, se revisa y se retoca, y sale como imagen PNG o SVG, PDF para imprimir, enlace o marco para incrustar en una web" width="1000" height="423" loading="lazy" decoding="async"><figcaption>El chat de IA escribe el código, Sirena lo dibuja y permite
+revisarlo y retocarlo, y el resultado sale como imagen, como PDF o como
+enlace.</figcaption></figure>
+
+<h2>Un diagrama hecho con la IA</h2>
+
+<p>La forma más rápida de empezar es pedir el código a un chat de IA,
+como ChatGPT, Gemini o Claude. Para este artículo se ha usado ChatGPT
+con el siguiente prompt:</p>
+
+<blockquote>
+<p>Hazme el código Mermaid de un mapa conceptual sobre la fotosíntesis
+para 2º de ESO, con los conceptos unidos por frases de enlace. Dame solo
+el código.</p>
+</blockquote>
+
+<p>ChatGPT dibuja el diagrama dentro de la conversación y permite copiar
+su código. Al pegarlo en Sirena, el mapa aparece completo, con las
+frases de enlace sobre las flechas y los colores que ChatGPT había
+elegido para distinguir los conceptos. Sin embargo, con veinte conceptos
+que salen casi todos del mismo, el mapa resulta muy ancho, y para que
+quepa en la pantalla hay que reducirlo tanto que no se lee.</p>
+
+<figure><img src="recursos/blog/imagenes/335e8779595b.webp" alt="El mapa conceptual de ChatGPT pegado en Sirena, tan ancho que hay que reducirlo a un tercio de su tamaño" width="1000" height="625" loading="lazy" decoding="async"><figcaption>El código de ChatGPT pegado tal cual. El mapa es correcto, pero
+demasiado ancho para leerse.</figcaption></figure>
+
+<p>Basta con cambiar la orientación en la barra, de arriba abajo a de
+izquierda a derecha, para que el mismo mapa aproveche el espacio y se
+lea sin esfuerzo. Sirena solo cambia una palabra del código.</p>
+
+<figure><img src="recursos/blog/imagenes/be28a21cc571.webp" alt="El mismo mapa conceptual con la orientación de izquierda a derecha, que ya se lee bien" width="1000" height="625" loading="lazy" decoding="async"><figcaption>El mismo mapa con la orientación de izquierda a derecha.</figcaption></figure>
+
+<p>Como cualquier contenido generado con IA, el diagrama hay que
+revisarlo. En este caso, ChatGPT había pintado la luz solar del mismo
+color que el agua y el dióxido de carbono, que son las sustancias que se
+transforman en la fotosíntesis. La luz, en cambio, es la fuente de
+energía del proceso. Para corregirlo no hace falta tocar el código: el
+botón derecho sobre la caja abre sus opciones y basta con elegir otro
+color. Sirena escribe el cambio en el código y saca la caja del grupo de
+color en el que estaba.</p>
+
+<figure><img src="recursos/blog/imagenes/0c30cef315dc.webp" alt="Menú del botón derecho sobre la caja Luz solar, con el color, el grosor del borde, la forma, el texto, el enlace y la opción de añadir una caja conectada" width="1000" height="625" loading="lazy" decoding="async"><figcaption>El botón derecho sobre una caja abre sus opciones: el color, el
+grosor del borde, la forma, el texto, un enlace o una caja nueva
+conectada a ella.</figcaption></figure>
+
+<h2>Tipos de diagrama y ejemplos</h2>
+
+<p>Mermaid dibuja más de veinte tipos de diagrama. Sirena los reúne en
+un menú y ofrece además 27 ejemplos pensados para el ámbito educativo,
+agrupados en procesos, tiempo, estructuras, datos y comunicación. Entre
+ellos están el diagrama de flujo, el mapa conceptual, el mapa mental, la
+línea del tiempo, el diagrama de Gantt, el de sectores o el de Venn.
+Sirven como punto de partida: se elige el que más se parece a lo que se
+necesita y se cambia el texto.</p>
+
+<p>Los rótulos admiten <strong>fórmulas matemáticas</strong> escritas en
+LaTeX, que se pueden componer con el editor <a href="https://edicuatex.github.io/" target="_blank" rel="noopener">EdiCuaTeX</a> desde la propia barra.
+Uno de los ejemplos es un mapa conceptual de la ecuación de segundo
+grado con una fórmula en cada caja.</p>
+
+<figure><img src="recursos/blog/imagenes/0aaef539d3f0.webp" alt="Ejemplo de mapa conceptual de la ecuación de segundo grado, con fórmulas en las cajas" width="1000" height="625" loading="lazy" decoding="async"><figcaption>Mapa conceptual con fórmulas: la ecuación de segundo grado, uno
+de los ejemplos de Sirena.</figcaption></figure>
+
+<figure><img src="recursos/blog/imagenes/e7ed3ea279ed.webp" alt="Ejemplo de mapa mental de la célula, con la membrana, el citoplasma y el núcleo como ramas" width="1000" height="625" loading="lazy" decoding="async"><figcaption>Mapa mental de la célula y sus partes, escrito con once líneas de
+texto.</figcaption></figure>
+
+<h2>El aspecto del diagrama</h2>
+
+<p>El tema cambia los colores de todo el diagrama de una vez. Están los
+cuatro temas de Mermaid y una paleta propia de Sirena, con un tema en
+blanco y negro para imprimir y la posibilidad de elegir un color propio.
+Si el diagrama tiene colores puestos a mano, como el que dio ChatGPT,
+una casilla permite quitarlos al cambiar de tema. La barra cambia
+también el trazo, que puede ser clásico, a mano alzada o moderno, el
+tamaño y el tipo de letra, y la forma de las líneas.</p>
+
+<figure><img src="recursos/blog/imagenes/c09a899be50e.webp" alt="Menú de temas de Sirena, con cada tema dibujado con sus colores" width="1000" height="777" loading="lazy" decoding="async"><figcaption>El menú de temas muestra cada tema dibujado con sus
+colores.</figcaption></figure>
+
+<h2>Guardar, descargar y
+compartir</h2>
+
+<p>El diagrama se descarga como <strong>imagen PNG</strong>, a una, dos
+o cuatro veces el tamaño de la pantalla y con el fondo blanco o
+transparente, o como <strong>imagen SVG</strong>, que se amplía sin
+perder calidad. También se puede guardar como página web o como archivo
+de código <code>.mmd</code>, y se puede imprimir o guardar en PDF en una
+hoja A4, que se orienta sola según la forma del diagrama.</p>
+
+<p>Los diagramas se guardan en el propio navegador, con un nombre, y al
+volver a entrar aparece el último en el que se estaba trabajando. Como
+esa biblioteca solo existe en ese navegador, conviene sacar de vez en
+cuando una copia de seguridad en un archivo, que además permite llevar
+los diagramas a otro equipo.</p>
+
+<p>Para compartir un diagrama no hace falta subirlo a ningún sitio,
+porque <strong>el enlace lleva el diagrama dentro de la propia
+dirección</strong>. Hay tres formas de hacerlo: un enlace al editor,
+para que otra persona siga trabajando con el código; un enlace a
+pantalla completa, que muestra solo el diagrama; y un código para
+incrustarlo en un blog, una web o un material didáctico.</p>
+
+<figure><img src="recursos/blog/imagenes/545e7e60be05.webp" alt="Menú de compartir de Sirena, con el enlace al editor, el enlace a pantalla completa y el código para incrustar" width="1000" height="506" loading="lazy" decoding="async"><figcaption>Las tres formas de compartir un diagrama.</figcaption></figure>
+
+<p>Cada diagrama puede llevar además un título y una descripción
+accesibles, que quedan dentro de la imagen SVG y que leen los lectores
+de pantalla.</p>
+
+<h2>Privacidad, idiomas y móvil</h2>
+
+<p>Sirena no tiene servidor. El código que se escribe no sale del
+equipo, no hay que crear ninguna cuenta y la página no recoge datos de
+ningún tipo. Por eso también la puede usar el alumnado sin ceder
+información a ningún servicio. Está en castellano, catalán, gallego,
+euskera e inglés, con los ejemplos y la ayuda traducidos.</p>
+
+<p>En el móvil y en la tableta, el código y el diagrama se reparten en
+dos pestañas. El diagrama se mueve con un dedo y se amplía
+pellizcando.</p>
+
+<figure><img src="recursos/blog/imagenes/0d486af42528.webp" alt="Sirena en el móvil, con la pestaña del código y la del diagrama de un mapa mental" width="1000" height="990" loading="lazy" decoding="async"><figcaption>Sirena en el móvil: la pestaña del código, a la izquierda, y la
+del diagrama, a la derecha.</figcaption></figure>
+
+<p><a href="https://edimarkdown.github.io/" target="_blank" rel="noopener">EdiMarkdown</a>, el editor
+de Markdown que <a href="#blog/edimarkdown-escribir-en-markdown-y-convertir-a-cualquier-formato">ya
+se presentó en este blog</a>, usa Sirena para editar los diagramas de
+sus documentos.</p>
+
+<p>Sirena es software libre, con licencia AGPL v3, y su código está en
+<a href="https://github.com/sirenaapp/sirenaapp.github.io" target="_blank" rel="noopener">GitHub</a>.</p>
+
+<h2>Límites</h2>
+
+<p>Antes de usarla conviene tener en cuenta algunas limitaciones:</p>
+
+<ul>
+<li><strong>Depende de Mermaid.</strong> Solo dibuja los tipos de
+diagrama que admite Mermaid, y la colocación de las cajas la decide el
+programa: no se pueden mover a cualquier sitio como en un programa de
+dibujo. Se puede influir en ella con la orientación y con el motor de
+distribución, que reparte los elementos de distintas maneras.</li>
+<li><strong>Los diagramas grandes se leen mal.</strong> Con muchos
+elementos, el texto se hace pequeño al ajustar el diagrama a la pantalla
+o a una hoja, como ocurría con el mapa de ChatGPT. En esos casos
+conviene dividir el tema en varios diagramas.</li>
+<li><strong>La biblioteca depende del navegador.</strong> Si se borran
+sus datos, se pierden los diagramas guardados que no tengan copia de
+seguridad.</li>
+<li><strong>Algunos tipos de diagrama están en pruebas.</strong> Mermaid
+todavía los está desarrollando y su forma de escribirse puede
+cambiar.</li>
+</ul>
+
+<p>Y, como con cualquier contenido generado con IA, el código que da el
+chat hay que revisarlo antes de llevarlo a clase.</p>
+
+<h2>Para qué sirve en el aula</h2>
+
+<p>Sirena permite preparar en pocos minutos esquemas para los apuntes,
+mapas conceptuales para repasar un tema, líneas del tiempo, diagramas de
+flujo para explicar un algoritmo o un procedimiento de laboratorio, o
+diagramas de Gantt para planificar un proyecto. Como el diagrama es
+texto, se corrige o se amplía en cualquier momento sin volver a
+dibujarlo. Y como el enlace lleva el diagrama dentro, se comparte con el
+alumnado o con otros docentes sin depender de ningún servicio. El
+alumnado también puede usarla para construir sus propios mapas
+conceptuales, ya que no necesita cuenta ni instalación.</p>
+
+<p><strong>Nota</strong>: Este artículo tiene nivel 4 en el <a href="https://jjdeharo.github.io/miae/?nivel=4" target="_blank" rel="noopener">Marco para la
+integración de la IA generativa</a>.</p>

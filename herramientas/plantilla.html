@@ -17,6 +17,7 @@
 <link rel="icon" href="recursos/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="recursos/fuentes/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="recursos/estilos.css?v={{SELLO}}">
+{{ESTILO_DIARIO}}
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jjdeharo.github.io/">
 <meta property="og:title" content="IES Bilateria · aplicaciones gratuitas">
@@ -53,13 +54,14 @@
 <main>
   <div id="portada">
     {{IZQUIERDA}}
-    <nav class="edificio" aria-label="Blog, grupos y temas">
+    <nav class="edificio" aria-label="Blog, diario, grupos y temas">
       <a class="letrero" id="letrero" href="https://educacion.bilateria.org/" target="_blank" rel="noopener"><b>Bilateria</b><span>Blog sobre educación</span></a>
       {{GRUPOS}}
       <div class="tejado" aria-hidden="true">{{TEJADO}}</div>
       <div class="plantas">
 {{PLANTAS}}
       </div>
+      {{QUIOSCO}}
     </nav>
     {{DERECHA}}
   </div>
@@ -75,7 +77,7 @@
     <p>Esta página está hecha con IA, en el <a href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a> (cocreación), con Claude. El autor ha decidido la organización y el diseño, y ha probado la página para detectar errores y aspectos que mejorar. La accesibilidad y el funcionamiento se comprueban además con pruebas automáticas en cada cambio.</p>
     <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">Evaluación VCER de la versión 1.10.1: Recomendable (100 %), diciembre de 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Informe completo</a>.</p>
     <h3>Privacidad</h3>
-    <p>Esta página no pide ni guarda datos y no se comunica con ningún otro servidor.</p>
+    <p>Esta página no pide ni guarda datos y no se comunica con ningún otro servidor: los artículos del blog y las noticias del Diario se copian en ella. Solo el pódcast de algunos artículos se reproduce desde Internet Archive, y únicamente si se pulsa para escucharlo.</p>
     <h3>Licencias</h3>
     <p>© 2026 <a href="https://bilateria.org">Juan José de Haro</a>. El <a href="https://github.com/jjdeharo/jjdeharo.github.io">código</a> se publica con la licencia <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, y los textos, los dibujos y las capturas, con <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>, salvo el material de otros:</p>
     <ul>
@@ -84,6 +86,7 @@
       <li>Icono de Telegram, de <a href="https://simpleicons.org">Simple Icons</a> (CC0); la marca es de Telegram.</li>
       <li>Logotipo de <a href="https://github.com/exelearning/exelearning">eXeLearning</a>, del proyecto eXeLearning (AGPL v3).</li>
       <li>Imagen del grupo <a href="https://t.me/EduMediaIAG">EduMedia-IAG</a>, de Raül Torres, que lo creó.</li>
+      <li>Noticias y dibujos del <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a>, de Juan José de Haro y Raül Torres (CC BY-SA 4.0), redactados por agentes de IA a partir de las conversaciones de los grupos.</li>
       <li>Mapas de las capturas del Planificador de rutas y de El viaje del Beagle, de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> y quienes colaboran en él (ODbL).</li>
       <li>Emojis de las capturas, de <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a>, de Google (OFL 1.1).</li>
       <li>Cubierta de <i>Ciudadanía e identidad digital</i>, del <a href="https://www.libreria.educacion.gob.es/libro/ciudadania-e-identidad-digital_179846/">Ministerio de Educación</a>, y primera página de los capítulos de los informes ODITE, de <a href="https://ciberespiral.org/">Espiral</a>, para identificarlos.</li>
@@ -98,13 +101,30 @@
 
 <dialog id="tablon" aria-labelledby="tablon-titulo">
   <div class="rotulo-tablon">
-    <h2 id="tablon-titulo" tabindex="-1" autofocus><b>Bilateria</b> <span>Últimos artículos del blog</span></h2>
+    <h2 id="tablon-titulo" tabindex="-1" autofocus><b>Bilateria</b> <span>Blog sobre educación</span></h2>
     <a class="al-blog" href="https://educacion.bilateria.org/" target="_blank" rel="noopener">Ir al blog</a>
     <button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   </div>
-  <ul>
+  <div class="corcho">
+    <div class="tablon-portada">
+      <h3 class="oculto">Últimos artículos</h3>
+      <ul class="notas">
 {{ARTICULOS}}
-  </ul>
+      </ul>
+      <section class="archivo" aria-labelledby="archivo-titulo"><h3 id="archivo-titulo">Todos los artículos</h3></section>
+    </div>
+    <article class="lectura" aria-labelledby="lectura-titulo" hidden></article>
+  </div>
+</dialog>
+<dialog id="diario" aria-labelledby="diario-titulo">
+  <div class="cabecera-diario">
+    <h2 id="diario-titulo" tabindex="-1" autofocus><b>Diario de IA Educativa</b> <span>{{FECHA_DIARIO}}</span></h2>
+    <a class="al-blog" href="https://diarioiaeducativa.github.io/" target="_blank" rel="noopener">Leer el diario</a>
+    <button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="hoja-diario">
+{{PERIODICO}}
+  </div>
 </dialog>
 <div id="menu" popover role="dialog" aria-label="Compartir"></div>
 <div id="barra" role="region" aria-label="Recursos elegidos" hidden></div>

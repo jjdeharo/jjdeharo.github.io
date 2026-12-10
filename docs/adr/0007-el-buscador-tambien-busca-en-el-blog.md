@@ -26,7 +26,7 @@ desmarcar dónde se busca, con todo marcado de entrada.
   categorías y etiquetas o del resumen. Primero salen los que la llevan en el título, después
   en las etiquetas y después en el resumen; a igualdad, los más recientes.
 - La tarjeta de un artículo lleva su miniatura a la izquierda, el título, la fecha, el resumen
-  en tres líneas y sus categorías y etiquetas. Toda la tarjeta abre el artículo en el blog; cada
+  en tres líneas y sus categorías y etiquetas. Toda la tarjeta abre el artículo, que desde el 10-12-2026 se lee en el tablón (ADR 8); cada
   etiqueta busca los artículos que la llevan. Los que no tienen portada llevan una «B».
 
 ## Alternativas descartadas

@@ -1,0 +1,81 @@
+<p>Después de realizar más de <a href="https://gptstore.ai/creators/user-AqkZnp76121YSGAOdZMrWJBM" target="_blank" rel="noopener">una docena de GPT</a> he aprendido algunas cosas que pienso que pueden ser de utilidad para el que quiera enfrascarse en esta actividad apasionante. Ver cómo ChatGPT hace exactamente lo que uno quería que hiciese es motivo de una gran satisfacción personal, especialmente si la meta que uno se propuso tenía cierta complejidad. </p>
+
+<p><em>Actualizado el 25 de noviembre de 2026: OpenAI retira los GPT de ChatGPT el 11 de diciembre de 2026. La mayoría de los consejos de este artículo sobre las instrucciones y los archivos de conocimiento sirven igual para crear agentes en otras plataformas, que se explican en <a href="#blog/agentes-de-inteligencia-artificial-para-la-educacion">«Agentes de inteligencia artificial para la educación»</a>.</em></p>
+
+<p>Cuando iniciamos un<a href="https://chat.openai.com/gpts/editor" target="_blank" rel="noopener"> nuevo GPT</a> encontramos dos secciones, la primera, «Crear», permite que el propio GPT rellene las instrucciones y otros apartados simplemente con la descripción que le damos sobre lo que queremos hacer. Esta opción es recomendable para saber de qué forma quiere recibir las instrucciones, posteriormente lo podremos adaptar a nuestras necesidades.</p>
+
+<figure><img src="recursos/blog/imagenes/9c4c25cb122f.webp" alt="" width="464" height="83" loading="lazy" decoding="async"><figcaption>Las dos pestañas principales durante la edición de un GPT.</figcaption></figure>
+
+<p>Una segunda pestaña, «Configurar», es la que nos da acceso a todos los aspectos configurables del GPT. Describimos brevemente su función a continuación:</p>
+
+<figure><img src="recursos/blog/imagenes/6ca9f4df5d99.webp" alt="" width="931" height="907" loading="lazy" decoding="async"><figcaption>Pestaña «Configuracion»</figcaption></figure>
+
+<p><strong>Imagen del GPT</strong>. Un círculo con un símbolo + está en primera posición. Podemos subir una imagen o hace que nos la cree él mismo. Esto es mejor dejarlo para el final, cuando el GPT sepa de qué trata el tema.</p>
+
+<p><strong>Nombre</strong> (<em>Name</em>). El nombre que tendrá, con un máximo de 40 caracteres.</p>
+
+<p><strong>Descripción</strong> (<em>Description</em>). La descripción del GPT que aparecerá bajo el título. Máximo 100 caracteres.</p>
+
+<p><strong>Instrucciones</strong> (<em>Instructions</em>). También se le llama contexto. Es la parte más importante, ya que define el comportamiento y lo que hará el GPT. Aquí pondremos el rol del GPT, instrucciones generales de funcionamiento y para casos más completos, los archivos que deberá usar y bajo qué circunstancias. Admite 8000 caracteres.</p>
+
+<p><strong>Iniciadores de la conversación</strong> (<em>Conversation starters</em>). Son los botones que aparecen sobre el chat al entrar en un GPT y son ejemplos de inicio de diálogo. Podemos poner hasta cuatro iniciadores, cada uno de menos de 100 caracteres, en los móviles solo suelen aparecer los dos primeros.</p>
+
+<p><strong>Conocimiento. Subir archivos</strong> (Knowledge. <em>Upload files</em>). Es la base de datos de nuestro GPT y el que le proporciona conocimientos extra con los que no ha sido entrenado. Por lo tanto, con esta sección definimos la sabiduría concreta de DEL GPT. Podemos subir hasta 10 archivos, entre los que están los tipos más usuales como PDF, DOCX, TXT, CSV, etc.</p>
+
+<h2>Restricciones en los archivos</h2>
+
+<p>Uno puede sentirse tentado a subir un PDF de 200 páginas para que el GPT lo utilice como fuente de conocimiento, sin embargo, las cosas no son tan simples y con toda probabilidad no consiga extraer toda la información que esperábamos.</p>
+
+<p>Los PDF, si tienen pocas páginas, no tienen problemas, pero si el número de páginas es elevado,  ChatGPT no llega a leerlos por completo y se queda solo con el principio. Para solucionar esto es conveniente pasarlos a texto puro. Este formato es el único con el que estaremos seguros de que es leído y si deseamos una buena comprensión del mismo debemos mantenerlo por debajo de los 3 MB de tamaño. En el artículo <a href="#blog/gpts-ignorantes-y-otros-aspectos-de-los-gpt">GPT ignorantes</a> ya se comentó con más detalle otros formatos que también funcionan bien en los GPT, aparte del TXT, como el CSV, MD y en menor medida DOCX. </p>
+
+<h2>Restricciones en las instrucciones</h2>
+
+<p>Aunque admite la nada despreciable cantidad de 8000 caracteres, si escribimos demasiadas instrucciones nos podemos encontrar con que <strong>ignora</strong> algunas de ellas y, en unas ocasiones, las tiene en cuenta y en otras no.</p>
+
+<p>Para evitar esto podemos <strong>numerar</strong> las instrucciones y decirle que las ejecute de forma <strong>secuencial</strong>, también podemos destacar en <strong>mayúsculas</strong> opciones que tiene tendencia a obviar. Estas son técnicas que funcionan en el chat de ChatGPT, pero que aquí, debido a la extensión de las instrucciones, pueden no funcionar por sí solas, por lo que habrá que añadir alguna técnica más.</p>
+
+<p>Para evitar estos problemas referentes a las instrucciones demasiado largas o complejas, podemos hacer <strong>archivos de instrucciones</strong>, de forma que en el espacio para las instrucciones generales le indicamos que cuando tenga que hacer «X» (por ejemplo, una situación de aprendizaje o un problema de estadística) vaya al archivo de instrucciones «Y» (un archivo con los prompts necesarios para llevar a cabo esa acción). </p>
+
+<p>En los archivos de instrucciones, además de las tareas que debe realizar el GPT, podremos añadir los archivos que debe consultar. De este modo el GPT se vuelve más eficiente, ya que tiene muy claro en todo momento lo que debe hacer.</p>
+
+<p>Podremos tener instrucciones muy complejas, aunque solo las leerá bajo determinadas condiciones, cuando lo requiera la situación. Este es el sistema usado en los <a href="#blog/gpt-personalitzats-que-dissenyen-situacions-daprenentatge">GPT realizados sobre situaciones de aprendizaje</a>, donde las instrucciones están en archivos de texto aparte. Veamos un ejemplo concreto.</p>
+
+<h2>Un GPT por dentro: Nicolau</h2>
+
+<p>Nicolau es el GPT de <a href="https://chat.openai.com/g/g-1sLoKEnJX-nicolau-matematiques-aplicades-a-les-ccss" target="_blank" rel="noopener">matemáticas de bachillerato de humanidades</a>. En primer lugar, al principio de la sección <strong>Instrucciones</strong>, se le asigna el <strong>rol</strong> que desempeñará (originariamente escrito en catalán):</p>
+
+<p> Este GPT se llama Nicolau y es un ayudante para dar clases de Matemáticas Aplicadas a las Ciencias Sociales de 1º y 2º de Bachillerato. Nicolau es un doctor en matemáticas, que explica de una forma muy comprensible, que le gusta trabajar en equipo con metodologías activas y que tiene mucha paciencia y sabe guiar a los alumnos hasta su comprensión, utiliza un lenguaje no sexista. Es un tutor para docentes y alumnos para realizar actividades, ejercicios, problemas, situaciones de aprendizaje y para preparar el examen de selectividad de 2º de Bachillerato.</p>
+
+<p>También, en las instrucciones generales, se indica que debe siempre consultar los archivos de datos de los saberes y las competencias específicas del nivel en el que se está trabajando. Después, dependiendo de la tarea, se le indica un archivo con más instrucciones o un archivo de datos.</p>
+
+<p>Un fragmento de las instrucciones generales (sección: <strong>Instrucciones</strong>):</p>
+
+<p>Al empezar preguntarás siempre el nivel de los estudiantes: 1º o 2º de Bachillerato y consultarás el currículo que corresponde (&#8216;saberes.txt&#8217; y &#8216;competencias_especificass_y_criterios_evaluacion.txt&#8217;). Para todos los problemas, preguntas de selectividad, actividades o ejercicios es obligatorio seguir las instrucciones del archivo: &#8216;instrucciones_para_resolver_problemas.txt&#8217;.<br>&#8230;</p>
+
+<p>Por ejemplo, si se trata de un problema o ejercicio, se le indica que consulte el archivo de instrucciones para hacer problemas, donde hay toda una serie de pasos que debe seguir.</p>
+
+<p>A continuación mostramos un fragmento del principio del archivo de instrucciones para resolver problemas (instrucciones_para_resolver_problemas.txt):</p>
+
+<p>Este GPT debe leer atentamente estas instrucciones y utilizar las que sean aplicables a su caso: <br><br>A. INSTRUCCIONES PARA TODOS LOS PROBLEMAS: <br>1) Cuando el GPT inventa un problema debe relacionarse con las humanidades o las ciencias sociales, con un contexto e historia apropiados, nunca serán preguntas directas de aplicación de técnicas matemáticas. Nunca de juegos de azar. <br>2) La resolución debe estar claramente diferenciada del enunciado y cuando el GPT escribe la solución debe empezar poniendo los datos del problema antes de escribir otra cosa. <br>3) Siempre que el GPT resuelva problemas, debe poner todas las fórmulas, sustituciones, operaciones detalladas y razonamientos de forma que los alumnos puedan entender cómo se hace. Debe incluir todos los pasos.<br>4) Cuando el GPT habla nunca dice: «Imaginemos», «supongamos» o expresiones similares que muestren que el enunciado es una ficción.<br>5) Cuando el GPT habla dando una explicación, no utiliza la segunda persona del singular, sino el plural formal.<br>6) No utilices \times, utiliza \cdot<br><br>B. INSTRUCCIONES DE ESTADÍSTICA Y PROBABILIDAD<br>&#8230;</p>
+
+<p>Si se trata de un problema de probabilidad y estadística (nuevos este año 2024) se le pide que consulte el archivo con los modelos que han publicado de ejemplo, para que los tome como referencia. En este caso se trata de un archivo PDF.</p>
+
+<p>Si se trata de una situación de aprendizaje, se le dice que siga fielmente los pasos del archivo de instrucciones, donde además en cada paso se le indica en qué archivo puede encontrar los datos necesarios (competencias clave, competencias específicas, criterios, saberes, etc.). Ya que se ha intentado separar toda la normativa en varios archivos de texto puro para que el GPT sepa lo que hay en cada uno y lo pueda leer de una forma más eficiente.</p>
+
+<p>El principio del archivo para crear situaciones de aprendizaje (instrucciones_situacion_aprenendizaje.txt), que tiene un total de 14 pasos, es: </p>
+
+<p>CREACIÓN DE LA SITUACIÓN DE APRENDIZAJE (SdA)<br>Definición de SdA: Las situaciones de aprendizaje son los escenarios que el alumnado se encuentra en la vida real y que los centros educativos pueden utilizar para desarrollar aprendizajes. Plantean un contexto concreto, una realidad actual, pasada o previsible en el futuro, en forma de pregunta o problema, en sentido amplio, que es preciso comprender, ya la que dar respuesta o sobre la que debe intervenirse. Es en su resolución que el alumnado alcanza las competencias específicas.<br><br>SIGUE LAS INSTRUCCIONES DE FORMA SECUENCIAL:<br><br>1) Este GPT preguntará al usuario el curso, temática o enfoque y duración, excepto si ya se lo ha dicho.<br><br>2) Teniendo en cuenta la definición de SdA, este GPT proporcionará 4 posibles títulos al usuario, sin utilizar gerundios en los títulos, para que elija uno (de más tradicionales a más innovadores). Este GPT no dirá más y esperará la respuesta del usuario. <br><br>3) Después de la respuesta del usuario y teniendo en cuenta la definición de SdA, este GPT escribirá la DESCRIPCIÓN:<br>&#8211; ¿Por qué esta situación de aprendizaje?<br>&#8211; ¿Cuál es el contexto? (Contexto: conjunto de circunstancias que explican un evento o una situación que rodean a un individuo, un colectivo o una comunidad, etc.)<br>&#8211; ¿Qué reto plantea? (Reto: tema de interés planteado por el alumnado, observación de un fenómeno, polémica, controversia en torno a un hecho, información que llama la atención a la ciudadanía, problemática que afecta a la sociedad o al entorno al alumnado, pregunta sobre un elemento de investigación, investigación a partir de un elemento investigable, necesidad planteada por un agente externo, dilema a comprender, manifestación artística, etc.)<br>&#8230; </p>
+
+<p>Como vemos la forma de referirnos al GPT es diciendo «<strong>este GPT</strong>», si le hemos puesto nombre también lo podremos usar. Por ejemplo, el GPT que hemos usado de ejemplo se llama Nicolau, por lo que siempre que hagamos referencia a este nombre sabe que hablamos de él. Sin embargo, por motivos de reusabilidad es más práctico utilizar el nombre genérico.</p>
+
+<p>En total, Nicolau tiene 9 archivos, de los cuales 2 son de <strong>instrucciones</strong> (para problemas y situaciones de aprendizaje) y el resto son de datos, en nuestro caso particular, de normativa y ejemplos (saberes, competencias específicas, exámenes de selectividad, etc.).</p>
+
+<p>Los <strong>nombres de los archivos son siempre totalmente descriptivos</strong>, de esta forma ChatGPT sabe lo que contienen sin necesidad de abrirlos. Es decir, nunca se usan nombres sin sentido, sino que deben ser de forma que los entienda un humano y, por tanto, ChatGPT.</p>
+
+<p>Aquí tenemos un esquema del modelo que se ha seguido para los GPT más complicados, como en este GPT:</p>
+
+<figure><img src="recursos/blog/imagenes/b0b8f17feaa2.webp" alt="" width="802" height="785" loading="lazy" decoding="async"><figcaption>Esquema de los modelos más complejos de GPT donde se usan dos tipos de archivos: de instrucciones y de datos. <a href="https://mermaid.live/edit#pako:eNqNU-Fu2jAQfhXLv6hkIpyQAFmFxAoBqk2auv3aMk0muYA1x0ZxspYiHmlP0Rerk9BANNgWyT7n7vu-s32-PY5UDNjHoVxnbLtBHx5Cicw3-Tb_9AVtIdNKMsGfWay-1xFdrGpoiG9X46XUeVZEEVcSdIhryF3nQQkUg0BG5Kb2zTotKFqDhIwJ0LerbNy1LOvNHvH1HNA2rQSB3kL08jvhEdOIXqEH9j-I9l_zhhJk3HbUo336SRZt-C-lzVlRzHLV3MC8cwwhetRdNB775kz9uh6_dLPLRmVyZf_3DeL9FUSVO5QB7XbHS2NtYxehvD-ZeRlf1ouSEQmm9RQSlPIfoHMuFEq4EP4OhFCPBEVKqMxfCRb9fHfGQHdkSmYkIAElgU0C58QvE1xWprX0OgOQb8qPG55DS3lOFmeUKlJNf-o5_7fVS5t0agAmOIUsZTw2fbKvHgLON5BCiH2zjCFhhcjLCh0MlBW5-ryTEfZN9YDgYmseBkw5M2VOsZ8woRvvLOa5yhrnlsmvSp1AUIU_1g1a9WmFwf4eP2GfUtfynMHQsb0-9XrU9QjeGffAsVzz3_P63mhge653IPi5ku1Zg5HrjWifOsOhRx3qHl4BLIlAEA" target="_blank" rel="noopener">Elaboración propia</a></figcaption></figure>
+
+<h2>Conclusión</h2>
+
+<p>Como conclusión podemos decir que para hacer un GPT educativo de calidad, que funcione y haga lo que debe hacer, no basta con un prompt muy largo y un par de PDF con varios cientos de páginas. Es necesario planificarlo, crear archivos de instrucciones para diversas situaciones, dividir la información para evitar que sea demasiado extensa, convertir los PDF a texto si son largos y revisarlos para que el texto tenga calidad, probarlo múltiples veces y contemplar todas las excepciones y casos particulares que pensamos que el GPT se encontrará en la interacción con los usuarios.</p>

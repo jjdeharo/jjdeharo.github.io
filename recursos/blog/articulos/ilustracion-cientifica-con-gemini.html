@@ -1,0 +1,207 @@
+<p>Desde que los primeros modelos de IA empezaron a crear imágenes, se ha esperado poder disponer de una forma de ilustrar textos docentes con imágenes realistas de carácter científico y riguroso.</p>
+
+<p>Todos hemos utilizado alguna IA para crear imágenes más o menos decorativas que acompañen el texto, pero es muy diferente hacer que muestren con precisión caracteres morfológicos en biología o representaciones geométricas en los problemas de matemáticas. Hasta hace poco, los modelos generativos tendían a introducir errores anatómicos, simetrías incorrectas, proporciones impropias o detalles inexistentes, lo que dificultaba su uso en materiales educativos que requieren rigor.</p>
+
+<p>Este artículo tiene una fecha de caducidad más bien temprana, ya que los continuos avances en IA harán que pronto deje de estar al día, pero la aparición de <strong>Nano Banana Pro</strong> de Google, la primera IA capaz de representar con rigor determinados procesos, estructuras o esquemas (aunque con limitaciones), ha motivado su escritura.</p>
+
+<p><em>Actualizado el 26 de noviembre de 2026: desde febrero de 2026, Gemini crea las imágenes con Nano Banana 2 (los ejemplos de este artículo se hicieron con Nano Banana Pro), ChatGPT es ahora una alternativa y se añade un apartado sobre las imágenes en formato vectorial.</em></p>
+
+<p>Nos limitaremos a este generador de imágenes integrado en el chat de Gemini, ya que, cuando se escribió este artículo, era el único que realizaba imágenes con una calidad mínima. El resto de chatbots o servicios de imágenes hacían ilustraciones absolutamente <strong>inaceptables a nivel académico</strong>. Desde entonces, ChatGPT ha <a href="https://openai.com/es-ES/index/introducing-chatgpt-images-2-5/" target="_blank" rel="noopener">renovado su generador de imágenes</a>, que hoy es una <strong>alternativa a Gemini</strong>, aunque tampoco consigue imágenes completamente fiables. La mayoría de las imágenes en este artículo tienen un tamaño pequeño, lo que hemos hecho para optimizar el espacio, pero puedes verlas con más detalle pulsando sobre ellas.</p>
+
+<figure><audio controls preload="none" src="https://archive.org/download/bilateria/ilustracion-cientifica-con-gemini-2026.mp3"></audio></figure>
+
+<h2>La célula como reto</h2>
+
+<p>El dibujo de una célula de forma rigurosa y precisa es todo un desafío para cualquier IA. Cuando se escribió este artículo <strong>ningún generador de imágenes</strong> era capaz de hacerla en el primer intento, y en noviembre de 2026 Gemini sigue sin conseguirlo (en nuestra prueba, la etiqueta de los ribosomas señalaba una mitocondria), por lo que es una buena prueba para hacer siempre que aparece una versión nueva de un modelo de creación de imágenes, y es por este motivo por lo que comenzamos con esta estructura. Pedida en formato vectorial, en cambio, sale bien, como veremos más adelante.</p>
+
+<p>Con la aparición de <strong>Nano Banana Pro</strong> fue la primera vez que se alcanzó el nivel de precisión suficiente como para obtener una ilustración apta para la docencia. Hoy Gemini crea las imágenes con <strong>Nano Banana 2</strong>, basta con pedírselas, y en los planes de pago una imagen se puede volver a generar con Nano Banana Pro desde su menú.</p>
+
+<h3>Dibujo de la célula</h3>
+
+<p>Hemos usado el siguiente prompt en Gemini con el modo de razonamiento y las imágenes activadas:</p>
+
+<p>Haz la imagen de la célula animal indicando todas sus estructuras. Nivel 1º de ESO. Apta para ser imprimida en una hoja de papel.</p>
+
+<p>Hemos seleccionado un par de ejemplos. En el primero hay numerosos errores, que nos invitan a descartarla y a repetir el prompt en un chat nuevo. El segundo, aunque incompleto en un principio, no contiene errores graves, lo que nos anima a intentar solucionar sus fallos.</p>
+
+<p>Ejemplo 1</p>
+
+<figure><img src="recursos/blog/imagenes/22e4542d3bec.webp" alt="" width="681" height="386" loading="lazy" decoding="async"></figure>
+
+<p>La imagen tiene demasiados errores para pedir una rectificación, por lo que se descarta.</p>
+
+<p>Ejemplo 2</p>
+
+<figure><img src="recursos/blog/imagenes/d94e0adcd7df.webp" alt="" width="1000" height="546" loading="lazy" decoding="async"></figure>
+
+<p>① En este intento, aunque todo es correcto, faltan los ribosomas y los centriolos.</p>
+
+<figure><img src="recursos/blog/imagenes/ad55faf3f47a.webp" alt="" width="1000" height="546" loading="lazy" decoding="async"></figure>
+
+<p>Añade los ribosomas y centriolos</p>
+
+<p>② Con este prompt la imagen queda sin errores y lista para ser usada en nuestros materiales.</p>
+
+<h3>La célula dibujada a partir de un modelo de referencia</h3>
+
+<p>El uso de imágenes de referencia puede dar mejores resultados en algunas ocasiones. Gemini tiende a realizar una copia exacta de la imagen que le damos, por lo que deberemos indicar claramente qué cambios queremos. </p>
+
+<p>Para los ejemplos que hay a continuación hemos usado la imagen de Wikipedia de la siguiente célula:</p>
+
+<figure><img src="recursos/blog/imagenes/d4500e5f55e3.webp" alt="" width="813" height="645" loading="lazy" decoding="async"><figcaption>La célula en <a href="https://es.wikipedia.org/wiki/C%C3%A9lula#/media/Archivo:C%C3%89LULA_BIOLOG%C3%8DA_Naya.JPG" target="_blank" rel="noopener">Wikpedia</a>.</figcaption></figure>
+
+<p>Para los ejemplos, se ha usado el mismo prompt de antes, pero añadiendo esta imagen al chat.</p>
+
+<p>Haz la imagen de la célula animal indicando todas sus estructuras. Nivel 1º de ESO y apta para ser imprimida en una hoja de papel.</p>
+
+<p> El resultado ha sido el siguiente:</p>
+
+<figure><img src="recursos/blog/imagenes/14b5fa8cda99.webp" alt="" width="1000" height="792" loading="lazy" decoding="async"></figure>
+
+<p>① La imagen de la célula es correcta, pero, aunque ha modificado los colores, no lo ha hecho con la forma, que es idéntica al dibujo original.</p>
+
+<figure><img src="recursos/blog/imagenes/f1d8d5440ccb.webp" alt="" width="1000" height="792" loading="lazy" decoding="async"></figure>
+
+<p> Has cambiado los colores, pero no la forma, ya que es idéntica, y yo la quiero diferente</p>
+
+<p>② Añadimos este prompt tras la imagen anterior, con lo que se obtiene mejor resultado.</p>
+
+<h2>Otros dibujos anatómicos</h2>
+
+<p>Seguidamente mostramos otros dibujos que tienen su dificultad, pero que la IA hace con más facilidad.</p>
+
+<figure><img src="recursos/blog/imagenes/24b60d051453.webp" alt="" width="1000" height="576" loading="lazy" decoding="async"><figcaption>① Límite de la cabeza incorrecto</figcaption></figure>
+
+<p>Haz el esquema de la morfología externa de un insecto</p>
+
+<figure><img src="recursos/blog/imagenes/67c104cfc860.webp" alt="" width="498" height="394" loading="lazy" decoding="async"></figure>
+
+<figure><img src="recursos/blog/imagenes/65973704f09b.webp" alt="" width="1000" height="576" loading="lazy" decoding="async"></figure>
+
+<p>② Se le tuvo que marcar gráficamente el límite y dar explicaciones detalladas y redundantes, ya que al repetir el dibujo, Gemini incluía la línea roja y seguía colocando mal el límite. Finalmente, este dibujo ya es correcto.</p>
+
+<figure><img src="recursos/blog/imagenes/4ba952ad255b.webp" alt="" width="1000" height="546" loading="lazy" decoding="async"></figure>
+
+<p>Dibujo de una flor con sus partes para poder hacer la disección de una flor</p>
+
+<figure><img src="recursos/blog/imagenes/6f193a8ab3a9.webp" alt="" width="1000" height="546" loading="lazy" decoding="async"></figure>
+
+<p>Deseo hacer una disección de corazón de cerdo con los alumnos de 1º de ESO. Haz una imagen para usar en la práctica de forma que sirva de guía al alumnado para entender lo que ven. Estilo: esquema de libro, coloreado</p>
+
+<p>Estas imágenes, cuya temática ha sido elegida de modo aleatorio, son correctas y aptas para docencia. No obstante, vemos que <strong>en ningún momento podemos dar por válido lo que hace Gemini </strong>ya que los errores aparecen continuamente y, aunque la calidad de las imágenes que genera es muy superior a cualquier otra IA, <strong>debemos comprobar siempre si lo que ha hecho puede emplearse en la clase sin comprometer la precisión del contenido</strong>.</p>
+
+<p>Una vez realizada una imagen, si comprobamos que contiene inexactitudes, podemos darle una explicación detallada de lo que falla, siempre que sean uno o dos fallos; si son más, lo recomendable es repetir la imagen.</p>
+
+<h2>Dibujos geométricos</h2>
+
+<p>Gemini no solo puede hacer imágenes anatómicas o morfológicas, sino que también puede interpretar geométricamente enunciados típicos de problemas. Como pasaba con los dibujos anteriores, muy posiblemente debamos guiar a la IA para que los haga correctamente.</p>
+
+<h3>Problema 1</h3>
+
+<p>Haz una imagen que represente gráficamente el siguiente problema: Dos motocicletas se encuentran al mismo tiempo en un punto A de un&nbsp;camino recto. El primero se mueve a velocidad constante de 90 km/h y el&nbsp;segundo se mueve en dirección opuesta a 60 km/h. ¿Cuánto tiempo habrá&nbsp;transcurrido hasta que ambos se encuentren separados 20 kilómetros entre sí?</p>
+
+<figure><img src="recursos/blog/imagenes/293f7add602a.webp" alt="" width="1000" height="546" loading="lazy" decoding="async"></figure>
+
+<h3>Problema 2</h3>
+
+<p>Haz el dibujo del siguiente problema sin resolverlo: Un ángulo de elevación de la cima de una montaña desde un punto sobre la tierra es de 42°. Desplazándose a 304.6 metros más del punto anterior, el ángulo de elevación es de 31°. Calcular la altura de la montaña.</p>
+
+<figure><img src="recursos/blog/imagenes/7c6b5811c946.webp" alt="" width="1000" height="546" loading="lazy" decoding="async"></figure>
+
+<p>① El dibujo es incorrecto, por lo que le damos el triángulo que debe utilizar (un modelo de referencia) para que lo adapte.</p>
+
+<figure><img src="recursos/blog/imagenes/561dad920d43.webp" alt="" width="810" height="685" loading="lazy" decoding="async"></figure>
+
+<p>② La figura sigue siendo incorrecta, por lo que se le indican claramente los errores.</p>
+
+<figure><img src="recursos/blog/imagenes/6e48cfe4f548.webp" alt="" width="789" height="529" loading="lazy" decoding="async"></figure>
+
+<p>③ Finalmente, se obtiene la imagen correcta que podremos usar en nuestros materiales educativos.</p>
+
+<h2>Otros ejemplos de imágenes creadas con Gemini con calidad docente</h2>
+
+<p>Las siguientes ilustraciones han sido creadas con Gemini. Bajo cada una se indica el prompt utilizado.</p>
+
+<figure><img src="recursos/blog/imagenes/3a727b83fa4c.webp" alt="" width="1000" height="552" loading="lazy" decoding="async"><figcaption>Haz la imagen de la glucosa</figcaption></figure>
+
+<figure><img src="recursos/blog/imagenes/a9d5daf8c0ce.webp" alt="" width="1000" height="546" loading="lazy" decoding="async"><figcaption>Haz la imagen de la estructura interna de la Tierra detallada para el nivel de ESO</figcaption></figure>
+
+<figure><img src="recursos/blog/imagenes/4f3723b265c0.webp" alt="" width="1000" height="546" loading="lazy" decoding="async"><figcaption>Haz la imagen de un esquema con la actuación del virus del SIDA con fines didácticos para 2º de bachillerato</figcaption></figure>
+
+<figure><img src="recursos/blog/imagenes/228b31a731fc.webp" alt="" width="1000" height="546" loading="lazy" decoding="async"><figcaption>Dibuja la imagen en blanco y negro con fines didácticos de un circuito eléctrico. Nivel: 4º de ESO.</figcaption></figure>
+
+<figure><img src="recursos/blog/imagenes/7b66ba4065dd.webp" alt="" width="1000" height="546" loading="lazy" decoding="async"><figcaption>Haz un dibujo esquemático con fondo blanco para la práctica de laboratorio sobre la destilación<strong>*</strong>.</figcaption></figure>
+
+<figure><img src="recursos/blog/imagenes/411d69c057a7.webp" alt="" width="1000" height="546" loading="lazy" decoding="async"><figcaption>Haz el dibujo de un esquema para enseñar los esfuerzos en los materiales con flechas que muestran tracción, compresión, corte, torsión, flexión.</figcaption></figure>
+
+<p>* El dibujo de la destilación era correcto pero incompleto. Se le dio la primera imagen a ChatGPT para que indicase lo que faltaba, tras lo cual la imagen generada por Gemini fue completa.</p>
+
+<h2>Imágenes en formato vectorial (SVG)</h2>
+
+<p>Ni Gemini ni ChatGPT dan imágenes del todo fiables con su generador, pero hay otra forma de obtener esquemas sin errores: pedir la imagen en <strong>formato vectorial (SVG)</strong>. En este caso no la dibuja el generador de imágenes, sino el propio modelo de texto, que escribe el código del dibujo: cada forma, cada línea y cada etiqueta. Todo indica que el modelo de texto sabe mejor que el de imágenes qué estructura va en cada sitio, y por eso <strong>las etiquetas señalan lo que deben</strong>.</p>
+
+<p>Hemos repetido el prompt de la célula en Gemini, ChatGPT y Claude, añadiendo que la hiciesen en SVG. Los tres dibujos salieron correctos al primer intento:</p>
+
+<p>Haz la imagen de la célula animal indicando todas sus estructuras. Nivel 1º de ESO. Apta para ser imprimida en una hoja de papel. Hazla en formato SVG.</p>
+
+<figure><img src="recursos/blog/imagenes/0df437524bb1.webp" alt="Esquema de la célula animal en SVG hecho por Gemini, con sus orgánulos señalados" width="1000" height="707" loading="lazy" decoding="async"></figure>
+
+<p>Gemini</p>
+
+<figure><img src="recursos/blog/imagenes/8cf63d24e4c4.webp" alt="Esquema de la célula animal en SVG hecho por ChatGPT, con sus orgánulos señalados" width="1000" height="632" loading="lazy" decoding="async"></figure>
+
+<p>ChatGPT</p>
+
+<figure><img src="recursos/blog/imagenes/0578ab9f70c5.webp" alt="Esquema de la célula animal en SVG hecho por Claude, con sus orgánulos señalados" width="1000" height="707" loading="lazy" decoding="async"></figure>
+
+<p>Claude</p>
+
+<p>Lo mismo ocurre con los dibujos geométricos. El problema de la montaña, que con el generador de imágenes necesitó tres intentos, sale bien a la primera:</p>
+
+<figure><img src="recursos/blog/imagenes/c60dcf9aa943.webp" alt="Esquema en SVG del problema de la montaña: puntos A y B separados 304,6 m, ángulos de 31° y 42° y la altura h" width="1000" height="496" loading="lazy" decoding="async"><figcaption>Problema 2 en SVG, hecho por ChatGPT al primer intento</figcaption></figure>
+
+<p>A cambio, son dibujos más sencillos: formas planas, sin el volumen ni el detalle de las imágenes anteriores. Para un esquema que se va a imprimir o a completar en clase suele bastar. Además, un SVG se puede ampliar sin perder calidad y modificar con un programa de dibujo vectorial, como <a href="https://inkscape.org/es/" target="_blank" rel="noopener">Inkscape</a>, para cambiar un color o corregir una etiqueta.</p>
+
+<p>Cada servicio lo entrega de una forma: ChatGPT da un archivo para descargar, y Gemini y Claude muestran el código, que se descarga o se copia y se guarda en un archivo con la extensión <code>.svg</code>. Se abre con cualquier navegador. En nuestra prueba, Gemini no mostró el dibujo en el chat: hubo que guardar el código y abrirlo en el navegador.</p>
+
+<p>Aunque los errores son mucho menos frecuentes, estos dibujos se revisan igual que los demás.</p>
+
+<hr>
+
+<p><strong>Es obligado que revisemos personalmente y con detalle las imágenes</strong> generadas para evitar introducir errores en nuestras clases. Es una buena idea <strong>pedir también la opinión de otra IA</strong> que no sea Gemini, para detectar errores que se nos hayan pasado por alto. Esto lo podemos hacer con ChatGPT o Claude, que interpretan a la perfección las imágenes que se les proporcionan.</p>
+
+<h3>Reflexión final</h3>
+
+<p>La integración de Nano Banana Pro en Gemini supone el primer avance real para obtener ilustraciones científicas con el rigor que exige la docencia. No obstante, la herramienta dista mucho de ser autónoma; los errores siguen siendo habituales, lo que impide dar por válido cualquier resultado sin un examen previo.</p>
+
+<p>La clave para obtener material útil reside en la <strong>supervisión docente</strong> y en el guiado de la IA, ya sea mediante la <strong>corrección iterativa de fallos</strong> o el <strong>uso de imágenes de referencia</strong>. Asimismo, es una buena práctica <strong>apoyarse en modelos externos</strong> como ChatGPT o Claude para auditar las imágenes y descartar errores que se nos hayan pasado por alto.</p>
+
+<h3>Pasos para la verificación de imágenes</h3>
+
+<p>Resumen del flujo de trabajo recomendado para asegurar la calidad didáctica:</p>
+
+<ul>
+<li><strong>Generación inicial:</strong> Solicitar la imagen especificando el nivel educativo y el estilo (esquema, realismo, blanco y negro). Si basta con un esquema, pedirlo en formato vectorial (SVG), que da muchos menos errores.</li>
+
+<li><strong>Revisión de exactitud:</strong> Comprobar si existen errores anatómicos, de simetría, elementos inventados o ausentes.</li>
+
+<li><strong>Corrección guiada:</strong>
+<ul>
+<li><em>Errores leves:</em> Explicar detalladamente el fallo en el mismo chat.</li>
+
+<li><em>Errores graves o estructurales:</em> Reiniciar el chat, aportar una imagen de modelo (referencia) para guiar la forma o pedir el esquema en formato SVG.</li>
+</ul>
+</li>
+
+<li><strong>Validación externa:</strong> Subir la imagen final a otra IA para que describa lo que ve y confirme la ausencia de errores técnicos antes de su uso en el aula.</li>
+</ul>
+
+<figure><img src="recursos/blog/imagenes/144a0f4e18e8.webp" alt="Infografía con los cuatro pasos para obtener ilustraciones científicas fiables con IA: generación inicial, revisión de exactitud, corrección guiada y validación externa" width="1000" height="559" loading="lazy" decoding="async"></figure>
+
+<hr>
+
+<p>Continúa aquí con la parte II: <a href="#blog/ilustracion-cientifica-con-gemini-parte-ii-creacion-de-materiales-a-partir-de-fotografias-propias">Ilustración científica con Gemini. Parte II: Creación de materiales a partir de fotografías propias</a>.</p>
+
+<hr>
+
+<p><strong>Nota</strong>: Este artículo tiene <strong>nivel 1</strong> en el <a href="https://jjdeharo.github.io/miae/?nivel=1" target="_blank" rel="noopener">Marco para la integración de la IA generativa</a>, excepto para la «Reflexión final» y los «Pasos para la verificación de imágenes» que tienen nivel 4.</p>

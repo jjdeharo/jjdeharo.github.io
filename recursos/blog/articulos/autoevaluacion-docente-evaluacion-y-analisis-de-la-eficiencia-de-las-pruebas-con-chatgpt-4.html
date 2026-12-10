@@ -1,0 +1,135 @@
+<p>Este análisis <strong>se centra en las pruebas </strong>realizadas a los alumnos (exámenes, ejercicios, deberes, trabajos, etc.) y no en los propios alumnos. Es, pues, un <strong>análisis de la tarea del docente</strong> que nos permite una autoevaluación de la actividad del enseñante hecha a través de las notas del alumnado.</p>
+
+<p><em>Actualizado el 25 de noviembre de 2026: el alumnado se identifica con un código en lugar de su nombre.</em></p>
+
+<p>Lógicamente, la autoevaluación incluye otros aspectos de carácter muy diferente a los realizados aquí. No obstante, es una evaluación objetiva que puede resultar de gran utilidad para el enseñante como complemento a otras formas de evaluación.</p>
+
+<p> Utilizado junto con el <a href="#blog/analisis-de-los-resultados-de-las-calificaciones-de-multiples-pruebas-con-chatgpt-4">Análisis de los resultados de las calificaciones de múltiples pruebas con ChatGPT</a>, cuyo objetivo son los alumnos, forma un estudio muy completo de las calificaciones.</p>
+
+<h2>Requerimientos</h2>
+
+<ol>
+<li>Este análisis necesita un chatbot que analice archivos de datos ejecutando código, como ChatGPT o Claude. Los prompts se probaron con ChatGPT en 2023.</li>
+
+<li>Se necesitan al menos 2 conjuntos de notas.</li>
+</ol>
+
+<h2>Estadísticas más relevantes que se realizan en el análisis</h2>
+
+<ul>
+<li><strong>Estadística básica</strong>: media, mediana, desviación estándar.</li>
+
+<li><strong>Prueba de normalidad </strong>de Shapiro-Wilk y de Levene para i<strong>gualdad de varianzas</strong>.</li>
+
+<li><strong>Igualdad de medias</strong>: 
+<ul>
+<li>ANOVA si se cumplen los criterios de normalidad y homocedasticidad.</li>
+
+<li>Kruskall-Wallis si no se cumplen.</li>
+</ul>
+</li>
+
+<li><strong>Análisis de Componentes Principales</strong> (PCA) para comprobar visualmente las relaciones entre las pruebas en las dos primeras componentes.</li>
+</ul>
+
+<h2>Preparación de los datos para su análisis</h2>
+
+<ol>
+<li>Los datos deben tenerse en una hoja de cálculo con un código para cada alumno (AL1, AL2…) en la primera columna, nunca su nombre, y las notas a partir de la segunda. La lista que relaciona códigos y nombres se queda en nuestro ordenador, y así la IA no recibe datos personales del alumnado. En la primera fila pondremos los títulos de las columnas sin espacios. Si tenemos notas faltantes, ChatGPT hallará la media de los otros alumnos y se las pondrá a estos alumnos. Si no deseamos esto podemos eliminar los alumnos a los que les falten notas o completarlas antes de empezar el análisis. No debemos tener nada más en esta hoja de cálculo que los códigos y las notas.</li>
+
+<li>Descargamos los datos en formato CSV.</li>
+
+<li>Subimos el archivo en el prompt 1</li>
+</ol>
+
+<h2>Prompts</h2>
+
+<p>En total hay 7 prompts, de los cuales 5 son de análisis y dos de conclusiones. Estos dos últimos son los que tendrán más relevancia para el profesorado.</p>
+
+<h3>Prompt 1</h3>
+
+<p>Análisis de la estructura de los datos y solución de problemas. En este prompt debemos subir el archivo CSV con los datos.</p>
+
+<p>Actúa como un profesor experto en estadística que desea analizar las calificaciones de varios varias pruebas donde el aprobado está en 5. Me gustaría obtener un análisis completo de las pruebas que han hecho los alumnos. Aquí están las calificaciones en un archivo CSV. Por favor, realiza lo siguiente:</p>
+
+<p>1. Carga los datos y realiza un análisis exploratorio inicial para entender la estructura de los datos.</p>
+
+<p>2. Limpia y preprocesa los datos si es necesario, por ejemplo, convirtiendo las calificaciones a formato numérico. Si falta algún valor, calcula la media de la columna.</p>
+
+<p>Realiza estas tareas y las que te diré más tarde sin interrupciones. Como eres un profesor experto en estadística, si hay que tomar alguna decisión lo harás tú en el momento. Si escribes alguna tabla, hazlo con formato Markdown.</p>
+
+<h3>Prompt 2</h3>
+
+<p>Estadísticas básicas y tests de normalidad y homocedasticidad.</p>
+
+<p>A partir de ahora nos vamos a centrar en las pruebas, no en los alumnos.</p>
+
+<p>1. Calcula la media, mediana y desviación estándar obtenida en cada prueba.</p>
+
+<p>2. Realiza el test de normalidad de Shapiro-Wilk.</p>
+
+<p>3. Escribe una tabla Markdown con todos los resultados anteriores.</p>
+
+<p>4. Realiza la prueba de igualdad de varianzas de Levene para las pruebas.</p>
+
+<p>5. Realiza una interpretación de los resultados anteriores que pueda ser útil para que los profesores entiendan las relaciones entre las pruebas, desde un punto de vista docente, y apta para personas sin conocimientos en estadística. Escribe unas conclusiones que sirvan para mejorar la práctica docente y resolver problemas.</p>
+
+<h3>Prompt 3</h3>
+
+<p>Comparación de todos los pares de medias.</p>
+
+<p>1. Utiliza el método más apropiado, teniendo en cuenta el test de normalidad y de igualdad de varianzas, para comprobar si las medias entre las pruebas son iguales o no. Escribe qué métodos estás utilizando.</p>
+
+<p>2. Si las medias no son iguales, selecciona y aplica el test más apropiado para identificar cuáles de ellas son distintas y cuáles presentan similitud.</p>
+
+<p>3. Comprueba que los niveles de significación (p) son coherentes y tienen valores entre 0 y 1.</p>
+
+<h3>Prompt 4</h3>
+
+<p>Interpretación del prompt anterior.</p>
+
+<p>Realiza una interpretación de los resultados de la igualdad de medias que pueda ser útil para que los profesores entiendan las relaciones entre las pruebas, desde un punto de vista docente, y apta para personas sin conocimientos en estadística. Escribe unas conclusiones que sirvan para mejorar la práctica docente y resolver problemas. Cuando hables de la dificultad de las pruebas, revisa sus medias para asegurarte que haces bien la interpretación.</p>
+
+<h3>Prompt 5</h3>
+
+<p>Análisis en Componentes principales para ver la relación entre las pruebas.</p>
+
+<p>Realiza un PCA para las pruebas y dibuja en los dos primeros ejes las pruebas etiquetando cada punto con los nombres de las pruebas. Haz una TABLA en Markdown con el porcentaje de la variabilidad explicada por cada componente, así como la variabilidad acumulada.<br>Haz una interpretación de los resultados del PCA analizando las puntuaciones de las pruebas y su situación en los ejes. Esta interpretación debe ser útil para que los profesores entiendan las relaciones entre las pruebas, desde un punto de vista docente, y apta para personas sin conocimientos en estadística. Escribe unas conclusiones que sirvan para mejorar la práctica docente y resolver problemas.</p>
+
+<h3>Prompt 6</h3>
+
+<p>Elaboración de las conclusiones finales.</p>
+
+<p>Vuelve a leer toda nuestra conversación y escribe un informe con las conclusiones finales a todo el trabajo que has hecho centrándote en las pruebas. Estas conclusiones deben servir al profesor para MEJORAR SU PRÁCTICA DOCENTE Y RESOLVER PROBLEMAS. Este informe está dedicado a personas sin conocimientos de  estadística, por lo tanto, usa un lenguaje sencillo y claro de entender, hazlo en forma de lista. El informe deberá incluir:</p>
+
+<p>1. Conclusiones para las medias, medianas, desviación estándar y normalidad de las muestras.</p>
+
+<p>2. Conclusiones sobre la igualdad de medias de las pruebas.</p>
+
+<p>3. Conclusiones sobre PCA, añade el gráfico PCA.</p>
+
+<p>4. Recomendaciones prácticas para el profesor relacionadas con estas conclusiones.</p>
+
+<p>5. Cualquier otro aspecto que creas de utilidad para la mejora de la práctica docente.</p>
+
+<p>6. A partir de estos resultados y conclusiones escribe la autoevaluación del docente que ha realizado estas pruebas a sus alumnos.</p>
+
+<h3>Prompt 7</h3>
+
+<p>Creación de un documento de Word con los resultados.</p>
+
+<p>Haz un documento DOCX con TODO lo que acabas de escribir, sin dejar nada, adaptando el formato del texto y tablas a este tipo de archivo, añade también la imagen del PCA, si es necesario la vuelves a crear.</p>
+
+<h2>Ejemplo</h2>
+
+<p>Se han utilizado los mismos datos que en el artículo <a href="#blog/analisis-de-los-resultados-de-las-calificaciones-de-multiples-pruebas-con-chatgpt-4">Análisis de los resultados de las calificaciones de múltiples pruebas con ChatGPT</a>. La conversación puede verse en <a href="https://chat.openai.com/share/6d8aac33-e248-4318-ae1e-1543ba42665b" target="_blank" rel="noopener">este enlace</a>. Se pueden examinar los datos ya preparados para el análisis a continuación:</p>
+
+<a href="https://educacion.bilateria.org/wp-content/uploads/2023/07/not_ejerc-1.csv" target="_blank" rel="noopener">not_ejerc-1</a><a href="https://educacion.bilateria.org/wp-content/uploads/2023/07/not_ejerc-1.csv" target="_blank" rel="noopener">Descarga</a>
+
+<p>El informe final, una vez pasado a PDF, puede ser consultado a continuación:</p>
+
+<a href="https://educacion.bilateria.org/wp-content/uploads/2023/07/Informe_Analisis_Pruebas.pdf" target="_blank" rel="noopener">Informe_Analisis_Pruebas</a><a href="https://educacion.bilateria.org/wp-content/uploads/2023/07/Informe_Analisis_Pruebas.pdf" target="_blank" rel="noopener">Descarga</a>
+
+<h2>Conclusiones</h2>
+
+<p>ChatGPT-4 facilita la autoevaluación docente a través del análisis de las pruebas y calificaciones de los alumnos. Este análisis, que incluye estadísticas básicas, pruebas de normalidad, igualdad de medias y análisis de componentes principales, revela patrones útiles para mejorar la práctica docente y resolver problemas. La interpretación de estos resultados es muy útil para su aplicación práctica en el aula.</p>

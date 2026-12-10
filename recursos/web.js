@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // La portada, los temas y el buscador. La dirección dice qué se ve: #mates (un tema), #mates/funciones
 // (uno de sus apartados), #todas, #nuevas, #azar, #creditos,
-// #blog (el tablón con los últimos artículos), #buscar=palabras (en las aplicaciones, la Biblioteca y el blog) o #apps=una,otra (las que alguien ha elegido para compartirlas).
+// #blog (el tablón del blog), #blog/artículo (uno, para leerlo), #diario (el Diario de IA Educativa del día), #diario/noticia, #buscar=palabras (en las aplicaciones, la Biblioteca y el blog) o #apps=una,otra (las que alguien ha elegido para compartirlas).
 'use strict';
 (() => {
   const $ = (s) => document.querySelector(s);
@@ -131,7 +131,7 @@
     const imagen = a.miniatura ? el('img', { class: 'miniatura', src: 'recursos/blog/miniaturas/' + a.miniatura, width: 150, height: 150, loading: 'lazy', decoding: 'async', alt: '' })
       : el('span', { class: 'miniatura sin', 'aria-hidden': 'true' }, 'B');
     return el('article', { class: 'app articulo' }, imagen,
-      el('a', { class: 'abrir', href: a.url, target: '_blank', rel: 'noopener' }, el('strong', {}, a.titulo)),
+      el('a', { class: 'abrir', href: '#blog/' + a.slug }, el('strong', {}, a.titulo)),
       el('time', { datetime: a.fecha }, fechaLarga(a.fecha)), el('span', {}, a.resumen),
       ...(a.etiquetas.length ? [el('small', { class: 'donde' }, ...a.etiquetas.map((e) => el('a', { href: '#buscar=' + encodeURIComponent(e) }, e)))] : []));
   }
@@ -247,30 +247,130 @@
     abrir.addEventListener('click', (e) => { if (document.body.classList.contains('eligiendo')) { e.preventDefault(); c.checked = !c.checked; contar(); } });
   }
 
-  // El letrero del blog abre el tablón de anuncios, que crece desde él. Con la dirección #blog, para que el
-  // botón de volver atrás lo cierre y se pueda compartir
-  const tablon = $('#tablon'), letrero = $('#letrero');
-  let desdeAqui = false;
-  letrero.addEventListener('click', (e) => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey || !tablon.showModal) return;
-    e.preventDefault(); desdeAqui = true; location.hash = 'blog';
+  // El letrero del blog abre el tablón de anuncios, y el quiosco, el diario del día; cada ventana crece desde lo que la
+  // abre. Dentro se leen los artículos y las noticias enteros. La dirección dice qué se ve (#blog, #blog/artículo,
+  // #diario, #diario/noticia), para que el botón de volver atrás lleve a lo anterior y se pueda compartir
+  const ventanas = [['blog', $('#tablon'), $('#letrero')], ['diario', $('#diario'), $('#quiosco')]].filter(([, v, a]) => v && a);
+  const ventanaDe = (h) => ventanas.find(([id]) => id === h.split('/')[0]);
+  // Cada paso dentro de una ventana se apunta en el historial con su profundidad, para salir de una vez al cerrarla
+  const ir = (h) => { history.pushState({ hondo: (history.state?.hondo || 0) + 1 }, '', '#' + h); cambiar(); };
+  // Al cerrar, se vuelve atrás hasta antes de abrirla; si se había entrado con la ventana abierta (un enlace
+  // compartido), se queda la portada. Lo que se pidió hacer después de cerrar, como buscar una etiqueta, se hace entonces
+  let cerrando = false, despues = '';
+  const luego = () => { if (despues) { location.hash = despues; despues = ''; } };
+  addEventListener('popstate', () => {
+    if (!cerrando) return;
+    cerrando = false;
+    if (ventanaDe(decodeURIComponent(location.hash.slice(1)))) history.replaceState(null, '', location.pathname + location.search);
+    cambiar(); luego();
   });
-  function abrirTablon() {
-    if (tablon.open) return;
-    tablon.showModal();
-    const r = letrero.getBoundingClientRect();
-    tablon.style.transformOrigin = `${r.left + r.width / 2 - tablon.offsetLeft}px ${r.top + r.height / 2 - tablon.offsetTop}px`;
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#blog"], a[href^="#diario"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button || !ventanaDe(a.getAttribute('href').slice(1)) || !HTMLDialogElement.prototype.showModal) return;
+    e.preventDefault(); ir(decodeURIComponent(a.getAttribute('href').slice(1)));
+  });
+  for (const [id, ventana, abre] of ventanas) {
+    // El letrero lleva al blog si no hay JavaScript; con él, abre el tablón
+    abre.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button || !ventana.showModal) return;
+      e.preventDefault(); e.stopPropagation(); ir(id);
+    });
+    ventana.addEventListener('close', () => {
+      if (ventanaDe(decodeURIComponent(location.hash.slice(1)))?.[0] !== id) return;
+      const hondo = history.state?.hondo || 0;
+      if (hondo) { cerrando = true; history.go(-hondo); return; }
+      history.replaceState(null, '', location.pathname + location.search);
+      if (ventanaDe(antes)) { antes = ''; pintar(); }
+      luego();
+    });
+    ventana.querySelector('.cerrar').onclick = () => ventana.close();
+    // Pulsar fuera también la cierra
+    ventana.addEventListener('click', (e) => {
+      const r = ventana.getBoundingClientRect();
+      if (e.target === ventana && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) ventana.close();
+    });
   }
-  tablon.addEventListener('close', () => {
-    if (location.hash === '#blog') { if (desdeAqui) history.back(); else { history.replaceState(null, '', location.pathname + location.search); antes = ''; } }
-    desdeAqui = false;
+  function abrirVentana(h) {
+    const [id, ventana, abre] = ventanaDe(h);
+    if (!ventana.open) {
+      ventana.showModal();
+      const r = abre.getBoundingClientRect();
+      ventana.style.transformOrigin = `${r.left + r.width / 2 - ventana.offsetLeft}px ${r.top + r.height / 2 - ventana.offsetTop}px`;
+    }
+    (id === 'blog' ? verTablon : verDiario)(h.split('/').slice(1).join('/'));
+  }
+
+  // El diario: la portada con los titulares o una noticia
+  // Al volver de una noticia o un artículo, la lista se ve donde se había dejado
+  let bajadoDiario = 0, bajadoBlog = 0;
+  function verDiario(id) {
+    const hoja = $('.hoja-diario'), noticia = id && document.getElementById('noticia-' + id), portadaDiario = $('.portada-diario');
+    if (noticia && !portadaDiario.hidden) bajadoDiario = hoja.scrollTop;
+    const volviendo = !noticia && portadaDiario.hidden;
+    portadaDiario.hidden = Boolean(noticia);
+    for (const n of hoja.querySelectorAll('.noticia')) n.hidden = n !== noticia;
+    hoja.scrollTop = volviendo ? bajadoDiario : 0;
+    (noticia ? noticia.querySelector('h3') : $('#diario-titulo')).focus({ preventScroll: true });
+  }
+
+  // El tablón: las hojas de los últimos artículos y la lista de todos, por años; o un artículo
+  const corcho = $('#tablon .corcho'), lectura = $('#tablon .lectura'), archivo = $('#tablon .archivo');
+  function listaDelBlog() {
+    if (archivo.querySelector('ul')) return;
+    const porAnyo = Map.groupBy ? Map.groupBy(articulos, (a) => a.fecha.slice(0, 4)) : articulos.reduce((m, a) => m.set(a.fecha.slice(0, 4), [...(m.get(a.fecha.slice(0, 4)) || []), a]), new Map());
+    archivo.firstElementChild.append(el('span', {}, ` (${articulos.length})`));
+    for (const [anyo, lista] of porAnyo) archivo.append(el('h4', {}, anyo), el('ul', {}, ...lista.map((a) => el('li', {}, el('a', { href: '#blog/' + a.slug },
+      a.miniatura ? el('img', { src: 'recursos/blog/miniaturas/' + a.miniatura, width: 150, height: 150, loading: 'lazy', decoding: 'async', alt: '' }) : el('span', { class: 'sin', 'aria-hidden': 'true' }, 'B'),
+      el('span', {}, el('strong', {}, a.titulo), el('time', { datetime: a.fecha }, fechaLarga(a.fecha))))))));
+  }
+  // Las mismas piezas que pone construir.mjs en las noticias del diario
+  const escH = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const FLECHA = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const flechaHtml = (destino, que, cual, d, rel) => destino ? `<a class="flecha" href="${escH(destino[0])}" rel="${rel}" title="${que} ${cual}: ${escH(destino[1])}" aria-label="${que} ${cual}">${FLECHA(d)}</a>` : `<span class="flecha" aria-hidden="true">${FLECHA(d)}</span>`;
+  const pasosHtml = (volver, rotulo, antes, despues, que) => `<nav class="pasos" aria-label="Navegación"><a class="a-portada" href="${volver}">${FLECHA('m12 19-7-7 7-7M19 12H5')}${rotulo}</a>` +
+    `<span class="flechas">${flechaHtml(antes, que, 'anterior', 'm15 18-6-6 6-6', 'prev')}${flechaHtml(despues, que, 'siguiente', 'm9 18 6-6-6-6', 'next')}</span></nav>`;
+  const siguientesHtml = (antes, despues, que) => !antes && !despues ? '' : `<nav class="vecinas" aria-label="${que}s anterior y siguiente">` +
+    (antes ? `<a class="antes" href="${escH(antes[0])}"><small>${FLECHA('m15 18-6-6 6-6')}${que} anterior</small>${escH(antes[1])}</a>` : '<span></span>') +
+    (despues ? `<a class="despues" href="${escH(despues[0])}"><small>${que} siguiente${FLECHA('m9 18 6-6-6-6')}</small>${escH(despues[1])}</a>` : '') + '</nav>';
+  // Con las flechas del teclado, al anterior y al siguiente
+  addEventListener('keydown', (e) => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || /^(INPUT|TEXTAREA|SELECT|AUDIO)$/.test(e.target.tagName)) return;
+    const abierta = ventanas.find(([, v]) => v.open);
+    const zona = abierta && (abierta[0] === 'blog' ? lectura : $('.noticia:not([hidden])'));
+    const a = zona && !zona.hidden && zona.querySelector(`.pasos a[rel="${e.key === 'ArrowLeft' ? 'prev' : 'next'}"]`);
+    if (a) { e.preventDefault(); a.click(); }
   });
-  tablon.querySelector('.cerrar').onclick = () => tablon.close();
-  // Pulsar fuera también lo cierra
-  tablon.addEventListener('click', (e) => {
-    const r = tablon.getBoundingClientRect();
-    if (e.target === tablon && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) tablon.close();
-  });
+  let leyendo = '';
+  async function verTablon(slug) {
+    const a = slug && articulos.find((x) => x.slug === slug), portadaBlog = $('#tablon .tablon-portada');
+    if (a && !portadaBlog.hidden) bajadoBlog = corcho.scrollTop;
+    const volviendo = !a && portadaBlog.hidden;
+    portadaBlog.hidden = Boolean(a); lectura.hidden = !a;
+    if (!a) { listaDelBlog(); leyendo = ''; corcho.scrollTop = volviendo ? bajadoBlog : 0; $('#tablon-titulo').focus({ preventScroll: true }); return; }
+    if (leyendo === slug) return;
+    leyendo = slug;
+    const titulo = el('h3', { id: 'lectura-titulo', tabindex: -1 }, a.titulo), cuerpo = el('div', { class: 'cuerpo-articulo' }, el('p', { class: 'cargando' }, 'Cargando el artículo…'));
+    // Arriba, la vuelta a la lista y las flechas al artículo anterior y al siguiente de la lista; al final, los mismos con su título
+    const i = articulos.indexOf(a), previo = articulos[i - 1], proximo = articulos[i + 1];
+    const barra = el('div'), final = el('div');
+    barra.innerHTML = pasosHtml('#blog', 'Todos los artículos', previo && ['#blog/' + previo.slug, previo.titulo], proximo && ['#blog/' + proximo.slug, proximo.titulo], 'Artículo');
+    final.innerHTML = siguientesHtml(previo && ['#blog/' + previo.slug, previo.titulo], proximo && ['#blog/' + proximo.slug, proximo.titulo], 'Artículo');
+    lectura.replaceChildren(...barra.childNodes, titulo,
+      el('p', { class: 'datos' }, el('time', { datetime: a.fecha }, fechaLarga(a.fecha)), ...a.etiquetas.flatMap((e) => [' · ', el('a', { href: '#buscar=' + encodeURIComponent(e) }, e)])),
+      cuerpo, el('p', { class: 'en-el-blog' }, el('a', { href: a.url, target: '_blank', rel: 'noopener' }, 'Leer en el blog y comentar')), ...final.childNodes);
+    corcho.scrollTop = 0; titulo.focus({ preventScroll: true });
+    document.title = `${a.titulo}. IES Bilateria`;
+    try {
+      const r = await fetch(`recursos/blog/articulos/${encodeURIComponent(slug)}.html`, { cache: 'no-cache' });
+      if (!r.ok) throw new Error(r.status);
+      const html = await r.text();
+      if (leyendo === slug) cuerpo.innerHTML = html;
+    } catch {
+      if (leyendo === slug) cuerpo.replaceChildren(el('p', {}, 'No se ha podido cargar el artículo. ', el('a', { href: a.url, target: '_blank', rel: 'noopener' }, 'Léelo en el blog'), '.'));
+    }
+  }
+  // Una etiqueta del artículo busca en el instituto: primero se cierra el tablón
+  lectura.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#buscar="]'); if (a) { e.preventDefault(); despues = a.getAttribute('href'); $('#tablon').close(); } });
 
   let antes = '';
   function pintar() {
@@ -292,15 +392,17 @@
     } else if (texto) verBusqueda(texto);
     else document.title = 'IES Bilateria · aplicaciones gratuitas';
     antes = h;
-    if (h === 'blog') abrirTablon();
+    if (ventanaDe(h)) abrirVentana(h);
   }
 
   // Al entrar en un aula o salir de ella, el dibujo crece o vuelve a su sitio
   function cambiar() {
     const h = decodeURIComponent(location.hash.slice(1));
-    // El tablón se abre y se cierra sobre la portada, sin más cambios
-    if (tablon.open && h !== 'blog') tablon.close();
-    if ((h === 'blog' && !antes) || (antes === 'blog' && !h)) { pintar(); return; }
+    // El tablón y el diario se abren, cambian y se cierran sobre lo que se estaba viendo, sin más cambios
+    for (const [id, ventana] of ventanas) if (ventana.open && ventanaDe(h)?.[0] !== id) ventana.close();
+    if (ventanaDe(h)) { abrirVentana(h); return; }
+    if (h === antes) return;
+    if (ventanaDe(antes) && !h) { pintar(); return; }
     // Mientras se escribe, la página no se mueve; una etiqueta que busca lleva arriba, a los resultados
     const buscando = h.startsWith('buscar=') && document.activeElement === q;
     const aula = document.getElementById('aula-' + h.split('/')[0]) || document.getElementById('aula-' + antes.split('/')[0]);

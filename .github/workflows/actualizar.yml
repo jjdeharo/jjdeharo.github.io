@@ -1,8 +1,9 @@
-# Cuatro veces al día mira si hay aplicaciones o artículos del blog nuevos, rehace la página y la publica si ha cambiado algo.
+# Cinco veces al día mira si hay aplicaciones, artículos del blog o un número del Diario de IA Educativa nuevos, rehace la
+# página y la publica si ha cambiado algo. La de las 6:23 (UTC) recoge el Diario poco después de que salga, hacia las 7:00.
 name: Actualizar
 on:
   schedule:
-    - cron: '23 4,11,15,19 * * *'
+    - cron: '23 4,6,11,15,19 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,8 +23,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node herramientas/descubrir.mjs || echo "::warning::No se ha podido mirar GitHub; se sigue con lo que hay"
-      - name: Últimos artículos del blog
+      - name: Piezas para reducir las imágenes y pintar las fórmulas
+        run: npm install --no-audit --no-fund
+      - name: Artículos del blog
         run: node herramientas/blog.mjs || echo "::warning::No se ha podido leer el blog; se sigue con los artículos que hay"
+      - name: Diario de IA Educativa del día
+        run: node herramientas/diario.mjs || echo "::warning::No se ha podido leer el Diario; se sigue con el número que hay"
       - name: Montar la página
         run: node herramientas/construir.mjs
       - name: ¿Ha cambiado algo?

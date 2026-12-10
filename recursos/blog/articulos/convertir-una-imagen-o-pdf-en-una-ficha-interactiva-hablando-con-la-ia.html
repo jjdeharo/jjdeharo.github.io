@@ -1,0 +1,175 @@
+<p>Hacer una ficha interactiva a partir de un PDF tiene dos partes. Una
+es decidir qué se pregunta. La otra es colocar los campos: abrir el
+documento, dibujar una caja encima de cada línea de puntos, ajustar el
+tamaño, escribir la solución, repetirlo veinte veces y descubrir al
+final que un campo tapa el enunciado siguiente.</p>
+
+<p>Desde la versión 1.29, <a href="https://openworksheets.github.io/" target="_blank" rel="noopener">OpenWorksheets</a> puede hacer
+ese trabajo por nosotros. No con un botón dentro de la aplicación, sino
+desde la conversación con la inteligencia artificial que ya usemos: se
+le dice dónde está el PDF y ella lo abre, lee la página, coloca los
+campos donde tocan, <strong>mira cómo ha quedado</strong> y guarda la
+ficha lista para abrir en el editor. Y no solo convertir: si no partimos de ningún documento, podemos pedirle la ficha entera sobre un tema, y la escribe sobre hojas en blanco.</p>
+
+<blockquote>
+<p>«Convierte en ficha interactiva de OpenWorksheets este PDF:
+energia.pdf»</p>
+</blockquote>
+
+<p>Este artículo explica qué es lo que hace posible eso (un servidor
+MCP), qué se le puede pedir, qué hace falta para instalarlo y, sobre
+todo, dónde están sus límites, que los tiene.</p>
+
+<figure><audio controls preload="none" src="https://archive.org/download/bilateria/convertir-imagen-o-pdf-en-ficha-interactiva.mp3"></audio><figcaption>Pódcast del artículo realizado por Gemini Notebook</figcaption></figure>
+
+<h2>Qué es un servidor MCP</h2>
+
+<p>Una IA de las de conversar sabe redactar preguntas, pero no puede
+abrir un archivo de nuestro disco ni escribir uno. Vive dentro de su
+ventana de chat. El <strong>MCP</strong> (<em>Model Context
+Protocol</em>, «protocolo de contexto del modelo») es el estándar que le
+da manos: un programa pequeño que se instala en el ordenador y le ofrece
+a la IA una lista de operaciones concretas que puede ejecutar.</p>
+
+<p>El servidor MCP de OpenWorksheets ofrece las operaciones propias para
+fabricar una ficha: abrir un PDF, leer el texto de una página
+<strong>con las coordenadas de cada línea</strong>, colocar campos de
+respuesta, tapar una zona, ver el resultado y guardar el paquete
+<code>.owpkg</code>. La IA decide qué preguntar y dónde ponerlo; el
+servidor hace el trabajo material y le dice cuándo se está
+equivocando.</p>
+
+<p>Que sea un programa local tiene una consecuencia práctica: <strong>el
+archivo no se sube a ningún servicio</strong>. El PDF se abre en nuestro
+ordenador, las páginas se dibujan ahí y la ficha se guarda ahí, sin
+pasar por ninguna web de conversión.</p>
+
+<p>Conviene no confundir eso con privacidad total, porque no lo es. La
+IA con la que hablamos <strong>sí ve el contenido</strong>: para colocar
+los campos necesita el texto de las páginas, y para comprobar el
+resultado necesita mirar la imagen de la ficha. Ambas cosas viajan a los
+servidores de quien preste el servicio (Anthropic, OpenAI, Google,
+etc.), igual que si pegásemos el documento en el chat. Con datos
+personales del alumnado, o con material que no deba salir del centro,
+hay que tenerlo presente. La única forma de que no salga nada es usar un
+modelo que corra en el propio ordenador, con LM Studio, aunque de
+momento lo usa muy poca gente, sobre todo porque necesita de un
+ordenador muy potente para poder funcionar de forma fluida.</p>
+
+<h2>Formas de hacer una ficha</h2>
+
+<p><strong>Sobre un documento propio.</strong> Es el caso para el que
+nació. Partimos de un PDF o de una imagen (un examen antiguo, una ficha
+fotocopiada, un esquema) y los campos se colocan encima, cada uno en su
+sitio, respetando el diseño original. El alumnado ve el documento de
+siempre, pero relleno de huecos que podrá completar y que se corrigen
+solos.</p>
+
+<p><strong>Desde cero, sobre hojas en blanco.</strong> Le decimos el tema, el nivel y cuántos ejercicios, y la ficha se escribe entera: enunciado, campo de respuesta, separación y salto de página cuando hace falta. Es lo mismo que ya permitía la opción <em>Crear una ficha con IA</em> de la aplicación, la de copiar un prompt y pegar la respuesta, pero sin copiar ni pegar nada y con una diferencia importante: el servidor valida el formato sobre la marcha, así que si algo viene mal, la IA se entera al momento y lo corrige, en lugar de entregarnos un archivo que no abre.</p>
+
+<p>Las dos formas se mezclan: se puede partir de un PDF y añadir al
+final tres preguntas nuevas sobre hoja en blanco.</p>
+
+<h2>La vista previa es lo que lo hace fiable</h2>
+
+<p>Una IA colocando cajas sobre una página, a ciegas, se puede equivocar. Si pone el campo dos centímetros por debajo de donde iba, tapa media palabra del enunciado, deja a la vista la solución impresa en el margen. Por eso el paso importante no es colocar, sino <strong>comprobar</strong>: el servidor monta la página con el mismo visor que verá el alumnado y le devuelve a la IA una captura de cómo ha quedado, con el contorno y el número de cada campo dibujados encima. Con esa imagen delante, la IA corrige lo que esté desplazado antes de guardar nada.</p>
+
+<figure><img src="recursos/blog/imagenes/cac7e7041da2.webp" alt="Vista previa de la página con los campos colocados y numerados" width="1000" height="1412" loading="lazy" decoding="async"><figcaption>Lo que ve la IA después de colocar los campos: la ficha real
+montada con el visor del alumnado, con el contorno y el número de cada
+campo añadidos encima. Esta ficha se ha hecho para el artículo con el
+propio servidor, a partir de un PDF de una hoja.</figcaption></figure>
+
+<h2>Qué se le puede pedir</h2>
+
+<p>Todo en lenguaje normal, en la conversación, sin tocar la
+aplicación:</p>
+
+<ul>
+<li><em>«Convierte en ficha interactiva de OpenWorksheets este
+PDF»</em></li>
+
+<li><em>«Crea una ficha interactiva de OpenWorksheets con 10 ejercicios
+y nivel de 1.º de ESO sobre la célula»</em></li>
+
+<li><em>«El ejercicio 5 prefiero que lo cambies por una pregunta de
+respuesta múltiple, en lugar de verdadero o falso»</em></li>
+
+<li><em>«Tapa las soluciones que están impresas al pie de la
+página»</em></li>
+
+<li><em>«Enséñame la página 3 antes de guardar»</em></li>
+</ul>
+
+<p>Los tipos de campo que sabe colocar son casi todos: respuesta corta,
+numérica, fórmula, respuesta larga, opción única y múltiple,
+desplegable, verdadero/falso, huecos en el texto, huecos dibujados sobre
+el documento, casillas, tabla editable, emparejar, ordenar, arrastrar a
+zonas y grabación de voz.</p>
+
+<h2>Qué hace falta</h2>
+
+<p><strong>1. Una IA instalada en el ordenador.</strong> Esto no se puede hacer desde la web de ChatGPT, de Claude ni de Gemini: el navegador no puede instalar ni ejecutar nada en nuestro equipo. Hacen falta las aplicaciones de escritorio o herramientas de terminal como Claude Code o Codex CLI. Y en las aplicaciones de escritorio de ChatGPT y de Claude no vale el chat de siempre: hay que pedírselo desde su <strong>pestaña de código</strong> (Codex en ChatGPT, Claude Code en Claude), que es la parte que puede trabajar con archivos y programas. También sirven LM Studio, Antigravity, Cursor y VS Code.</p>
+
+<p><strong>2. Node.js 18 o superior y un navegador basado en
+Chromium</strong> (Chrome, Chromium o Edge). Node es lo que ejecuta el
+servidor; el navegador, que trabaja sin abrirse ni verse, es lo que
+dibuja las páginas del PDF y monta la vista previa. Es probable que ya
+estén instalados; <strong>si falta alguno, la propia IA puede
+encargarse</strong> de instalarlo o guiarnos en el proceso.</p>
+
+<p><strong>3. El servidor, instalado una sola vez.</strong> Hay que
+destacar que <strong>no lo instalamos nosotros, lo instala la
+IA</strong>. En el editor de OpenWorksheets, en <em>Archivo → Crear o
+convertir fichas con IA (MCP)</em>, hay un prompt para copiar y pegarle
+en su chat. Ella descarga la carpeta, la registra en su propia
+configuración y comprueba que responde. Claude Code, Codex CLI, la
+aplicación de escritorio de ChatGPT, Antigravity, Cursor y VS Code lo
+pueden hacer; LM Studio no puede tocar su configuración, así que al
+final nos dará escrito el texto que hay que pegar y nos dirá en qué
+archivo va. Aunque si tenemos alguna de las IA anteriores, le podemos
+decir que nos lo instale en LM Studio.</p>
+
+<figure><img src="recursos/blog/imagenes/a2b6b4d0e11c.webp" alt="El diálogo de instalación del MCP en el editor" width="580" height="1100" loading="lazy" decoding="async"><figcaption>El diálogo del editor con las instrucciones que se le pegan a la
+IA para que instale el servidor.</figcaption></figure>
+
+<p>Para actualizarlo, hacemos lo mismo, escribimos en el chat: <em>«Actualiza el servidor MCP de OpenWorksheets a la última versión y dime en cuál se ha quedado»</em>.</p>
+
+<h2>Límites que conviene conocer antes de empezar</h2>
+
+<p><strong>Un PDF escaneado da mucho más trabajo.</strong> Si la página
+es una fotografía, sin capa de texto, no hay coordenadas que leer y la
+IA tiene que colocar los campos mirando la imagen y afinando por
+aproximación. Sale, pero cuesta varias vueltas. Con un PDF generado
+desde un procesador de textos, en cambio, es más sencillo.</p>
+
+<p><strong>Las respuestas las propone la IA.</strong> En preguntas
+cerradas suele acertar; en las abiertas, y en cualquier cosa que dependa
+de un criterio nuestro, hay que revisar la ficha antes de repartirla. La
+ficha se abre en el editor como cualquier otra y podremos corregir lo
+que haga falta.</p>
+
+<p><strong>No sustituye al editor, lo alimenta.</strong> Lo que devuelve
+la IA es un <code>.owpkg</code> normal, que se abre en OpenWorksheets,
+se retoca, se le puede modificar la puntuación y las opciones de
+corrección, y se comparte como siempre.</p>
+
+<h2>Para qué sirve esto realmente</h2>
+
+<p>El cuello de botella de las fichas interactivas nunca ha sido la
+falta de material: el profesorado tiene carpetas llenas de PDF buenos.
+El cuello de botella es el rato de trabajo mecánico que separa ese PDF
+del material interactivo, y que hace que muchos no lleguen a dar el
+paso. Eso es exactamente lo que esto quita de en medio.</p>
+
+<p>Con la ventaja de que no cambia el resto: la ficha resultante es una ficha de OpenWorksheets como cualquier otra, sin cuentas, sin servidores, sin depender de ninguna plataforma.</p>
+
+<figure><img src="recursos/blog/imagenes/57a0208a8e20.webp" alt="La ficha terminada, tal como la ve el alumnado" width="1000" height="1412" loading="lazy" decoding="async"><figcaption>La misma ficha sin las marcas de trabajo: así la abre el
+alumnado. El documento original se conserva intacto; los campos se
+corrigen solos.</figcaption></figure>
+
+<p>El servidor es software libre y vive en la <a href="https://github.com/openworksheets/openworksheets.github.io/tree/main/mcp" target="_blank" rel="noopener">carpeta
+<code>mcp/</code> del repositorio</a>, con su documentación
+completa.</p>
+
+<p><strong>Nota</strong>: Este artículo tiene nivel 4 en el <a href="#blog/marco-para-la-integracion-de-la-ia-generativa-en-las-tareas-educativas-v-2-revisada">Marco
+para la integración de la IA generativa</a>.</p>

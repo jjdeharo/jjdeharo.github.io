@@ -1,0 +1,125 @@
+<p>Una de las cosas interesantes a la hora de hacer programas educativos mediante IA mediante la técnica del <a href="https://labia.tiddlyhost.com/#Vibe%20Coding" target="_blank" rel="noopener">vibe coding</a> es el poder llevar algún tipo de registro y guardar datos suministrados por los usuarios o recopilados por el propio programa en un medio que estamos acostumbrados a usar como las hojas de cálculo de Google. También nos puede interesar leer datos de una hoja de cálculo para hacer estadísticas, etc.</p>
+
+<p><em>Actualizado el 26 de noviembre de 2026: pasos y capturas de Gemini y Apps Script tal como son hoy, un apartado de privacidad y seguridad, y pódcast y preguntas frecuentes rehechos con Gemini Notebook.</em></p>
+
+<figure><audio controls preload="none" src="https://archive.org/download/bilateria/conectar-una-aplicacion-con-una-hoja-de-calculo-de-google-2026.mp3"></audio><figcaption>Pódcast del artículo realizado por Gemini Notebook</figcaption></figure>
+
+<p>Haremos un ejemplo pidiéndole a Gemini que nos ayude a configurar la hoja de cálculo y que después nos haga un programa, que en este caso será una pequeña encuesta. No es necesario en absoluto utilizar Gemini y podemos usar nuestra IA preferida.</p>
+
+<h2>Prompt inicial</h2>
+
+<p>Con este prompt le describimos a la IA la aplicación que queremos hacer y los datos que queremos que se guarden en nuestra hoja de cálculo. Es importante que la descripción de los datos que necesitamos guardar en la hoja de cálculo sea precisa o deberíamos repetir su configuración.</p>
+
+<p>Quiero hacer una aplicación HTML donde el usuario responda 3 preguntas: su nombre, sugerencias y una escala de valoración que responderá a la pregunta «¿Te ha sido útil esta información?», que va de 0 (nada) a 4 (mucho) y el resultado lo añada a una hoja de cálculo de Google mediante Apps Scripts. Guíame paso a paso para preparar la hoja de cálculo y luego haremos el programa en HTML.</p>
+
+<p>En este prompt podemos indicar con detalle cómo deberá ser nuestra aplicación. En nuestro caso, es solo un formulario de opinión.</p>
+
+<p>Ya sea leer o escribir en la hoja de cálculo, los pasos a seguir serán los mismos, solo cambiará el script que nos dará la IA y el propio programa en sí.</p>
+
+<h2>Preparación de la hoja de cálculo</h2>
+
+<p>El resultado ha sido este:</p>
+
+<figure><img src="recursos/blog/imagenes/18339fc78f27.webp" alt="Respuesta de Gemini con los primeros pasos: crear la hoja con los encabezados Fecha, Nombre, Valoración (0-4) y Sugerencias, y abrir el editor de Apps Script." width="610" height="590" loading="lazy" decoding="async"></figure>
+
+<p>Así es como ha quedado la hoja de cálculo:</p>
+
+<figure><img src="recursos/blog/imagenes/9a8fff86098d.webp" alt="Hoja de cálculo de Google con los encabezados Fecha, Nombre, Valoración (0-4) y Sugerencias en la primera fila." width="720" height="180" loading="lazy" decoding="async"></figure>
+
+<h2>Creación del script</h2>
+
+<p>Le pedimos que continúe y nos proporciona las siguientes instrucciones con el script (instrucciones) que deberemos copiar. Más abajo tenemos las capturas de pantalla con todos los pasos.</p>
+
+<figure><img src="recursos/blog/imagenes/92001b71ab3c.webp" alt="Código del script de Apps Script en la respuesta de Gemini, con la función doPost que añade una fila a la hoja." width="610" height="620" loading="lazy" decoding="async"></figure>
+
+<figure><img src="recursos/blog/imagenes/dbefa4cfe5cd.webp" alt="Respuesta de Gemini con los pasos para implementar el script como aplicación web, autorizar los permisos y copiar su URL." width="610" height="600" loading="lazy" decoding="async"></figure>
+
+<p>Una cosa muy importante es el nombre de la pestaña de la hoja. En nuestro caso, el script escribe en la primera pestaña, así que no hace falta tocarla. Pero si el código que nos da la IA busca la pestaña por su nombre y no coincide con el que tiene, la aplicación no funcionará. Por lo tanto, si no nos informa de este nombre, deberemos pedírselo, y poner el nombre exactamente tal como nos lo ha escrito, vigilando que no haya espacios en blanco extra.</p>
+
+<p>A continuación seguiremos todos los pasos que nos ha dicho:</p>
+
+<figure><img src="recursos/blog/imagenes/8823520edb9e.webp" alt="Menú Extensiones de la hoja de cálculo con la opción Apps Script marcada en rojo." width="720" height="250" loading="lazy" decoding="async"><figcaption>Desde la hoja, Extensiones &gt; Apps Script.</figcaption></figure>
+
+<p>Borramos lo que aparece al abrir, en su lugar pegamos el código que nos ha proporcionado, lo guardamos y le ponemos el nombre que nos ha sugerido:</p>
+
+<figure><img src="recursos/blog/imagenes/da12f31a6ea3.webp" alt="Editor de Apps Script del proyecto API Valoraciones con el código de la función doPost pegado." width="900" height="594" loading="lazy" decoding="async"></figure>
+
+<p>Seleccionamos: Nueva implementación</p>
+
+<figure><img src="recursos/blog/imagenes/ec7f31ff6325.webp" alt="Menú del botón Implementar con la opción Nueva implementación marcada en rojo." width="515" height="180" loading="lazy" decoding="async"></figure>
+
+<p>En la ventana que se abre, pulsamos el engranaje junto a «Seleccionar tipo» y elegimos «Aplicación web»:</p>
+
+<figure><img src="recursos/blog/imagenes/c843b9459f00.webp" alt="Ventana Nueva implementación con la lista de tipos abierta y la opción Aplicación web marcada." width="612" height="482" loading="lazy" decoding="async"></figure>
+
+<p>Rellenamos la ventana tal como nos ha indicado:</p>
+
+<figure><img src="recursos/blog/imagenes/8035a6a8204c.webp" alt="Configuración de la aplicación web: descripción Versión 1, ejecutar como yo y acceso de cualquier usuario, marcado en rojo." width="612" height="482" loading="lazy" decoding="async"></figure>
+
+<figure><img src="recursos/blog/imagenes/efe394f8b462.webp" alt="Ventana de la nueva implementación con el aviso de que la aplicación web requiere autorizar el acceso a los datos y el botón Autorizar acceso." width="612" height="482" loading="lazy" decoding="async"></figure>
+
+<p>Ahora aparecerán algunas ventanas de Google pidiéndonos permisos. Como el script es nuestro y Google no lo ha revisado, avisará de que no ha verificado la aplicación: pulsaremos «Configuración avanzada», después «Ir a…» con el nombre de nuestro proyecto y, por último, «Permitir». Al terminar aparecerá la URL de la aplicación web:</p>
+
+<figure><img src="recursos/blog/imagenes/67f3bc9acd06.webp" alt="Ventana de implementación actualizada correctamente con el ID de implementación y la URL de la aplicación web marcada en rojo." width="612" height="482" loading="lazy" decoding="async"></figure>
+
+<h2>Creación del programa final</h2>
+
+<p>Debemos copiar esa URL y se la daremos a la IA para que haga el programa:</p>
+
+<figure><img src="recursos/blog/imagenes/df1408cdbb66.webp" alt="" width="1000" height="494" loading="lazy" decoding="async"></figure>
+
+<p>Este programa lo podremos copiar y pegar donde queramos, para empezar aconsejamos Google Sites, pero para un segundo nivel es preferible un sistema dedicado a páginas web como Github (véase el artículo <a href="https://labia.tiddlyhost.com/#D%C3%B3nde%20publicar%20las%20aplicaciones" target="_blank" rel="noopener">Dónde publicar las aplicaciones</a>).</p>
+
+<h2>Privacidad y seguridad</h2>
+
+<p>Una hoja que recibe datos desde una página web pública necesita algunas precauciones:</p>
+
+<ul>
+<li><strong>Pedir solo los datos necesarios.</strong> Si no hace falta el nombre, mejor no pedirlo, o pedir un alias. Un dato que no se recoge no se puede filtrar.</li>
+
+<li><strong>No compartir la hoja de respuestas con enlace público.</strong> Las respuestas de otras personas quedarían a la vista de cualquiera.</li>
+
+<li><strong>Comprobar los datos que llegan.</strong> La URL de la aplicación web la puede usar cualquiera, no solo nuestro formulario. Conviene pedir a la IA que el script rechace lo que no tenga sentido: una valoración fuera de la escala, textos demasiado largos o con código.</li>
+
+<li><strong>Archivar la implementación cuando ya no se use.</strong> Desde «Implementar» &gt; «Gestionar implementaciones», el botón de archivar hace que la URL deje de funcionar.</li>
+</ul>
+
+<p>El formulario de ejemplo que acompañaba a este artículo lo muestra bien: además de opiniones, recibió valoraciones fuera de la escala y pruebas de ataque con código, y su hoja de respuestas estaba abierta a cualquiera. Por eso lo hemos retirado.</p>
+
+<h2>Preguntas frecuentes creadas por Gemini Notebook</h2>
+
+<h3>1. ¿Qué utilidad tiene conectar una aplicación educativa con una hoja de cálculo de Google?</h3>
+
+<p>La conexión de una aplicación educativa con una hoja de cálculo de Google permite registrar y almacenar datos suministrados por los usuarios o recopilados por el propio programa elaborado mediante la técnica de <em>vibe coding</em>. Esta integración resulta especialmente útil para guardar respuestas de usuarios, como en el caso de encuestas de opinión, así como para leer datos almacenados con el fin de realizar análisis o estadísticas en proyectos educativos.</p>
+
+<h3>2. ¿Qué información debe incluir el prompt inicial al solicitar ayuda a la Inteligencia Artificial?</h3>
+
+<p>En el prompt inicial se debe describir con detalle la aplicación que se desea crear (por ejemplo, un formulario HTML) y especificar de manera exacta los datos que se van a guardar en la hoja de cálculo de Google. Proporcionar una descripción precisa de estos datos desde el principio resulta fundamental para evitar la repetición de su configuración.</p>
+
+<h3>3. ¿Por qué es fundamental revisar el nombre de la pestaña de la hoja de cálculo al configurar Apps Script?</h3>
+
+<p>La revisión del nombre de la pestaña es un paso crucial porque, si el código proporcionado por la Inteligencia Artificial busca la pestaña por un nombre específico y este no coincide exactamente con el asignado en la hoja de cálculo, la aplicación web no funcionará. En caso de que la IA no informe sobre este nombre, se debe solicitar explícitamente y escribirlo de forma idéntica, verificando que no contenga espacios en blanco adicionales.</p>
+
+<h3>4. ¿Cómo se gestionan los permisos de seguridad al publicar el script como aplicación web?</h3>
+
+<p>Al seleccionar «Nueva implementación», pulsar en el icono de engranaje junto a «Seleccionar tipo» y elegir «Aplicación web», Google solicitará una serie de autorizaciones. Al tratarse de un script propio no revisado por Google, se mostrará un aviso de advertencia; para completarlo, se debe hacer clic en «Configuración avanzada», seleccionar «Ir a…» seguido del nombre del proyecto y pulsar en «Permitir» para autorizar el acceso y obtener la URL final de la aplicación web.</p>
+
+<h3>5. ¿Dónde se aconseja publicar la aplicación HTML generada?</h3>
+
+<p>Para publicar la aplicación HTML generada se contemplan dos opciones según el nivel del proyecto. En un nivel inicial o para comenzar, se aconseja utilizar Google Sites para alojar y mostrar la aplicación. En un segundo nivel de desarrollo, resulta preferible emplear un sistema especializado en páginas web como GitHub.</p>
+
+<h3>6. ¿Qué precauciones de privacidad y seguridad se deben tomar en la hoja de respuestas?</h3>
+
+<p>Para proteger una hoja de cálculo que recibe datos desde una página web pública, se deben seguir las siguientes recomendaciones:</p>
+
+<ul>
+<li><strong>Pedir únicamente los datos necesarios:</strong> Evitar solicitar el nombre real si no es imprescindible, optando en su lugar por el uso de alias. Un dato no recopilado no se puede filtrar.</li>
+
+<li><strong>No compartir la hoja de respuestas con un enlace público:</strong> Evitar compartir la hoja de manera pública para impedir que las respuestas queden a la vista de cualquier persona.</li>
+
+<li><strong>Comprobar los datos recibidos:</strong> Solicitar a la IA que el script valide y rechace la información que no tenga sentido, como valoraciones fuera de la escala establecida, textos demasiado largos o entradas que contengan código.</li>
+
+<li><strong>Archivar la implementación tras su uso:</strong> Cuando la aplicación deje de utilizarse, se debe archivar la implementación desde «Implementar» &gt; «Gestionar implementaciones» para que la URL pública deje de funcionar.</li>
+</ul>
+
+<p><strong>Nota</strong>: Este artículo tiene nivel 0 en el <a href="https://jjdeharo.github.io/miae/?nivel=0" target="_blank" rel="noopener">Marco para la integración de la IA generativa en las tareas educativas</a>, excepto el pódcast y las preguntas frecuentes, creados íntegramente por Gemini Notebook (nivel 5).</p>

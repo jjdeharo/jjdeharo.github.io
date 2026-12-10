@@ -1,0 +1,438 @@
+<p>LaTeX tiene la clase <code>exam</code>, probablemente poco conocida, que dispone de una enorme cantidad de utilidades para elaborar exámenes escritos. Una de las cosas interesantes que tiene es la posibilidad de hacer los exámenes con las soluciones, que pueden ser imprimidas o no.</p>
+
+<p>Además de esto, podemos controlar la puntuación de cada pregunta y subpregunta, dónde se imprime y cómo, elaborar una tabla final de calificaciones, poner preguntas con puntos extra, disponer de diferentes tipos de espacios para las respuestas (líneas contínuas, de puntos, cuadrícula para gráficas, etc), poner encabezados y pies diferentes en la primera página del resto o elaborar diferentes tipos de preguntas con sus posibles respuestas (tipo test), entre otras muchas cosas. Para ver la descripción completa, con numerosos ejemplos, consultar el documento <a href="http://www-math.mit.edu/~psh/exam/examdoc.pdf" target="_blank" rel="noopener">Using the exam document class</a>.</p>
+
+<p>Tabla de contenidos</p>
+
+<h2>Estructura</h2>
+
+<p>El preámbulo del documento deberá empezar con: <code>\documentclass{exam}</code>. Si deseamos llevar el control de los puntos añadiremos: <code>\documentclass[addpoints]{exam}</code>, también podremos añadir el tamaño de la letra y del papel como suele ser habitual: <code>\documentclass[12pt,a4paper,addpoints]{exam}</code> </p>
+
+<p>Las preguntas utilizan el entorno <code>questions</code> (en plural) y cada pregunta se identifica con <code>\question</code> (en singular). Un par de preguntas quedarían así:</p>
+
+<pre><code>\begin{questions}
+  \question Esta es la primera pregunta
+  \question Esta es la segunda pregunta
+\end{questions}</code></pre>
+
+<p>Añadiendo el resto del código que falta al documento:</p>
+
+<pre><code>\documentclass[12pt,a4paper,addpoints]{exam}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+\begin{document}
+
+\begin{questions}
+  \question Esta es la primera pregunta
+  \question Esta es la segunda pregunta
+\end{questions}
+
+\end{document}</code></pre>
+
+<p>Una vez compilado el resultado de este código no es demasiado espectacular:</p>
+
+<figure><img src="recursos/blog/imagenes/1f2643f95ce7.webp" alt="" width="367" height="107" loading="lazy" decoding="async"><figcaption>Resultado del código anterior</figcaption></figure>
+
+<h2>Subpreguntas</h2>
+
+<p>Es posible dividir una pregunta en subapartados, concretamente <code>\question</code> puede ser dividido en varios <code>\part</code> que a su vez pueden ser subdivididos en varios <code>\subpart</code> que a su vez pueden ser subdivididos en varios <code>\subsubpart</code>. El funcionamiento es idéntico al de <code>\question</code> (atención al uso del plural y singular de cada entorno):</p>
+
+<pre><code>\documentclass[12pt,a4paper,addpoints]{exam}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+\begin{document}
+
+\begin{questions}
+  \question Esta es la primera pregunta
+  \begin{parts}
+      \part Una subpregunta
+      \part Otra subpregunta
+  \end{parts}
+  \question Esta es la segunda pregunta
+  \begin{parts}
+      \part Una subpregunta
+      \begin{subparts}
+          \subpart Una subsubpregunta
+          \subpart Otra subsubpregunta
+      \end{subparts}
+  \end{parts}
+\end{questions}
+
+\end{document}</code></pre>
+
+<figure><img src="recursos/blog/imagenes/436330f9afbe.webp" alt="" width="392" height="285" loading="lazy" decoding="async"><figcaption>Resultado de añadir dos niveles extra en las preguntas: \part y \subpart</figcaption></figure>
+
+<p>El estilo de la numeración puede ser cambiado a gusto de cada uno, este es el que se obtienen por defecto. El siguiente código, colocado en el preámbulo, nos transforma la numeración anterior en 1.1, 1.2, 1.2.1, etc:</p>
+
+<pre><code>\renewcommand{\thepartno}{\arabic{partno}}
+\renewcommand{\partlabel}{\thequestion.\thepartno}
+
+\renewcommand{\thesubpart}{\arabic{subpart}}
+\renewcommand{\subpartlabel}{\thequestion.\thepartno.\thesubpart}
+
+\renewcommand{\thesubsubpart}{\arabic{subsubpart}}
+\renewcommand{\subsubpartlabel}{\thequestion.\thepartno.\thesubpart.\thesubsubpart}</code></pre>
+
+<figure><img src="recursos/blog/imagenes/2186e5095a85.webp" alt="" width="415" height="300" loading="lazy" decoding="async"><figcaption>Si hay más de un subnivel de preguntas quizás esta forma sea más clara.</figcaption></figure>
+
+<h2>Puntuación</h2>
+
+<p>Vamos a añadir alguna puntuación a las preguntas. Esto se consigue encerrando entre corchetes la numeración detrás de <code>\question</code>, <code>\part</code>, <code>\subpart</code> o <code>\subsubpart</code>. Esta numeración ha de ser entera o bien medios puntos que se representan mediante <code>\half</code>, no es por tanto posible poner 0.25 puntos, 0.1 o números decimales similares. Para evitar que aparezcan los puntos en inglés hay que traducirlos a través de <code>\pointpoints{punto}{puntos}</code> </p>
+
+<pre><code>\documentclass[12pt,a4paper,addpoints]{exam}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+\pointpoints{punto}{puntos}
+
+\begin{document}
+
+\begin{questions}
+  \question Esta es la primera pregunta
+  \begin{parts}
+      \part[2] Una subpregunta
+      \part[1] Otra subpregunta
+  \end{parts}
+  \question[3] Esta es la segunda pregunta
+
+\end{questions}
+
+\end{document}</code></pre>
+
+<figure><img src="recursos/blog/imagenes/6c90515e43fc.webp" alt="" width="480" height="190" loading="lazy" decoding="async"><figcaption>Si no se especifica nada los puntos aparecen al principio entre paréntesis, pero este comportamiento puede ser cambiado.</figcaption></figure>
+
+<p>Hay muchas opciones referentes a los puntos destacamos las siguientes:</p>
+
+<ul><li>Corchetes en lugar de paréntesis: <code>\bracketedpoints</code></li><li>En el margen izquierdo: <code>\pointsinmargin</code></li><li>En el margen derecho: <code>\pointsinrightmargin</code></li></ul>
+
+<p>En los dos últimos casos aparecerá nada más el número entre paréntesis (o corchetes si lo hemos cambiado) para que aparezca también el texto <em>punto</em> o <em>puntos</em> hay que añadir: <code>\marginpointname{ \points}</code>. Por ejemplo, aquí tenemos la puntuación en el margen izquierdo entre corchetes:</p>
+
+<pre><code>\documentclass[12pt,a4paper,addpoints]{exam}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+\pointpoints{punto}{puntos}
+
+\marginpointname{ \points} %Texto tras el número
+\pointsinmargin %Puntos en el margen izquierdo
+\bracketedpoints %Puntos entre corchetes
+
+\begin{document}
+
+\begin{questions}
+  \question Esta es la primera pregunta
+  \begin{parts}
+      \part[2] Una subpregunta
+      \part[1] Otra subpregunta
+  \end{parts}
+  \question[3] Esta es la segunda pregunta
+
+\end{questions}
+
+\end{document}</code></pre>
+
+<figure><img src="recursos/blog/imagenes/1e694e14de60.webp" alt="" width="480" height="190" loading="lazy" decoding="async"><figcaption>Puntuación en el margen</figcaption></figure>
+
+<p>Hay más opciones, como colocar la puntuación al final de las subpreguntas, poner un título a cada pregunta y poner la calificación a este título, etc., véase el apartado 4 de <a href="http://www-math.mit.edu/~psh/exam/examdoc.pdf" target="_blank" rel="noopener">Using the exam document class</a>.</p>
+
+<h2>Soluciones</h2>
+
+<p>Uno de los aspectos más interesantes de esta clase es la de que podemos poner las soluciones que aparecerán o no según deseemos en cada momento.</p>
+
+<p>Las soluciones utilizan el entorno <code>solution</code> y van justo después de cada pregunta. Para imprimir la solución se utiliza <code>\printanswers</code>. Además aparece el texto <em>Solution</em> (en inglés) para traducirlo usamos <code>\renewcommand{\solutiontitle}{\textbf{Solución: }}</code> y lógicamente podemos cambiarlo por otra expresión o dejar las llaves vacías para que no aparezca nada en absoluto. Veamos un ejemplo, donde además añadimos una pregunta de selección múltiple y otra con espacios en blanco.</p>
+
+<pre><code>\documentclass[12pt,a4paper,addpoints]{exam}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+\pointpoints{punto}{puntos}
+
+\renewcommand{\solutiontitle}{\textbf{Solución: }}
+
+%\printanswers
+
+\begin{document}
+
+\begin{questions}
+  \question Referente a las &lt;&lt;novelas cortas&gt;&gt; de Alarcón, responde las siguientes preguntas.
+  \begin{parts}
+      \part[1] ¿En qué siglo se escribió La Buenaventura?
+      \begin{checkboxes}
+          \choice XVII
+          \choice XVIII
+          \CorrectChoice XIX
+      \end{checkboxes}
+      \part[9] Escribe el primer párrafo de La Buenaventura
+      \begin{solution}[4cm]
+          No sé qué día de Agosto del año 1816 llegó a las puertas de
+          la Capitanía general de Granada cierto haraposo y grotesco
+          gitano, de sesenta años de edad, de oficio esquilador y de
+          apellido o sobrenombre Heredia, caballero en flaquísimo y
+          destartalado burro mohíno, cuyos arneses se reducían a una
+          soga atada al pescuezo; y, echado que hubo pie a tierra, dijo
+          con la mayor frescura &lt;&lt;que quería ver al Capitán general.&gt;&gt;
+      \end{solution}
+  \end{parts}
+  \question[2] Pedro Antonio de \fillin[Alarcón] nació en \fillin[1833] y murió en \fillin[1891].
+
+\end{questions}
+
+\end{document}</code></pre>
+
+<p><code>%\printanswers</code> está desactivado al tener el símbolo del porcentaje delante, por lo tanto, las preguntas se imprimen sin solución. El espacio dejado en la pregunta 1b es de 4cm y lo hemos indicado al iniciar el entorno <code>\begin{solution}[4cm]</code> de esa pregunta. Si se omiten los corchetes no se dejará ningún espacio.</p>
+
+<p>El resultado del código anterior es:</p>
+
+<figure><img src="recursos/blog/imagenes/69abf6335a04.webp" alt="" width="962" height="482" loading="lazy" decoding="async"></figure>
+
+<p>Si ahora eliminamos el % de <code>\printanswers</code> se imprimirá con las respuestas:</p>
+
+<figure><img src="recursos/blog/imagenes/ddce32f60aeb.webp" alt="" width="962" height="482" loading="lazy" decoding="async"></figure>
+
+<p>Si deseamos eliminar el recuadro de la solución, añadiremos al preámbulo: <code>\unframedsolutions</code>. </p>
+
+<p>La solución empieza donde empieza la pregunta por lo que se puede desaprovechar mucho espacio por el lado izquierdo. Es posible escribir desde el principio izquierdo, para ello hay que utilizar: <code>\fullwidth{\begin{solution}...\end{solution}}</code></p>
+
+<h2>Diferentes entornos &#8216;solution&#8217;</h2>
+
+<p>Existen diferentes entornos <code>solution</code> que producen diferencias precisamente cuando la solución no se imprime, ya que se generan diferentes patrones de líneas y espacios para que los alumnos respondan. Recordemos que estos espacios verticales se colocan entre corchetes detrás de <code>\begin{solution}[xcm]</code>. Recordemos también que podemos maximizar el espacio horizontal disponible para escribir con <code>\fullwidth{}</code>. </p>
+
+<h3>solution</h3>
+
+<p>Este es el que hemos usado en los ejemplos anteriores, genera un espacio en blanco cuando <code>\printanswers</code> está desactivado.</p>
+
+<pre><code>\documentclass[12pt,a4paper,addpoints]{exam}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+\pointpoints{punto}{puntos}
+
+\renewcommand{\solutiontitle}{\textbf{Solución: }}
+
+%\printanswers
+
+\begin{document}
+
+\begin{questions}
+  \question[1] Pregunta
+    \begin{solution}[4cm]
+        Solución...
+    \end{solution}
+    \question[1] Otra pregunta
+\end{questions}
+
+\end{document}</code></pre>
+
+<figure><img src="recursos/blog/imagenes/7abd7a46270b.webp" alt="" width="457" height="250" loading="lazy" decoding="async"><figcaption>Se ha creado un espacio en blanco de 4cm.</figcaption></figure>
+
+<h3>solutionorbox</h3>
+
+<p>Cuando no imprime la solución, imprime una caja vacía.</p>
+
+<pre><code>\begin{questions}
+  \question[1] Pregunta
+    \begin{solutionorbox}[4cm]
+        Solución...
+    \end{solutionorbox}
+    \question[1] Otra pregunta
+\end{questions}</code></pre>
+
+<figure><img src="recursos/blog/imagenes/eb50dc39c9b9.webp" alt="" width="675" height="250" loading="lazy" decoding="async"><figcaption>Caja de 4cm de altura.</figcaption></figure>
+
+<h3>solutionorlines</h3>
+
+<p>Cuando no imprime la solución, imprime líneas.</p>
+
+<pre><code>\begin{questions}
+  \question[1] Pregunta
+    \begin{solutionorlines}[4cm]
+        Solución...
+    \end{solutionorlines}
+    \question[1] Otra pregunta
+\end{questions}</code></pre>
+
+<figure><img src="recursos/blog/imagenes/cd24e3d9aca5.webp" alt="" width="675" height="250" loading="lazy" decoding="async"><figcaption>Líneas, la distancia entre líneas se puede controlar.</figcaption></figure>
+
+<h3>solutionordottedlines</h3>
+
+<p>Es como la anterior pero con líneas de puntos.</p>
+
+<pre><code>\begin{questions}
+  \question[1] Pregunta
+    \begin{solutionordottedlines}[4cm]
+        Solución...
+    \end{solutionordottedlines}
+    \question[1] Otra pregunta
+\end{questions}</code></pre>
+
+<figure><img src="recursos/blog/imagenes/39b03fd5e4ef.webp" alt="" width="675" height="250" loading="lazy" decoding="async"></figure>
+
+<h3>solutionorgrid</h3>
+
+<p>Crea una cuadrícula.</p>
+
+<pre><code>\begin{questions}
+  \question[1] Pregunta
+    \begin{solutionorgrid}[4cm]
+        Solución...
+    \end{solutionorgrid}
+    \question[1] Otra pregunta
+\end{questions}</code></pre>
+
+<figure><img src="recursos/blog/imagenes/bd4af834a3e1.webp" alt="" width="675" height="250" loading="lazy" decoding="async"></figure>
+
+<h3>solutionbox</h3>
+
+<p>Es como <code>solution</code> pero se reserva el mismo espacio vertical tanto si se imprime la solución como si no. Eso significa que el examen tendrá la misma longitud con soluciones y sin soluciones. El espacio reservado no va entre corchetes sino entre <strong>llaves</strong>.</p>
+
+<pre><code>\begin{questions}
+  \question[1] Pregunta
+    \begin{solutionbox}{4cm}
+        Solución...
+    \end{solutionbox}
+    \question[1] Otra pregunta
+\end{questions}</code></pre>
+
+<h2>Cómo poner todas las soluciones al final</h2>
+
+<p>En ocasiones querremos tener todas las soluciones juntas al final del examen. Para esto bastará con copiar las preguntas al final del documento, las encerramos entre <code>\begin{solution}...\end{solution}</code> y sustituimos las preguntas por sus soluciones borrando los enunciados. Si hemos puesto las puntuaciones de cada pregunta, habrá que eliminarlas. Aquí tenemos un ejemplo:</p>
+
+<pre><code>\documentclass[a4paper,addpoints]{exam}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{multicol}
+
+\everymath{\displaystyle} % Todas las fórmulas en modo extendido
+
+\printanswers % Comentar esta línea para ocultar las soluciones
+
+\renewcommand{\solutiontitle}{\textbf{Soluciones:}}
+
+\begin{document}
+
+\begin{questions}
+  \question Resuelve las siguientes ecuaciones de primer grado:
+
+      \begin{parts}
+          \begin{multicols}{2}
+              \part $2(x-3)=1-3(x+4)$.
+              \part $5x-4(1-2x)-7(x+1)=1$. 
+              \part $3(y-2)-2(y-3)=1-2y$.
+              \part $3(2x-5)+4(1-x)=3+3(x-5)$.
+          \end{multicols}
+      \end{parts}
+
+      \question Resuelve las siguientes ecuaciones de segundo grado
+
+      \begin{parts}
+          \begin{multicols}{2}
+              \part $x^2=144$.
+              \part $(x+2)(x-3)=0$.
+              \part $2x^2=32$.
+              \part $x^2+2=123$.
+          \end{multicols}
+      \end{parts}
+\end{questions}
+
+% Soluciones -------------------------
+\begin{solution}
+    \begin{questions}
+        \question
+        \begin{parts}
+            \begin{multicols}{2}
+                \part $x=-1$ 
+                \part $x=2$ 
+                \part  $x=\frac{1}{3}$ 
+                \part  $x=1$           
+            \end{multicols}
+        \end{parts}
+
+        \question
+        
+        \begin{parts}
+            \begin{multicols}{2}
+                \part $x=\pm 12$ 
+                \part $x=-2,\ x=+3 $ 
+                \part $x=\pm4 $ 
+                \part $x=\pm11$  
+            \end{multicols}
+        \end{parts}
+    \end{questions}
+\end{solution}
+
+\end{document} </code></pre>
+
+<figure><img src="recursos/blog/imagenes/64ce5a65f22f.webp" alt="" width="760" height="463" loading="lazy" decoding="async"><figcaption>Soluciones al final del examen</figcaption></figure>
+
+<h2>Cómo poner la solución en cualquier lado</h2>
+
+<p>Utilizando el entorno <code>solution</code>, la solución va siempre separada de la pregunta, en su propio espacio. Sin embargo podemos usar <code>\ifprintanswers</code> para escribirla en cualquier parte que queramos. El funcionamiento es el siguiente:</p>
+
+<pre><code>\ifprintanswers  lo que saldrá si se imprime solución \else lo que saldrá si no se imprime solución \fi</code></pre>
+
+<p>La segunda parte, <code>\else</code>, se puede omitir. Veamos un ejemplo donde se escriben las soluciones a continuación del enunciado. Se utiliza <code>multicols</code> para poner las preguntas en dos columnas.</p>
+
+<pre><code>\documentclass[a4paper,addpoints]{exam}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{multicol}
+
+\everymath{\displaystyle} % Todas las fórmulas en modo extenido
+
+%\printanswers % Descomentar esta línea para ver las soluciones
+
+\begin{document}
+
+\begin{questions}
+  \question Resuelve las siguientes ecuaciones con paréntesis
+  
+      \begin{parts}
+          \begin{multicols}{2}
+              \part $2(x-3)=1-3(x+4)$. \ifprintanswers $x=-1$ \fi
+              \part $5x-4(1-2x)-7(x+1)=1$. \ifprintanswers $x=2$ \fi
+              \part $3(y-2)-2(y-3)=1-2y$. \ifprintanswers $x=\frac 1 3 $ \fi
+              \part $3(2x-5)+4(1-x)=3+3(x-5)$. \ifprintanswers $x=1 $ \fi
+              \part $4(5x-11)-6(8+x)+x=x-1$. \ifprintanswers $x=\frac{13}2$ \fi
+              \part $8(5t-3)-1=0$. \ifprintanswers $x=\frac 5 8 $ \fi
+          \end{multicols}
+      \end{parts}
+
+\end{questions}
+
+\end{document}</code></pre>
+
+<p>El resultado sin soluciones es:</p>
+
+<figure><img src="recursos/blog/imagenes/375fd9b413d8.webp" alt="" width="798" height="173" loading="lazy" decoding="async"><figcaption>Resultado del código anterior, sin soluciones</figcaption></figure>
+
+<p>Si descomentamos <code>\printanswers</code>, eliminando el % que tiene delante, obtendremos las soluciones:</p>
+
+<figure><img src="recursos/blog/imagenes/6fbc42b59fa4.webp" alt="" width="865" height="212" loading="lazy" decoding="async"><figcaption>Las soluciones aparecen tras cada pregunta, intercaladas entre ellas.</figcaption></figure>
+
+<p>(gracias a Rafa S del grupo @MaTex de Telegram por las ideas de poner las respuestas al final del examen y de mezclarlas con las preguntas)</p>
+
+<h2>Para terminar</h2>
+
+<p>No hemos hablado de las tablas de calificaciones, puntos extra (<em>bonus</em>), tipos de preguntas o encabezados y pies, entre otras cosas. Si crees que esta clase puede serte útil no dejes de consultar <a href="http://www-math.mit.edu/~psh/exam/examdoc.pdf" target="_blank" rel="noopener">Using the exam document class</a> donde encontrarás una descripción de todas las posibilidades que tiene.</p>
+
+<h2>Quizás te interese también&#8230;</h2>
+
+<p>Este artículo forma parte de la serie: <a href="https://educacion.bilateria.org/la-clase-exam-de-latex" target="_blank" rel="noopener">La clase exam de <span class="formula"><svg aria-label="\LaTeX" style="vertical-align: -0.488ex;" xmlns="http://www.w3.org/2000/svg" width="6.293ex" height="2.108ex" role="img" focusable="false" viewBox="0 -716.3 2781.3 931.8"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D43F" d="M228 637Q194 637 192 641Q191 643 191 649Q191 673 202 682Q204 683 217 683Q271 680 344 680Q485 680 506 683H518Q524 677 524 674T522 656Q517 641 513 637H475Q406 636 394 628Q387 624 380 600T313 336Q297 271 279 198T252 88L243 52Q243 48 252 48T311 46H328Q360 46 379 47T428 54T478 72T522 106T564 161Q580 191 594 228T611 270Q616 273 628 273H641Q647 264 647 262T627 203T583 83T557 9Q555 4 553 3T537 0T494 -1Q483 -1 418 -1T294 0H116Q32 0 32 10Q32 17 34 24Q39 43 44 45Q48 46 59 46H65Q92 46 125 49Q139 52 144 61Q147 65 216 339T285 628Q285 635 228 637Z"></path></g><g data-mml-node="mspace" transform="translate(681,0)"></g><g data-mml-node="mpadded" transform="translate(356,0)"><g transform="translate(0,210)"><g data-mml-node="TeXAtom" data-mjx-texclass="ORD"><g data-mml-node="mstyle" transform="scale(0.707)"><g data-mml-node="TeXAtom" data-mjx-texclass="ORD"><g data-mml-node="mi"><path data-c="1D434" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"></path></g></g></g></g></g></g><g data-mml-node="mspace" transform="translate(886.3,0)"></g><g data-mml-node="mi" transform="translate(716.3,0)"><path data-c="1D447" d="M40 437Q21 437 21 445Q21 450 37 501T71 602L88 651Q93 669 101 677H569H659Q691 677 697 676T704 667Q704 661 687 553T668 444Q668 437 649 437Q640 437 637 437T631 442L629 445Q629 451 635 490T641 551Q641 586 628 604T573 629Q568 630 515 631Q469 631 457 630T439 622Q438 621 368 343T298 60Q298 48 386 46Q418 46 427 45T436 36Q436 31 433 22Q429 4 424 1L422 0Q419 0 415 0Q410 0 363 1T228 2Q99 2 64 0H49Q43 6 43 9T45 27Q49 40 55 46H83H94Q174 46 189 55Q190 56 191 56Q196 59 201 76T241 233Q258 301 269 344Q339 619 339 625Q339 630 310 630H279Q212 630 191 624Q146 614 121 583T67 467Q60 445 57 441T43 437H40Z"></path></g><g data-mml-node="mspace" transform="translate(1420.3,0)"></g><g data-mml-node="mpadded" transform="translate(1280.3,0)"><g transform="translate(0,-215.5)"><g data-mml-node="TeXAtom" data-mjx-texclass="ORD"><g data-mml-node="mi"><path data-c="1D438" d="M492 213Q472 213 472 226Q472 230 477 250T482 285Q482 316 461 323T364 330H312Q311 328 277 192T243 52Q243 48 254 48T334 46Q428 46 458 48T518 61Q567 77 599 117T670 248Q680 270 683 272Q690 274 698 274Q718 274 718 261Q613 7 608 2Q605 0 322 0H133Q31 0 31 11Q31 13 34 25Q38 41 42 43T65 46Q92 46 125 49Q139 52 144 61Q146 66 215 342T285 622Q285 629 281 629Q273 632 228 634H197Q191 640 191 642T193 659Q197 676 203 680H757Q764 676 764 669Q764 664 751 557T737 447Q735 440 717 440H705Q698 445 698 453L701 476Q704 500 704 528Q704 558 697 578T678 609T643 625T596 632T532 634H485Q397 633 392 631Q388 629 386 622Q385 619 355 499T324 377Q347 376 372 376H398Q464 376 489 391T534 472Q538 488 540 490T557 493Q562 493 565 493T570 492T572 491T574 487T577 483L544 351Q511 218 508 216Q505 213 492 213Z"></path></g></g></g></g><g data-mml-node="mspace" transform="translate(2044.3,0)"></g><g data-mml-node="mi" transform="translate(1929.3,0)"><path data-c="1D44B" d="M42 0H40Q26 0 26 11Q26 15 29 27Q33 41 36 43T55 46Q141 49 190 98Q200 108 306 224T411 342Q302 620 297 625Q288 636 234 637H206Q200 643 200 645T202 664Q206 677 212 683H226Q260 681 347 681Q380 681 408 681T453 682T473 682Q490 682 490 671Q490 670 488 658Q484 643 481 640T465 637Q434 634 411 620L488 426L541 485Q646 598 646 610Q646 628 622 635Q617 635 609 637Q594 637 594 648Q594 650 596 664Q600 677 606 683H618Q619 683 643 683T697 681T738 680Q828 680 837 683H845Q852 676 852 672Q850 647 840 637H824Q790 636 763 628T722 611T698 593L687 584Q687 585 592 480L505 384Q505 383 536 304T601 142T638 56Q648 47 699 46Q734 46 734 37Q734 35 732 23Q728 7 725 4T711 1Q708 1 678 1T589 2Q528 2 496 2T461 1Q444 1 444 10Q444 11 446 25Q448 35 450 39T455 44T464 46T480 47T506 54Q523 62 523 64Q522 64 476 181L429 299Q241 95 236 84Q232 76 232 72Q232 53 261 47Q262 47 267 47T273 46Q276 46 277 46T280 45T283 42T284 35Q284 26 282 19Q279 6 276 4T261 1Q258 1 243 1T201 2T142 2Q64 2 42 0Z"></path></g></g></g></svg></span></a></p>

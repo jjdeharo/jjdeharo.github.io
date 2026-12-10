@@ -1,0 +1,67 @@
+<p>Se ha evaluado la eficacia de diferentes formatos de archivo (PDF, DOCX, MD, TXT y un grupo de control) en la capacidad de ChatGPT para generar respuestas correctas y se ha llegado a la conclusión de que el formato Markdown es el que ofrece mejores resultados y por extensión cualquier archivo de texto puro.</p>
+
+<h2>Método</h2>
+
+<p>Se utilizó el script <a href="https://eduprompts.tiddlyhost.com/#Convertir%20PDF%20a%20DOCX%20y%20MD%3A%20pdf2md" target="_blank" rel="noopener">pdf2md</a> para convertir el archivo PDF de 110 páginas de extensión: <a href="https://educacio.gencat.cat/ca/departament/publicacions/colleccions/inclusio/mesures-suports-universals-centre-educatiu/index.html" target="_blank" rel="noopener">Mesures i suports universals en el centre educatiu</a> a los formatos DOCX y Markdown. Al archivo Markdown (con extensión MD) se le cambió la extensión a TXT, por lo que fue utilizado dos veces con el mismo contenido. Esto se hizo porque se sospechaba que el cambio de extensión provocaba un cambio en la forma de ser consultado por ChatGPT. El control ha consistido en la ausencia de cualquier tipo de documento.</p>
+
+<p>Con estos archivos se creó un GPT para cada uno de ellos con el siguiente prompt: «Responde las preguntas consultando el documento que tienes».</p>
+
+<p>Se les hizo las mismas preguntas a todos ellos y se utilizó el botón «Volver a generar» para obtener un total de 3 respuestas a la misma pregunta. Cada pregunta se ha hecho en una conversación nueva y requieren la lectura del documento para poder ser respondidas.</p>
+
+<p>Para verificar si las respuestas correctas difieren entre los distintos formatos, se realizó una prueba de <a href="https://es.wikipedia.org/wiki/Prueba_de_Kruskal-Wallis" target="_blank" rel="noopener">Kruskal-Wallis</a>. Para identificar qué formatos presentaban diferencias significativas, se aplicó la prueba<a href="https://es.wikipedia.org/wiki/Prueba_U_de_Mann-Whitney" target="_blank" rel="noopener"> U de Mann-Whitney</a>.</p>
+
+<h2>Resultados</h2>
+
+<p>A continuación, se presentan los datos de puntuaciones para cada pregunta y formato, que se utilizaron en los análisis estadísticos:</p>
+
+<figure><table><thead><tr><th>Pregunta</th><th>PDF</th><th>DOCX</th><th>MD</th><th>TXT<br>(=MD)</th><th>Control</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>1</td><td>3</td><td>3</td><td>0</td></tr><tr><td>2</td><td>0</td><td>0</td><td>3</td><td>0</td><td>0</td></tr><tr><td>3</td><td>0</td><td>0</td><td>3</td><td>2</td><td>0</td></tr><tr><td>4</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0</td></tr><tr><td>5</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>6</td><td>0</td><td>0</td><td>3</td><td>3</td><td>0</td></tr><tr><td>Aciertos</td><td>5.6%</td><td>5.6%</td><td>66.7%</td><td>61.1%</td><td>0%</td></tr></tbody></table><figcaption>Aciertos a cada pregunta de un total de 3 posibilidades. Puntuación máxima: 3, puntuación mínima: 0.</figcaption></figure>
+
+<figure><img src="recursos/blog/imagenes/51364b943a7b.webp" alt="" width="150" height="150" loading="lazy" decoding="async"><figcaption>Tabla original con las preguntas y sus respuestas</figcaption></figure>
+
+<h2>Análisis estadístico</h2>
+
+<p>Las medias de aciertos y desviaciones estándar calculadas para cada formato fueron las siguientes:</p>
+
+<figure><table><thead><tr><th>Formato</th><th>Media</th><th>Desviación estándar</th></tr></thead><tbody><tr><td>PDF</td><td>0.17</td><td>0.41</td></tr><tr><td>DOCX</td><td>0.17</td><td>0.41</td></tr><tr><td>MD</td><td><strong>2.00</strong></td><td>1.55</td></tr><tr><td>TXT</td><td>1.83</td><td>1.17</td></tr><tr><td>Control</td><td>0.00</td><td>0.00</td></tr></tbody></table><figcaption>Medias de aciertos y sus desviaciones estándar. El formato MD es el que obtiene una media de aciertos más alta.</figcaption></figure>
+
+<h4>Pruebas para comprobar las diferencias entre los formatos</h4>
+
+<p>Para comprobar la igualdad de varianzas (necesaria para el test de Kruskal-Wallis) se ha usado el test de Levene que indica que no hay diferencias entre ellas (W = 1.84, p-valor = 0.152).</p>
+
+<p><strong>Test de Kruskal-Wallis</strong>: Este test no paramétrico se utilizó para comparar las medianas entre los diferentes grupos (formatos de archivo).</p>
+
+<ul>
+<li><strong>Valor estadístico</strong> H = 14.66</li>
+
+<li><strong>p-valor</strong>: 0.0055 </li>
+</ul>
+
+<p>Este resultado indica que <strong>hay</strong> <strong>diferencias significativas entre los formatos de archivo</strong>.</p>
+
+<p><strong>Comparaciones <em>post hoc</em> con la prueba U de Mann-Whitney</strong>: Para identificar qué grupos diferían entre sí, se realizaron comparaciones por pares.</p>
+
+<figure><table><thead><tr><th>Comparación</th><th>p-valor</th><th>Resultado</th></tr></thead><tbody><tr><td>MD vs PDF</td><td>0.0276</td><td><strong>Significativo</strong></td></tr><tr><td>MD vs DOCX</td><td>0.0276</td><td><strong>Significativo</strong></td></tr><tr><td>MD vs TXT</td><td>0.6660</td><td>No significativo</td></tr><tr><td>MD vs Control</td><td>0.0123</td><td><strong>Significativo</strong></td></tr><tr><td>TXT vs PDF</td><td>0.0101</td><td><strong>Significativo</strong></td></tr><tr><td>TXT vs DOCX</td><td>0.0101</td><td><strong>Significativo</strong></td></tr><tr><td>TXT vs Control</td><td>0.0047</td><td><strong>Significativo</strong></td></tr><tr><td>PDF vs DOCX</td><td>1.0000</td><td>No significativo</td></tr><tr><td>PDF vs Control</td><td>0.2023</td><td>No significativo</td></tr><tr><td>DOCX vs Control</td><td>0.2023</td><td>No significativo</td></tr></tbody></table></figure>
+
+<h3>Interpretación:</h3>
+
+<ul>
+<li>Los formatos <strong>MD</strong> y <strong>TXT</strong> son significativamente superiores a <strong>PDF</strong>, <strong>DOCX</strong>, y <strong>Control</strong>.</li>
+
+<li><strong>MD</strong> y <strong>TXT</strong> no muestran diferencias significativas entre ellos.</li>
+
+<li>Los formatos <strong>PDF</strong> y <strong>DOCX</strong> no son diferentes del grupo <strong>control</strong>.</li>
+</ul>
+
+<h3>Conclusiones</h3>
+
+<p>El análisis revela que los formatos <strong>MD</strong> y <strong>TXT</strong> son significativamente más efectivos que los formatos <strong>PDF</strong>, <strong>DOCX</strong>, y el grupo de <strong>Control</strong> para la generación de respuestas correctas por ChatGPT. </p>
+
+<p>No se encontraron diferencias significativas entre <strong>MD</strong> y <strong>TXT</strong>, lo que sugiere que ambos son igualmente efectivos, por lo que cambiar la extensión MD por TXT no aporta ninguna mejora en las respuestas, más bien las empeora ligeramente.</p>
+
+<p><strong>Así pues, la recomendación es utilizar el formato Markdown (MD), ya que es el que tiene una mayor media de aciertos</strong>, al menos en los documentos de cierta extensión. </p>
+
+<p>Aunque no hemos puesto a prueba los documentos de texto sin formato Markdown, teniendo en cuenta que este último formato es texto puro con algunos caracteres para representar el formato,<strong> el formato en texto puro sería la segunda opción lógica para utilizar con la IA</strong>.</p>
+
+<p>Es posible que para documentos de pocas páginas todos los formatos sean igualmente apropiados, comprobar esto requeriría un estudio adicional.</p>
+
+<p><strong>Advertencia</strong>: Este artículo tiene nivel 3 en el <a href="#blog/marco-para-la-integracion-etica-de-la-ia-generativa-en-las-tareas-educativas">marco para la integración de la IA generativa</a>.</p>

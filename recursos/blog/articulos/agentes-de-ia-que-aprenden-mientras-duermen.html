@@ -1,0 +1,235 @@
+<p><strong>Este sistema tiene ahora su propia web, <a href="https://jjdeharo.github.io/memoria-expandida/" target="_blank" rel="noopener">Memoria expandida</a></strong>, con el programa ya preparado y las instrucciones actualizadas. Para montarlo, o para <a href="https://jjdeharo.github.io/memoria-expandida/montaje.html#ya-existe" target="_blank" rel="noopener">actualizar una memoria que ya existe</a>, conviene utilizar los prompts de la web.</p>
+
+<p>Los agentes de inteligencia artificial que trabajan en el ordenador,
+como Claude Code, Codex o Antigravity, empiezan cada sesión sin recordar
+nada de la anterior. Lo que se les explicó ayer sobre un proyecto, una
+corrección o la forma de trabajar de la persona que los usa se pierde al
+cerrar la conversación, y hay que repetirlo. Una forma de evitarlo es
+organizar lo que necesitan saber en varias capas, de modo que cada
+sesión empiece sabiendo lo importante. Este artículo describe un sistema
+de este tipo, de dónde salen sus ideas y qué hace falta para
+montarlo.</p>
+
+<p><em>Actualizado el 7 de diciembre de 2026: el perfil se divide en núcleo, anexos y una bandeja de entrada; una pasada semanal del repaso lo ordena y lo mantiene por debajo de un tamaño máximo, y los cambios que propone ya no esperan la aprobación de la persona: el agente los comprueba, los aplica y se los cuenta después. Además, el prompt para montarlo es ahora el de la web Memoria expandida.</em></p>
+
+<figure><audio controls preload="none" src="https://archive.org/download/bilateria/agentes-de-ia-con-mente-colectiva-que-aprenden-mientras-duermen-v5.mp3"></audio><figcaption>Pódcast del artículo realizado por Gemini Notebook</figcaption></figure>
+
+<h2>El olvido entre sesiones</h2>
+
+<p>Un agente trabaja con lo que cabe en su contexto, que es el texto que
+el modelo tiene delante en cada momento: las instrucciones, la
+conversación y los archivos que ha leído. Al terminar la sesión, ese
+contexto desaparece. Las herramientas ofrecen algunos remedios, como un
+archivo de instrucciones que se lee al empezar o una memoria donde el
+agente apunta lo que aprende, pero cada remedio por separado tiene un
+problema. Si se carga todo al empezar, el contexto se llena de
+información que casi nunca hace falta. Si se apunta sin orden, las notas
+se contradicen, se duplican y se quedan viejas.</p>
+
+<p>El 6 de noviembre de 2026, Anthropic publicó un artículo de Lance
+Martin, <a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener">«The
+components of agent memory»</a>, que ordena el problema en cuatro capas.
+Además, propone un proceso de consolidación al que llama
+<em>dreaming</em> (soñar). El sistema que se describe aquí sigue esa
+misma estructura, adaptada a un ordenador personal y sin servicios de
+pago aparte de la suscripción al agente.</p>
+
+<h2>Las cuatro capas de la
+memoria</h2>
+
+<p>Cada capa guarda un tipo de información y se lee en un momento
+distinto. Las de arriba son pequeñas y se leen siempre; las de abajo son
+grandes y se consultan solo cuando hace falta.</p>
+
+<figure><img src="recursos/blog/imagenes/f29bdf41409f.webp" alt="Las cuatro capas de la memoria de los agentes y el repaso diario" width="1000" height="650" loading="lazy" decoding="async"><figcaption>Las cuatro capas de la memoria y el repaso diario que las
+mantiene.</figcaption></figure>
+
+<h3>Lo que se lee siempre</h3>
+
+<p>La primera capa es un perfil con la forma de trabajar y de decidir de
+la persona: qué le importa, cómo quiere que se le presenten las
+propuestas y qué errores no quiere que se repitan. Junto al perfil van
+unas instrucciones generales, por ejemplo dónde se guardan los informes
+o qué hacer antes de publicar algo. Todos los agentes lo leen al empezar
+cada sesión, y por eso tiene que ser breve. Cada criterio se anota una sola vez, con un único ejemplo, y solo entra lo general, lo que serviría igual en cualquier otro trabajo. El agente puede sacar un primer perfil de las conversaciones que ya tenga guardadas; solo un agente recién instalado empieza con el perfil vacío, y entonces se llena con el uso.</p>
+
+<p>Con el uso, el perfil crece, y todo lo que se lee siempre ocupa espacio en cada sesión. Por eso se organiza en un núcleo, unos anexos y una bandeja de entrada:</p>
+
+<ul>
+<li><strong>El núcleo</strong> recoge lo que vale en cualquier tarea y se lee siempre.</li>
+<li><strong>Los anexos</strong> recogen lo que solo sirve en un tipo de trabajo, como diseñar una página, programar o escribir para otras personas. El núcleo dice al principio cuándo se lee cada uno, y el agente lo abre solo cuando la tarea lo pide.</li>
+<li><strong>La bandeja de entrada</strong> es el único sitio del perfil donde escriben los agentes. Cuando la persona corrige algo o aprueba una propuesta, el agente añade una línea con la fecha, el criterio y una cita breve, y se lo dice en una frase. La bandeja se lee con el núcleo, así que lo apuntado vale desde ese momento.</li>
+</ul>
+
+<p>El núcleo y los anexos solo los cambia el repaso, como se explica más adelante.</p>
+
+<h3>Las notas del agente</h3>
+
+<p>La segunda capa es la memoria del agente: notas cortas, una por tema,
+con un índice que el agente lee al empezar y que le dice qué hay en cada
+nota. Claude Code la trae activada y <a href="https://code.claude.com/docs/en/memory#auto-memory" target="_blank" rel="noopener">carga al
+empezar las primeras 200 líneas del índice</a>; el resto de notas las
+abre cuando las necesita. Aquí va lo privado y lo del propio equipo: qué
+servidores hay, dónde están las credenciales (nunca las contraseñas),
+qué trucos tiene cada herramienta y qué tareas quedaron pendientes.</p>
+
+<p>Las tareas pendientes con fecha se recuerdan con un pequeño programa
+que se ejecuta al abrir cada sesión y que en Claude Code se llama
+<em>hook</em> (gancho). Si la tarea es de la persona, el aviso aparece
+una vez al día como mucho. Si es trabajo del agente, se le pasa a él,
+que la hace y solo cuenta el resultado.</p>
+
+<h3>La wiki de los proyectos</h3>
+
+<p>La tercera capa está formada por documentos dentro de cada proyecto,
+en la misma carpeta que su código o su contenido:</p>
+
+<ul>
+<li><strong>El archivo AGENTS.md</strong> recoge lo que hay que saber
+para trabajar en ese proyecto: cómo se prueba, dónde se publica, qué no
+se puede olvidar. Es un <a href="https://agents.md/" target="_blank" rel="noopener">formato abierto</a>
+que mantiene la Agentic AI Foundation, de la Linux Foundation, y que
+leen <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noopener">Codex</a>,
+<a href="https://code.claude.com/docs/en/memory#agents-md" target="_blank" rel="noopener">Claude
+Code</a> y otros agentes al entrar en la carpeta.</li>
+<li><strong>Los ADR</strong>, siglas en inglés de <em>Architecture
+Decision Record</em> (registro de decisiones de arquitectura), guardan
+el porqué de cada decisión importante y las alternativas que se
+descartaron. El formato lo propuso Michael Nygard en 2011 en <a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions" target="_blank" rel="noopener">«Documenting
+Architecture Decisions»</a>, y la guía <a href="https://vibe-coding-educativo.github.io/vibe-responsable/es/capitulo-7.html" target="_blank" rel="noopener">Vibe
+coding responsable</a> explica cómo usarlos al programar con IA.</li>
+</ul>
+
+<p>Estos documentos se actualizan en el mismo cambio que la decisión que
+recogen, y por eso no se quedan viejos con tanta facilidad como una
+copia guardada en otro sitio. Por encima de todos ellos hay un mapa de
+proyectos, con una ficha por proyecto que recoge su estado, sus temas y
+los enlaces a su AGENTS.md y a sus ADR. El mapa tiene un buscador que
+mira a la vez en las fichas y en todos esos documentos. Es la misma idea
+que Andrej Karpathy describe en <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener">«LLM
+Wiki»</a>: un conjunto de archivos Markdown enlazados que la propia IA
+mantiene al día.</p>
+
+<h3>Las conversaciones</h3>
+
+<p>La cuarta capa son las conversaciones completas, que los agentes
+guardan en el disco. Son el material en bruto: no se leen en cada
+sesión, pero cualquier agente puede consultarlas cuando hace falta
+recuperar lo que se dijo o se decidió en una sesión concreta, y son la
+fuente del repaso diario. Como cada agente las guarda a su manera, en formatos distintos y llenas de resultados de las herramientas, conviene un pequeño buscador común: reúne las conversaciones de todos los agentes y, ante una pregunta, devuelve solo los fragmentos del diálogo que tratan de ella, con su fecha y su proyecto. Lo programa el propio agente, y las instrucciones generales de todos indican cómo usarlo. Conviene
+comprobar cuánto tiempo las guarda cada agente: Claude Code, por
+ejemplo, <a href="https://code.claude.com/docs/en/settings-reference#cleanupperioddays" target="_blank" rel="noopener">las
+borra a los 30 días</a> si no se amplía ese plazo en sus ajustes.</p>
+
+<h2>Una mente colectiva</h2>
+
+<p>Cada sesión es, en la práctica, un agente nuevo: empieza sin recordar nada y desaparece al cerrarla. Con este sistema, al empezar recibe lo que han aprendido todas las sesiones anteriores, de ese mismo agente o de otro, como Claude Code, Codex o Antigravity. Lee el mismo perfil, la misma wiki y puede buscar en todas las conversaciones. Ese conocimiento cambia su forma de trabajar desde el primer momento, y lo que aprende durante la sesión vuelve al conjunto con sus notas y con el repaso diario. El resultado se parece al <a href="https://es.wikipedia.org/wiki/Borg_(Star_Trek)" target="_blank" rel="noopener">colectivo Borg</a> de <em>Star Trek</em>: muchos individuos que comparten una misma memoria. Pero cada sesión conserva su individualidad: razona por su cuenta, puede equivocarse y lo que aporta se revisa antes de entrar en el perfil.</p>
+
+<h2>Dónde va cada cosa</h2>
+
+<p>Con varias capas, la duda frecuente es dónde apuntar algo nuevo. La
+regla es sencilla: lo general sobre la persona va al perfil, a través de su bandeja; lo de un
+proyecto, a su AGENTS.md o a un ADR; lo privado y lo del equipo, a la
+memoria del agente. Hay que tener en cuenta que muchos proyectos son
+públicos, así que en su AGENTS.md no puede aparecer nada personal, como
+direcciones de la red de casa, nombres o cuestiones económicas.</p>
+
+<p>La información también cambia de capa con el tiempo. Una nota que
+empezó en la memoria mientras se probaba algo pasa al AGENTS.md del
+proyecto cuando ya no cambia, y desde ahí la ven todos los agentes, no
+solo el que la apuntó. Esta regla está escrita en las instrucciones
+generales de todos los agentes, para que cualquiera de ellos la
+aplique.</p>
+
+<h2>El repaso diario</h2>
+
+<p>Durante el día los agentes apuntan con prisa, en medio del trabajo, y
+algunas notas salen mal o se quedan viejas. El artículo de Anthropic
+propone un proceso de consolidación, inspirado en lo que hace el cerebro
+durante el sueño, que repasa las conversaciones y las notas para
+corregir errores y reorganizar lo aprendido. En sus pruebas, una wiki
+construida así hizo que el agente pasara de responder bien el 13 % de
+las preguntas sobre un conjunto de documentos al 48 %.</p>
+
+<p>El ejemplo de Anthropic hace el repaso cada noche. En un ordenador
+personal, que de noche suele estar apagado, se hace una vez al día en
+cuanto se enciende: el día del repaso empieza de madrugada, a una hora
+en que el equipo nunca está en marcha, y un programa comprueba cada
+pocos minutos si ya se ha hecho. Si no, lanza un agente que lee lo que
+ha escrito la persona en todas las conversaciones desde el repaso
+anterior y lo compara con el perfil, las notas y la wiki. Si ese día no
+ha habido conversaciones, no lanza nada. Busca criterios que nadie
+apuntó, notas que ya no son ciertas, duplicados e información que
+debería bajar de capa. El agente del repaso solo puede leer y escribir
+un archivo, así que no cambia nada: deja una propuesta por escrito, con
+el texto actual y el propuesto en cada punto. Las instrucciones que recibe el agente del repaso están en el archivo <a href="https://educacion.bilateria.org/wp-content/uploads/2026/11/repaso-diario-memoria.txt" target="_blank" rel="noopener">repaso-diario-memoria.txt</a>. No hace falta tocarlas: el agente que monta el sistema las adapta al ordenador.</p>
+
+<p>En la siguiente sesión, el agente revisa esa propuesta y comprueba
+cada punto antes de aplicarlo, porque el repaso también se equivoca: en
+el primero, que abarcó una semana entera, uno de sus once hallazgos era
+falso. Lo que resulta cierto lo aplica directamente, también en el perfil, y después se lo cuenta a la persona en pocas líneas.</p>
+
+<p>Una vez por semana, el repaso hace además una pasada por el perfil entero. Primero coloca cada entrada de la bandeja en su sitio: si el criterio ya estaba, no se añade; si contradice otro, lo corrige; si es nuevo, va al núcleo o al anexo que toque. Después busca criterios repetidos, contradicciones y puntos mal situados. Por último, mira lo que mide cada documento, que tiene un tope y un objetivo más bajo. Cuando un documento pasa del tope, el repaso propone recortarlo hasta el objetivo, para dejar margen y no tener que recortar cada día. Lo que se quita va a un archivo aparte, que no se lee en cada sesión, con la fecha y el motivo, y así se puede recuperar. La pasada la hace el agente del repaso, que no escribió esas anotaciones y las lee con ojos nuevos. Si la bandeja pasa de 800 palabras antes de que toque, el repaso coloca sus entradas ese mismo día, sin esperar a la pasada.</p>
+
+<p>La persona no tiene que aprobar nada por adelantado. El agente comprueba cada cambio, lo aplica y se lo cuenta después. El texto de antes queda guardado, así que se puede deshacer lo que no convenza. Hay dos excepciones: las citas de la persona no se retocan, y antes de retirar un criterio porque parece que ya no lo sigue, se le pregunta. Al principio, cuando fundir y retirar esperaban su visto bueno, el perfil solo crecía, porque recortar dependía de que tuviera tiempo para aprobarlo.</p>
+
+<p>Anthropic ofrece este proceso como servicio en su plataforma para
+desarrolladores, con <a href="https://platform.claude.com/cookbook/managed-agents-cma-dreaming-with-a-dynamic-workflow" target="_blank" rel="noopener">un
+ejemplo publicado</a> que se paga por uso. Con un agente instalado en el
+ordenador, en cambio, el repaso corre con la misma suscripción que el
+resto del trabajo.</p>
+
+<h2>La copia de seguridad</h2>
+
+<p>Todo esto vive en archivos del ordenador: el perfil, las notas, las
+conversaciones, los ajustes de los agentes y la lista de tareas
+programadas. Por eso conviene incluirlo en la copia de seguridad,
+cifrada, porque las conversaciones contienen de todo. Conviene también
+tener por escrito cómo recuperarlo en otro ordenador, con los pasos en
+orden, para que un cambio de equipo no obligue a empezar de cero.</p>
+
+<h2>Límites y precauciones</h2>
+
+<p>El sistema tiene algunos inconvenientes que conviene conocer:</p>
+
+<ul>
+<li><strong>El perfil y el índice cuestan contexto.</strong> Todo lo que se carga al empezar ocupa espacio en cada sesión, y un error apuntado ahí se repite en todas. Sin una medida, cada anotación parece pequeña y el conjunto solo crece: en el sistema descrito, el perfil llegó a casi 11.000 palabras en dos meses. Al repartirlo en núcleo y anexos, la parte del perfil que se lee siempre bajó a unas 6.300 palabras, más la bandeja. Cada documento se mide a diario. En las tres semanas siguientes, el núcleo se ha mantenido alrededor de su tope de 6.500 palabras y el índice de la memoria ha bajado de unas 1.500 a 600, pero los anexos han pasado de unas 5.200 a 15.000. Como solo se leen cuando la tarea lo pide, ese crecimiento apenas cuesta en cada sesión, pero muestra que lo aprendido sigue aumentando.</li>
+<li><strong>El repaso se equivoca.</strong> Sus propuestas se comprueban una a una antes de aplicarlas, y cualquier cambio del perfil se puede deshacer.</li>
+<li><strong>Las conversaciones son sensibles.</strong> Contienen todo lo
+que se ha dicho y todo lo que el agente ha leído, así que no deben salir
+del ordenador sin cifrar.</li>
+<li><strong>Cada herramienta guarda su memoria a su manera.</strong> La
+memoria de Claude Code no la lee Codex, y al revés. Lo que deben saber
+todos los agentes tiene que ir al perfil o a la wiki, que sí leen
+todos.</li>
+</ul>
+
+<h2>Qué hace falta para montarlo</h2>
+
+<p>Solo hace falta un agente instalado en el propio ordenador, en su versión de consola o de escritorio, como Claude Code, Codex o Antigravity. No hace falta ningún servidor: el repaso diario se hace al encender el ordenador. El artículo <a href="#blog/consolas-de-ia-en-2026-que-son-como-se-instalan-y-que-cuestan-ahora">«Consolas de IA: qué son y cómo se instalan»</a> explica cuáles hay y cómo se instalan. En las versiones web no funciona, porque no pueden leer ni escribir los archivos del ordenador, que es donde vive la memoria.</p>
+
+<p>No hay que montarlo a mano. Se le da al agente una sola vez el prompt que viene a continuación: él crea todas las piezas y solo pregunta lo que no puede saber. Desde ese momento, cada sesión nueva trabaja con este sistema, y lo único que hay que hacer es leer el resumen de lo que ha cambiado el repaso y pedir que se deshaga lo que no convenza.</p>
+
+<pre>Monta en este ordenador el sistema Memoria expandida y adáptalo a mí. Descarga https://jjdeharo.github.io/memoria-expandida/memoria-expandida.zip, descomprímelo en una carpeta nueva, lee entero el archivo MONTAJE.md y sigue sus pasos. Revisa el programa antes de ejecutarlo y pregúntame solo los datos que no puedas saber.</pre>
+
+<h2>Referencias</h2>
+
+<ul>
+<li>Abrams, B. (2026, 2 de noviembre). <em>Dreaming with a dynamic
+workflow</em>. Claude Cookbook. <a href="https://platform.claude.com/cookbook/managed-agents-cma-dreaming-with-a-dynamic-workflow" target="_blank" rel="noopener">https://platform.claude.com/cookbook/managed-agents-cma-dreaming-with-a-dynamic-workflow</a></li>
+<li>Agentic AI Foundation. (s. f.). <em>AGENTS.md</em>. <a href="https://agents.md/" target="_blank" rel="noopener">https://agents.md/</a></li>
+<li>Anthropic. (s. f.). <em>How Claude remembers your project</em>.
+Claude Code Docs. <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">https://code.claude.com/docs/en/memory</a></li>
+<li>Karpathy, A. (2026, 4 de abril). <em>LLM Wiki</em> [Gist]. GitHub.
+<a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener">https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f</a></li>
+<li>Martin, L. (2026, 6 de noviembre). <em>The components of agent
+memory</em>. Anthropic. <a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener">https://www.anthropic.com/research/components-of-agent-memory</a></li>
+<li>Nygard, M. (2011, 15 de noviembre). <em>Documenting architecture
+decisions</em>. Cognitect. <a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions" target="_blank" rel="noopener">https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions</a></li>
+<li>OpenAI. (s. f.). <em>Custom instructions with AGENTS.md</em>. <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noopener">https://learn.chatgpt.com/docs/agent-configuration/agents-md</a></li>
+</ul>
+
+<p>Juan José de Haro</p>
+
+<p><strong>Nota</strong>: Este artículo tiene nivel 4 en el <a href="https://jjdeharo.github.io/miae/?nivel=4" target="_blank" rel="noopener">Marco para la
+integración de la IA generativa</a>.</p>

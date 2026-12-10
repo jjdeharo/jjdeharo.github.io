@@ -1,0 +1,65 @@
+<p>Con la inteligencia artificial <a href="https://claude.ai/chat/" target="_blank" rel="noopener">Claude</a>, podemos hacer <strong>recursos interactivos</strong> (animaciones de todo tipo, líneas de tiempo, calculadoras, etc.) que podremos insertar en eXeLearning. En la terminología de Claude, estos recursos interactivos se llaman <strong>ARTEFACTOS</strong>.</p>
+
+<p><em>Actualizado el 26 de noviembre de 2026: pasos y capturas de Claude y de eXeLearning 4.</em></p>
+
+<p>Para ello debemos decirle que nos cree aquello que deseamos en <strong>HTML</strong> (esto es lo más importante para que luego lo podamos incorporar a eXeLearning). Aquí hay un ejemplo con el prompt que hemos utilizado:</p>
+
+<pre>Crea una aplicación interactiva en HTML para calcular el área y perímetro de un sector circular. Sobre el dibujo de un círculo habrá un punto que podremos desplazar para hacer el sector. Podremos cambiar el radio y se indicarán los grados también. Utiliza un estilo atractivo y moderno.</pre>
+
+<p>Se lo hemos hecho repetir unas cuantas veces, haciéndole añadir cosas como las fórmulas o modificar el estilo que puso en un principio. Este es el aspecto final:</p>
+
+<figure><img src="recursos/blog/imagenes/0cfc461cf4a1.webp" alt="" width="878" height="610" loading="lazy" decoding="async"><figcaption>Captura de pantalla del artefacto creado con Claude.</figcaption></figure>
+
+<p>Si deseas más información sobre la creación de este tipo de aplicaciones, puedes consultar: <a href="#blog/como-crear-aplicaciones-educativas-con-claude">Cómo crear mini-aplicaciones educativas con Claude</a>.</p>
+
+<p>A partir de aquí podemos continuar con el método 1 (copiar y pegar código) o el 2 (descargar archivo HTML). Si no sabes cuál elegir, te recomendamos el 1, si te da problemas, el 2 es más seguro. Los dos se explican con más detalle, también para otros chatbots, en <a href="#blog/como-crear-aplicaciones-educativas-con-inteligencia-artificial-para-integrarlas-en-tus-recursos-digitales">Cómo crear aplicaciones educativas con IA para integrarlas en tus recursos digitales</a>.</p>
+
+<h2>1. Copiar y pegar el código directamente en un iDevice</h2>
+
+<p>Este método es más sencillo y por eso hemos considerado añadirlo como una actualización a lo ya existente.</p>
+
+<p>Una vez credo el artefacto, tal como se explicó antes, escribiremos el siguiente prompt:</p>
+
+<p>Quiero crear una aplicación en HTML para insertar en un iDevice de eXeLearning. Por lo tanto, el código no debe incluir las etiquetas <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code> ni <code>&lt;style&gt;</code>. Todo el contenido debe estar escrito en HTML puro, con los estilos aplicados en línea y los scripts integrados directamente en el mismo bloque.</p>
+
+<p>Claude generará el nuevo código y lo mostrará en el panel de la derecha. Con el botón de la vista de código (<strong>&lt;/&gt;</strong>) lo vemos y con el botón <strong>Copiar</strong>, arriba, lo copiamos.</p>
+
+<figure><img src="recursos/blog/imagenes/3509a8caf9dc.webp" alt="Panel de un artefacto de Claude en la vista de código, con el botón Copiar arriba y su menú abierto con las opciones Descargar como HTML y Publicar artefacto." width="663" height="430" loading="lazy" decoding="async"><figcaption>El código del artefacto, con el botón Copiar y, en su menú, la opción Descargar como HTML</figcaption></figure>
+
+<p>En eXeLearning, en un iDevice de texto, pulsamos el botón <strong>Pegar fragmento HTML (embeber código)</strong> o el de <strong>Editar el código fuente</strong> y pegamos el código. Guardamos el iDevice, el proyecto y lo probamos desde la <strong>vista previa</strong>.</p>
+
+<figure><img src="recursos/blog/imagenes/b5f07a559dd0.webp" alt="Barra del editor de texto de eXeLearning con los botones Pegar fragmento HTML y Editar el código fuente marcados en rojo." width="640" height="126" loading="lazy" decoding="async"><figcaption>Podemos usar cualquiera de estos botones para insertar la aplicación en el iDevice: Pegar fragmento HTML (embeber código) o Editar el código fuente.</figcaption></figure>
+
+<h2>2. Descargar un archivo HTML para añadirlo a eXeLearning</h2>
+
+<p>Este método es alternativo al anterior y lo podemos usar si por algún motivo no nos ha ido bien.</p>
+
+<ul>
+<li>Una vez hemos creado el artefacto tal como se indica más arriba, lo <strong>guardamos</strong> con la opción <strong>Descargar como HTML</strong> del menú que hay junto al botón Copiar. Obtendremos una página web.</li>
+
+<li>Insertamos un iDevice de cualquier tipo, por ejemplo de Texto</li>
+</ul>
+
+<ul>
+<li>Pulsamos el botón <strong>Insertar/Editar multimedia</strong>.</li>
+</ul>
+
+<figure><img src="recursos/blog/imagenes/4757becca38a.webp" alt="Barra del editor de texto de eXeLearning con el botón Insertar/Editar multimedia marcado en rojo." width="640" height="126" loading="lazy" decoding="async"><figcaption>Botón Insertar/Editar multimedia</figcaption></figure>
+
+<ul>
+<li> Seleccionamos el archivo que acabamos de descargar y seleccionamos tipo <strong>iframe</strong>.</li>
+</ul>
+
+<figure><img src="recursos/blog/imagenes/a88f8ada202b.webp" alt="Ventana Insertar/Editar medio de eXeLearning con el tipo iframe elegido." width="486" height="430" loading="lazy" decoding="async"><figcaption>Seleccionamos el archivo HTML en Fuente, elegimos el tipo iframe y le damos un tamaño</figcaption></figure>
+
+<ul>
+<li>Le ponemos un tamaño que podremos modificar posteriormente.</li>
+</ul>
+
+<ul>
+<li>Guardamos el iDevice, el proyecto y ya tenemos el artefacto incrustado listo para su uso.</li>
+</ul>
+
+<p>Puedes <a href="https://bilateria.org/hackexejemplos/claude.html" target="_blank" rel="noopener">ver aquí en acción el ejemplo</a> que hemos usado para este artículo.</p>
+
+<p><strong>Nota</strong>: La redacción de este artículo tiene <strong>nivel 0</strong> en el <a href="https://jjdeharo.github.io/miae/?nivel=0" target="_blank" rel="noopener">Marco para la integración de la IA generativa en las tareas educativas</a>.</p>

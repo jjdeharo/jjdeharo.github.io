@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.16.0 · 2026-12-10
+
+- Los artículos del blog se leen enteros en el tablón, con sus imágenes, fórmulas y vídeos. Debajo de las hojas, la lista de todos, por años.
+- Un quiosco de prensa en el césped, con el Diario de IA Educativa del día: sus noticias se leen enteras, con la viñeta de Tiza y Algoritmo.
+- Al leer un artículo o una noticia, flechas al anterior y al siguiente (también con las del teclado) y la vuelta a la lista.
+- El letrero de los grupos de Telegram vuelve a una sola fila, con la letra más pequeña.
+
 ## 1.15.0 · 2026-12-10
 
 EduMedia-IAG, en el letrero de los grupos de Telegram, que pasa a dos filas para no tapar la campana.

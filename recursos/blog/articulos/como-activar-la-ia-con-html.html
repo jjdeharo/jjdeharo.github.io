@@ -1,0 +1,166 @@
+<p>Poder <strong>activar un chatbot desde una aplicación</strong> en HTML o un recurso creado con Google Sites, eXeLearning o Moodle, es muy útil porque amplía el rango de lo que posibilidades al incluir  a la propia inteligencia artificial en nuestros programas mediante instrucciones dadas a la IA, técnica conocida como <em>Vibe Coding</em>.</p>
+
+<p><em>Actualizado el 25 de noviembre de 2026: revisado qué hace cada chatbot al abrir un enlace con un prompt; ChatGPT ya lo envía solo, Grok pide confirmarlo y DeepSeek lo admite.</em></p>
+
+<figure><audio controls preload="none" src="https://archive.org/download/bilateria/activar-la-ia-en-los-recursos-educativos-2026.mp3"></audio><figcaption>Pódcast del artículo realizado por Gemini Notebook</figcaption></figure>
+
+<h2>¿En qué consiste activar un chatbot desde una aplicación? </h2>
+
+<p>Consiste en llamar a un chatbot, como Grok, ChatGPT, Claude, etc., desde nuestra aplicación o recurso educativo, pasándole un prompt que la IA ejecutará siguiendo las instrucciones que le hemos dado. Además, podemos hacer que el usuario introduzca información (parámetros) manualmente y esta información se añada al prompt.</p>
+
+<p>Aquí tenemos un ejemplo sencillo. Cuando lo pruebes, fíjate en el prompt que ha sido utilizado:</p>
+
+  
+    Define el concepto:
+    
+  
+  
+    
+  
+
+<h2>¿Cómo se consigue pasar un prompt a la IA?</h2>
+
+<p>En la siguiente tabla se indica la sintaxis para los diferentes chatbots y lo que hace cada uno al abrir el enlace, comprobado el 25 de noviembre de 2026. Donde pone <strong>PROMPT</strong> es el prompt que les pasamos.</p>
+
+<figure><table><thead><tr><th><strong>Chatbot</strong></th><th><strong>Formato de URL</strong></th><th><strong>Qué hace al abrirlo</strong></th></tr></thead><tbody><tr><td>ChatGPT</td><td><code>https://chatgpt.com/?q=PROMPT</code></td><td>Envía el prompt y responde, incluso sin iniciar sesión.</td></tr><tr><td>Grok</td><td><code>https://grok.com/?q=PROMPT</code></td><td>Escribe el prompt y pide confirmar el envío.</td></tr><tr><td>Le Chat (Mistral)</td><td><code>https://chat.mistral.ai/chat?q=PROMPT</code></td><td>Envía el prompt; hace falta cuenta.</td></tr><tr><td>Perplexity</td><td><code>https://www.perplexity.ai/?q=PROMPT</code></td><td>Envía la búsqueda, sin iniciar sesión.</td></tr><tr><td>Claude</td><td><code>https://claude.ai/new?q=PROMPT</code></td><td>Escribe el prompt con un aviso de seguridad; hace falta cuenta.</td></tr><tr><td>Qwen</td><td><code>https://chat.qwen.ai/?text=PROMPT</code></td><td>Escribe el prompt; hay que enviarlo.</td></tr><tr><td>DeepSeek</td><td><code>https://chat.deepseek.com/?q=PROMPT</code></td><td>Escribe el prompt; hace falta cuenta.</td></tr></tbody></table></figure>
+
+<p>Por ejemplo, este enlace abrirá ChatGPT y escribirá un acróstico con la fecha actual: <a href="https://chatgpt.com/?q=Escribe%20un%20acr%C3%B3stico%20con%20la%20fecha%20de%20hoy" target="_blank" rel="noopener">https://chatgpt.com/?q=Escribe un acróstico con la fecha de hoy</a>. ChatGPT envía el prompt solo y responde, aunque no hayamos iniciado sesión. En otros, como Qwen, que es el que usa el ejemplo que encabeza este artículo, el prompt queda escrito y hay que pulsar el botón de enviar.</p>
+
+<p>Gemini no admite este tipo de URL y es una limitación del propio chatbot.</p>
+
+<hr>
+
+<p>A continuación veremos dos situaciones. La primera es el caso de que queramos hacer la aplicación con un chatbot partiendo de cero. La segunda es si deseamos el chatbot en un recurso ya existente, como en Google Sites, Moodle o eXeLearning.</p>
+
+<h2>Escenario 1: Desarrollo completo de la aplicación con chatbot</h2>
+
+<p>El prompt para que una aplicación creada con IA lance un chatbot podría ser el que vemos a continuación. El texto en cursiva y fondo amarillo deberemos modificarlo según nuestros intereses:</p>
+
+<p>Añade el texto siguiente: <mark>«<em>texto que queremos añadir poniendo un [&#8230;] por cada campo que deba rellenar el usuario</em>«</mark>. <br><br>Sustituye cada [&#8230;] por un campo de texto para que el usuario introduzca valores. Después, añade un botón que abra una pestaña nueva para pasarle un prompt a la IA: «https://<em><mark>grok.com/?q</mark>=</em>PROMPT» donde PROMPT es el texto anterior colocando el valor de los campos introducidos por el usuario en [&#8230;].</p>
+
+<p>Un ejemplo completo (creación de la app e inserción de chatbot) sería el siguiente:</p>
+
+<p>Crea una aplicación en HTML, interactiva y responsiva que muestre información sobre los biomas terrestres más importantes. <br><br>Además, añade el texto siguiente: «<strong>Quiero saber a qué bioma pertenece el organismo [&#8230;] y sus adaptaciones más relevantes al mismo</strong>«. <br><br>Sustituye cada [&#8230;] por un campo de texto para que el usuario introduzca valores. Después, añade un botón que abra una pestaña nueva para pasarle un prompt a la IA: «https://grok.com/?q=PROMPT» donde PROMPT es el texto anterior colocando el valor de los campos introducidos por el usuario en [&#8230;].</p>
+
+<p>Hemos usado Claude para esta aplicación y después de unos cuantos prompts adicionales con indicaciones de mejora, obtenemos la siguiente aplicación: <a href="https://bilateria.org/app/bilateria/biomas-terrestres.html" target="_blank" rel="noopener">Biomas terrestres</a>.</p>
+
+<p>Podemos ver más ejemplos con los siguientes programas:</p>
+
+<ul>
+<li><a href="https://bilateria.org/app/utils_IA/multiprompt.html" target="_blank" rel="noopener">Multiprompt</a>: Es una aplicación capaz de abrir y enviar el prompt a todos los chatbots que lo permiten, además copia el prompt en el portapapeles para pegarlo en los chatbots a los que no se les puede pasar mediante URL.</li>
+
+<li><a href="https://bilateria.org/app/ods/" target="_blank" rel="noopener">Calendario ODS</a>: Es un calendario con fechas de las Naciones Unidas relacionadas con los ODS. Al seleccionar una fecha concreta en la parte inferior, se pueden crear actividades mediante IA, previa selección del chatbot deseado.</li>
+</ul>
+
+<p><strong>Nota 1</strong>: hoy es ChatGPT el que destaca sobre los demás chatbots, ya que responde de forma automática sin necesidad de pulsar el botón «Enviar» y sin iniciar sesión. Grok, que hacía lo mismo cuando se escribió este artículo, ahora pide confirmar el envío. Si usamos los prompts de los escenarios siguientes, podemos cambiar <code>https://grok.com/?q=PROMPT</code> por la dirección de ChatGPT.</p>
+
+<p><strong>Nota 2</strong>: Si queremos, podemos diferenciar el texto que verá el usuario del prompt que se le pasa a la IA de forma parecida a cómo se ha implementado en el escenario 2.</p>
+
+<h2>Escenario 2: Insertar el chatbot en un recurso HTML ya existente</h2>
+
+<p>Si queremos añadir los chatbots a través de un editor HTML como el que tienen <strong>Google Sites</strong>, <strong>Moodle, eXeLearning o WordPress</strong>, el prompt para insertar el código del chatbot deberá ser diferente:</p>
+
+<p>Necesito desarrollar un fragmento HTML autónomo para implementar en un editor HTML existente. El código debe omitir las etiquetas estructurales (&lt;html&gt;, &lt;head&gt;, &lt;body&gt;, &lt;style&gt;) y utilizar exclusivamente HTML básico con estilos en línea y scripts embebidos en el mismo bloque. Es necesario aplicar técnicas de encapsulación CSS para garantizar que los estilos afecten únicamente al fragmento generado, manteniendo la integridad del resto de la página donde se inserte.<br><br>Texto que verá el usuario: <em><mark>«texto que queremos que vea el usuario poniendo un [&#8230;] por cada campo que deba rellenar»</mark></em>.<br>PROMPT:<mark> <em>«texto que queremos pasarle al chatbot (puede ser el mismo que verá el usuario o no) poniendo un [&#8230;] por cada campo de los que ha rellenado el usuario»</em></mark>.<br><br>En el lugar de los corchetes habrá una entrada de texto para que el usuario escriba los datos que se le piden. Una vez ha respondido, un botón hace que se abra la pestaña: «<em>https://<mark>grok.com</mark>/?q</em>=PROMPT». Sustituye PROMPT por el prompt anterior y los corchetes que contiene […] por los valores que ha puesto el usuario en los campos de texto.<br><br>Aspecto:<br><mark>&#8211; <em>Añade un borde fino redondeado.<br>&#8211; No pongas título.</em></mark></p>
+
+<p>Veamos un ejemplo. Supongamos que tenemos un recurso sobre literatura donde queremos que los estudiantes puedan comparar entre dos de los autores. El prompt anterior sería:</p>
+
+<p>Necesito desarrollar un fragmento HTML autónomo para implementar en un editor HTML existente. El código debe omitir las etiquetas estructurales (&lt;html&gt;, &lt;head&gt;, &lt;body&gt;, &lt;style&gt;) y utilizar exclusivamente HTML básico con estilos en línea y scripts embebidos en el mismo bloque. Es necesario aplicar técnicas de encapsulación CSS para garantizar que los estilos afecten únicamente al fragmento generado, manteniendo la integridad del resto de la página donde se inserte.</p>
+
+<p>Texto que verá el usuario: «¿Qué autores [Autor 1] y [Autor 2] deseas comparar literariamente?».<br>PROMPT: «Escribe un análisis comparativo entre [Autor 1] y [Autor 2] considerando:</p>
+
+<ol>
+<li>Contexto histórico y social en que vivieron y su impacto en sus obras.</li>
+
+<li>Temas recurrentes en su producción literaria.</li>
+
+<li>Estilo narrativo y recursos literarios característicos.</li>
+
+<li>Obras más representativas y su relevancia en la literatura.</li>
+
+<li>Similitudes y diferencias notables entre ambos autores.</li>
+
+<li>Legado e influencia en autores posteriores.</li>
+</ol>
+
+<p>Analiza cada aspecto con ejemplos concretos de sus obras para fundamentar tus observaciones.»</p>
+
+<p>En el lugar de los corchetes habrá una entrada de texto para que el usuario escriba los datos que se le piden. Una vez ha respondido, un botón, hace que se abra la pestaña: «https://grok.com/?q=PROMPT». Sustituye PROMPT por el prompt anterior y los corchetes que contiene […] por los valores que ha puesto el usuario en los campos de texto.</p>
+
+<p>Aspecto:<br>&#8211; No pongas título.<br>&#8211; Añade un borde fino redondeado.<br>&#8211; Todo debe aparecer en la misma línea.</p>
+
+<p>Fijémonos en que el texto que aparece al usuario es muy diferente del prompt que finalmente se envía al chatbot. Puedes comprobarlo aquí:</p>
+
+  
+    ¿Qué autores
+    
+    y
+    
+    deseas comparar literariamente?
+    
+  
+  
+  
+
+<hr>
+
+<p>En Google Sites, debemos abrir en modo edición la página donde lo queramos insertar y pulsar en la parte derecha del editor:<strong> Insertar &gt; Insertar &gt; Insertar código</strong>. Con Google Sites también funcionará el primer escenario descrito antes sobre la creación de la aplicación desde cero.</p>
+
+<hr>
+
+<p>Nota: Este artículo tiene <strong>nivel 1</strong> en el <a href="https://jjdeharo.github.io/miae/?nivel=1" target="_blank" rel="noopener">Marco para la integración de la IA generativa</a>, excepto el pódcast y las preguntas frecuentes, generados con Gemini Notebook.</p>
+
+<h2>Preguntas frecuentes creadas por Gemini Notebook</h2>
+
+<h3>1. ¿En qué consiste activar un chatbot desde una aplicación o recurso educativo?</h3>
+
+<p>Esta técnica, conocida como <em>Vibe Coding</em>, consiste en llamar a un chatbot de inteligencia artificial (como ChatGPT, Grok o Claude) directamente desde una aplicación HTML o un recurso educativo alojado en plataformas como Google Sites, eXeLearning o Moodle. La aplicación o recurso se encarga de enviar automáticamente una serie de instrucciones (denominadas <em>prompt</em>) al chatbot para que este las ejecute.</p>
+
+<p>Asimismo, este sistema permite que los estudiantes introduzcan información o parámetros de forma manual en campos de texto. Dichos datos se incorporan automáticamente al <em>prompt</em> principal antes de abrir la pestaña del chatbot, ampliando significativamente las posibilidades interactivas y didácticas de los materiales y ejercicios digitales.</p>
+
+<h3>2. ¿Todos los chatbots se comportan igual al abrir un enlace con instrucciones?</h3>
+
+<p>No todos los chatbots reaccionan de la misma manera al recibir una URL con un <em>prompt</em>. Según las comprobaciones realizadas a fecha de 25 de noviembre de 2026, el comportamiento varía según la herramienta utilizada:</p>
+
+<ul>
+<li><strong>ChatGPT</strong>: Abre la instrucción, la envía de forma automática y genera la respuesta sin requerir que el usuario pulse el botón de enviar ni que haya iniciado sesión.</li>
+
+<li><strong>Grok</strong>: Abre el enlace con el <em>prompt</em> incorporado, pero solicita una confirmación previa al usuario antes de procesar el envío.</li>
+
+<li><strong>Qwen</strong>: Escribe el <em>prompt</em> directamente en la casilla de texto, pero exige que el usuario haga clic manualmente en el botón de enviar.</li>
+
+<li><strong>Gemini</strong>: No permite transmitir <em>prompts</em> a través de enlaces URL debido a una limitación propia del chatbot.</li>
+
+<li><strong>DeepSeek</strong>: Escribe el <em>prompt</em> en la casilla de texto; hace falta tener cuenta.</li>
+</ul>
+
+<h3>3. ¿Cómo se puede crear desde cero una aplicación educativa interactiva con un chatbot integrado?</h3>
+
+<p>Para estructurar una aplicación interactiva desde cero (“Escenario 1”), el docente puede solicitar a una IA generativa de código (como Claude) que programe un recurso completo en HTML. La instrucción dada a la IA debe indicar que se incluyan campos de texto reemplazando los valores variables por corchetes <code>[...]</code>, así como un botón que abra una pestaña nueva con la URL del chatbot seleccionado (por ejemplo, Grok o ChatGPT), pasando la instrucción completa con los datos introducidos por el usuario.</p>
+
+<p>Un ejemplo práctico de uso escolar es la creación de una aplicación interactiva sobre biomas terrestres. En ella, los estudiantes escriben el nombre de un ser vivo en el campo correspondiente y la aplicación envía a la IA la consulta: «Quiero saber a qué bioma pertenece el organismo […] y sus adaptaciones más relevantes al mismo», permitiendo al alumnado recibir la respuesta estructurada directamente en la pestaña del chatbot (de forma automática en ChatGPT o tras una confirmación previa en Grok).</p>
+
+<h3>4. ¿Es posible añadir un chatbot a un recurso que ya tengo creado en Moodle, Google Sites o eXeLearning?</h3>
+
+<p>Sí, mediante el denominado “Escenario 2”, se pueden incrustar chatbots en recursos previamente diseñados en editores HTML de plataformas como Google Sites, Moodle, eXeLearning o WordPress. Para lograrlo, se inserta un fragmento de código HTML autónomo que debe omitir las etiquetas estructurales globales (<code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code>, <code>&lt;style&gt;</code>) y emplear estilos en línea con scripts encapsulados, asegurando que la apariencia del resto del sitio web no sufra alteraciones. Además, esta técnica permite que el texto que lee el alumno en la interfaz sea muy sencillo y totalmente diferente del <em>prompt</em> detallado que se envía internamente a la IA.</p>
+
+<p>Un ejemplo didáctico es un ejercicio interactivo de literatura. En el recurso del estudiante solo se muestra la casilla: «¿Qué autores [Autor 1] y [Autor 2] deseas comparar literariamente?». Sin embargo, al hacer clic en el botón, el código envía un <em>prompt</em> exhaustivo pidiendo a la IA un análisis comparativo formal que revise el contexto histórico y social, los temas recurrentes, el estilo narrativo, las obras representativas, las similitudes, las diferencias y el legado de ambos autores con ejemplos concretos de sus obras.</p>
+
+<h3>5. ¿Qué pasos hay que seguir para insertar el chatbot específicamente en Google Sites?</h3>
+
+<p>Para incorporar estos fragmentos interactivos en Google Sites, el docente debe abrir la página deseada en modo edición, dirigirse a la barra lateral derecha y seleccionar la secuencia <strong>Insertar &gt; Insertar &gt; Insertar código</strong>. Google Sites admite tanto la creación e integración de aplicaciones completas desde cero como la incrustación de pequeños bloques autónomos de código HTML sobre materiales didácticos preexistentes.</p>
+
+<h3>6. ¿Qué otros ejemplos de materiales o ejercicios interactivos creados con esta técnica se mencionan?</h3>
+
+<p>En el texto se especifican los siguientes recursos y herramientas didácticas creados a través de esta metodología:</p>
+
+<ul>
+<li><strong>Aplicación de Biomas terrestres</strong>: Recurso educativo interactivo en el que el alumnado ingresa un organismo para averiguar el bioma en el que habita y sus adaptaciones al medio.</li>
+
+<li><strong>Ejercicio de comparación literaria</strong>: Actividad didáctica para comparar dos autores seleccionados por los estudiantes, analizando su contexto, temática, estilo y trascendencia con ejemplos concretos.</li>
+
+<li><strong>Calendario ODS</strong>: Calendario que integra fechas de las Naciones Unidas vinculadas a los Objetivos de Desarrollo Sostenible y permite generar propuestas de actividades didácticas mediante IA al elegir una fecha y un chatbot.</li>
+
+<li><strong>Herramienta Multiprompt</strong>: Aplicación que abre y envía instrucciones de forma simultánea a múltiples chatbots compatibles o copia la consulta al portapapeles para pegarla en aquellos servicios que no aceptan órdenes por URL.</li>
+</ul>
+
+<p><strong>Probablemente también te interese</strong>: <a href="#blog/como-crear-aplicaciones-educativas-con-inteligencia-artificial-para-integrarlas-en-tus-recursos-digitales">Cómo crear aplicaciones educativas con IA para integrarlas en tus recursos digitales</a>.</p>

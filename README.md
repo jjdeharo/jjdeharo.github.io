@@ -17,12 +17,19 @@ No guarda nada, no pide datos y no se comunica con ningún otro servidor.
 - **De `datos/catalogo.json`**: el nombre, la frase y los temas de cada una, y las
   que no están en los otros dos sitios.
 
-Los artículos del tablón de anuncios, que abre el letrero del tejado, son los últimos del
-[blog](https://educacion.bilateria.org/), y el buscador encuentra también los demás, por su
-título, sus categorías y etiquetas o su resumen: `herramientas/blog.mjs` los copia todos, con
-sus portadas y miniaturas (`datos/articulos.json` y `datos/blog.json`).
+El letrero del tejado abre el tablón del [blog](https://educacion.bilateria.org/): los últimos
+artículos clavados en el corcho y, debajo, la lista de todos, que se leen enteros en el mismo
+tablón. El buscador también los encuentra, por su título, sus categorías y etiquetas o su
+resumen. `herramientas/blog.mjs` los copia todos, con sus portadas y miniaturas
+(`datos/articulos.json` y `datos/blog.json`), y el texto de cada uno, con sus imágenes
+reducidas (`recursos/blog/articulos/` y `recursos/blog/imagenes/`). La limpieza del texto, que
+comparte con el Diario, está en `herramientas/limpiar.mjs`.
 
-Una tarea de GitHub lo mira cuatro veces al día, saca las capturas que faltan y publica los
+El quiosco del césped enseña el número del día del [Diario de IA
+Educativa](https://diarioiaeducativa.github.io/), que se lee entero al abrirlo, con su viñeta:
+lo copia `herramientas/diario.mjs` (`datos/diario.json` y `recursos/diario/`).
+
+Una tarea de GitHub lo mira cinco veces al día (una, poco después de que salga el Diario), saca las capturas que faltan y publica los
 cambios. Una aplicación nueva entra sola, con un tema asignado por reglas; se afina
 después en el catálogo.
 

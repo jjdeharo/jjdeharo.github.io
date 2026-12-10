@@ -1,0 +1,75 @@
+<p>Los chats de IA escriben sus respuestas en un formato llamado <strong>Markdown</strong>. Hasta hace poco, al copiarlas con el botón del chat y pegarlas en un documento, en lugar de títulos, listas, tablas y negritas aparecía el texto con símbolos extraños. En noviembre de 2026, ChatGPT, Claude y Gemini copian a la vez el texto con formato y el Markdown, y el procesador de textos se queda con el formato. El Markdown sigue apareciendo al pegar en un sitio que solo admite texto sin formato y, sobre todo, en las fórmulas, que llegan como código LaTeX.</p>
+
+<p><em>Actualizado el 26 de noviembre de 2026: los chats copian ya con formato, Google Docs abre los archivos Markdown sin convertirlos y se añade EdiMarkdown.</em></p>
+
+<figure><img src="recursos/blog/imagenes/2af8b19685a2.webp" alt="Respuesta de Claude con el botón de copiar marcado" width="717" height="209" loading="lazy" decoding="async"><figcaption>Botón para copiar en Claude</figcaption></figure>
+
+<figure><img src="recursos/blog/imagenes/9839c2d6f130.webp" alt="Respuesta de ChatGPT con el botón de copiar marcado" width="808" height="147" loading="lazy" decoding="async"><figcaption>Botón para copiar en ChatGPT</figcaption></figure>
+
+<p>Markdown es un formato simple que facilita la aplicación de efectos al texto mediante el uso de ciertos símbolos, lo que lo hace ideal para su uso en Internet. Por ejemplo, para resaltar una palabra en negrita, basta con rodearla con dos asteriscos: Esta **<strong>palabra</strong>** aparecerá en negrita en un editor compatible con Markdown. Además, muchos editores de Markdown también soportan LaTeX para la inserción de fórmulas matemáticas. Si deseas profundizar en este formato, puedes consultar un <a href="https://tutorialmarkdown.com/guia" target="_blank" rel="noopener">tutorial de Markdown</a>.</p>
+
+<p>Para copiar <strong>fórmulas matemáticas</strong> del chat de la IA te recomendamos leer el artículo <a href="#blog/edimarkdown-escribir-en-markdown-y-convertir-a-cualquier-formato">EdiMarkdown: escribir en Markdown y convertir a cualquier formato</a>.</p>
+
+<h2>Markdown con Google Docs</h2>
+
+<p>Google Docs admite el formato Markdown, aunque si este tiene fórmulas matemáticas habrá que utilizar las alternativas que encontrarás en el artículo recomendado antes.</p>
+
+<p>En primer lugar, debemos <strong>activar</strong> Markdown, ya que viene desactivado. Pulsamos sobre <strong>Herramientas &gt; Preferencias</strong> y activamos Markdown</p>
+
+<figure><img src="recursos/blog/imagenes/a03ae40fa93e.webp" alt="Cuadro Preferencias de Google Docs con la casilla Habilitar Markdown" width="505" height="571" loading="lazy" decoding="async"></figure>
+
+<p>A partir de este momento podremos:</p>
+
+<ul>
+<li><strong>Pegar</strong> texto en Markdown, venga de un chat, de un archivo o de cualquier otro sitio: <strong>Botón derecho del ratón &gt; Pegar desde Markdown</strong>, con lo que aparecerá con su formato.</li>
+</ul>
+
+<figure><img src="recursos/blog/imagenes/8b365b901943.webp" alt="Menú del botón derecho de Google Docs con Pegar desde Markdown" width="354" height="252" loading="lazy" decoding="async"><figcaption>Al pulsar el botón derecho del ratón sobre un documento aparecerá la opción <strong>Pegar desde Markdown</strong>.</figcaption></figure>
+
+<ul>
+<li><strong>Copiar</strong> una parte del documento en Markdown: <strong>Botón derecho del ratón &gt; Copiar como Markdown</strong>.</li>
+
+<li>Descargar archivos en este formato <strong>Archivo &gt; Descargar &gt; Markdown</strong>.</li>
+
+<li>Abrir los archivos Markdown (.md) guardados en Drive y editarlos directamente, sin convertirlos.</li>
+</ul>
+
+<h2>Otros programas especializados en Markdown</h2>
+
+<h3>Joplin</h3>
+
+<p><a href="https://joplinapp.org/" target="_blank" rel="noopener">Joplin</a> es un programa muy completo de código abierto que organiza los archivos en libretas. Cada libreta puede tener notas (documentos Markdown) y tareas (listas que podemos marcar y desmarcar). Tiene la enorme ventaja de disponer de una versión para móvil que se sincroniza con Nextcloud, Dropbox, OneDrive u otros servicios, por lo que siempre tenemos nuestros documentos a mano.</p>
+
+<figure><img src="recursos/blog/imagenes/ecd5bf7d790e.webp" alt="Interfaz de Joplin con sus libretas, la lista de notas y una nota en Markdown" width="1000" height="625" loading="lazy" decoding="async"><figcaption>Interfaz de Joplin</figcaption></figure>
+
+<p>Al ser de código abierto es plenamente funcional, sin límites y sin anuncios. Existe una versión de pago para almacenar los archivos en sus propios servidores.</p>
+
+<h3><a href="https://ghostwriter.kde.org/" target="_blank" rel="noopener">Ghostwriter</a></h3>
+
+<p>Este programa está disponible para Linux y Windows (en macOS hay que compilarlo), es de código abierto y dispone de numerosos formatos de exportación de los archivos, lo que lo hace muy útil para reutilizar el material.</p>
+
+<figure><img src="recursos/blog/imagenes/93391032fba6.webp" alt="Interfaz de Ghostwriter con el texto Markdown y su vista previa" width="1000" height="625" loading="lazy" decoding="async"><figcaption>Interfaz de Ghostwriter.</figcaption></figure>
+
+<h3>Apostrophe</h3>
+
+<p>Este programa, también de código abierto, solo está disponible para Linux, es igualmente recomendable. Dispone también de numerosos formatos de exportación. Se instala desde el repositorio de programas de la distribución o desde Flathub.</p>
+
+<figure><img src="recursos/blog/imagenes/8402e207f846.webp" alt="Interfaz de Apostrophe con un texto Markdown" width="1000" height="625" loading="lazy" decoding="async"><figcaption>Interfaz de Apostrophe</figcaption></figure>
+
+<h3>EdiMarkdown</h3>
+
+<p><a href="https://edimarkdown.github.io/" target="_blank" rel="noopener">EdiMarkdown</a> es un editor de Markdown libre que funciona en el navegador, sin instalar nada, y como aplicación para Linux, Windows y macOS. Compone las fórmulas de las respuestas de la IA y exporta a DOCX, ODT, EPUB, HTML, LaTeX y PDF.</p>
+
+<figure><img src="recursos/blog/imagenes/0bbc2b43dae5.webp" alt="Interfaz de EdiMarkdown con el texto Markdown a la izquierda y la página compuesta a la derecha" width="1000" height="625" loading="lazy" decoding="async"><figcaption>Interfaz de EdiMarkdown</figcaption></figure>
+
+<h2>Markdown en la nube</h2>
+
+<p>Existen numerosos servicios que trabajan en línea con Markdown y que pueden ser útiles para usos ocasionales. Ponemos un par de ejemplos:</p>
+
+<ul>
+<li><a href="https://markdownlivepreview.com/" target="_blank" rel="noopener">Markdown Live Preview</a>.</li>
+
+<li><a href="https://editormarkdown.com/" target="_blank" rel="noopener">Editor Markdown</a>.</li>
+</ul>
+
+<p>Este artículo tiene <strong>nivel 1</strong> en el <a href="https://jjdeharo.github.io/miae/?nivel=1" target="_blank" rel="noopener">Marco para la integración de la IA generativa</a>.</p>

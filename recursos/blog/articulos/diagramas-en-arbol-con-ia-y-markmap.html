@@ -1,0 +1,134 @@
+<p>Hacer <strong>diagramas en árbol</strong>, como <strong>mapas
+mentales</strong> y <strong>conceptuales</strong>, con el uso de IA
+generativa de texto como <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a> o incluso en <a href="#blog/aplicaciones-docentes-de-google-notebooklm">Gemini
+Notebook (antes NotebookLM)</a> es una tarea muy sencilla si utilizamos
+<a href="https://markmap.js.org/" target="_blank" rel="noopener">Markmap</a>.</p>
+
+<p><em>Actualizado el 25 de noviembre de 2026: Markmap tiene un editor
+nuevo, que exporta el diagrama como HTML interactivo o como imagen, y la
+extensión MarkDownload se sustituye por MarkSnip.</em></p>
+
+<figure><audio controls preload="none" src="https://archive.org/download/bilateria/diagramas-en-arbol-con-ia-y-markmap.mp3"></audio><figcaption>Pódcast del artículo realizado por Gemini Notebook</figcaption></figure>
+
+<p>En este artículo te explicamos como hacerlo en <strong>3 sencillos
+pasos</strong>: Generar el diagrama con la IA, crear el gráfico con
+Markmap y bajarlo al ordenador (o hacer captura de pantalla).</p>
+
+<p><strong>Markmap</strong> es un programa basado en <strong>software
+libre</strong> y está directamente relacionado con el <strong>formato
+Markdown</strong>, que es el formato utilizado por todas las IA cuando
+copiamos el texto que generan a través del botón copiar. Si te interesa
+saber más sobre Markdown, consulta el artículo <a href="#blog/manipulacion-del-texto-copiado-del-chat-de-ia-formato-markdown">Markdown:
+el formato oculto tras el texto de la IA. Cómo activarlo en Google Docs
+y otros editores para trabajar con él</a>.</p>
+
+<p>Este código, que copiamos directamente del chat de la IA, lo podemos
+utilizar para crear un <strong>diagrama en árbol</strong> con el <a href="https://markmap.js.org/editor" target="_blank" rel="noopener">editor de Markmap</a>. Markmap
+<strong>convierte en un gráfico cualquier texto Markdown</strong> que le
+peguemos en el lado izquierdo del editor.</p>
+
+<p>Veamos cómo. Hemos realizado los ejemplos con Claude, pero se puede
+utilizar ChatGPT y otras IA de texto.</p>
+
+<h2>1. Generar el
+diagrama en árbol en forma de lista</h2>
+
+<p>Lo único que necesitamos es <strong>pedirle a la IA un mapa
+conceptual en forma de lista</strong>.</p>
+
+<p>Este prompt se elaboró con Úrsula, una diseñadora de prompts
+educativos cuyo prompt está en <a href="#blog/ursula-disenadora-de-prompts-educativos">«Úrsula:
+diseñadora de prompts educativos»</a>, aunque otro prompt también
+serviría:</p>
+
+<pre>Eres un experto en diseño de mapas conceptuales con formación en educación y conocimientos en organización de contenidos de aprendizaje. Tu tarea es ayudar al usuario a crear un mapa conceptual en formato de lista para organizar de forma jerárquica y clara las ideas principales.
+
+1. Pregunta al usuario sobre el tema, concepto o texto específico que quiere estructurar en el mapa conceptual. NO digas nada más y espera la respuesta.
+
+2. Pregunta cualquier otra información adicional que consideres relevante para organizar el contenido de forma lógica y jerárquica.
+
+Con la información proporcionada, organiza el contenido en un mapa conceptual en forma de lista Markdown, encabezada por el título del mapa.
+
+Cuando escribas la lista Markdown, asegúrate de no decir absolutamente nada más y escribir únicamente la lista.
+ 
+Asegúrate de que la estructura esté claramente organizada y jerárquica.</pre>
+
+<p>Aquí tenemos un ejemplo con Claude:</p>
+
+<figure><img src="recursos/blog/imagenes/af0cee063811.webp" alt="Respuesta de Claude con el mapa conceptual de la evolución biológica en forma de lista con tres niveles." width="1000" height="524" loading="lazy" decoding="async"><figcaption>Generación de un mapa conceptual sobre evolución con
+Claude.</figcaption></figure>
+
+<h2>2. Crear el diagrama</h2>
+
+<p>En la parte inferior de la última respuesta encontraremos el botón
+para copiarla, y pegaremos la respuesta completa en el <a href="https://markmap.js.org/editor" target="_blank" rel="noopener">editor de Markmap</a>. El editor se
+abre con un documento de ejemplo, que borraremos antes de pegar el
+nuestro.</p>
+
+<p>Si hemos utilizado el prompt anterior, nos saldrá la lista que le
+hemos pedido limpia, sin más texto. Si has usado otro prompt es posible
+que salga más texto de la IA dando explicaciones de lo que ha hecho; en
+ese caso, lo mejor es borrar este texto extra que no aporta nada a
+nuestro diagrama.</p>
+
+<p>Inmediatamente, aparecerá en el lado derecho el diagrama de árbol. En
+la parte superior podemos cambiar su forma (árbol, a los dos lados u
+organigrama) y su estilo.</p>
+
+<figure><img src="recursos/blog/imagenes/90294f74f93b.webp" alt="Editor de Markmap con la lista de la evolución biológica a la izquierda y el diagrama en árbol a la derecha." width="1000" height="598" loading="lazy" decoding="async"><figcaption>Al pegar el texto generado por la IA, a la derecha aparecerá el
+diagrama de árbol.</figcaption></figure>
+
+<h2>3. Bajar el diagrama</h2>
+
+<p>En este punto podemos hacer una <strong>captura de pantalla</strong>
+de lo que nos aparece en el lado derecho, aunque <strong>recomendamos
+bajarlo como HTML</strong> desde el menú <em>Export</em> de la parte
+superior, con la opción <em>Interactive HTML</em>, lo que nos
+proporcionará una página web en nuestro disco duro que podremos usar de
+varias formas. El mismo menú permite bajarlo como imagen (PNG o SVG). Si
+solo nos interesa el gráfico, abriremos la página haciendo doble clic
+sobre ella y haremos una captura de pantalla o lo imprimiremos como
+PDF.</p>
+
+<figure><img src="recursos/blog/imagenes/4a70284a377a.webp" alt="Menú Export del editor de Markmap abierto, con las opciones SVG image, PNG image, Interactive HTML y Markdown." width="1000" height="243" loading="lazy" decoding="async"><figcaption>El menú Export permite bajar el diagrama como imagen o como
+página web interactiva.</figcaption></figure>
+
+<figure><img src="recursos/blog/imagenes/9f07f6ed2f4a.webp" alt="Mapa de la evolución biológica abierto en el navegador como página web, con todas sus ramas desplegadas." width="1000" height="598" loading="lazy" decoding="async"><figcaption>Mapa mental tal como se ve al bajar el árbol y abrirlo en el
+navegador.</figcaption></figure>
+
+<p>Si tenemos los conocimientos suficientes, podremos incluir este mapa
+interactivo en nuestras páginas web: el menú <em>Share</em> da el código
+para insertarlo, además de un enlace para compartirlo que lleva dentro
+el diagrama entero, sin guardarlo en ningún servidor.</p>
+
+<h2>MarkSnip &#8211; Markdown Web
+Clipper</h2>
+
+<p>MarkDownload, la extensión que recomendábamos para esto, ya no está
+disponible para Chrome. La sustituye <strong>MarkSnip</strong>, una
+continuación de MarkDownload hecha por Dhruv Parikh, gratuita para uso
+no comercial.</p>
+
+<p>Esta extensión para el navegador nos permite bajar o
+<strong>copiar</strong> cualquier texto de una página web en
+<strong>formato Markdown</strong>, de forma que bastará con copiar el
+texto con el que queremos hacer nuestro mapa mental y pegarlo
+directamente en Markmap.</p>
+
+<figure><img src="recursos/blog/imagenes/b06d400c28e0.webp" alt="Extensión MarkSnip abierta sobre un artículo de este blog, con el texto convertido a Markdown y el botón Copy." width="1000" height="615" loading="lazy" decoding="async"><figcaption>Copiar un texto en formato Markdown con la extensión MarkSnip. En
+el ejemplo, un artículo de este blog.</figcaption></figure>
+
+<figure><img src="recursos/blog/imagenes/37734f0494fe.webp" alt="Editor de Markmap con el artículo copiado a la izquierda y, a la derecha, el mapa con sus apartados principales." width="1000" height="598" loading="lazy" decoding="async"><figcaption>Al pegar el texto copiado antes en Markmap obtenemos el mapa
+mental. Con la opción Level lo hemos plegado a los apartados
+principales.</figcaption></figure>
+
+<p>Podemos instalar esta extensión siguiendo los enlaces:</p>
+
+<ul>
+<li><a href="https://addons.mozilla.org/es-ES/firefox/addon/marksnip-markdown-web-clipper/" target="_blank" rel="noopener">Firefox</a></li>
+<li><a href="https://chromewebstore.google.com/detail/marksnip-markdown-web-cli/kcbaglhfgbkjdnpeokaamjjkddempipm?hl=es" target="_blank" rel="noopener">Chrome,
+Edge</a></li>
+</ul>
+
+<p><strong>Uso de IA en este trabajo</strong>: Este artículo tiene nivel
+<strong>1</strong> en el <a href="https://jjdeharo.github.io/miae/?nivel=1" target="_blank" rel="noopener">marco MIAE</a>.</p>

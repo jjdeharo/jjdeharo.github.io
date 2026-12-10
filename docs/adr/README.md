@@ -13,3 +13,4 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [5](0005-los-articulos-del-blog-se-copian-en-la-pagina.md) | Los artículos del blog se copian en la página | aceptado |
 | [6](0006-los-textos-estan-en-la-biblioteca.md) | Los textos están en la Biblioteca | aceptado |
 | [7](0007-el-buscador-tambien-busca-en-el-blog.md) | El buscador también busca en el blog, con casillas para elegir dónde | aceptado |
+| [8](0008-el-blog-y-el-diario-se-leen-dentro.md) | El blog y el Diario de IA Educativa se leen dentro, sin salir del instituto | aceptado |

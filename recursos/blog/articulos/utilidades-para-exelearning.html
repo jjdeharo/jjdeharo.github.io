@@ -1,0 +1,112 @@
+<figure><img src="recursos/blog/imagenes/0c6d19be5804.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></figure>
+
+<p><a href="https://exelearning.net/" target="_blank" rel="noopener">eXeLearning</a> es un programa de software libre para crear recursos educativos. Nos permite añadir texto, imágenes, audio, vídeo y dispone de un completo conjunto de recursos interactivos. Además, podemos insertar cualquier recurso creado fuera de eXeLearning gracias a su gestor de archivos, capaz de albergar cualquier objeto digital, y a la capacidad que tiene eXeLearning para insertarlos, aunque estén fuera del propio recurso.</p>
+
+<p>Los proyectos (nombre que se da a los archivos creados con eXe, que tienen extensión ELPX) se pueden también exportar como página web (nos dará un archivo ZIP con la web en su interior), SCORM 1.2 (utilizado por programas educativos como Moodle), ePub (para libros electrónicos) y también como página única (todo el proyecto en una única página).</p>
+
+<p><em>Actualizado el 26 de noviembre de 2026: eXeConvert importa también PDF, HTML, LaTeX y sitios web enteros, ELPX Translator tiene una versión web, eXeViewer ya funciona con Dropbox y Nextcloud, y capturas de las versiones actuales.</em></p>
+
+<p>Hemos hecho cuatro aplicaciones que ofrecen apoyo al programa:</p>
+
+<ul>
+<li><strong><a href="https://exe-style-editor.github.io/" target="_blank" rel="noopener">EdEX</a></strong> para crear y editar estilos.</li>
+
+<li><strong><a href="https://execonvert.github.io/" target="_blank" rel="noopener">eXeConvert</a></strong>, para exportar e importar entre diversos formatos (ELP, DOCX, MD, PDF) con el ELPX como centro.</li>
+
+<li><strong><a href="https://visor-webzip.github.io/" target="_blank" rel="noopener">Visor Web-ZIP</a></strong> para publicar y compartir fácilmente los proyectos creados con eXeLearning.</li>
+
+<li><a href="https://elpx-translator-desktop.github.io/" target="_blank" rel="noopener">ELPX Translator Desktop</a> para traducir mediante el uso de la IA los proyectos ELPX.</li>
+</ul>
+
+<hr>
+
+<figure><img src="recursos/blog/imagenes/d111f5f29dce.svg" alt="" loading="lazy" decoding="async"></figure>
+<h2>EdEX</h2>
+
+<p><a href="https://exe-style-editor.github.io/" target="_blank" rel="noopener">EdEX</a> es un editor de estilos que permite utilizar diversas fuentes:</p>
+
+<ul>
+<li>Por defecto, aparece un ejemplo cargado con el estilo base de eXeLearning. Podemos empezar a modificarlo o seleccionar cualquiera del resto de estilos que vienen con eXeLearning.</li>
+
+<li>Cargar un estilo en formato ZIP de cualquier versión. Muchos estilos de eXeLearning 2.x se convierten a un formato actual editable.</li>
+
+<li>Cargar un archivo ELPX y trabajar directamente con él y el estilo que lleva incorporado. Podremos extraer el estilo por separado y volver a guardar el ELPX que lo incorporará.</li>
+</ul>
+
+<p>Una vez que comencemos a modificarlo, podremos hacerlo a través de las pestañas que hay en el panel izquierdo o pulsando el botón para cambiar a modo edición por clic (el botón que hay en la esquina superior derecha).</p>
+
+<figure><img src="recursos/blog/imagenes/b541b0b76113.webp" alt="EdEX con las pestañas Proyecto, Ajustes y Archivos y el botón de edición por clic marcados" width="1000" height="625" loading="lazy" decoding="async"></figure>
+
+<figure><img src="recursos/blog/imagenes/7cf78c67ce4d.svg" alt="" loading="lazy" decoding="async"></figure>
+<h2>eXeConvert</h2>
+
+<p>eXeConvert permite convertir entre diferentes formatos, donde el ELPX es el formato central. </p>
+
+<ul>
+<li><strong>ELP</strong>. Es el formato de las versiones anteriores. Cualquier ELP cargado en el programa es automáticamente convertido en ELPX que podremos guardar en el ordenador o convertirlo en DOCX, MD o PDF.</li>
+
+<li><strong>DOCX</strong>. Podemos exportar el ELPX hacia DOCX, pero también importar el DOCX para generar un ELPX. Los diferentes niveles de encabezados definen las páginas, subpáginas y los iDevices. 
+<ul>
+<li>En el caso ELPX -&gt; DOCX, se crearán los encabezados siguiendo la pauta: Los títulos de las páginas se convertirán en encabezado 1, los de las subpáginas en encabezado 2, las subpáginas de las subpáginas, encabezado 3, etc. Los títulos de los iDevices serán los próximos encabezados no usados (el 2, 3, …). Los encabezados propios que ya lleven los iDevices se adaptan a esta estructura descendente, hasta un máximo de 6 niveles.</li>
+
+<li>Para el caso opuesto DOCX -&gt; ELPX se sigue el mismo proceso, pero el usuario decide cuántos niveles de páginas habrá.</li>
+</ul>
+</li>
+
+<li><strong>MD</strong>. Corresponde al formato Markdown. Se pueden insertar las imágenes, o no, en el texto, aunque no es aconsejable sin un motivo concreto, ya que se codifican en base64 y el archivo quedará lleno de caracteres no legibles. Exportar en este formato es muy útil para extraer únicamente el texto con un formato bien definido. Se siguen las mismas reglas de importación/exportación con encabezados que en el formato DOCX.</li>
+
+<li><strong>PDF</strong>. El ELPX se puede guardar en formato PDF. También se puede importar un PDF para generar un ELPX: se usa el conversor de <a href="https://edimarkdown.github.io/" target="_blank" rel="noopener">EdiMarkdown</a>, que permite elegir las páginas, quitar los encabezados y pies repetidos, conservar las imágenes y reconocer el texto de las páginas escaneadas. Se recupera el contenido, no el diseño.</li>
+
+<li><strong>HTML y LaTeX</strong>. Se pueden importar páginas web y documentos LaTeX para generar un ELPX. En los documentos LaTeX, las fórmulas se conservan editables.</li>
+
+<li><strong>Sitios web enteros</strong>. Un ZIP con varias páginas enlazadas entre sí, como el que exporta Google Takeout de un sitio de Google Sites, se importa completo: una página de eXeLearning por cada una, con el orden del menú.</li>
+</ul>
+
+<p>Cuando exportemos a DOCX, MD o PDF, podremos elegir qué páginas queremos exportar: todas o solo alguna. Además de la web, hay una versión para la terminal, con instaladores para Linux, Windows y macOS, que permite automatizar las conversiones.</p>
+
+<figure><img src="recursos/blog/imagenes/36b7e9613e2c.webp" alt="Pantalla principal de eXeConvert con los formatos que admite" width="1000" height="792" loading="lazy" decoding="async"></figure>
+
+<figure><img src="recursos/blog/imagenes/42ecbbcf906b.webp" alt="Infografía de eXeConvert con los formatos de entrada y de salida" width="1000" height="906" loading="lazy" decoding="async"><figcaption>Infografía: Formatos con los que trabaja eXeConvert</figcaption></figure>
+
+<p><strong>Sugerencia</strong>: Podemos crear la estructura de un recurso en Markdown utilizando una IA y diciéndole que utilice encabezados para los diferentes niveles del índice. Al convertir en ELPX este archivo, obtendremos la estructura completa de páginas y subpáginas de una forma muy sencilla.</p>
+
+<figure><img src="recursos/blog/imagenes/8f44b4a54588.svg" alt="" loading="lazy" decoding="async"></figure>
+<h2>Visor Web-ZIP</h2>
+
+<p><a href="https://visor-webzip.github.io/" target="_blank" rel="noopener">Visor Web-ZIP</a> es un programa que nos permite publicar y compartir un <strong>ELPX</strong> o un proyecto exportado en <strong>ZIP</strong> (de cualquier versión de eXeLearning) simplemente subiendo a Drive, Dropbox, Nextcloud, Box.com o un sistema similar el archivo.</p>
+
+<p>Visor Web-ZIP en realidad permite publicar cualquier recurso digital y para ello dispone de varios visores. Puedes obtener más información sobre esto último en el artículo: <a href="#blog/visor-web-zip-publica-y-comparte-tus-recursos-educativos-desde-tu-almacenamiento-favorito-en-la-nube">Visor Web-ZIP: Publica y comparte tus recursos educativos desde tu almacenamiento favorito en la nube</a>.</p>
+
+<p>Para publicar un ELPX o un proyecto exportado como página web en ZIP, únicamente necesitamos:</p>
+
+<ol>
+<li>Subir el archivo a un sistema de almacenamiento en la nube y compartirlo para que todos puedan verlo (Google Drive solo permite archivos de unos 25MB, si nuestro recurso ocupa más, habrá que utilizar otro servicio).</li>
+
+<li>Pegar el enlace para compartir que hemos obtenido en la nube en la opción B del programa y copiar el enlace que nos proporciona. Con ese enlace cualquiera podrá ver en su navegador nuestro proyecto.</li>
+</ol>
+
+<p>Se pueden poner fechas de apertura y cierre de visualización del recurso. Véase el artículo anterior para saber cómo hacerlo.</p>
+
+<figure><img src="recursos/blog/imagenes/d39a758ba2d3.webp" alt="Pantalla de inicio del Visor Web-ZIP con el campo de la opción B marcado" width="1000" height="520" loading="lazy" decoding="async"></figure>
+
+<p>En la siguiente presentación se explica con más detalle el proceso, incluyendo los límites de distintos servicios y cómo subir archivos de hasta 2GB para compartir.</p>
+
+<p class="marco"><a href="https://docs.google.com/presentation/d/e/2PACX-1vQBkRlQYppnwQQc7HRwe5KTPZ6GgvRQAsm88Bt-pos7h_wii9nVpATx7ZuD4E96XSZnUPpkGKFuWXn4/pubembed?start=false&loop=false&delayms=3000" target="_blank" rel="noopener">Abrir el contenido insertado en una pestaña nueva</a></p>
+
+<p><strong>Actualización</strong>: Actualmente está disponible <a href="https://exeviewer.intef.es/" target="_blank" rel="noopener">eXeViewer</a>, un visor de archivos ELPX y ZIP de eXeLearning que permite publicar los contenidos de forma similar a Visor Web-ZIP, también cuando los archivos se alojan en Dropbox o Nextcloud.</p>
+
+<h2>ELPX Translator Desktop</h2>
+
+<p>A diferencia del resto de programas, la versión principal no es una página web, sino una aplicación que debe ser instalada en el ordenador local. El motivo es que, al hacer uso de un modelo de traducción de IA, los requerimientos de cálculo son demasiado exigentes para ser llevados a cabo por un navegador. Existe también una <a href="https://elpx-translator-desktop.github.io/app/" target="_blank" rel="noopener">versión web</a>, que traduce mediante la clave API de un servicio de IA del propio usuario; en ese caso, el texto se envía a ese servicio.</p>
+
+<p>Hay dos versiones para Linux (una para derivados de Debian y una AppImage), una para Windows y otra para macOS.</p>
+
+<figure><img src="recursos/blog/imagenes/3a7e6c995561.webp" alt="Ventana de ELPX Translator Desktop en modo local, con el archivo, la salida y los idiomas de origen y destino" width="980" height="417" loading="lazy" decoding="async"></figure>
+
+<p>El funcionamiento es bien sencillo. Se indica qué archivo ELPX se quiere traducir, se elige el idioma al que se traducirá y se pulsa el botón Traducir.</p>
+
+<p>Por defecto, la aplicación de escritorio utiliza modelos de código abierto que se ejecutan en local, por lo tanto, no se envían datos a ningún lado. <strong>M2M100 418M</strong> de Meta para todos los idiomas, excepto euskera y <strong>OPUS-MT</strong>, que es de la Universidad de Helsinki (Helsinki-NLP), para euskera.</p>
+
+<p>Más información y descargas en la página web del proyecto <a href="https://elpx-translator-desktop.github.io/" target="_blank" rel="noopener">ELPX Translator Desktop</a>.</p>
+
+<p><strong>Nota</strong>: El texto de este artículo tiene <strong>nivel 0</strong> en el <a href="https://jjdeharo.github.io/miae/?nivel=0" target="_blank" rel="noopener">Marco para la integración de la IA generativa</a>.</p>

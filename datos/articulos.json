@@ -1,6 +1,7 @@
 [
  {
   "titulo": "Vilamussol, un pueblo real de agentes de IA",
+  "slug": "vilamussol-un-pueblo-real-de-agentes-de-ia",
   "url": "https://educacion.bilateria.org/vilamussol-un-pueblo-real-de-agentes-de-ia",
   "fecha": "2026-12-02",
   "resumen": "Vilamussol dibuja como un pueblo los agentes de IA que trabajan en un NAS: cada proyecto es una casa y cada agente, un vecino con su oficio. Todo lo que se ve es real. Los vecinos se pasan el trabajo, el Mochuelo atiende los fallos y propone ordenanzas en un concejo semanal, y el bando, la crónica y las biografías guardan la memoria del pueblo.",
@@ -10,6 +11,7 @@
  },
  {
   "titulo": "Diario de IA Educativa: un periódico que escriben agentes de IA a partir de tres comunidades docentes",
+  "slug": "diario-de-ia-educativa-un-periodico-que-escriben-agentes-de-ia-a-partir-de-tres-comunidades-docentes",
   "url": "https://educacion.bilateria.org/diario-de-ia-educativa-un-periodico-que-escriben-agentes-de-ia-a-partir-de-tres-comunidades-docentes",
   "fecha": "2026-11-28",
   "resumen": "El Diario de IA Educativa recoge cada mañana lo que se habló el día anterior en tres comunidades docentes de Telegram y lo explica para cualquier docente. Lo escriben, revisan, ilustran y traducen agentes de IA. Este artículo explica sus secciones, cómo se hace, las formas de leerlo y sus límites.",
@@ -19,6 +21,7 @@
  },
  {
   "titulo": "El tiempo en Montflorit: una web de barrio que aprende de sus errores",
+  "slug": "el-tiempo-en-montflorit-una-web-de-barrio-que-aprende-de-sus-errores",
   "url": "https://educacion.bilateria.org/el-tiempo-en-montflorit-una-web-de-barrio-que-aprende-de-sus-errores",
   "fecha": "2026-11-27",
   "resumen": "El tiempo en Montflorit da la previsión de un barrio de Cerdanyola del Vallès con datos de muchas fuentes, la corrige cada día con lo que se mide allí y deja que unos agentes de inteligencia artificial la construyan, la revisen y la reparen. El artículo explica cómo funciona, cuánto acierta y cómo puede servir de base para proyectos más sencillos en los centros educativos.",
@@ -28,6 +31,7 @@
  },
  {
   "titulo": "Sirena: diagramas para clase sin saber dibujar ni programar",
+  "slug": "sirena-diagramas-para-clase-sin-saber-dibujar-ni-programar",
   "url": "https://educacion.bilateria.org/sirena-diagramas-para-clase-sin-saber-dibujar-ni-programar",
   "fecha": "2026-11-26",
   "resumen": "Sirena es un editor libre de diagramas Mermaid que funciona en el navegador, sin cuenta ni servidor. Permite pedir el código de un diagrama a un chat de IA, pegarlo y retocarlo a la vista sin conocer la sintaxis: orientación, colores, temas o fórmulas. El diagrama se descarga como imagen o PDF, se guarda en el navegador y se comparte con un enlace que lo lleva dentro.",
@@ -37,6 +41,7 @@
  },
  {
   "titulo": "Cuatro formas de usar la IA: chat, agente en la nube, aplicación de escritorio y consola",
+  "slug": "cuatro-formas-de-usar-la-ia-chat-agente-en-la-nube-aplicacion-de-escritorio-y-consola",
   "url": "https://educacion.bilateria.org/cuatro-formas-de-usar-la-ia-chat-agente-en-la-nube-aplicacion-de-escritorio-y-consola",
   "fecha": "2026-11-23",
   "resumen": "Las grandes empresas de IA ofrecen sus modelos de cuatro formas: el chat en la web, el agente en la nube, la aplicación de escritorio y la consola. Este artículo explica dónde trabaja cada una, a qué puede llegar, qué se puede usar en España y con qué plan, y por qué la consola es la que llega más lejos.",
@@ -46,6 +51,7 @@
  },
  {
   "titulo": "Cómo publicar los recursos de eXeLearning",
+  "slug": "como-publicar-los-recursos-de-exelearning",
   "url": "https://educacion.bilateria.org/como-publicar-los-recursos-de-exelearning",
   "fecha": "2026-11-08",
   "resumen": "Un recurso de eXeLearning se puede compartir hoy con un enlace, como un documento de Drive, sin servidor propio. Este artículo reúne todas las vías, la mayoría del propio equipo de eXeLearning: Google Drive, eXeViewer, Visor Web-ZIP, Nextcloud, eXeLearning Cloud, Moodle, WordPress, Omeka S, GitHub Pages y Procomún, con los pasos mínimos de cada una y sus límites.",

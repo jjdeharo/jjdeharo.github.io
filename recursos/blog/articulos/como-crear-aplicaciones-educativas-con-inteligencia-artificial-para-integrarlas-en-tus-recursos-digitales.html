@@ -1,0 +1,360 @@
+<p>Gracias a los chatbots de IA como <a href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a>, <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a>, <a href="https://grok.com/" target="_blank" rel="noopener">Grok</a>, <a href="https://chat.qwen.ai/" target="_blank" rel="noopener">Qwen</a>, <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>, <a href="https://kimi.ai/" target="_blank" rel="noopener">Kimi</a> o <a href="https://chat.mistral.ai/" target="_blank" rel="noopener">Le Chat</a> de Mistral, podemos crear pequeñas aplicaciones educativas que podemos utilizar como material para nuestras clases, como forma de repasar o practicar determinados aspectos del currículo o reforzar conocimientos.</p>
+
+<p>Con estos chatbots se pueden realizar estos programas y, en la mayoría, probarlos <em>in situ</em>, es decir, sin salir del chatbot, por lo que <strong>hacer una aplicación es tan sencillo como proponerle una idea y dejar que la IA le dé forma digital</strong>.</p>
+
+<p>Actualmente, se conoce esta técnica para crear programas con el nombre de <em><strong>vibe coding</strong></em>. Según <a href="https://es.wikipedia.org/wiki/Vibe_coding" target="_blank" rel="noopener">Wikipedia</a>, el término se acuñó en febrero de 2025 y se podría traducir como <strong>programación de vibraciones</strong> o <strong>programar por sensaciones</strong>.</p>
+
+<p><em>Actualizado el 25 de noviembre de 2026: revisado cómo crear, compartir y descargar las aplicaciones en cada chatbot, con capturas nuevas de Claude, Gemini, DeepSeek, WordPress y eXeLearning. ChatGPT ya no tiene lienzo y Claude solo comparte con enlace en sus planes de pago. Lo que ofrece hoy cada chatbot se compara en la <a href="#blog/creacion-de-herramientas-educativas-con-inteligencia-artificial-guia-para-docentes-sin-programacion">guía para crear herramientas educativas con IA</a>.</em></p>
+
+<figure><audio controls preload="none" src="https://archive.org/download/bilateria/aplicaciones-educativas-con-ia-recursos-digitales-2026.mp3"></audio><figcaption>Pódcast del artículo realizado por Gemini Notebook</figcaption></figure>
+
+<p>Tabla de contenidos</p>
+
+<h2>Creación de una mini-aplicación educativa</h2>
+
+<p><strong>Preparación inicial</strong></p>
+
+<p>En algunos chatbots hay que seleccionar algunas opciones antes de pedirle el programa:</p>
+
+<ul>
+<li>En <strong>Qwen</strong> hay que elegir el modo «Desarrollo web».</li>
+
+<li>En <strong>Vibe</strong> (antes Le Chat), de Mistral, ya no está la opción «Canvas» que había en el desplegable «Herramientas».</li>
+
+<li>En <strong>Gemini</strong> debemos elegir «Canvas» en el menú de herramientas, dentro de «Más herramientas».</li>
+</ul>
+
+<p>Con el resto de chatbots no es necesario realizar ninguna acción previa inicial.</p>
+
+<p><strong>Definir la idea para la IA</strong></p>
+
+<p>Se trata simplemente de proporcionarle a la IA la idea que tenemos y que queremos que convierta en aplicación. Un prompt inicial para que la IA haga nuestra aplicación podría ser:</p>
+
+<p>Haz una aplicación <strong>interactiva</strong> en <strong>HTML</strong> para que los alumnos comprendan el significado de la razón trigonométrica del seno de un ángulo y puedan practicarlo. La aplicación tiene que ser <strong>responsiva</strong> y <strong>atractiva visualmente</strong></p>
+
+<p>Hemos marcado en negrita varios aspectos que debemos tener en cuenta, sobre todo los dos primeros:</p>
+
+<ul>
+<li>En formato <strong>HTML</strong>, ya que es fundamental para facilitar su difusión. De lo contrario, podríamos obtener un programa en <strong>Python</strong> u otros lenguajes que dificultarían su acceso y uso generalizado. Al generarlo en <strong>HTML</strong>, obtendremos una página web accesible desde cualquier navegador.</li>
+
+<li><strong>Interactiva.</strong> Para evitar que la página sea estática o con poca interacción, es importante indicarlo claramente.</li>
+
+<li><strong>Responsiva.</strong> Este término hace referencia a la adaptabilidad a diferentes dispositivos. Si queremos que la aplicación funcione bien en dispositivos móviles, debemos especificar que debe ser <strong><em>responsiva</em></strong>, asegurando así una correcta visualización y usabilidad en distintos tamaños de pantalla.</li>
+
+<li><strong>Diseño atractivo.</strong> Para mejorar la apariencia visual, es recomendable mencionarlo, ya que muchas veces los programas presentan un diseño demasiado simple.</li>
+</ul>
+
+<p>Además, si creamos aplicaciones tipo <strong>test</strong>, ejercicios o preguntas interactivas, conviene especificar que el contenido debe generarse de forma <strong>aleatoria</strong>. Esto permitirá que el orden y la selección de ejercicios varíen en cada ocasión, haciendo la experiencia más dinámica y enriquecedora.</p>
+
+<p>Por supuesto, <strong>podemos añadir todas las instrucciones que pensamos que deberá tener nuestra aplicación</strong>, sabiendo siempre que no podemos complicarla excesivamente o la IA no será capaz de llevar a cabo nuestra idea.</p>
+
+<p><strong>Visualización del resultado</strong>: Al terminar de escribir el código, las IA nos mostrarán la vista previa del programa, aunque en <strong>ChatGPT</strong> hay que pasar a la vista previa en el cuadro del código y en <strong>DeepSeek</strong> hay que pulsar «Ejecutar». El resto de chatbots nos muestran el resultado final directamente.</p>
+
+<h3>Mejorar el programa</h3>
+
+<p>Si lo que obtenemos la primera vez es muy diferente a lo que esperábamos, es más útil añadir lo que le falta a la aplicación en el prompt inicial, en lugar de ir haciendo mejoras sucesivas, es decir, <strong>iniciar una conversación nueva ampliando el primer prompt con las carencias que hemos visto</strong>. Una vez tenemos algo más cercano a lo que deseábamos, podemos empezar la conversación con la IA para ir mejorando el resultado.</p>
+
+<p>Una vez tenemos una primera versión aceptable, deberemos <strong>refinarla</strong> dándole indicaciones adicionales (cambiar el color, añadir un selector de idioma, agregar un botón de ayuda, eliminar un botón, optimizarla para dispositivo móvil, etc.). Después de unas pocas, o muchas iteraciones, obtendremos el producto final: un programa hecho a la medida del profesorado y del alumnado al que va dirigido, todo un lujo absolutamente impensable hace tan solo un par de cursos.</p>
+
+<p>No obstante, si observamos que no conseguimos obtener lo que queremos, quizás la solución sea <strong>fragmentar</strong> la aplicación en otras más pequeñas. Por ejemplo, en lugar de una aplicación para practicar las razones trigonométricas, será más sencillo para la IA si hacemos una aplicación para cada una de ellas.</p>
+
+<h3>Qué hacer cuando llegamos al límite de interacciones en un chatbot</h3>
+
+<p>Es frecuente que, a medida que el chatbot nos hace el programa, le vayamos pidiendo mejoras sucesivas y también es frecuente que alcancemos el límite máximo de mensajes, sobre todo si usamos las versiones gratuitas.</p>
+
+<p>En ese caso debemos pasar el código a otro chatbot diferente o en el mismo chatbot, pero en otra cuenta, si disponemos de más de una en el mismo. </p>
+
+<p>Una vez lo hemos pasado, le podemos decir las mejoras que debe hacer.</p>
+
+<p>Para pasar el programa de un chatbot a otro, podemos hacer dos cosas:</p>
+
+<ul>
+<li>Si el programa es breve y con pocas líneas, lo podemos copiar y pegar directamente en el nuevo chatbot.</li>
+
+<li>Si tiene cierta longitud, nos puede decir que excede la longitud máxima permitida en un chat. En ese caso, si el chatbot lo permite, lo podemos <strong>descargar</strong> en formato HTML. Algunos chatbots como Claude, Gemini o DeepSeek tienen un botón para ello. Con el resto podemos utilizar un programa como el bloc de notas de Windows. Copiamos y pegamos en el bloc de notas el contenido del programa y lo guardamos con extensión HTML, por ejemplo: <em>mi_programa.html</em>. Es importante que el archivo final sea un archivo de texto puro, es decir, no sirve un archivo de Word o similar.<br>Este archivo se lo podemos <strong>subir</strong> al nuevo chatbot para que lo continúe donde lo dejamos. </li>
+</ul>
+
+<h2>Cómo compartir nuestra aplicación con el alumnado</h2>
+
+<p><strong>Actualización</strong> (enero 2026): Se ha desarrollado <a href="https://visor-webzip.github.io/" target="_blank" rel="noopener">Visor Web-ZIP</a>, un programa que permite publicar directamente desde Google Drive, Dropbox, etc. Puedes leer: <a href="#blog/visor-web-zip-publica-y-comparte-tus-recursos-educativos-desde-tu-almacenamiento-favorito-en-la-nube">Visor Web-ZIP: Publica y comparte tus recursos educativos desde tu almacenamiento favorito en la nube.</a></p>
+
+<p>Cuando finalmente obtenemos una aplicación que damos por buena y definitiva, habrá que compartirla con los alumnos. Dependiendo del recurso o plataforma que vayamos a utilizar, hay 3  posibilidades básicas:</p>
+
+<ol>
+<li><strong>Obtener un enlace directo a la aplicación</strong>. Está disponible en Gemini y Qwen con cualquier cuenta, y en Claude y ChatGPT solo con sus planes de pago. Este sistema es el más sencillo, ya que lo podemos publicar nada más creado el recurso.</li>
+
+<li><strong>Insertar el código en el recurso</strong>. Para integrar en los medios digitales utilizados.</li>
+
+<li><strong>Descargar el programa como página web</strong>. Para enviar o poner a disposición del alumnado como recurso independiente, insertar a través de un Iframe o ponerlo en nuestra propia página web en GitHub (véase más adelante).</li>
+</ol>
+
+<h3>1. Obtener un enlace directo a la aplicación en Claude, Gemini, ChatGPT y Qwen.</h3>
+
+<p>Cada chatbot lo hace a su manera.</p>
+
+<h4>1a. Compartir en Claude</h4>
+
+<p>Con un plan de pago, pulsamos <em>Compartir</em> en el artefacto y, en <em>Acceso general</em>, elegimos que pueda abrirlo cualquiera con el enlace. La mayoría de los artefactos compartidos así se abren sin iniciar sesión. Con el plan gratuito, los artefactos nuevos no se pueden compartir con un enlace; los publicados antes de septiembre de 2026 con el botón <em>Publish</em> siguen funcionando.</p>
+
+<figure><img src="recursos/blog/imagenes/27d32e64dda3.webp" alt="Pestaña Compartir del diálogo de un artefacto de Claude, con el acceso general en Solo tú." width="352" height="380" loading="lazy" decoding="async"><figcaption>En la pestaña Compartir, el acceso general decide quién puede abrir el artefacto.</figcaption></figure>
+
+<p><strong>El enlace del artefacto se puede proporcionar a los alumnos para que accedan a la aplicación</strong>. Si queremos poder cambiar más adelante la dirección sin volver a difundirla, podemos usar un acortador de direcciones como <a href="https://ja.cat/" target="_blank" rel="noopener">https://ja.cat</a> o <a href="https://kutt.it/" target="_blank" rel="noopener">https://kutt.it</a>, que permiten modificar la dirección larga sin modificar la corta.</p>
+
+<p>Puede verse un par de ejemplos de aplicaciones: para <a href="https://claude.site/artifacts/248c52a3-4a2a-4f3c-9869-b9445c5a9fda" target="_blank" rel="noopener">ordenar palabras</a> y otra para practicar <a href="https://claude.site/artifacts/3384f8ff-447f-46b5-90c2-d3aeaa7296a7" target="_blank" rel="noopener">operaciones básicas</a> en matemáticas publicadas ambas con el sistema anterior, que siguen funcionando.</p>
+
+<h4>1b. Publicar en ChatGPT</h4>
+
+<p>ChatGPT retiró su lienzo el 28 de mayo de 2026 y, con él, la opción de compartir las aplicaciones que se explicaba aquí; los dos ejemplos que enlazábamos ya no funcionan. Hoy publica aplicaciones con su función <a href="https://help.openai.com/en/articles/20001339" target="_blank" rel="noopener">Sites</a>, solo en los planes de pago (Plus, Pro, Business y Enterprise). Con la versión gratuita, lo más sencillo es descargar el programa y publicarlo por nuestra cuenta, como se explica más adelante.</p>
+
+<h4>1c. Publicar en Gemini</h4>
+
+<p>En el lienzo disponemos de un botón para compartir y allí obtendremos el enlace, que se crea al momento y se abre sin iniciar sesión. Si la aplicación usa la IA de Gemini, quien la use sí tendrá que iniciar sesión.</p>
+
+<figure><img src="recursos/blog/imagenes/10953c50b7bd.webp" alt="Diálogo Enlace público para compartir Pizarra de Gemini, con el enlace y el botón Copiar enlace." width="446" height="360" loading="lazy" decoding="async"></figure>
+
+<h4>1d. Desplegar en Qwen</h4>
+
+<p>En el modo «Desarrollo web», el botón <em>Desplegar</em> crea un enlace público que se abre sin iniciar sesión. Quien lo recibe puede usar la aplicación, pero no copiarla ni modificarla.</p>
+
+<h3>2. Insertar el código en el recurso</h3>
+
+<p>Con este método lo que hacemos es utilizar directamente el código generado con la IA para insertarlo en el <strong>interior del recurso digital</strong> o plataforma que usemos. Para ello solo debemos utilizar el botón <strong>copiar</strong> que muestran los chatbots junto al código. En Claude, que ya no muestra el código junto al artefacto, podemos pedirle que lo escriba en el chat o descargar el HTML y copiar su contenido.</p>
+
+<figure><img src="recursos/blog/imagenes/066efc60ac08.webp" alt="Cabecera del cuadro de código de DeepSeek con los botones Copiar, Descargar y Ejecutar." width="1000" height="65" loading="lazy" decoding="async"><figcaption>Botón Copiar en DeepSeek. Los demás chatbots tienen uno parecido junto al código.</figcaption></figure>
+
+<p>Este código lo podremos insertar en eXeLearning, Google Sites, WordPress, Moodle y otros servicios o plataformas. Consulta los apartados correspondientes, más adelante, para saber cómo hacerlo.</p>
+
+<h3>3. Descargar el programa como página web</h3>
+
+<p>Podemos descargar el programa que previamente le hemos pedido a la IA en formato HTML. En <strong>Claude</strong> (<em>Compartir</em>, pestaña <em>Exportación</em>, opción <em>HTML</em>), <strong>Gemini</strong> (<em>Exportar</em>, <em>Descargar código</em>) y <strong>DeepSeek</strong> (<em>Descargar</em>), tenemos un botón para hacerlo.</p>
+
+<figure><img src="recursos/blog/imagenes/ceb30cb31327.webp" alt="Pestaña Exportación del diálogo de compartir un artefacto de Claude, con las opciones HTML, Markdown y PDF." width="352" height="300" loading="lazy" decoding="async"><figcaption>Descargar como página web en Claude.</figcaption></figure>
+
+<figure><img src="recursos/blog/imagenes/67c60bc4a415.webp" alt="Menú Exportar del lienzo de Gemini con las opciones Google Sites y Descargar código." width="300" height="120" loading="lazy" decoding="async"><figcaption>Descargar el código en Gemini.</figcaption></figure>
+
+<p>Para el resto de IA:</p>
+
+<ol>
+<li>Deberemos copiar el código con el botón copiar que todos llevan incorporados en alguna parte del código. </li>
+
+<li>Pegamos el contenido en un documento vacío de texto y lo guardamos (en formato de <strong>texto sin formato</strong>, también llamado texto puro o texto plano) con extensión «.html». La siguiente imagen indica cómo hacerlo con un documento de Google:</li>
+</ol>
+
+<figure><img src="recursos/blog/imagenes/31226ffe2f53.webp" alt="" width="578" height="506" loading="lazy" decoding="async"></figure>
+
+<p>Cuando lo guardemos, debemos asegurarnos que la extensión (formada por las letras tras el punto) sea <strong>html</strong>. Es decir: <strong>mi_aplicacion.html</strong></p>
+
+<p>Lo que hemos obtenido es una página web que podemos abrir con cualquier navegador y que contiene nuestra aplicación.</p>
+
+<h4>Qué hacer con la página web que hemos descargado</h4>
+
+<ul>
+<li><strong>Enviarla</strong> por correo electrónico para que la abran desde sus dispositivos.</li>
+
+<li><strong>Adjuntarla</strong> en nuestra plataforma preferida como Google Classroom, Drive, Dropbox, etc., para que el alumnado pueda acceder a ella.</li>
+
+<li><strong>Insertarla</strong> en eXeLearning, WordPress o Moodle. Consultar el apartado correspondiente más adelante para ver el proceso.</li>
+
+<li><strong>Crear nuestra página web</strong> en un sitio como <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> y publicarla allí (véase más adelante).</li>
+</ul>
+
+<h2>Inserción de la aplicación en plataformas y servicios</h2>
+
+<p>A continuación veremos cómo añadir el programa a distintas plataformas educativas de uso habitual.</p>
+
+<h3>Google Sites</h3>
+
+<p>Debemos copiar el código tal como se explicó en la sección <strong>Insertar el código en el recurso</strong>.</p>
+
+<p>En el modo edición de Google Sites pulsamos en el menú lateral sobre la opción I<strong>nsertar &gt; Insertar código &gt; Siguiente &gt; Insertar</strong> y allí pegamos el código que hemos copiado de la IA. La mini-aplicación aparecerá en nuestra web y le podremos dar el tamaño que queramos.</p>
+
+<figure><img src="recursos/blog/imagenes/b86104a15a7c.webp" alt="" width="1000" height="506" loading="lazy" decoding="async"><figcaption>Pasos a seguir para insertar una aplicación en Google Sites</figcaption></figure>
+
+<figure><img src="recursos/blog/imagenes/169370ddd5a4.webp" alt="" width="962" height="814" loading="lazy" decoding="async"><figcaption>La aplicación una vez insertada</figcaption></figure>
+
+<h3>WordPress</h3>
+
+<p>Si tenemos un blog con WordPress, podremos incluir aplicaciones en las entradas que hagamos. </p>
+
+<p>Para ello, insertaremos el bloque <strong>HTML personalizado</strong> y allí pegaremos el código.</p>
+
+<figure><img src="recursos/blog/imagenes/c9132ee28b89.webp" alt="Ventana del bloque HTML personalizado de WordPress, con el código a la izquierda y la vista previa de la aplicación a la derecha." width="772" height="536" loading="lazy" decoding="async"><figcaption>El bloque HTML personalizado abre una ventana con el código a la izquierda y la vista previa a la derecha.</figcaption></figure>
+
+<p>Así obtenemos una aplicación insertada que puedes probar a continuación (esta aplicación fue hecha con <strong>Claude</strong> y mejorada con <strong>DeepSeek</strong>). Solo funciona desde el ordenador:</p>
+
+&lt;!DOCTYPE html>
+
+    
+        <h2>Clasifica seres vivos y no vivos</h2>
+        Puntos: 0
+        
+        
+        
+        
+            
+                <h2>Seres vivos</h2>
+            
+            
+                <h2>Seres no vivos</h2>
+            
+        
+
+        
+            
+            
+            
+        
+
+        
+        
+        
+            <p>Aplicación hecha por <a href="https://bilateria.org/" target="_blank" rel="noopener">Juan José de Haro</a></p>
+            <p>Esta obra está bajo una <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">licencia Creative Commons BY-SA</a></p>
+        
+    
+
+    
+
+<p>Uno de los problemas que hemos tenido con WordPress (este blog lo usa) es que a veces el color de fondo de la aplicación se extiende a todo el artículo del blog, lo que hace que quede estéticamente muy mal. Para solucionarlo, solo tenemos que decirle a la IA algo como esto:</p>
+
+<p>Quiero insertar este código en WordPress, pero me cambia el fondo y la letra de toda la página del post. ¿Puedes hacer que el formato de la aplicación se limite al contenedor de la zona de la aplicación? Escribe el código completo y funcional</p>
+
+<p>Esto nos dará un nuevo código apto para ser incluido en nuestro blog. Esto mismo hemos tenido que hacer para que la aplicación que hay insertada anteriormente no modificase todo el aspecto del blog.</p>
+
+<h3>eXeLearning</h3>
+
+<p><a href="https://exelearning.net/" target="_blank" rel="noopener">eXeLearning</a> es un programa de código abierto que permite crear recursos educativos completos en el que también podremos añadir nuestros programas.</p>
+
+<h4>Insertar el código en un iDevice (recomendado)</h4>
+
+<p>La aplicación debe ser <strong>adaptada</strong> antes de introducirla en un iDevice (nombre de los bloques de contenidos en eXeLearning) con el siguiente prompt:</p>
+
+<p>Quiero hacer la aplicación para eXeLearning que será puesta en un iDevice y que, por tanto, no deberá tener etiquetas HTML: head, body ni style. Debe ser HTML puro con los estilos en línea y scripts. El formato de la aplicación debe estar limitado al contenedor de la propia aplicación para que no afecte al resto del iDevice.  Escribe el código completo y funcional</p>
+
+<p>Una vez tengamos el nuevo código, lo <strong>copiamos</strong> y podremos usar cualquiera de estos dos botones para insertarlo.</p>
+
+<figure><img src="recursos/blog/imagenes/b5f07a559dd0.webp" alt="Barra del editor de texto de eXeLearning con los botones Pegar fragmento HTML y Editar el código fuente marcados en rojo." width="640" height="126" loading="lazy" decoding="async"><figcaption>Podemos usar cualquiera de estos botones para insertar la aplicación en el iDevice: Pegar fragmento HTML (embeber código) o Editar el código fuente.</figcaption></figure>
+
+<figure><img src="recursos/blog/imagenes/143d8e31d965.webp" alt="Ventana Pegar fragmento HTML (embeber código) de eXeLearning con el código de una aplicación pegado." width="388" height="324" loading="lazy" decoding="async"><figcaption>El código se pega en la ventana del botón Pegar fragmento HTML (embeber código).</figcaption></figure>
+
+<p>Ya podemos guardar el iDevice y previsualizar el resultado:</p>
+
+<figure><img src="recursos/blog/imagenes/c27f991dea18.webp" alt="iDevice de texto de eXeLearning con la aplicación de ejemplo ya insertada." width="1000" height="302" loading="lazy" decoding="async"><figcaption>La aplicación una vez insertada en eXeLearning.</figcaption></figure>
+
+<h4>Descargar un archivo HTML para añadirlo a eXeLearning</h4>
+
+<p>Este método es alternativo al anterior y lo podemos usar si por algún motivo no nos ha ido bien.</p>
+
+<ul>
+<li>Una vez hemos creado el programa, lo <strong>guardamos</strong> como página web, tal como se indicó en el apartado Descargar el programa como página web. </li>
+
+<li>Insertamos un iDevice de cualquier tipo, por ejemplo: Texto</li>
+</ul>
+
+<ul>
+<li>Pulsamos el botón Insertar/Editar multimedia.</li>
+</ul>
+
+<figure><img src="recursos/blog/imagenes/4757becca38a.webp" alt="Barra del editor de texto de eXeLearning con el botón Insertar/Editar multimedia marcado en rojo." width="640" height="126" loading="lazy" decoding="async"><figcaption>Botón Insertar/Editar multimedia.</figcaption></figure>
+
+<ul>
+<li> Seleccionamos el archivo que acabamos de descargar y seleccionamos tipo <strong>iframe</strong>.</li>
+</ul>
+
+<figure><img src="recursos/blog/imagenes/a88f8ada202b.webp" alt="Ventana Insertar/Editar medio de eXeLearning con el tipo iframe elegido." width="486" height="430" loading="lazy" decoding="async"><figcaption>Seleccionamos el archivo HTML en Fuente, elegimos el tipo iframe y le damos un tamaño.</figcaption></figure>
+
+<ul>
+<li>Le asignamos un tamaño que podremos modificar posteriormente.</li>
+</ul>
+
+<ul>
+<li>Guardamos el iDevice, el proyecto y ya tenemos el artefacto incrustado listo para su uso.</li>
+</ul>
+
+<p>Puedes <a href="https://bilateria.org/hackexejemplos/claude.html" target="_blank" rel="noopener">ver aquí en acción el ejemplo</a> utilizando este método.</p>
+
+<h3>Moodle</h3>
+
+<p>Moodle es probablemente el sistema más versátil y con más posibilidades para insertar aplicaciones hechas con IA.</p>
+
+<h4>Insertar código (recomendado)</h4>
+
+<p>Una vez tenemos el código del programa, deberemos adaptarlo a Moodle con el siguiente prompt:</p>
+
+<p>Quiero hacer la aplicación para Moodle que será puesta en un editor de texto HTML y que, por tanto, no deberá tener etiquetas HTML: head, body ni style. Debe ser HTML puro con los estilos en línea y scripts. El formato de la aplicación debe estar limitado al contenedor de la propia aplicación para que no afecte al resto de la página.  Escribe el código completo y funcional</p>
+
+<ol>
+<li>En el editor de texto HTML de una actividad o recurso, pulsamos el botón «Mostrar más botones» (ver imagen).</li>
+
+<li>Pulsamos el botón «HTML» y pegamos el código que hemos copiado</li>
+
+<li>Al pulsar de nuevo el botón «HTML» veremos el resultado.</li>
+</ol>
+
+<figure><img src="recursos/blog/imagenes/3ba34f953140.webp" alt="" width="1000" height="452" loading="lazy" decoding="async"><figcaption>Pegamos el código de la aplicación en el editor de HTML</figcaption></figure>
+
+<figure><img src="recursos/blog/imagenes/d38163cee366.webp" alt="" width="902" height="453" loading="lazy" decoding="async"><figcaption>Al pulsar el botón HTML (&lt;/&gt;) podremos ver la aplicación</figcaption></figure>
+
+<p>Una vez guardado, ya podemos ver el resultado.</p>
+
+<h4>Descargar un archivo HTML para añadirlo a Moodle</h4>
+
+<p>Si por algún motivo el método anterior no funciona como deseamos, podemos <strong>descargarlo</strong> como página web, tal como se indicó en el apartado <a href="https://educacion.bilateria.org/?p=2360&amp;preview=true#descargar" target="_blank" rel="noopener">Descargar el programa como página web</a>.</p>
+
+<p>No entraremos en detalles, pero el proceso consiste en <strong>subir</strong> la página web con el programa como recurso de tipo <strong>archivo</strong> que podrá mostrarse tal cual o bien insertándolo en el <strong>editor de texto HTML</strong> de otra actividad o recurso mediante un Iframe. </p>
+
+<p>Este sistema puede causar problemas si se hace una segunda versión de curso por copia (ya que los enlaces cambian), por este motivo sería aconsejable subirlo a <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> para poder visualizarlo desde allí con un Iframe. A continuación se explica cómo.</p>
+
+<h3>GitHub</h3>
+
+<p><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> es un servicio para programadores que ofrece un amplio conjunto de herramientas y utilidades para desarrollar <em>software</em>. Lo que aquí nos interesa es, sobre todo, subir las páginas web creadas y descargadas por la IA para visualizarlas como página web. En la siguiente presentación puede verse el proceso:</p>
+
+<p class="marco"><a href="https://docs.google.com/presentation/d/e/2PACX-1vQitmFd8DJMJ6nFoOrR4wPdcrlCNd7nvDH_bOYgSqKzIJ_192FBv8MHsIZzd4zXir9LErJwkJplPBOF/pubembed?start=false&loop=false&delayms=3000" target="_blank" rel="noopener">Abrir el contenido insertado en una pestaña nueva</a></p>
+
+<p>(<a href="https://docs.google.com/presentation/d/e/2PACX-1vQitmFd8DJMJ6nFoOrR4wPdcrlCNd7nvDH_bOYgSqKzIJ_192FBv8MHsIZzd4zXir9LErJwkJplPBOF/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank" rel="noopener">Ver la presentación en una pestaña nueva</a>)</p>
+
+<p> También puedes ver <a href="https://youtu.be/kJ1PNwVgW64?si=uzppZETHzNFrBfjT&amp;t=471" target="_blank" rel="noopener">este vídeo</a> de Luis Miguel Iglesias que explica cómo se sube una página.</p>
+
+<p>Nota: Este artículo tiene nivel 0 en el <a href="https://jjdeharo.github.io/miae/?nivel=0" target="_blank" rel="noopener">marco para la integración de la IA generativa</a>, excepto el pódcast y las preguntas frecuentes, generados con Gemini Notebook.</p>
+
+<h2>Preguntas frecuentes creadas por Gemini Notebook</h2>
+
+<h3>1. ¿Qué es el <em>vibe coding</em> y qué chatbots permiten crear aplicaciones educativas?</h3>
+
+<p>El término <em>vibe coding</em>, acuñado en febrero de 2025 y traducido como “programación de vibraciones” o “programar por sensaciones”, consiste en proponer una idea a una inteligencia artificial para que le dé forma digital y permita probar la aplicación directamente sin salir del chatbot.</p>
+
+<p>Algunos de los chatbots con los que se pueden crear estas aplicaciones son: * DeepSeek * ChatGPT * Claude * Grok * Qwen * Gemini * Kimi * Le Chat (ahora Vibe), de Mistral</p>
+
+<h3>2. ¿Qué configuración previa requieren algunos chatbots antes de solicitar la creación de una aplicación?</h3>
+
+<p>Antes de solicitar la creación de un programa, en <strong>Qwen</strong> hay que seleccionar el modo “Desarrollo web”, mientras que en <strong>Gemini</strong> se debe elegir la opción “Canvas”, ubicada dentro de “Más herramientas” en el menú de herramientas. En <strong>Vibe</strong> (anteriormente Le Chat) la opción “Canvas” ya no se encuentra disponible. Con el resto de los chatbots no es necesario realizar ninguna acción previa inicial.</p>
+
+<h3>3. ¿Qué aspectos se deben especificar en la instrucción o <em>prompt</em> inicial para generar la aplicación?</h3>
+
+<p>Al solicitar la creación de una aplicación a la IA, se recomienda indicar los siguientes aspectos técnicos: * <strong>Formato HTML:</strong> Es fundamental para asegurar que el resultado sea una página web accesible desde cualquier navegador y no un programa en otro lenguaje que dificulte su uso. * <strong>Carácter interactivo:</strong> Para evitar que la página resulte estática o con poca interacción. * <strong>Diseño responsivo:</strong> Para garantizar la adaptabilidad a diferentes dispositivos y asegurar una correcta visualización y usabilidad en pantallas móviles. * <strong>Diseño atractivo:</strong> Para evitar apariencias demasiado simples y mejorar el aspecto visual. * <strong>Generación aleatoria:</strong> En aplicaciones de tipo test, ejercicios o preguntas interactivas, conviene especificar que el contenido se genere de forma aleatoria para variar la selección en cada ocasión.</p>
+
+<p>Asimismo, se pueden incluir todas las instrucciones que se consideren necesarias, teniendo en cuenta que no conviene complicar la aplicación excesivamente o la IA no será capaz de llevar a cabo la idea.</p>
+
+<h3>4. ¿Cómo se puede mejorar el resultado de una aplicación o corregir un diseño insatisfactorio?</h3>
+
+<p>Si el resultado inicial es muy diferente a lo esperado, es más útil iniciar una conversación nueva ampliando el <em>prompt</em> inicial con las carencias detectadas, en lugar de realizar mejoras sucesivas sobre una base errónea. Una vez se obtiene una versión aceptable, se puede refinar la aplicación mediante instrucciones adicionales sucesivas, como cambiar el color, añadir un selector de idioma, agregar un botón de ayuda, eliminar un botón u optimizarla para dispositivos móviles.</p>
+
+<p>En caso de no conseguir el resultado deseado tras varias iteraciones, la solución consiste en fragmentar la aplicación en otras más pequeñas y sencillas.</p>
+
+<h3>5. ¿Qué procedimiento hay que seguir cuando se alcanza el límite de mensajes en un chatbot?</h3>
+
+<p>Al alcanzar el límite máximo de mensajes, se debe trasladar el código generado a otro chatbot o a una cuenta diferente. Si el programa es breve y tiene pocas líneas, basta con copiarlo y pegarlo directamente en la nueva conversación.</p>
+
+<p>Si el programa tiene cierta longitud, se debe descargar en formato HTML mediante los botones disponibles en Claude, Gemini o DeepSeek. En los chatbots que no dispongan de esta función, hay que copiar el código, pegarlo en un editor de texto como el Bloc de notas de Windows y guardarlo en texto puro con extensión <code>.html</code> (por ejemplo, <code>mi_programa.html</code>). Posteriormente, este archivo se sube al nuevo chatbot para continuar con las mejoras.</p>
+
+<h3>6. ¿Cuáles son las vías disponibles para compartir la aplicación creada con el alumnado?</h3>
+
+<p>Existen tres opciones principales para distribuir la aplicación una vez finalizada: * <strong>Obtener un enlace directo:</strong> Disponible en Gemini y Qwen con cualquier cuenta, y en Claude y ChatGPT únicamente a través de sus planes de pago. * <strong>Insertar el código en el recurso:</strong> Consiste en copiar el código generado e integrarlo directamente dentro del medio o plataforma digital utilizada. * <strong>Descargar el programa como página web:</strong> Se guarda la aplicación como archivo <code>.html</code> para enviarla por correo electrónico, adjuntarla en plataformas como Google Classroom, Drive, Dropbox, etc., insertarla mediante un <code>iframe</code> o publicarla en un sitio como GitHub.</p>
+
+<h3>7. ¿Cómo se descarga y guarda la aplicación en el ordenador en formato HTML?</h3>
+
+<p>En chatbots como Claude (a través de <em>Compartir &gt; Exportación &gt; HTML</em>), Gemini (<em>Exportar &gt; Descargar código</em>) y DeepSeek (<em>Descargar</em>), la descarga se efectúa directamente a través de botones específicos. En los demás chatbots, el procedimiento requiere copiar el código mediante el botón correspondiente, pegarlo en un documento de texto sin formato (texto puro o plano) y guardarlo asegurando que la extensión sea <code>.html</code> (por ejemplo, <code>mi_aplicacion.html</code>).</p>
+
+<h3>8. ¿De qué manera se inserta el código de la aplicación en plataformas como Google Sites, WordPress, eXeLearning o Moodle?</h3>
+
+<p>La inserción del programa depende de la plataforma seleccionada: * <strong>Google Sites:</strong> En el modo de edición, se selecciona la opción <em>Insertar &gt; Insertar código &gt; Siguiente &gt; Insertar</em> y se pega el código copiado de la IA. * <strong>WordPress:</strong> Se añade un bloque de <em>HTML personalizado</em> y se pega el código. Si la aplicación altera el fondo o el texto de la página del blog, se debe pedir a la IA un nuevo código que limite el formato únicamente al contenedor de la zona de la aplicación. * <strong>eXeLearning:</strong> Se puede adaptar el código pidiendo a la IA que genere HTML puro con estilos en línea y scripts, sin etiquetas <code>head</code>, <code>body</code> ni <code>style</code>, y con el formato limitado al contenedor de la propia aplicación para pegarlo en un iDevice. De forma alternativa, se puede descargar el archivo <code>.html</code> e insertarlo como <code>iframe</code> desde la opción multimedia. * <strong>Moodle:</strong> Se solicita a la IA adaptar el código para un editor de texto HTML, indicando que sea HTML puro con estilos en línea y scripts, sin etiquetas <code>head</code>, <code>body</code> ni <code>style</code>, y con el formato limitado al contenedor de la aplicación. Luego, se activa el modo HTML en el editor para pegarlo. Asimismo, es posible subir el archivo <code>.html</code> descargado como un recurso de tipo archivo o incrustarlo mediante un <code>iframe</code>.</p>

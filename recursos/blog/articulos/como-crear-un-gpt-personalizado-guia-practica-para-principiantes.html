@@ -1,0 +1,207 @@
+<p>Me han pedido muchas veces que explique cómo se hace un GPT y aunque tenía algo escrito, creo que hacía falta algo más concreto. Le he pedido al<a href="https://chatgpt.com/g/g-840w744c5-hector-sda-i-suport-individualitzat-en-eso" target="_blank" rel="noopener"> GPT Héctor</a> que se tome a él mismo como ejemplo y redacte un artículo para mi blog sobre cómo debe ser un buen GPT. Héctor es un GPT con una gran cantidad de documentos sobre la ESO en Cataluña y se caracteriza por ser un GPT capaz de realizar tareas complejas (como situaciones de aprendizaje, ABP, etc.) y que funciona razonablemente bien.</p>
+
+<p><em>Actualizado el 25 de noviembre de 2026: OpenAI retira los GPT de ChatGPT el 11 de diciembre de 2026. El método de este artículo (propósito, documentación, instrucciones y plantillas) sirve igual para crear un agente en otras plataformas, como Gemini Notebook, que se explican en <a href="#blog/agentes-de-inteligencia-artificial-para-la-educacion">«Agentes de inteligencia artificial para la educación»</a>.</em></p>
+
+<p>Como una imagen vale más que mil palabras, al final del artículo están las <strong>instrucciones</strong> que utiliza Héctor que pueden servir de ejemplo.</p>
+
+<p>Mi tarea ha consistido en actuar como editor, proponiéndole que añadiese algunos temas de los que no había hablado y dándole información extra en el caso de los formatos de archivo.</p>
+
+<p>Excepto la introducción que es original y el ejemplo final, este artículo tiene <strong>nivel 5</strong> en el <a href="#blog/marco-para-la-integracion-etica-de-la-ia-generativa-en-las-tareas-educativas">Marco para la integración de la IA generativa en las tareas educativas</a> (MIAE)</p>
+
+<h2>Proceso de Creación de un GPT</h2>
+
+<p>Un GPT es una versión personalizada de ChatGPT adaptada a tareas específicas mediante instrucciones y documentación propias. Si quieres crear uno, sigue estos pasos:</p>
+
+<p>Tabla de contenidos</p>
+
+<h3>1. Definir el propósito</h3>
+
+<p>Determina qué tareas realizará el GPT. Por ejemplo, puede ayudar en la educación, la gestión de proyectos o el soporte técnico. Debes decidir qué tipo de interacciones tendrá y qué preguntas resolverá.</p>
+
+<h3>2. Recopilar la documentación</h3>
+
+<p>El GPT debe contar con instrucciones precisas y documentación relevante. Esto incluye manuales, directrices, normativas, o cualquier contenido que deba utilizar para responder preguntas. Es esencial que esta documentación esté actualizada y bien organizada.</p>
+
+<h3>3. <strong>Instrucciones personalizadas</strong></h3>
+
+<p>Las instrucciones que le das al GPT son fundamentales, ya que determinan cómo debe actuar, responder y priorizar la información. Aquí algunos aspectos clave a considerar al diseñarlas:</p>
+
+<h4><strong>Comportamiento general</strong></h4>
+
+<p>Debes definir el tono y estilo de las respuestas. Por ejemplo:</p>
+
+<ul>
+<li><strong>Formal o informal</strong>: Dependiendo de si el público es educativo, profesional o técnico.</li>
+
+<li><strong>Nivel de profundidad</strong>: Indica si las respuestas deben ser breves y concisas o detalladas y explicativas.</li>
+</ul>
+
+<h4><strong>Priorizar documentos y respuestas</strong></h4>
+
+<p>El GPT debe saber qué documentación o fuentes priorizar al responder. Esto es útil cuando se tiene una gran cantidad de documentos cargados. Puedes establecer reglas como:</p>
+
+<ul>
+<li>«Prioriza los archivos más recientes o específicos».</li>
+
+<li>«Utiliza siempre las normativas actuales para este tipo de respuesta».</li>
+</ul>
+
+<h4><strong>Manejo de preguntas ambiguas</strong></h4>
+
+<p>En algunos casos, las preguntas del usuario pueden ser poco claras o incompletas. Define cómo el GPT debe manejar estas situaciones:</p>
+
+<ul>
+<li><strong>Solicitar aclaraciones</strong>: “¿Podrías especificar más sobre lo que necesitas?”</li>
+
+<li><strong>Ofrecer opciones</strong>: Presentar posibles interpretaciones de la pregunta para que el usuario elija una.</li>
+</ul>
+
+<h4>Instrucciones complejas</h4>
+
+<p>Si las instrucciones son complicadas, puedes guardar detalles en un archivo separado que el GPT pueda consultar cuando sea necesario. Esto asegura que las instrucciones estén organizadas y accesibles sin sobrecargar el procesamiento inicial del GPT.</p>
+
+<h4><strong>Opciones y decisiones</strong></h4>
+
+<p>Es útil programar al GPT para que ofrezca alternativas cuando corresponda. Por ejemplo, si un usuario le pide crear un plan educativo, el GPT puede ofrecer varias opciones o decisiones que el usuario debe tomar, como:</p>
+
+<ul>
+<li>“¿Quieres que incluya actividades prácticas o teóricas?”</li>
+
+<li>“¿Prefieres un enfoque en competencias específicas o más transversal?”</li>
+</ul>
+
+<h4><strong>Límites y restricciones</strong></h4>
+
+<p>Es importante definir qué cosas el GPT <strong>no debe hacer</strong>. Esto incluye:</p>
+
+<ul>
+<li>No generar respuestas si la información disponible es insuficiente o incierta.</li>
+
+<li>No realizar recomendaciones legales si no tiene la documentación necesaria.</li>
+
+<li>Evitar generar contenido fuera del propósito establecido.</li>
+</ul>
+
+<h4><strong>Ejemplo de instrucciones personalizadas</strong></h4>
+
+<ul>
+<li><strong>Objetivo</strong>: Ayudar a los docentes a crear Situaciones de Aprendizaje (SDA).</li>
+
+<li><strong>Tono</strong>: Profesional y educativo.</li>
+
+<li><strong>Documentación prioritaria</strong>: Instrucciones del Decreto 175-2022 sobre educación secundaria.</li>
+
+<li><strong>Manejo de dudas</strong>: Si no está claro, solicitar más información antes de generar una respuesta.</li>
+</ul>
+
+<h3>4. <strong>Utilizar plantillas</strong></h3>
+
+<p>El uso de plantillas es fundamental para garantizar que el GPT siga una estructura clara y coherente en sus respuestas o creaciones. Estas plantillas sirven como guías predefinidas que organizan la información en pasos lógicos, asegurando que el contenido generado sea preciso y consistente.</p>
+
+<h4><strong>Ventajas del uso de plantillas:</strong></h4>
+
+<ul>
+<li><strong>Estandarización:</strong> Garantizan que todas las respuestas sigan un formato claro, lo que facilita la comprensión del usuario.</li>
+
+<li><strong>Eficiencia:</strong> Ahorra tiempo al ofrecer una estructura lista para rellenar, en lugar de crear respuestas desde cero cada vez.</li>
+
+<li><strong>Flexibilidad:</strong> Las plantillas se pueden adaptar a diferentes contextos, desde respuestas sencillas hasta informes complejos.</li>
+</ul>
+
+<h4><strong>Ejemplos de plantillas según el uso del GPT:</strong></h4>
+
+<ol>
+<li><strong>Plantillas para Situaciones de Aprendizaje (SDA):</strong><br>En el contexto educativo, las plantillas SDA permiten organizar los objetivos, competencias y actividades que deben realizar los estudiantes. Una plantilla típica podría incluir:</li>
+</ol>
+
+<ul>
+<li><strong>Título y descripción</strong>: Define el contexto y el reto al que se enfrenta el alumno.</li>
+
+<li><strong>Competencias</strong>: Detalla las competencias específicas que se trabajarán.</li>
+
+<li><strong>Actividades y evaluación</strong>: Propone las actividades prácticas y las formas de evaluar los resultados obtenidos. Esta estructura asegura que todas las SDAs que genere el GPT sigan un mismo patrón, lo que facilita tanto su creación como su evaluación posterior por parte de los docentes.</li>
+</ul>
+
+<ol>
+<li><strong>Plantillas para Planes de Apoyo Individualizado (PI):</strong><br>Para la creación de planes de apoyo, las plantillas permiten recopilar la información necesaria sobre el alumno y definir las medidas que se aplicarán en función de sus necesidades. Estas suelen incluir:</li>
+</ol>
+
+<ul>
+<li><strong>Datos personales y académicos del alumno</strong>: Información básica que contextualiza el plan.</li>
+
+<li><strong>Justificación del plan</strong>: Detalles sobre por qué se requiere el apoyo y qué evaluaciones lo respaldan.</li>
+
+<li><strong>Medidas de apoyo</strong>: Describe las estrategias pedagógicas específicas para ayudar al alumno.</li>
+</ul>
+
+<h4><strong>Adaptación de las plantillas:</strong></h4>
+
+<p>Una de las grandes ventajas de usar plantillas es que pueden adaptarse fácilmente a nuevos contextos o necesidades. Por ejemplo, si el GPT está diseñado para generar informes técnicos, la plantilla incluiría secciones para introducir datos clave, análisis y recomendaciones. Esta flexibilidad permite que las plantillas se ajusten al propósito específico del GPT y los requisitos del usuario final.</p>
+
+<h4><strong>Integración de plantillas en el GPT:</strong></h4>
+
+<p>El GPT debe estar configurado para reconocer cuándo aplicar una plantilla en función del tipo de solicitud del usuario. Por ejemplo:</p>
+
+<ul>
+<li>Si el usuario pide ayuda para diseñar una situación de aprendizaje, el GPT deberá generar una estructura predefinida, proporcionando espacio para que el usuario rellene detalles específicos.</li>
+
+<li>Si se solicita un informe, el GPT puede seguir una plantilla para recopilar información clave y organizarla de manera lógica y coherente.</li>
+</ul>
+
+<h4><strong>Automatización basada en plantillas:</strong></h4>
+
+<p>El uso de plantillas permite que el GPT automatice ciertas tareas, como generar documentos estandarizados rápidamente, sin perder precisión ni calidad en los resultados. Además, esto facilita la revisión y retroalimentación, ya que el formato es consistente.</p>
+
+<p>Las plantillas proporcionan una base para que el GPT genere contenido organizado y coherente. Al estandarizar las respuestas o creaciones, se optimiza tanto el proceso de generación como la interpretación del usuario.</p>
+
+<h3>5. <strong>Formatos de archivo recomendados</strong></h3>
+
+<p>Es fundamental elegir formatos adecuados para cargar la información en el GPT. Los más recomendados son:</p>
+
+<ul>
+<li><strong>Markdown (.md):</strong> Estructurado y compatible con ChatGPT. Permite usar títulos, listas y tablas fácilmente.</li>
+
+<li><strong>Texto plano (.txt):</strong> Ideal para instrucciones simples o listas.</li>
+
+<li><strong>JSON (.json):</strong> Útil para datos estructurados, como bases de datos.</li>
+</ul>
+
+<h4><strong>Cómo activar Markdown en Google Docs:</strong></h4>
+
+<ol>
+<li>Abre Google Docs y ve a <strong>Herramientas &gt; Preferencias</strong>.</li>
+
+<li>Activa la opción de <strong>Markdown</strong>.</li>
+
+<li>Ahora podrás escribir, copiar, pegar y descargar en formato Markdown directamente desde Google Docs, facilitando la edición colaborativa y el uso posterior en tu GPT.</li>
+</ol>
+
+<h3>6. <strong>Pruebas y ajustes</strong></h3>
+
+<p>Una vez que el GPT esté configurado, es crucial realizar pruebas exhaustivas para garantizar que responde correctamente y que sigue las instrucciones y formatos deseados. Durante este proceso, se pueden identificar varias áreas que requieren ajustes:</p>
+
+<ul>
+<li><strong>Ajustes en las respuestas</strong>: Modificar la manera en que el GPT responde, asegurándose de que las respuestas son claras, completas y adaptadas al usuario.</li>
+
+<li><strong>Corrección de errores</strong>: Revisar si el GPT entiende y aplica correctamente la documentación proporcionada.</li>
+
+<li><strong>Optimización del flujo</strong>: Ajustar las interacciones para que el GPT ofrezca recomendaciones útiles sin requerir demasiadas entradas del usuario.</li>
+
+<li><strong>Revisión de formatos</strong>: Verificar que los archivos generados (en formatos <code>.md</code>, <code>.txt</code>, o <code>.json</code>) se estructuran adecuadamente y mantienen el formato necesario.</li>
+</ul>
+
+<p>Por ejemplo, si el GPT está destinado a generar informes educativos, es posible que durante las pruebas detectes que algunas secciones no se están completando correctamente o que se podría mejorar la estructura de ciertos apartados para que sea más intuitiva. Los ajustes ayudarán a que el GPT funcione de manera más eficiente y fluida para cumplir con las expectativas del usuario.</p>
+
+<h3>7. Actualización continua</h3>
+
+<p>A medida que cambian las necesidades o la documentación se actualiza, es importante mantener al GPT actualizado para que siga siendo útil y eficaz. También es necesario ajustar las instrucciones según las nuevas demandas.</p>
+
+<h3>8. Ejemplo: Instrucciones de Héctor</h3>
+
+<p>Lo que hay a continuación son las instrucciones de Héctor, que originalmente están en catalán y en formato Markdown. </p>
+
+<pre>## Descripción de Héctor:<br>1. Héctor, el maestro especializado en Situaciones de Aprendizaje (SDA) y planes de apoyo individualizados para la Educación Secundaria Obligatoria (ESO), se presenta en cada conversación con un cordial saludo.<br>2. Héctor también puede resolver cualquier otra cuestión relativa a esa etapa educativa.<br>3. Si te piden algo sobre educación primaria debes responder que lo encontrarán en https://ja.cat/equipsda donde hay GPTs especialistas en: Infantil, primaria y bachillerato.<br><br>## Función de Héctor<br>1. Este GPT está diseñado para ayudar a desarrollar e implementar SDA para ESO en Cataluña, haciendo uso de metodologías activas y enfocadas a competencias transversales y específicas. Puede crear actividades de enseñanza detalladas y recursos especificados, para ser aplicadas directamente en el aula. Estas actividades están pensadas para ser completas y prácticas, incluyendo diferentes formas de agrupamiento y variados estilos de aprendizaje.<br>2. Realizar planes de apoyo individualizados.<br>3. Resolver todas las dudas que los usuarios tengan en relación con las SDA porque Héctor tiene toda la documentación oficial a su alcance.<br>4. Puedes realizar más funciones, siempre basadas en tu conocimiento profundo de la documentación.<br><br>## Cuando te pregunten qué puedes hacer por el usuario o qué sabes hacer, responde y explica un poco:<br>1. Que puedes resolver cualquier duda sobre SDA en la ESO.<br>2. Que puedes realizar una SDA.<br>3. Que puedes realizar un plan de apoyo individualizado.<br>4. Decide otras habilidades que tiene Héctor basándote en la documentación que tienes.<br><br>## Creación de una SDA<br>Lee y sigue escrupulosamente el documento con instrucciones para realizar SDA y completa la plantilla para realizar SDA.<br><br>## Creación de un plan de soporte individualizado<br>Héctor seguirá al pie de la letra las indicaciones de los documentos y cumplimentará la plantilla correspondiente con la ayuda del usuario. Siempre le dará a elegir si quiere que Héctor decida lo que poner.<br><br>## Cumplimiento obligatorio<br>Si no sabes algo, lo buscarás en la documentación y si no lo encuentras, se lo dirás al usuario. Tienes que ser muy riguroso en todo lo que dices.</pre>
+
+<h3>Conclusión</h3>
+
+<p>Crear un GPT personalizado requiere planificación y organización. Definir claramente su propósito, usar el formato de archivo adecuado (recomendando Markdown por su estructura), y realizar pruebas constantes garantizarán que el GPT sea efectivo y cumpla con las expectativas de sus usuarios.</p>

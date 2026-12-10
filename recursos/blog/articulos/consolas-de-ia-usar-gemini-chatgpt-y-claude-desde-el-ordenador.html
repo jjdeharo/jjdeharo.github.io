@@ -1,0 +1,461 @@
+<p><strong>Actualización de septiembre de 2026:</strong> desde que se escribió este artículo, las consolas de IA han cambiado sobre todo en el acceso y en el precio: casi todas han pasado a requerir suscripción. Lo que aquí se explica sobre su funcionamiento sigue siendo válido, pero el panorama actual, con los precios, la instalación al día y los primeros pasos, está en <a href="#blog/consolas-de-ia-en-2026-que-son-como-se-instalan-y-que-cuestan-ahora">Consolas de IA: qué son y cómo se instalan</a>.</p>
+
+<p>Desde hace poco tiempo, Gemini, ChatGPT , Qwen y Claude han lanzado versiones <strong>CLI</strong> (<em>Command Line Interface</em>) de sus modelos de IA. A diferencia de las versiones web, estos modelos se instalan en el ordenador y se utilizan desde ventanas de texto (llamadas <strong>terminales</strong> o <strong>consolas</strong>). No es necesario disponer de un ordenador potente ni con mucha memoria, ya que el programa se limita a poner en contacto a nuestro ordenador con los servicios correspondientes en Internet. Por lo tanto, un modesto portátil es más que suficiente.</p>
+
+<p>En el entorno CLI se utiliza la IA como en un chat tradicional, escribiendo nuestras peticiones y recibiendo allí mismo las respuestas de la IA.</p>
+
+<figure><img src="recursos/blog/imagenes/c3af91f1d1a4.webp" alt="" width="882" height="710" loading="lazy" decoding="async"><figcaption>Una sesión típica con la consola (en este ejemplo, con Qwen)</figcaption></figure>
+
+<p>Tabla de contenidos</p>
+
+<h2>Pros y contras de la consola frente al chat web</h2>
+
+<h3>Contras</h3>
+
+<p>La principal desventaja de la consola frente a la web es el no poder pegar directamente en el chat imágenes y no disponer de lienzo para editar o previsualizar el resultado allí mismo. Sin embargo, sí las podemos arrastrar para que las visualice.</p>
+
+<h3>Pros</h3>
+
+<ul>
+<li>La IA en terminal se puede utilizar exactamente igual que en la web, aunque no podremos pegar imágenes, se las podemos proporcionar junto con otro tipo de archivos.</li>
+
+<li>Pueden <strong>ejecutar comandos en nuestro ordenador</strong>, lo que les permite leer y escribir directamente en él. Por lo tanto, es posible llevar a cabo acciones imposibles desde el chat web, como:
+<ul>
+<li>Manipular archivos y carpetas, para leeros, reorganizarlos, borrarlos, crearlos, etc.</li>
+
+<li>Ordenar archivos automáticamente en subcarpetas por fecha o por nombre.</li>
+
+<li>Renombrar varios archivos siguiendo un mismo criterio (ejemplo: “tema1_01”, “tema1_02”…).</li>
+
+<li>Realizar operaciones directas sobre el sistema operativo, como lanzar programas, consultar el estado de la memoria, el espacio libre que tenemos, etc.</li>
+
+<li>Convertir todos los .wav a .mp3, generar subtítulos y crear un índice.</li>
+
+<li>Convertir documentos en Word a PDF.</li>
+
+<li>Convertir audios a texto para obtener transcripciones y traducciones.</li>
+</ul>
+</li>
+
+<li>El entorno CLI destaca en tareas de <em>vibe coding</em>, es decir, hacer programas y aplicaciones dándole instrucciones a la IA. Especialmente si nuestra aplicación tiene más de un archivo. Basta con abrir la consola desde la carpeta en la que trabajaremos (ver más adelante) y pedirle una explicación sobre el contenido, que solucione un error o que cree un programa a partir de cero. La capacidad de ver, abrir y manipular cualquier archivo que contenga permite a la IA ser mucho más eficiente que en la web, donde también puede trabajar con varios archivos, pero los debemos subir y después bajar uno a uno.</li>
+</ul>
+
+<h2>Qué son las consolas de IA</h2>
+
+<p>Estamos acostumbrados a utilizar los chatbots desde su página web, escribiendo sobre un campo de texto, obtenemos la respuesta de la IA a nuestra petición.</p>
+
+<p>Pero existe otra forma de utilizarlos y es a través de <strong>consolas</strong> (o terminales) que no son más que ventanas de texto donde podemos escribir instrucciones directamente al ordenador. En Windows se llaman <strong>Símbolo del sistema</strong> o <strong>PowerShell</strong>.</p>
+
+<h4>Cómo abrir la consola del sistema operativo</h4>
+
+<ul>
+<li><strong>Windows</strong>: pulsar la tecla de Windows, escribir <em>cmd</em> o <em>PowerShell</em> y abrir el programa.</li>
+
+<li><strong>Mac</strong>: abrir <em>Launchpad</em> (el icono de cohete), escribir <em>Terminal</em> y hacer clic en la aplicación.</li>
+
+<li><strong>Linux</strong>: buscar <em>Terminal</em> en el menú principal de aplicaciones o presionar CTRL + ALT + T.</li>
+</ul>
+
+<h3>Cómo abrir la consola del sistema operativo en una carpeta determinada</h3>
+
+<p>Hay que evitar abrir la consola IA en la carpeta raíz del sistema o donde pueda tener acceso a información personal o confidencial. Es importante abrir la IA en la carpeta donde vayamos a trabajar.</p>
+
+<ul>
+<li>Para abrir una terminal desde una carpeta en <strong>Linux</strong>, navega hasta la carpeta en tu gestor de archivos y haz clic derecho en un espacio vacío para seleccionar la opción «abrir en un terminal». </li>
+
+<li>En <strong>Mac</strong>, puedes hacerlo desde Finder navegando a la carpeta y seleccionando «nuevas ventanas de la terminal en la carpeta», o arrastrando la carpeta a una ventana de terminal ya abierta tras escribir «cd «. </li>
+
+<li>En <strong>Windows</strong>, la forma más rápida es abrir la carpeta en el explorador de archivos, hacer clic en la barra de direcciones superior y escribir «cmd» o «powershell» para abrir la terminal en esa ubicación. Si no podemos escribir en la barra de direcciones, pulsar CRL+L antes.</li>
+</ul>
+
+<h3>Particularidades de la consola</h3>
+
+<p>Cuando trabajemos en la consola, deberemos dejar el ratón y utilizar casi exclusivamente el teclado. Debemos tener en cuenta que una consola es un medio estrictamente de texto, por lo que el ratón no servirá para ir a un punto anterior del texto que estamos escribiendo, por ejemplo. Si queremos rectificar una parte que hemos escrito antes, no quedará más remedio que desplazarse con las flechas del teclado.</p>
+
+<p>Podemos <strong>arrastrar imágenes y otro tipo de archivos</strong> a la consola para que sean visualizados o leídos por la IA.</p>
+
+<h4>Copiar y pegar en la consola</h4>
+
+<p>En las consolas y terminales, las combinaciones de teclas habituales <strong>Ctrl+C</strong> y <strong>Ctrl+V</strong> no siempre sirven para copiar y pegar, ya que <strong>Ctrl+C</strong> suele interrumpir procesos. Dependiendo del sistema operativo, los atajos son diferentes:</p>
+
+<ul>
+<li><strong>Linux</strong> (terminal GNOME, KDE, etc.):
+<ul>
+<li><strong>Copiar:</strong> <code>Ctrl+Shift+C</code></li>
+
+<li><strong>Pegar:</strong> <code>Ctrl+Shift+V</code></li>
+</ul>
+</li>
+
+<li><strong>macOS</strong> (Terminal o iTerm2):
+<ul>
+<li><strong>Copiar:</strong> <code>Cmd+C</code></li>
+
+<li><strong>Pegar:</strong> <code>Cmd+V</code></li>
+</ul>
+</li>
+
+<li><strong>Windows</strong> (símbolo del sistema o PowerShell moderno):
+<ul>
+<li><strong>Copiar:</strong> <code>Ctrl+C</code></li>
+
+<li><strong>Pegar:</strong> <code>Ctrl+V</code></li>
+</ul>
+</li>
+</ul>
+
+<p>Además, en los tres sistemas también se puede usar el <strong>ratón</strong>: seleccionar el texto, pulsar con el botón derecho y elegir copiar o pegar. En Linux, en muchos entornos, el botón central pega directamente lo que se haya seleccionado.</p>
+
+<h3>Cómo abrir el entorno CLI de las IA</h3>
+
+<p>Una vez hemos abierto una consola, será suficiente con teclear <em>gemini</em> (para abrir la IA de Google), <em>codex</em> (para abrir la IA de OpenAI, ChatGPT) o <em>claude</em> (para abrir la IA de Anthropic).</p>
+
+<p>Las siguientes imágenes muestran las consolas de IA en  un entorno Linux:</p>
+
+<figure><img src="recursos/blog/imagenes/9fa653a8a7ba.webp" alt="" width="990" height="734" loading="lazy" decoding="async"><figcaption>Consola de Gemini (Gemini CLI)</figcaption></figure>
+
+<figure><img src="recursos/blog/imagenes/e1e1a90cfa6f.webp" alt="" width="990" height="470" loading="lazy" decoding="async"><figcaption>Consola de ChatGPT (Codex)</figcaption></figure>
+
+<figure><img src="recursos/blog/imagenes/e3f1bbcf6d3f.webp" alt="" width="990" height="580" loading="lazy" decoding="async"><figcaption>Consola de Claude (Claude Code)</figcaption></figure>
+
+<h2>Instalación de las consolas de IA en el ordenador</h2>
+
+<p>En esta parte se explica cómo instalar tres herramientas de inteligencia artificial que se utilizan desde la <strong>consola del sistema operativo</strong> (Windows, Mac o Linux). Las herramientas son Gemini, Codex y Claude. Una vez instaladas, también se ejecutan desde la consola, pero en este caso hablamos de la <strong>consola de la aplicación</strong> (cuando escribes el nombre del programa, como <code>gemini</code>, <code>codex</code> o <code>claude</code>, para usarlas).</p>
+
+<h4>Antes de empezar</h4>
+
+<p>Necesitas tener instalado <strong>Node.js</strong>, que es el programa base que permite usar estas herramientas.</p>
+
+<ul>
+<li>Si <strong>no está instalado</strong>, al intentar ejecutar algunos de los comandos en la consola del sistema operativo verás un mensaje de error indicando que <code>node</code> o <code>npm</code> no se reconocen como comandos.</li>
+
+<li>En ese caso, descárgalo en <a href="https://nodejs.org/" target="_blank" rel="noopener">nodejs.org</a>. Descarga la versión recomendada para tu sistema operativo y sigue las instrucciones de instalación o sigue las instrucciones que te dará la consola.</li>
+</ul>
+
+<p>Recomendamos utilizar nuestra IA favorita para consultarle cualquier problema o duda que surja en esta parte (y también en las posteriores).</p>
+
+<h3>Instalación de Gemini (Google)</h3>
+
+<p>(<a href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener">Repositorio oficial en GitHub</a>)</p>
+
+<p><strong>Métodos de instalación (elige solo uno y hazlo en la consola del sistema operativo):</strong></p>
+
+<ul>
+<li><strong>Método 1 (recomendado, cualquier sistema con Node.js):</strong> <code>npm install -g @google/gemini-cli</code>.</li>
+
+<li><strong>Método 2 (solo Mac/Linux con Homebrew):</strong> <code>brew install gemini-cli</code>.</li>
+
+<li><strong>Método 3 (probar sin instalar):</strong> <code>npx https://github.com/google-gemini/gemini-cli</code>. Este método descarga la aplicación cada vez que la uses.</li>
+</ul>
+
+<p><strong>Después de instalar:</strong></p>
+
+<ul>
+<li>Abre la consola del sistema operativo.</li>
+
+<li>Escribe <code>gemini</code> y pulsa Enter.</li>
+
+<li>Te pedirá iniciar sesión con tu cuenta de Google o usar una clave de <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</li>
+</ul>
+
+<h3>Instalación de Codex (OpenAI)</h3>
+
+<p>(<a href="https://github.com/openai/codex" target="_blank" rel="noopener">Repositorio en GitHub</a>)</p>
+
+<p><strong>Métodos de instalación (elige solo uno y hazlo en la consola del sistema operativo):</strong></p>
+
+<ul>
+<li><strong>Método 1 (recomendado, cualquier sistema con Node.js):</strong> <code>npm install -g @openai/codex@latest</code>.</li>
+
+<li><strong>Método 2 (solo Mac con <a href="https://brew.sh/es/" target="_blank" rel="noopener">Homebrew</a>):</strong> <code>brew install codex</code>.</li>
+
+<li><strong>Método 3 (descarga manual):</strong> en la sección «Releases» de GitHub descarga el archivo correspondiente, descomprímelo y renómbralo como «codex».</li>
+</ul>
+
+<p><strong>Después de instalar:</strong></p>
+
+<ul>
+<li>Abre la consola del sistema operativo.</li>
+
+<li>Escribe <code>codex</code> y pulsa Enter.</li>
+
+<li>Podrás iniciar sesión con tu cuenta de ChatGPT o configurar tu clave de OpenAI.</li>
+</ul>
+
+<h3>Instalación de Claude (Anthropic)</h3>
+
+<p>(<a href="https://github.com/anthropics/claude-code" target="_blank" rel="noopener">Repositorio en GitHub</a>)</p>
+
+<p><strong>Métodos de instalación (elige el que corresponda a tu sistema operativo y hazlo en la consola del sistema operativo):</strong></p>
+
+<ul>
+<li><strong>Mac/Linux (con Node.js):</strong> <code>npm install -g @anthropic-ai/claude-code</code>.</li>
+
+<li><strong>Mac/Linux (instalador rápido):</strong> <code>curl -fsSL https://claude.ai/install.sh | bash</code>.</li>
+
+<li><strong>Windows:</strong> abre PowerShell y escribe <code>irm https://claude.ai/install.ps1 | iex</code>.</li>
+</ul>
+
+<p><strong>Después de instalar:</strong></p>
+
+<ul>
+<li>Abre la consola del sistema operativo.</li>
+
+<li>Escribe <code>claude doctor</code> para comprobar que funciona.</li>
+
+<li>Escribe <code>claude</code> para usar la aplicación.</li>
+
+<li>Inicia sesión con tu cuenta de Claude.</li>
+</ul>
+
+<h3>Instalación de Qwen</h3>
+
+<ul>
+<li>Escribe desde una consola: <code>npm install -g @qwen-code/qwen-code</code></li>
+
+<li>Abre la consola, escribe qwen y elige el método de inicio de sesión.</li>
+</ul>
+
+<p><strong>Importante</strong>: Solo hemos probado las versiones para Linux. Las instrucciones proporcionadas para Windows y Mac han sido redactadas por Grok basándose en las referencias que hay más adelante. Por lo tanto, no podemos asegurar que sean correctas.</p>
+
+<h2>Modo de uso</h2>
+
+<p>Una vez hemos entrado, abriendo una consola y tecleando el nombre de la IA deseada, todas nos darán la oportunidad de entrar en nuestra cuenta a través de la web. Una vez introducidas nuestras credenciales, el programa se acabará de iniciar normalmente. Si deseamos cambiar las opciones de inicio de sesión, podemos eliminar la carpeta de configuración que se detalla a continuación.</p>
+
+<figure><img src="recursos/blog/imagenes/ae1120e8a2af.webp" alt="" width="789" height="463" loading="lazy" decoding="async"><figcaption>Pantalla inicial de Gemini, normalmente elegiremos la opción 1. Ya no volverá a pedir el inicio de sesión. Para saber cómo forzar la aparición otra vez de esta pantalla véase la sección: «Carpetas y archivos importantes», más adelante </figcaption></figure>
+
+<p>Cuando hayamos iniciado sesión, hablaremos con la IA de la forma habitual, escribiendo en la caja de texto que tenemos para ello.</p>
+
+<figure><img src="recursos/blog/imagenes/a35bffa82e67.webp" alt="" width="804" height="69" loading="lazy" decoding="async"><figcaption>Caja de texto para escribir a la IA.</figcaption></figure>
+
+<p>Todas las IA tienen comandos que realizan acciones específicas. Destacamos un par de ellos comunes a todas.</p>
+
+<ul>
+<li><code>/quit</code>. Escribiendo este comando, cerraremos la consola de la IA. Se puede conseguir el mismo efecto pulsando dos veces seguidas CTRL +C.</li>
+
+<li><code>/init</code>. Esa instrucción hace que la IA analice la carpeta actual y escriba un archivo en formado Markdown, donde coloca una descripción del contenido en la misma carpeta. Hay que tener en cuenta que si tenemos archivos de texto con información sensible, estos serán leídos por la IA, por lo que hay que tener precaución en este sentido. Si utilizamos la consola por primera vez en una carpeta que ya tiene archivos, conviene ejecutar este comando antes de empezar. Gemini creará el archivo <strong>GEMINI.md</strong>, Codex creará el archivo <strong>AGENTS.md</strong> y Claude hará el archivo <strong>CLAUDE.md</strong>. Podemos abrirlos y añadir allí información extra que deseamos que tengan en cuenta.</li>
+</ul>
+
+<p>Cuando deba realizar acciones que afecten a nuestro ordenador (leer archivos, escribir, eliminar, acceder a un programa, etc.) nos pedirán permiso. Podemos dárselo cada vez, es la <strong>opción 1</strong> o, si estamos seguros, darles permiso para el resto de la sesión con la <strong>opción 2</strong>, aunque alguna vez esta opción sirve para cancelar.</p>
+
+<figure><img src="recursos/blog/imagenes/2727b390df87.webp" alt="" width="812" height="386" loading="lazy" decoding="async"><figcaption>Gemini pidiendo permiso para eliminar un archivo. Con la opción 1 le damos permiso una vez, con la opción 2 le damos permiso hasta que salgamos y las siguientes veces ya no nos lo pedirá.</figcaption></figure>
+
+<h2>Carpetas y archivos importantes</h2>
+
+<p>La configuración de cada programa (datos de inicio de sesión, instrucciones iniciales, etc.) se encuentra en las carpetas indicadas a continuación. Allí crearán archivos Markdown (.md) con la información que crean relevante.</p>
+
+<figure><table><tbody><tr><td><strong>Servicio</strong></td><td><strong>Carpeta de configuración en Windows</strong></td><td><strong>Carpeta de configuración en Linux / MacOS</strong></td><td><strong>Archivo de instrucciones</strong></td></tr><tr><td><strong>Gemini CLI</strong></td><td><code>%USERPROFILE%\.gemini</code></td><td><code>~/.gemini</code></td><td><code>GEMINI.md</code></td></tr><tr><td><strong>OpenAI Codex</strong></td><td><code>%USERPROFILE%\.codex</code></td><td><code>~/.codex</code></td><td><code>AGENTS.md</code></td></tr><tr><td><strong>Claude Code</strong></td><td><code>%USERPROFILE%\.claude</code></td><td><code>~/.claude</code></td><td><code>CLAUDE.md</code></td></tr></tbody></table></figure>
+
+<p>En cualquier momento <strong>podemos borrar estas carpetas</strong> y la próxima vez que entremos en el programa se crearán de nuevo y nos volverán a pedir el inicio de sesión.</p>
+
+<p>También podemos crear los archivos de instrucciones en estas carpetas con instrucciones específicas sobre su comportamiento, quienes somos, etc. Estos archivos pueden estar en la carpeta de configuración, con lo que serán leídos cada vez que iniciemos la IA, y se pueden colocar también en la carpeta actual, la IA los puede generar también de forma automática con el comando <code>/init</code>.</p>
+
+<p>En el caso de Gemini,<strong> podemos iniciar sesión con otra cuenta</strong> eliminando el archivo <code>config.json</code> de la carpeta <code>.gemini</code>. Esto hará que nos pregunte el método para iniciar sesión la próxima vez que entremos, lo que podremos utilizar para indicar una cuenta de Google diferente a la anterior, en el caso de que hayamos llegado al límite.</p>
+
+<h3>Límites de uso, modelos y ventanas de contexto</h3>
+
+<ul>
+<li><strong>Gemini CLI</strong><br>Es gratuito. Permite <strong>60 mensajes por minuto</strong> y un máximo diario de <strong>1 000</strong>. Utiliza por defecto <strong>Gemini 2.5 Pro</strong>, con una ventana de contexto de <strong>1 000 000 tokens</strong>. Google ha anunciado que se ampliará a <strong>2 000 000</strong>, aunque aún no está disponible para todos. Cuando alcanza el límite de uso, cambia a <strong>Gemini 2.5 Flash</strong>.</li>
+
+<li><strong>Qwen Code CLI</strong><br>Es gratuito. Admite <strong>60 solicitudes por minuto</strong> y <strong>2000 por día</strong>.</li>
+
+<li><strong>Codex (ChatGPT CLI)</strong><br>Funciona con una cuenta <strong>Plus de ChatGPT</strong> y aplica un límite de uso cada <strong>5 horas</strong> y otro semanal, aunque no se han dado cifras concretas. Utiliza por defecto <strong>GPT-5</strong>, con una ventana de contexto de <strong>200 000 tokens</strong>.</li>
+
+<li><strong>Claude Code</strong><br>Con una suscripción <strong>Pro</strong>, permite entre <strong>10 y 40 mensajes cada 5 horas</strong>. A partir del <strong>28 de agosto de 2025</strong>, también habrá un límite semanal. Utiliza <strong>Claude 4 Sonnet</strong>, con una ventana de contexto de <strong>200 000 tokens</strong>.</li>
+</ul>
+
+<h2>Resumen de políticas de privacidad para versiones CLI de herramientas de IA</h2>
+
+<p>Este resumen se basa en las políticas oficiales actualizadas al 17 de agosto de 2025, extraídas de las fuentes de cada proveedor. Las políticas pueden cambiar con el tiempo. </p>
+
+<p>Recomendamos especial <strong>precaución</strong> con Gemini CLI donde, por defecto, en las cuentas personales, los datos se usan para entrenar sus modelos y pueden ser leídos por humanos. Véase en el texto cómo desactivarlo.</p>
+
+<h3>Gemini CLI (versión gratuita para individuos)</h3>
+
+<p>Los datos (prompts, outputs, código) se usan por defecto para mejorar productos y entrenar modelos de machine learning, con opción de <strong>opt-out</strong> mediante la desactivación de <em>Gemini Apps Activity</em>. El término <strong>opt-out</strong> se refiere a la posibilidad de excluirse voluntariamente de un uso que está activo por defecto. En el caso de Gemini CLI para cuentas personales, los datos (prompts, salidas de código, etc.) pueden usarse para entrenar modelos si no se desactiva siguiendo <a href="https://developers.google.com/gemini-code-assist/docs/set-up-gemini?hl=es-419#read-privacy-notice" target="_blank" rel="noopener">estas instrucciones de Google</a>. Los contenidos pueden ser revisados por humanos para control de calidad, se guardan de forma desconectada de la cuenta y se retienen hasta <strong>18 meses</strong>. Se recomienda no enviar información confidencial.<br><a href="https://developers.google.com/gemini-code-assist/resources/privacy-notice-gemini-code-assist-individuals" target="_blank" rel="noopener">Política de privacidad para Gemini Code Assist (individuales)</a></p>
+
+<h3>Gemini CLI (versiones de pago, como Gemini Advanced/Pro)</h3>
+
+<p>El tratamiento de datos es equivalente al de la versión gratuita: pueden usarse para mejorar servicios y entrenar modelos, con posibilidad de <strong>opt-out</strong> desactivando <em>Gemini Apps Activity</em>. Si está activada, Google puede realizar revisión humana de chats con datos desvinculados de la cuenta, y en caso de ser revisados, pueden conservarse hasta <strong>3 años</strong>.<br><a href="https://support.google.com/gemini/answer/13594961?hl=en" target="_blank" rel="noopener">Hub de privacidad de Gemini Apps</a></p>
+
+<h3>Gemini (versiones corporativas: Vertex AI y Workspace empresarial)</h3>
+
+<p>En entornos corporativos, los datos de clientes <strong>no se usan para entrenar modelos ni para mejorar servicios sin permiso</strong>. No existe revisión humana rutinaria; solo puede haber acceso limitado en casos de soporte, cumplimiento legal o investigación de abuso. En Vertex AI se ofrecen opciones avanzadas de gobernanza de datos, incluida la configuración de <strong>zero data retention (ZDR)</strong>, que evita el almacenamiento incluso temporal. De forma predeterminada puede existir caché técnica de hasta 24 horas o registros mínimos de auditoría.<br><a href="https://cloud.google.com/vertex-ai/generative-ai/docs/data-governance" target="_blank" rel="noopener">Gobernanza de datos en Vertex AI Generative AI</a></p>
+
+<h3>Gemini (versiones educativas: Workspace for Education)</h3>
+
+<p>En dominios educativos, los datos <strong>no se usan para entrenar modelos, ni para mostrar anuncios, ni son revisados por humanos</strong>. Desde junio de 2025, estas protecciones se aplican a <strong>todas las edades</strong> en cuentas de educación. Se ofrecen protecciones de nivel empresarial, sin coste adicional y con controles de administrador. El contenido no se comparte fuera del dominio escolar.<br><a href="https://workspace.google.com/terms/education_privacy/" target="_blank" rel="noopener">Política de privacidad de Google Workspace for Education</a></p>
+
+<h3>OpenAI API (versiones CLI o API)</h3>
+
+<p>En la API de OpenAI, los datos <strong>no se usan para entrenar modelos por defecto</strong>, salvo en caso de consentimiento expreso. Se conservan hasta <strong>30 días</strong> para monitorizar abusos y resolver incidencias técnicas, con posibilidad de solicitar <strong>Zero Data Retention</strong> en contextos empresariales. La revisión humana está limitada a casos de seguridad o abuso.<br><a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener">Uso de datos en la API de OpenAI</a></p>
+
+<h3>Claude Code (API/CLI, versión gratuita)</h3>
+
+<p>Los datos no se usan para entrenar modelos por defecto, salvo en caso de consentimiento voluntario o cuando un contenido se marca como feedback para <em>trust &amp; safety</em>. Puede haber revisión humana o automática en situaciones de abuso, y en esos casos las retenciones pueden extenderse hasta <strong>2 años</strong> para prompts/respuestas y hasta <strong>7 años</strong> para métricas de seguridad. En la aplicación Claude Code local, las sesiones pueden conservarse hasta <strong>30 días</strong>, configurable, y en organizaciones con <strong>Zero Data Retention</strong> no se guardan en servidores.<br><a href="https://privacy.anthropic.com/en/articles/10023555-how-do-you-use-personal-data-in-model-training" target="_blank" rel="noopener">Uso de datos personales en entrenamiento de modelos (Anthropic)</a><br><a href="https://code.claude.com/docs/en/data-usage" target="_blank" rel="noopener">Privacidad en Claude Code</a></p>
+
+<h2>Diferencias entre Gemini CLI, Codex y Claude Code</h2>
+
+<figure><table><thead><tr><th>Característica</th><th>Gemini CLI</th><th>Codex (ChatGPT)</th><th>Claude Code</th><th>Qwen</th></tr></thead><tbody><tr><td><strong>Instalación</strong></td><td><code>npm install -g @google/gemini-cli</code></td><td><code>npm install -g @openai/codex@latest</code></td><td><code>npm install -g @anthropic-ai/claude-code</code></td><td><code>npm install -g @qwen-code/qwen-code</code></td></tr><tr><td><strong>Carpeta y archivo de configuración</strong></td><td><code>~/.gemini</code> / GEMINI.md</td><td><code>~/.codex</code> / AGENTS.md</td><td><code>~/.claude</code> / CLAUDE.md</td><td><code>~/.qwen / QWEN.md</code></td></tr><tr><td><strong>Modelo utilizado</strong></td><td>Gemini 2.5 Pro (cambia a Flash al límite)</td><td>GPT-5-codex</td><td>Claude 4 Sonnet</td><td>qwen3-coder-plus</td></tr><tr><td><strong>Límites de uso</strong></td><td>60 mensajes/min, 1000 diarios</td><td>Límites cada 5h y semanales (detalles no públicos)</td><td>10-40 prompts/5h, límite semanal desde ago 2025</td><td>60 solicitudes por minuto, 2000 por día.</td></tr><tr><td><strong>Ventana de contexto en tokens</strong></td><td>1 000 000</td><td>200 000</td><td>200 000</td><td>256 000</td></tr><tr><td><strong>Versión gratuita</strong></td><td>Sí</td><td>No</td><td>No</td><td>Sí</td></tr><tr><td><strong>Política de privacidad</strong></td><td>Datos usados para entrenamiento por defecto; revisión humana posible; retención hasta 18 meses</td><td>No entrenan por defecto; retención 30 días; revisión solo en casos de abuso</td><td>No entrenan por defecto; retención 30 días (configurable)</td><td>Los datos de las conversaciones serán usados para entrenamiento</td></tr></tbody></table></figure>
+
+<h2>Uso de IA en consola frente a la versión web</h2>
+
+<figure><table><thead><tr><th>Aspecto</th><th>Versiones CLI</th><th>Versiones web</th></tr></thead><tbody><tr><td><strong>Acceso</strong></td><td>Desde consola/terminal del sistema (cmd, PowerShell, Terminal).</td><td>Desde un navegador web.</td></tr><tr><td><strong>Requisitos</strong></td><td>Necesita Node.js.</td><td>Solo conexión a Internet y un navegador.</td></tr><tr><td><strong>Multimedia</strong></td><td>No admite pegar imágenes en el chat; solo como archivos. Sin lienzo de previsualización.</td><td>Admite copiar/pegar imágenes y elementos multimedia. En algunos casos, lienzo integrado.</td></tr><tr><td><strong>Acceso a archivos locales</strong></td><td>Sí. Puede leer, escribir, organizar, renombrar, convertir formatos, etc. Requiere permisos explícitos.</td><td>No. Los archivos deben subirse y descargarse manualmente.</td></tr><tr><td><strong>Operaciones sobre el sistema</strong></td><td>Puede lanzar programas, consultar memoria, espacio libre, ejecutar conversiones o transcripciones.</td><td>No tiene acceso directo al sistema operativo.</td></tr><tr><td><strong>Versatilidad en tareas</strong></td><td>Ideal para automatizar procesos, manipular lotes de archivos, programar proyectos completos y convertir formatos directamente desde el ordenador.</td><td>Más adecuada para consultas rápidas, interacción visual, compartir elementos multimedia y uso general sin instalación.</td></tr><tr><td><strong>Uso en programación (vibe coding)</strong></td><td>Muy eficiente para proyectos con múltiples archivos; puede ver y manipularlos directamente.</td><td>Menos eficiente: se deben subir/bajar o copiar archivos individualmente.</td></tr><tr><td><strong>Interfaz</strong></td><td>Exclusivamente texto, sin ratón; navegación con teclado.</td><td>Interfaz gráfica con botones, menús y edición más visual.</td></tr></tbody></table></figure>
+
+<h2>Mi experiencia personal, a modo de conclusión</h2>
+
+<p>Después de haber usado de forma intensiva los tres modelos durante un tiempo, he podido comprobar que tango ChatGPT como Claude son superiores en programación a Gemini por lo que si deseamos crear recursos educativos (páginas web, programas, etc.) los dos primeros son recomendables.</p>
+
+<p>Sin embargo, la enorme ventana de contexto de Gemini (5 veces más que la de los otros dos), unido a su gratuidad, lo hacen ideal para tareas masivas (donde hay que realizar una gran cantidad de trabajo como convertir documentos, traducirlos, etc.) y, por lo tanto, es el CLI recomendable a nivel general.</p>
+
+<p>Una buena técnica es utilizar Gemini por defecto y, si tenemos una cuenta Plus de ChatGPT o Pro de Claude, acudir a ellos cuando Gemini se queda atascado en una tarea que no puede resolver.</p>
+
+<p><strong>Advertencia</strong>: Este artículo tiene <strong>nivel 3</strong> en el <a href="#blog/marco-para-la-integracion-etica-de-la-ia-generativa-en-las-tareas-educativas">Marco para la integración de la IA generativa</a>.</p>
+
+<p><strong>Lee también la segunda parte</strong> de la <a href="#blog/guia-basica-para-usar-la-inteligencia-artificial-desde-la-terminal-parte-ii">Guía básica para usar la inteligencia artificial desde la terminal</a>.</p>
+
+<h2>Pódcast (creado con NotebookLM)</h2>
+
+<h2>FAQ creado con NotebookLM</h2>
+
+<h3>¿Qué son las consolas de IA y en qué se diferencian de las versiones web?</h3>
+
+<p>Las consolas de IA, como las versiones CLI (Command Line Interface) de Gemini, ChatGPT (Codex), Qwen y Claude, son programas que se instalan directamente en tu ordenador y se utilizan a través de ventanas de texto, conocidas como terminales o consolas. A diferencia de las versiones web, que se acceden mediante un navegador, las consolas de IA ofrecen una interacción más directa y profunda con el sistema operativo. No requieren un ordenador potente, ya que la comunicación se realiza a través de internet con los servicios de IA. La principal diferencia radica en que las consolas pueden ejecutar comandos directamente en tu ordenador, permitiéndoles leer, escribir, manipular archivos y carpetas, y realizar operaciones directas sobre el sistema operativo, acciones que no son posibles con los chats web.</p>
+
+<h3>¿Cuáles son las principales ventajas de usar una consola de IA en comparación con la versión web?</h3>
+
+<p>Las consolas de IA ofrecen varias ventajas significativas sobre las versiones web. Permiten manipular archivos y carpetas directamente en el ordenador, como reorganizar, borrar, crear o renombrar archivos masivamente (ej. renombrar varios archivos con un mismo criterio o convertir documentos de Word a PDF). También pueden realizar operaciones sobre el sistema operativo, como lanzar programas, consultar el estado de la memoria o el espacio libre, y convertir audios a texto para obtener transcripciones y traducciones. Son especialmente útiles para tareas de «vibe coding» (programación asistida por IA) en proyectos con múltiples archivos, ya que la IA puede ver, abrir y manipular todos ellos de manera eficiente. Aunque no admiten pegar imágenes directamente en el chat, se les pueden proporcionar como archivos.</p>
+
+<h3>¿Qué se necesita para instalar y usar una consola de IA como Gemini, Codex, Claude o Qwen?</h3>
+
+<p>Para instalar y usar estas consolas de IA, primero necesitas tener Node.js instalado en tu sistema operativo (Windows, Mac o Linux), ya que es el programa base que permite que estas herramientas funcionen. Si Node.js no está instalado, al intentar ejecutar los comandos verás un mensaje de error. Una vez que Node.js está instalado, puedes proceder a instalar la IA deseada utilizando comandos específicos en la consola del sistema (por ejemplo, npm install -g @google/gemini-cli para Gemini). Después de la instalación, simplemente escribes el nombre de la IA (ej. gemini, codex, claude, qwen) en la consola para iniciarla. Al principio, te pedirá iniciar sesión con tu cuenta correspondiente o introducir una clave API.</p>
+
+<h3>¿Cómo se gestionan la privacidad y el uso de datos en las versiones CLI de estas IA?</h3>
+
+<p>La gestión de la privacidad varía significativamente entre los diferentes proveedores y tipos de cuenta. En Gemini CLI para cuentas personales, los datos (prompts, outputs, código) se usan por defecto para entrenar modelos y pueden ser revisados por humanos, aunque esta opción puede desactivarse (opt-out) en la configuración de la cuenta de Google. Para las versiones empresariales y educativas de Gemini, así como para OpenAI API (Codex) y Claude Code, los datos no se usan para entrenar modelos por defecto, salvo consentimiento explícito o en casos específicos de seguridad y abuso. La retención de datos también varía: 30 días para monitorear abusos (OpenAI, Claude), hasta 18 meses para Gemini personal con revisión humana, y opciones de Zero Data Retention (ZDR) para entornos empresariales. Se recomienda precaución al enviar información confidencial, especialmente con Gemini CLI si no se ha configurado la opción de exclusión.</p>
+
+<h3>¿Cuáles son las principales diferencias entre Gemini CLI, Codex (ChatGPT CLI), Claude Code y Qwen en términos de características y límites de uso?</h3>
+
+<p>Existen diferencias notables entre las cuatro consolas de IA:</p>
+
+<ul>
+<li><strong>Gemini CLI:</strong> Ofrece una versión gratuita para uso individual, con un límite de 60 mensajes por minuto y 1000 diarios. Utiliza Gemini 2.5 Pro (cambiando a Flash al límite) con la ventana de contexto más grande: 1.000.000 de tokens. Por defecto, usa datos para entrenamiento.</li>
+
+<li><strong>Codex (ChatGPT CLI):</strong> Requiere una cuenta ChatGPT Plus, utiliza GPT-5 con una ventana de contexto de 200.000 tokens y tiene límites de uso por hora y semanales no especificados públicamente. No usa datos para entrenamiento por defecto.</li>
+
+<li><strong>Claude Code:</strong> Con una suscripción Pro, permite entre 10 y 40 mensajes cada 5 horas (con un límite semanal desde agosto de 2025). Usa Claude 4 Sonnet y tiene una ventana de contexto de 200.000 tokens. No usa datos para entrenamiento por defecto.</li>
+
+<li><strong>Qwen:</strong> Ofrece una versión gratuita con 60 solicitudes por minuto y 2000 diarias. Utiliza qwen3-coder-plus con una ventana de contexto de 256.000 tokens. Sus políticas de privacidad indican que los datos de las conversaciones serán usados para entrenamiento.</li>
+</ul>
+
+<h3>¿Cómo puedo abrir la consola del sistema operativo en una carpeta específica y por qué es importante?</h3>
+
+<p>Es fundamental abrir la consola de IA en la carpeta donde planeas trabajar para evitar que la IA tenga acceso a información personal o confidencial en otras partes de tu sistema. Los métodos para abrirla en una carpeta específica son:</p>
+
+<ul>
+<li><strong>Windows:</strong> Abre la carpeta en el Explorador de Archivos, haz clic en la barra de direcciones superior y escribe cmd o powershell, luego presiona Enter.</li>
+
+<li><strong>Mac:</strong> En Finder, navega a la carpeta y selecciona «Nuevas ventanas de la terminal en la carpeta» o arrastra la carpeta a una ventana de Terminal ya abierta después de escribir cd.</li>
+
+<li><strong>Linux:</strong> Navega hasta la carpeta en tu gestor de archivos y haz clic derecho en un espacio vacío para seleccionar la opción «abrir en un terminal».</li>
+</ul>
+
+<h3>¿Qué son los comandos /quit y /init y qué hacen en la consola de IA?</h3>
+
+<p>Los comandos /quit y /init son acciones específicas comunes a todas las consolas de IA:</p>
+
+<ul>
+<li>/quit: Este comando cierra la sesión de la IA. También se puede lograr el mismo efecto pulsando CTRL + C dos veces seguidas.</li>
+
+<li>/init: Esta instrucción le pide a la IA que analice el contenido de la carpeta actual y genere un archivo en formato Markdown (GEMINI.md, AGENTS.md, CLAUDE.md o QWEN.md según la IA) que contiene una descripción de su contenido. Es importante tener precaución, ya que si hay archivos de texto con información sensible en esa carpeta, serán leídos por la IA. Es conveniente ejecutar este comando antes de empezar si la consola se abre en una carpeta con archivos.</li>
+</ul>
+
+<h3>¿Dónde se guarda la configuración de las consolas de IA y cómo se puede gestionar?</h3>
+
+<p>La configuración de cada programa de IA (como los datos de inicio de sesión o las instrucciones iniciales) se guarda en carpetas específicas en tu sistema:</p>
+
+<ul>
+<li><strong>Gemini CLI:</strong> ~/.gemini (Linux/macOS) o %USERPROFILE%\.gemini (Windows). Archivo de instrucciones: GEMINI.md. Para cambiar de cuenta, puedes eliminar el archivo config.json de esta carpeta.</li>
+
+<li><strong>OpenAI Codex:</strong> ~/.codex (Linux/macOS) o %USERPROFILE%\.codex (Windows). Archivo de instrucciones: AGENTS.md.</li>
+
+<li><strong>Claude Code:</strong> ~/.claude (Linux/macOS) o %USERPROFILE%\.claude (Windows). Archivo de instrucciones: CLAUDE.md.</li>
+
+<li><strong>Qwen:</strong> ~/.qwen (Linux/macOS) o %USERPROFILE%\.qwen (Windows). Archivo de instrucciones: QWEN.md.</li>
+</ul>
+
+<p>Puedes borrar estas carpetas en cualquier momento para que el programa las cree de nuevo la próxima vez que inicies la IA, lo cual puede ser útil para cambiar las opciones de inicio de sesión. También puedes crear archivos de instrucciones personalizados en estas carpetas de configuración (o en la carpeta actual de trabajo) para especificar el comportamiento o las instrucciones iniciales de la IA.</p>
+
+<h2>Glosario de términos</h2>
+
+<ul>
+<li><strong>CLI (Command Line Interface)</strong>: Son <strong>versiones de programas de inteligencia artificial que se instalan en tu ordenador y se usan escribiendo texto en ventanas especiales</strong> (llamadas terminales o consolas), en lugar de usar un navegador web y hacer clic. Es como usar el ordenador solo con el teclado, escribiendo tus instrucciones y recibiendo las respuestas ahí mismo.</li>
+
+<li><strong>Terminal o Consola</strong>: Es una <strong>ventana de texto en la que puedes escribir instrucciones directamente a tu ordenador</strong>. En Windows, se conocen como «Símbolo del sistema» o «PowerShell».</li>
+
+<li><strong>Chat web</strong>: Es la <strong>forma habitual de usar los chatbots de IA a través de su página web</strong>, donde escribes en un recuadro y recibes la respuesta.</li>
+
+<li><strong>Multimedia</strong>: En el contexto de las consolas de IA, se refiere a que <strong>no puedes pegar directamente imágenes u otros elementos visuales</strong> en el chat, aunque sí puedes proporcionarlos como archivos.</li>
+
+<li><strong>Lienzo</strong>: Se refiere a un <strong>espacio donde podrías editar o previsualizar resultados</strong> directamente en el chat, algo que no está disponible en las versiones de consola.</li>
+
+<li><strong>Comandos (en el ordenador)</strong>: Son <strong>instrucciones que la inteligencia artificial puede ejecutar directamente en tu ordenador</strong>, permitiéndole leer y escribir archivos. Esto le da la capacidad de hacer cosas que no se pueden hacer desde una versión web, como manipular archivos, lanzar programas o consultar el estado de tu sistema.</li>
+
+<li><strong>Manipular archivos y carpetas</strong>: Se refiere a <strong>realizar acciones como leer, reorganizar, borrar o crear archivos y carpetas</strong> en tu ordenador.</li>
+
+<li><strong>Sistema operativo</strong>: Es el <strong>programa principal que controla todas las funciones de tu ordenador</strong>, como Windows, macOS o Linux. Las consolas de IA pueden interactuar con él para, por ejemplo, iniciar programas o ver cuánta memoria tienes disponible.</li>
+
+<li><strong>Vibe coding</strong>: Es la <strong>tarea de crear programas y aplicaciones dándole instrucciones a la inteligencia artificial</strong>. Es muy eficiente en el entorno de consola, especialmente para proyectos con varios archivos, ya que la IA puede ver, abrir y manejar esos archivos directamente.</li>
+
+<li><strong>Carpeta raíz del sistema</strong>: Es la <strong>carpeta principal y más básica de tu ordenador</strong>, de la que derivan todas las demás carpetas. Se recomienda <strong>evitar abrir la consola de IA en esta carpeta</strong> para proteger tu información personal y confidencial.</li>
+
+<li><strong>Node.js</strong>: Es un <strong>programa esencial que necesitas tener instalado en tu ordenador</strong> para poder usar las consolas de IA como Gemini, Codex o Claude. Si no lo tienes, verás un mensaje de error.</li>
+
+<li><strong>npm</strong>: Es una <strong>herramienta que se usa junto con Node.js para instalar y gestionar paquetes</strong> (programas) de JavaScript. Se menciona en las instrucciones de instalación de las IA.</li>
+
+<li><strong>Homebrew</strong>: Es un <strong>gestor de paquetes para sistemas operativos Mac y Linux</strong>, una forma alternativa de instalar programas de manera sencilla.</li>
+
+<li><strong>npx</strong>: Es un <strong>comando que te permite ejecutar un paquete (programa) sin necesidad de instalarlo</strong> de forma permanente. La aplicación se descarga cada vez que la usas.</li>
+
+<li><strong>GitHub (Repositorio oficial)</strong>: Es una <strong>plataforma muy popular donde los desarrolladores de software almacenan y gestionan el código</strong> de sus proyectos. Los «repositorios oficiales» son donde se encuentra el código original y más actualizado de las IA.</li>
+
+<li><strong>WSL (Windows Subsystem for Linux)</strong>: Es una <strong>característica de Windows que permite ejecutar un entorno Linux</strong> (otro sistema operativo) dentro de Windows, lo que puede ser útil para ciertos programas o si tienes dificultades en Windows.</li>
+
+<li><strong>Markdown</strong>: Es un <strong>formato de texto simple</strong> que se usa para escribir documentos. La IA puede generar un archivo en este formato con una descripción del contenido de la carpeta actual.</li>
+
+<li><strong>Tokens</strong>: Son las <strong>unidades en las que la inteligencia artificial procesa el texto</strong> (pueden ser palabras, partes de palabras o incluso caracteres).</li>
+
+<li><strong>Ventana de contexto</strong>: Se refiere a la <strong>cantidad máxima de «tokens» que una IA puede procesar o «recordar»</strong> en una conversación o tarea. Una ventana más grande significa que la IA puede manejar textos más largos o recordar más información de la conversación.</li>
+
+<li><strong>Opt-out</strong>: Significa la <strong>opción de poder desactivar voluntariamente una función que viene activada por defecto</strong>. Por ejemplo, en Gemini CLI, la opción de que tus datos se usen para entrenar el modelo está activada por defecto, pero puedes desactivarla.</li>
+
+<li><strong>Prompts</strong>: Son las <strong>instrucciones, preguntas o peticiones que tú le escribes a la inteligencia artificial</strong>.</li>
+
+<li><strong>Outputs</strong>: Son las <strong>respuestas o los resultados que genera la inteligencia artificial</strong> en base a tus «prompts».</li>
+
+<li><strong>Machine learning (aprendizaje automático)</strong>: Es una <strong>rama de la inteligencia artificial que permite a los sistemas aprender de los datos</strong> para mejorar su rendimiento en tareas específicas, como entender lo que pides o generar respuestas.</li>
+
+<li><strong>Zero Data Retention (ZDR)</strong>: Es una <strong>configuración avanzada que impide que tus datos sean almacenados, incluso temporalmente, en los servidores</strong> del proveedor de la IA. Se ofrece en versiones corporativas o para APIs específicas.</li>
+
+<li><strong>API (Application Programming Interface)</strong>: Es un <strong>conjunto de reglas y herramientas que permiten a diferentes programas de software comunicarse entre sí</strong>. Cuando se menciona «OpenAI API», se refiere a usar los servicios de OpenAI (como ChatGPT) a través de una conexión directa de programa a programa, en lugar de la interfaz web.</li>
+
+<li><strong>Feedback para trust &amp; safety</strong>: Se refiere a <strong>cuando un usuario marca un contenido como problemático o inadecuado</strong> para que sea revisado por motivos de seguridad o confianza.</li>
+
+<li><strong>Caché técnica</strong>: Es un <strong>almacenamiento temporal de datos que se guarda para que los programas funcionen más rápido</strong>.</li>
+
+<li><strong>Registros mínimos de auditoría</strong>: Son <strong>pequeños registros que se guardan para hacer un seguimiento básico de las operaciones</strong>, por ejemplo, quién accedió a qué sistema y cuándo, con fines de seguridad o cumplimiento normativo.</li>
+</ul>
+
+<p><strong>Referencias:</strong></p>
+
+<ul>
+<li><a href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener">Gemini CLI en GitHub</a></li>
+
+<li><a href="https://help.openai.com/en/articles/11096431-openai-codex-cli-getting-started" target="_blank" rel="noopener">OpenAI Codex CLI</a></li>
+
+<li><a href="https://github.com/openai/codex" target="_blank" rel="noopener">Codex en GitHub</a></li>
+
+<li><a href="https://github.com/anthropics/claude-code" target="_blank" rel="noopener">Claude Code en GitHub</a></li>
+
+<li><a href="https://docs.anthropic.com/en/docs/claude-code/setup" target="_blank" rel="noopener">Guía de instalación de Claude</a></li>
+</ul>

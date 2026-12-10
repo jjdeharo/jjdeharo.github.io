@@ -1,0 +1,119 @@
+<p>En este artículo describimos los prompts necesarios para hacer el análisis de los resultados académicos de unas calificaciones de clase: examen, ejercicios, deberes, etc. Es importante recalcar que solo sirve para analizar las notas de <strong>un único</strong> examen o ejercicio. Más adelante publicaremos otro trabajo para analizar un conjunto de calificaciones pertenecientes a varias pruebas. </p>
+
+<p><em>Actualizado el 25 de noviembre de 2026: el alumnado se identifica con un código en lugar de su nombre.</em></p>
+
+<p>ChatGPT se encarga de todo, eso incluye los cálculos y, lo más importante, <strong>qué significan y qué conclusiones se extraen</strong>. Es igual que tener una persona experta en estadística que nos hace los cálculos y nos explica lo que quieren decir.</p>
+
+<p>Este análisis utiliza <strong>estadística básica</strong> (como los estadísticos de dispersión y centralización) y también <strong>métodos de aprendizaje automático sin supervisión</strong> (método <em>k-means</em> y de aglomeración jerárquica).</p>
+
+<h2>Requerimientos</h2>
+
+<ol>
+<li>Para hacer este análisis necesitamos un chatbot que analice archivos de datos ejecutando código, como ChatGPT o Claude. Los prompts se probaron con ChatGPT en 2023.</li>
+
+<li>Un único conjunto de notas.</li>
+</ol>
+
+<h2>Descripción de los resultados</h2>
+
+<p>El proceso descrito acaba generando un documento de tipo DOCX que contiene las interpretaciones y conclusiones del estudio realizado. En él se incluyen:</p>
+
+<h3>Análisis general de las notas:</h3>
+
+<ul>
+<li><strong>Media</strong>: Es la medida que proporciona un valor central representativo del conjunto de datos.</li>
+
+<li><strong>Mediana</strong>: Es la nota que tiene al 50 % de los alumnos a cada lado.</li>
+
+<li><strong>Rango</strong>: Diferencia entre la calificación más alta y más baja.</li>
+
+<li><strong>Desviación estándar</strong>: Es la medida de la variabilidad de las notas.</li>
+
+<li><strong>Histograma</strong>: Es un gráfico donde se representa cuántos alumnos obtuvieron cada nota.</li>
+
+<li><strong>Boxplot</strong>: Es un gráfico que representa la mediana, entre qué notas se encuentra el 50 % de los alumnos, la nota mínima y la nota máxima.</li>
+</ul>
+
+<h3>Análisis de los alumnos según su rendimiento</h3>
+
+<ul>
+<li><strong>Grupos de rendimiento</strong>: ChatGPT divide a los alumnos en grupos naturales, es decir, los grupos que se pueden observar en las notas. A cada uno le asigna un nombre y nos proporciona su media, así como los alumnos que contiene.</li>
+
+<li><strong>Dendrograma</strong>: es un gráfico que agrupa a los alumnos de forma visual. Con él podremos ver las relaciones entre los alumnos según su rendimiento y también podremos visualizar los grupos de rendimiento que se han creado. Es un gráfico muy útil para comprender la tipología del alumnado en nuestra clase.</li>
+</ul>
+
+<h2>Preparación de los datos</h2>
+
+<ol>
+<li>Necesitamos una hoja de cálculo con <strong>dos columnas</strong>: en la primera, un <strong>código para cada alumno</strong> (AL1, AL2…), nunca su nombre; en la segunda, las <strong>notas que queremos analizar</strong>. La lista que relaciona códigos y nombres se queda en nuestro ordenador, y así la IA no recibe datos personales del alumnado.</li>
+
+<li>Este archivo lo <strong>descargaremos en formato CSV</strong>, que ChatGPT maneja bien y lo subiremos en el primer prompt.</li>
+</ol>
+
+<h2>Prompt 1</h2>
+
+<p>En este prompt debemos cargar el <strong>archivo CSV</strong> con los datos.</p>
+
+<p>Este prompt se ocupa de cargar los datos, analizarlos, calcular las estadísticas del examen y crear el histograma y el boxplot. Aquí <strong>debemos indicar en qué valor se encuentra el aprobado</strong> (se ha supuesto que está en 5) y podemos añadir la asignatura y el tema o formato de la prueba en el espacio entre corchetes, por ejemplo:</p>
+
+<p><em>Actúa como un profesor experto en estadística que acaba de calificar un formulario online sobre los orgánulos celulares donde el aprobado está en <strong>5</strong></em></p>
+
+<p>Esto proporciona un contexto que ayudará a ChatGPT en su análisis.</p>
+
+<p>Actúa como un profesor experto en estadística que acaba de calificar un [examen] donde el aprobado está en <strong>5</strong>. Me gustaría obtener un análisis completo de las calificaciones de los alumnos. Aquí están las calificaciones en un archivo CSV. Por favor, realiza lo siguiente:<br><br>1. Carga los datos y realiza un análisis exploratorio inicial para entender la estructura de los datos.<br><br>2. Limpia y preprocesa los datos si es necesario, por ejemplo, convirtiendo las calificaciones a formato numérico. Si falta algún valor, elimina ese alumno.<br><br>3. Calcula estadísticas descriptivas de las calificaciones, incluyendo la media, mediana y desviación estándar. Haz una interpretación académica de los resultados.<br><br>4. Crea un histograma y un boxplot para visualizar la distribución de las calificaciones e interpreta académicamente los resultados.<br><br>Realiza estas tareas y las que te diré más tarde sin interrupciones. Como eres un profesor experto en estadística, si hay que tomar alguna decisión lo harás tú en el momento.</p>
+
+<h2>Prompt 2</h2>
+
+<p>Este prompt crea los grupos de rendimiento del alumnado.</p>
+
+<p>Ahora vas a analizar el rendimiento de los alumnos: <br><br>1. Utiliza el algoritmo de k-means para agrupar a los estudiantes en varios grupos según su rendimiento. Utiliza el método Silhouette Score para crear los grupos. Analiza los datos de los grupos de rendimiento que acabas de hacer y asígnales un nombre diferente a cada uno de ellos con significado educativo que describa el rendimiento. Interpreta y explica el significado académico de cada grupo. Asegúrate también que los nombres de los grupos son coherentes con sus medias, es decir, los de rendimiento bajo no pueden tener una media superior a los de rendimiento medio, etc. <br><br>2. Escribe los grupos de rendimiento, ordenados de mejor a peor, la media de las notas de cada grupo, así como la media total de cada grupo y la lista completa de alumnos que tiene cada grupo en forma de TABLA Markdown.<br><br>3. Utiliza el agrupamiento jerárquico aglomerativo con el método de Ward. Crea un dendrograma con los códigos de los alumnos en el eje VERTICAL para visualizar la agrupación jerárquica de los estudiantes según su rendimiento. <br><br>Antes de mostrar los resultados comprueba que el número de alumnos coincide exactamente con los que hay en el archivo de datos original. </p>
+
+<h2>Prompt 3</h2>
+
+<p>Se extraen conclusiones sobre los resultados del examen.</p>
+
+<p>Extrae conclusiones sobre el rendimiento de los alumnos en general como clase en el examen basándote en los análisis anteriores y comenta los alumnos que necesiten algún comentario adicional (por rendimiento deficiente, excelente, etc.). Estas conclusiones deben servir al profesor para mejorar su práctica docente y detectar problemas</p>
+
+<h2>Prompt 4</h2>
+
+<p>Se realiza un informe, esta es la parte más importante.</p>
+
+<p>A continuación harás un informe con conclusiones. Estas conclusiones deben servir al profesor para MEJORAR SU PRÁCTICA DOCENTE Y RESOLVER PROBLEMAS. El informe está destinado a personas que no saben estadística, por lo tanto, usa un lenguaje sencillo y claro de entender, hazlo en forma de lista. Escribe un informe que contenga lo siguiente:</p>
+
+<p>1. Todos los resultados, explicaciones y conclusiones de tu estudio, incluyendo las medidas de centralización y dispersión con sus interpretaciones académicas. No olvides incluir los alumnos pertenecientes a cada grupo, así como una interpretación de lo que son estos grupos con la media que tiene cada uno.</p>
+
+<p>2. Incluye las imágenes de los gráficos creados anteriormente, también el dendrograma.<br>Añade una interpretación para cada uno de ellos, de forma que el lector<br>sepa lo que está viendo.</p>
+
+<p>3. Escribe las conclusiones generales que has escrito antes destinadas a la mejora docente. Haz mención expresa de los códigos de los alumnos que necesitan más ayuda con algunas recomendaciones.</p>
+
+<p>Céntrate en las interpretaciones, resultados, rendimientos, conclusiones y consejos.</p>
+
+<h2>Prompt opcional</h2>
+
+<p>Si deseamos un informe en formato Word usaremos este prompt adicional. Esta tarea a veces le lleva mucho trabajo, ya que comete errores con frecuencia y lo repite una y otra vez. Pulsar el botón <em>Regenerate</em> puede dar buenos resultados.</p>
+
+<p>Haz un documento DOCX con lo que acabas de escribir, adaptando el formato del texto y tablas a este tipo de archivo, añade también las imágenes del histograma, boxplot y dendrograma</p>
+
+<h2>Ejemplo</h2>
+
+<p>Hemos realizado un ejemplo con notas reales correspondientes a notas de matemáticas de 1° de Bachillerato. El archivo CSV se encuentra a continuación:</p>
+
+<a href="https://educacion.bilateria.org/wp-content/uploads/2023/07/notas1.csv" target="_blank" rel="noopener">notas1</a><a href="https://educacion.bilateria.org/wp-content/uploads/2023/07/notas1.csv" target="_blank" rel="noopener">Descarga</a>
+
+<p>Los gráficos que se obtienen son los siguientes:</p>
+
+<figure><img src="recursos/blog/imagenes/98a101810727.webp" alt="" width="1000" height="422" loading="lazy" decoding="async"></figure>
+
+<figure><img src="recursos/blog/imagenes/ad2556108661.webp" alt="" width="1000" height="1255" loading="lazy" decoding="async"></figure>
+
+<p>Y el informe con la interpretación de estos gráficos, estadísticas, así como los grupos formados, está a continuación.</p>
+
+<a href="https://educacion.bilateria.org/wp-content/uploads/2023/07/Informe_rendimiento_estudiantes.pdf" target="_blank" rel="noopener">Informe_rendimiento_estudiantes</a><a href="https://educacion.bilateria.org/wp-content/uploads/2023/07/Informe_rendimiento_estudiantes.pdf" target="_blank" rel="noopener">Descarga</a>
+
+<p>La conversación completa puede leerse a través de <a href="https://chat.openai.com/share/957e30d0-c8fc-4c6e-a9f7-23c15c99ac1d" target="_blank" rel="noopener">este enlace</a> que no muestra ni los gráficos ni los enlaces que contiene.</p>
+
+<h2>Conclusiones</h2>
+
+<p>Con estos 4 prompts podemos realizar un análisis exhaustivo de las notas de clase que de otro modo sería prohibitivo por el tiempo y los recursos necesarios como son los programas de estadística multivariante.</p>
+
+<p>Más adelante se publicará otro artículo donde se analicen un conjunto de notas.</p>

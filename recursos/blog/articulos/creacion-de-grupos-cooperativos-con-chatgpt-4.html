@@ -1,0 +1,97 @@
+<h2>Antecedentes</h2>
+
+<p>No hace mucho tiempo hice un programa, con ayuda de ChatGPT, que permite crear grupos cooperativos, llamado <a href="https://jjdeharo.github.io/utilidades/grup_coop/" target="_blank" rel="noopener">Geco</a>. Con este programa partimos de una división de los alumnos en tres categorías: «alumnos autónomos que no necesitan ayuda», «alumnos semiautónomos que necesitan alguna ayuda» y «alumnos no autónomos que necesitan ayuda». Esta división debe ser hecha por el profesorado y el programa distribuye los alumnos de la forma que se le indique: de manera <strong>heterogénea</strong>, de forma <strong>homogénea</strong> o de manera <strong>aleatoria</strong>.</p>
+
+<h2>Introducción </h2>
+
+<p>En este artículo se explicará cómo <strong>clasificar a los alumnos en distintas categorías según su rendimiento académico</strong>. Estas categorías pueden coincidir con las mencionadas anteriormente, pero no es obligatorio,  ya que hemos pensado que es mejor que sea el propio ChatGPT el que decida el número de grupos segun el rendimiento académico. Además, se abordará la formación de <strong>equipos cooperativos</strong>, tomando como referencia la clasificación previamente mencionada.</p>
+
+<h2>Proceso a seguir</h2>
+
+<p>Deberemos seguir los siguientes pasos, que se describen en detalle más adelante:</p>
+
+<ol>
+<li>Preparar los datos con un código para cada alumno, con el fin de preservar su anonimato, y sus notas en un archivo CSV.</li>
+
+<li>Pedirle a ChatGPT que cree grupos de alumnos según su rendimiento académico (<strong>prompt 1</strong>).</li>
+
+<li>Pedirle a ChatGPT que genere los grupos cooperativos basándose en los grupos del punto anterior (<strong>prompt 2</strong>).</li>
+
+<li>Por último, podemos pedirle un informe con lo que ha hecho (<strong>prompt 3</strong>).</li>
+</ol>
+
+<h2>Creación del archivo de datos para subir a ChatGPT</h2>
+
+<p>Debemos tener los datos en una hoja de cálculo (por ejemplo, se pueden exportar directamente de Google Classroom). En la primera columna tendremos los nombres de los alumnos y en las demás columnas, a partir de la segunda, las notas correspondientes a cada uno. En el caso de que en la primera fila tengamos los nombres del tipo de notas, deberemos asegurarnos que no tienen espacios, eso nos ahorrará tiempo y problemas para ChatGPT.</p>
+
+<p>Después de tener la hoja de cálculo con los nombres y notas, la bajaremos en formato CSV, ya que es fácil de manejar para ChatGPT.</p>
+
+<p>Deberemos subir el archivo CSV a ChatGPT en el <strong>prompt 1</strong>.</p>
+
+<h2>Creación de grupos de alumnos según su rendimiento académico</h2>
+
+<p>En primer lugar, le indicaremos a ChatGPT-4, usando el modelo <em>Code Interpreter</em>, que busque <strong>agrupaciones naturales de alumnos</strong> según su rendimiento académico, es decir, no le pediremos que cree 3 grupos exactamente, sino que, utilizando un método de <strong>aprendizaje automático sin supervisión</strong> usado frecuentemente en la inteligencia artificial, busqué él mismo los grupos. Esto se hará mediante la técnica llamada <a href="https://es.wikipedia.org/wiki/K-medias" target="_blank" rel="noopener">k-medias</a> (<em>k-means</em>) y la selección de grupos se hará mediante el <a href="https://developers.google.com/machine-learning/clustering/kmeans/evaluate-results?hl=es-419" target="_blank" rel="noopener">método del codo</a> (<em>elbow Method</em>).</p>
+
+<p>Esto lo llevaremos a cabo mediante el <strong>prompt 1</strong> (en este prompt es donde debemos subir nuestro archivo CSV, pulsando sobre el botón + ).</p>
+
+<p><strong>PROMPT 1</strong>:</p>
+
+<p>Eres un profesor experto en estadística y quiero que me ayudes a dividir la clase en grupos según su rendimiento académico. Al ser un experto puedes tomar todas las decisiones necesarias para el análisis. Para ello te doy un archivo con sus notas y quiero que utilices k-means para formar los grupos. Cuando acabes, escribe la lista de TODOS los alumnos de cada grupo, así como la interpretación que le das en cuanto a rendimiento académico para cada uno de los grupos. Además, ten en cuenta lo siguiente:<br>a) Para los valores que faltan calcula la media de la misma columna.<br>b) Para realizar k-means utiliza el método del codo.<br>c) Cuando escribas la lista de nombres de cada grupo, debe ser exhaustiva, sin dejarte alumnos sin clasificar.</p>
+
+<p>Cuando acabe nos dará los <strong>alumnos agrupados por rendimiento académico</strong>, que estarán al final de la respuesta (esta respuesta llevará numerosos comentarios, así como los problemas con los que ChatGPT se encuentra con nuestros datos).</p>
+
+<h2>Creación de los grupos cooperativos</h2>
+
+<p>Podemos pedirle grupos heterogéneos u homogéneos.</p>
+
+<h3>Grupos heterogéneos</h3>
+
+<p>Esta opción es para crear grupos con alumnos de diferente tipología. Los grupos heterogéneos <strong>favorecen el aprendizaje de nuevos conocimientos</strong> y se generan haciendo que en cada equipo estén representadas las tres tipologías.</p>
+
+<p>Esta parte es la más complicada para ChatGPT, ya que a veces pasa un buen rato intentando cumplir las restricciones que le damos y modifica el método que usa una y otra vez, otras veces, sin embargo, nos da el resultado en la primera tentativa.</p>
+
+<p>El <strong>prompt 2</strong> para hacer equipos de 4 alumnos sería el indicado a continuación.</p>
+
+<p><strong>PROMPT 2</strong>:</p>
+
+<p>Ahora quiero hacer grupos cooperativos heterogéneos con <strong>4</strong> alumnos en cada uno de los grupos. Ten en cuenta lo siguiente:<br>a) Cada grupo cooperativo debe tener obligatoriamente <strong>4 o 5</strong> alumnos.<br>b) Crea los grupos de forma que sean aleatorios y diversos en cuanto a su nivel académico, intentando que estén representados todos los grupos de k-means en cada grupo cooperativo (aunque debes tener en cuenta que no siempre es posible hacerlo) y escribe la lista de grupos que has creado.<br>c) En esta lista añade también a qué grupo, de los que has hecho con k-means, pertenece cada uno de los alumnos, con el formato: (G0, G1, etc.)<br>d) Antes de imprimir los resultados, comprueba que:<br>d.1) no hay alumnos repetidos<br>d.2) no falta ningún alumno por asignar a un grupo.<br>d.3) los grupos son todos de <strong>4 o 5</strong> alumnos.</p>
+
+<p>Si en vez de 4 alumnos, son grupos de 3 o de 5 alumnos habría que cambiar los números que están subrayados por los valores correctos, teniendo en cuenta que en el punto a) y d.3) hay que poner 3 o 4 si los grupos son de 3, o bien, 5 o 6, si los grupos son de 5.</p>
+
+<p>En este prompt la salida puede ser muy larga, ya que va explicando lo que hace y los problemas con los que se encuentra, los grupos cooperativos estarán al final de la respuesta.</p>
+
+<h3>Grupos homogéneos</h3>
+
+<p>Están formados por miembros con características similares y son adecuados para reforzar conocimientos ya adquiridos. Estos grupos se crean intentando que sean todos de la misma tipología.</p>
+
+<p>Si deseamos que los grupos estén formados, en la medida de lo posible, por alumnos del mismo nivel, usaremos el <strong>prompt 2</strong>, en este caso también para grupos de 4 alumnos.</p>
+
+<p><strong>PROMPT 2</strong>:</p>
+
+<p>Ahora quiero hacer grupos cooperativos homogéneos con <strong>4</strong> alumnos en cada uno de los grupos. Ten en cuenta lo siguiente:<br>a) Cada grupo cooperativo debe tener obligatoriamente <strong>4 o 5</strong> alumnos.<br>b) Crea los grupos de forma que sean aleatorios y homogéneos en cuanto a su nivel académico, intentando que los grupos sean del mismo nivel académico (aunque debes tener en cuenta que no siempre es posible hacerlo) y escribe la lista de grupos que has creado.<br>c) En esta lista añade también a qué grupo, de los que has hecho con k-means, pertenece cada uno de los alumnos, con el formato: (G0, G1, etc.)<br>d) Antes de imprimir los resultados, comprueba que:<br>d.1) no hay alumnos repetidos<br>d.2) no falta ningún alumno por asignar a un grupo.<br>d.3) los grupos son todos de <strong>4 o 5</strong> alumnos.</p>
+
+<p>Si los grupos son diferentes de 4, seguiremos las indicaciones dadas para los grupos heterogéneos. </p>
+
+<h2>Informe del trabajo realizado</h2>
+
+<p>Podemos pedirle la creación de un documento de Word con lo que ha hecho. El <strong>prompt 3</strong> será el siguiente.</p>
+
+<p><strong>PROMPT 3</strong>:</p>
+
+<p>Por último, crea un archivo DOCX que pueda descargar con el informe completo de todo lo que has hecho desde el principio de nuestra conversación. Una vez creado, asegúrate que incluye:<br>a) los grupos iniciales de rendimiento académico con todos sus alumnos y la interpretación de lo que significa cada grupo.<br>b) los grupos cooperativos con todos sus alumnos.</p>
+
+<h2>Ejemplo</h2>
+
+<p>En el enlace siguiente puedes encontrar un ejemplo de formación de grupos heterogéneos en el que los nombres de los alumnos son ficticios: <a href="https://chat.openai.com/share/30d40054-6428-4acd-9322-eae0b29db945" target="_blank" rel="noopener">Formación de grupos</a>. En el modo <em>Code Interpreter</em> no pueden verse las imágenes ni los enlaces cuando se comparte la conversación, pero podrás ver la conversación mantenida. Los datos utilizados para este ejemplo se encuentran disponibles en el enlace siguiente: </p>
+
+<a href="https://educacion.bilateria.org/wp-content/uploads/2023/07/notas.csv" target="_blank" rel="noopener">notas</a><a href="https://educacion.bilateria.org/wp-content/uploads/2023/07/notas.csv" target="_blank" rel="noopener">Descarga</a>
+
+<p>El informe generado, una vez convertido en PDF, es el siguiente:</p>
+
+<a href="https://educacion.bilateria.org/wp-content/uploads/2023/07/Informe_Agrupamiento_Estudiantes.pdf" target="_blank" rel="noopener">Informe_Agrupamiento_Estudiantes</a><a href="https://educacion.bilateria.org/wp-content/uploads/2023/07/Informe_Agrupamiento_Estudiantes.pdf" target="_blank" rel="noopener">Descarga</a>
+
+<h2>Para terminar</h2>
+
+<p>Este procedimiento nos permite la creación de grupos heterogéneos u homogéneos de una forma relativamente sencilla, aunque en realidad utiliza conceptos estadísticos de alto nivel, hasta, hace muy poco, prácticamente inaccesibles y de aplicación mucho más complicada.</p>
+
+<p>Estos prompts han sido probados y modificados numerosas veces hasta obtener el resultado deseado.</p>

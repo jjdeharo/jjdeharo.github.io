@@ -1,0 +1,213 @@
+<p>Cuando le pedí a ChatGPT <a href="https://chat.openai.com/share/2908991f-1aff-4c29-b9c0-e815e981728a" target="_blank" rel="noopener">su opinión</a> sobre el contenido de este artículo, definió algunas secciones como «intimidantes» y <a href="https://g.co/bard/share/892b4aab5946" target="_blank" rel="noopener">Bard</a> habló de «estadísticas abrumadoras» por lo que se ha realizado un esfuerzo importante por simplificar las explicaciones y hacer accesibles los resultados de todo el análisis. En el <strong>prompt final</strong> se hace un <strong>informe</strong> que contiene las conclusiones más relevantes del estudio y que debe ser a lo que prestamos más atención, al menos al principio. </p>
+
+<p><em>Actualizado el 25 de noviembre de 2026: el alumnado se identifica con un código en lugar de su nombre.</em></p>
+
+<p>Tabla de contenidos</p>
+
+<h2>Introducción</h2>
+
+<p>A veces, los alumnos muestran un rendimiento constante, mientras que otros pueden experimentar altibajos en sus calificaciones. Entender estos patrones de rendimiento durante un periodo lectivo puede proporcionar una información importante para diseñar estrategias de enseñanza y aprendizaje más efectivas.</p>
+
+<p>En este artículo, utilizamos dos conceptos estadísticos clave para analizar los patrones de rendimiento temporal de los alumnos: la <strong>autocorrelación</strong> y la <strong>regresión lineal</strong>. </p>
+
+<h2>Interpretación y significado de la autocorrelación y regresión lineal</h2>
+
+<p>En nuestro contexto, la <strong>autocorrelación</strong> se utiliza para medir si el rendimiento de un alumno en una prueba (examen, ejercicio, trabajo, etc.) está relacionado con su rendimiento en pruebas posteriores a lo largo de un periodo lectivo, es decir, se trata de comprobar la <strong>consistencia del rendimiento</strong>. </p>
+
+<ul>
+<li><strong>Rendimiento consistente</strong>: Si la autocorrelación es <strong>positiva</strong>, significa que los alumnos que obtienen buenas notas en una prueba tienden a obtener buenas notas en las pruebas siguientes, y los alumnos que obtienen malas notas en una prueba tienden a obtener malas notas en las pruebas siguientes. En otras palabras, <strong>un rendimiento alto se sigue de un rendimiento alto, y un rendimiento bajo se sigue de un rendimiento bajo. </strong></li>
+
+<li><strong>Rendimiento inverso</strong>: Si la autocorrelación es <strong>negativa</strong>, significa que los alumnos que obtienen buenas notas en una prueba tienden a obtener notas peores en las pruebas siguientes, y los alumnos que obtienen malas notas en una tienden a obtener mejores notas en las siguientes. En otras palabras, <strong>un rendimiento alto suele ser seguido de un rendimiento bajo, y un rendimiento bajo suele ser seguido de un rendimiento alto</strong>.</li>
+
+<li><strong>Rendimiento aleatorio</strong>: Si la autocorrelación está cercana al <strong>cero</strong>, esto indica que las notas de una prueba no influyen en las siguientes, siendo los resultados <strong>aleatorios</strong> entre prueba y prueba.</li>
+</ul>
+
+<p>Importante: ChatGPT realiza un test estadístico para comprobar que el rendimiento no es aleatorio (distinto de 0). Por lo tanto, si no encuentra diferencias significativas, puede clasificar a los alumnos con rendimiento aleatorio, aunque tenga valores positivos o negativos en la autocorrelación.</p>
+
+<p>Por otro lado, la <strong>regresión lineal</strong> es una técnica que nos permite analizar la relación entre dos variables. En nuestro análisis, utilizamos la regresión lineal para determinar si existe una <strong>tendencia en el rendimiento</strong> de los alumnos a lo largo del tiempo. La pendiente de la línea de regresión representa esta tendencia:</p>
+
+<ul>
+<li> <strong>Mejorando</strong>: Una pendiente <strong>positiva</strong> indica que las calificaciones de los alumnos están <strong>mejorando</strong> a lo largo del tiempo,</li>
+
+<li><strong>Empeorando</strong>: Una pendiente <strong>negativa</strong> indica que las calificaciones están <strong>empeorando</strong> a lo largo del periodo lectivo.</li>
+
+<li><strong>Constante</strong>: Una pendiente <strong>cercana a cero</strong> indica que las calificaciones se mantienen relativamente <strong>constantes</strong> durante todo el periodo lectivo.</li>
+</ul>
+
+<p>Importante: ChatGPT hace un test estadístico para verificar si el rendimiento no es constante (distinto de 0). Por lo tanto, si no encuentra diferencias significativas, puede clasificar a los alumnos con tendencia constante, aunque tenga valores positivos o negativos en la pendiente de la regresión.</p>
+
+<p>Al combinar estos dos enfoques, somos capaces de analizar no solo las tendencias en el rendimiento de los alumnos, sino también la consistencia de estas tendencias. Este análisis nos proporciona una visión más completa de los patrones de rendimiento de los alumnos y puede ayudarnos a identificar estrategias efectivas para apoyar su aprendizaje.</p>
+
+<p>Es importante recalcar que en ningún momento se analiza el rendimiento académico (si las notas son buenas o malas) sino únicamente los patrones temporales del rendimiento, es, pues, un <strong>análisis sobre el progreso del alumnado durante un periodo lectivo</strong>. <br><br>Si estás interesado en el rendimiento académico del alumnado, consulta los artículos: <a href="#blog/analisis-de-los-resultados-de-las-calificaciones-de-multiples-pruebas-con-chatgpt-4">Análisis de los resultados de las calificaciones de múltiples pruebas con ChatGPT</a> y <a href="#blog/analisis-de-los-resultados-de-calificaciones-con-chatgpt-4">Análisis de los resultados de las calificaciones de una prueba con ChatGPT</a>.</p>
+
+<h2>Requerimientos</h2>
+
+<p>Para realizar este análisis necesitamos:</p>
+
+<ul>
+<li>Un chatbot que analice archivos de datos ejecutando código, como ChatGPT o Claude. Los prompts se probaron con ChatGPT en 2023.</li>
+
+<li>Una serie de notas de los alumnos en una hoja de cálculo, ordenadas cronológicamente, como mínimo se necesitan 3 notas por alumno, pero el análisis mejora con un número mayor.</li>
+</ul>
+
+<h2>Estadísticas más relevantes que se llevan a cabo</h2>
+
+<p>Si no te interesa la estadística, puedes omitir esta sección y pasar a la siguiente.</p>
+
+<ol>
+<li><strong>Análisis de series temporales</strong>: Corresponde a la <a href="https://es.wikipedia.org/wiki/Autocorrelaci%C3%B3n" target="_blank" rel="noopener"><strong>autocorrelaci</strong></a><a href="https://es.wikipedia.org/wiki/Regresi%C3%B3n_lineal" target="_blank" rel="noopener"><strong>ón</strong></a> y <a href="https://es.wikipedia.org/wiki/Regresi%C3%B3n_lineal" target="_blank" rel="noopener"><strong>regresión</strong> lineal</a>, ya explicados anteriormente. Este análisis permite entender cómo cambian las calificaciones de los alumnos a lo largo del tiempo. 
+<ul>
+<li>Para comprobar si las autocorrelaciones son distintas de 0 se usa el test <a href="https://es.wikipedia.org/wiki/Prueba_de_Ljung-Box" target="_blank" rel="noopener">Ljung-Box</a>.</li>
+
+<li>Para verificar si las pendientes son distintas de 0 se utiliza el test de la <a href="https://es.wikipedia.org/wiki/Prueba_t_de_Student" target="_blank" rel="noopener">t de Student</a>.</li>
+</ul>
+</li>
+
+<li><strong><a href="https://es.wikipedia.org/wiki/K-medias" target="_blank" rel="noopener">K-means Clustering</a></strong>: Este método de agrupamiento se emplea para dividir a los alumnos en grupos basados en sus patrones de rendimiento a lo largo del tiempo. Los alumnos con patrones similares se agrupan juntos. Esto puede ayudar a identificar grupos de alumnos que podrían beneficiarse de estrategias de enseñanza y aprendizaje similares.</li>
+
+<li><strong><a href="https://es.wikipedia.org/wiki/An%C3%A1lisis_de_componentes_principales" target="_blank" rel="noopener">Análisis de Componentes Principales</a> (PCA)</strong>: Este es un método de reducción de la dimensionalidad que se usa para visualizar los patrones de rendimiento de los alumnos en un espacio de dos dimensiones. Los alumnos que están más cerca entre sí en este espacio tienen patrones de rendimiento más similares.</li>
+
+<li><strong><a href="https://es.wikipedia.org/wiki/Agrupamiento_jer%C3%A1rquico" target="_blank" rel="noopener">Agrupamiento jerárquico</a></strong> de <a href="https://es.wikipedia.org/wiki/M%C3%A9todo_de_Ward" target="_blank" rel="noopener">Ward</a>: Este método de agrupamiento organiza a los alumnos en una jerarquía de grupos basados en sus patrones de rendimiento. Se utilizan las puntuaciones de cada alumno obtenidas en el PCA, se ha hecho así para mantener la coherencia en los resultados. Proporciona una visión detallada de las similitudes y diferencias entre los alumnos.</li>
+</ol>
+
+<h2>Preparación de los datos para su análisis</h2>
+
+<ol>
+<li>Los datos deben tenerse en una <strong>hoja de cálculo</strong>.</li>
+
+<li>En la <strong>primera fila</strong> pondremos los títulos de las columnas, estos nombres no deben contener espacios. </li>
+
+<li>La <strong>primera columna</strong> estará formada por un código para cada alumno (AL1, AL2…), nunca su nombre. La lista que relaciona códigos y nombres se queda en nuestro ordenador, y así la IA no recibe datos personales del alumnado. Los códigos cortos, además, se leen mejor en los gráficos. A partir de la <strong>segunda columna</strong> las notas de los alumnos.</li>
+
+<li>Estas notas deben estar ordenadas <strong>cronológicamente</strong>, con las más antiguas en las primeras posiciones.</li>
+
+<li>Todas las notas deben seguir la misma <strong>escala</strong> (sobre 10, sobre 100, etc.)</li>
+
+<li>Si nos <strong>falta</strong> alguna nota en un alumno, ChatGPT hallará la media de los otros alumnos y se las pondrá a este alumno. Si no deseamos esto podemos eliminar los alumnos a los que les falten notas o completarlas antes de empezar el análisis. No debemos tener nada más en esta hoja de cálculo que los códigos y las notas.</li>
+
+<li><strong>Descargamos</strong> los datos en formato <strong>CSV</strong>.</li>
+
+<li><strong>Subimos</strong> el archivo CSV en el prompt 1</li>
+</ol>
+
+<figure><img src="recursos/blog/imagenes/13e7d9c422fe.webp" alt="Hoja de cálculo con los códigos del alumnado (AL1 a AL16) en la primera columna y las notas de los deberes D1 a D6 en las siguientes." width="1000" height="503" loading="lazy" decoding="async"><figcaption>Ejemplo de cómo quedan los datos listos para ser utilizados por ChatGPT. Puede verse el archivo completo en el ejemplo final. </figcaption></figure>
+
+<h2>Prompts</h2>
+
+<p>En total son 8 prompts. El análisis es lo suficientemente complejo y extenso como para que ChatGPT no sea capaz de crear un documento de Word con los resultados y conclusiones finales, como hemos hecho en otros análisis. Por lo tanto, si queremos un informe en un documento, habrá que copiar y pegar el texto del informe final en un procesador de textos y los gráficos de alumnos del PCA y dendrograma, copiarlos directamente del historial de la conversación.</p>
+
+<h3>Prompt 1</h3>
+
+<p>Pedimos a ChatGPT que analice los datos para comprobar si son correctos. Si falta alguna nota en su lugar pondrá la media del resto de alumnos. Si no deseamos hacer esto podemos eliminar al alumno o completar la nota que falta.</p>
+
+<p>En este prompt hay que subir el archivo CSV con los datos ya preparados.</p>
+
+<p>Eres un profesor experto en estadística que me está ayudando con el análisis temporal de los datos de mis alumnos. Por favor, realiza lo siguiente:</p>
+
+<p>1) Carga los datos y realiza un análisis exploratorio inicial para entender la estructura de los datos.</p>
+
+<p>2) Limpia y preprocesa los datos si es necesario, por ejemplo, convirtiendo las calificaciones a formato numérico. Si falta algún valor, calcula la media de la columna.</p>
+
+<p>No calcules estadísticas todavía. Realiza estas tareas y las que te diré más tarde sin interrupciones. Como eres un profesor experto en estadística, si hay que tomar alguna decisión lo harás tú en el momento. Si más adelante escribes alguna tabla, hazlo con formato markdown.</p>
+
+<h3>Prompt 2</h3>
+
+<p>Cálculo de la consistencia en las notas (autocorrelaciones) y de su tendencia (regresiones) comprobando si siguen un patrón entre una prueba y otra. Donde pone «la misma asignatura» podemos sustituirlo por una explicación más detallada de nuestros datos (por ejemplo: ejercicios de laboratorio de Biología de 1° de ESO).</p>
+
+<p>En este prompt se proporciona una tabla con los patrones de rendimiento de cada alumno, es la tabla más importante del estudio a nivel del alumno.</p>
+
+<p>Estos datos corresponden a notas de la misma asignatura que forman una serie temporal a lo largo de un periodo lectivo, con los datos más antiguos en primera posición.<br>a) Quiero que realices una autocorrelación con un retraso k=1 para ver la tendencia temporal del rendimiento de cada alumno. Comprueba si las autocorrelaciones son distintas de 0 mediante el test de Ljung-Box.<br>b) Calcula una regresión lineal para estimar la tendencia en las calificaciones de cada alumno a lo largo del tiempo y comprueba si las pendientes son significativamente distintas de 0.</p>
+
+<p>c) Escribe una tabla Markdown con los siguientes datos:<br>1) Código del alumno<br>2) Autocorrelación. Etiqueta la columna como: Relación entre una prueba y la posterior (autocorrelación).<br>3) Una interpretación de una o dos palabras, teniendo en cuenta el resultado del test de Ljung-Box, indicando el significado docente de la autocorrelación:</p>
+
+<p>3.1) Autocorrelación significativamente distinta de 0 y positiva: Rendimiento consistente.</p>
+
+<p>3.2) Autocorrelación significativamente distinta de 0 y negativa: Rendimiento inverso.</p>
+
+<p>3.3) Autocorrelación no significativamente distinta de 0: Rendimiento aleatorio.</p>
+
+<p>4) Pendiente de la regresión lineal. Etiquétala en la columna como: Tendencia del rendimiento (pendiente de la regresión).<br>5) Una interpretación de una palabra indicando:</p>
+
+<p>5.1) Si la pendiente es significativamente distinta de 0 y positiva: Mejorando</p>
+
+<p>5.2) Si la pendiente es significativamente distinta de 0 y negativa: Empeorando.</p>
+
+<p>5.3) Si la pendiente no es significativamente distinta de 0: Constante.</p>
+
+<h3>Prompt 3</h3>
+
+<p>Creación de los grupos de patrones de rendimiento según su consistencia y tendencia: Se agrupan los alumnos con patrones de rendimiento similares.</p>
+
+<p>Utiliza el algoritmo de k-means para agrupar a los estudiantes en varios grupos de patrones temporales, utilizando la autocorrelación y las pendientes de la regresión lineal. Ten en cuenta que estas variables tienen unidades diferentes. Utiliza el método Silhouette Score para crear los grupos. Tiene que haber más de 2 grupos. Decide cuántos harás según lo que has obtenido de Silhouette Score y la restricción que te he dado.</p>
+
+<h3>Prompt 4</h3>
+
+<p>Análisis de los grupos de patrones de rendimiento.</p>
+
+<p>1) En cada uno de los grupos que has creado calcula la autocorrelación de las medias de los alumnos que contiene. Comprueba si las autocorrelaciones son distintas de 0 mediante el test de Ljung-Box</p>
+
+<p>2) En cada uno de los grupos que has creado calcula la regresión lineal de las medias de los alumnos que contiene. Comprueba si las autocorrelaciones son distintas de 0.</p>
+
+<h3>Prompt 5</h3>
+
+<p>Tabla resumen que permite interpretar los grupos de rendimiento que se han creado.</p>
+
+<p>Analiza los resultados y da un nombre corto con significado educativo a cada grupo, estos nombres cortos no pueden estar repetidos. Revisa los resultados de los alumnos para asignar nombres distintos.</p>
+
+<p>Escribe una tabla Markdown con los siguientes datos:<br>1) Nombre del grupo.<br>2) Lista de los alumnos de cada grupo.<br>3) Autocorrelación. Etiqueta la columna como: Relación entre una prueba y la posterior (autocorrelación).<br>4) Una interpretación de una o dos palabras, teniendo en cuenta el resultado del test de Ljung-Box, indicando el significado docente de la autocorrelación:</p>
+
+<p>4.1) Autocorrelación significativamente distinta de 0 y positiva: Rendimiento consistente.</p>
+
+<p>4.2) Autocorrelación significativamente distinta de 0 y negativa: Rendimiento inverso.</p>
+
+<p>4.3) Autocorrelación no significativamente distinta de 0: Rendimiento aleatorio.</p>
+
+<p>5) Pendiente de la regresión lineal. Etiquétala en la columna como: Tendencia del rendimiento (pendiente de la regresión).<br>6) Una interpretación de una palabra indicando:</p>
+
+<p>6.1) Si la pendiente es significativamente distinta de 0 y positiva: Mejorando</p>
+
+<p>6.2) Si la pendiente es significativamente distinta de 0 y negativa: Empeorando.</p>
+
+<p>6.3) Si la pendiente no es significativamente distinta de 0: Constante.</p>
+
+<p>Recuerda: NO puedes repetir los nombres cortos de los grupos</p>
+
+<h3>Prompt 6</h3>
+
+<p>Gráfico del PCA: Visualización gráfica de los grupos y alumnos según los patrones de rendimiento utilizando ejes de coordenadas.</p>
+
+<p>1) Realiza un análisis de componentes principales de todos los alumnos, usando como datos las autocorrelaciones y las pendientes de las regresiones de cada alumno.</p>
+
+<p>2) Representa gráficamente cada alumno en las dos primeras componentes:<br>2.1) Utiliza símbolos distintos para cada grupo temporal y escribe los nombres descriptivos que les pusiste en la leyenda del gráfico.<br>2.2) ETIQUETA cada punto dentro del gráfico con el código del alumno (AL1, AL2…) que tienes en los datos originales que subí al principio.<br>2.3) Identifica los grupos creados con k-means en la gráfica mediante elipses calculadas a partir de las medias y las desviaciones estándar para que cubran el 95% de las observaciones. Antes comprueba si alguna desviación estándar es cero y en ese caso no dibujes elipse para estos alumnos.</p>
+
+<p>3) Dame una interpretación de cada grupo de patrones temporales que me pueda resultar útil como profesor para ayudar a mis alumnos. En cada grupo vuelve a escribir la lista completa de alumnos. Escribe comentarios para los alumnos, especialmente si algún alumno destaca en algún aspecto, positivo o negativo.</p>
+
+<p>Recuerda que en el PCA las etiquetas de los alumnos tienen que ser sus códigos (AL1, AL2…), los mismos de los datos originales.</p>
+
+<h3>Prompt 7</h3>
+
+<p>Dendrograma: Agrupamiento de los alumnos según la semejanza en sus patrones temporales de rendimiento. El objetivo de este gráfico es el mismo que el anterior, pero usando una visualización diferente y más detallada (aquí no aparecen representados los grupos).</p>
+
+<p>Utiliza el agrupamiento jerárquico aglomerativo con el método de Ward para clasificar a los alumnos utilizando las coordenadas del PCA. Crea un dendrograma con los códigos de los alumnos en el eje VERTICAL para visualizar la agrupación jerárquica de los alumnos.</p>
+
+<h3>Prompt 8</h3>
+
+<p>Informe final de resultados  que deberemos copiar y pegar en un documento de texto, junto con los dos gráficos que se han generado anteriormente.</p>
+
+<p>Vuelve a leer TODA nuestra conversación y escribe un informe final con las conclusiones finales a todo el trabajo que has hecho, centrándote en las pruebas. Estas conclusiones deben servir al profesor para MEJORAR SU PRÁCTICA DOCENTE Y RESOLVER PROBLEMAS. Este informe está dedicado a personas que no saben estadística, por lo tanto, usa un lenguaje sencillo y claro de entender, hazlo en forma de lista. El informe deberá incluir:<br>1) Una introducción de menos de 110 palabras sobre el propósito de este trabajo (analizar los patrones de rendimiento a lo largo del tiempo) y el significado y repercusiones educativas de las autocorrelaciones (positivas o negativas) y regresiones lineales (mejorar, no cambiar o empeorar) en este contexto.<br>2) La tabla markdown de todos los alumnos con el nombre del grupo temporal al que pertenecen, las autocorrelaciones,  las pendientes de las regresiones, su nivel de significación y las interpretaciones de ambas.<br>3) La tabla markdown de los grupos de k-mean con la autocorrelación, los alumnos que hay en cada grupo, los coeficientes de la regresión y las interpretaciones de ambos.<br>4) El gráfico PCA con una breve explicación de cómo se interpreta.<br>5) El dendrograma con una breve explicación de cómo se interpreta<br>6) Interpretación de cada grupo de patrones temporales que me pueda resultar útil como profesor para ayudar a mis alumnos. En cada grupo vuelve a escribir la lista completa de alumnos. Escribe comentarios para los alumnos, especialmente si algún alumno destaca en algún aspecto, positivo o negativo. Estos comentarios deben ser útiles, relevantes,  profesionales y con ideas concretas para aplicar a las características de cada grupo, si lo necesitas, revisa los datos que tienes sobre cada grupo.<br>7) Añade cualquier otro aspecto que no he tenido en cuenta en los puntos anteriores y creas que puede ser útil para la mejora de la práctica docente a nivel de profesorado y/o de alumnado y que tenga relación con este trabajo. Han de ser consideraciones concretas basadas en los resultados obtenidos, no escribas recomendaciones generales.</p>
+
+<h2>Ejemplo completo</h2>
+
+<p>En este ejemplo se han usado nombres ficticios para notas de los deberes de matemáticas de 1º de bachillerato durante todo un año. La conversación mantenida con ChatGPT, excepto gráficos, se puede consultar en <a href="https://chat.openai.com/share/f5d59a75-e976-401d-996e-bd755b708c26" target="_blank" rel="noopener">este enlace</a>.</p>
+
+<h3>Datos utilizados</h3>
+
+<p>Se exportaron las notas desde Classroom y se eliminaron las columnas de exámenes y otros trabajos que no se querían incluir, se modificó el título de cada columna por otros más sencillos de manejar y por último se cambiaron los nombres por otros y se exportó en formato CSV. El resultado es el siguiente:</p>
+
+<a href="https://educacion.bilateria.org/wp-content/uploads/2023/07/deberes_mat.csv" target="_blank" rel="noopener">deberes_mat</a><a href="https://educacion.bilateria.org/wp-content/uploads/2023/07/deberes_mat.csv" target="_blank" rel="noopener">Descarga</a>
+
+<h3>Informe final</h3>
+
+<p>Este informe se ha obtenido copiando y pegando el resultado del prompt 8, tal como estaba, en un procesador de textos. La imagen del PCA se ha obtenido del prompt 6 y el dendrograma del prompt 7.</p>
+
+<a href="https://educacion.bilateria.org/wp-content/uploads/2023/08/Informe_patrones-1.pdf" target="_blank" rel="noopener">Informe_patrones-1</a><a href="https://educacion.bilateria.org/wp-content/uploads/2023/08/Informe_patrones-1.pdf" target="_blank" rel="noopener">Descarga</a>

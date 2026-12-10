@@ -1,0 +1,111 @@
+<p>Gemini permite realizar programas y páginas web utilizando canvas (o lienzo) que es un espacio separado del chat, pero integrado en él, donde tanto Gemini como el usuario pueden escribir. </p>
+
+<p>Para ilustrar el proceso, haremos una aplicación que será un chatbot que admita texto y el programa nos haga preguntas sobre él para ver si lo hemos comprendido.</p>
+
+<p><em>Actualizado el 25 de noviembre de 2026: Gemini ha cambiado sus menús, las cuentas educativas ya pueden compartir y la IA se añade a la aplicación pidiéndola. Para comparar con otros chatbots, consulta la <a href="#blog/creacion-de-herramientas-educativas-con-inteligencia-artificial-guia-para-docentes-sin-programacion">guía para crear herramientas educativas con IA</a>.</em></p>
+
+<figure><audio controls preload="none" src="https://archive.org/download/bilateria/chatbot-en-gemini-con-canvas-2026.mp3"></audio><figcaption>Pódcast del artículo realizado por Gemini Notebook</figcaption></figure>
+
+<h2>Pasos previos</h2>
+
+<p>Es muy importante seleccionar en el selector de modo el más capaz que ofrezca nuestra cuenta.</p>
+
+<figure><img src="recursos/blog/imagenes/2f4747e6890d.webp" alt="Selector de modo de Gemini abierto, con los modos Automático, Ayuda en tu día a día, Análisis más detallado y Código y trabajo complejo." width="540" height="280" loading="lazy" decoding="async"><figcaption>El selector de modo. Los que llevan candado requieren una suscripción.</figcaption></figure>
+
+<p>Después elegimos <strong>Canvas</strong>, que está en el menú de herramientas del cuadro de texto, dentro de <em>Más herramientas</em>:</p>
+
+<figure><img src="recursos/blog/imagenes/593f7323c29a.webp" alt="Menú de herramientas de Gemini con el submenú Más herramientas abierto y la opción Canvas." width="400" height="310" loading="lazy" decoding="async"></figure>
+
+<p>Las cuentas educativas de Google ya pueden compartir lo creado en Canvas, desde el menú de compartir de Drive o en Google Classroom, si la administración del centro no lo ha desactivado. Como compartir será necesario más adelante para que otros lo puedan usar, <strong>asegúrate de que tu cuenta lo permita</strong> o tendrás que empezar de cero. Para ello, pídele cualquier programa que haga rápidamente (por ejemplo, un programa que muestre la hora actual) y comprueba que el botón para compartir, arriba a la derecha del lienzo, está activado:</p>
+
+<figure><img src="recursos/blog/imagenes/ed211f2ed8f5.webp" alt="Barra superior del lienzo de Gemini con deshacer y rehacer, Código, Vista previa, Exportar y compartir." width="1000" height="33" loading="lazy" decoding="async"><figcaption>Barra superior del lienzo. El botón para compartir es el penúltimo.</figcaption></figure>
+
+<h2>Objetivo del chatbot y su creación</h2>
+
+<p>En primer lugar, debemos tener muy claro lo que queremos y, si no lo tenemos, trabajar hasta obtener una descripción que lo sea.</p>
+
+<p>Para hacer el prompt ejemplo de este artículo he utilizado Claude, pero podemos usar el mismo Gemini o cualquier otra que queramos. Con la idea en mente de hacer un programa que sirviese para saber si hemos comprendido determinado texto de una materia, le he pedido a Claude tipos de preguntas que podríamos hacer y después he añadido que fuese un método socrático. La conversación completa hasta obtener el prompt final está <a href="https://claude.ai/share/805bfc72-d3bf-45db-8f65-8cd48f910468" target="_blank" rel="noopener">aquí</a> y este ha sido:</p>
+
+<p>Crea una aplicación donde el usuario pegue un texto de estudio y especifique su edad. La IA debe leer el texto y hacer una primera pregunta abierta sobre lo que el usuario cree haber entendido. Basándose en cada respuesta, la IA formulará la siguiente pregunta para ayudar al estudiante a descubrir lagunas o contradicciones en su comprensión.<br><br>Límites: máximo 8 preguntas por sesión.<br>Finalización: el proceso termina cuando:<br>&#8211; El usuario demuestre comprensión sólida del texto.<br>&#8211; Reconozca honestamente lo que no entiende.<br>&#8211; Se alcance el límite de 8 preguntas.<br><br>Informe final: incluir un botón «Generar informe» que produzca un análisis de:<br>&#8211; Nivel de comprensión alcanzado.<br>&#8211; Puntos fuertes identificados.<br>&#8211; Áreas que necesitan refuerzo.<br>&#8211; Sugerencias de estudio adicional.<br><br>La IA debe adaptar el lenguaje a la edad del usuario.</p>
+
+<p>Aquí tenemos una captura de pantalla después de pegar el prompt y de que Gemini haya trabajado un rato:</p>
+
+<figure><img src="recursos/blog/imagenes/5b03352e2a85.webp" alt="Gemini con el prompt del tutor socrático y, debajo, la aplicación Tutor Socrático IA en el lienzo." width="1000" height="470" loading="lazy" decoding="async"></figure>
+
+<h2>Depuración del chatbot</h2>
+
+<p>Lo siguiente que hay que hacer es probarlo en profundidad para encontrar errores o aspectos que no nos gusten. Cuando queramos cambiar algo, simplemente <strong>le explicamos a Gemini lo que queremos</strong> hacer y por qué, esto último ayuda a que la IA se haga una idea de lo que perseguimos realmente.</p>
+
+<p>Un problema es que cuando se trabaja mucho tiempo en el mismo chat, Gemini empieza a arrastrar errores anteriores y se entra en un bucle difícil de salir. En este caso lo aconsejable es compartirlo, abrir la dirección compartida y pulsar <em>Probar Canvas de Gemini</em> y después <em>Hacer una copia</em> (hay que ser mayor de 18 años), con lo que podremos empezar con el programa completo y el chat limpio.</p>
+
+<p>Si trabajamos mucho tiempo en un programa, probablemente se nos acaben las interacciones gratuitas, en ese caso podemos esperar a que se restablezcan o utilizar la misma técnica explicada antes de compartir y empezar en un chat nuevo, pero esta vez cambiando de usuario. Los pasos serían: compartir el programa, cambiar de usuario, abrir el enlace compartido, hacer una copia desde el nuevo usuario y continuar con la mejora del programa.</p>
+
+<h2>Compartir el chatbot</h2>
+
+<p>Una vez tengamos la versión definitiva, hay que pulsar el botón para compartir, elegir <em>Compartir</em> y copiar la URL que nos dará.</p>
+
+<figure><img src="recursos/blog/imagenes/10953c50b7bd.webp" alt="Diálogo Enlace público para compartir Pizarra, con el enlace y el botón Copiar enlace." width="446" height="360" loading="lazy" decoding="async"><figcaption>El enlace se crea al momento. Si la aplicación usa la IA de Gemini, el diálogo lo indica.</figcaption></figure>
+
+<p>Si hacemos algún cambio en el programa, tenemos que volver a compartirlo y esta dirección también cambiará. Esto puede ser un problema si ya se la hemos dado al alumnado. Por eso, es mejor usar un documento online u otro sistema que nos permita actualizar la URL sin tener que volver a difundirla. Así, los alumnos accederán siempre al mismo documento, donde encontrarán la dirección actual del programa.</p>
+
+<h2>Tutor socrático con IA</h2>
+
+<p>Puedes probar el programa en <a href="https://g.co/gemini/share/a22fc6eadb9f" target="_blank" rel="noopener">este enlace</a>. Si lo deseas, cópialo y mejóralo. Por ejemplo, se me ocurre, no limitar a 8 las preguntas y que sea el usuario el que elija cuántas quiere, que el informe final se pueda copiar, que por defecto la edad sea de 14 años (que es la edad mínima legal para usar Gemini) o que podamos abrir archivos PDF, no solo pegar texto.</p>
+
+<figure><a href="https://g.co/gemini/share/a22fc6eadb9f" target="_blank" rel="noopener"><img src="recursos/blog/imagenes/b1dd86eb41f7.webp" alt="" width="894" height="702" loading="lazy" decoding="async"></a><figcaption>Pulsa sobre la imagen para abrir el tutor socrático</figcaption></figure>
+
+<h2>Recomendaciones</h2>
+
+<p>Actúa prudentemente, si le pides cosas demasiado complicadas, puede ser que el programa empiece a fallar y no consigas que vuelva a funcionar. Una forma de mitigar esto es compartirlo de vez en cuando e ir guardando estas direcciones, así podremos volver atrás en cualquier momento. También puedes volver a la versión anterior con la flecha de deshacer, a la izquierda de la barra superior del lienzo (ver la imagen de la barra, más arriba).</p>
+
+<p>Si el programa da <strong>errores</strong>, aparecerá un mensaje indicándolo. Si el error es <strong>401</strong>, actualiza la página. Este error normalmente indica que se ha perdido la conexión y es inútil decirle a Gemini que lo arregle. Si es otro tipo de error, un enlace te permitirá que Gemini lo arregle automáticamente. Si no lo consigues después de varios intentos, vuelve a una versión anterior.</p>
+
+<p>Si, cuando acaba de hacer el programa, en lugar de aparecer la vista previa con el programa, esta está en <strong>blanco</strong>, actualiza el navegador y volverá a funcionar, después de hacerte confirmar que no eres un robot.</p>
+
+<p>Puedes añadir más características basadas en IA pidiéndoselo a Gemini, por ejemplo, un cuadro en cada pantalla para hacer preguntas a la IA. Para añadirlas hay que haber iniciado sesión y ser mayor de 18 años, y quien use la aplicación también tendrá que iniciar sesión para que la IA responda. Abajo a la derecha del lienzo, el cuadro <em>Pregunta a Gemini</em> permite pedir cambios sin salir de la aplicación, y su botón <em>Seleccionar y preguntar</em> sirve para señalar la parte que queremos cambiar.</p>
+
+<p>Si no nos gustan los cambios, podemos volver a la versión anterior.</p>
+
+<h2>Para terminar</h2>
+
+<p>Para poder usar estos programas hechos por Gemini se necesitan cuentas de Google que puedan acceder a Gemini, por lo tanto, es posible que algunas cuentas sin acceso no lo puedan usar. Esto pasa, por ejemplo, con algunas de las educativas. Además, si la aplicación usa la IA de Gemini, hay que iniciar sesión, y la página compartida avisa de que algunas funciones exigen ser mayor de 18 años.</p>
+
+<p>La técnica que hemos usado para construir este chatbot se llama <em>vibe coding</em>, que consiste en explicar a la IA lo que queremos conseguir y ella nos haga el programa. Si te interesa el tema, participa en el grupo de Telegram: <a href="https://t.me/vceduca" target="_blank" rel="noopener">Vibe Coding Educativo</a>.</p>
+
+<h2>Preguntas frecuentes creadas por Gemini Notebook</h2>
+
+<h3>1. ¿Qué es el lienzo (<em>canvas</em>) de Gemini y cómo se activa en la plataforma?</h3>
+
+<p>El lienzo (<em>canvas</em>) de Gemini es un espacio de trabajo separado de la ventana de chat, pero integrado en la misma plataforma, donde tanto la inteligencia artificial como la persona usuaria pueden escribir.</p>
+
+<p>Para activarlo, se debe seleccionar en el selector de modo la opción más capaz que proporcione la cuenta. A continuación, en el cuadro de texto, hay que desplegar el menú de herramientas en <em>Más herramientas</em> y elegir la opción <em>Canvas</em>.</p>
+
+<h3>2. ¿Qué comprobación previa se debe hacer con la cuenta educativa de Google antes de compartir la aplicación?</h3>
+
+<p>Antes de iniciar la creación, se debe verificar que la administración del centro educativo no haya desactivado la opción de compartir. Para ello, basta con pedir a Gemini un programa rápido (como uno que muestre la hora actual) y comprobar que el botón de compartir, situado arriba a la derecha del lienzo, esté activado.</p>
+
+<p>Esta comprobación permite asegurar que se podrá compartir lo creado en Canvas desde el menú de compartir de Drive o en Google Classroom.</p>
+
+<h3>3. ¿Qué características y funciones incluye el chatbot educativo propuesto como ejemplo?</h3>
+
+<p>El ejemplo consiste en una aplicación de comprensión lectora basada en el método socrático. En ella, la persona usuaria pega un texto de estudio e indica su edad. La inteligencia artificial adapta el lenguaje a esa edad y formula una primera pregunta abierta sobre lo comprendido; a partir de las respuestas recibidas, plantea las siguientes preguntas para ayudar a descubrir lagunas o contradicciones.</p>
+
+<p>Las especificaciones y funciones del programa son las siguientes: * <strong>Límite de preguntas:</strong> un máximo de 8 preguntas por sesión. * <strong>Criterios de finalización:</strong> el proceso termina al alcanzar las 8 preguntas, cuando se demuestra una comprensión sólida o al reconocer honestamente lo que no se entiende. * <strong>Informe final:</strong> incluye el botón “Generar informe”, que analiza el nivel de comprensión alcanzado, los puntos fuertes identificados, las áreas que necesitan refuerzo y sugerencias de estudio adicional.</p>
+
+<h3>4. ¿Cómo se deben solucionar los errores técnicos o el atasco de respuestas durante la depuración?</h3>
+
+<p>Para realizar modificaciones, hay que explicar a Gemini lo que se desea cambiar y por qué. Si tras un uso prolongado se empiezan a arrastrar errores anteriores, se debe pulsar en compartir, abrir la dirección compartida, seleccionar <em>Probar Canvas de Gemini</em> y hacer clic en <em>Hacer una copia</em> (lo que requiere ser mayor de 18 años) para continuar en un chat limpio. Si se agotan las interacciones gratuitas, se sigue este mismo procedimiento cambiando a una nueva cuenta de usuario.</p>
+
+<p>Ante fallos específicos del sistema, se aplican las siguientes pautas: * <strong>Error 401:</strong> actualizar la página. * <strong>Pantalla en blanco al finalizar el programa:</strong> actualizar el navegador, tras confirmar que no se es un robot. * <strong>Otros errores:</strong> pulsar el enlace que aparece junto al mensaje para que Gemini los corrija automáticamente. * <strong>Fallos persistentes:</strong> retroceder a versiones anteriores con la flecha de deshacer en la barra superior del lienzo o recurrir a enlaces compartidos guardados previamente.</p>
+
+<h3>5. ¿De qué forma se debe distribuir el enlace del chatbot definitivo entre el alumnado?</h3>
+
+<p>Para difundir la aplicación finalizada, hay que pulsar el botón de compartir, elegir la opción <em>Compartir</em> y copiar la URL que proporciona la plataforma.</p>
+
+<p>Dado que cada modificación en el programa genera una dirección URL distinta, se recomienda alojar el enlace en un documento <em>online</em> u otro sistema actualizable. De esta manera, el alumnado accederá siempre desde una ubicación centralizada donde encontrará la dirección vigente sin necesidad de redistribuir un nuevo enlace tras cada cambio.</p>
+
+<h3>6. ¿Cuáles son los requisitos de acceso, inicio de sesión y límite de edad para utilizar el chatbot?</h3>
+
+<p>Para ejecutar y utilizar la aplicación desarrollada, se requiere una cuenta de Google con acceso a Gemini, condición que puede no cumplirse en algunas cuentas educativas. Además, para que la inteligencia artificial responda y para añadir nuevas características basadas en IA a la herramienta, es obligatorio haber iniciado sesión.</p>
+
+<p>En relación con la edad, la edad mínima legal general para utilizar Gemini citada en el texto es de 14 años. No obstante, hacer una copia del lienzo y añadir funciones de IA requiere ser mayor de 18 años, y la página compartida avisa de que algunas funciones exigen esa edad.</p>

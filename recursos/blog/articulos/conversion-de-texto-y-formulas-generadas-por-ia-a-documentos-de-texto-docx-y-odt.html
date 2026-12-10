@@ -1,0 +1,157 @@
+<p><strong>Aviso importante</strong>: El programa utilizado aquí ha sido sustituido por uno más completo llamado <a href="https://edimarkdown.github.io/" target="_blank" rel="noopener">EdiMarkdown</a>, que permite exportar la conversación con la IA en los formatos DOCX, ODT, EPUB, HTML, LaTeX y PDF. En <a href="#blog/edimarkdown-escribir-en-markdown-y-convertir-a-cualquier-formato">este artículo</a> se explica cómo funciona. Te aconsejamos utilizarlo en lugar del método explicado en este artículo que ya ha quedado superado.</p>
+
+<p><strong>En este artículo veremos cómo pasar una conversación con ChatGPT (y otras IA) que incluya fórmulas matemáticas a formatos estándar de texto como el de LibreOffice (ODT), Word (DOCX) y los documentos de Google.</strong></p>
+
+<h2>Conversión en 4 pasos (explicación rápida)</h2>
+
+<p>Si tienes prisa por convertir inmediatamente el texto y las fórmulas a un documento de texto, aquí tienes los pasos básicos. Si necesitas más información, abajo tienes un ejemplo completo, con imágenes.</p>
+
+<ol>
+<li>Desde el chat de la IA, utiliza el <strong>botón de copiar</strong> para guardar el contenido de las fórmulas.</li>
+
+<li>Pega el contenido en el <strong>primer cuadro de texto</strong> del <a href="https://jjdeharo.github.io/utilidades/iaform/" target="_blank" rel="noopener">convertidor</a>. </li>
+
+<li>Copia el contenido generado en el segundo cuadro de texto del convertidor y pégalo en la página de <strong><a href="https://mconverter.eu/convert/markdown/" target="_blank" rel="noopener">Markdown Converter</a></strong> usando el botón <strong>«Paste»</strong>. Como alternativa, puedes descargar el archivo con el botón <strong>«Guardar»</strong> y subirlo después a Markdown Converter.</li>
+
+<li>Con el contenido copiado o el archivo descargado, utiliza <a href="https://mconverter.eu/convert/markdown/" target="_blank" rel="noopener"><strong>Markdown Converter</strong></a> para convertirlo a formato <strong>ODT</strong> (LibreOffice) o <strong>DOCX</strong> (Word). Si necesitas usarlo en <strong>Google Docs</strong>, simplemente conviértelo a DOCX y súbelo a Drive.</li>
+</ol>
+
+<h2>Introducción</h2>
+
+<p>Uno de los problemas a la hora de utilizar las fórmulas de matemáticas en los chats de IA como ChatGPT es que no hay una forma directa de reutilizar las fórmulas para elaborar material didáctico. En este artículo explicaremos algunos métodos de fácil utilización para todos.</p>
+
+<p>A continuación se explican los problemas que hay con las fórmulas, se da un ejemplo con imágenes de la explicación rápida anterior y se proporcionan más alternativas, además de la ya citada.</p>
+
+<h2>Markdown</h2>
+
+<p>Los chats de IA utilizan un sistema para dar formato al texto llamado <strong>Markdown</strong> y es lo que aparece al pulsar el botón del chat para copiar la conversación. Si lo habéis usado alguna vez para copiar y pegar, os habrán aparecido almohadillas # asteriscos *, etc. Este es el formato Markdown que se usa para hacer negritas, listas, enlaces, etc. Si deseas más información, puedes leer la entrada de la Wikipedia sobre <a href="https://es.wikipedia.org/wiki/Markdown" target="_blank" rel="noopener">Markdown</a> o preguntar a ChatGPT.</p>
+
+<h2>Delimitadores de fórmulas</h2>
+
+<p>Las fórmulas utilizan el formato <strong>LaTeX</strong> y cada una de ellas se encierra entre determinados caracteres, llamados <strong>delimitadores de fórmula</strong>, de forma que, explicado de forma sencilla, el navegador sabe que está frente a una fórmula y la representa correctamente.</p>
+
+<p>Los delimitadores utilizados por ChatGPT son <strong>diferentes</strong> a los usados por los programas que manipulan Markdown, lo que puede suponer un problema. Para solucionarlo <strong>hemos hecho un pequeño programa que los adapta</strong> copiando y pegando el contenido generado por la IA en un cuadro de texto. Una vez modificado, se puede copiar y pegar o bien guardar en un archivo de tipo Markdown (con extensión .md).</p>
+
+<p>El programa en cuestión lo tenéis en la página: <a href="https://jjdeharo.github.io/utilidades/iaform/" target="_blank" rel="noopener">Convertidor de fórmulas: Markdown IA a formato compatible</a>.</p>
+
+<p><strong>Siempre deberemos convertir las fórmulas con esta página, usemos el método que usemos</strong>, excepto si las fórmulas provienen de <a href="https://claude.ai/chat" target="_blank" rel="noopener">Claude,</a> con el que nos podremos saltar este paso<strong>.</strong></p>
+
+<p>A continuación encontrarás un <strong>ejemplo completo</strong> de cómo usar el convertidor de fórmulas y después 3 <strong>opciones</strong> para obtener el archivo ODT o DOCX (este último lo podrás subir directamente a Drive para convertirlo en un documento de Google). Estas 3 opciones son:</p>
+
+<ol>
+<li><strong>Opción 1</strong>. Utilizar un servicio de Internet para la conversión (el método más sencillo).</li>
+
+<li><strong>Opción 2</strong>. Solo para Linux: utilizar el programa <strong>pandoc</strong> para hacer la conversión.</li>
+
+<li><strong>Opción 3</strong>. Descargar un <strong>programa</strong> que se instala en el ordenador que manipule archivos de tipo Markdown.</li>
+</ol>
+
+<h2>Ejemplo de uso del «Convertidor de fórmulas: Markdown IA a formato compatible»</h2>
+
+<p>1. Comenzamos con una <strong>conversación</strong> con la IA:</p>
+
+<figure><img src="recursos/blog/imagenes/a2df30fe9883.webp" alt="Paso 1. Conversación con ChatGPT" width="994" height="735" loading="lazy" decoding="async"><figcaption>Paso 1. Conversación con ChatGPT</figcaption></figure>
+
+<p>2. Seguidamente, <strong>copiaremos</strong> el texto generado utilizando el <strong>botón de copiar</strong>:</p>
+
+<figure><img src="recursos/blog/imagenes/553b0a935c68.webp" alt="" width="287" height="319" loading="lazy" decoding="async"><figcaption>Paso 2. Pulsamos el botón para copiar el texto.</figcaption></figure>
+
+<p>3. Abrimos la página para <a href="https://jjdeharo.github.io/utilidades/iaform/" target="_blank" rel="noopener">convertir las fórmulas</a>, pegamos el texto y guardamos el resultado:</p>
+
+<figure><img src="recursos/blog/imagenes/04f0995ecf33.webp" alt="" width="704" height="756" loading="lazy" decoding="async"><figcaption>Paso 3. Pegamos el texto en el conversor y lo guardamos.</figcaption></figure>
+
+<p>Este archivo (que si no le cambiamos el nombre se llamará <strong>resultado.md</strong>) lo utilizaremos para cualquiera de los apartados siguientes.</p>
+
+<p>A continuación presentamos tres posibilidades que podéis elegir en función de vuestras preferencias.</p>
+
+<h2>Opción 1: Servicios web para pasar el código Markdown de la IA a documento de texto</h2>
+
+<p>Una vez hemos guardado el archivo con extensión .md utilizando la página web anterior. Podemos ir a algunos de estos servicios para convertirlo al formato que queramos y  desde donde podremos bajar el documento en varios formatos:</p>
+
+<ul>
+<li><a href="https://mconverter.eu/convert/markdown/" target="_blank" rel="noopener">Markdown Converter</a>.</li>
+
+<li><a href="https://cloudconvert.com/" target="_blank" rel="noopener">CloudConvert</a>.</li>
+
+<li><a href="https://www.vertopal.com/en/convert/markdown-to-docx" target="_blank" rel="noopener">Convert Markdown to DOCX</a>.</li>
+</ul>
+
+<h3>Ejemplo con Markdown Converter</h3>
+
+<p>1. Vamos a la página de <a href="https://mconverter.eu/convert/markdown/" target="_blank" rel="noopener">Markdown Converter</a>, seleccionamos el formato y subimos el archivo que hemos generado anteriormente, <strong>resultado.md</strong>:</p>
+
+<figure><img src="recursos/blog/imagenes/afa8c7419721.webp" alt="" width="704" height="756" loading="lazy" decoding="async"><figcaption>Paso 1. Subimos el archvo md.</figcaption></figure>
+
+<p>2. Seleccionamos el formato, si no lo hemos hecho antes y pulsamos START:</p>
+
+<figure><img src="recursos/blog/imagenes/31b64ae688c8.webp" alt="" width="830" height="242" loading="lazy" decoding="async"><figcaption>Paso 2. Seleccionar el formato si no lo hemos hecho antes y pulsar START.</figcaption></figure>
+
+<p>3. Se baja el archivo y ya podemos ver el resultado:</p>
+
+<figure><img src="recursos/blog/imagenes/02d0ef3338e2.webp" alt="" width="1000" height="464" loading="lazy" decoding="async"><figcaption>Paso 3. El archivo se descarga automáticamente y podemos ver en su interior las fórmulas. En la imagen, LibreOffice.</figcaption></figure>
+
+<p>¡Esto es todo! Con estos sencillos pasos tenemos uno de los mensajes en nuestro procesador de texto. Hay que repetir estos pasos para cada respuesta de la IA. Recordemos que si deseamos un documento de Google hay que subir el archivo DOCX a Drive.</p>
+
+<h2>Opción 2: Conversión en Linux con Pandoc</h2>
+
+<p>Los usuarios de Linux lo tenemos mucho más fácil, ya que <strong>Pandoc</strong> es un programa capaz de convertir entre muchos formatos de texto y entre ellos están todos estos y más.</p>
+
+<p>Para instalar Pandoc, si no lo tenemos, utilizaremos los siguientes comandos a través de la consola:</p>
+
+<p>sudo apt update<br>sudo apt install pandoc</p>
+
+<p>Para convertir a ODT (el formato de LibreOffice) abrimos una consola desde la carpeta donde tengamos el archivo resultado.md y escribiremos:</p>
+
+<p>pandoc resultado.md -o resultado.odt</p>
+
+<p>Para convertir a DOCX (el formato de Word) usaremos:</p>
+
+<p>pandoc resultado.md -o resultado.docx</p>
+
+<p>Donde <strong>resultado.md</strong> es el archivo que deseamos convertir y <strong>resultado.odt</strong> y <strong>resultado.docx</strong> son los archivos a los que se convertirá. Al ejecutar cualquiera de estas dos últimas instrucciones tendremos el archivo convertido en la misma carpeta.</p>
+
+<p>Recordemos que para realizar la conversión necesitamos el archivo <strong>resultado.md</strong> generado por la página <a href="https://jjdeharo.github.io/utilidades/iaform/" target="_blank" rel="noopener">Convertidor de fórmulas: Markdown IA a formato compatible</a>. </p>
+
+<p>Cualquier duda que tengas sobre el uso de Pandoc puedes preguntarla a ChatGPT.</p>
+
+<h2>Opción 3: Programas de escritorio para edición de Markdown</h2>
+
+<p>Hay muchos programas de escritorio que manejan Markdown, pero su número se reduce drásticamente si lo que deseamos es exportarlos en un formato de texto clásico que podamos manipular como ODT y DOCX.</p>
+
+<p>Estos programas <strong>también</strong> necesitan pasar el texto por el <a href="https://jjdeharo.github.io/utilidades/iaform/" target="_blank" rel="noopener">Convertidor de fórmulas: Markdown IA a formato compatible</a> para mostrar las fórmulas correctamente.</p>
+
+<h3><a href="https://apps.gnome.org/es/Apostrophe/" target="_blank" rel="noopener">Apostrophe</a></h3>
+
+<p>Este programa para <strong>Linux</strong> es excelente y permite exportar, entre otros formatos, en ODT, entre ellos no está el formato DOCX, pero sí EPUB, PDF, HTML, etc. Dispone de características avanzadas de exportación que permiten configurar la exportación.</p>
+
+<figure><img src="recursos/blog/imagenes/eac914699c37.webp" alt="" width="1000" height="504" loading="lazy" decoding="async"><figcaption>Apostrophe con la ventana de edición y la de visualización.</figcaption></figure>
+
+<h3><a href="https://ghostwriter.kde.org/es/" target="_blank" rel="noopener">GhostWriter</a></h3>
+
+<p>Este programa está disponible para<strong> Linux, Windows y Mac</strong> y dispone también de diversos formatos de exportación, aunque solo hemos probado la versión para Linux.</p>
+
+<figure><img src="recursos/blog/imagenes/97e4094060b9.webp" alt="" width="1000" height="687" loading="lazy" decoding="async"><figcaption>GhostWriter para Linux</figcaption></figure>
+
+<p>Si conocéis más programas que permitan la exportación a formatos estándar de texto, los podéis indicar en los comentarios y se añadirán a la lista.</p>
+
+<p><strong>Advertencia</strong></p>
+
+<p>Para los que usamos editores de LaTeX, como <strong>Overleaf</strong>, todo esto es innecesario, ya que las fórmulas se pueden copiar y pegar tal como nos las da la IA. Sin embargo, el uso de LaTeX requiere ciertos conocimientos de los que ahora no nos ocuparemos. Para los interesados, en este blog hay una sección dedicada al <a href="https://educacion.bilateria.org/latex" target="_blank" rel="noopener">LaTeX.</a></p>
+
+<h2>Pódcast del artículo</h2>
+
+<p>Este pódcast, generado por IA, explica en detalle y con lenguaje sencillo el contenido del artículo.</p>
+
+<figure>
+<a class="video" href="https://www.youtube.com/watch?v=oufjGqxAW8I" target="_blank" rel="noopener"><img src="recursos/blog/imagenes/abeabc3fb1ed.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span>Ver el vídeo «Conversión de texto y fórmulas generadas por IA a documentos de texto DOCX, ODT y Google Docs» en YouTube</span></a>
+</figure>
+
+<hr>
+
+<p><a href="#blog/marco-para-la-integracion-etica-de-la-ia-generativa-en-las-tareas-educativas">Marco para la integración de la IA generativa</a></p>
+
+<ul>
+<li>Para el texto del artículo: Nivel 1.</li>
+
+<li>Para la página web Convertidor de fórmulas: Nivel 4.</li>
+</ul>

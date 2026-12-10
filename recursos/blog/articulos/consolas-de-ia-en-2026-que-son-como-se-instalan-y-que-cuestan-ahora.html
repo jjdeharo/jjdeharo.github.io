@@ -1,0 +1,354 @@
+<p>Hace un año escribí una <a href="#blog/consolas-de-ia-usar-gemini-chatgpt-y-claude-desde-el-ordenador">guía
+sobre el uso de la inteligencia artificial desde la terminal</a>. Lo
+esencial sigue siendo válido, pero una parte importante ha quedado
+desfasada: casi todas estas herramientas han pasado a requerir una
+suscripción de pago. Quien siga hoy aquellas instrucciones se encontrará
+con límites y precios que entonces no existían.</p>
+
+<p>Este artículo pone al día el panorama. Es una introducción breve para
+quien empieza: qué son estas consolas, qué cuesta cada una en septiembre
+de 2026, cómo se instalan y cómo se dan los primeros pasos.</p>
+
+<p><em>Pódcast del artículo realizado por Gemini Notebook</em></p>
+
+<figure><audio controls preload="none" src="https://archive.org/download/bilateria/consolas-de-ia-en-2026.mp3"></audio><figcaption>Pódcast del artículo realizado por Gemini Notebook</figcaption></figure>
+
+<h2>Qué son</h2>
+
+<p>Estamos acostumbrados a usar la IA en una página web. Una
+<strong>consola de IA</strong> es el mismo modelo, pero instalado en
+nuestro ordenador y manejado desde una ventana de texto: la terminal del
+sistema. Se habla con ella igual que en el chat, escribiendo lo que
+queremos.</p>
+
+<p>La diferencia no está en la conversación, sino en lo que puede hacer.
+La IA en la web no ve nuestro ordenador: hay que subirle los archivos de
+uno en uno y bajar después los resultados. La consola trabaja
+directamente en la carpeta desde la que la hemos abierto, así que puede
+leer, escribir, convertir y ordenar decenas de archivos sin que
+intervengamos. Renombrar con un criterio común las fotos de una salida,
+convertir a PDF los documentos de una unidad, sacar la transcripción de
+unos audios o construir un recurso interactivo de varios archivos son
+tareas que en la web resultan tediosas y en la consola se piden en una
+frase.</p>
+
+<p>No hace falta un ordenador potente. El programa solo pone en contacto
+nuestro equipo con el servicio en Internet, de modo que un portátil
+modesto es suficiente.</p>
+
+<h2>Lo que ha
+cambiado: ahora casi todo es de pago</h2>
+
+<p>El cambio de este año afecta a lo esencial, que es el acceso. Lo que
+en 2025 era gratuito y generoso hoy está limitado o cerrado.</p>
+
+<ul>
+<li><strong>Gemini CLI ya no existe para el usuario particular.</strong>
+Google la limitó primero a los modelos Flash y, el <strong>18 de junio
+de 2026</strong>, dejó de atender peticiones de las cuentas personales,
+tanto gratuitas como de pago. Su sustituta es <strong>Antigravity
+CLI</strong>, que se instala aparte y se abre con la orden
+<code>agy</code>. Gemini CLI sobrevive solo para las licencias
+corporativas de Gemini Code Assist y para quien pague por clave de
+API.</li>
+<li><strong>Qwen Code</strong> era la alternativa gratuita. Su acceso
+libre con cuenta de Qwen <strong>se retiró el 15 de abril de
+2026</strong> y ahora necesita un plan de Alibaba Cloud o una clave de
+API de pago.</li>
+<li><strong>Codex</strong>, en cambio, ha ido en sentido contrario:
+OpenAI lo ha incluido en <strong>todos</strong> los planes de ChatGPT,
+incluido el gratuito, aunque en este último solo para un uso
+mínimo.</li>
+<li><strong>Claude Code</strong> nunca fue gratuito y sigue sin
+serlo.</li>
+<li><strong>Copilot CLI</strong>, de GitHub, tampoco funciona con el
+plan gratuito de Copilot.</li>
+</ul>
+
+<figure><img src="recursos/blog/imagenes/cdd540b8d238.webp" alt="Qué consola de IA da cada plan" width="1000" height="620" loading="lazy" decoding="async"><figcaption>Resumen del acceso a cada consola según el plan contratado, en
+septiembre de 2026.</figcaption></figure>
+
+<h2>Qué hay hoy y qué cuesta</h2>
+
+<figure><table>
+
+<thead>
+<tr>
+<th>Consola</th>
+<th>Empresa</th>
+<th>Sin pagar nada</th>
+<th>Con suscripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Antigravity CLI</strong></td>
+<td>Google</td>
+<td>Sí, con una cuota que se renueva cada semana</td>
+<td>Google AI Pro (21,99 €/mes) o Ultra, con cuota mayor cada cinco
+horas</td>
+</tr>
+<tr>
+<td><strong>Codex</strong></td>
+<td>OpenAI</td>
+<td>Sí, uso mínimo con el plan gratuito de ChatGPT</td>
+<td>ChatGPT Go (8 $), Plus (20 $) o Pro (desde 100 $)</td>
+</tr>
+<tr>
+<td><strong>Claude Code</strong></td>
+<td>Anthropic</td>
+<td>No</td>
+<td>Claude Pro (20 $/mes) o Max (desde 100 $)</td>
+</tr>
+<tr>
+<td><strong>Copilot CLI</strong></td>
+<td>GitHub</td>
+<td>No</td>
+<td>Cualquier plan de pago de Copilot</td>
+</tr>
+<tr>
+<td><strong>Qwen Code</strong></td>
+<td>Alibaba</td>
+<td>No desde abril de 2026</td>
+<td>Plan de Alibaba Cloud o clave de API</td>
+</tr>
+</tbody>
+</table></figure>
+
+<p>Dos advertencias sobre los precios, que son los del 10 de septiembre
+de 2026 y conviene comprobar antes de pagar:</p>
+
+<ul>
+<li><strong>El plan Google AI Plus (4,99 €/mes) no amplía nada
+aquí.</strong> Es el más barato de Google y resulta tentador, pero para
+la consola cuenta igual que no tener plan: la cuota mayor es solo de AI
+Pro y AI Ultra.</li>
+<li>Las suscripciones incluyen un <strong>límite de uso por ventanas de
+pocas horas</strong>. En un trabajo intenso se agota antes de lo que
+parece, y entonces no queda más que esperar o pagar más.</li>
+</ul>
+
+<p>Existen también consolas de código abierto, como OpenCode, que
+funcionan con el modelo que se les indique, incluidos los de proveedores
+más económicos o los que se ejecutan en el propio ordenador. Son
+flexibles, pero exigen configurarlas y entender qué se está contratando,
+así que no son el punto de partida recomendable.</p>
+
+<h2>Instalación</h2>
+
+<p>Primero se abre la <strong>terminal del sistema
+operativo</strong>:</p>
+
+<ul>
+<li><strong>Windows</strong>: pulsar la tecla de Windows, escribir
+<em>PowerShell</em> y abrir el programa.</li>
+<li><strong>Mac</strong>: abrir <em>Launchpad</em>, escribir
+<em>Terminal</em> y hacer clic en la aplicación.</li>
+<li><strong>Linux</strong>: buscar <em>Terminal</em> en el menú de
+aplicaciones, o pulsar CTRL + ALT + T.</li>
+</ul>
+
+<p>Y allí se escribe una de las siguientes órdenes, según la consola que
+se quiera instalar. Basta elegir una herramienta: no hay ninguna ventaja
+en instalar las tres.</p>
+
+<p><strong>Antigravity CLI</strong>, la de Google. En Mac y Linux:</p>
+
+<pre>curl -fsSL https://antigravity.google/cli/install.sh | bash</pre>
+
+<p>Y en Windows, desde PowerShell:</p>
+
+<pre>irm https://antigravity.google/cli/install.ps1 | iex</pre>
+
+<p>Ninguna de las tres necesita ya Node.js: las tres traen su propio
+instalador. Si alguien tiene todavía instalada la antigua Gemini CLI,
+puede desinstalarla: con una cuenta personal ya no responde.</p>
+
+<p><strong>Codex</strong>, la de OpenAI. En Mac y Linux:</p>
+
+<pre>curl -fsSL https://chatgpt.com/codex/install.sh | sh</pre>
+
+<p>Y en Windows, desde PowerShell:</p>
+
+<pre>powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"</pre>
+
+<p><strong>Claude Code</strong>, la de Anthropic. En Mac y Linux:</p>
+
+<pre>curl -fsSL https://claude.ai/install.sh | bash</pre>
+
+<p>Y en Windows, desde PowerShell:</p>
+
+<pre>irm https://claude.ai/install.ps1 | iex</pre>
+
+<p>Si algo falla, lo más práctico es copiar el mensaje de error y
+pegárselo a la IA de la web: son errores conocidos y los resuelve en un
+par de intentos.</p>
+
+<h2>Los primeros pasos</h2>
+
+<h3>Abrir la consola en
+la carpeta de trabajo</h3>
+
+<p>Esto es lo más importante y lo que más se olvida. La IA trabaja sobre
+la carpeta desde la que se ha arrancado, de modo que <strong>nunca
+conviene abrirla en la carpeta personal ni en la raíz del
+disco</strong>, donde tiene a la vista todo lo que guardamos. Se crea
+una carpeta para el trabajo en cuestión y se abre allí:</p>
+
+<ul>
+<li>En <strong>Windows</strong>, abrir la carpeta en el explorador de
+archivos, pulsar CTRL + L y escribir <em>powershell</em>.</li>
+<li>En <strong>Mac</strong>, desde Finder, con el botón derecho sobre la
+carpeta y «Nueva terminal en la carpeta».</li>
+<li>En <strong>Linux</strong>, con el botón derecho en un espacio vacío
+de la carpeta y «Abrir en un terminal».</li>
+</ul>
+
+<p>Una vez dentro, se escribe <code>agy</code>, <code>codex</code> o
+<code>claude</code>, según lo que hayamos instalado, y se pulsa Enter.
+La primera vez se abrirá el navegador para iniciar sesión con nuestra
+cuenta; después ya no lo volverá a pedir.</p>
+
+<h3>Hablar con ella</h3>
+
+<p>A partir de aquí se escribe lo que queremos, en lenguaje corriente y
+con el mismo detalle que en la web. Conviene empezar por algo inofensivo
+y comprobable, como pedirle que describa lo que hay en la carpeta.</p>
+
+<figure><img src="recursos/blog/imagenes/4efb33ea6dde.webp" alt="Antigravity CLI resume el contenido de una carpeta" width="1000" height="454" loading="lazy" decoding="async"><figcaption>Antigravity CLI, la consola de Google, resumiendo una carpeta de
+trabajo. Arriba indica la cuenta, el modelo y la carpeta.</figcaption></figure>
+
+<figure><img src="recursos/blog/imagenes/855025776bc9.webp" alt="Codex responde a una pregunta sobre los archivos de la carpeta" width="1000" height="576" loading="lazy" decoding="async"><figcaption>Codex, la consola de OpenAI, resumiendo el contenido de una
+carpeta. En el recuadro superior indica el modelo que utiliza y la
+carpeta en la que trabaja.</figcaption></figure>
+
+<p>Cuando la tarea implique tocar nuestros archivos o ejecutar un
+programa, <strong>pedirá permiso</strong>. Se le puede dar una sola vez
+o para el resto de la sesión. Es la protección principal que tenemos:
+merece la pena leer qué pide antes de aceptar.</p>
+
+<figure><img src="recursos/blog/imagenes/1b4a63595996.webp" alt="Claude Code pidiendo permiso para crear un archivo" width="1000" height="518" loading="lazy" decoding="async"><figcaption>Claude Code, antes de crear un archivo, enseña lo que va a
+escribir y espera la respuesta.</figcaption></figure>
+
+<h3>Cuatro comandos que sirven
+en todas</h3>
+
+<ul>
+<li><code>/</code> muestra la lista completa de comandos disponibles,
+con una descripción de cada uno. Son muchos, y esta es la forma de
+descubrirlos sin buscar en la documentación.</li>
+<li><code>/model</code> indica qué modelo se está usando y permite
+cambiarlo, en las tres. Conviene usarlo en lugar de fiarse de lo que se
+leyó en un artículo: los modelos cambian cada pocos meses. Codex y
+Claude Code tienen además <code>/status</code>, que muestra el plan y el
+consumo, y Antigravity CLI, <code>/usage</code>, que muestra cuánta
+cuota queda.</li>
+<li><code>/init</code> hace que examine la carpeta y escriba un resumen
+de lo que contiene, que usará como memoria a partir de entonces. Está en
+Codex y en Claude Code, y conviene ejecutarlo al empezar en una carpeta
+que ya tenga archivos; Antigravity CLI no lo tiene.</li>
+<li><code>/exit</code> cierra la consola, y en Codex y Claude Code vale
+también <code>/quit</code>. En las tres se consigue lo mismo pulsando
+dos veces CTRL + C.</li>
+</ul>
+
+<h3>Darle memoria</h3>
+
+<p>Cada consola lee, al arrancar, un archivo de texto en formato
+Markdown con instrucciones permanentes que hay que dejar en la carpeta
+de trabajo: <code>AGENTS.md</code> para Antigravity CLI y para Codex, y
+<code>CLAUDE.md</code> para Claude Code. Codex y Claude Code buscan
+además uno general en su carpeta de configuración (<code>~/.codex</code>
+y <code>~/.claude</code>, y en Windows <code>%USERPROFILE%\.codex</code>
+y <code>%USERPROFILE%\.claude</code>), que se aplica a todo lo que
+hagamos con ellas.</p>
+
+<p>Es el equivalente a la personalización de los chats web, y vale la
+pena dedicarle diez minutos: nuestro nombre, las asignaturas que
+impartimos, el nivel del alumnado o la licencia que queremos en todo lo
+que produzca. Se escribe una vez y lo tiene en cuenta siempre.</p>
+
+<h2>Tres atajos que ahorran
+tiempo</h2>
+
+<p>Cuando la consola deja de dar respeto, estos tres recursos son los
+que más se usan a diario.</p>
+
+<p><strong>Arrancar con el trabajo ya encargado.</strong> No hace falta
+abrir la consola y escribir después: la instrucción puede ir en la misma
+orden de arranque, y la consola aparece ya trabajando. En Antigravity
+CLI se pasa con <code>-i</code>, y en Codex y Claude Code basta con
+escribirla detrás, entre comillas:</p>
+
+<pre>agy -i "Lee los archivos .txt de esta carpeta y dime qué contienen"
+claude "Lee los archivos .txt de esta carpeta y dime qué contienen"</pre>
+
+<p><strong>Pedir algo sin llegar a entrar.</strong> Para un encargo
+suelto, la opción <code>-p</code> devuelve la respuesta en la terminal
+del sistema y termina, sin abrir ninguna sesión. Es lo cómodo para una
+consulta rápida o para dejar preparada una tarea:</p>
+
+<pre>agy -p "Renombra las fotos de esta carpeta como salida-01, salida-02, y así"
+claude -p "Renombra las fotos de esta carpeta como salida-01, salida-02, y así"</pre>
+
+<p>Codex funciona de otra manera: usa <code>codex exec &quot;…&quot;</code>, y si
+la carpeta no está controlada con Git, avisa de que hay que añadir
+<code>--skip-git-repo-check</code>.</p>
+
+<p><strong>Cuatro teclas.</strong> En la terminal el ratón no sirve de
+mucho, y estas suplen casi todo: CTRL + A y CTRL + E llevan el cursor al
+principio y al final de la línea; CTRL + L limpia la pantalla; CTRL + R,
+en la terminal del sistema, busca entre las órdenes ya escritas mientras
+tecleamos, que evita volver a escribir las largas; y CTRL + C interrumpe
+lo que la IA esté haciendo, sin cerrar la sesión. En Linux, además,
+copiar y pegar son CTRL + MAYÚS + C y CTRL + MAYÚS + V, porque CTRL + C
+está ocupado en interrumpir.</p>
+
+<h2>Antes de empezar, dos
+precauciones</h2>
+
+<p><strong>La privacidad depende del plan.</strong> En las cuentas
+personales gratuitas de Google, las conversaciones pueden usarse para
+entrenar los modelos salvo que se desactive expresamente. Los planes de
+pago, los corporativos y los de Workspace for Education ofrecen
+garantías mayores. La regla práctica es no poner en la consola datos del
+alumnado ni documentación confidencial del centro, igual que en el chat
+web.</p>
+
+<p><strong>Conviene mirar lo que hace.</strong> Una consola de IA puede
+borrar y sobrescribir archivos, y se equivoca. Trabajar sobre una copia,
+o en una carpeta controlada con Git, evita disgustos que de otro modo no
+tienen vuelta atrás.</p>
+
+<h2>Qué elegir</h2>
+
+<p>Para quien no quiera pagar nada, hoy la opción con más recorrido es
+<strong>Antigravity CLI</strong>, cuya cuota semanal gratuita da para
+las tareas mecánicas con archivos, que es justamente donde la consola
+aporta más al trabajo diario. El plan gratuito de ChatGPT también
+permite probar Codex, aunque con muy poco margen.</p>
+
+<p>Para quien ya pague una suscripción, lo sensato es usar la que tenga:
+con ChatGPT, <strong>Codex</strong>; con Claude, <strong>Claude
+Code</strong>; con Google AI Pro, <strong>Antigravity CLI</strong>. La
+diferencia entre ellas es hoy menor que la diferencia entre usar una
+consola y no usar ninguna.</p>
+
+<p>Y si la ventana de texto se hace cuesta arriba, conviene saber que
+Claude, ChatGPT y el propio Antigravity tienen ya aplicación de
+escritorio o editor propio, con las mismas capacidades y sin terminal a
+la vista. La terminal es el camino más directo, no el único.</p>
+
+<p>Y para decidir qué herramienta encaja con cada tipo de proyecto, <a href="#blog/la-eleccion-de-herramientas-para-el-vibe-coding-educativo">La
+elección de herramientas para el Vibe Coding Educativo</a>.</p>
+
+<p><em>Vídeo del artículo realizado por Gemini Notebook</em></p>
+
+<figure>
+<a class="video" href="https://www.youtube.com/watch?v=is-n_RwgZk8" target="_blank" rel="noopener"><img src="recursos/blog/imagenes/7dc75ebc3a97.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span>Ver el vídeo «Consolas de IA en 2026: qué son, cómo se instalan y qué cuestan ahora» en YouTube</span></a>
+<figcaption>Vídeo del artículo realizado por Gemini Notebook</figcaption></figure>
+
+<p>Juan José de Haro</p>
+
+<p><strong>Nota</strong>: Este artículo tiene nivel 5 en el <a href="#blog/marco-para-la-integracion-de-la-ia-generativa-en-las-tareas-educativas-v-2-revisada">Marco
+para la integración de la IA generativa</a>.</p>

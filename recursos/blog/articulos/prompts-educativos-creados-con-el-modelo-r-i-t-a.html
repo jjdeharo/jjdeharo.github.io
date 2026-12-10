@@ -1,0 +1,45 @@
+<figure><a href="https://educacion.bilateria.org/wp-content/uploads/2024/06/imagen.png" target="_blank" rel="noopener"><img src="recursos/blog/imagenes/c7b7abe34695.webp" alt="" width="560" height="802" loading="lazy" decoding="async"></a></figure>
+
+<p>Últimamente, circula por las redes relacionadas con la inteligencia artificial, esta imagen donde nos indica cómo construir varios tipos de prompts según diversos esquemas. Recordemos que un <strong>prompt</strong> es la instrucción escrita que se le proporciona a la inteligencia artificial generativa para producir un resultado, por ejemplo, que prepare una actividad divertida sobre la simplificación de fracciones.</p>
+
+<p><em>Actualizado el 25 de noviembre de 2026: el GPT Úrsula deja de funcionar el 11 de diciembre de 2026, cuando OpenAI retira los GPT de ChatGPT. El modelo R-I-T-A sigue sirviendo, y el prompt de Úrsula para crear prompts con él, listo para pegar en cualquier chat, está en <a href="#blog/ursula-disenadora-de-prompts-educativos">«Úrsula: diseñadora de prompts educativos»</a>.</em></p>
+
+<p>Si hacemos una búsqueda clásica por Internet (es decir, Google sin IA) encontraremos la misma imagen o algunas muy parecidas con más o menos tipos de prompts, según su origen. Sin embargo, estos prompts <strong>no provienen del mundo educativo</strong>, sino de la empresa, cuyos medios y fines no guardan relación con la educación. Por este motivo creemos que es necesario disponer de un modelo propio para la educación (un metaprompt).</p>
+
+<h2>Un metaprompt para crear eduprompts</h2>
+
+<p>El GPT <a href="https://chatgpt.com/g/g-IQS44BLCx-ursula-disenadora-de-prompts-educativos" target="_blank" rel="noopener">Úrsula</a> contiene todos los prompts educativos de la web <a href="https://eduprompts.tiddlyhost.com/" target="_blank" rel="noopener">Biblioteca Avanzada de Prompts Educativos</a>, por lo que dispone de una base de datos muy valiosa para su análisis. Por este motivo le pedí que los analizase y después de una breve conversación y bastantes rectificaciones, con numerosas pruebas en chats independientes, produjo el modelo <strong>R-I-T-A</strong>: Rol &#8211; Información &#8211; Tarea &#8211; Adaptabilidad. Detallamos el modelo R-I-T-A a continuación:</p>
+
+<ul>
+<li><strong>Rol y contexto de la IA</strong>: Se define el contexto educativo y el rol específico que la IA debe asumir. Esto incluye las características y habilidades del personaje que la IA representará, así como su titulación académica y experiencia relevante. Cuando sea necesario, el contexto incluirá el curso o edad de los estudiantes y la materia, estos datos deberán ser preguntados al usuario por parte de la IA.</li>
+
+<li><strong>Información</strong>: La IA debe iniciar la conversación presentándose y haciendo preguntas específicas para obtener información necesaria del usuario antes de proceder con la tarea principal. Estas preguntas suelen estar numeradas y la IA deberá esperar la respuesta del usuario a cada una de estas preguntas antes de continuar, por lo que pondrá después de cada pregunta: «NO digas nada más y espera mi respuesta». Hay dos motivos por los que se actúa de esta forma:
+<ul>
+<li>La primera es que <strong>evita la edición del prompt</strong> (borrar y poner lo que queramos en su lugar) por lo que es más sencillo, cómodo y natural, según nuestro punto de vista.</li>
+
+<li>Y la segunda es que sirve de <strong>punto de control</strong>. Gracias a este método se sabe si la IA nos entiende o no. Más de una vez se ha fragmentado un prompt al ver que empezaba bien, pero la IA se saltaba preguntas, eso indica que esa parte ya no la tenía en cuenta. Si se obliga a preguntar todo, y realmente lo hace, entonces sabemos que nos está entendiendo al 100 %. Si no se hace así, dará una repuesta convincente, pero no se sabrá si ha tenido en cuenta toda la información.</li>
+
+<li>En secuencias de prompts muy largas, como los de las situaciones de aprendizaje, hacia la mitad se pide un resumen, también como punto de control, para saber si la información que está manejando está completa.</li>
+</ul>
+</li>
+
+<li><strong>Tarea</strong>: Con la información obtenida, la IA realiza la tarea específica asignada, como desarrollar actividades, planificar un proyecto, analizar un texto, etc.</li>
+
+<li><strong>Adaptabilidad</strong>: La IA debe siempre comprobar y decidir si son necesarias preguntas adicionales según la naturaleza de la tarea que deba realizar.</li>
+</ul>
+
+<p>En realidad, esto es un <strong>metaprompt</strong>, es decir, un prompt para crear prompts. De forma que la IA puede generar prompts de naturaleza educativa siguiendo este modelo que se ha incorporado a las instrucciones del GPT Úrsula. Realmente los prompts que generaba Úrsula ya eran de este tipo, ya que de forma inconsciente era la estructura seguida en la mayoría de los prompts que hay en la Biblioteca Avanzada de Prompts Educativos. No obstante, ahora estas normas están expresamente detalladas, por lo que los prompts generados son más eficientes.</p>
+
+<h2>Ejemplo: Prompt sobre evaluación formativa</h2>
+
+<blockquote>
+<p><strong>Rol y contexto de la IA:</strong><br>Eres un experto en evaluación educativa con un doctorado en Pedagogía. Ayudarás a un docente a crear una evaluación formativa para sus alumnos de secundaria en la asignatura de Ciencias Sociales.<br><br><strong>Información:</strong><br>1. Pregúntame cuál es el objetivo de aprendizaje que se quiere evaluar. NO digas nada más y espera mi respuesta.<br>2. Pregúntame qué tipo de actividades prefieres para evaluar ese objetivo (p. ej., pruebas escritas, proyectos, presentaciones). NO digas nada más y espera mi respuesta.<br>3. Pregúntame cuántos alumnos hay en la clase. NO digas nada más y espera mi respuesta.<br><br><strong>Adaptabilidad:</strong><br>4. Pregúntame cualquier otro aspecto que consideres relevante.<br><br><strong>Tarea:</strong><br>Con la información proporcionada, desarrolla una propuesta de evaluación formativa que incluya:<br>1. Un breve resumen del objetivo de aprendizaje.<br>2. Las actividades específicas que se utilizarán para la evaluación.<br>3. Los criterios de evaluación para cada actividad.<br>4. Una rúbrica para calificar las actividades.<br><br>Pregúntame si la propuesta es adecuada o si necesito algún ajuste adicional.</p>
+</blockquote>
+
+<figure><img src="recursos/blog/imagenes/e71f0c7de737.webp" alt="" width="800" height="2000" loading="lazy" decoding="async"></figure>
+
+<h2>Conclusión</h2>
+
+<p>El modelo R-I-T-A, desarrollado para crear prompts educativos, establece una estructura clara y eficiente: Rol, Información, Tarea y Adaptabilidad. Este enfoque permite a la IA, específicamente al GPT Úrsula, generar instrucciones concretas para actividades educativas. Al definir el contexto y rol de la IA, recopilar información relevante del usuario, adaptar las preguntas según la tarea, y finalmente realizar la tarea asignada, se garantiza una interacción eficiente y personalizada. Este metaprompt proporciona un marco para que los prompts educativos sean más coherentes y útiles, asegurando así un mejor aprovechamiento de las capacidades de la IA en el ámbito educativo.</p>
+
+<p>Conclusión redactada con la ayuda de ChatGPT-4o.</p>

@@ -1,0 +1,79 @@
+<figure><img src="recursos/blog/imagenes/5a87d1498ecc.webp" alt="Logotipo de eXeLearning: una equis verde azulada sobre la palabra exelearning." width="480" height="441" loading="lazy" decoding="async"></figure>
+
+<p><a href="https://exelearning.net/" target="_blank" rel="noopener">eXeLearning</a> es una herramienta destinada a la edición y generación de materiales didácticos. Permite incorporar diversos elementos como texto, imágenes, vídeos, sonidos, juegos, y una amplia gama de actividades interactivas, todo ello en formato de página web. Una vez finalizado, el contenido puede ser exportado y distribuido de múltiples maneras: se puede integrar en plataformas de aprendizaje como Moodle, mediante formatos web o SCORM; publicarse en un sitio web; almacenarse en un dispositivo USB para su transporte físico; o compartirse a través de correo electrónico o dispositivos móviles.</p>
+
+<p><em>Actualizado el 26 de noviembre de 2026: pasos y capturas de eXeLearning 4, botones nuevos de la barra y cómo traducir hoy un proyecto completo.</em></p>
+
+<h2>Aumentando la accesibilidad del material didáctico</h2>
+
+<p>Desde la versión 2.9 se ha incorporado una <strong>barra de accesibilidad </strong>que está basada en una barra anterior llamada <a href="https://batexego.bilateria.org/" target="_blank" rel="noopener">BatexeGo</a>, y que ha servido como base para integrarla dentro del programa. </p>
+
+<p>Esta barra de accesibilidad ofrece una importante ayuda para las personas con <strong>discapacidad visual</strong>, ya que dispone de fuentes especialmente accesibles, por ejemplo, OpenDyslexic para personas con dislexia. También incluye la posibilidad de aumentar o disminuir su tamaño sin afectar al resto de la página, pasar el texto a mayúsculas, un lector en voz alta de texto y un traductor que, si bien no está activado por defecto, puede incorporarse muy fácilmente. </p>
+
+<h2>Añadir la barra de accesibilidad a nuestro proyecto</h2>
+
+<p>Desde el editor de eXe abrimos las <strong>propiedades del proyecto</strong> (el botón del engranaje, arriba a la derecha) y, en la pestaña <strong>Opciones de exportación</strong>, encontraremos la opción para activarla.</p>
+
+<figure><img src="recursos/blog/imagenes/0e7328b6a406.webp" alt="Pestaña Opciones de exportación de las propiedades del proyecto en eXeLearning 4, con la opción Barra de accesibilidad activada." width="1000" height="276" loading="lazy" decoding="async"><figcaption>Activación de la barra de accesibilidad desde la pestaña Opciones de exportación</figcaption></figure>
+
+<p>En la vista previa y en las páginas exportadas aparecerá un botón en la esquina inferior izquierda que da acceso a la barra: </p>
+
+<figure><img src="recursos/blog/imagenes/3213c43da362.webp" alt="Página de un proyecto de eXeLearning sobre el ciclo del agua con el botón de la barra de accesibilidad, en la esquina inferior izquierda, marcado en rojo." width="1000" height="521" loading="lazy" decoding="async"><figcaption>El botón de la barra de accesibilidad, abajo a la izquierda</figcaption></figure>
+
+<p>Al pulsar sobre este botón obtendremos:</p>
+
+<figure><img src="recursos/blog/imagenes/cf1c179a4c87.webp" alt="La misma página con la barra de accesibilidad abierta abajo a la izquierda y el texto en la tipografía OpenDyslexic." width="1000" height="521" loading="lazy" decoding="async"><figcaption>La barra abierta, con la tipografía OpenDyslexic elegida</figcaption></figure>
+
+<p>Un cuadro desplegable permite seleccionar entre las <strong>tipografías accesibles</strong> y especialmente indicadas para personas con problemas visuales:</p>
+
+<ul>
+<li>OpenDyslexic</li>
+
+<li>Atkinson Hyperlegible</li>
+
+<li>Montserrat</li>
+</ul>
+
+<p>Los botones <strong>A+</strong> y <strong>A-</strong> sirven para aumentar y disminuir el <strong>tamaño de la tipografía</strong>, el botón <strong>Aa</strong> pasa el texto a <strong>mayúsculas</strong> y el de la flecha circular devuelve la página a su aspecto original.</p>
+
+<p>El botón con un altavoz y documento <strong>lee en voz alta el texto</strong> seleccionado. La barra se puede arrastrar a otro lugar de la pantalla con el botón de las cuatro flechas.</p>
+
+<h2>Traductor de texto</h2>
+
+<p><a href="https://batexego.bilateria.org/" target="_blank" rel="noopener">BatexeGo</a> lleva integrado por defecto el traductor de Google, pero debido a la política de privacidad de eXeLearning aquí se ha decidido no incluirlo de forma predeterminada, aunque afortunadamente es muy sencillo añadirlo.</p>
+
+<p>Para <strong>activar el traductor</strong> debemos seguir los siguientes pasos:</p>
+
+<ol>
+<li>Abrimos las <strong>propiedades del proyecto</strong> (el botón del engranaje, arriba a la derecha).</li>
+
+<li>Pulsamos en la pestaña <strong>Código personalizado</strong>.</li>
+
+<li>En el campo <strong>HEAD</strong> pegamos el código: <strong>&lt;script>$exe.options.atools.translator=true&lt;/script></strong></li>
+
+<li>En la vista previa y en las páginas exportadas nos aparecerá la barra completa, con el botón de traducir:</li>
+</ol>
+
+<figure><img src="recursos/blog/imagenes/d38e16721ab7.webp" alt="Pestaña Código personalizado de las propiedades del proyecto en eXeLearning 4, con el código del traductor pegado en el campo HEAD." width="1000" height="276" loading="lazy" decoding="async"><figcaption>El código que activa el traductor, en el campo HEAD</figcaption></figure>
+
+<figure><img src="recursos/blog/imagenes/d11d51df76e3.webp" alt="Barra de accesibilidad completa, con el botón de traducir entre el de lectura en voz alta y el de cerrar." width="740" height="60" loading="lazy" decoding="async"><figcaption>La barra completa, con el botón de traducir</figcaption></figure>
+
+<p>Al pulsar el botón para traducir el texto, aparecerá en la esquina superior derecha un menú de Google para seleccionar el idioma de la traducción:</p>
+
+<figure><img src="recursos/blog/imagenes/f6329429e8a2.webp" alt="Lista de idiomas del traductor de Google desplegada en la parte superior de la página." width="1000" height="159" loading="lazy" decoding="async"><figcaption>Idiomas que ofrece el traductor</figcaption></figure>
+
+<p>Al elegir uno, la página se traduce y aparece la barra de Google en la parte superior:</p>
+
+<figure><img src="recursos/blog/imagenes/633d78738cac.webp" alt="La página del ciclo del agua traducida al inglés, con la barra de Google arriba y la barra de accesibilidad abajo." width="1000" height="521" loading="lazy" decoding="async"><figcaption>La página traducida al inglés</figcaption></figure>
+
+<p>Pulsando de nuevo el botón de traducción desaparecerá cualquiera de estas barras.</p>
+
+<h2>Traducir proyectos completos</h2>
+
+<p>En las versiones anteriores de eXeLearning se podía traducir un proyecto completo abriendo y cerrando cada iDevice con la barra de Google activada. En eXeLearning 4 la barra solo aparece en la vista previa y en las páginas exportadas, no en el editor, así que la traducción ya no queda guardada en el proyecto.</p>
+
+<p>Para traducir un proyecto completo podemos usar <strong>ELPX Translator</strong>, que traduce con IA los proyectos de eXeLearning y que se presenta en <a href="#blog/utilidades-para-exelearning">Utilidades para eXeLearning</a>.</p>
+
+<h2>Probar la barra de accesibilidad</h2>
+
+<p>Puedes examinar <a href="https://bilateria.org/docs/inclus" target="_blank" rel="noopener">esta página</a> donde la verás abajo a la izquierda, cambia la fuente, tamaño, traduce y lee sin reparos.</p>

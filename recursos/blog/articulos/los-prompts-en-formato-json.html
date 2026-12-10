@@ -1,0 +1,232 @@
+<p>En los últimos años, los prompts han pasado de ser frases improvisadas a convertirse en auténticas instrucciones de trabajo para sistemas de inteligencia artificial. Lo que empezó como una conversación informal con un modelo de lenguaje ha dado paso, en algunos casos, a una forma más estructurada: los prompts en formato JSON.</p>
+
+<p>Este artículo explica qué son, por qué se usan y en qué casos vale la pena adoptarlos. No es un manual técnico, sino una guía práctica para docentes y creadores de recursos que trabajan con IA.</p>
+
+<h2>Qué es un prompt en JSON</h2>
+
+<p>Un prompt en JSON no es más que una instrucción escrita como un objeto estructurado. En lugar de redactar:</p>
+
+<blockquote>
+<p>Explícame el principio de Arquímedes con un ejemplo sencillo para alumnado de secundaria.</p>
+</blockquote>
+
+<p>se escribe:</p>
+
+<pre><code>{
+  &quot;tarea&quot;: &quot;explicar&quot;,
+  &quot;tema&quot;: &quot;principio de Arquímedes&quot;,
+  &quot;nivel&quot;: &quot;secundaria&quot;,
+  &quot;formato&quot;: &quot;ejemplo sencillo&quot;
+}
+</code></pre>
+
+<p>En este prompt en formato JSON hay <strong>cuatro claves</strong>, cada una con su <strong>valor correspondiente</strong>:</p>
+
+<ul>
+<li><code>&quot;tarea&quot;</code> indica <strong>qué se le pide a la IA</strong> (en este caso, que explique).</li>
+
+<li><code>&quot;tema&quot;</code> señala <strong>el contenido</strong> sobre el que debe trabajar.</li>
+
+<li><code>&quot;nivel&quot;</code> marca <strong>el público destinatario</strong> o nivel educativo al que se dirige la respuesta.</li>
+
+<li><code>&quot;formato&quot;</code> define <strong>el tipo de salida esperada</strong>, aquí una explicación acompañada de un ejemplo sencillo.</li>
+</ul>
+
+<p>Cada <strong>clave</strong> representa un aspecto específico de la instrucción, y su <strong>valor</strong> concreta cómo debe actuar la IA. Esta forma estructurada facilita la edición, reduce ambigüedades y permite reutilizar o automatizar la tarea con pequeñas modificaciones.</p>
+
+<h2>Ventajas</h2>
+
+<ul>
+<li><strong>Claridad</strong>. Cada parte de la tarea se define por separado: qué se pide, a quién va dirigido, en qué formato debe responder la IA.</li>
+
+<li><strong>Reutilización</strong>. Cambiar solo un valor permite adaptar el prompt a otros contenidos o niveles educativos.</li>
+
+<li><strong>Compatibilidad</strong>. Muchos sistemas y plataformas de IA entienden este formato y permiten integrarlo en flujos más complejos.</li>
+</ul>
+
+<h2>¿Quién escribe estos JSON? No las personas</h2>
+
+<p>Conviene aclararlo: <strong>no se espera que los docentes redacten estos prompts a mano</strong>. Lo que se hace es pedirle a la propia IA que los genere. Por ejemplo:</p>
+
+<blockquote>
+<p>Quiero un prompt en JSON para que otro modelo genere 5 preguntas tipo test sobre la célula eucariota para alumnado de 2.º de ESO.</p>
+</blockquote>
+
+<p>Y la IA responde:</p>
+
+<pre><code>{
+  &quot;rol&quot;: &quot;Asistente educativo experto en biología&quot;,
+  &quot;tarea&quot;: &quot;crear ejercicio de tipo test&quot;,
+  &quot;tema&quot;: &quot;la célula eucariota&quot;,
+  &quot;nivel&quot;: &quot;2.º de ESO&quot;,
+  &quot;número_de_preguntas&quot;: 5,
+  &quot;formato_salida&quot;: &quot;CSV con pregunta, cuatro opciones, respuesta correcta&quot;,
+  &quot;tono&quot;: &quot;claro, directo, adaptado al nivel del alumnado&quot;
+}</code></pre>
+
+<p>Este resultado puede guardarse y usarse muchas veces con ligeras variaciones. Eso es lo que lo hace potente: <strong>no es solo una instrucción, sino una plantilla</strong>. Por eso conviene almacenarlos en un archivo, en una hoja o donde sea fácil acceder a ellos. La clave no es escribir JSON, sino <strong>pedirlo bien y conservarlo</strong>.</p>
+
+<p>Podemos editarlo manualmente de una forma sencilla utilizando el siguiente <a href="https://bilateria.org/app/utils_infor/json-editor.html" target="_blank" rel="noopener">editor JSON</a> en el que podemos pegar el contenido o abrirlo desde un archivo.</p>
+
+<p>Podemos hacer prompts más elaborados con uno como este:</p>
+
+<blockquote>
+<p>Quiero que hagas un prompt en formato JSON. Antes de empezar, pregúntame el tema o tarea para el prompt. Tu tarea es la siguiente:</p>
+
+<ol>
+<li><strong>Analiza el tema</strong>: Primero, entiende el objetivo principal del tema que te he dado. Por ejemplo, si el tema es «planificar una unidad didáctica», el objetivo es guiar a un profesor para estructurar el contenido y las actividades de un tema educativo.</li>
+
+<li><strong>Descompón el proceso</strong>: Divide el objetivo principal en una serie de pasos lógicos y secuenciales. Piensa en las preguntas que le harías a una persona para ayudarla con esa tarea. Para «planificar una unidad didáctica», los pasos podrían ser:
+<ul>
+<li>Preguntar por la materia, el curso y el tema central.</li>
+
+<li>Definir los objetivos de aprendizaje (qué deben saber o poder hacer los alumnos al final).</li>
+
+<li>Secuenciar las actividades (introducción, desarrollo, práctica, proyecto).</li>
+
+<li>Determinar los métodos de evaluación.</li>
+</ul>
+</li>
+
+<li><strong>Estructura el JSON</strong>: Crea un único bloque de código en formato JSON que organice esas instrucciones. Este JSON no es para mí, sino para que otra IA lo ejecute. Debe contener:
+<ul>
+<li>Un <strong>rol</strong> para la IA que ejecutará el proceso (ej: «Asistente de diseño curricular»).</li>
+
+<li>Un <strong>objetivo</strong> que describa la meta final (ej: «Generar un borrador detallado de la unidad didáctica»).</li>
+
+<li>Una lista de <strong>pasos</strong> o <strong>acciones</strong>. Cada paso debe ser un objeto que indique claramente qué debe hacer o preguntar la IA en ese momento.</li>
+
+<li>Una descripción del <strong>resultado final</strong> que la IA debe entregar al usuario una vez completados los pasos (ej: «Un documento estructurado con los apartados de la unidad didáctica: objetivos, contenidos, secuencia de actividades y evaluación»).</li>
+</ul>
+</li>
+</ol>
+
+<p>Tu respuesta final debe ser únicamente el código JSON, sin explicaciones adicionales.</p>
+</blockquote>
+
+<p>Lo importante es que una vez tengamos un prompt a nuestra medida, lo guardemos para reutilizarlo las veces que hagan falta, simplemente <a href="https://bilateria.org/app/utils_infor/json-editor.html" target="_blank" rel="noopener">modificando</a> los valores necesarios.</p>
+
+<h2>¿Cuándo conviene usarlo?</h2>
+
+<p>Cuando se necesita <strong>precisión, repetición o integración con otros sistemas</strong>. También cuando se trabaja en <strong>equipo</strong>, es útil compartir instrucciones claras.</p>
+
+<p><strong>No tiene sentido para tareas simples o abiertas</strong>, donde una frase en lenguaje natural basta.</p>
+
+<h2>El caso educativo</h2>
+
+<p>En educación, estos prompts son útiles para generar preguntas, resúmenes, explicaciones, esquemas y más. Definir el nivel del alumnado, el tipo de tarea y el formato de salida, evita respuestas vagas o fuera de contexto.</p>
+
+<p>Ejemplo:</p>
+
+<pre><code>{
+  &quot;rol&quot;: &quot;Asistente educativo especializado en biología&quot;,
+  &quot;tono&quot;: &quot;claro y adaptado a estudiantes de secundaria&quot;,
+  &quot;tarea&quot;: &quot;crear una pregunta tipo test&quot;,
+  &quot;tema&quot;: &quot;la fotosíntesis&quot;,
+  &quot;nivel&quot;: &quot;2.º ESO&quot;,
+  &quot;formato_salida&quot;: &quot;CSV con cuatro opciones y respuesta correcta&quot;
+}
+</code></pre>
+
+<p>Este prompt se puede copiar, adaptar a otro tema, o integrar en una hoja de cálculo que automatice la creación de ejercicios.</p>
+
+<p>No hay que limitarse a una lista de claves, también podemos tener subclaves que añade claridad al prompt:</p>
+
+<pre><code>{
+  &quot;rol&quot;: &quot;Asistente educativo especializado en biología&quot;,
+  &quot;tono&quot;: &quot;claro y adaptado a estudiantes de secundaria&quot;,
+  &quot;tarea&quot;: &quot;crear una pregunta tipo test&quot;,
+  &quot;contenido&quot;: {
+    &quot;tema&quot;: &quot;la fotosíntesis&quot;,
+    &quot;nivel&quot;: &quot;2.º ESO&quot;
+  },
+  &quot;salida&quot;: {
+    &quot;formato&quot;: &quot;CSV&quot;,
+    &quot;estructura&quot;: [&quot;pregunta&quot;, &quot;opción_a&quot;, &quot;opción_b&quot;, &quot;opción_c&quot;, &quot;opción_d&quot;, &quot;respuesta_correcta&quot;]
+  },
+  &quot;instrucciones&quot;: [
+    &quot;Usa un lenguaje accesible para alumnado de 13-14 años&quot;,
+    &quot;Evita tecnicismos innecesarios&quot;,
+    &quot;Incluye una breve explicación tras la respuesta correcta&quot;
+  ]
+}</code></pre>
+
+<p>Con el <a href="https://bilateria.org/app/utils_infor/json-editor.html" target="_blank" rel="noopener">editor JSON</a> podremos pegar nuestro prompt y acabar de pulirlo.</p>
+
+<h2>Conclusión</h2>
+
+<p>El JSON no reemplaza al lenguaje natural, pero lo complementa cuando se necesita <strong>orden, fiabilidad o estructura</strong>. Un buen prompt en JSON es <strong>claro, modificable y reutilizable</strong>. Y lo más importante: no hay que escribirlo a mano. Hay que saber <strong>cuándo pedirlo, cómo pedirlo y dónde guardarlo</strong>.</p>
+
+<h2>Vídeo explicativo creado por NotebookLM</h2>
+
+<figure>
+<a class="video" href="https://www.youtube.com/watch?v=1XkVvjbbiss" target="_blank" rel="noopener"><img src="recursos/blog/imagenes/3481a5526114.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span>Ver el vídeo «Prompts JSON  Instrucciones Secretas para la IA» en YouTube</span></a>
+</figure>
+
+<h2>FAQ creado por NotebookLM</h2>
+
+<h3>¿Qué es un «prompt en JSON»?</h3>
+
+<p>Un «prompt en JSON» es una instrucción para un sistema de inteligencia artificial que está escrita como un objeto estructurado. A diferencia de una frase simple en lenguaje natural, esta instrucción desglosa la tarea en partes específicas utilizando un formato JSON (JavaScript Object Notation), donde cada «clave» representa un aspecto de la instrucción (como «tarea», «tema», «nivel», «formato») y su «valor» especifica cómo debe actuar la IA en relación a ese aspecto.</p>
+
+<h3>¿Cuáles son las ventajas principales de usar prompts en JSON?</h3>
+
+<p>Las principales ventajas son:</p>
+
+<ul>
+<li><strong>Claridad:</strong> Permite definir cada parte de la tarea de forma separada, eliminando ambigüedades.</li>
+
+<li><strong>Reutilización:</strong> Facilitan la adaptación de prompts existentes a nuevos contextos simplemente cambiando los valores de las claves, lo que los convierte en plantillas potentes.</li>
+
+<li><strong>Compatibilidad:</strong> Muchos sistemas y plataformas de IA pueden entender e integrar este formato, permitiendo flujos de trabajo más complejos y automatizados.</li>
+</ul>
+
+<h3>¿Se espera que los usuarios, como los docentes, escriban estos prompts en JSON manualmente?</h3>
+
+<p>No, no se espera que los usuarios escriban estos prompts en JSON a mano. La práctica común y recomendada es pedirle a la propia IA que los genere. Una vez generados, estos prompts pueden guardarse y reutilizarse, modificando solo los valores necesarios para adaptarlos a diferentes tareas o contextos. Lo crucial es saber cómo pedir el JSON y dónde almacenarlo para futuras referencias.</p>
+
+<h3>¿Cuándo es más conveniente usar un prompt en JSON en lugar de una instrucción en lenguaje natural?</h3>
+
+<p>Es más conveniente usar un prompt en JSON cuando se requiere:</p>
+
+<ul>
+<li><strong>Precisión:</strong> Para asegurar que la IA entienda exactamente qué se espera.</li>
+
+<li><strong>Repetición:</strong> Cuando la misma estructura de tarea se necesita varias veces con pequeñas variaciones.</li>
+
+<li><strong>Integración:</strong> Al trabajar con otros sistemas o plataformas de IA.</li>
+
+<li><strong>Trabajo en equipo:</strong> Para compartir instrucciones claras y uniformes.</li>
+</ul>
+
+<p>No tiene sentido para tareas muy simples o abiertas donde una frase en lenguaje natural es suficiente.</p>
+
+<h3>¿Cómo pueden los prompts en JSON ser útiles en el ámbito educativo?</h3>
+
+<p>En el ámbito educativo, los prompts en JSON son muy útiles para generar contenido específico y adaptado. Permiten crear preguntas, resúmenes, explicaciones, esquemas, etc., definiendo con precisión el nivel del alumnado, el tipo de tarea y el formato de salida deseado. Esto evita respuestas vagas o fuera de contexto, y facilita la automatización de la creación de materiales didácticos, como ejercicios adaptados a diferentes temas o grados.</p>
+
+<h3>¿Pueden los prompts en JSON tener una estructura más compleja, como subclaves o listas de instrucciones?</h3>
+
+<p>Sí, los prompts en JSON pueden tener una estructura más compleja que una simple lista de claves y valores. Pueden incluir subclaves para organizar mejor la información (por ejemplo, agrupar «tema» y «nivel» dentro de una clave «contenido») y listas de instrucciones detalladas para la IA. Esta flexibilidad permite un control aún mayor sobre el comportamiento de la IA y la forma de la salida esperada.</p>
+
+<h3>¿Cuál es la idea central detrás de «JSON Prompting» según las fuentes?</h3>
+
+<p>La idea central de «JSON Prompting» es la práctica de comunicarse con un modelo de IA utilizando entradas estructuradas y esperando salidas igualmente estructuradas. Se trata de pasar de una conversación informal con la IA a una forma más organizada y fiable de interacción, donde tanto la instrucción como la respuesta del modelo tienen un formato predefinido, lo que mejora la claridad y la capacidad de procesamiento automático.</p>
+
+<h3>¿Qué implica la «reutilización» de los prompts en JSON y por qué es importante?</h3>
+
+<p>La «reutilización» de los prompts en JSON implica la capacidad de guardar una plantilla de instrucción estructurada y usarla múltiples veces, simplemente modificando los valores de algunas claves. Por ejemplo, un prompt diseñado para generar preguntas sobre el «Principio de Arquímedes» para «secundaria» puede reutilizarse para «La célula eucariota» en «2.º de ESO» cambiando solo los valores de «tema» y «nivel». Esta característica es importante porque ahorra tiempo, asegura la coherencia en las instrucciones y permite automatizar la creación de contenido a gran escala.</p>
+
+<h2>Fuentes</h2>
+
+<ul>
+<li><a href="https://web.archive.org/web/20251217000019/https://www.mindbees.com/blog/json-prompts-ai-accuracy/" target="_blank" rel="noopener">JSON Prompting: why structured prompts are winning the AI race</a> (julio de 2025)<br>Describe JSON prompting como “la práctica de comunicarse con un modelo IA usando entradas estructuradas y esperando salidas igualmente estructuradas”</li>
+
+<li><a href="https://www.reddit.com/r/ChatGPT/comments/zlo9yv/json_as_prompts/" target="_blank" rel="noopener"><strong>JSON prompts en Reddit (diciembre 2022)</strong></a><br>Usuarios comparten ejemplos de cómo usar un objeto JSON al comenzar una conversación con ChatGPT, fijando roles y reglas para el asistente.</li>
+
+<li><a href="https://openai.com/index/function-calling-and-other-api-updates/" target="_blank" rel="noopener"><strong>OpenAI – Function calling (anuncio de 13 junio 2023)</strong></a><br>OpenAI presenta la capacidad para definir funciones usando esquemas JSON en la API, promoviendo respuestas estructuradas.</li>
+
+<li><a href="https://openai.com/index/introducing-structured-outputs-in-the-api" target="_blank" rel="noopener"><strong>OpenAI – Introducing structured outputs (6 agosto 2024)</strong></a><br>Presentación oficial donde se explica cómo asegurar que la salida del modelo cumpla exactamente con un JSON Schema proporcionado.</li>
+</ul>
+
+<p>Este artículo tiene <strong>nivel 4</strong> en el <a href="#blog/marco-para-la-integracion-etica-de-la-ia-generativa-en-las-tareas-educativas">Marco para la integración de la IA generativa en las tareas educativas</a>.</p>

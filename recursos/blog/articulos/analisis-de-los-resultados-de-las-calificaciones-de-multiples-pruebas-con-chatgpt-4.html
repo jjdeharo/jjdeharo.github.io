@@ -1,0 +1,135 @@
+<p>No hace mucho que publicamos el artículo <a href="#blog/analisis-de-los-resultados-de-calificaciones-con-chatgpt-4">Análisis de los resultados de las calificaciones de una prueba con ChatGPT</a>, donde se daban una serie de estadísticas para el caso de una prueba de cualquier tipo con calificación. En este artículo <strong>generalizamos las estadísticas a varias pruebas de forma simultánea, por lo que puede ser útil para ver el estado de nuestros alumnos al final del trimestre o después de realizar varias actividades</strong>.</p>
+
+<p><em>Actualizado el 25 de noviembre de 2026: el alumnado se identifica con un código en lugar de su nombre.</em></p>
+
+<p>Las estadísticas que se pueden hacer son de muchos tipos, pero hemos tenido que decidirnos por algo que fuese breve, pero informativo por dos motivos: en primer lugar ChatGPT no puede recordar de forma ilimitada y llega un momento en que se pierde totalmente y no es posible realizar un análisis de forma sencilla y semiautomática; en segundo, un exceso de estadísticas acaban produciendo el efecto contrario al deseado y todo esto puede convertirse en un motivo de infoxicación y el consecuente desánimo que produce. </p>
+
+<p>Así que hemos decidido hacer unas pruebas rápidas para ver el <strong>estado de los alumnos mediante el análisis de las notas y la creación de grupos de rendimiento</strong>, donde podemos ver de forma objetiva lo que dicen las notas sobre nuestros alumnos.</p>
+
+<p>Utilizado junto con el análisis: <a href="#blog/autoevaluacion-docente-evaluacion-y-analisis-de-la-eficiencia-de-las-pruebas-con-chatgpt-4">Autoevaluación Docente: Evaluación y Análisis de la Eficiencia de las Pruebas con ChatGPT</a>, cuyo objetivo es el propio enseñante a través de las notas de sus alumnos, forma un estudio muy completo de las calificaciones.</p>
+
+<p>Si no te interesan los detalles de las estadísticas, puedes pasar directamente a la <strong>Preparación de los datos</strong>.</p>
+
+<h2>Requerimientos</h2>
+
+<ol>
+<li>Este análisis necesita un chatbot que analice archivos de datos ejecutando código, como ChatGPT o Claude. Los prompts se probaron con ChatGPT en 2023.</li>
+
+<li>Se necesitan al menos 2 conjuntos de notas, pero el análisis funciona mejor con más notas.</li>
+</ol>
+
+<h2>Estadísticas más relevantes realizadas</h2>
+
+<ul>
+<li>Para los grupos, el algoritmo k-means y la selección del número de grupos mediante Silhouette Score.</li>
+
+<li>El dendrograma que muestra la semejanza entre alumnos mediante el método de agrupamiento jerárquico aglomerativo con el método de Ward.</li>
+
+<li>Tanto k-means como el agrupamiento jerárquico han utilizado la distancia euclídea.</li>
+
+<li>Un análisis de componentes principales (PCA) para visualizar gráficamente los grupos creados por k-means y los alumnos.</li>
+
+<li>Elipses de pertenencia a los grupos del gráfico PCA:
+<ul>
+<li>Centro: El centro de la elipse se calcula como la media de las dos primeras componentes principales (PC1 y PC2) para cada grupo. Esto da la ubicación promedio de los estudiantes en ese grupo en el espacio de las dos primeras componentes principales.</li>
+
+<li>Ancho y alto: El ancho y el alto de la elipse se calculan como la desviación estándar de las dos primeras componentes principales (PC1 y PC2) para cada grupo, multiplicada por 2. Esto da una medida de la dispersión de los estudiantes en ese grupo en el espacio de las dos primeras componentes principales, cubriendo el 95 % de las observaciones.</li>
+</ul>
+</li>
+</ul>
+
+<h2>Preparación de datos</h2>
+
+<ol>
+<li>Los datos deben tenerse en una hoja de cálculo con un código para cada alumno (AL1, AL2…) en la primera columna, nunca su nombre, y las notas a partir de la segunda. La lista que relaciona códigos y nombres se queda en nuestro ordenador, y así la IA no recibe datos personales del alumnado. En la primera fila pondremos los títulos de las columnas sin espacios. Si tenemos notas faltantes, ChatGPT hallará la media de los otros alumnos y se las pondrá a estos alumnos. Si no deseamos esto podemos eliminar los alumnos a los que les falten notas o completarlas antes de empezar el análisis. No debemos tener nada más en esta hoja de cálculo que los códigos y las notas.</li>
+
+<li>Descargamos los datos en formato CSV.</li>
+
+<li>Subimos el archivo en el prompt 1</li>
+</ol>
+
+<h2>PROMPTS</h2>
+
+<p>Hemos hecho 6 prompts que se resumen al final en las conclusiones, tanto a través del chat como en un documento de Word. Por lo tanto, para el docente, las respuestas a las que debe prestar más atención son <strong>las dos últimas</strong>.</p>
+
+<h2>Prompt 1</h2>
+
+<p>En este prompt ChatGPT analizará la estructura de los datos e intentará arreglar cualquier cosa que no esté bien. Aquí debemos subir el archivo CSV que contendrá exclusivamente los códigos de los alumnos en la primera columna y las notas en las siguientes.</p>
+
+<p>Actúa como un profesor experto en estadística que desea analizar las calificaciones de varios varias pruebas donde el aprobado está en 5. Me gustaría obtener un análisis completo de las calificaciones de los alumnos. Aquí están las calificaciones en un archivo CSV. Por favor, realiza lo siguiente:</p>
+
+<p>1. Carga los datos y realiza un análisis exploratorio inicial para entender la estructura de los datos.</p>
+
+<p>2. Limpia y preprocesa los datos si es necesario, por ejemplo, convirtiendo las calificaciones a formato numérico. Si falta algún valor, calcula la media de la columna.</p>
+
+<p>Realiza estas tareas y las que te diré más tarde sin interrupciones. Como eres un profesor experto en estadística, si hay que tomar alguna decisión lo harás tú en el momento.</p>
+
+<h2>Prompt 2</h2>
+
+<p>En este prompt, hará grupos de alumnos basándose en las notas de los diferentes ejercicios. Estos grupos son naturales, es decir, se deducen a  partir de los datos que hemos introducido.</p>
+
+<p>1 . Utiliza el algoritmo de k-means para agrupar a los estudiantes en varios grupos de según su rendimiento (grupos de rendimiento). Utiliza el método Silhouette Score para crear los grupos.</p>
+
+<p>2. Analiza los datos de los grupos de rendimiento que acabas de hacer y asígnales un nombre diferente a cada uno de ellos con significado educativo que describa el rendimiento. Interpreta y explica el significado académico de cada grupo.</p>
+
+<p>3. Escribe los grupos de rendimiento, ordenados de mejor a peor, la media de las notas de cada grupo, así como la media total de cada grupo y la lista completa de alumnos que tiene cada grupo en forma de TABLA Markdown.</p>
+
+<p>4. Extrae conclusiones sobre los puntos anteriores relevantes para la práctica docente de un profesor.</p>
+
+<p>Justo antes de mostrar los resultados de los análisis que te he pedido, comprueba que el número de alumnos coincide exactamente con los que hay en el archivo de datos original.</p>
+
+<h2>Prompt 3</h2>
+
+<p>Con este prompt, ChatGPT nos hará un árbol donde podremos ver los alumnos agrupados por similitudes.</p>
+
+<p>Utiliza el agrupamiento jerárquico aglomerativo con el método de Ward. Crea un dendrograma con los códigos de los alumnos en el eje VERTICAL para visualizar la agrupación jerárquica de los estudiantes según su rendimiento.</p>
+
+<h2>Prompt 4</h2>
+
+<p>Aquí se hace algo parecido a lo anterior, pero utilizando una gráfica en dos dimensiones, podremos ver similitudes entre alumnos, además los grupos que se hicieron antes quedarán bien visibles.</p>
+
+<p>1. Haz un análisis PCA de los alumnos.</p>
+
+<p>2. Haz un gráfico con las 2 primeras componentes y escribe los códigos de los alumnos en las etiquetas, utiliza símbolos y colores diferentes para los distintos grupos.</p>
+
+<p>3. Delimita claramente los grupos de rendimiento mediante elipses.</p>
+
+<p>4. Dame los porcentajes de varianza explicada y acumulada de todas las componentes en una tabla Markdown.</p>
+
+<p>5. Explica lo que significa el gráfico y los porcentajes de la tabla que has hecho, debajo de cada uno.</p>
+
+<h2>Prompt 5</h2>
+
+<p>Escritura de conclusiones.</p>
+
+<p>Crea las conclusiones finales a todo el trabajo que has hecho. Estas conclusiones deben servir al profesor para MEJORAR SU PRÁCTICA DOCENTE Y RESOLVER PROBLEMAS. Este informe está dedicado a personas que no saben estadística, por lo tanto, usa un lenguaje sencillo y claro de entender, hazlo en forma de lista. Debe tener, al menos, los siguientes elementos:</p>
+
+<p>1. Grupos de rendimiento con su media total y alumnos en una tabla Markdown.</p>
+
+<p>2. Imagen dendrograma con los alumnos en el eje vertical y explicación de su significado. Debes incluir esta imagen que ya hiciste antes.</p>
+
+<p>3. Imagen del PCA y explicación de su significado. Debes incluir esta imagen que ya hiciste antes.</p>
+
+<p>4. Conclusiones generales para los alumnos y mención expresa de los códigos de los alumnos que necesitan ayuda con algunas recomendaciones.</p>
+
+<p>5. Añade cualquier otra cuestión que pueda servir a los alumnos o al profesor para mejorar su práctica docente</p>
+
+<h2>Prompt 6</h2>
+
+<p>Creación de un documento de Word a partir de las mismas conclusiones anteriores.</p>
+
+<p>Haz un documento DOCX con lo que acabas de escribir, adaptando el formato del texto y tablas a este tipo de archivo, añade también las imágenes del dendrograma y PCA</p>
+
+<h2>Ejemplo</h2>
+
+<p>Hemos hecho un ejemplo con notas reales. La conversación con ChatGPT no ha podido ser enlazada, ya que en el momento de escribir esto la opción estaba deshabilitada. Los datos se pueden descargar del siguiente archivo CSV:</p>
+
+<a href="https://educacion.bilateria.org/wp-content/uploads/2023/07/not_ejerc.csv" target="_blank" rel="noopener">not_ejerc</a><a href="https://educacion.bilateria.org/wp-content/uploads/2023/07/not_ejerc.csv" target="_blank" rel="noopener">Descarga</a>
+
+<p>El informe, una vez pasado a PDF, puede verse a continuación:</p>
+
+<a href="https://educacion.bilateria.org/wp-content/uploads/2023/07/student_performance.pdf" target="_blank" rel="noopener">student_performance</a><a href="https://educacion.bilateria.org/wp-content/uploads/2023/07/student_performance.pdf" target="_blank" rel="noopener">Descarga</a>
+
+<h2>Conclusiones</h2>
+
+<p>El uso de ChatGPT-4 para analizar calificaciones de múltiples pruebas ha demostrado ser muy útil. Permite a los docentes obtener una visión objetiva del rendimiento de los alumnos, ayudando a mejorar las estrategias de enseñanza. A pesar de las limitaciones de memoria, ChatGPT-4 maneja grandes conjuntos de datos y proporciona análisis significativos. La creación de grupos de rendimiento es una característica muy útil. El empleo de técnicas de agrupamiento y análisis de componentes principales proporciona una visión más profunda de las similitudes y diferencias entre los alumnos. Además, ChatGPT-4 genera informes comprensibles, haciendo los análisis accesibles para docentes.</p>

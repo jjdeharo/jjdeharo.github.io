@@ -1,0 +1,335 @@
+<p><em>Actualizado el 26 de noviembre de 2026: ChatGPT dibuja ahora los diagramas en la propia conversación, Mermaid usa desde su versión 12 otro motor de distribución por defecto y se añade <a href="#blog/sirena-diagramas-para-clase-sin-saber-dibujar-ni-programar">Sirena</a>, un editor que permite retocar los diagramas sin escribir código.</em></p>
+
+<p>Tabla de contenidos</p>
+
+<h2>Índice</h2>
+
+<figure><a href="https://mermaid.live/edit#pako:eNqFVLFu2zAQ_ZUDpwRQgqhJ7FhDC1uyiw4GDDRZWnVgpXPCliJVkgriBPmYjB2LbF0KVD_WIyVZKToUWg7Hu_ce3x31wApdIkvYteH1DVwucgUwP_iYs3fKGV02RSHaZ5WzT4fhJKaTjUGLyvFwAiXCGk3FRZnnage2gcYJKUpeAipKIWH0pYVWkN5w93ZzSYAeb-GZMsGJveIWrk37tBWFtgPfwvNdWf2CBWpuOOEWBrmBitfUR8AF1q7hEu2ggtdSDMSoILua95xpx2mx_aGhUeIWjeWS2jwwoKROg6oU9_wLwgH1HQ5q0v-qaX9KJ2pSAQbrvU1aBVnUVXGHRniZEHxx4jZc1qNnXtfvXxuv4lvTfofG8kr7RqktlHuTqo75zaAq61XZv0dBd6a7tE_VZ-H0yNaTLT3ZWpeC7CbhGroL_DOApQdP2-dqqNh5o8gxrbgki160hPEO_B3LyrOkNBzZ2M6FHnblYReokDoFte724xq9kpwQSb3aLxrlB9t3wyL52VLluGU99RyOjl7Tvo5xWO1FF8ZjnIbJdmE8xlmwtgvjMV4GU7owHuNVuFQXUrqQ3NoMt3BnYSukTGqhvvZpmEeLKKUvi5bRiipYxPqR0jN88EA5czdYYc4SCkvc8ka6nOXqkUp54_T7nSpY4kyDEWvqknaqf0Is2XJp99llSaM3-2TN1Qetq6ETw-m6e_7hLxBKWPLA7lgymR2fnVxMZvGr0_OLeDI7j9iOJfH0-OQknk6m8ens7GI6mT1G7D5gxo9_ADEccYc" target="_blank" rel="noopener"><img src="recursos/blog/imagenes/04eab5d215c0.webp" alt="" width="984" height="744" loading="lazy" decoding="async"></a><figcaption>Creado con ChatGPT + Mermaid</figcaption></figure>
+
+<h2>Introducción</h2>
+
+<p><a href="https://mermaid.live/" target="_blank" rel="noopener">Mermaid</a> es una herramienta visual que ayuda a estructurar y organizar información de manera que sea más fácil de entender y recordar, permite crear gráficos y diagramas de manera sencilla y rápida. Funciona con JavaScript y lo único que se necesita es <strong>escribir texto</strong> en un formato específico. Esta herramienta convierte ese texto en un diagrama visual que se puede modificar fácilmente. Es como dibujar un diagrama, pero en lugar de usar un lápiz, se usan palabras y frases. Por este motivo es ideal para ser usado junto con <strong>ChatGPT</strong>.</p>
+
+<p>Mermaid se utiliza en programación para explicar los conceptos relacionados con el desarrollo de programas y dispone de varios tipos de gráficos adaptados a esta tarea. No obstante, la facilidad con la que se pueden generar los diagramas lo hace aplicable y recomendable en el mundo educativo, ya sea para explicar conceptos o crear organigramas de distinto tipo, como <strong>mapas conceptuales</strong>, <strong>mapas mentales</strong> o <strong>gráficos de flujo</strong>, entre otros. </p>
+
+<figure><a href="https://mermaid.live/edit#pako:eNqV1N1u2yAUAOBXQew2qWKnTRxPmjS1aaZqVqdmvdm8izM4SVhtsDDukkZ5mD3ArvYIebEeOz8SvRo3FoaPA5wj2HJhJPKULy1UK_b5IdeMZd9znqEtQcmc_-h6WL__gX2l_k9oLZQKtQP2rOoGCo_MiFxbBLa0-z8LJUzNNkwqoPAl1B69I3rbaKGMBiaMZnfwDHNhVeU8d9s6Q7txhklkDtfUwLpCsf_bruDhG8I3x-WO-2OlkYog_CzQs1_IPjpVqBeQFFGzyppuolD7f9qjU6Ifq4KCtNvFutUoG-HRaUeviU7XnbXtsQRWztQeuT8myTJjl6CVl5z7jmRtmAwqqE8x6CT4xmRnU7b1eDs-azM3O9eBcrcoml-nfBVKP83dpkA2YLWz5gnTdzEKOY56h9_-byXdKo2r9XvfR4E-DvTDQH8Z6K8C_SjQjwN9EugnofUKLvD_VJj3eHl4I-j12LYBcu5WWNIdS6kpcQFNQTc51zui0Dgz32jBU2cb7PGmkuDweFN5uoCiPvdOpXLGnjsr0N-MKU8zsRvNDq9W93h1hKdbvuZpFCUXw2gYXQ6S0YS-o7jHNzydXMTDZBKPkmR8FcXxYLzr8ZcuaLR7BZfyrCg" target="_blank" rel="noopener"><img src="recursos/blog/imagenes/badd28756934.webp" alt="" width="772" height="638" loading="lazy" decoding="async"></a><figcaption>Mapa conceptual de la introducción producido con mermaid por ChatGPT. Pulsar encima para ver el código mermaid. </figcaption></figure>
+
+<h2>Diagramas gráficos</h2>
+
+<p>De los diferentes tipos que hace Mermaid, nos centraremos en el <strong>diagrama de flujo</strong> (<em>graph</em> o <em>flowchart</em> en la terminología mermaid), ya que es el que tiene un uso más inmediato para el mundo educativo por su versatilidad y porque con él se puede representar una gran cantidad de diagramas como los mapas mentales o conceptuales, entre otros.</p>
+
+<h2>Diagramas con ChatGPT y DUA</h2>
+
+<p>La creación de mapas conceptuales se vuelve un asunto trivial si utilizamos ChatGPT para que los elabore de forma automática. </p>
+
+<p>El diseño universal para el aprendizaje (DUA) nos enseña a crear múltiples representaciones para los materiales que elaboramos. Por ejemplo, hacer una actividad, pegarla en ChatGPT y conseguir una representación gráfica de las instrucciones nunca ha sido tan sencillo. Otro ejemplo podría ser como apoyo con textos explicativos que pueden tener dificultad para ciertas personas.</p>
+
+<p>En cualquier caso, basta con que peguemos un texto y le pidamos que nos haga un diagrama de mermaid.</p>
+
+<p>Le hemos pedido un diagrama del texto de esta sección Diagramas con ChatGPT y DUA)  utilizando el siguiente prompt:</p>
+
+<pre><code>Crea un diagrama de mermaid con el siguiente texto. Encierra los textos entre comillas:
+
+Diagramas con ChatGPT y DUA
+
+La creación de mapas conceptuales se vuelve un asunto trivial si utilizamos ChatGPT para que los elabore de forma automática. 
+
+El diseño universal para el aprendizaje (DUA) nos enseña a crear múltiples representaciones para los materiales que elaboramos. Hacer una actividad, por ejemplo, pegarla en ChatGPT y conseguir una representación gráfica de las instrucciones nunca ha sido tan sencillo.
+
+Basta con que peguemos un texto y le pidamos que nos haga un diagrama de mermaid.</code></pre>
+
+<p>Hemos indicado que encierre los textos entre comillas porque si hay determinados tipos de caracteres, el gráfico puede dar un error.  </p>
+
+<p>El resultado ha sido:</p>
+
+<figure><img src="recursos/blog/imagenes/ed2ff94bd3d4.webp" alt="ChatGPT dibuja el diagrama de Mermaid en la conversación y su menú ofrece mostrar el código fuente, copiarlo o descargar la imagen" width="808" height="882" loading="lazy" decoding="async"><figcaption>ChatGPT dibuja el diagrama en la conversación y su menú permite ver el código, copiarlo o descargar la imagen.</figcaption></figure>
+
+<p>Como vemos, ChatGPT dibuja el diagrama dentro de la propia conversación, y su menú permite ver el código fuente, copiarlo o descargar la imagen. Para modificarlo, copiamos el código y lo pegamos en la parte izquierda de la web: <a href="https://mermaid.live/" target="_blank" rel="noopener">https://mermaid.live</a>:</p>
+
+<figure><img src="recursos/blog/imagenes/d4022cdee1c4.webp" alt="Mermaid Live Editor con el código de ChatGPT a la izquierda y el diagrama a la derecha, con el texto de varias cajas cortado" width="1000" height="605" loading="lazy" decoding="async"><figcaption>El código de ChatGPT en mermaid.live. Con esta escala de pantalla, varias cajas aparecen con el texto cortado.</figcaption></figure>
+
+<p>Pulsando sobre <strong><em>Actions</em></strong> podremos elegir lo que queremos hacer con el gráfico:</p>
+
+<figure><img src="recursos/blog/imagenes/54a7d0fffd5f.webp" alt="Panel de acciones de mermaid.live, con la descarga en PNG, SVG y MMD y la copia de la imagen" width="462" height="280" loading="lazy" decoding="async"></figure>
+
+<p>Por ejemplo, podemos copiar la imagen para pegarla en algún sitio o descargarla en <strong>PNG</strong> o en <strong>SVG</strong>.</p>
+
+<p>En Chrome, con algunas escalas de pantalla, mermaid.live corta el texto de las cajas que no caben en una línea, como se ve en la imagen anterior. Es un <a href="https://github.com/mermaid-js/mermaid/issues/7794" target="_blank" rel="noopener">fallo de Mermaid</a> que ya conocen sus autores.</p>
+
+<p>Si el gráfico de ChatGPT no es de nuestro agrado debemos decirle cómo lo queremos.</p>
+
+<p>Si queremos guardar el gráfico podemos guardar el texto con el que se ha hecho (por ejemplo en un documento de texto). Pero es más interesante guardar únicamente el enlace que tiene el gráfico en <a href="https://mermaid.live/" target="_blank" rel="noopener">mermaid.live</a>, ya que este contiene todas las especificaciones del  gráfico.</p>
+
+<p>Otra opción es <a href="https://sirenaapp.github.io/" target="_blank" rel="noopener">Sirena</a>, un editor libre de diagramas Mermaid que se presenta en el artículo <a href="#blog/sirena-diagramas-para-clase-sin-saber-dibujar-ni-programar">«Sirena: diagramas para clase sin saber dibujar ni programar»</a>. Se usa igual, pegando el código, pero permite además cambiar la orientación, los colores o las formas con botones y desde el propio dibujo, sin escribir código. También guarda los diagramas en el navegador y los comparte con un enlace que los lleva dentro.</p>
+
+<figure><img src="recursos/blog/imagenes/24e97f3c8aea.webp" alt="El mismo diagrama de ChatGPT en Sirena, con todos los textos de las cajas completos" width="1000" height="625" loading="lazy" decoding="async"><figcaption>El mismo diagrama en Sirena.</figcaption></figure>
+
+<p>La suma <strong>ChatGPT + Mermaid</strong> es una combinación perfecta que viene en ayuda del <strong>DUA</strong>.</p>
+
+<h2>¿Para qué usamos los diagramas mermaid?</h2>
+
+<p>Los diagramas Mermaid son una herramienta útil en el ámbito educativo. Aquí se presentan algunos de sus usos principales:</p>
+
+<ol>
+<li><strong>Ilustración de Conceptos</strong>: Permiten representar visualmente conceptos complejos, facilitando su comprensión.</li>
+
+<li><strong>Representación de Procesos</strong>: Son útiles para mostrar secuencias de pasos o procesos como las instrucciones de los trabajos.</li>
+
+<li><strong>Creación de Mapas Mentales</strong>: Ayudan al alumnado a organizar y conectar ideas o conceptos.</li>
+
+<li><strong>Resolución de Problemas</strong>: Los diagramas de flujo pueden ser utilizados para enseñar cómo abordar y resolver problemas de manera sistemática.</li>
+
+<li><strong>Representación gráfica del texto</strong>. Ya se comentó anteriormente su uso en el DUA, como apoyo visual al texto.</li>
+</ol>
+
+<h2>Modificar o crear gráficos</h2>
+
+<p>Si nos queremos animar a crear nuestros propios gráficos o editar los que hace ChatGPT debemos conocer los aspectos básicos de Mermaid.</p>
+
+<p>Los ejemplos se pueden probar en <a href="https://mermaid.live/" target="_blank" rel="noopener">https://mermaid.live</a> o en <a href="https://sirenaapp.github.io/" target="_blank" rel="noopener">Sirena</a>, que permite hacer con botones muchos de los cambios que se explican a continuación, como la orientación, las formas o los colores.</p>
+
+<p>Un gráfico de este tipo consta básicamente de <strong>conceptos</strong> (nodos) que son los que están recuadrados y de <strong>relaciones</strong> entre los conceptos, que son las líneas que los unen. Las relaciones pueden tener texto o no.</p>
+
+<p>Para unir dos conceptos se utiliza, la flecha: <code>--&gt;</code></p>
+
+<pre><code> graph
+ A --&gt; B</code></pre>
+
+<figure><img src="recursos/blog/imagenes/888dd40dce6e.webp" alt="Diagrama de Mermaid resultante del código anterior" width="338" height="298" loading="lazy" decoding="async"></figure>
+
+<p>Si no queremos flecha pondremos <code>A --- B</code></p>
+
+<pre><code>graph 
+    A ---B</code></pre>
+
+<figure><img src="recursos/blog/imagenes/f45c9630b16b.webp" alt="Diagrama de Mermaid resultante del código anterior" width="338" height="298" loading="lazy" decoding="async"></figure>
+
+<p>Podemos escribir lo que queramos en cada concepto y para referirnos a ellos fácilmente, se identifican con letras o letras y números:</p>
+
+<pre><code> graph
+ A[Célula]
+ B[Núcleo]
+ A --&gt; B</code></pre>
+
+<figure><img src="recursos/blog/imagenes/dc940ecf1192.webp" alt="Diagrama de Mermaid resultante del código anterior" width="338" height="298" loading="lazy" decoding="async"></figure>
+
+<p>Podemos escribir tantos conceptos como queramos y después unir su identificador (letras en este caso) por las flechas:</p>
+
+<pre><code> graph
+ A[Célula]
+ B[orgánulos]
+ C[citoplasma]
+ D[núcleo]
+ A --&gt; B
+ A --&gt; C 
+ B --&gt; D</code></pre>
+
+<figure><img src="recursos/blog/imagenes/78016f7a6e4a.webp" alt="Diagrama de Mermaid resultante del código anterior" width="722" height="470" loading="lazy" decoding="async"></figure>
+
+<p>Si queremos podemos añadir palabras enlace que son típicas de los mapas conceptuales:</p>
+
+<pre><code> graph
+ A[Célula]
+ B[orgánulos]
+ C[citoplasma]
+ D[núcleo]
+ A --contiene--&gt; B
+ A --&gt; C 
+ B --el más importante--&gt; D</code></pre>
+
+<figure><img src="recursos/blog/imagenes/1c2c65ab116d.webp" alt="Diagrama de Mermaid resultante del código anterior" width="638" height="774" loading="lazy" decoding="async"></figure>
+
+<h2>Tipos de conectores</h2>
+
+<p>También podemos usar líneas de puntos (<code>-.-&gt;</code>):</p>
+
+<pre><code> graph 
+ A[Célula]
+ B[orgánulos]
+ C[citoplasma]
+ D[núcleo]
+ A --contiene--&gt; B
+ A --&gt; C 
+ B --el más importante--&gt; D
+ C -.-&gt; D</code></pre>
+
+<figure><img src="recursos/blog/imagenes/e8c76f18db3c.webp" alt="Diagrama de Mermaid resultante del código anterior" width="722" height="734" loading="lazy" decoding="async"></figure>
+
+<p>Si queremos flechas más gruesas pondremos: <code>==&gt;</code>. En este ejemplo hacemos más gruesa la conexión <code>A ==&gt; C</code></p>
+
+<pre><code>graph 
+ A[Célula]
+ B[orgánulos]
+ C[citoplasma]
+ D[núcleo]
+ A --contiene--&gt; B
+ A ==&gt; C 
+ B --el más importante--&gt; D
+ C -.-&gt; D</code></pre>
+
+<figure><img src="recursos/blog/imagenes/a07dc6c4ae3f.webp" alt="Diagrama de Mermaid resultante del código anterior" width="722" height="734" loading="lazy" decoding="async"></figure>
+
+<h2>Orientación del gráfico</h2>
+
+<p>El gráfico por defecto se dibuja de arriba abajo (equivale a poner: <code>graph TB</code>), pero podemos cambiar el orden poniendo al lado de <code>graph: BT</code> (de abajo a arriba), <code>LR</code> (de izquierda a derecha) y <code>RL</code> (de derecha a izquierda).</p>
+
+<p>Por ejemplo, para hacerlo de izquierda a derecha pondríamos:</p>
+
+<pre><code> graph LR
+ A[Célula]
+ B[orgánulos]
+ C[citoplasma]
+ D[núcleo]
+ A --contiene--&gt; B
+ A --&gt; C 
+ B --el más importante--&gt; D
+ C -.-&gt; D</code></pre>
+
+<figure><img src="recursos/blog/imagenes/b23b117c9d5f.webp" alt="Diagrama de Mermaid resultante del código anterior" width="1000" height="177" loading="lazy" decoding="async"></figure>
+
+<h2>Formas de las cajas de los nodos</h2>
+
+<p>Hay más opciones, como crear subgráficos, cambiar el color de los conceptos, las líneas o la forma de la caja de los conceptos:</p>
+
+<ul>
+<li> <code>[...]</code> rectángulos, </li>
+
+<li><code>(...)</code> esquinas redondeadas, </li>
+
+<li><code>([...])</code> óvalos, </li>
+
+<li><code>[(...)] </code>cilindros, </li>
+
+<li><code>((...))</code> círculos, </li>
+
+<li><code>(((...)))</code> dobles círculos, </li>
+
+<li><code>{...}</code> rombos, </li>
+
+<li><code>{{…}}</code> hexágonos, </li>
+
+<li><code>[/...\] </code>trapecios, </li>
+
+<li><code>[\.../]</code> trapecios invertidos. </li>
+
+<li><code>[\...\] </code>paralelogramo,</li>
+
+<li><code>[/.../]</code> otro paralelogramo.</li>
+</ul>
+
+<p>Las versiones recientes de Mermaid tienen además decenas de formas nuevas, que se escriben de otra manera, por ejemplo <code>A@{ shape: cloud }</code> para una nube. En Sirena se eligen en un menú, cada una dibujada.</p>
+
+<p>En este ejemplo se ven algunos de ellos:</p>
+
+<pre><code> graph LR
+ A((Célula))
+ B([orgánulos])
+ C[/citoplasma\]
+ D{núcleo}
+ A --contiene--&gt; B
+ A --&gt; C 
+ B --&gt; D</code></pre>
+
+<figure><img src="recursos/blog/imagenes/8b1206f56f84.webp" alt="Diagrama de Mermaid resultante del código anterior" width="1000" height="257" loading="lazy" decoding="async"></figure>
+
+<h2>Colores</h2>
+
+<p>Podemos modificar el color de fondo de un solo nodo, podemos añadir <code>style A fill:pink</code>. En este caso sería para modificar el nodo A y ponerle color rosa. También podemos poner el color en hexadecimal, por ejemplo: <code>style A</code> <code>fill:#ffb7c6</code>:</p>
+
+<pre><code> graph LR
+ A((Célula))
+ style A fill:pink
+ B([orgánulos])
+ C[/citoplasma\]
+ style C fill:lightgreen
+ D{núcleo}
+ A --contiene--&gt; B
+ A --&gt; C 
+ B --&gt; D</code></pre>
+
+<figure><img src="recursos/blog/imagenes/f8c6ffe97d0a.webp" alt="Diagrama de Mermaid resultante del código anterior" width="1000" height="257" loading="lazy" decoding="async"></figure>
+
+<p>Para cambiar el color del texto deberemos usar <code>class</code>. Además, esto nos permitirá cambiar el color de varios nodos simultáneos. Ver el siguiente ejemplo, donde <code>mi_estilo</code> es el identificador del estilo, <code>fill</code> es el fondo y <code>color</code> es el color del texto. Primero se define el estilo con <code>classDef</code> y después se aplica a uno o más nodos con <code>class</code>. En este ejemplo se define el fondo azul y texto blanco para B, C, y D.</p>
+
+<pre><code> graph LR
+ A((Célula))
+ style A fill:pink
+ B([orgánulos])
+ C[/citoplasma\]
+ style C fill:lightgreen
+ D{núcleo}
+ A --contiene--&gt; B
+ A --&gt; C 
+ B --&gt; D
+
+ classDef mi_estilo fill:blue, color:white;
+ class B,C,D mi_estilo</code></pre>
+
+<figure><img src="recursos/blog/imagenes/66af249452ca.webp" alt="Diagrama de Mermaid resultante del código anterior" width="1000" height="257" loading="lazy" decoding="async"></figure>
+
+<p>Recomendamos consultar la <a href="https://mermaid.js.org/syntax/flowchart.html" target="_blank" rel="noopener">documentación de mermaid</a></p>
+
+<h2>Formato de texto</h2>
+
+<p>Se puede utilizar la sintaxis HTML. Por ejemplo;</p>
+
+<ul>
+<li>Negrita: <code>&lt;b&gt;...&lt;/b&gt;</code></li>
+
+<li>Cursiva: <code>&lt;i&gt;...&lt;/i&gt;</code></li>
+
+<li>Subíndice: <code>&lt;sub&gt;...&lt;/sub&gt;</code></li>
+
+<li>Superíndice: <code>&lt;sup&gt;...&lt;/sup&gt;</code></li>
+
+<li>Subrayado: <code>&lt;u&gt;...&lt;/u&gt;</code></li>
+
+<li>Salto de línea: <code>&lt;br&gt;</code></li>
+</ul>
+
+<p>Ver el siguiente ejemplo:</p>
+
+<pre><code>graph 
+    A[&quot;Texto en &lt;b&gt;negrita&lt;/b&gt;&quot;]
+    B[&quot;Texto en &lt;i&gt;cursiva&lt;/i&gt;&quot;]
+    C[&quot;Subíndice: O&lt;sub&gt;2&lt;/sub&gt;&quot;]
+    D[&quot;Superíndice: x&lt;sup&gt;3&lt;/sup&gt;&quot;]
+    E[&quot;Subrayado: &lt;u&gt;importante&lt;/u&gt;&quot;]
+    F[&quot;Salto de &lt;br&gt; línea&quot;]
+    A--&gt; B --&gt; C --&gt; D --&gt; E --&gt; F</code></pre>
+
+<figure><img src="recursos/blog/imagenes/fa6bb697f188.webp" alt="" width="196" height="497" loading="lazy" decoding="async"></figure>
+
+<p>En Sirena, que dibuja los textos como parte de la propia imagen para poder descargarla en PNG, estas etiquetas HTML no funcionan, salvo el salto de línea. La negrita y la cursiva se ponen con sus botones.</p>
+
+<h2>Renderizado</h2>
+
+<p>Mermaid reparte los elementos del gráfico con un motor de distribución. Hasta su versión 11, el motor por defecto era dagre, que traza las flechas curvas, y para gráficos complejos quizás era mejor la alternativa: elk. Desde la versión 12, publicada en septiembre de 2026, elk es el motor por defecto.</p>
+
+<figure><a href="https://mermaid.live/edit#pako:eNqVl1Fv2jAUhf-Klalv64QdCIVJk6qUdpVWCZXtZcse3ORC3SZ25DhbGeK_7zoOEEI7zS-V4nvO7fX5Li3ZBKnKIJiS4OxsI6QwU7JJgpyvVW0SPE6CjK80JMF2e3aWyJXm5SP5cp9IQq6-_UiCK1FBUg8GS6rINyl-ga54TkquOYGcXJYaZCb-8Cfs8NOZyPn5JzKn6J1rIVNRCkXolNwDaiuQhqeiaRjKnoUdWdiUXKZ7KVmT2Ytt8IY3PPKGUzLn2gh8Ovltc9o4buyAN7WtQcYrd6Oc_2PMOXNG9rrxP4adh65D-HqHN0e-cSPHduQ451pkPCMgredWLpUu3nSwhqCFtveoitxBJlTVk9qhFqpU2gBBwrEqHNtCYBhqJ3YZxMPTvniRaztKRTLohtFzjtD5GbTmTd_O7V9NbOeKusM1addGSVW0Ge7ULt94jOpbacCCtOPkZFaZOhMcz3rSC3sRqPjSdcJwcKVVKXh2CKiVTlB6WTzYscFd8rD8ZAGrWu8tsct0YYF9AbmqnQS3M89VT2MR3eZ1ZTRSVBJbW8R838olsLB4vsKLUf2CRXHrgqArQH-vPmqik-JwodhdaGFDvUe9TZwXXWsrsDnOnqAo8xOvze0aIHvg6fOuNHQlm9OsSrUwtea9Gh00i_NQP6l-xWb1mT_g3XeVUVth_ZW5EitheH6Yd6cM-8prh7US6SHQqBXb4O4AP-dqJUV_XfcqG59dNvjF8_rkcxaPW1l0tHJz_GAo2Z1wpztezbjObUgd3UWre2UvU541D5NCpOrEMDkxnA4xaTdu0NnkTkSqr6Nd3UKlguetJBfyeWHWOZABwc1VzzB9xyDNxvS9ezz_LTLzOGXly8djPfXUM0996KkfeupHnvrIUz_21F946ie-vLwB-xKmvoipL2PqC5n6Uqa-mKkvZ-oLmvqSZr6kmfdn2Zc08yXNfEkzX9LMlzTzJc18STNf0qEv6dCXdOj9Z9uXdOhLOvwf0sF7EhSA32JFZl-ZNrZFEphHKKB9WYIlx3_aSZDIrRVz_GqwWMsUi0bXgCd1mXEDVwLfqniBx0ueV4fzWSaM0p3jksvvShUHPzSKu_alrXl5czJ83AQv-JONog9ROB6yQTQaskk0wfoaz8MPQxpGdDTByoCGQ3axxcof151u_wKdipHk" target="_blank" rel="noopener"><img src="recursos/blog/imagenes/febaf5c6de78.webp" alt="" width="1000" height="1220" loading="lazy" decoding="async"></a><figcaption>Mapa conceptual sobre DUA con el motor dagre, que traza las flechas curvas (pulsar sobre la imagen para ver el código fuente).</figcaption></figure>
+
+<p>Para usar dagre, se añade en la primera línea, antes de <code>graph</code>:</p>
+
+<p><code>%%{init: {&quot;layout&quot;: &quot;dagre&quot;}}%%</code></p>
+
+<figure><a href="https://mermaid.live/edit#pako:eNqVl19v2jAUxb-Klalv64RtUv5MmlSltKu0SqhsL1v24CYX6taxI8fZyhDffXYcIIR2ml-Q4nuOe31-NxRvokzlEE1RdHa24ZKbKdqkkWBrVZvULqcRiOc02m7PzlK50qx8RF_uU4nQ1bcfaXTFK0jrwWCJFfom-S_QFROoZJohEOiy1CBz_oc9QRr99CZ0fv4JzbH1zjWXGS-5QniK7sFqK5CGZbzZkMqehRxZyBRdZnspWqPZi9vgDS898tIpmjNtuH06-Wtz3DhuXIM3tatBzip_IsH-0eaceCN53fgfzc6p34G-vsObLd_4lhPXciKY5jnLEUjnuZVLpYs3HaQh6KDtPapCd5BzVfWkrqmFKpU2gCzhRBWebcFtGGon9hkkw9N97UGuXSsVyqEbRs8ZW-dn0Jo1-3ZO_2piO9dFt7km7dooqYo2w53a55uMrPpWGnAgXTsCzSpT55zZtZ507A4CFVv6nWw4dqRVyVl-CKiVTqz0snhwbYM_5GH40QJWtd5bEp_pwgH7AnJVe4mdTiFUT-MQ3Yq6MtpSVNJu7RCz_VY-gYXD8xVejOoXHIpbHwRegfX36nETneSHAyX-QAsX6r3Vu8RZ0bW2Apfj7AmKUpx4XW7XAPkDy553paEvuZxmVaa5qTXr1fCgGZyH-kn1Ky6rz-zBnn1XidsK6Y_MFV9xw8Sh352S9pXXHmvFs0OgF63YBXcH9j1XK8n747pXufjcsMEvJuqT9ywZtbKLo5Gb2xdDyW6HO93xaCa1cCF1dONW98pcZixvHiYFz9SJYXJiOG1i0k7coDPJnYhUX4e7uoXKOBOtRHD5vDBrAWiA7OSqZ5i-I5DlI_zeP57_5rl5nJLy5eOxHgfqSaCeBuqHgfo4UH8RqB8F6seB-kkor2DAoYRxKGIcyhiHQsahlHEoZhzKGYeCxqGkSShpEvwuh5ImoaRJKGkSSpqEkiahpEkoaRJKmoaSpqGkafDXdihpGkqa_g_p6D2KCrC_YnnuLkwbt0UamUcowF-Vclgy-087jVK5dWJmfxos1jKzRaNrsCt1mTMDV5zZq1Rhl5dMVIf1Wc6N0p3lksnvShUHPzSKu_bK1lzdvMw-bqIX-0lHHyiO4-GAYjoig5Etr-3yeTz-QMl4FA-HJB4Mx2O6tZU_fnO8_QsmkpDl" target="_blank" rel="noopener"><img src="recursos/blog/imagenes/f8e98645f364.webp" alt="" width="1000" height="780" loading="lazy" decoding="async"></a><figcaption>El mismo mapa conceptual con el motor elk, el que se usa por defecto desde la versión 12 (pulsar sobre la imagen para ver el código fuente).</figcaption></figure>
+
+<p>Lo aconsejado es probar con los dos tipos y quedarnos con el mejor. En Sirena, el motor se elige en la barra de herramientas, con una línea que explica cómo reparte los elementos cada uno.</p>
+
+<h2>Conclusiones</h2>
+
+<ol>
+<li>Mermaid, combinado con ChatGPT, es una herramienta destacada para la educación. Permite la creación rápida y sencilla de diagramas y gráficos que pueden ayudar a alumnado a entender y recordar conceptos complejos.</li>
+
+<li>Los diagramas Mermaid son versátiles y pueden ser utilizados para ilustrar conceptos, representar procesos, crear mapas mentales y resolver problemas. Esto los hace especialmente útiles en el ámbito educativo.</li>
+
+<li>La capacidad de ChatGPT, junto con Mermaid, para convertir texto en diagramas visuales es particularmente útil en el contexto del Diseño Universal para el Aprendizaje (DUA), que aboga por la creación de múltiples representaciones de los materiales de aprendizaje.</li>
+
+<li>Finalmente, la combinación de Mermaid y ChatGPT puede ser una valiosa adición a las herramientas disponibles para los educadores y los estudiantes. Esta combinación puede ayudar a facilitar el aprendizaje y a hacer que los conceptos complejos sean más accesibles y comprensibles.</li>
+</ol>
+
+<h2>Referencias</h2>
+
+<p><a href="https://mermaid.js.org/intro/" target="_blank" rel="noopener">Mermaid</a></p>
+
+<p><a href="#blog/sirena-diagramas-para-clase-sin-saber-dibujar-ni-programar">Sirena: diagramas para clase sin saber dibujar ni programar</a></p>

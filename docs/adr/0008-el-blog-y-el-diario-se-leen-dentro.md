@@ -1,0 +1,68 @@
+# 8. El blog y el Diario de IA Educativa se leen dentro, sin salir del instituto
+
+Fecha: 2026-12-10 · Estado: aceptado
+
+## Contexto
+
+El tablón enseñaba los últimos artículos del blog y cada uno llevaba al blog (ADR 5). Juanjo
+pidió poner también el Diario de IA Educativa del día, «bien integrado con el aspecto actual»,
+y después que tanto las noticias como los artículos se pudieran leer sin salir de la página,
+con acceso a todos los artículos desde el tablón y flechas para moverse.
+
+La página no se conecta con ningún otro servidor (ADR 1).
+
+## Decisión
+
+- **El Diario, en un quiosco de prensa** plantado en el césped, a la derecha del instituto (en
+  tableta y móvil, debajo): toldo de rayas, rótulo «Prensa» y, en el escaparate, el periódico del
+  día con el dibujo y el titular de la noticia de apertura. De noche, el escaparate se ilumina.
+  Abre una ventana con forma de periódico (`#diario`): la apertura, las demás noticias en
+  columnas, las breves y la viñeta de Tiza y Algoritmo. Cada titular abre su noticia entera en la
+  misma ventana (`#diario/noticia`), con el enlace a la conversación del grupo de donde sale, las
+  fuentes con que se comprobó y un enlace al Diario para escucharla, comentarla o compartirla.
+- `herramientas/diario.mjs` copia el número más reciente de `noticias.json` del Diario, el
+  cuerpo de cada noticia (de su página), sus dibujos y la viñeta de la portada, con los colores
+  de su hoja de estilos (`comun.css`), en `datos/diario.json` y `recursos/diario/`. Si el número
+  trae menos de tres noticias, no cambia nada.
+- **El blog, en el tablón**: las hojas de los últimos artículos y, debajo, la lista de todos por
+  años. Cada uno se lee entero en una hoja clavada en el corcho (`#blog/artículo`), con su fecha,
+  sus categorías y etiquetas, que buscan en el instituto, y el enlace al blog para comentar. Los
+  enlaces a otros artículos del blog se quedan en el tablón.
+- `herramientas/blog.mjs` guarda el texto de cada artículo en `recursos/blog/articulos/`, y la
+  página lo pide al abrirlo (de su mismo sitio), para no cargar 2,6 MB de texto en cada visita.
+  Las imágenes se reducen a 1000 px de ancho y se pasan a WebP con `sharp` (unas 480, 17 MB);
+  las fórmulas de LaTeX se pintan en SVG con `mathjax-full`, como las pinta MathJax en el blog.
+  Los vídeos de YouTube pasan a ser un enlace con su portada, y los marcos, un enlace que los
+  abre en otra pestaña. Las entradas sin texto propio, como la lista de la portada del blog, no
+  salen.
+- `herramientas/limpiar.mjs`, común a los dos, deja del HTML solo lo que se lee (párrafos,
+  títulos, listas, citas, tablas, código, imágenes y fórmulas) y quita botones, scripts, iconos y
+  botones de compartir.
+- **Para moverse**: al leer, una barra fija arriba con la vuelta a la lista o la portada y las
+  flechas a la noticia o el artículo anterior y siguiente, que también van con las flechas del
+  teclado; al final, los dos con su título. Cada paso queda en el historial, así que el botón de
+  volver atrás del navegador o del móvil deshace el último; cerrar la ventana vuelve a donde se
+  estaba antes de abrirla.
+- La tarea de `actualizar.yml` copia el Diario cada vez que se ejecuta, y añade una ejecución a
+  las 6:23 (UTC), poco después de que salga el número.
+
+## Alternativas
+
+- **Pedir las noticias y los artículos a sus servidores al abrirlos**: siempre al día, pero cada
+  lectura conectaría con otro servidor, y las imágenes del blog dependerían de que esté en marcha.
+- **Cargar las imágenes del blog desde el blog**: ahorraría los 17 MB del repositorio, por la misma
+  razón no.
+- **Meter todo el texto del blog en la página**: no haría falta pedirlo al abrir un artículo, pero
+  la página pasaría de 0,5 a más de 3 MB.
+
+## Consecuencias
+
+- Lo único que se pide fuera es el audio de los pódcast de algunos artículos (en Internet
+  Archive), y solo si se pulsa para escucharlo. Lo dicen los créditos.
+- El repositorio crece con cada artículo nuevo, por sus imágenes; la tarea solo reduce las nuevas
+  (`datos/blog-imagenes.json` guarda las hechas).
+- Si el Diario cambia el marcado de sus páginas (`div.cuerpo`, `p.breve-texto`,
+  `section.vineta`), `diario.mjs` falla o deja la noticia con enlace al Diario, y la tarea sigue
+  con el número que había.
+- Se valida con `npm run comprobar`, que abre un artículo y una noticia, pasa al siguiente con la
+  flecha, vuelve a la lista y cierra, y revisa la accesibilidad de cada vista.

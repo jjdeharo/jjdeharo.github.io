@@ -11,7 +11,8 @@ conecta con ningún otro servidor (ADR 1).
 
 `herramientas/blog.mjs` lee los artículos en la API pública de WordPress y guarda en el
 repositorio los datos y las portadas de los seis últimos. Desde el 10-12-2026 copia también
-todos, con sus etiquetas y miniaturas, para el buscador (ADR 7). La tarea de `actualizar.yml` lo
+todos, con sus etiquetas y miniaturas, para el buscador (ADR 7), y su texto, para leerlos en el
+tablón (ADR 8). La tarea de `actualizar.yml` lo
 ejecuta cuatro veces al día; si el blog no responde, se sigue con los que hay.
 
 Se muestran en un tablón de anuncios de corcho, con cada portada entera en una hoja

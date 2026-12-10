@@ -1,0 +1,537 @@
+<p>La preparación de materiales suele exigir un mismo contenido en
+formatos distintos: el documento de Word que pide el departamento, el
+PDF que se entrega al alumnado y, en ocasiones, la página web del aula
+virtual. Cuando el texto incluye fórmulas, la conversión de un formato a
+otro deja de ser inmediata y obliga a repasar y rehacer el resultado en
+cada paso.</p>
+
+<p><a href="https://edimarkdown.github.io/" target="_blank" rel="noopener">EdiMarkdown</a> es un editor
+de Markdown pensado para ese trabajo: se escribe una sola vez, o se pega
+directamente lo que ha respondido un chatbot, se ve el resultado
+mientras se escribe y se exporta a DOCX, ODT, EPUB, HTML, LaTeX o PDF
+según convenga. También recorre el camino inverso: abre documentos de
+esos mismos formatos, PDF incluido, y los convierte en texto editable.
+Funciona en el navegador, sin instalar nada, y también como aplicación
+de escritorio para Linux, Windows y macOS. En los dos casos el documento
+no sale del equipo: no hay cuentas, ni servidores, ni subida de archivos
+a ningún sitio.</p>
+
+<p>El programa se llamó EdiMarkWeb hasta la versión 3. Aquel nombre
+describía lo que era al empezar: una herramienta que solo funcionaba en
+el navegador. Desde entonces se instala también como aplicación de
+escritorio, abre y exporta una docena de formatos y resuelve las citas y
+la bibliografía, de modo que el nombre se había quedado corto. La
+versión 3 lo llama <strong>EdiMarkdown</strong>, que es lo que hace.
+Desde la versión 3.5, la web y el repositorio llevan también el nombre
+nuevo. La dirección anterior lleva a la nueva, y los documentos
+guardados en el navegador se trasladan con un clic.</p>
+
+<p><em>Actualizado el 26 de noviembre de 2026: los diagramas con Sirena,
+la cabecera y el pie al imprimir, los pies de figura y la nueva
+dirección del programa.</em></p>
+
+<figure><audio controls preload="none" src="https://archive.org/download/bilateria/edimarkdown-copiar-formulas-2026-11.mp3"></audio><figcaption>Pódcast del artículo realizado por Gemini Notebook</figcaption></figure>
+
+<h2>Markdown y los dos editores</h2>
+
+<p>Markdown es texto corriente con unas pocas marcas: almohadillas para
+los encabezados, asteriscos para la negrita, guiones para las listas. Se
+aprende en unos minutos y tiene una ventaja de fondo: el archivo es
+texto plano, de modo que se abre en cualquier ordenador, también dentro
+de veinte años, sin depender de la versión del programa con que se
+escribió.</p>
+
+<p>La pantalla se divide en dos paneles. A la izquierda, el editor
+Markdown, con el texto y sus marcas. A la derecha, el editor visual, con
+el documento ya compuesto. Los dos están sincronizados y <strong>los dos
+se pueden editar</strong>, de modo que se puede corregir sobre el texto
+acabado, como en un procesador, y ver cómo cambia el Markdown de la
+izquierda. La barra de herramientas cubre lo habitual (encabezados,
+listas y tareas, citas, enlaces, imágenes, tablas, código y diagramas) y
+trabaja en cualquiera de los dos.</p>
+
+<figure><img src="recursos/blog/imagenes/0bbc2b43dae5.webp" alt="Los dos paneles de EdiMarkdown, con el texto a la izquierda y la página compuesta a la derecha" width="1000" height="625" loading="lazy" decoding="async"><figcaption>El panel izquierdo contiene el texto con sus marcas; el derecho,
+el documento tal como va a imprimirse. La fórmula del centro se compone
+al escribirla.</figcaption></figure>
+
+<p>Bajo los paneles, una barra de estado reúne lo que se consulta a
+diario: el número de caracteres y palabras, el idioma del documento, un
+resumen de cómo va a salir (tamaño de letra, tipo e interlineado), la
+lupa y los tres botones que reparten la pantalla entre un panel, los dos
+o el otro.</p>
+
+<p>Los documentos se organizan en pestañas, cada una con su archivo, y
+se guardan solas: si se cierra el navegador por accidente, al volver
+está todo. Y si queda algo sin guardar, avisa antes de cerrar la
+pestaña. Con el botón derecho sobre una pestaña se cierran las demás de
+una vez y se recupera la última cerrada, que es lo que se echa en falta
+después de abrir una carpeta entera.</p>
+
+<h2>El Markdown de
+la IA, directamente al documento</h2>
+
+<p>Esta es la función con la que nació el programa y sigue siendo la más
+utilizada. Al copiar la respuesta de un chatbot y pegarla en un
+procesador de textos, el texto llega ya con su formato, pero las
+fórmulas llegan como el código que son,
+<code>\frac{-b \pm \sqrt{b^{2}-4ac}}{2a}</code>, y no compuestas. El
+contenido es correcto, pero no se puede entregar en ese estado.</p>
+
+<p>La causa es que <strong>las inteligencias artificiales responden en
+Markdown</strong>, con las fórmulas escritas en LaTeX. Es su formato
+nativo, aunque el chat lo presente ya compuesto. Al copiar, el chat
+traduce el formato del texto, pero las fórmulas viajan como código
+LaTeX, y el procesador de textos no sabe qué hacer con ellas.</p>
+
+<p>EdiMarkdown interpreta ese formato. Se copia la respuesta del chat,
+se pega en el panel izquierdo y en el derecho aparece el documento
+terminado: los encabezados como encabezados, las listas como listas, las
+tablas como tablas y las fórmulas compuestas. De ahí sale ya un DOCX, un
+ODT o un PDF listos para entregar.</p>
+
+<figure><img src="recursos/blog/imagenes/31fefd5cb5c8.webp" alt="Una respuesta de un chatbot pegada en el editor, con sus fórmulas ya compuestas" width="1000" height="625" loading="lazy" decoding="async"><figcaption>A la izquierda, la respuesta tal como se copia del chat. A la
+derecha, lo que se obtiene sin tocar nada más.</figcaption></figure>
+
+<p>El pegado admite algo más que texto plano. El botón
+<strong>Pegar</strong> de la barra de herramientas, o el habitual
+<code>Ctrl+V</code>, reconoce también el contenido enriquecido que se
+copia de una página web o de un documento de Word, y lo convierte a
+Markdown, así como las imágenes copiadas al portapapeles, que quedan
+incrustadas en el documento. Y para las respuestas que vienen en LaTeX
+completo, con su preámbulo y su <code>\begin{document}</code>, está
+<em>Archivo → Pegar LaTeX</em> (<code>Ctrl+Mayús+V</code>), que las
+convierte en un documento editable.</p>
+
+<p>En la práctica, la conversación con la IA deja de quedarse en el chat
+y se convierte en material de trabajo (los ejercicios resueltos, el
+examen, los apuntes de un tema) guardado en un archivo propio, en el
+ordenador, y en el formato que haga falta.</p>
+
+<h2>La vista previa compone
+la página real</h2>
+
+<p>El cambio más visible de las últimas versiones está en el panel
+derecho, que ha pasado de mostrar una aproximación del documento a
+componer la página tal como se va a imprimir. La hoja mide lo que mide
+un A4 o una Carta y el texto se reparte en páginas, con su separación
+entre una y otra. El corte cae siempre entre dos bloques, nunca a media
+línea, como en un procesador de textos.</p>
+
+<figure><img src="recursos/blog/imagenes/873ed8b5f955.webp" alt="Una página completa en el editor visual, con el índice y sus números de página" width="1000" height="625" loading="lazy" decoding="async"><figcaption>Con el índice activado, el editor visual lo muestra al principio
+de la hoja, con el número de página de cada apartado, y lleva hasta
+ellos al pulsarlo. No forma parte del texto: el índice definitivo lo
+genera cada formato al exportar.</figcaption></figure>
+
+<p>El aumento se aplica a la página completa, con sus márgenes, en lugar
+de reordenar el texto, de modo que el reparto se conserva. Un
+interruptor con forma de cadena vincula además el ancho del panel y el
+aumento en los dos sentidos: al apartar el separador la hoja crece, y al
+modificar la lupa es el separador el que se retira para dejarle sitio.
+La página se ve así siempre entera, sin barra de desplazamiento
+horizontal.</p>
+
+<p>El reparto es exacto para el PDF y para la impresión, que se generan
+a partir de esta misma hoja.</p>
+
+<p>Y no solo texto e imágenes: si el documento lleva un audio o un vídeo
+escritos en HTML, incluido un vídeo de YouTube, la hoja los muestra ya
+como reproductor, y siguen ahí al corregir sobre el panel visual.</p>
+
+<h2>Las fórmulas</h2>
+
+<p>Las fórmulas se escriben en LaTeX entre delimitadores, y se admiten
+los cuatro habituales: <code>\(...\)</code> y <code>$...$</code> para
+las que van dentro de una línea, <code>\[...\]</code> y
+<code>$$...$$</code> para las que van aparte. Los dos primeros son los
+recomendados, porque el dólar también aparece en el texto por sus
+propios motivos y ahí puede confundirse con el principio de una fórmula.
+La vista previa las compone al momento con KaTeX, mientras se escribe.
+Hay tres maneras de ponerlas: el menú de fórmulas del editor Markdown,
+que inserta los delimitadores sin tener que recordarlos; una ventana
+propia en el editor visual, que muestra el código y el resultado a la
+vez y avisa del error si lo hay; y <a href="https://edicuatex.github.io/" target="_blank" rel="noopener">EdiCuaTeX</a>, el editor visual de
+ecuaciones, para quien no domine la sintaxis.</p>
+
+<figure><img src="recursos/blog/imagenes/1b1f2566d8c5.webp" alt="El editor visual de fórmulas EdiCuaTeX con una integral" width="1000" height="684" loading="lazy" decoding="async"><figcaption>EdiCuaTeX se abre desde la propia barra de herramientas. Se elige
+el elemento de una galería ordenada por temas y la fórmula construida
+aquí se inserta en el documento sin copiar ni pegar nada.</figcaption></figure>
+
+<h2>Los diagramas</h2>
+
+<p>Los bloques de código marcados como <code>mermaid</code> se dibujan
+como diagramas en la hoja, en pantalla y al imprimir, y al exportar a
+DOCX, ODT, EPUB, HTML o LaTeX salen como imagen; el archivo
+<code>.md</code> conserva el código.</p>
+
+<figure><img src="recursos/blog/imagenes/c2cedae56f0d.webp" alt="Un documento con un diagrama de la fotosíntesis, con su código a la izquierda y el dibujo en la hoja" width="1000" height="625" loading="lazy" decoding="async"><figcaption>A la izquierda, el bloque <code>mermaid</code> con el diagrama
+escrito como texto; a la derecha, el diagrama dibujado en la
+página.</figcaption></figure>
+
+<p>Para crear uno sin conocer Mermaid, un botón de la barra, junto al de
+EdiCuaTeX, abre <a href="https://sirenaapp.github.io/" target="_blank" rel="noopener">Sirena</a>, el
+editor visual de diagramas que se presenta en <a href="#blog/sirena-diagramas-para-clase-sin-saber-dibujar-ni-programar">«Sirena:
+diagramas para clase sin saber dibujar ni programar»</a>. El doble clic
+sobre un diagrama lo abre en Sirena para cambiarlo, y al insertarlo
+vuelve a su sitio en el documento. La aplicación de escritorio lleva
+Sirena y Mermaid incluidos, de modo que los diagramas funcionan también
+sin conexión.</p>
+
+<figure><img src="recursos/blog/imagenes/114ab138c279.webp" alt="El diagrama de la fotosíntesis abierto en Sirena desde EdiMarkdown, con el botón Insertar abajo" width="1000" height="625" loading="lazy" decoding="async"><figcaption>Sirena recibe el diagrama del documento. Los cambios se hacen
+sobre el dibujo o sobre el código, y Insertar lo devuelve a su
+sitio.</figcaption></figure>
+
+<h2>Los formatos de entrada y
+de salida</h2>
+
+<p>Editores de Markdown hay muchos. Lo que distingue a EdiMarkdown son
+los formatos que admite al abrir un documento y los que produce al
+exportarlo.</p>
+
+<figure><img src="recursos/blog/imagenes/c79fda0d57e7.webp" alt="Formatos que EdiMarkdown puede abrir y formatos a los que exporta" width="1000" height="584" loading="lazy" decoding="async"><figcaption>Todo pasa por el mismo punto: se importa el documento, se edita
+en Markdown y se exporta al formato que haga falta.</figcaption></figure>
+
+<p><strong>Lo que entra.</strong> Además de los archivos Markdown, se
+pueden abrir documentos de Word (<code>.docx</code>), de LibreOffice
+(<code>.odt</code>), libros digitales (<code>.epub</code>), páginas web
+(<code>.html</code>), documentos LaTeX (<code>.tex</code>) y archivos
+PDF, que se convierten a Markdown al abrirlos. El PDF es la
+incorporación más reciente y tiene apartado propio más abajo. Las
+imágenes de los DOCX, ODT y EPUB se extraen del propio archivo, de modo
+que no se pierden, y de un EPUB vuelve además el idioma, que el libro
+guarda en su envoltorio y no en el texto. Los archivos se pueden
+arrastrar sobre la ventana, incluso carpetas enteras: cada documento
+compatible se abre en su pestaña y lo demás se ignora.</p>
+
+<p><strong>Lo que sale.</strong> Del mismo documento se obtiene un DOCX
+para quien trabaja con Word, que es también el formato con el que Google
+Docs importa y exporta, de modo que el mismo archivo sirve para los dos,
+un ODT para LibreOffice, un EPUB que se lee en cualquier lector de
+libros electrónicos, una página web autónoma (con los estilos y las
+fórmulas dentro del propio archivo, lista para subir a un servidor) o un
+<code>.tex</code> preparado para compilar. Y el PDF, que es la sexta
+salida del menú: abre el diálogo de impresión del sistema, donde se
+elige «Guardar como PDF» como destino. Lo que sale es exactamente lo que
+se ve en la hoja, con las fórmulas compuestas, los márgenes del
+documento y el texto seleccionable y buscable. Se puede añadir una
+cabecera con el nombre del documento, la fecha o los dos, y un pie con
+el número de página, solo o con el nombre. Los imprimen Chrome, Edge y
+la aplicación de Windows, que los muestran ya en los márgenes de la
+hoja; en Firefox, Safari y las aplicaciones de macOS y Linux no salen, y
+un aviso junto al ajuste lo dice.</p>
+
+<figure><img src="recursos/blog/imagenes/921bd1c9f25b.webp" alt="El menú Exportar desplegado, con los seis formatos y una explicación bajo cada nombre" width="1000" height="625" loading="lazy" decoding="async"><figcaption>Exportar es un menú propio, entre Archivo y Configuración, con
+cada formato explicado bajo su nombre. Archivo, al lado, reúne lo que
+trae contenido: abrir, importar, pegar LaTeX.</figcaption></figure>
+
+<p>En la barra de arriba, junto al icono de guardar, hay además dos
+botones que repiten de un clic el último formato usado, y lo dicen en un
+rótulo pequeño: uno exporta a un archivo y el otro copia al
+portapapeles.</p>
+
+<p><strong>Lo que no llega a ser archivo.</strong> El botón de copiar
+hace lo mismo que Exportar con otro destino, el portapapeles, y ofrece
+cuatro formatos: Markdown, HTML, LaTeX y LaTeX completo. El útil para el
+trabajo diario es el HTML, porque pega el documento <strong>con su
+formato</strong> en Word, LibreOffice, Google Docs o el correo, con los
+encabezados, las negritas, las listas y las tablas ya compuestos, sin
+pasar por ningún archivo intermedio. Dos advertencias: las fórmulas se
+pegan como texto, así que para llevarlas como ecuaciones hay que
+exportar a DOCX u ODT, y las imágenes solo viajan si están incrustadas
+en el documento.</p>
+
+<figure><img src="recursos/blog/imagenes/feff09344355.webp" alt="El menú de copiar, con los cuatro formatos y su explicación" width="1000" height="625" loading="lazy" decoding="async"><figcaption>El botón recuerda el último formato elegido y lo dice a su lado,
+de modo que volver a copiar en ese formato es un solo clic.</figcaption></figure>
+
+<h2>Importar un PDF</h2>
+
+<p>El PDF es el formato en el que circula casi todo el material que ya
+está hecho: los apuntes de otros años, las orientaciones de la
+Administración, un artículo, un libro de texto. Recuperar ese contenido
+para reutilizarlo obligaba hasta ahora a pasar por un servicio externo,
+que casi siempre convierte primero a DOCX y devuelve un documento lleno
+de cuadros de texto.</p>
+
+<p>EdiMarkdown lo convierte a Markdown <strong>en el propio
+equipo</strong>, sin enviar el archivo a ningún servidor. Se elige el
+PDF en <em>Archivo → Importar</em>, o se arrastra sobre la ventana, y
+aparece un cuadro que dice cuántas páginas tiene antes de empezar. Se
+puede eliminar los encabezados y los pies repetidos, conservar las
+imágenes y las fórmulas detectadas, y convertir solo unas páginas
+concretas escribiéndolas como <code>12-20, 35</code>.</p>
+
+<figure><img src="recursos/blog/imagenes/36fcca6c5324.webp" alt="El cuadro de importación de un PDF, con las opciones y la vista previa del resultado" width="1000" height="625" loading="lazy" decoding="async"><figcaption>La conversión se revisa antes de tocar nada: la vista previa
+muestra el principio del documento y el botón de la derecha lo lleva a
+una pestaña nueva. Este informe tiene 442 páginas y se han pedido
+siete.</figcaption></figure>
+
+<p>Los documentos escaneados, que no llevan texto sino la fotografía de
+cada página, se resuelven con <strong>reconocimiento óptico de
+caracteres</strong>. La opción solo aparece cuando el programa detecta
+páginas de ese tipo, y entonces dice cuántas son y en qué páginas están.
+Viene desactivada, porque descarga un motor de reconocimiento y la
+conversión pasa a ser bastante más lenta.</p>
+
+<figure><img src="recursos/blog/imagenes/63981db83616.webp" alt="Un informe oficial ya importado, con el texto a la izquierda y la página compuesta a la derecha" width="1000" height="625" loading="lazy" decoding="async"><figcaption>El resultado es Markdown corriente: se corrige, se le cambia el
+formato y se vuelve a exportar al formato que haga falta.</figcaption></figure>
+
+<p>Las imágenes del PDF se guardan aparte, como archivos junto al
+documento, y no dentro del texto, de modo que un informe con cien
+fotografías no llena el almacenamiento del navegador. Las tablas se
+importan como tablas, también las de los formularios, que no tienen fila
+de títulos.</p>
+
+<p>Las notas al pie llegan como notas. Un PDF guarda la llamada del
+texto y la nota del final de la página como dos trozos sin relación; la
+importación los reúne en una nota al pie, con su número y su enlace de
+vuelta, también cuando la llamada está dentro de una tabla o en un
+título. Solo se convierte lo que tiene las dos mitades: un número
+elevado sin nota debajo, como el de un metro cuadrado, sigue siendo un
+exponente.</p>
+
+<p>Conviene saber qué se puede esperar. El límite es de 50 MB por
+archivo, sin límite de páginas; a partir de un centenar el propio cuadro
+avisa de que puede tardar minutos, y una barra va diciendo por dónde va,
+página a página, para que no parezca detenido. Los PDF con contraseña
+hay que desbloquearlos antes.</p>
+
+<p>Con un documento de varios cientos de páginas, venga de un PDF o no,
+la aplicación abre el texto y deja la hoja para después: aparece un
+aviso con <strong>Mostrar la vista previa</strong> y el documento está
+listo para escribir en él desde el primer momento. Componer la página de
+un documento así deja el programa sin responder unos segundos, y al
+abrirlo nadie ha pedido esa espera; cuando se pide, un aviso lo advierte
+antes de empezar.</p>
+
+<h2>Citas y bibliografía</h2>
+
+<p>Las citas y la bibliografía amplían el uso del programa más allá de
+la preparación de materiales de clase: sirven igualmente para una
+memoria, un artículo o un trabajo de fin de grado.</p>
+
+<p>Se carga una biblioteca en <strong>BibTeX</strong>
+(<code>.bib</code>) o <strong>CSL JSON</strong> (<code>.json</code>),
+los dos formatos que exportan Zotero, Mendeley y Google Académico, y a
+partir de ahí las citas se insertan desde un cuadro que busca por autor,
+título, año o clave. Quien no tenga todavía una biblioteca puede cargar
+la de ejemplo, con siete referencias completas, o escribir las suyas a
+mano: el formulario admite artículos, libros, capítulos, informes,
+páginas web, tesis y comunicaciones, con los campos propios de cada
+tipo, y la clave de cita se genera sola con el apellido, el año y una
+palabra del título.</p>
+
+<figure><img src="recursos/blog/imagenes/9eebb86b135d.webp" alt="El cuadro para insertar una cita, con el buscador y la lista de referencias" width="1000" height="625" loading="lazy" decoding="async"><figcaption>Al pie del cuadro se lee con qué estilo se van a componer las
+citas y un enlace lleva a cambiarlo. La forma de la cita puede ser
+parentética, narrativa o de solo año, y con una sola referencia se le
+puede añadir la página.</figcaption></figure>
+
+<p>En el texto queda una marca corta, <code>[@freeman2014active]</code>,
+y de ella salen la cita compuesta y la lista de referencias del final,
+ordenada por apellidos. El estilo inicial es <strong>APA 7</strong>;
+también hay Chicago autor-fecha, MLA 9 e IEEE, y se puede cargar un
+archivo <strong>CSL</strong> propio, que es como se ajustan las normas
+de una revista o de una universidad concreta.</p>
+
+<figure><img src="recursos/blog/imagenes/b42f5d6d99c7.webp" alt="Un documento con sus citas compuestas y la lista de referencias al final" width="1000" height="625" loading="lazy" decoding="async"><figcaption>A la izquierda se escribe la clave; a la derecha aparecen la cita
+y las referencias, con la sangría francesa de la norma. Lo mismo sale al
+exportar, en los seis formatos.</figcaption></figure>
+
+<p>Al guardar, la biblioteca y el estilo se copian junto al documento,
+en su carpeta, y quedan declarados dentro del archivo. Es lo que permite
+abrir el mismo trabajo en otro ordenador y que las citas se compongan
+igual.</p>
+
+<h2>Cada documento, con su
+formato</h2>
+
+<p>Los ajustes de salida están reunidos en <em>Configuración → Opciones
+generales…</em>, que es lo que antes se llamaba opciones de exportación.
+Son cinco pestañas: los datos y el índice (idioma, autor, numeración de
+apartados, profundidad), el texto y la página, la portada del EPUB, las
+citas y, para quien use LaTeX, la clase del documento, sus opciones y un
+preámbulo propio.</p>
+
+<figure><img src="recursos/blog/imagenes/bc4298d184e9.webp" alt="El cuadro de opciones generales, en la pestaña de texto y página" width="1000" height="625" loading="lazy" decoding="async"><figcaption>Estos valores son el punto de partida para todos los documentos y
+se recuerdan de una sesión a otra. Lo que fije cada documento manda
+sobre ellos.</figcaption></figure>
+
+<p>La pestaña de texto y página reúne lo que suele obligar a retocar el
+documento una vez exportado: la alineación, el tipo y el tamaño de
+letra, el interlineado, el tamaño de papel, la orientación, los márgenes
+de los cuatro lados, la sangría de primera línea, la partición de
+palabras con guion y la cabecera y el pie que se imprimen en cada
+página. Se aplica a la hoja que se está viendo y a todos los formatos de
+salida, de modo que el DOCX y el ODT salen ya con la caja y la
+tipografía que se quieren.</p>
+
+<p>No es necesario que todos los documentos compartan esos ajustes. Cada
+uno puede llevar los suyos, junto con su idioma, su autor y su decisión
+sobre el índice, en el cuadro <strong>Opciones de este
+documento</strong>, que se abre desde la propia barra de estado. Se
+guardan dentro del archivo, en unas líneas de metadatos al principio,
+así que viajan con él: un manual quiere índice numerado y una nota de
+dos párrafos no, y cada uno lo lleva escrito.</p>
+
+<figure><img src="recursos/blog/imagenes/1cf32858f3ef.webp" alt="El cuadro de opciones de este documento, con los perfiles de formato arriba" width="1000" height="625" loading="lazy" decoding="async"><figcaption>Los ajustes que se repiten se guardan una vez con un nombre
+(«TFG», «apuntes») y se aplican después a cualquier documento. Nada
+llega al texto hasta que se pulsa Aplicar.</figcaption></figure>
+
+<p>Un detalle que suele dar problemas es <strong>el idioma</strong>.
+Cada documento puede llevar el suyo, guardado dentro del propio archivo,
+y todos los formatos de salida lo declaran. Eso es lo que evita que Word
+y LibreOffice subrayen en rojo un texto castellano por corregirlo en
+inglés, y lo que hace que LaTeX parta bien las palabras.</p>
+
+<h2>Las imágenes y la
+carpeta del documento</h2>
+
+<p>Una imagen se puede insertar de dos maneras: incrustada en el propio
+archivo, que se vuelve autónomo pero mucho más pesado, o con ruta
+relativa, que es lo recomendado y lo que hace cualquier editor de
+Markdown. En ese caso el documento y sus imágenes viajan juntos: al
+guardar <code>mi-archivo.md</code> se crea al lado una carpeta
+<code>mi-archivo</code> con las imágenes dentro y, si hay bibliografía,
+también con ella y con el estilo. Basta conservar los dos para llevarse
+el trabajo a otro ordenador.</p>
+
+<p>Una imagen sola en su párrafo puede llevar un pie de figura, que sale
+centrado bajo ella en la hoja y en todos los formatos.</p>
+
+<p>Bajo el editor Markdown, una lista reúne todas las imágenes del
+documento, las incrustadas y las enlazadas. Desde ahí se ven, se
+reemplazan (por una del disco, del portapapeles o de una dirección web)
+y se quitan del texto. Cada una lleva además <strong>Ir al
+texto</strong>, que lleva el cursor hasta donde está escrita y la deja
+seleccionada: es la manera de saber a qué párrafo pertenece una imagen
+de la lista sin buscarla a mano.</p>
+
+<p>Las dos conversiones —de enlazada a incrustada y al revés— se hacen
+sobre una imagen concreta o sobre todas a la vez, con los dos botones
+que hay sobre la lista. Cada uno aparece solo cuando ahorra trabajo: el
+de incrustar, si hay alguna imagen enlazada, y el de pasar a la carpeta,
+si hay al menos dos incrustadas, porque con una basta su propio botón.
+Es lo que permite dejar un <code>.md</code> autónomo para enviarlo por
+correo, o al contrario, aligerarlo sacando sus imágenes a la
+carpeta.</p>
+
+<figure><img src="recursos/blog/imagenes/a0ea68d50803.webp" alt="La lista de imágenes del documento, con los botones de conversión y el de ir al texto" width="1000" height="521" loading="lazy" decoding="async"><figcaption>Las dos primeras imágenes vienen incrustadas dentro del archivo y
+la tercera está enlazada desde la carpeta, de modo que los dos botones
+generales están a la vista. En un panel estrecho cada botón se queda en
+su icono, con su descripción al pasar el ratón.</figcaption></figure>
+
+<p>En la aplicación de escritorio las imágenes con ruta relativa se
+encuentran solas. En el navegador no, porque ninguna página puede leer
+una carpeta sin permiso: aparece un aviso con un botón para señalarla y,
+hecho una vez, se ven todas.</p>
+
+<h2>Lo que queda guardado</h2>
+
+<p>Cerrar el programa no pierde el trabajo: los documentos abiertos se
+guardan solos y vuelven al arrancar. Eso tiene un coste en espacio que
+hasta ahora no se veía, y que se nota sobre todo al importar PDF, porque
+un informe largo llega con decenas de imágenes.</p>
+
+<p>En <strong>Configuración → Almacenamiento…</strong> se ve cuánto
+ocupa cada cosa: los documentos abiertos, su texto y sus imágenes.
+Aparte se cuentan las imágenes que ya no pertenecen a ningún documento,
+que son las que dejan las pestañas cerradas hace tiempo y las sesiones
+anteriores. Se borran solas al abrir el programa, y desde ahí se pueden
+borrar en el momento. Todo esto vive en el navegador o en la aplicación,
+no en un servidor.</p>
+
+<figure><img src="recursos/blog/imagenes/75a5c8c9c989.webp" alt="El cuadro de almacenamiento, con lo que ocupan los documentos y sus imágenes" width="1000" height="625" loading="lazy" decoding="async"><figcaption>Las cifras de la imagen son las de un informe recién importado,
+más lo que había quedado de una sesión anterior. El segundo botón
+descarta la sesión guardada, y ninguno de los dos toca los archivos del
+disco.</figcaption></figure>
+
+<hr>
+
+<h2>En el navegador o instalado</h2>
+
+<p>La versión web no necesita instalación y basta para la mayoría de los
+casos. La aplicación de escritorio, para Linux, Windows y macOS, es la
+misma (los mismos menús, los mismos atajos, los mismos formatos) y añade
+lo que solo puede hacer un programa instalado: abrir los archivos
+<code>.md</code> con doble clic, guardar sobre el documento original sin
+pasar por la carpeta de descargas, usar el corrector ortográfico del
+sistema y funcionar <strong>sin conexión</strong>, porque lleva dentro
+las herramientas de conversión. También avisa cuando hay una versión
+nueva y la instala, y vuelve a leer del disco el documento abierto
+cuando se ha modificado fuera del programa.</p>
+
+<p>En macOS conviene saber que la aplicación no está firmada con una
+cuenta de desarrollador de Apple, que es de pago, así que al abrirla por
+primera vez el sistema avisa de que «está dañada y debería moverse a la
+papelera». No lo está: es lo que macOS dice de cualquier aplicación sin
+firmar descargada de internet. Se resuelve una sola vez arrastrando
+EdiMarkdown a la carpeta <em>Aplicaciones</em> y ejecutando en el
+Terminal
+<code>xattr -dr com.apple.quarantine /Applications/EdiMarkdown.app</code>,
+que retira la marca de «descargado de internet» de esa aplicación y no
+cambia ningún ajuste del sistema.</p>
+
+<p>En el navegador, con todo, guardar ha dejado de ser una descarga:
+Chrome y Edge abren el diálogo del sistema para elegir el nombre y la
+carpeta, y recuerdan el archivo, así que la siguiente vez
+<code>Ctrl+S</code> escribe encima como en la aplicación de escritorio.
+Firefox todavía no admite esa forma de guardar y sigue descargando el
+archivo.</p>
+
+<p>EdiMarkdown es software libre, con licencia AGPL v3, y su código está
+en <a href="https://github.com/edimarkdown/edimarkdown.github.io" target="_blank" rel="noopener">GitHub</a>,
+junto con los <a href="https://github.com/edimarkdown/edimarkdown.github.io/releases/latest" target="_blank" rel="noopener">instaladores
+de la aplicación de escritorio</a> y el <a href="https://github.com/edimarkdown/edimarkdown.github.io/blob/main/manual.md" target="_blank" rel="noopener">manual
+de uso</a>, disponible también dentro del programa con
+<code>F1</code>.</p>
+
+<h2>Límites conocidos</h2>
+
+<p>Conviene tener presentes algunas limitaciones antes de emplearlo en
+un trabajo extenso. El índice de un DOCX o un ODT es un campo que
+calcula el procesador de textos, así que el documento se abre con la
+lista de apartados pero sin números de página hasta que se actualiza (en
+Word, botón derecho sobre el índice y <em>Actualizar campos</em>). En el
+EPUB los márgenes son una sugerencia, porque manda el lector de libros.
+La partición de palabras necesita los diccionarios de guiones del
+sistema. Y el reparto en páginas que se ve en pantalla es exacto para el
+PDF y la impresión, pero solo orientativo para Word y para LaTeX, que
+componen las líneas a su manera.</p>
+
+<p>La importación de PDF tiene las suyas, propias de un formato pensado
+para imprimirse y no para editarse: la detección de tablas, columnas y
+fórmulas no es infalible y puede dividir celdas o alterar el orden del
+texto, las fórmulas reconocidas se guardan como imágenes y no como
+ecuaciones editables, una nota al pie solo se enlaza cuando su llamada y
+su texto están en la misma página, y el reconocimiento de un documento
+escaneado sufre con las fotografías, las marcas de agua y la resolución
+baja. Conviene revisar el resultado, que para eso el cuadro lo muestra
+antes de importarlo. En la aplicación de escritorio para Linux, además,
+los documentos de más de doscientas páginas se convierten con lentitud;
+la versión web no tiene ese problema en ningún sistema.</p>
+
+<h2>Para qué sirve en la
+práctica</h2>
+
+<p>El destinatario natural es el profesorado que prepara materiales con
+fórmulas y los tiene que entregar en formatos distintos: los apuntes en
+PDF, el examen en Word para el departamento (o en Google Docs, que abre
+ese mismo archivo), la misma unidad convertida en página web para el
+aula virtual y, si se quiere, en libro digital para leerlo en una
+tableta. Todo eso sale de un único archivo de texto que se puede
+corregir el curso que viene sin volver a maquetar nada. Con la
+bibliografía se añade un trabajo que hasta ahora se hacía en otra parte:
+la memoria, el artículo o el trabajo de fin de grado, con sus citas y su
+lista de referencias en la norma que se exija.</p>
+
+<p>Sirve también para lo contrario: recuperar el material que ya existe.
+Un documento de Word de hace años, o un PDF del que no se conserva el
+original, se abre aquí, se convierte en texto limpio y vuelve a salir
+por el formato que se necesite. Y, sobre todo, para conservar lo que ha
+respondido la inteligencia artificial, en un archivo propio y en un
+formato que se pueda entregar.</p>
+
+<figure>
+<a class="video" href="https://www.youtube.com/watch?v=xDoVQHgYU4c" target="_blank" rel="noopener"><img src="recursos/blog/imagenes/6f8e931d6023.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span>Ver el vídeo «EdiMarkdown: escribir en Markdown y convertir a cualquier formato» en YouTube</span></a>
+<figcaption>Vídeo del artículo realizado por Gemini Notebook</figcaption></figure>
+
+<p><strong>Nota</strong>: Este artículo tiene nivel 5 en el <a href="https://jjdeharo.github.io/miae/?nivel=5" target="_blank" rel="noopener">Marco para la
+integración de la IA generativa</a>.</p>

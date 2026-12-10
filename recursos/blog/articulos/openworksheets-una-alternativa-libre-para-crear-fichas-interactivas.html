@@ -1,0 +1,83 @@
+<p><strong><a href="https://openworksheets.github.io/" target="_blank" rel="noopener">OpenWorksheets</a></strong> (OWS) es una aplicación web libre para crear fichas interactivas y autocorregibles a partir de un PDF, una imagen o una hoja en blanco.</p>
+
+<figure><img src="recursos/blog/imagenes/28285f6312e4.webp" alt="" width="1000" height="606" loading="lazy" decoding="async"><figcaption>Pantalla inicial de OpenWorksheets</figcaption></figure>
+
+<p>El profesorado prepara su ficha, coloca encima los campos de respuesta y define las soluciones. Después, el alumnado la resuelve desde el navegador y el docente puede revisar las entregas, ver la puntuación y exportar los resultados.</p>
+
+<p>OWS tiene como bandera la libertad, privacidad, portabilidad y reutilización sin depender de una plataforma cerrada. No necesita cuentas de usuario ni servidores externos, ya que todo funciona en el navegador del profesorado y en el del alumnado. La comunicación entre ambos se realiza mediante archivos de entrega cifrados, que tienen extensión .owsub (OpenWorksheets submissions) o a través de una URL (también cifrada) que se envía directamente al docente.</p>
+
+<figure><img src="recursos/blog/imagenes/034dd7c61a25.webp" alt="" width="1000" height="559" loading="lazy" decoding="async"><figcaption>Pantalla inicial del editor con las diferentes formas de crear una ficha.</figcaption></figure>
+
+<p>Las formas que tenemos para crear una ficha (proyecto) son:</p>
+
+<ul>
+<li>Añadir PDF o imagen, esta es la forma habitual. Podemos abrir un PDF o una imagen para dibujar encima los campos autocorregibles de forma que podemos aprovechar documentos ya existentes.</li>
+
+<li>Abrir una ficha ya creada con extensión .owpkg (OpenWorksheets package). Podremos continuar trabajando en un proyecto guardado anteriormente.</li>
+
+<li>Comenzar con una hoja en blanco sobre la cual podremos crear nuestra ficha.</li>
+
+<li>Crear con IA (prompt) permite producir una ficha a partir de una página en blanco con los parámetros que definamos (nivel, tema, tipos de campos deseados, etc.). Se utilizan los tipos de campo que pueden generarse automáticamente; quedan fuera los que dependen directamente de recortes o zonas del PDF. OWS generará un prompt que podremos pegar en nuestra IA de cabecera. No hay que instalar nada.</li>
+
+<li>Crear o convertir fichas con IA (MCP). Es el camino más potente y el único que puede partir de un documento propio: instalando el servidor MCP de OpenWorksheets, la IA abre nuestro PDF o nuestra imagen, coloca los campos encima, cada uno en su sitio, y nos enseña el resultado antes de guardarlo. También puede inventar la ficha entera desde cero sobre hojas en blanco. El archivo no se sube a ningún servicio, lo abre nuestro propio ordenador, aunque la IA sí ve el contenido de las páginas para poder trabajar. Requiere instalar un programa una sola vez, y se explica en <a href="#blog/convertir-una-imagen-o-pdf-en-una-ficha-interactiva-hablando-con-la-ia">un artículo aparte</a>.</li>
+</ul>
+
+<figure><img src="recursos/blog/imagenes/317349fcd944.webp" alt="" width="1000" height="462" loading="lazy" decoding="async"><figcaption>Un proyecto abierto (ficha). En la parte izquierda accedemos a los botones para crear campos, las miniaturas y a la derecha la lista de todos los campos y sus propiedades cuando se selecciona uno.</figcaption></figure>
+
+<p>Además, las fichas pueden <strong>guardarse</strong> como archivo propio (.owpkg), exportarse como página web autónoma y <strong>compartirse</strong> mediante enlace (previa subida a la nube obteniendo un enlace público), como web incrustada en otra o integrarse en Moodle y otros LMS mediante SCORM 1.2.</p>
+
+<p>La aplicación admite muchos tipos de respuesta: texto corto, respuesta numérica, fórmulas matemáticas o químicas, verdadero/falso, opción única o múltiple, desplegables, huecos, tablas editables, emparejamientos, ordenar elementos, arrastrar a zonas, unir con flechas, respuesta larga y grabación de voz. También permite insertar imágenes, audio, vídeo, contenido HTML, paquetes de eXeLearning, IMS CP y SCORM.</p>
+
+<p>Como profesor de matemáticas y ciencias, soy especialmente sensible a la posibilidad de crear fórmulas. Cualquier texto de la ficha puede incluir fórmulas LaTeX. Además, el editor de fórmulas de elaboración propia, <a href="https://edicuatex.github.io/" target="_blank" rel="noopener">EdiCuaTeX</a>, se integra de forma natural para permitir la edición visual sin conocimientos de LaTeX, tanto en la parte del profesorado como en la del alumnado. No obstante, soy consciente de que una gran parte del profesorado no usará nunca fórmulas en sus fichas, por ese motivo se pueden desactivar en la configuración de la ficha.</p>
+
+<p>OpenWorksheets también incorpora opciones de seguridad y privacidad: cifrado de la ficha, cifrado de entregas, verificación de integridad, restricciones de acceso, tiempo límite y supervisión ligera durante la realización. Un semáforo de seguridad indica su nivel en la barra superior.</p>
+
+<h2>Flujo de trabajo</h2>
+
+<p>El flujo de trabajo más habitual es compartir la ficha mediante un enlace o código QR:</p>
+
+<ol>
+<li>El profesor crea la actividad en el editor a partir de un PDF, una imagen, IA o una hoja en blanco.</li>
+
+<li>Añade los campos de respuesta y configura las soluciones, la puntuación y las opciones de corrección.</li>
+
+<li>Exporta la ficha como paquete <code>.owpkg</code>.</li>
+
+<li>Sube ese paquete a Google Drive o a otro alojamiento público.</li>
+
+<li>En Google Drive, activa la opción <strong>Cualquier persona con el enlace</strong> y copia la URL pública del archivo.</li>
+
+<li>Pega esa URL en OpenWorksheets para generar el enlace final del alumnado.</li>
+
+<li>Comparte ese enlace con los estudiantes.</li>
+
+<li>El alumnado abre la ficha en el navegador, la completa y entrega sus respuestas mediante archivo o enlace de entrega.</li>
+
+<li>El docente abre las entregas en OpenWorksheets, comprueba su integridad, revisa las respuestas, ajusta las correcciones manuales si las hay y exporta los resultados a CSV.</li>
+</ol>
+
+<p>Además de este flujo principal, OpenWorksheets permite otras formas de uso:</p>
+
+<ul>
+<li>Exportar la ficha como página web autónoma, para publicarla a través de una página web.</li>
+
+<li>Integrarla en Moodle u otro LMS mediante SCORM 1.2.</li>
+
+<li>Exportarla como IMS Content Package.</li>
+
+<li>Embeberla en otra página mediante un <code>iframe</code>.</li>
+</ul>
+
+<figure><img src="recursos/blog/imagenes/2e986af4896a.webp" alt="" width="546" height="714" loading="lazy" decoding="async"><figcaption>Cuadro de diálogo para compartir una ficha. Antes se tiene que subir la ficha a un servicio público de almacenamiento como Google Drive.</figcaption></figure>
+
+<figure><img src="recursos/blog/imagenes/686b14f53b8b.webp" alt="" width="1000" height="753" loading="lazy" decoding="async"><figcaption>Una ficha tal como la ve el alumnado. En la esquina inferior derecha tiene la opción de finalizarla.</figcaption></figure>
+
+<p>OpenWorksheets permite crear, compartir y corregir fichas interactivas con un enfoque abierto, portable y respetuoso con la privacidad. La intención es que el profesorado pueda conservar el control sobre sus materiales y utilizarlos en distintos contextos, sin depender de una plataforma cerrada.</p>
+
+<p>Puedes ver una descripción de las posibilidades más completa en la página de las <a href="https://openworksheets.github.io/caracteristicas.html" target="_blank" rel="noopener">características</a> del programa.</p>
+
+<figure>
+<figure><img src="recursos/blog/imagenes/9cbcf1091449.webp" alt="" width="1000" height="750" loading="lazy" decoding="async"></figure>
+</figure>
+
+<p><strong>Nota</strong>: Este artículo tiene nivel 4 en el <a href="#blog/marco-para-la-integracion-de-la-ia-generativa-en-las-tareas-educativas-v-2-revisada">marco MIAE</a>.</p>

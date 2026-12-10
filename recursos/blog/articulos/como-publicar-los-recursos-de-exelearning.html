@@ -1,0 +1,315 @@
+<p>Un recurso de eXeLearning es un pequeño sitio web. Para que el
+alumnado lo abra con un enlace, como un documento de Drive, hay que
+dejarlo en algún lugar de internet. Las versiones de escritorio y <a href="https://online.exelearning.net/" target="_blank" rel="noopener">en línea</a> no lo hacen solas:
+guardan el proyecto en el propio equipo y no tienen almacenamiento en la
+nube.</p>
+
+<p>Durante años eso exigía un servidor o subir archivos por FTP. Hoy hay
+caminos mucho más sencillos, la mayoría creados por el propio equipo de
+eXeLearning. Este artículo los reúne, explica en pocos pasos cómo se usa
+cada uno y remite a la documentación oficial para el detalle.</p>
+
+<figure><audio controls preload="none" src="https://archive.org/download/bilateria/como-publicar-con-un-enlace-recursos-exelearning.mp3"></audio><figcaption>Pódcast del artículo realizado por Gemini Notebook</figcaption></figure>
+
+<h2>Guía rápida</h2>
+
+<figure><table>
+
+<thead>
+<tr>
+<th>Situación</th>
+<th>Opción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Editamos los recursos desde Google Drive</td>
+<td>1. Enlace público desde Drive</td>
+</tr>
+<tr>
+<td>Lo tenemos en Google Drive, Dropbox, Nextcloud u otra nube</td>
+<td>2. eXeViewer o 3. Visor Web-ZIP</td>
+</tr>
+<tr>
+<td>Queremos que se abra y se cierre en unas fechas</td>
+<td>3. Visor Web-ZIP</td>
+</tr>
+<tr>
+<td>El centro tiene Nextcloud, o trabajamos con OneDrive</td>
+<td>4. Nextcloud y OneDrive</td>
+</tr>
+<tr>
+<td>El centro tiene eXeLearning Cloud</td>
+<td>5. Enlace público de Cloud</td>
+</tr>
+<tr>
+<td>El centro tiene Moodle y queremos notas</td>
+<td>6. Moodle</td>
+</tr>
+<tr>
+<td>Tenemos una web con WordPress u Omeka S</td>
+<td>7. WordPress y Omeka S</td>
+</tr>
+<tr>
+<td>Buscamos una web propia, gratuita y duradera</td>
+<td>8. GitHub Pages</td>
+</tr>
+<tr>
+<td>El centro tiene un espacio web propio</td>
+<td>9. Cualquier alojamiento
+web</td>
+</tr>
+<tr>
+<td>Queremos compartirlo con otros docentes</td>
+<td>10. Procomún</td>
+</tr>
+</tbody>
+</table></figure>
+
+<h2>Qué archivo se publica</h2>
+
+<p>eXeLearning guarda el proyecto en un archivo <strong>.elpx</strong>,
+que sirve para editarlo y que, con los visores de este artículo, también
+se puede mostrar tal cual. Desde el menú de descarga se obtienen además
+otros formatos: <strong>Sitio web</strong> (un .zip con todas las
+páginas), <strong>SCORM 1.2</strong> para las plataformas de
+aprendizaje, IMS y ePub3. El <a href="https://exelearning.github.io/exelearning-manual-es/" target="_blank" rel="noopener">manual de
+eXeLearning</a> explica cada uno en su capítulo de exportación.</p>
+
+<h2>1. Google Drive</h2>
+
+<p><a href="https://exelearning.github.io/gdrive-exelearning/" target="_blank" rel="noopener">eXeLearning
+para Google Drive</a> añade eXeLearning a Drive. Sirve para abrir,
+editar y crear recursos sin instalar nada, y da un enlace público para
+el alumnado.</p>
+
+<ol>
+<li>Entramos en la aplicación y autorizamos con la cuenta de Google.
+Desde ese momento eXeLearning aparece en el menú «Abrir con» de
+Drive.</li>
+<li>Abrimos el .elpx desde Drive con eXeLearning, o creamos uno nuevo
+desde el menú de Drive.</li>
+<li>En la vista del recurso, la opción de compartir enlace público lo
+pone como «Cualquier persona con el enlace» y nos da la dirección para
+copiarla.</li>
+</ol>
+
+<p>El alumnado abre ese enlace en el navegador, sin cuenta de
+Google.</p>
+
+<p><strong>Límites.</strong> Quien tenga el enlace puede descargar
+también el .elpx. En las cuentas de un centro, la administración puede
+tener bloqueadas las aplicaciones de terceros o el uso compartido con
+cualquiera; en ese caso tiene que permitirlo. La aplicación solo accede
+a los archivos que se abren o se crean con ella.</p>
+
+<p>Más detalle: <a href="https://descargas.intef.es/cedec/exe_learning/Manuales/soluciones-de-integracion-de-exelearning_web/html/google-drive.html" target="_blank" rel="noopener">Manual
+de plugins de eXeLearning, Google Drive</a>.</p>
+
+<h2>2. eXeViewer</h2>
+
+<p><a href="https://exeviewer.intef.es/" target="_blank" rel="noopener">eXeViewer</a>, del equipo de
+eXeLearning, muestra en el navegador un .elpx o el .zip del sitio web
+que esté en cualquier nube.</p>
+
+<ol>
+<li>Subimos el archivo a la nube (Drive, Dropbox, Nextcloud, ownCloud o
+un servidor) y lo compartimos con enlace público.</li>
+<li>Pegamos ese enlace en eXeViewer y cargamos el recurso.</li>
+<li>Copiamos el enlace que genera eXeViewer y se lo damos al
+alumnado.</li>
+</ol>
+
+<p>También abre archivos del propio ordenador, útil para proyectar en
+clase, y se puede instalar para usarlo sin conexión.</p>
+
+<p><strong>Límites.</strong> No registra el progreso ni las notas. El
+enlace funciona mientras el archivo siga en su sitio, y algunas nubes
+limitan el tamaño de las descargas.</p>
+
+<p>Más detalle: <a href="https://exelearning.github.io/exelearning-manual-es/" target="_blank" rel="noopener">manual de
+eXeLearning, Publicación y difusión</a>.</p>
+
+<h2>3. Visor Web-ZIP</h2>
+
+<p><a href="https://visor-webzip.github.io/" target="_blank" rel="noopener">Visor Web-ZIP</a>, una
+aplicación que he desarrollado, muestra en el navegador, como eXeViewer,
+un .elpx o el .zip del sitio web que esté en Google Drive, Dropbox,
+Nextcloud, GitHub o un servidor.</p>
+
+<ol>
+<li>Subimos el archivo a la nube y lo compartimos con enlace
+público.</li>
+<li>Pegamos ese enlace en Visor Web-ZIP y creamos el enlace.</li>
+<li>Se lo damos al alumnado.</li>
+</ol>
+
+<p>Añade además el control de cuándo y cómo se ve el recurso:</p>
+
+<ul>
+<li><strong>Fechas de apertura y cierre.</strong> El recurso queda
+pendiente de apertura hasta el día fijado y deja de verse al llegar la
+fecha de fin; si se quiere, incluso a quien lo tenga abierto en ese
+momento.</li>
+<li><strong>Qué se permite</strong>: descargar el archivo o insertarlo
+en otra web.</li>
+<li><strong>Actualizar sin cambiar el enlace.</strong> Si sustituimos el
+archivo en la nube y conserva su enlace, el alumnado sigue usando la
+misma dirección y el visor avisa de que hay una versión nueva.</li>
+<li><strong>Código para insertarlo</strong> en un blog o en el aula
+virtual, y un <strong>QR</strong> para proyectar o imprimir.</li>
+<li>Además de .elpx y .zip, abre <strong>H5P</strong>, <strong>SCORM
+1.2</strong> en .zip, <strong>PDF</strong> y páginas hechas con IA.</li>
+</ul>
+
+<p>Para usar fechas, antes de subir el archivo a la nube se carga en el
+visor, se fijan las restricciones y se descarga el archivo resultante,
+que es el que se comparte.</p>
+
+<p><strong>Límites.</strong> Google Drive corta la descarga directa de
+los archivos de más de unos 25 MB; para los grandes conviene Dropbox o
+Nextcloud.</p>
+
+<p>Más detalle: <a href="#blog/visor-web-zip-publica-y-comparte-tus-recursos-educativos-desde-tu-almacenamiento-favorito-en-la-nube">Visor
+Web-ZIP: publica y comparte tus recursos educativos desde tu
+almacenamiento favorito en la nube</a>.</p>
+
+<h2>4. Nextcloud y OneDrive</h2>
+
+<p><strong>Nextcloud.</strong> Con la <a href="https://apps.nextcloud.com/apps/exelearning" target="_blank" rel="noopener">aplicación de
+eXeLearning</a> instalada por la administración, un .elpx se abre en
+Archivos con solo pulsarlo, se edita desde allí y se comparte con el
+enlace público habitual de Nextcloud.</p>
+
+<p><strong>OneDrive.</strong> <a href="https://exelearning.github.io/onedrive-exelearning/" target="_blank" rel="noopener">eXeLearning
+para OneDrive</a> abre, edita y guarda los .elpx de OneDrive, pero no da
+un enlace para el alumnado. Para eso, el enlace del archivo se pasa por
+eXeViewer.</p>
+
+<p>Más detalle: Manual de plugins, <a href="https://descargas.intef.es/cedec/exe_learning/Manuales/soluciones-de-integracion-de-exelearning_web/html/nextcloud.html" target="_blank" rel="noopener">Nextcloud</a>
+y <a href="https://descargas.intef.es/cedec/exe_learning/Manuales/soluciones-de-integracion-de-exelearning_web/html/onedrive.html" target="_blank" rel="noopener">OneDrive</a>.</p>
+
+<h2>5. eXeLearning Cloud</h2>
+
+<p>La versión Cloud es una instalación en servidor pensada para centros
+e instituciones: guarda los proyectos y permite el trabajo en equipo.
+Desde la versión 4.0.6 puede dar un <strong>enlace público de solo
+lectura</strong> para cada proyecto.</p>
+
+<ol>
+<li>La administración de la instalación activa la función, que viene
+desactivada.</li>
+<li>En el proyecto, abrimos la ventana de compartir y activamos el
+enlace público.</li>
+<li>Copiamos el enlace. Quien lo tenga ve el recurso, pero no puede
+editarlo.</li>
+</ol>
+
+<p>Si un enlace deja de convenir, se regenera y el anterior deja de
+funcionar. Hace falta que el centro o la administración tengan su propia
+instalación: la <a href="https://cloud-demo.exelearning.net/" target="_blank" rel="noopener">demo
+pública de Cloud</a> no guarda los proyectos y no sirve para publicar.
+El cambio está documentado en el <a href="https://github.com/exelearning/exelearning/pull/1425" target="_blank" rel="noopener">repositorio
+de eXeLearning</a>.</p>
+
+<h2>6. Moodle</h2>
+
+<p>Hay tres módulos, que instala la administración de Moodle:</p>
+
+<ul>
+<li><strong>Recurso eXeLearning</strong>, para actividades evaluables,
+con una nota por actividad o una global en el libro de
+calificaciones.</li>
+<li><strong>eXeLearning (SCORM)</strong>, que publica el recurso como
+paquete SCORM con una nota global.</li>
+<li><strong>eXeLearning (sitio web)</strong>, para materiales de
+consulta con su propio menú.</li>
+</ul>
+
+<p>En los tres se añade la actividad, se sube el .elpx o se crea desde
+cero con el editor integrado, y se edita después sin salir de
+Moodle.</p>
+
+<p>Sin módulos, sigue valiendo lo de siempre: descargar el recurso como
+SCORM 1.2 y subirlo como paquete SCORM, en Moodle o en cualquier
+plataforma que lo admita.</p>
+
+<p>Más detalle: <a href="https://descargas.intef.es/cedec/exe_learning/Manuales/soluciones-de-integracion-de-exelearning_web/html/moodle.html" target="_blank" rel="noopener">Manual
+de plugins, Moodle</a>, con demostraciones que funcionan en el
+navegador.</p>
+
+<h2>7. WordPress y Omeka S</h2>
+
+<p><strong>WordPress.</strong> Con el <a href="https://github.com/exelearning/wp-exelearning/releases" target="_blank" rel="noopener">plugin de
+eXeLearning</a>, el .elpx se sube a la biblioteca de medios y se inserta
+en una entrada o página con el bloque eXeLearning. Si se edita el
+recurso, todas las entradas que lo usan muestran la versión nueva.</p>
+
+<p><strong>Omeka S.</strong> El .elpx se añade como medio de una ficha y
+aparece en la página pública de esa ficha, con pantalla completa y
+descarga.</p>
+
+<p>También hay <a href="https://github.com/exelearning/liferay-exelearning" target="_blank" rel="noopener">integración
+con Liferay</a>.</p>
+
+<p>Más detalle: Manual de plugins, <a href="https://descargas.intef.es/cedec/exe_learning/Manuales/soluciones-de-integracion-de-exelearning_web/html/wordpress.html" target="_blank" rel="noopener">WordPress</a>
+y <a href="https://descargas.intef.es/cedec/exe_learning/Manuales/soluciones-de-integracion-de-exelearning_web/html/omeka-s.html" target="_blank" rel="noopener">Omeka
+S</a>.</p>
+
+<h2>8. GitHub Pages</h2>
+
+<p>GitHub Pages publica gratis una web a partir de un repositorio, con
+dirección propia e historial de cada cambio. Lo más sencillo es <a href="https://github.exelearning.dev/" target="_blank" rel="noopener">github.exelearning.dev</a>, que
+todavía está en pruebas:</p>
+
+<ol>
+<li>Abrimos el repositorio en esa página e iniciamos sesión con
+GitHub.</li>
+<li>Editamos en el editor de eXeLearning y guardamos: cada guardado
+queda en el repositorio.</li>
+<li>La primera vez, la opción de publicar en GitHub Pages deja preparada
+la publicación. Desde entonces, cada guardado actualiza la web.</li>
+</ol>
+
+<p>Así se publica el propio <a href="https://exelearning.github.io/exelearning-manual-es/" target="_blank" rel="noopener">manual de
+eXeLearning</a>. Sin esa herramienta también se puede hacer a mano:
+descargar el sitio web, subir los archivos descomprimidos al repositorio
+y activar Pages.</p>
+
+<p><strong>Límites.</strong> Hace falta una cuenta de GitHub, y con la
+cuenta gratuita el repositorio tiene que ser público.</p>
+
+<h2>9. Cualquier alojamiento web</h2>
+
+<p>Si el centro o la administración tienen un espacio web, se descarga
+el recurso como sitio web, se descomprime y se sube la carpeta tal cual.
+El enlace es el de su <code>index.html</code>.</p>
+
+<h2>10. Procomún</h2>
+
+<p><a href="https://procomun.intef.es/" target="_blank" rel="noopener">Procomún</a> es la red de
+recursos educativos abiertos del Ministerio de Educación. Allí el
+recurso queda a la vista de todo el profesorado.</p>
+
+<ol>
+<li>Descargamos el recurso como SCORM.</li>
+<li>Iniciamos sesión en Procomún y creamos un recurso de aprendizaje
+nuevo con ese archivo.</li>
+<li>Rellenamos la ficha y publicamos.</li>
+</ol>
+
+<p>Los recursos de eXeLearning 3 y posteriores se pueden publicar, pero
+aún no editar desde Procomún.</p>
+
+<h2>Cuál elegir</h2>
+
+<p>Para dar un enlace al alumnado hoy mismo basta Google Drive (1) o
+eXeViewer (2). Si el recurso tiene que abrirse y cerrarse en unas
+fechas, Visor Web-ZIP (3). Si importan las notas, Moodle (6). Para que
+el material dure y lo encuentren otros docentes, GitHub Pages (8) o
+Procomún (10).</p>
+
+<p>Juan José de Haro</p>
+
+<p><strong>Nota</strong>: Este artículo tiene nivel 5 en el <a href="https://jjdeharo.github.io/miae/?nivel=5" target="_blank" rel="noopener">Marco para la
+integración de la IA generativa</a>.</p>

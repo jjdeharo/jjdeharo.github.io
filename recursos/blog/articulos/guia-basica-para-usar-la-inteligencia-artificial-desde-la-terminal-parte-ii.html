@@ -1,0 +1,307 @@
+<p><strong>Actualización de septiembre de 2026:</strong> desde que se escribió este artículo, las consolas de IA han cambiado sobre todo en el acceso y en el precio: casi todas han pasado a requerir suscripción. Lo que aquí se explica sobre su funcionamiento sigue siendo válido, pero el panorama actual, con los precios, la instalación al día y los primeros pasos, está en <a href="#blog/consolas-de-ia-en-2026-que-son-como-se-instalan-y-que-cuestan-ahora">Consolas de IA: qué son y cómo se instalan</a>.</p>
+
+<p>Las consolas o terminales CLI de la IA son programas de línea de comandos que permiten conversar y trabajar con modelos de inteligencia artificial directamente en el ordenador. En la <a href="#blog/consolas-de-ia-usar-gemini-chatgpt-y-claude-desde-el-ordenador">primera parte de esta guía</a> expliqué con más detalle lo <strong>que son, cómo se instalan y su uso básico</strong>, por lo que allí podrás encontrar esta información elemental.</p>
+
+<figure><img src="recursos/blog/imagenes/8a2aadacb967.webp" alt="" width="883" height="632" loading="lazy" decoding="async"><figcaption>Consola de Qwen, también nos referiremos a las consolas como terminales o CLI.</figcaption></figure>
+
+<p>Tabla de contenidos</p>
+
+<h2>¿Por qué usar la versión CLI?</h2>
+
+<p>Las versiones CLI, <em>Command Line Interface</em>, que significa <strong>Interfaz de Línea de Comandos</strong>, nos permiten trabajar directamente en nuestro ordenador sin depender de una página web, lo que amplía las posibilidades de uso.</p>
+
+<p>Por ejemplo, podemos hacer <strong>operaciones masivas</strong> como renombrar muchos archivos de una sola vez, cambiar la resolución de una carpeta con fotos o pedirle que extraiga el texto de un vídeo.</p>
+
+<p>Según lo que hagamos, <strong>el chat web está limitado a utilizar un único archivo</strong>. Si hacemos recursos educativos multimedia como páginas web o programas en HTML, la versión CLI de la IA trabaja directamente con los archivos que tenemos en una carpeta (imágenes, audios, páginas web, etc) sin necesidad de subirlos al chat web, que además no puede mostrar la previsualización si hay más de un archivo. Por este motivo, las versiones CLI <strong>no tienen problema en trabajar con docenas de archivos</strong>, los irán leyendo según convenga.</p>
+
+<p><strong>Incremento de la potencia de la IA</strong> debido al uso de programas que hacen sobre la marcha para responder algunas de nuestras peticiones. ChatGPT y Claude pueden hacer programas (o archivos de instrucciones) para respondernos en el chat web, sin embargo, ni Gemini ni Qwen tienen esa capacidad, por lo que siempre que les pidamos algo que requiera el uso de un programa (como un cálculo preciso o complicado) nos darán resultados erróneos asegurando que es correcto. Sin embargo, todas las versiones CLI usan mecanismos adicionales (<em>scripts</em> auxiliares) cuando lo necesitan, especialmente para operaciones con archivos, cálculos o automatizaciones, por lo que en el caso de Gemini y Qwen la mejora es más que notable.</p>
+
+<h2>¿Es gratuito?</h2>
+
+<p><strong>Gemini</strong> y <strong>Qwen</strong> sí, Codex (de ChatGPT) y Claude requieren una versión de pago. Los límites de uso pueden verse en el artículo indicado antes.</p>
+
+<h2>La memoria de la IA: archivos de instrucciones</h2>
+
+<p>Estos archivos nos permiten dotar de <strong>memoria</strong> a la IA cuando se inician con los datos que nos interesen, por lo que nos permiten darles conocimiento extra. Es similar a la personalización de las respuestas que encontramos en los chatbots de la web. </p>
+
+<p>Todas las consolas usan la misma estructura para guardar <strong>datos de interés que pueden ser añadidos por la propia IA o por el usuario</strong>. Son archivos de texto en formato Markdown.</p>
+
+<p>Cuando se inicia una versión CLI de una IA, esta busca siempre dos archivos de configuración: el primero, con instrucciones generales, se encuentra en la carpeta propia de la IA; el segundo, con el mismo nombre, se localiza en la carpeta actual (desde donde abrimos la consola). Tanto el nombre del archivo como la ubicación de la carpeta de configuración varían según la IA utilizada</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>IA</th>
+        <th>Carpeta de configuración</th>
+        <th>Nombre del archivo de configuración</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Codex</td>
+        <td>
+          Windows: <b>%USERPROFILE%\.codex</b><br>
+          Linux/MacOS: <b>~/.codex</b>
+        </td>
+        <td><b>AGENTS.md</b></td>
+      </tr>
+      <tr>
+        <td>Gemini</td>
+        <td>
+          Windows: <b>%USERPROFILE%\.gemini</b><br>
+          Linux/MacOS: <b>~/.gemini</b>
+        </td>
+        <td><b>GEMINI.md</b></td>
+      </tr>
+      <tr>
+        <td>Qwen</td>
+        <td>
+          Windows: <b>%USERPROFILE%\.qwen</b><br>
+          Linux/MacOS: <b>~/.qwen</b>
+        </td>
+        <td><b>QWEN.md</b></td>
+      </tr>
+      <tr>
+        <td>Claude</td>
+        <td>
+          Windows: <b>%USERPROFILE%\.claude</b><br>
+          Linux/MacOS: <b>~/.claude</b>
+        </td>
+        <td><b>CLAUDE.md</b></td>
+      </tr>
+    </tbody>
+  </table>
+
+<p>En la <strong>carpeta configuración</strong> es posible que no encontremos el archivo<strong> .md</strong> de instrucciones, pero lo podemos crear en cualquier momento y añadir lo que queramos que la IA sepa. Por ejemplo, podemos agregar:</p>
+
+<ul>
+<li>Nuestro nombre, para que se dirija a nosotros con él.</li>
+
+<li>Nuestro trabajo y asignaturas que impartimos para que enfoque lo que hace en el sentido que nos interesa.</li>
+
+<li>Aspectos que queremos que siempre tenga en cuenta, por ejemplo: que cuando haga un programa ponga siempre un tipo de licencia de uso.</li>
+
+<li>Y cualquier otro aspecto que queremos que la IA conozca cuando la iniciamos.</li>
+</ul>
+
+<p>En la <strong>carpeta de trabajo</strong>, que es desde la que hemos arrancado la consola, también podemos crear un archivo de instrucciones relativas al proyecto concreto en el que estamos trabajando. Por ejemplo, si usamos GitHub, que cada vez que haga un cambio importante lo suba a la web y cualquier otra instrucción que queramos.</p>
+
+<p>En ambos casos, nos podemos encontrar que el archivo de configuración ya existe porque la IA lo usa para recordar lo que considera importante. No obstante, eso no es ningún problema y podemos añadir nuestras instrucciones al principio o al final.</p>
+
+<figure><img src="recursos/blog/imagenes/cd44e7b502c6.webp" alt="" width="876" height="584" loading="lazy" decoding="async"><figcaption>Al iniciar la consola CLI nos indica si ha leído alguno de los archivos de configuración. En este caso muestra 2 ya que ha leído el general que está en .gemini y el que está en la carpeta actual.</figcaption></figure>
+
+<h2>Cómo saber qué versión de LLM está usando la consola</h2>
+
+<p>En <strong>Gemini</strong> y <strong>Qwen</strong>, una vez hemos entrado, escribiremos <code>/about</code> y obtendremos algo como esto:</p>
+
+<figure><img src="recursos/blog/imagenes/2164b958b150.webp" alt="" width="510" height="263" loading="lazy" decoding="async"></figure>
+
+<p>En <strong>Codex</strong> y <strong>Claude</strong>, escribiremos <code>/status</code>. En Claude también podemos escribir simplemente <code>/model</code>.</p>
+
+<figure><img src="recursos/blog/imagenes/315b07ec4bf0.webp" alt="" width="596" height="496" loading="lazy" decoding="async"><figcaption>/status en Codex</figcaption></figure>
+
+<h2>Cambiar el modelo LLM que usará CLI</h2>
+
+<p>Cambiar el modelo es útil para aprovechar mejor los límites que tiene cada IA, ya que con modelos inferiores el gasto en tokens será mucho menor y podremos alargar mucho más las conversaciones, aunque hay que decir que los límites suelen ser generosos (véase: <a href="#blog/consolas-de-ia-usar-gemini-chatgpt-y-claude-desde-el-ordenador">Consolas de IA: usar Gemini, ChatGPT, Claude y Qwen desde el ordenador</a>)</p>
+
+<p>Cuando ponemos en marcha la consola de una IA, empieza con un modelo LLM predeterminado. Por ejemplo, en Gemini CLI se usará el modelo más alto: 2.5 Pro.</p>
+
+<p><strong>ChatGPT</strong>. Podemos cambiar el modelo una vez comenzada la conversación escribiendo <code>/model</code>. Nos dará varios modelos para elegir.</p>
+
+<figure><img src="recursos/blog/imagenes/c3fa89f89319.webp" alt="" width="881" height="209" loading="lazy" decoding="async"></figure>
+
+<p><strong>Gemini</strong>. No es posible cambiar el modelo desde la propia conversación y debemos hacerlo al invocar al programa. En el momento de escribir esto (pero cambiará con toda seguridad dentro de poco) los modelos disponibles son:</p>
+
+<ul>
+<li><code>gemini-2.5-pro</code></li>
+
+<li><code>gemini-2.5-flash</code></li>
+
+<li><code>gemini-2.5-flash-lite</code></li>
+
+<li><code>gemini-2.0-flash</code></li>
+
+<li><code>gemini-2.0-flash-lite</code></li>
+
+<li><code>gemini-1.5-flash</code></li>
+</ul>
+
+<p>Iniciaremos Gemini con la instrucción <code>gemini -m modelo</code>, por ejemplo:</p>
+
+<ul>
+<li> <code>gemini -m gemini-2.5-flash</code></li>
+</ul>
+
+<p>En Qwen y Claude, en principio no hay opción para cambiar el modelo.</p>
+
+<h2>Algunos comandos útiles</h2>
+
+<h3>Iniciar la consola con un prompt</h3>
+
+<p>Podemos hacer que la consola nos muestre, nada más iniciarla, la respuesta a un prompt:</p>
+
+<h4>Gemini y Qwen</h4>
+
+<p>Se añade <code>-i</code> y el prompt entre comillas, por ejemplo:</p>
+
+<ul>
+<li><code>qwen -i &quot;Lee el contenido de los archivos .txt de esta carpeta y dime qué contienen&quot;</code></li>
+
+<li><code>gemini -i &quot;Lee el contenido de los archivos .txt de esta carpeta y dime qué contienen&quot;</code></li>
+</ul>
+
+<h4>Codex y Claude</h4>
+
+<p>Se escribe directamente el prompt entre comillas:</p>
+
+<ul>
+<li><code>codex &quot;Lee el contenido de los archivos .txt de esta carpeta y dime qué contienen&quot;</code> </li>
+
+<li><code>claude &quot;Lee el contenido de los archivos .txt de esta carpeta y dime qué contienen&quot;</code> </li>
+</ul>
+
+<figure><img src="recursos/blog/imagenes/c4e582a31f69.webp" alt="" width="882" height="710" loading="lazy" decoding="async"><figcaption>Iniciar la consola con un prompt que se ejecutará al momento en Claude</figcaption></figure>
+
+<h3>Usar la IA sin llegar a abrir su consola:</h3>
+
+<p>Se puede ejecutar un prompt directamente en el terminal del sistema operativo, sin llegar a abrir la consola CLI de IA,</p>
+
+<h4>Gemini, Qwen y Claude</h4>
+
+<p>Hay que añadir <code>-p</code> y entre comillas el prompt:</p>
+
+<ul>
+<li><code>qwen -p &quot;prompt&quot;</code></li>
+
+<li><code>gemini -p &quot;prompt&quot;</code></li>
+
+<li><code>claude -p &quot;prompt&quot; </code></li>
+</ul>
+
+<figure><img src="recursos/blog/imagenes/e19a2559c0b4.webp" alt="" width="888" height="712" loading="lazy" decoding="async"><figcaption>qwen -p «dame una lista de los archivos de esta carpeta agrupándolos según su contenido»</figcaption></figure>
+
+<p>Si deseamos más comandos de inicio de este tipo, añadiremos <code>-h</code>, por ejemplo: <code>qwen -h</code>.</p>
+
+<h4>Codex</h4>
+
+<p>Codex funciona de manera distinta en este aspecto. Si la carpeta desde la que lo ejecutamos es un <strong>repositorio Git</strong> (un proyecto gestionado con <a href="https://es.wikipedia.org/wiki/Git" target="_blank" rel="noopener">Git</a>, el sistema más usado para guardar el historial de cambios y versiones de archivos), el comando será: <code>codex exec &quot;prompt&quot;</code>. </p>
+
+<ul>
+<li>Por ejemplo: <code>codex exec &quot;Hola, escribe un haiku sobre tortugas&quot;</code>.</li>
+</ul>
+
+<figure><img src="recursos/blog/imagenes/b066d69ef3d4.webp" alt="" width="882" height="710" loading="lazy" decoding="async"></figure>
+
+<p>Si la carpeta no es un repositorio Git, el mismo codex nos dirá que es necesario añadir <code>--skip-git-repo-check</code>:</p>
+
+<ul>
+<li><code>codex exec &quot;Hola, escribe un haiku sobre tortugas&quot;--skip-git-regpo-check</code></li>
+</ul>
+
+<p>Si queremos, podemos convertir momentáneamente cualquier carpeta en una carpeta Git, escribiendo en el terminal del sistema: <code>git init</code>, luego podemos eliminar su efecto borrando la carpeta <strong>.git</strong> que se ha creado.</p>
+
+<h3>Comandos útiles en el CLI</h3>
+
+<p>Una vez iniciada la terminal CLI, podemos usar los siguientes comandos:</p>
+
+<ul>
+<li><code>/</code>, al escribir una barra diagonal, aparecerá la lista completa de comandos con una breve descripción. Podemos movernos con las flechas arriba y abajo para seleccionar uno.</li>
+
+<li><code>/help</code> proporciona ayuda sobre los comandos disponibles, funciona con Gemini, Qwen y Claude.</li>
+
+<li><code>/init</code> para que la IA examine la carpeta actual y cree el archivo de configuración (.md) con una descripción del contenido (el nombre del archivo es el que aparece en la tabla que hay más arriba).</li>
+
+<li><code>/docs</code> Abrirá el navegador y obtendremos un manual de funcionamiento detallado de CLI en Gemini, Qwen y Claude</li>
+</ul>
+
+<h3>Teclas útiles de la consola</h3>
+
+<ul>
+<li><strong>Navegación</strong>
+<ul>
+<li>CTRL+A. Mueve el cursor al principio de la línea.</li>
+
+<li>CTRL+E. Mueve el cursor al final de la línea.</li>
+</ul>
+</li>
+
+<li><strong>Edición</strong>
+<ul>
+<li>CTRL+SHIFT+V. Pega el texto copiado con anterioridad. Se puede hacer la misma acción con el botón derecho del ratón.</li>
+
+<li>CTRL+SHIFT+C. Copia el texto seleccionado. Se puede hacer la misma acción con el botón derecho del ratón.</li>
+</ul>
+</li>
+
+<li><strong>Control</strong>
+<ul>
+<li>CTRL+L <strong>borra la consola</strong> (terminal), ya sea la del sistema operativo o la de la IA.</li>
+
+<li>CTRL+R En la consola del sistema (no en la de la IA) hará una <strong>búsqueda de los comandos</strong> que ya hemos utilizado antes a medida que escribimos. Así pues, mientras tecleamos, nos irán apareciendo comandos ya utilizados. Esto es especialmente útil para repetir instrucciones largas introducidas con anterioridad.</li>
+
+<li>CTRL+C. <strong>Interrumpe</strong> el proceso actual. Pulsado dos veces, cierra la consola CLI.</li>
+
+<li>CTRL+D. <strong>Cierra</strong> la consola del sistema. Pulsado dos veces, cierra la terminal CLI.</li>
+</ul>
+</li>
+</ul>
+
+<p><strong>Advertencia</strong>: Este artículo tiene <strong>nivel 1</strong> en el <a href="#blog/marco-para-la-integracion-etica-de-la-ia-generativa-en-las-tareas-educativas">Marco para la integración de la IA generativa</a>.</p>
+
+<hr>
+
+<h2>Pódcast creado con NotebookLM</h2>
+
+<h2>FAQ creada por NotebookLM</h2>
+
+<h3>¿Qué son las consolas o terminales CLI de IA?</h3>
+
+<p>Las consolas o terminales CLI (Command Line Interface) de IA son programas de línea de comandos que permiten interactuar y trabajar con modelos de inteligencia artificial directamente desde tu ordenador. Ofrecen una alternativa a las interfaces web, permitiendo operaciones más complejas y una mayor integración con el sistema local.</p>
+
+<h3>¿Por qué se prefiere usar la versión CLI de la IA en lugar de las interfaces web?</h3>
+
+<p>La versión CLI ofrece varias ventajas significativas sobre las interfaces web. Permite trabajar directamente en el ordenador sin depender de una página web, lo que amplía las posibilidades de uso, como realizar operaciones masivas (renombrar archivos, cambiar la resolución de imágenes o extraer texto de vídeos). Además, puede trabajar con múltiples archivos y carpetas locales sin necesidad de subirlos, lo cual es ideal para recursos educativos multimedia (páginas web, programas HTML) o proyectos con muchos componentes. También se beneficia de una mayor potencia de la IA al poder usar programas o scripts auxiliares para cálculos precisos o automatizaciones, una capacidad que no todas las versiones web de IAs tienen de forma nativa.</p>
+
+<h3>¿Qué modelos de IA están disponibles de forma gratuita en su versión CLI y cuáles requieren pago?</h3>
+
+<p>En cuanto a la gratuidad, Gemini y Qwen ofrecen sus versiones CLI de forma gratuita. Por otro lado, Codex (de ChatGPT) y Claude requieren una versión de pago para su uso. Los límites de uso específicos para cada uno pueden consultarse en artículos relacionados.</p>
+
+<h3>¿Cómo gestionan las consolas CLI la información de configuración y las instrucciones del usuario?</h3>
+
+<p>Todas las consolas CLI utilizan archivos de texto en formato Markdown para guardar datos de interés y configuraciones. Al iniciar, buscan dos archivos principales: uno con instrucciones generales en la carpeta de configuración de la IA (por ejemplo, ~/.gemini/GEMINI.md para Gemini en Linux/MacOS) y otro con el mismo nombre en la carpeta actual de trabajo. Estos archivos pueden ser creados o editados por el usuario para añadir información como el nombre, trabajo, asignaturas impartidas, aspectos a tener en cuenta (como un tipo de licencia) o instrucciones específicas del proyecto actual. La IA también puede usar estos archivos para recordar información relevante.</p>
+
+<h3>¿Cómo se puede conocer y cambiar el modelo de LLM que está utilizando la consola CLI?</h3>
+
+<p>Para conocer la versión del LLM en Gemini y Qwen, se escribe /about una vez dentro de la consola. En Codex y Claude, se usa /status o simplemente /model en el caso de Claude. Para cambiar el modelo, la funcionalidad varía: en ChatGPT (Codex), se puede cambiar durante la conversación con /model. En Gemini, no es posible cambiarlo desde la conversación; se debe especificar al invocar el programa con la instrucción gemini -m modelo (por ejemplo, gemini -m gemini-2.5-flash). En Qwen y Claude, en principio, no hay opción para cambiar el modelo.</p>
+
+<h3>¿Cómo se puede iniciar la consola CLI con un prompt predefinido o ejecutar un prompt sin abrir la consola?</h3>
+
+<p>Para iniciar la consola con un prompt, Gemini y Qwen utilizan la opción -i seguida del prompt entre comillas (ejemplo: qwen -i «Lee el contenido de los archivos .txt de esta carpeta»). Codex y Claude permiten escribir el prompt directamente después del comando de inicio (ejemplo: codex «Lee el contenido de los archivos .txt de esta carpeta»).</p>
+
+<p>Para ejecutar un prompt directamente en la terminal del sistema operativo sin abrir la consola CLI de la IA, Gemini, Qwen y Claude usan la opción -p seguida del prompt entre comillas (ejemplo: gemini -p «prompt»). Codex funciona de manera diferente: si la carpeta es un repositorio Git, se usa codex exec «prompt»; de lo contrario, se debe añadir &#8211;skip-git-repo-check (ejemplo: codex exec «Hola, escribe un haiku sobre tortugas» &#8211;skip-git-repo-check).</p>
+
+<h3>¿Cuáles son algunos comandos útiles dentro de la terminal CLI una vez iniciada la conversación?</h3>
+
+<p>Una vez iniciada la terminal CLI, se pueden usar varios comandos útiles:</p>
+
+<ul>
+<li>/: Muestra una lista completa de comandos con una breve descripción.</li>
+
+<li>/help: Proporciona ayuda sobre los comandos disponibles (funciona en Gemini, Qwen y Claude).</li>
+
+<li>/init: Hace que la IA examine la carpeta actual y cree el archivo de configuración (.md) con una descripción de su contenido.</li>
+
+<li>/docs: Abre el navegador para mostrar un manual de funcionamiento detallado de la CLI (en Gemini, Qwen y Claude).</li>
+</ul>
+
+<h3>¿Qué combinaciones de teclas son útiles para la navegación y edición en la consola CLI?</h3>
+
+<p>Existen varias combinaciones de teclas útiles para mejorar la experiencia en la consola CLI:</p>
+
+<ul>
+<li><strong>Navegación:</strong> CTRL+A (mueve el cursor al principio de la línea), CTRL+E (mueve el cursor al final de la línea).</li>
+
+<li><strong>Edición:</strong> CTRL+SHIFT+V (pegar texto), CTRL+SHIFT+C (copiar texto seleccionado). Estas acciones también se pueden realizar con el botón derecho del ratón.</li>
+
+<li><strong>Control:</strong> CTRL+L (borra la consola), CTRL+R (en la consola del sistema, busca comandos utilizados anteriormente), CTRL+C (interrumpe el proceso actual, doble pulsación cierra la consola CLI), CTRL+D (cierra la consola del sistema, doble pulsación cierra la terminal CLI).</li>
+</ul>

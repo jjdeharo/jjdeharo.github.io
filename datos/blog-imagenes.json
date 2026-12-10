@@ -1,0 +1,2386 @@
+{
+ "https://bilateria.org/docs/R-I-T-A.png": {
+  "archivo": "e71f0c7de737.webp",
+  "ancho": 800,
+  "alto": 2000
+ },
+ "https://bilateria.org/docs/miae.png": {
+  "archivo": "a620aa3272e6.webp",
+  "ancho": 800,
+  "alto": 2000
+ },
+ "https://bilateria.org/docs/miaecat.png": {
+  "archivo": "8b452c71bdff.webp",
+  "ancho": 800,
+  "alto": 2000
+ },
+ "https://bilateria.org/img/130720cefire/comunicacion.png": {
+  "archivo": "5883d941e0cb.webp",
+  "ancho": 907,
+  "alto": 631
+ },
+ "https://bilateria.org/img/130720cefire/contenidos.png": {
+  "archivo": "08423747f07d.webp",
+  "ancho": 1000,
+  "alto": 655
+ },
+ "https://bilateria.org/img/130720cefire/netiqueta.png": {
+  "archivo": "2fd50869a0c2.webp",
+  "ancho": 990,
+  "alto": 624
+ },
+ "https://bilateria.org/img/130720cefire/tareas.png": {
+  "archivo": "32069b105d11.webp",
+  "ancho": 1000,
+  "alto": 633
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2019/07/image-1.png": {
+  "archivo": "784636b13a10.webp",
+  "ancho": 536,
+  "alto": 390
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2019/07/image-2.png": {
+  "archivo": "fd71b912a12b.webp",
+  "ancho": 445,
+  "alto": 147
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2019/07/image-3.png": {
+  "archivo": "cf5b48a10122.webp",
+  "ancho": 107,
+  "alto": 39
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2019/07/image-4.png": {
+  "archivo": "6221394b6324.webp",
+  "ancho": 456,
+  "alto": 526
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2019/07/image.png": {
+  "archivo": "21c8bc509031.webp",
+  "ancho": 405,
+  "alto": 618
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/03/Como-crear-un-PDF-con-Drive-desde-el-m%C3%B3vil-Infograf%C3%ADa-1.png": {
+  "archivo": "3cc2a26d854c.webp",
+  "ancho": 900,
+  "alto": 1699
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/03/Educaci%C3%B3-COVID-19-Infografia-cat-2.png": {
+  "archivo": "9d1531e9f2b3.webp",
+  "ancho": 800,
+  "alto": 1800
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/03/Educaci%C3%B3n-COVID-19-Infograf%C3%ADa-v2.png": {
+  "archivo": "7c9e17463b84.webp",
+  "ancho": 800,
+  "alto": 1800
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/03/Google-Classroom-MeQuedoEnCasa.png": {
+  "archivo": "78f48df61ffc.webp",
+  "ancho": 800,
+  "alto": 2400
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/04/Organizaci%C3%B3n-de-los-Centros-Educativos-COVID-19-Infograf%C3%ADa.png": {
+  "archivo": "e76e1fc7f991.webp",
+  "ancho": 800,
+  "alto": 1800
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/04/notificaciones_classroom-1085x1536.png": {
+  "archivo": "b2e5b740700d.webp",
+  "ancho": 1000,
+  "alto": 1416
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-1-1.png": {
+  "archivo": "6fbc42b59fa4.webp",
+  "ancho": 865,
+  "alto": 212
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-1-2.png": {
+  "archivo": "55aa804ef05b.webp",
+  "ancho": 741,
+  "alto": 52
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-1-3.png": {
+  "archivo": "fc11e176aa9d.webp",
+  "ancho": 748,
+  "alto": 136
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-1-4.png": {
+  "archivo": "ce377afe9e56.webp",
+  "ancho": 719,
+  "alto": 57
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-1-5-1024x55.png": {
+  "archivo": "c46b14633bf0.webp",
+  "ancho": 1000,
+  "alto": 54
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-1.png": {
+  "archivo": "436330f9afbe.webp",
+  "ancho": 392,
+  "alto": 285
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-10-1.png": {
+  "archivo": "e1507661dad1.webp",
+  "ancho": 719,
+  "alto": 58
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-10.png": {
+  "archivo": "39b03fd5e4ef.webp",
+  "ancho": 675,
+  "alto": 250
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-11.png": {
+  "archivo": "bd4af834a3e1.webp",
+  "ancho": 675,
+  "alto": 250
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-12.png": {
+  "archivo": "375fd9b413d8.webp",
+  "ancho": 798,
+  "alto": 173
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-13.png": {
+  "archivo": "b012d277a718.webp",
+  "ancho": 744,
+  "alto": 130
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-14.png": {
+  "archivo": "792d37588e2c.webp",
+  "ancho": 772,
+  "alto": 139
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-15.png": {
+  "archivo": "a9f02e420d7b.webp",
+  "ancho": 547,
+  "alto": 187
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-16.png": {
+  "archivo": "56a6c1b380ac.webp",
+  "ancho": 554,
+  "alto": 190
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-17.png": {
+  "archivo": "7baa4939ec1c.webp",
+  "ancho": 819,
+  "alto": 46
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-2-1.png": {
+  "archivo": "64ce5a65f22f.webp",
+  "ancho": 760,
+  "alto": 463
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-2-2.png": {
+  "archivo": "1629980fa9ee.webp",
+  "ancho": 744,
+  "alto": 48
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-2-4.png": {
+  "archivo": "48d6d340b80a.webp",
+  "ancho": 553,
+  "alto": 77
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-2-5-1024x55.png": {
+  "archivo": "cc34b1058412.webp",
+  "ancho": 1000,
+  "alto": 54
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-2.png": {
+  "archivo": "2186e5095a85.webp",
+  "ancho": 415,
+  "alto": 300
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-3-1.png": {
+  "archivo": "692591843bc4.webp",
+  "ancho": 741,
+  "alto": 40
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-3-2.png": {
+  "archivo": "d63895433ace.webp",
+  "ancho": 718,
+  "alto": 118
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-3.png": {
+  "archivo": "6c90515e43fc.webp",
+  "ancho": 480,
+  "alto": 190
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-4-1.png": {
+  "archivo": "772694d435bd.webp",
+  "ancho": 744,
+  "alto": 42
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-4-3.png": {
+  "archivo": "2514f9b10a5f.webp",
+  "ancho": 718,
+  "alto": 118
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-4.png": {
+  "archivo": "1e694e14de60.webp",
+  "ancho": 480,
+  "alto": 190
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-5-1.png": {
+  "archivo": "147aa90e2643.webp",
+  "ancho": 757,
+  "alto": 60
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-5-2.png": {
+  "archivo": "83761497f692.webp",
+  "ancho": 555,
+  "alto": 185
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-5.png": {
+  "archivo": "69abf6335a04.webp",
+  "ancho": 962,
+  "alto": 482
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-6-1.png": {
+  "archivo": "634f3c7d5715.webp",
+  "ancho": 716,
+  "alto": 55
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-6.png": {
+  "archivo": "ddce32f60aeb.webp",
+  "ancho": 962,
+  "alto": 482
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-7-1.png": {
+  "archivo": "212f1a1aa55f.webp",
+  "ancho": 552,
+  "alto": 175
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-7.png": {
+  "archivo": "7abd7a46270b.webp",
+  "ancho": 457,
+  "alto": 250
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-8-1.png": {
+  "archivo": "fdebd4e9f43c.webp",
+  "ancho": 552,
+  "alto": 175
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-8.png": {
+  "archivo": "eb50dc39c9b9.webp",
+  "ancho": 675,
+  "alto": 250
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-9-1.png": {
+  "archivo": "0f3083d8ad9d.webp",
+  "ancho": 552,
+  "alto": 175
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura-9.png": {
+  "archivo": "cd24e3d9aca5.webp",
+  "ancho": 675,
+  "alto": 250
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2020/08/captura.png": {
+  "archivo": "1f2643f95ce7.webp",
+  "ancho": 367,
+  "alto": 107
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2021/06/Google_Lens_-_new_logo.png": {
+  "archivo": "62dd1196b178.webp",
+  "ancho": 1000,
+  "alto": 1000
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2021/07/William_of_Ockham-1.png": {
+  "archivo": "5054c2b66a77.webp",
+  "ancho": 271,
+  "alto": 361
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2021/07/hipotesis-teoria.jpg": {
+  "archivo": "3dbc99c8074a.webp",
+  "ancho": 779,
+  "alto": 227
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2021/07/hipotesis-y-metodo-cientifico-3.jpg": {
+  "archivo": "b15d39af68a0.webp",
+  "ancho": 839,
+  "alto": 240
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2021/07/oveja.jpg": {
+  "archivo": "652e080ec693.webp",
+  "ancho": 640,
+  "alto": 426
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2021/07/verdad-popper-2.jpg": {
+  "archivo": "b206fb8c3312.webp",
+  "ancho": 928,
+  "alto": 520
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/07/imatge-1-1024x439.png": {
+  "archivo": "15a6569b459c.webp",
+  "ancho": 1000,
+  "alto": 429
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/07/imatge-1024x453.png": {
+  "archivo": "f469013d5473.webp",
+  "ancho": 1000,
+  "alto": 442
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/08/imatge-1.png": {
+  "archivo": "b68b7160aa68.webp",
+  "ancho": 601,
+  "alto": 496
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/08/imatge-1024x483.png": {
+  "archivo": "e4a0fdbddaf3.webp",
+  "ancho": 1000,
+  "alto": 472
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/08/imatge-2.png": {
+  "archivo": "b3c200d8742c.webp",
+  "ancho": 841,
+  "alto": 395
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/08/imatge-3.png": {
+  "archivo": "6659e21e84a9.webp",
+  "ancho": 831,
+  "alto": 514
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-10.png": {
+  "archivo": "4ee42fbc9f50.webp",
+  "ancho": 737,
+  "alto": 308
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-11.png": {
+  "archivo": "de9c464b775b.webp",
+  "ancho": 785,
+  "alto": 379
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-12.png": {
+  "archivo": "ea5646a16441.webp",
+  "ancho": 763,
+  "alto": 563
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-13.png": {
+  "archivo": "9fc5965c7b32.webp",
+  "ancho": 791,
+  "alto": 543
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-14.png": {
+  "archivo": "cc812a185aae.webp",
+  "ancho": 789,
+  "alto": 489
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-15.png": {
+  "archivo": "829ad8e96259.webp",
+  "ancho": 791,
+  "alto": 701
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-16.png": {
+  "archivo": "a4ffe42e3024.webp",
+  "ancho": 766,
+  "alto": 597
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-17.png": {
+  "archivo": "d2f3f5ff9626.webp",
+  "ancho": 810,
+  "alto": 541
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-18.png": {
+  "archivo": "d1dac2a92332.webp",
+  "ancho": 722,
+  "alto": 632
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-19.png": {
+  "archivo": "6aa4b90814bd.webp",
+  "ancho": 826,
+  "alto": 490
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-2.png": {
+  "archivo": "f0d6ea416c25.webp",
+  "ancho": 701,
+  "alto": 73
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-20.png": {
+  "archivo": "215fcde6cac4.webp",
+  "ancho": 803,
+  "alto": 220
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-21.png": {
+  "archivo": "1c8d36b97160.webp",
+  "ancho": 788,
+  "alto": 483
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-22.png": {
+  "archivo": "c53dbbfcd283.webp",
+  "ancho": 797,
+  "alto": 544
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-23.png": {
+  "archivo": "25951876ebb4.webp",
+  "ancho": 816,
+  "alto": 521
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-24.png": {
+  "archivo": "5b3bf63457c5.webp",
+  "ancho": 803,
+  "alto": 156
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-3.png": {
+  "archivo": "0a1292c18ce1.webp",
+  "ancho": 397,
+  "alto": 39
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-4.png": {
+  "archivo": "572681fe37ae.webp",
+  "ancho": 712,
+  "alto": 52
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-5.png": {
+  "archivo": "13718ae2003f.webp",
+  "ancho": 696,
+  "alto": 51
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-6.png": {
+  "archivo": "48700d5bc290.webp",
+  "ancho": 712,
+  "alto": 78
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-8.png": {
+  "archivo": "fa0a3e478635.webp",
+  "ancho": 747,
+  "alto": 665
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge-9.png": {
+  "archivo": "f5c0e6afa1a1.webp",
+  "ancho": 800,
+  "alto": 419
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2022/12/imatge.png": {
+  "archivo": "27bac71324ad.webp",
+  "ancho": 712,
+  "alto": 130
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/01/dua.png": {
+  "archivo": "0c73b6b234d0.webp",
+  "ancho": 800,
+  "alto": 650
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/01/imatge-3-1024x439.png": {
+  "archivo": "c171d1df3f44.webp",
+  "ancho": 1000,
+  "alto": 429
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/01/klipartz.com_.png": {
+  "archivo": "10d0d86d151b.webp",
+  "ancho": 830,
+  "alto": 318
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/02/image.png": {
+  "archivo": "c5e50ed786ba.webp",
+  "ancho": 554,
+  "alto": 454
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/04/imatge-1024x395.png": {
+  "archivo": "9cfd9b28b4f0.webp",
+  "ancho": 1000,
+  "alto": 386
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/04/imatge-2.png": {
+  "archivo": "1ac835730683.webp",
+  "ancho": 1000,
+  "alto": 1000
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/04/imatge-7.png": {
+  "archivo": "52b7cc094156.webp",
+  "ancho": 640,
+  "alto": 1280
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/04/imatge-8.png": {
+  "archivo": "42d86b648610.webp",
+  "ancho": 1000,
+  "alto": 1000
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/05/image-3.png": {
+  "archivo": "fa6bb697f188.webp",
+  "ancho": 196,
+  "alto": 497
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/05/image-4-1259x1536.png": {
+  "archivo": "febaf5c6de78.webp",
+  "ancho": 1000,
+  "alto": 1220
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/05/image-5-1024x799.png": {
+  "archivo": "f8e98645f364.webp",
+  "ancho": 1000,
+  "alto": 780
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/05/imatge-30.png": {
+  "archivo": "04eab5d215c0.webp",
+  "ancho": 984,
+  "alto": 744
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/05/imatge-4.png": {
+  "archivo": "c7049053cb46.webp",
+  "ancho": 976,
+  "alto": 301
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/05/imatge-5.png": {
+  "archivo": "f725ff3fbace.webp",
+  "ancho": 962,
+  "alto": 622
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/05/imatge-6.png": {
+  "archivo": "ebd5bf1e69ed.webp",
+  "ancho": 969,
+  "alto": 553
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/05/imatge-7.png": {
+  "archivo": "c7d188507039.webp",
+  "ancho": 970,
+  "alto": 415
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/05/imatge-8.png": {
+  "archivo": "badd28756934.webp",
+  "ancho": 772,
+  "alto": 638
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/06/chat-fotor-2023061613824.png": {
+  "archivo": "ddd5c48b882d.webp",
+  "ancho": 608,
+  "alto": 608
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/07/imatge-1-1224x1536.png": {
+  "archivo": "ad2556108661.webp",
+  "ancho": 1000,
+  "alto": 1255
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/07/imatge-1024x432.png": {
+  "archivo": "98a101810727.webp",
+  "ancho": 1000,
+  "alto": 422
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/07/sa-4.png": {
+  "archivo": "7d0d3faf2bac.webp",
+  "ancho": 992,
+  "alto": 1436
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/09/image-1.png": {
+  "archivo": "bd0f78c3e720.webp",
+  "ancho": 314,
+  "alto": 676
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/09/image.png": {
+  "archivo": "63daf8367cdb.webp",
+  "ancho": 399,
+  "alto": 649
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/09/imatge-1.png": {
+  "archivo": "1d134ac78345.webp",
+  "ancho": 766,
+  "alto": 521
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/09/imatge-3.png": {
+  "archivo": "102c3f8da8fb.webp",
+  "ancho": 613,
+  "alto": 785
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/09/imatge.png": {
+  "archivo": "09a9aca1d381.webp",
+  "ancho": 828,
+  "alto": 898
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/09/logoia.jpeg": {
+  "archivo": "f6165bc38d2f.webp",
+  "ancho": 1000,
+  "alto": 1000
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2023/11/image-1.png": {
+  "archivo": "b527eb22a413.webp",
+  "ancho": 129,
+  "alto": 39
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2024/01/image-2.png": {
+  "archivo": "6ca9f4df5d99.webp",
+  "ancho": 931,
+  "alto": 907
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2024/01/image.png": {
+  "archivo": "9c4c25cb122f.webp",
+  "ancho": 464,
+  "alto": 83
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2024/05/micorreo-1-1024x136.png": {
+  "archivo": "871d4cb8d0e3.webp",
+  "ancho": 1000,
+  "alto": 133
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2024/05/micorreo-1024x136.png": {
+  "archivo": "5f29ea62e93e.webp",
+  "ancho": 1000,
+  "alto": 133
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2024/06/image-1.png": {
+  "archivo": "f3520337b757.webp",
+  "ancho": 39,
+  "alto": 35
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2024/06/image-2.png": {
+  "archivo": "40b45284b540.webp",
+  "ancho": 39,
+  "alto": 35
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2024/06/image-3.png": {
+  "archivo": "440ac5da141a.webp",
+  "ancho": 39,
+  "alto": 35
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2024/06/image-4.png": {
+  "archivo": "6aa7e1d1b054.webp",
+  "ancho": 39,
+  "alto": 35
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2024/06/image-5.png": {
+  "archivo": "6c9f8739a83d.webp",
+  "ancho": 39,
+  "alto": 35
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2024/06/image.png": {
+  "archivo": "e668d091e620.webp",
+  "ancho": 577,
+  "alto": 840
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2024/06/imagen.png": {
+  "archivo": "c7b7abe34695.webp",
+  "ancho": 560,
+  "alto": 802
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2024/08/imagen-1.png": {
+  "archivo": "553b0a935c68.webp",
+  "ancho": 287,
+  "alto": 319
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2024/08/imagen-10-150x150.png": {
+  "archivo": "51364b943a7b.webp",
+  "ancho": 150,
+  "alto": 150
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2024/08/imagen-2.png": {
+  "archivo": "04f0995ecf33.webp",
+  "ancho": 704,
+  "alto": 756
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2024/08/imagen-4.png": {
+  "archivo": "31b64ae688c8.webp",
+  "ancho": 830,
+  "alto": 242
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2024/08/imagen-5-1024x475.png": {
+  "archivo": "02d0ef3338e2.webp",
+  "ancho": 1000,
+  "alto": 464
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2024/08/imagen-6-1024x516.png": {
+  "archivo": "eac914699c37.webp",
+  "ancho": 1000,
+  "alto": 504
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2024/08/imagen-7-1024x703.png": {
+  "archivo": "97e4094060b9.webp",
+  "ancho": 1000,
+  "alto": 687
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2024/08/imagen-8.png": {
+  "archivo": "afa8c7419721.webp",
+  "ancho": 704,
+  "alto": 756
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2024/08/imagen.png": {
+  "archivo": "a2df30fe9883.webp",
+  "ancho": 994,
+  "alto": 735
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2024/10/imagen-2.png": {
+  "archivo": "0cfc461cf4a1.webp",
+  "ancho": 878,
+  "alto": 610
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/01/image-20.png": {
+  "archivo": "3ba34f953140.webp",
+  "ancho": 1000,
+  "alto": 452
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/01/image-21.png": {
+  "archivo": "d38163cee366.webp",
+  "ancho": 902,
+  "alto": 453
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/01/imagen-10.png": {
+  "archivo": "0db73753615d.webp",
+  "ancho": 956,
+  "alto": 735
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/01/imagen-13.png": {
+  "archivo": "169370ddd5a4.webp",
+  "ancho": 962,
+  "alto": 814
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/01/imagen-14-1024x518.png": {
+  "archivo": "b86104a15a7c.webp",
+  "ancho": 1000,
+  "alto": 506
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/01/imagen-4.png": {
+  "archivo": "77b7475074dc.webp",
+  "ancho": 725,
+  "alto": 562
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/01/imagen-46.png": {
+  "archivo": "31226ffe2f53.webp",
+  "ancho": 578,
+  "alto": 506
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/01/imagen-5-1024x821.png": {
+  "archivo": "b83d6703c793.webp",
+  "ancho": 1000,
+  "alto": 802
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/01/imagen-6.png": {
+  "archivo": "bba461808cf2.webp",
+  "ancho": 640,
+  "alto": 995
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/01/imagen-7.png": {
+  "archivo": "df342a5e2e5b.webp",
+  "ancho": 790,
+  "alto": 929
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/05/image-2.png": {
+  "archivo": "e14c1d611622.webp",
+  "ancho": 512,
+  "alto": 512
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/06/imagen-17-1024x506.png": {
+  "archivo": "df1408cdbb66.webp",
+  "ancho": 1000,
+  "alto": 494
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/06/imagen-28.png": {
+  "archivo": "b1dd86eb41f7.webp",
+  "ancho": 894,
+  "alto": 702
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/08/Kooha-2025-08-31-08-01-31.gif": {
+  "archivo": "c4e582a31f69.webp",
+  "ancho": 882,
+  "alto": 710
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/08/ejemplo_opt.gif": {
+  "archivo": "c3af91f1d1a4.webp",
+  "ancho": 882,
+  "alto": 710
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/08/en_linea.gif": {
+  "archivo": "e19a2559c0b4.webp",
+  "ancho": 888,
+  "alto": 712
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/08/haiku.gif": {
+  "archivo": "b066d69ef3d4.webp",
+  "ancho": 882,
+  "alto": 710
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/08/image-2.png": {
+  "archivo": "315b07ec4bf0.webp",
+  "ancho": 596,
+  "alto": 496
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/08/image-3.png": {
+  "archivo": "2164b958b150.webp",
+  "ancho": 510,
+  "alto": 263
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/08/image-4.png": {
+  "archivo": "cd44e7b502c6.webp",
+  "ancho": 876,
+  "alto": 584
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/08/image-6.png": {
+  "archivo": "8a2aadacb967.webp",
+  "ancho": 883,
+  "alto": 632
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/08/image.png": {
+  "archivo": "c3fa89f89319.webp",
+  "ancho": 881,
+  "alto": 209
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/08/imatge-1.png": {
+  "archivo": "e3f1bbcf6d3f.webp",
+  "ancho": 990,
+  "alto": 580
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/08/imatge-2.png": {
+  "archivo": "e1e1a90cfa6f.webp",
+  "ancho": 990,
+  "alto": 470
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/08/imatge-3.png": {
+  "archivo": "2727b390df87.webp",
+  "ancho": 812,
+  "alto": 386
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/08/imatge-4.png": {
+  "archivo": "ae1120e8a2af.webp",
+  "ancho": 789,
+  "alto": 463
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/08/imatge-5.png": {
+  "archivo": "a35bffa82e67.webp",
+  "ancho": 804,
+  "alto": 69
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/08/imatge.png": {
+  "archivo": "9fa653a8a7ba.webp",
+  "ancho": 990,
+  "alto": 734
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/09/creacion_herramientas-150x150.png": {
+  "archivo": "27821a42c433.webp",
+  "ancho": 150,
+  "alto": 150
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/10/imatge-12-150x150.png": {
+  "archivo": "84cede6aca08.webp",
+  "ancho": 150,
+  "alto": 150
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/11/imatge-1.png": {
+  "archivo": "dc80fe12556e.webp",
+  "ancho": 831,
+  "alto": 894
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/11/imatge-13.png": {
+  "archivo": "14b5fa8cda99.webp",
+  "ancho": 1000,
+  "alto": 792
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/11/imatge-14-1024x590.png": {
+  "archivo": "24b60d051453.webp",
+  "ancho": 1000,
+  "alto": 576
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/11/imatge-15.png": {
+  "archivo": "4ba952ad255b.webp",
+  "ancho": 1000,
+  "alto": 546
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/11/imatge-16.png": {
+  "archivo": "6f193a8ab3a9.webp",
+  "ancho": 1000,
+  "alto": 546
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/11/imatge-17.png": {
+  "archivo": "67c104cfc860.webp",
+  "ancho": 498,
+  "alto": 394
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/11/imatge-18.png": {
+  "archivo": "65973704f09b.webp",
+  "ancho": 1000,
+  "alto": 576
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/11/imatge-3.png": {
+  "archivo": "d4500e5f55e3.webp",
+  "ancho": 813,
+  "alto": 645
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/11/imatge-6.png": {
+  "archivo": "d94e0adcd7df.webp",
+  "ancho": 1000,
+  "alto": 546
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/11/imatge-7.png": {
+  "archivo": "ad55faf3f47a.webp",
+  "ancho": 1000,
+  "alto": 546
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/11/imatge-8.png": {
+  "archivo": "f1d8d5440ccb.webp",
+  "ancho": 1000,
+  "alto": 792
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/11/imatge-9.png": {
+  "archivo": "22e4542d3bec.webp",
+  "ancho": 681,
+  "alto": 386
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/11/iniciomiae-150x150.png": {
+  "archivo": "560df5f48383.webp",
+  "ancho": 150,
+  "alto": 150
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-1.png": {
+  "archivo": "7c6b5811c946.webp",
+  "ancho": 1000,
+  "alto": 546
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-10-150x150.png": {
+  "archivo": "02f5fd7e4253.webp",
+  "ancho": 150,
+  "alto": 150
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-11.png": {
+  "archivo": "3a727b83fa4c.webp",
+  "ancho": 1000,
+  "alto": 552
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-12.png": {
+  "archivo": "efb04b4c33e8.webp",
+  "ancho": 540,
+  "alto": 825
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-13.png": {
+  "archivo": "450812a6d20d.webp",
+  "ancho": 666,
+  "alto": 1024
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-14-1024x1024.png": {
+  "archivo": "b62e781c62fc.webp",
+  "ancho": 1000,
+  "alto": 1000
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-15.png": {
+  "archivo": "68f92d71c11d.webp",
+  "ancho": 454,
+  "alto": 820
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-17.png": {
+  "archivo": "199d5afeba86.webp",
+  "ancho": 572,
+  "alto": 1024
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-19.png": {
+  "archivo": "2dae61c77456.webp",
+  "ancho": 741,
+  "alto": 405
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-20.png": {
+  "archivo": "d6b76b7a6dbd.webp",
+  "ancho": 1000,
+  "alto": 559
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-21.png": {
+  "archivo": "16446703ae02.webp",
+  "ancho": 454,
+  "alto": 556
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-22.png": {
+  "archivo": "da9fd5ccb2ea.webp",
+  "ancho": 572,
+  "alto": 1024
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-23.png": {
+  "archivo": "f4113d58dbe7.webp",
+  "ancho": 454,
+  "alto": 556
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-24.png": {
+  "archivo": "81c6ab9c7518.webp",
+  "ancho": 572,
+  "alto": 1024
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-27.png": {
+  "archivo": "6c394354a525.webp",
+  "ancho": 454,
+  "alto": 556
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-28.png": {
+  "archivo": "7061e2b07104.webp",
+  "ancho": 718,
+  "alto": 1024
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-3.png": {
+  "archivo": "561dad920d43.webp",
+  "ancho": 810,
+  "alto": 685
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-4.png": {
+  "archivo": "6e48cfe4f548.webp",
+  "ancho": 789,
+  "alto": 529
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-5.png": {
+  "archivo": "a9d5daf8c0ce.webp",
+  "ancho": 1000,
+  "alto": 546
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-6.png": {
+  "archivo": "4f3723b265c0.webp",
+  "ancho": 1000,
+  "alto": 546
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-7.png": {
+  "archivo": "228b31a731fc.webp",
+  "ancho": 1000,
+  "alto": 546
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-8.png": {
+  "archivo": "7b66ba4065dd.webp",
+  "ancho": 1000,
+  "alto": 546
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-9.png": {
+  "archivo": "411d69c057a7.webp",
+  "ancho": 1000,
+  "alto": 546
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge.png": {
+  "archivo": "293f7add602a.webp",
+  "ancho": 1000,
+  "alto": 546
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2025/12/vce-150x150.png": {
+  "archivo": "f071cd199ceb.webp",
+  "ancho": 150,
+  "alto": 150
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/01/icono.png": {
+  "archivo": "821b8c551f12.webp",
+  "ancho": 812,
+  "alto": 812
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/03/2026-03-07_17-54-150x150.png": {
+  "archivo": "17fe180cab53.webp",
+  "ancho": 150,
+  "alto": 150
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/03/imagen-3.png": {
+  "archivo": "0c6d19be5804.webp",
+  "ancho": 192,
+  "alto": 192
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/04/imagen-1.png": {
+  "archivo": "df23fbebb3bf.webp",
+  "ancho": 339,
+  "alto": 318
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/04/imagen-1024x515.png": {
+  "archivo": "50ec398eb102.webp",
+  "ancho": 1000,
+  "alto": 503
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/04/imagen-2.png": {
+  "archivo": "6c39a9f7548c.webp",
+  "ancho": 689,
+  "alto": 849
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/04/imagen-3.png": {
+  "archivo": "9faeb77dfe26.webp",
+  "ancho": 347,
+  "alto": 365
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/04/imagen-4.png": {
+  "archivo": "d73113b8d57d.webp",
+  "ancho": 975,
+  "alto": 648
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/04/metac-150x150.png": {
+  "archivo": "f7d5fd460df9.webp",
+  "ancho": 150,
+  "alto": 150
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/05/imagen-1.png": {
+  "archivo": "66b62a251a30.webp",
+  "ancho": 812,
+  "alto": 869
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/05/imagen-3.png": {
+  "archivo": "85bbe2f7e962.webp",
+  "ancho": 646,
+  "alto": 828
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/05/imagen-4.png": {
+  "archivo": "cc1a5e703f35.webp",
+  "ancho": 661,
+  "alto": 1082
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/05/imagen-5.png": {
+  "archivo": "c9df8872334b.webp",
+  "ancho": 667,
+  "alto": 629
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/05/imagen.png": {
+  "archivo": "dbf8fde915e1.webp",
+  "ancho": 812,
+  "alto": 897
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/05/recursos.png": {
+  "archivo": "73da9848753c.webp",
+  "ancho": 703,
+  "alto": 708
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/06/Evidencias_de_Aprendizaje_con_IA-1024x572.png": {
+  "archivo": "7a8e762e97b7.webp",
+  "ancho": 1000,
+  "alto": 559
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/06/imagen-1-1024x621.png": {
+  "archivo": "28285f6312e4.webp",
+  "ancho": 1000,
+  "alto": 606
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/06/imagen-2-1024x572.png": {
+  "archivo": "034dd7c61a25.webp",
+  "ancho": 1000,
+  "alto": 559
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/06/imagen-3-1024x473.png": {
+  "archivo": "317349fcd944.webp",
+  "ancho": 1000,
+  "alto": 462
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/06/imagen-6.png": {
+  "archivo": "2e986af4896a.webp",
+  "ancho": 546,
+  "alto": 714
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/06/imagen-7-1024x771.png": {
+  "archivo": "686b14f53b8b.webp",
+  "ancho": 1000,
+  "alto": 753
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/06/imagen.png": {
+  "archivo": "c631ac1dbce0.webp",
+  "ancho": 706,
+  "alto": 703
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/06/ows2-1024x768.png": {
+  "archivo": "9cbcf1091449.webp",
+  "ancho": 1000,
+  "alto": 750
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/07/clasificacion_hipotesis_es.png": {
+  "archivo": "abde7b9a2efc.webp",
+  "ancho": 1000,
+  "alto": 1420
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/07/fig1-actualizacion-bayesiana-1024x922.png": {
+  "archivo": "01e83b06eaa9.webp",
+  "ancho": 1000,
+  "alto": 900
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/07/fig2-curvas-irt-1024x691.png": {
+  "archivo": "9a3f3894bb97.webp",
+  "ancho": 1000,
+  "alto": 675
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/07/imagen-1-1024x1024.png": {
+  "archivo": "54e5e4cd92a3.webp",
+  "ancho": 1000,
+  "alto": 1000
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/07/imagen.png": {
+  "archivo": "ad2bd5879011.webp",
+  "ancho": 706,
+  "alto": 709
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/08/00-portada-1024x1024.jpg": {
+  "archivo": "7c25cd53d968.webp",
+  "ancho": 1000,
+  "alto": 1000
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/08/01-flujo-general-1024x968.png": {
+  "archivo": "8280c857cdc3.webp",
+  "ancho": 1000,
+  "alto": 945
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/08/01-vista-previa-con-marcas-1088x1536.png": {
+  "archivo": "cac7e7041da2.webp",
+  "ancho": 1000,
+  "alto": 1412
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/08/02-edicuatex-1024x700.png": {
+  "archivo": "1b1f2566d8c5.webp",
+  "ancho": 1000,
+  "alto": 684
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/08/02-instalar-desde-el-editor.png": {
+  "archivo": "a2b6b4d0e11c.webp",
+  "ancho": 580,
+  "alto": 1100
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/08/02-linea-de-tiempo-1024x768.png": {
+  "archivo": "2710e893af79.webp",
+  "ancho": 1000,
+  "alto": 750
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/08/03-destinos-1024x911.png": {
+  "archivo": "33d03fb7d94e.webp",
+  "ancho": 1000,
+  "alto": 890
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/08/03-ficha-terminada-1088x1536.png": {
+  "archivo": "57a0208a8e20.webp",
+  "ancho": 1000,
+  "alto": 1412
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/08/boletin-semanal-agente-1024x1024.jpg": {
+  "archivo": "c229a087bcb3.webp",
+  "ancho": 1000,
+  "alto": 1000
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/09/00-portada-consolas-2026-1024x1024.jpg": {
+  "archivo": "f845db9fd3f8.webp",
+  "ancho": 1000,
+  "alto": 1000
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/09/00-portada-edimarkdown-1024x1024.jpg": {
+  "archivo": "49d5dd13ed53.webp",
+  "ancho": 1000,
+  "alto": 1000
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/09/01-esquema-planes-v2-1024x635.png": {
+  "archivo": "cdd540b8d238.webp",
+  "ancho": 1000,
+  "alto": 620
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/09/02-codex-respuesta-v2-1024x590.png": {
+  "archivo": "855025776bc9.webp",
+  "ancho": 1000,
+  "alto": 576
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/09/03-claude-code-permiso-v2-1024x530.png": {
+  "archivo": "1b4a63595996.webp",
+  "ancho": 1000,
+  "alto": 518
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/09/03-formatos-v253-1024x598.png": {
+  "archivo": "c79fda0d57e7.webp",
+  "ancho": 1000,
+  "alto": 584
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/09/04-antigravity-cli-1024x465.png": {
+  "archivo": "4efb33ea6dde.webp",
+  "ancho": 1000,
+  "alto": 454
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/09/miae-v2-1-portada-1024x1024.jpg": {
+  "archivo": "09b4aa93a748.webp",
+  "ancho": 1000,
+  "alto": 1000
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/09/miae-v2-1-resumen-1024x572.png": {
+  "archivo": "56acbbb20c07.webp",
+  "ancho": 1000,
+  "alto": 559
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/00-portada-agentes-escritorio-consolas-150x150.jpg": {
+  "archivo": "2774d57ef42f.webp",
+  "ancho": 150,
+  "alto": 150
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/00-portada-diario-ia-educativa-1024x1024.jpg": {
+  "archivo": "b761560f7bea.webp",
+  "ancho": 1000,
+  "alto": 1000
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/00-portada-mente-colectiva-150x150.jpg": {
+  "archivo": "0d54dc714ccb.webp",
+  "ancho": 150,
+  "alto": 150
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/00-portada-publicar-exelearning-v2-150x150.jpg": {
+  "archivo": "0c674746c2d2.webp",
+  "ancho": 150,
+  "alto": 150
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/00-portada-sirena-150x150.jpg": {
+  "archivo": "24e315c5d993.webp",
+  "ancho": 150,
+  "alto": 150
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/00-portada-tiempo-en-montflorit-1024x1024.jpg": {
+  "archivo": "69f04e1b004a.webp",
+  "ancho": 1000,
+  "alto": 1000
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/00-vineta-1024x307.png": {
+  "archivo": "b90196dedace.webp",
+  "ancho": 1000,
+  "alto": 300
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/01-cargar-archivos-v375-1024x532.png": {
+  "archivo": "b3f2e79a5c5e.webp",
+  "ancho": 1000,
+  "alto": 520
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/01-configurar-conversacion-1024x508.png": {
+  "archivo": "fca84eaefc3c.webp",
+  "ancho": 1000,
+  "alto": 496
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/01-esquema-donde-trabaja-1024x768.png": {
+  "archivo": "ad9df8bc1852.webp",
+  "ancho": 1000,
+  "alto": 750
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/01-interfaz-1024x640.png": {
+  "archivo": "1b6de62affae.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/01-interfaz-v3511-1024x640.png": {
+  "archivo": "0bbc2b43dae5.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/01-portada-y-articulo-1474x1536.png": {
+  "archivo": "85e3c7ba19e7.webp",
+  "ancho": 1000,
+  "alto": 1042
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/01-tabla-2026-11-v6-1024x573.png": {
+  "archivo": "2246bb07df47.webp",
+  "ancho": 1000,
+  "alto": 560
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/01-tiempo-y-si-sales-1485x1536.png": {
+  "archivo": "6a0993b7a5e3.webp",
+  "ancho": 1000,
+  "alto": 1034
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/02-aplicacion-2026-11-v6.png": {
+  "archivo": "b4f7200e9ab2.webp",
+  "ancho": 1000,
+  "alto": 1100
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/02-claude-agente-nube-1024x284.png": {
+  "archivo": "4584d184347e.webp",
+  "ancho": 1000,
+  "alto": 277
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/02-compartir-cuaderno.png": {
+  "archivo": "b8195d7a62db.webp",
+  "ancho": 590,
+  "alto": 683
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/02-consultas-1-1024x539.png": {
+  "archivo": "82905ab29f50.webp",
+  "ancho": 1000,
+  "alto": 526
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/02-esquema-recorrido-1024x433.png": {
+  "archivo": "d4b623d87e83.webp",
+  "ancho": 1000,
+  "alto": 423
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/02-pegar-html-v375-1024x532.png": {
+  "archivo": "d547f580e847.webp",
+  "ancho": 1000,
+  "alto": 520
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/02-reportaje-vineta-semana-1024x717.png": {
+  "archivo": "182169c2630e.webp",
+  "ancho": 1000,
+  "alto": 700
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/03-antigravity-ordena-carpeta-1024x572.png": {
+  "archivo": "c307345107d1.webp",
+  "ancho": 1000,
+  "alto": 559
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/03-codigo-pegado-1024x640.png": {
+  "archivo": "335e8779595b.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/03-esquema-agente-1024x422.png": {
+  "archivo": "824a15f9749b.webp",
+  "ancho": 1000,
+  "alto": 412
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/03-esquema-general-v2-1024x646.png": {
+  "archivo": "a7ffaa719dcb.webp",
+  "ancho": 1000,
+  "alto": 631
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/03-esquema-redaccion.png": {
+  "archivo": "35b6ef5f2d15.webp",
+  "ancho": 1000,
+  "alto": 1662
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/03-opciones-v375-1024x370.png": {
+  "archivo": "2ee916f6f3a6.webp",
+  "ancho": 1000,
+  "alto": 361
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/03-riera-y-avisos-activos-1024x732.png": {
+  "archivo": "c7f2e6219fd0.webp",
+  "ancho": 1000,
+  "alto": 715
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/04-claude-code-programa-tarea-1024x592.png": {
+  "archivo": "4b8e4879a70a.webp",
+  "ancho": 1000,
+  "alto": 578
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/04-direccion-1024x640.png": {
+  "archivo": "be28a21cc571.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/04-esquema-1024x640.png": {
+  "archivo": "7dfecbe678be.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/04-exportar-v3511-1024x640.png": {
+  "archivo": "921bd1c9f25b.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/04-hemeroteca-y-para-tu-web-1474x1536.png": {
+  "archivo": "4c45afd57fe5.webp",
+  "ancho": 1000,
+  "alto": 1042
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/04-opcion-b-v375-1024x532.png": {
+  "archivo": "d39a758ba2d3.webp",
+  "ancho": 1000,
+  "alto": 520
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/05-boton-derecho-1024x640.png": {
+  "archivo": "0c30cef315dc.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/05-enlace-v375-1024x555.png": {
+  "archivo": "3a0a940586a1.webp",
+  "ancho": 1000,
+  "alto": 542
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/05-opciones-exportacion-v3511-1024x640.png": {
+  "archivo": "bc4298d184e9.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/05-radar-1024x631.png": {
+  "archivo": "7ab99fa92d97.webp",
+  "ancho": 1000,
+  "alto": 616
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/06-agentes-1024x691.png": {
+  "archivo": "8e9e458f003f.webp",
+  "ancho": 1000,
+  "alto": 675
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/06-ejemplo-ecuacion-1024x640.png": {
+  "archivo": "0aaef539d3f0.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/06-gestor-v375-1024x644.png": {
+  "archivo": "3b19301b5115.webp",
+  "ancho": 1000,
+  "alto": 629
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/06-respuesta-ia-v3511-1024x640.png": {
+  "archivo": "31fefd5cb5c8.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/07-ajustes-limpieza-v375-1024x644.png": {
+  "archivo": "121eb739b5d2.webp",
+  "ancho": 1000,
+  "alto": 629
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/07-copiar-v3511-1024x640.png": {
+  "archivo": "feff09344355.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/07-ejemplo-mapa-mental-1024x640.png": {
+  "archivo": "e7ed3ea279ed.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/08-paginas-v3511-1024x640.png": {
+  "archivo": "873ed8b5f955.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/08-temas-1024x796.png": {
+  "archivo": "c09a899be50e.webp",
+  "ancho": 1000,
+  "alto": 777
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/09-citas-v3511-1024x640.png": {
+  "archivo": "9eebb86b135d.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/09-compartir-1024x518.png": {
+  "archivo": "545e7e60be05.webp",
+  "ancho": 1000,
+  "alto": 506
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/10-bibliografia-v3511-1024x640.png": {
+  "archivo": "b42f5d6d99c7.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/10-movil-1024x1014.png": {
+  "archivo": "0d486af42528.webp",
+  "ancho": 1000,
+  "alto": 990
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/11-este-documento-v3511-1024x640.png": {
+  "archivo": "1cf32858f3ef.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/12-importar-pdf-v3511-1024x640.png": {
+  "archivo": "36fcca6c5324.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/13-pdf-importado-v3511-1024x640.png": {
+  "archivo": "63981db83616.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/14-almacenamiento-v3511-1024x640.png": {
+  "archivo": "75a5c8c9c989.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/15-gestor-imagenes-v3511-1024x533.png": {
+  "archivo": "a0ea68d50803.webp",
+  "ancho": 1000,
+  "alto": 521
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/16-diagrama-v3511-1024x640.png": {
+  "archivo": "c2cedae56f0d.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/17-sirena-v3511-1024x640.png": {
+  "archivo": "114ab138c279.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ac-01-gemini-pasos.jpg": {
+  "archivo": "18339fc78f27.webp",
+  "ancho": 610,
+  "alto": 590
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ac-02-gemini-script.jpg": {
+  "archivo": "92001b71ab3c.webp",
+  "ancho": 610,
+  "alto": 620
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ac-03-gemini-implementar.jpg": {
+  "archivo": "dbefa4cfe5cd.webp",
+  "ancho": 610,
+  "alto": 600
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ac-04-hoja.jpg": {
+  "archivo": "9a8fff86098d.webp",
+  "ancho": 720,
+  "alto": 180
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ac-05-extensiones.jpg": {
+  "archivo": "8823520edb9e.webp",
+  "ancho": 720,
+  "alto": 250
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ac-06-editor.jpg": {
+  "archivo": "da12f31a6ea3.webp",
+  "ancho": 900,
+  "alto": 594
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ac-07-implementar.jpg": {
+  "archivo": "ec7f31ff6325.webp",
+  "ancho": 515,
+  "alto": 180
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ac-08-tipo.jpg": {
+  "archivo": "c843b9459f00.webp",
+  "ancho": 612,
+  "alto": 482
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ac-09-configuracion.jpg": {
+  "archivo": "8035a6a8204c.webp",
+  "ancho": 612,
+  "alto": 482
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ac-10-autorizar.jpg": {
+  "archivo": "efe394f8b462.webp",
+  "ancho": 612,
+  "alto": 482
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ac-11-url.jpg": {
+  "archivo": "67f3bc9acd06.webp",
+  "ancho": 612,
+  "alto": 482
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/apostrophe-2026-1024x640.png": {
+  "archivo": "8402e207f846.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ba-01-opciones-exportacion-1024x283.jpg": {
+  "archivo": "0e7328b6a406.webp",
+  "ancho": 1000,
+  "alto": 276
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ba-02-boton-barra-1024x533.jpg": {
+  "archivo": "3213c43da362.webp",
+  "ancho": 1000,
+  "alto": 521
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ba-03-barra-opendyslexic-1024x533.jpg": {
+  "archivo": "cf1c179a4c87.webp",
+  "ancho": 1000,
+  "alto": 521
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ba-04-codigo-head-1024x283.jpg": {
+  "archivo": "d38e16721ab7.webp",
+  "ancho": 1000,
+  "alto": 276
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ba-05-barra-traductor.jpg": {
+  "archivo": "d11d51df76e3.webp",
+  "ancho": 740,
+  "alto": 60
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ba-06-idiomas-google-1024x163.jpg": {
+  "archivo": "f6329429e8a2.webp",
+  "ancho": 1000,
+  "alto": 159
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ba-07-traducido-1024x533.jpg": {
+  "archivo": "633d78738cac.webp",
+  "ancho": 1000,
+  "alto": 521
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/chatgpt-diagrama-2026.png": {
+  "archivo": "ed2ff94bd3d4.webp",
+  "ancho": 808,
+  "alto": 882
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/cl-01-artefacto-1024x585.jpg": {
+  "archivo": "87db53d12c54.webp",
+  "ancho": 1000,
+  "alto": 571
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/cl-02-exportar.jpg": {
+  "archivo": "ceb30cb31327.webp",
+  "ancho": 352,
+  "alto": 300
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/cl-03-compartir.jpg": {
+  "archivo": "27d32e64dda3.webp",
+  "ancho": 352,
+  "alto": 380
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/cl-exe-01-codigo-copiar.jpg": {
+  "archivo": "3509a8caf9dc.webp",
+  "ancho": 663,
+  "alto": 430
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/copiar-chatgpt-2026.png": {
+  "archivo": "9839c2d6f130.webp",
+  "ancho": 808,
+  "alto": 147
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/copiar-claude-2026.png": {
+  "archivo": "2af8b19685a2.webp",
+  "ancho": 717,
+  "alto": 209
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/cv-01-diseno.jpg": {
+  "archivo": "380d150e43ec.webp",
+  "ancho": 710,
+  "alto": 560
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/cv-02-tabla-ia.jpg": {
+  "archivo": "9fd82fecf559.webp",
+  "ancho": 650,
+  "alto": 630
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/cv-03-copiar-tabla.jpg": {
+  "archivo": "3d3698b0ecb9.webp",
+  "ancho": 650,
+  "alto": 630
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/cv-04-crear-en-lote.jpg": {
+  "archivo": "ad22e936ec9e.webp",
+  "ancho": 345,
+  "alto": 680
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/cv-05-vincula-datos.jpg": {
+  "archivo": "dcb55dcc9dd1.webp",
+  "ancho": 345,
+  "alto": 680
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/cv-06-anadir-datos.jpg": {
+  "archivo": "a1306ce4c97f.webp",
+  "ancho": 994,
+  "alto": 586
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/cv-07-datos-pegados.jpg": {
+  "archivo": "d68ae95d1ea2.webp",
+  "ancho": 994,
+  "alto": 586
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/cv-08-asociar-campos-1024x543.jpg": {
+  "archivo": "9d37244b66ee.webp",
+  "ancho": 1000,
+  "alto": 530
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/cv-09-conectar-datos.jpg": {
+  "archivo": "e97059a67145.webp",
+  "ancho": 710,
+  "alto": 600
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/cv-10-campos-vinculados-1024x543.jpg": {
+  "archivo": "961bf1869c7a.webp",
+  "ancho": 1000,
+  "alto": 530
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/cv-11-fichas-1024x417.jpg": {
+  "archivo": "4a27cf6eecc5.webp",
+  "ancho": 1000,
+  "alto": 407
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/docs-pegar-markdown-2026.png": {
+  "archivo": "8b365b901943.webp",
+  "ancho": 354,
+  "alto": 252
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/docs-preferencias-2026.png": {
+  "archivo": "a03ae40fa93e.webp",
+  "ancho": 505,
+  "alto": 571
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/doi-logo.png": {
+  "archivo": "93e6876843bb.webp",
+  "ancho": 180,
+  "alto": 180
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ds-01-pensamiento-profundo.jpg": {
+  "archivo": "71e80a9a9b0b.webp",
+  "ancho": 640,
+  "alto": 110
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ds-02-razonamiento.jpg": {
+  "archivo": "77240b41f936.webp",
+  "ancho": 620,
+  "alto": 560
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ds-03-codigo-ejecutar.jpg": {
+  "archivo": "b657efddd833.webp",
+  "ancho": 620,
+  "alto": 480
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ds-04-aplicacion.jpg": {
+  "archivo": "cdc792e639fc.webp",
+  "ancho": 794,
+  "alto": 763
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ds-05-copiar-descargar-1024x67.jpg": {
+  "archivo": "066efc60ac08.webp",
+  "ancho": 1000,
+  "alto": 65
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/edex-v2011-1024x640.png": {
+  "archivo": "b541b0b76113.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/elpx-translator-v0117.png": {
+  "archivo": "3a7e6c995561.webp",
+  "ancho": 980,
+  "alto": 417
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/execonvert-infografia-v090-1024x928.png": {
+  "archivo": "42ecbbcf906b.webp",
+  "ancho": 1000,
+  "alto": 906
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/execonvert-v090-1024x811.png": {
+  "archivo": "36b7e9613e2c.webp",
+  "ancho": 1000,
+  "alto": 792
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/exelearning-logo-2026.png": {
+  "archivo": "5a87d1498ecc.webp",
+  "ancho": 480,
+  "alto": 441
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ff-01-menu-seleccion.png": {
+  "archivo": "713c9bcd2d78.webp",
+  "ancho": 580,
+  "alto": 320
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ff-02-barra-lateral-1024x626.png": {
+  "archivo": "89a273ceb4b2.webp",
+  "ancho": 1000,
+  "alto": 611
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ff-03-controles-ia.png": {
+  "archivo": "ef3a67feec8d.webp",
+  "ancho": 620,
+  "alto": 600
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/ghostwriter-2026-1024x640.png": {
+  "archivo": "93391032fba6.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/gl-01-app-google.jpg": {
+  "archivo": "c95a87aa192c.webp",
+  "ancho": 600,
+  "alto": 275
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/gl-02-menu-fotos.jpg": {
+  "archivo": "ba0f79db1aa6.webp",
+  "ancho": 450,
+  "alto": 789
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/gl-03-aviso-historial.jpg": {
+  "archivo": "718e8a39f6a1.webp",
+  "ancho": 450,
+  "alto": 874
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/gl-04-cantharis-seleccion.jpg": {
+  "archivo": "c553e60b04e6.webp",
+  "ancho": 450,
+  "alto": 874
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/gl-05-cantharis-resultado.jpg": {
+  "archivo": "efdd8dac8223.webp",
+  "ancho": 450,
+  "alto": 874
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/gl-06-nezara-ninfa.jpg": {
+  "archivo": "45234f9c7f9e.webp",
+  "ancho": 450,
+  "alto": 874
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/gl-07-syritta.jpg": {
+  "archivo": "3bc7b5179a87.webp",
+  "ancho": 500,
+  "alto": 876
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/gl-08-ligustrum.jpg": {
+  "archivo": "b0a1189e5a23.webp",
+  "ancho": 500,
+  "alto": 876
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/gl-09-mangora.jpg": {
+  "archivo": "2ab8be3299fc.webp",
+  "ancho": 500,
+  "alto": 876
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/gl-10-xerotricha.jpg": {
+  "archivo": "3a6d0454250d.webp",
+  "ancho": 500,
+  "alto": 876
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/gl-11-conejo-excrementos.jpg": {
+  "archivo": "7044ea689ada.webp",
+  "ancho": 450,
+  "alto": 789
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/gm-01-modo.jpg": {
+  "archivo": "2f4747e6890d.webp",
+  "ancho": 540,
+  "alto": 280
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/gm-02-canvas.jpg": {
+  "archivo": "593f7323c29a.webp",
+  "ancho": 400,
+  "alto": 310
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/gm-03-tutor-1024x481.jpg": {
+  "archivo": "5b03352e2a85.webp",
+  "ancho": 1000,
+  "alto": 470
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/gm-04-barra-1024x34.jpg": {
+  "archivo": "ed211f2ed8f5.webp",
+  "ancho": 1000,
+  "alto": 33
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/gm-05-compartir.jpg": {
+  "archivo": "10953c50b7bd.webp",
+  "ancho": 446,
+  "alto": 360
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/gm-06-exportar.jpg": {
+  "archivo": "67c60bc4a415.webp",
+  "ancho": 300,
+  "alto": 120
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/hg-01-ficha-sencilla.png": {
+  "archivo": "6edd1a865123.webp",
+  "ancho": 699,
+  "alto": 686
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/hg-02-ficha-completa.png": {
+  "archivo": "3d32c77cbc0a.webp",
+  "ancho": 868,
+  "alto": 913
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/hg-10-canvas-2026-1024x526.jpg": {
+  "archivo": "515af284cf6b.webp",
+  "ancho": 1000,
+  "alto": 514
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/hg-11-tutor-ia-2026-1024x526.jpg": {
+  "archivo": "901fe6150cf8.webp",
+  "ancho": 1000,
+  "alto": 514
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/hg-12-seleccionar-2026-1024x526.jpg": {
+  "archivo": "eb73f9e6f52b.webp",
+  "ancho": 1000,
+  "alto": 514
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/hoja-notas-codigos-2026-1024x515.png": {
+  "archivo": "13e7d9c422fe.webp",
+  "ancho": 1000,
+  "alto": 503
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/icono-forma-agente-nube.png": {
+  "archivo": "77184cb6ecf9.webp",
+  "ancho": 128,
+  "alto": 128
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/icono-forma-aplicacion-escritorio.png": {
+  "archivo": "c7d01c0ac562.webp",
+  "ancho": 128,
+  "alto": 128
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/icono-forma-chat-web.png": {
+  "archivo": "10c25b7b68c1.webp",
+  "ancho": 128,
+  "alto": 128
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/icono-forma-consola.png": {
+  "archivo": "2e6d15104576.webp",
+  "ancho": 128,
+  "alto": 128
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/in-01-natusfera-inicio-1024x355.jpg": {
+  "archivo": "03ea7d4bc0c3.webp",
+  "ancho": 1000,
+  "alto": 347
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/in-02-observaciones.jpg": {
+  "archivo": "93cd2ce636ef.webp",
+  "ancho": 955,
+  "alto": 658
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/in-03-ubicacion-difusa.jpg": {
+  "archivo": "9265bae07801.webp",
+  "ancho": 975,
+  "alto": 465
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/in-04-identificaciones.jpg": {
+  "archivo": "2b8fcd33e9a4.webp",
+  "ancho": 975,
+  "alto": 290
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/in-05-hongos-collserola.jpg": {
+  "archivo": "62ed1376d3ff.webp",
+  "ancho": 955,
+  "alto": 580
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/in-06-sugerencias-movil.jpg": {
+  "archivo": "1c779c2716d1.webp",
+  "ancho": 600,
+  "alto": 1165
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/in-07-comparar-movil.jpg": {
+  "archivo": "ff03a7238652.webp",
+  "ancho": 600,
+  "alto": 1165
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/infografia-verificacion-2026-1024x572.png": {
+  "archivo": "144a0f4e18e8.webp",
+  "ancho": 1000,
+  "alto": 559
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/joplin-2026-1024x640.png": {
+  "archivo": "ecd5bf7d790e.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/mermaid-ejemplo-01-2026.png": {
+  "archivo": "888dd40dce6e.webp",
+  "ancho": 338,
+  "alto": 298
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/mermaid-ejemplo-02-2026.png": {
+  "archivo": "f45c9630b16b.webp",
+  "ancho": 338,
+  "alto": 298
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/mermaid-ejemplo-03-2026.png": {
+  "archivo": "dc940ecf1192.webp",
+  "ancho": 338,
+  "alto": 298
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/mermaid-ejemplo-04-2026.png": {
+  "archivo": "78016f7a6e4a.webp",
+  "ancho": 722,
+  "alto": 470
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/mermaid-ejemplo-05-2026.png": {
+  "archivo": "1c2c65ab116d.webp",
+  "ancho": 638,
+  "alto": 774
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/mermaid-ejemplo-06-2026.png": {
+  "archivo": "e8c76f18db3c.webp",
+  "ancho": 722,
+  "alto": 734
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/mermaid-ejemplo-07-2026.png": {
+  "archivo": "a07dc6c4ae3f.webp",
+  "ancho": 722,
+  "alto": 734
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/mermaid-ejemplo-08-2026-1024x181.png": {
+  "archivo": "b23b117c9d5f.webp",
+  "ancho": 1000,
+  "alto": 177
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/mermaid-ejemplo-09-2026-1024x263.png": {
+  "archivo": "8b1206f56f84.webp",
+  "ancho": 1000,
+  "alto": 257
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/mermaid-ejemplo-10-2026-1024x263.png": {
+  "archivo": "f8c6ffe97d0a.webp",
+  "ancho": 1000,
+  "alto": 257
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/mermaid-ejemplo-11-2026-1024x263.png": {
+  "archivo": "66af249452ca.webp",
+  "ancho": 1000,
+  "alto": 257
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/mermaid-live-2026-1024x620.png": {
+  "archivo": "d4022cdee1c4.webp",
+  "ancho": 1000,
+  "alto": 605
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/mermaid-live-acciones-2026.png": {
+  "archivo": "54a7d0fffd5f.webp",
+  "ancho": 462,
+  "alto": 280
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/mk-01-claude-lista-1024x537.jpg": {
+  "archivo": "af0cee063811.webp",
+  "ancho": 1000,
+  "alto": 524
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/mk-02-editor-mapa-1024x612.jpg": {
+  "archivo": "90294f74f93b.webp",
+  "ancho": 1000,
+  "alto": 598
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/mk-03-exportar-1024x249.jpg": {
+  "archivo": "4a70284a377a.webp",
+  "ancho": 1000,
+  "alto": 243
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/mk-04-html-interactivo-1024x612.jpg": {
+  "archivo": "9f07f6ed2f4a.webp",
+  "ancho": 1000,
+  "alto": 598
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/mk-05-marksnip-1024x630.jpg": {
+  "archivo": "b06d400c28e0.webp",
+  "ancho": 1000,
+  "alto": 615
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/mk-06-marksnip-markmap-1024x612.jpg": {
+  "archivo": "37734f0494fe.webp",
+  "ancho": 1000,
+  "alto": 598
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/nb-01-cuaderno-1024x498.jpg": {
+  "archivo": "5e1869911c8d.webp",
+  "ancho": 1000,
+  "alto": 486
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/nb-02-anadir-fuentes-1024x498.jpg": {
+  "archivo": "fce95c953b8a.webp",
+  "ancho": 1000,
+  "alto": 486
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/nb-03-chat-citas-1024x498.jpg": {
+  "archivo": "544b32547074.webp",
+  "ancho": 1000,
+  "alto": 486
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/nb-04-guia-fuente-1024x498.jpg": {
+  "archivo": "7ae0f426c1b5.webp",
+  "ancho": 1000,
+  "alto": 486
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/nb-05-configurar-conversacion-1024x508.png": {
+  "archivo": "758535b42c9e.webp",
+  "ancho": 1000,
+  "alto": 496
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/nb-06-compartir-cuaderno.png": {
+  "archivo": "91e8db8f6a17.webp",
+  "ancho": 590,
+  "alto": 683
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/rd-exe-01-botones-codigo.jpg": {
+  "archivo": "b5f07a559dd0.webp",
+  "ancho": 640,
+  "alto": 126
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/rd-exe-02-pegar-fragmento.jpg": {
+  "archivo": "143d8e31d965.webp",
+  "ancho": 388,
+  "alto": 324
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/rd-exe-03-aplicacion-insertada-1024x309.jpg": {
+  "archivo": "c27f991dea18.webp",
+  "ancho": 1000,
+  "alto": 302
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/rd-exe-04-boton-multimedia.jpg": {
+  "archivo": "4757becca38a.webp",
+  "ancho": 640,
+  "alto": 126
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/rd-exe-05-medio-iframe.jpg": {
+  "archivo": "a88f8ada202b.webp",
+  "ancho": 486,
+  "alto": 430
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/rd-wp-html-personalizado.jpg": {
+  "archivo": "c9132ee28b89.webp",
+  "ancho": 772,
+  "alto": 536
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/rutas-ign-1.1.jpg": {
+  "archivo": "dfef6920e487.webp",
+  "ancho": 720,
+  "alto": 1280
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/rutas-ign-img13.png": {
+  "archivo": "3e4dd75e07f5.webp",
+  "ancho": 810,
+  "alto": 340
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/rutas-ign-img14.png": {
+  "archivo": "d5347a6017bf.webp",
+  "ancho": 914,
+  "alto": 589
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/rutas-ign-img3.1.png": {
+  "archivo": "866caca2edcc.webp",
+  "ancho": 335,
+  "alto": 434
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/rutas-ign-mapa.png": {
+  "archivo": "15b4d1bc95f7.webp",
+  "ancho": 929,
+  "alto": 591
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/rutas-ign-photo5877527101375099336.jpg": {
+  "archivo": "3cdea16e8a4e.webp",
+  "ancho": 720,
+  "alto": 1280
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/rutas-ign-photo5877527101375099339.jpg": {
+  "archivo": "b69ee5596030.webp",
+  "ancho": 720,
+  "alto": 1280
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/sirena-diagrama-chatgpt-2026-1024x640.png": {
+  "archivo": "24e97f3c8aea.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/svg-celula-chatgpt-v2-1024x647.png": {
+  "archivo": "8cf63d24e4c4.webp",
+  "ancho": 1000,
+  "alto": 632
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/svg-celula-claude-1024x724.png": {
+  "archivo": "0578ab9f70c5.webp",
+  "ancho": 1000,
+  "alto": 707
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/svg-celula-gemini-1024x724.png": {
+  "archivo": "0df437524bb1.webp",
+  "ancho": 1000,
+  "alto": 707
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/11/svg-montana-chatgpt-1024x508.png": {
+  "archivo": "c60dcf9aa943.webp",
+  "ancho": 1000,
+  "alto": 496
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-vilamussol-1024x1024.jpg": {
+  "archivo": "bf06e010a2f9.webp",
+  "ancho": 1000,
+  "alto": 1000
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/01-capas-v4-1024x666.png": {
+  "archivo": "f29bdf41409f.webp",
+  "ancho": 1000,
+  "alto": 650
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/01-pueblo-v2-1024x640.jpg": {
+  "archivo": "a6dd386641fd.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/02-ficha-vecino-v2-1024x640.jpg": {
+  "archivo": "d498b97c8a64.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/03-concejo-1024x248.jpg": {
+  "archivo": "7737c3d86995.webp",
+  "ancho": 1000,
+  "alto": 242
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/03-herramientas-vibe-coding-cuatro-pasos-v3-1024x740.png": {
+  "archivo": "f0310bc1c4cd.webp",
+  "ancho": 1000,
+  "alto": 723
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/04-bando-1024x640.jpg": {
+  "archivo": "90850dccd90f.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/05-cronica-1024x640.jpg": {
+  "archivo": "cbb3d603f3c6.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/06-leyes-1024x640.jpg": {
+  "archivo": "18041ec127d1.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/07-repeticion-1024x640.jpg": {
+  "archivo": "6d648e967423.webp",
+  "ancho": 1000,
+  "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/08-esquema-v2-1024x922.png": {
+  "archivo": "1b9db9a7e05f.webp",
+  "ancho": 1000,
+  "alto": 900
+ },
+ "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUFrFmWvT47DPkfDy9iuNCf6pZLKdKxgCe7g&s": {
+  "archivo": "2f1df5d36913.webp",
+  "ancho": 225,
+  "alto": 225
+ },
+ "https://exe-style-editor.github.io/app/favicon.svg": {
+  "archivo": "d111f5f29dce.svg"
+ },
+ "https://execonvert.github.io/favicon.svg": {
+  "archivo": "7cf78c67ce4d.svg"
+ },
+ "https://i.ytimg.com/vi/1XkVvjbbiss/hqdefault.jpg": {
+  "archivo": "3481a5526114.webp",
+  "ancho": 480,
+  "alto": 360
+ },
+ "https://i.ytimg.com/vi/E66tcD20B6o/hqdefault.jpg": {
+  "archivo": "eaea5f93c231.webp",
+  "ancho": 480,
+  "alto": 360
+ },
+ "https://i.ytimg.com/vi/ICs7Gp4tnSk/hqdefault.jpg": {
+  "archivo": "b54c444f7d80.webp",
+  "ancho": 480,
+  "alto": 360
+ },
+ "https://i.ytimg.com/vi/ImCxDy0eL24/hqdefault.jpg": {
+  "archivo": "490f9f754ab2.webp",
+  "ancho": 480,
+  "alto": 360
+ },
+ "https://i.ytimg.com/vi/ODnMtuSFnVs/hqdefault.jpg": {
+  "archivo": "3c74e5dc9c4f.webp",
+  "ancho": 480,
+  "alto": 360
+ },
+ "https://i.ytimg.com/vi/OiRxazqBTdc/hqdefault.jpg": {
+  "archivo": "9f0260a89924.webp",
+  "ancho": 480,
+  "alto": 360
+ },
+ "https://i.ytimg.com/vi/PbSbuF1EVhE/hqdefault.jpg": {
+  "archivo": "881d265b833d.webp",
+  "ancho": 480,
+  "alto": 360
+ },
+ "https://i.ytimg.com/vi/SCDuQN6s_hU/hqdefault.jpg": {
+  "archivo": "c1e6fa07a124.webp",
+  "ancho": 480,
+  "alto": 360
+ },
+ "https://i.ytimg.com/vi/Sz64CskmLdI/hqdefault.jpg": {
+  "archivo": "6766ced6b6dc.webp",
+  "ancho": 480,
+  "alto": 360
+ },
+ "https://i.ytimg.com/vi/UEOlQbahUpw/hqdefault.jpg": {
+  "archivo": "d191fc294b55.webp",
+  "ancho": 480,
+  "alto": 360
+ },
+ "https://i.ytimg.com/vi/YfvTA7wRhrs/hqdefault.jpg": {
+  "archivo": "2bb387b1ece0.webp",
+  "ancho": 480,
+  "alto": 360
+ },
+ "https://i.ytimg.com/vi/eR-iS_hu99g/hqdefault.jpg": {
+  "archivo": "0c619c3502a7.webp",
+  "ancho": 480,
+  "alto": 360
+ },
+ "https://i.ytimg.com/vi/is-n_RwgZk8/hqdefault.jpg": {
+  "archivo": "7dc75ebc3a97.webp",
+  "ancho": 480,
+  "alto": 360
+ },
+ "https://i.ytimg.com/vi/oufjGqxAW8I/hqdefault.jpg": {
+  "archivo": "abeabc3fb1ed.webp",
+  "ancho": 480,
+  "alto": 360
+ },
+ "https://i.ytimg.com/vi/xDoVQHgYU4c/hqdefault.jpg": {
+  "archivo": "6f8e931d6023.webp",
+  "ancho": 480,
+  "alto": 360
+ },
+ "https://mermaid.ink/img/pako:eNqNU-Fu2jAQfhXLv6hkIpyQAFmFxAoBqk2auv3aMk0muYA1x0ZxspYiHmlP0Rerk9BANNgWyT7n7vu-s32-PY5UDNjHoVxnbLtBHx5Cicw3-Tb_9AVtIdNKMsGfWay-1xFdrGpoiG9X46XUeVZEEVcSdIhryF3nQQkUg0BG5Kb2zTotKFqDhIwJ0LerbNy1LOvNHvH1HNA2rQSB3kL08jvhEdOIXqEH9j-I9l_zhhJk3HbUo336SRZt-C-lzVlRzHLV3MC8cwwhetRdNB775kz9uh6_dLPLRmVyZf_3DeL9FUSVO5QB7XbHS2NtYxehvD-ZeRlf1ouSEQmm9RQSlPIfoHMuFEq4EP4OhFCPBEVKqMxfCRb9fHfGQHdkSmYkIAElgU0C58QvE1xWprX0OgOQb8qPG55DS3lOFmeUKlJNf-o5_7fVS5t0agAmOIUsZTw2fbKvHgLON5BCiH2zjCFhhcjLCh0MlBW5-ryTEfZN9YDgYmseBkw5M2VOsZ8woRvvLOa5yhrnlsmvSp1AUIU_1g1a9WmFwf4eP2GfUtfynMHQsb0-9XrU9QjeGffAsVzz3_P63mhge653IPi5ku1Zg5HrjWifOsOhRx3qHl4BLIlAEA?type=png": {
+  "archivo": "b0b8f17feaa2.webp",
+  "ancho": 802,
+  "alto": 785
+ },
+ "https://raw.githubusercontent.com/jjdeharo/gist/refs/heads/main/bilateria/miae/miaev2.png": {
+  "archivo": "bfc73c025404.webp",
+  "ancho": 1000,
+  "alto": 558
+ },
+ "https://visor-webzip.github.io/favicon.svg": {
+  "archivo": "8f44b4a54588.svg"
+ }
+}
