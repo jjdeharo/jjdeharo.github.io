@@ -57,6 +57,19 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     if (!(await p.locator('#tablon').isVisible()) || (await p.locator('#tablon .notas li').count()) < 3) mal('el letrero no abre el tablón');
     const enElBlog = JSON.parse(fs.readFileSync(new URL('../datos/blog.json', import.meta.url))).length;
     if ((await p.locator('#tablon .archivo li').count()) !== enElBlog) mal('la lista del tablón no tiene todos los artículos');
+    if (ancho === 390) {
+      for (const width of [317, ancho]) {
+        await p.setViewportSize({ width, height: alto });
+        const dosFilas = await p.locator('.rotulo-tablon').evaluate((cabecera) => {
+          const caja = (selector) => cabecera.querySelector(selector).getBoundingClientRect();
+          const titulo = caja('h2'), blog = caja('.al-blog'), buscador = caja('#q-blog'), cerrar = caja('.cerrar');
+          return titulo.bottom > blog.top && blog.bottom > titulo.top && titulo.right <= blog.left &&
+            buscador.top >= Math.max(titulo.bottom, blog.bottom) && cerrar.top < buscador.bottom &&
+            cerrar.bottom > buscador.top && cerrar.left >= buscador.right && cerrar.width >= 44 && cerrar.height >= 44;
+        });
+        if (!dosFilas) mal(`a ${width} px la cabecera del tablón no queda en dos filas con el cierre junto al buscador`);
+      }
+    }
     await revisar('tablón');
     // El cartel luminoso del letrero: no lo leen los lectores de pantalla y no ensancha el letrero
     if ((await p.locator('#letrero .luminoso[aria-hidden=true] .cinta span').count()) < 2) mal('el cartel luminoso del letrero no tiene los títulos');

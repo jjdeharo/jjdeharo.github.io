@@ -35,6 +35,9 @@ La página no se conecta con ningún otro servidor (ADR 1).
   Lo escrito se queda mientras el tablón está abierto, para volver a los resultados después de leer
   uno; las flechas de un artículo abierto desde ellos siguen su orden. Las categorías y etiquetas
   de un artículo buscan también en el blog, sin cerrar el tablón.
+  En móvil, el rótulo y «Ir al blog» comparten la primera fila, y el buscador y el cierre, la
+  segunda. La cabecera tiene dos filas definidas para que el cierre no ocupe una tercera al
+  estrecharse la pantalla y quede más sitio para los artículos.
 - `herramientas/blog.mjs` guarda el texto de cada artículo en `recursos/blog/articulos/`, y la
   página lo pide al abrirlo (de su mismo sitio), para no cargar 2,6 MB de texto en cada visita.
   Las imágenes se reducen a 1000 px de ancho y se pasan a WebP con `sharp` (unas 480, 17 MB);

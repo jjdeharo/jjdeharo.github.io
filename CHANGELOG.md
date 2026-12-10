@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.17.1 · 2026-12-10
+
+- En el móvil, la cabecera del tablón de Bilateria ocupa dos filas y el cierre queda a la derecha del buscador.
+
 ## 1.17.0 · 2026-12-10
 
 - Un buscador solo para el blog dentro del tablón: los resultados salen en el mismo tablón y cada artículo se lee allí.
