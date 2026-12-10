@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.15.0 · 2026-12-10
+
+EduMedia-IAG, en el letrero de los grupos de Telegram, que pasa a dos filas para no tapar la campana.
+
 ## 1.14.0 · 2026-12-10
 
 - El buscador encuentra también los artículos del blog, por su título, sus categorías y etiquetas o su resumen.

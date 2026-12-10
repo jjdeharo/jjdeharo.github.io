@@ -106,6 +106,7 @@ const TELEGRAM = 'M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12
 const grupos = `<div class="letrero grupos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path fill="#229ed9" d="${TELEGRAM}"/></svg>` +
   [['chatgpt', 'ChatGPT-IA-edu', 'ChatGPTedu', 'Uso de la inteligencia artificial en educación: experiencias, herramientas y dudas.'],
     ['vce', 'Vibe Coding Educativo', 'vceduca', 'Creación de aplicaciones educativas con IA, describiendo con palabras lo que se quiere.'],
+    ['edumedia', 'EduMedia-IAG', 'EduMediaIAG', 'IA generativa para crear audio, vídeo e imagen en las propuestas didácticas.'],
     ['exelearning', 'eXeLearning', 'eXeLearning', 'Ayuda y recursos para quienes crean materiales didácticos con el programa eXeLearning.']].map(([id, nombre, tg, trata]) =>
     `<a href="https://t.me/${tg}" target="_blank" rel="noopener" aria-describedby="trata-${id}"><img src="recursos/grupos/${id}.webp" width="160" height="160" alt=""><i class="oculto">Grupo de Telegram </i><span>${nombre.replace(/ (?=\w+$)/, ' <br>')}</span><small id="trata-${id}" aria-hidden="true"><b>${nombre}</b>${trata}</small></a>`).join('') + '</div>';
 
