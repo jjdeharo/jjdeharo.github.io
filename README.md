@@ -55,7 +55,8 @@ principal (`"ciencias:genetica"` es el tema y su apartado); `buscar`, palabras q
 no salen en la ficha y deben encontrarla; `recorte`, el trozo de dibujo que hace
 de imagen cuando no se puede hacer una captura; `orden`, un número para que una
 colección y sus aplicaciones salgan delante y seguidas; y `alta`, la fecha de las que
-no están en Vibe Coding Educativo, para que salgan en «Nuevas».
+no están en Vibe Coding Educativo, para que salgan en «Nuevos» (la escalera; su lista, «Últimos recursos», lleva además el
+número del día del Diario y el último artículo del blog).
 
 El porqué de cada decisión está en [docs/adr](docs/adr/README.md).
 

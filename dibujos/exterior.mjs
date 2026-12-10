@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Dibujos: CC BY-SA 4.0, © 2026 Juan José de Haro
 // El tejado, los árboles y la farola que rodean el edificio.
-import { r, c, e, p, l, g, TINTA } from './piezas.mjs';
+import { r, c, e, p, l, g, TINTA, persona, PIEL, PELO } from './piezas.mjs';
 
 // Espadaña con la campana, en el centro del tejado (140 × 92)
 export const campana = `<svg class="campana" viewBox="0 0 140 92" aria-hidden="true">` +
@@ -26,3 +26,16 @@ export const sol = `<svg class="sol" viewBox="-50 -50 100 100" aria-hidden="true
   c(0, 0, 30, '#ffb01f') + c(0, 0, 27, '#ffd24d') + p('M-20-4A20 20 0 0 1-4-20Q-12-14-20-4z', '#ffe9a0') + '</svg>';
 export const luna = `<svg class="luna" viewBox="-50 -50 100 100" aria-hidden="true">` + c(0, 0, 36, '#1b2655') + p('M9-34.900A36 36 0 1 0 34.900 9A29 29 0 1 1 9-34.900z', '#fbeebc') +
   c(-25, 3, 4.500, '#e3cf8e') + c(-14, 22, 3.500, '#e3cf8e') + c(6, 30, 3, '#e3cf8e') + c(-24, -12, 2.500, '#e3cf8e') + '</svg>';
+
+// El quiosquero, detrás del mostrador del quiosco de prensa, entre estantes de revistas
+const revistas = (x, y) => ['#3f7fd0', '#e2574c', '#f2b632', '#3fa66b', '#8a5cc2', '#e2574c', '#3f7fd0'].map((color, i) =>
+  r(x + i * 8, y - 22 + (i % 3) * 2, 7, 22 - (i % 3) * 2, color, 1)).join('');
+export const quiosquero = `<svg class="quiosquero" viewBox="0 0 200 96" aria-hidden="true">` +
+  r(0, 0, 200, 96, '#f3e2b8') + r(0, 0, 200, 6, '#e6cf98') +
+  revistas(6, 34) + r(4, 34, 60, 4, '#b98549') + revistas(6, 68) + r(4, 68, 60, 4, '#b98549') +
+  revistas(138, 34) + r(136, 34, 60, 4, '#b98549') + revistas(138, 68) + r(136, 68, 60, 4, '#b98549') +
+  persona({ x: 100, y: 132, piel: PIEL.morena, pelo: PELO.negro, peinado: 'rizado', ropa: '#e2574c', mira: 0, gafas: true,
+    bi: [-24, -66, -30, -54], bd: [24, -66, 30, -54] }) +
+  r(0, 78, 200, 18, '#2f6b4a') + r(0, 78, 200, 4, '#4f8f6a') +
+  // Un montón de periódicos en el mostrador
+  r(150, 70, 34, 8, '#fbf7ec', 1) + l('M152 73H182M152 75.500H176', '#9aa1ad', 1) + `</svg>`;

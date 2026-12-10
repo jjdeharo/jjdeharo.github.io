@@ -110,6 +110,25 @@
     document.title = `${rotulo}. IES Bilateria`;
   }
 
+  // Los últimos recursos: arriba, el número de hoy del Diario y el último artículo del blog; debajo, las últimas
+  // aplicaciones y recursos del catálogo
+  function verNuevos() {
+    const rotulo = 'Últimos recursos';
+    verLista(rotulo, fichas.filter((f) => f.dataset.alta).sort((a, b) => b.dataset.alta.localeCompare(a.dataset.alta)).slice(0, 15));
+    const arriba = [];
+    const periodico = $('#quiosco .periodico');
+    if (periodico) {
+      const img = periodico.querySelector('img'), fecha = periodico.querySelector('time');
+      arriba.push(el('article', { class: 'app articulo' },
+        img ? el('img', { class: 'miniatura', src: img.getAttribute('src'), width: 150, height: 150, loading: 'lazy', decoding: 'async', alt: '' }) : el('span', { class: 'miniatura sin', 'aria-hidden': 'true' }, 'D'),
+        el('a', { class: 'abrir', href: '#diario' }, el('strong', {}, 'Diario de IA Educativa')),
+        el('time', { datetime: fecha.getAttribute('datetime') }, fecha.textContent), el('span', {}, periodico.querySelector('strong').textContent)));
+    }
+    const [ultimo] = [...articulos].sort((a, b) => b.fecha.localeCompare(a.fecha));
+    if (ultimo) arriba.push(tarjeta(ultimo));
+    if (arriba.length) contenido.querySelector('.apps > .rejilla').before(rejilla(arriba, 'articulos destacados'));
+  }
+
   // Todas las palabras tienen que estar; primero las que las llevan en el nombre
   const con = (s, p) => new RegExp('(^|[^a-z0-9])' + p.replace(/[^a-z0-9]/g, '.')).test(s);
   function buscar(texto) {
@@ -255,14 +274,13 @@
   // Cada paso dentro de una ventana se apunta en el historial con su profundidad, para salir de una vez al cerrarla
   const ir = (h) => { history.pushState({ hondo: (history.state?.hondo || 0) + 1 }, '', '#' + h); cambiar(); };
   // Al cerrar, se vuelve atrás hasta antes de abrirla; si se había entrado con la ventana abierta (un enlace
-  // compartido), se queda la portada. Lo que se pidió hacer después de cerrar, como buscar una etiqueta, se hace entonces
-  let cerrando = false, despues = '';
-  const luego = () => { if (despues) { location.hash = despues; despues = ''; } };
+  // compartido), se queda la portada
+  let cerrando = false;
   addEventListener('popstate', () => {
     if (!cerrando) return;
     cerrando = false;
     if (ventanaDe(decodeURIComponent(location.hash.slice(1)))) history.replaceState(null, '', location.pathname + location.search);
-    cambiar(); luego();
+    cambiar();
   });
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#blog"], a[href^="#diario"]');
@@ -281,7 +299,6 @@
       if (hondo) { cerrando = true; history.go(-hondo); return; }
       history.replaceState(null, '', location.pathname + location.search);
       if (ventanaDe(antes)) { antes = ''; pintar(); }
-      luego();
     });
     ventana.querySelector('.cerrar').onclick = () => ventana.close();
     // Pulsar fuera también la cierra
@@ -315,13 +332,32 @@
 
   // El tablón: las hojas de los últimos artículos y la lista de todos, por años; o un artículo
   const corcho = $('#tablon .corcho'), lectura = $('#tablon .lectura'), archivo = $('#tablon .archivo');
+  // Un artículo en una lista del tablón: su miniatura, su título y su fecha
+  const itemBlog = (a) => el('li', {}, el('a', { href: '#blog/' + a.slug },
+    a.miniatura ? el('img', { src: 'recursos/blog/miniaturas/' + a.miniatura, width: 150, height: 150, loading: 'lazy', decoding: 'async', alt: '' }) : el('span', { class: 'sin', 'aria-hidden': 'true' }, 'B'),
+    el('span', {}, el('strong', {}, a.titulo), el('time', { datetime: a.fecha }, fechaLarga(a.fecha)))));
+  // El buscador del tablón: busca solo en el blog y deja los resultados en el mismo tablón, en lugar de las hojas y la
+  // lista. Lo escrito se queda mientras la página está abierta, para volver a los resultados después de leer uno
+  const qBlog = $('#q-blog'), encontrados = $('#tablon .encontrados'), hayBlog = $('#tablon .hay-en-el-blog');
+  let enLista = articulos; // el orden que siguen las flechas: los resultados de la búsqueda, si la hay
+  function buscarEnElBlog() {
+    const texto = qBlog.value.trim(), lista = texto ? buscarArticulos(texto) : [];
+    enLista = texto ? lista : articulos;
+    encontrados.hidden = !texto; $('#tablon .notas').hidden = archivo.hidden = Boolean(texto);
+    $('#tablon .tablon-portada > h3').hidden = Boolean(texto);
+    encontrados.replaceChildren(...lista.map(itemBlog));
+    hayBlog.textContent = !texto ? '' : lista.length ? `${lista.length === 1 ? 'Un artículo' : lista.length + ' artículos'} con «${texto}»` : `Ningún artículo con «${texto}». Prueba con otra palabra.`;
+  }
+  // Si se escribe mientras se lee un artículo, se vuelve a la lista con los resultados
+  qBlog.addEventListener('input', () => { buscarEnElBlog(); if (!lectura.hidden) ir('blog'); else corcho.scrollTop = 0; });
+  $('#tablon').addEventListener('close', () => { if (qBlog.value) { qBlog.value = ''; buscarEnElBlog(); } });
+  qBlog.form.addEventListener('submit', (e) => { e.preventDefault(); qBlog.blur(); });
+  qBlog.addEventListener('keydown', (e) => { if (e.key === 'Escape' && qBlog.value) { e.preventDefault(); e.stopPropagation(); qBlog.value = ''; buscarEnElBlog(); } });
   function listaDelBlog() {
     if (archivo.querySelector('ul')) return;
     const porAnyo = Map.groupBy ? Map.groupBy(articulos, (a) => a.fecha.slice(0, 4)) : articulos.reduce((m, a) => m.set(a.fecha.slice(0, 4), [...(m.get(a.fecha.slice(0, 4)) || []), a]), new Map());
     archivo.firstElementChild.append(el('span', {}, ` (${articulos.length})`));
-    for (const [anyo, lista] of porAnyo) archivo.append(el('h4', {}, anyo), el('ul', {}, ...lista.map((a) => el('li', {}, el('a', { href: '#blog/' + a.slug },
-      a.miniatura ? el('img', { src: 'recursos/blog/miniaturas/' + a.miniatura, width: 150, height: 150, loading: 'lazy', decoding: 'async', alt: '' }) : el('span', { class: 'sin', 'aria-hidden': 'true' }, 'B'),
-      el('span', {}, el('strong', {}, a.titulo), el('time', { datetime: a.fecha }, fechaLarga(a.fecha))))))));
+    for (const [anyo, lista] of porAnyo) archivo.append(el('h4', {}, anyo), el('ul', {}, ...lista.map(itemBlog)));
   }
   // Las mismas piezas que pone construir.mjs en las noticias del diario
   const escH = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -351,12 +387,12 @@
     leyendo = slug;
     const titulo = el('h3', { id: 'lectura-titulo', tabindex: -1 }, a.titulo), cuerpo = el('div', { class: 'cuerpo-articulo' }, el('p', { class: 'cargando' }, 'Cargando el artículo…'));
     // Arriba, la vuelta a la lista y las flechas al artículo anterior y al siguiente de la lista; al final, los mismos con su título
-    const i = articulos.indexOf(a), previo = articulos[i - 1], proximo = articulos[i + 1];
+    const orden = enLista.includes(a) ? enLista : articulos, i = orden.indexOf(a), previo = orden[i - 1], proximo = orden[i + 1];
     const barra = el('div'), final = el('div');
     barra.innerHTML = pasosHtml('#blog', 'Todos los artículos', previo && ['#blog/' + previo.slug, previo.titulo], proximo && ['#blog/' + proximo.slug, proximo.titulo], 'Artículo');
     final.innerHTML = siguientesHtml(previo && ['#blog/' + previo.slug, previo.titulo], proximo && ['#blog/' + proximo.slug, proximo.titulo], 'Artículo');
     lectura.replaceChildren(...barra.childNodes, titulo,
-      el('p', { class: 'datos' }, el('time', { datetime: a.fecha }, fechaLarga(a.fecha)), ...a.etiquetas.flatMap((e) => [' · ', el('a', { href: '#buscar=' + encodeURIComponent(e) }, e)])),
+      el('p', { class: 'datos' }, el('time', { datetime: a.fecha }, fechaLarga(a.fecha)), ...a.etiquetas.flatMap((e) => [' · ', el('a', { href: '#blog', 'data-buscar': e, title: `Buscar en el blog: ${e}` }, e)])),
       cuerpo, el('p', { class: 'en-el-blog' }, el('a', { href: a.url, target: '_blank', rel: 'noopener' }, 'Leer en el blog y comentar')), ...final.childNodes);
     corcho.scrollTop = 0; titulo.focus({ preventScroll: true });
     document.title = `${a.titulo}. IES Bilateria`;
@@ -370,7 +406,13 @@
     }
   }
   // Una etiqueta del artículo busca en el instituto: primero se cierra el tablón
-  lectura.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#buscar="]'); if (a) { e.preventDefault(); despues = a.getAttribute('href'); $('#tablon').close(); } });
+  // Una categoría o etiqueta del artículo busca los artículos que la llevan, en el mismo tablón
+  lectura.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-buscar]');
+    if (!a) return;
+    e.preventDefault(); e.stopPropagation();
+    qBlog.value = a.dataset.buscar; buscarEnElBlog(); ir('blog');
+  }, true);
 
   let antes = '';
   function pintar() {
@@ -383,7 +425,7 @@
     if (document.activeElement !== q) q.value = texto;
     if (t) verTema(t);
     else if (h === 'todas') verLista('Todo el instituto', [...fichas].sort(alfabetico), [`${fichas.length}, por orden alfabético.`]);
-    else if (h === 'nuevas') verLista('Últimas aplicaciones', fichas.filter((f) => f.dataset.alta).sort((a, b) => b.dataset.alta.localeCompare(a.dataset.alta)).slice(0, 15));
+    else if (h === 'nuevas') verNuevos();
     else if (h === 'azar') verAzar();
     else if (h === 'creditos') verCreditos();
     else if (ids.length) {

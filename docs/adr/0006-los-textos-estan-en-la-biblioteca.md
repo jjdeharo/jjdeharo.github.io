@@ -19,7 +19,7 @@ tiene sustituto, los artículos que solo presentan una aplicación que ya tiene 
 noticias y la opinión, que están en el blog.
 
 Los textos se añaden a mano en `datos/catalogo.json`, sin `alta`, para que no llenen
-«Nuevas». La imagen de los que no tienen página propia que capturar es su cubierta,
+«Nuevos». La imagen de los que no tienen página propia que capturar es su cubierta,
 entera, en una estantería; si no tienen cubierta, una encuadernación dibujada. Las hace
 `herramientas/cubiertas.mjs`.
 

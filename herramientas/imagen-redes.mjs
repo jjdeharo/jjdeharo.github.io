@@ -13,6 +13,11 @@ await p.addStyleTag({ content: `
   body { height: 630px; overflow: hidden; }
   #portada { --an: 157px !important; padding-top: 100px !important; overflow: visible !important; }
   .losa { font-size: 11px !important; height: 30px !important; padding: 0 7px !important; gap: 2px !important; white-space: nowrap; }
+  /* El periódico del quiosco, sin la fecha ni el titular del día, para que la imagen no se quede atrasada */
+  .periodico time, .periodico strong { display: none !important; }
+  /* Y el cartel luminoso, con un rótulo fijo en lugar de los títulos del día */
+  .letrero .cinta { visibility: hidden; }
+  .letrero .luminoso::before { content: 'Últimos artículos'; position: absolute; left: 0; right: 0; text-align: center; }
   .cesped { height: 96px !important; display: flex; align-items: center; justify-content: space-between; padding: 0 44px; color: #12301c; }
   .cesped::before { content: 'IES Bilateria'; font-size: 46px; font-weight: 700; letter-spacing: -.025em; }
   .cesped::after { content: '@jjdeharo · CC BY-SA 4.0'; font-size: 20px; }` });

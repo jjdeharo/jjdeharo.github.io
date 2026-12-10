@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { AULAS } from '../dibujos/aulas.mjs';
-import { campana, antena, arboles, sol, luna } from '../dibujos/exterior.mjs';
+import { campana, antena, arboles, sol, luna, quiosquero } from '../dibujos/exterior.mjs';
 
 const RAIZ = new URL('..', import.meta.url);
 const leer = (f) => fs.readFileSync(new URL(f, RAIZ), 'utf8');
@@ -98,7 +98,7 @@ const aula = (t) => `<a class="aula${t.id === 'casa' ? ' casa' : ''}" style="--p
 const hueco = (d, ir, rotulo, ayuda) => `<a class="hueco" href="#${ir}" title="${ayuda}"><svg viewBox="0 0 150 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use href="#d-${d}"/></svg><span class="losa"><b>${rotulo}</b></span></a>`;
 const puerta = `<a class="hueco puerta" href="#todas" title="Todo, por orden alfabético"><svg viewBox="0 0 150 250" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><use href="#d-puerta"/></svg><span class="losa"><b>Todo</b></span></a>`;
 const A = temas.map(aula);
-const plantas = [...A.slice(0, 2), hueco('escalera', 'nuevas', 'Nuevas', 'Las últimas aplicaciones'), ...A.slice(2, 4), ...A.slice(4, 6), hueco('escalera2', 'azar', 'Al azar', 'Unos cuantos recursos al azar'), ...A.slice(6, 8), ...A.slice(8, 10), puerta, ...A.slice(10)].join('\n');
+const plantas = [...A.slice(0, 2), hueco('escalera', 'nuevas', 'Nuevos', 'Los últimos recursos'), ...A.slice(2, 4), ...A.slice(4, 6), hueco('escalera2', 'azar', 'Al azar', 'Unos cuantos recursos al azar'), ...A.slice(6, 8), ...A.slice(8, 10), puerta, ...A.slice(10)].join('\n');
 const defs = Object.entries(AULAS).map(([id, f]) => `<symbol id="d-${id}" viewBox="0 0 ${/escalera|puerta/.test(id) ? 150 : 400} 250">${f().replace(/(\d\.\d)0+(?=\D)/g, '$1')}</symbol>`).join('\n');
 
 // Los grupos de Telegram, en un letrero del tejado: el icono de Telegram y, de cada grupo, su foto y su nombre
@@ -113,6 +113,11 @@ const grupos = `<div class="letrero grupos"><svg viewBox="0 0 24 24" aria-hidden
 // Los últimos artículos del blog, en el tablón de anuncios que abre el letrero del tejado. Cada hoja abre su artículo,
 // que se lee en el mismo tablón (#blog/artículo); debajo, la lista de todos (la hace web.js)
 const fecha = (f) => new Date(f + 'T12:00:00Z').toLocaleDateString('es', { day: 'numeric', month: 'long', timeZone: 'UTC', ...(f.slice(0, 4) !== String(new Date().getFullYear()) && { year: 'numeric' }) });
+// En el letrero, un cartel luminoso por el que pasan los títulos de los tres últimos. La cinta lleva los títulos dos
+// veces para que la vuelta no se note; su velocidad no depende de lo largos que sean (unos 6 caracteres por segundo)
+const titulares = json('datos/articulos.json').slice(0, 3).map((a) => esc(a.titulo));
+const pasada = titulares.map((t) => `<span>${t}</span><i>•</i>`).join('');
+const luminoso = titulares.length ? `<span class="luminoso" aria-hidden="true"><span class="cinta" style="--vuelta:${Math.round(titulares.join('   ').length / 6)}s">${pasada}${pasada}</span></span>` : '';
 const articulos = json('datos/articulos.json').map((a) => `<li><a class="hoja" href="${a.slug ? `#blog/${esc(a.slug)}` : `${esc(a.url)}" target="_blank" rel="noopener`}">` +
   (a.imagen ? `<img src="recursos/blog/${a.imagen}" width="${a.ancho}" height="${a.alto}" loading="lazy" decoding="async" alt="">` : '') +
   `<span><time datetime="${a.fecha}">${fecha(a.fecha)}</time><strong>${esc(a.titulo)}</strong><span class="resumen">${esc(a.resumen)}</span></span></a></li>`).join('\n');
@@ -125,8 +130,8 @@ const fechaDiario = diario ? diario.fecha_texto.replace(/^\w/, (l) => l.toUpperC
 const quiosco = !diario ? '' : (() => {
   const [abre] = diario.noticias;
   return `<div class="prado"><a class="quiosco" id="quiosco" href="#diario" aria-describedby="quiosco-que"><span class="toldo" aria-hidden="true"></span><span class="rotulo-quiosco" aria-hidden="true">Prensa</span>` +
-    `<span class="escaparate"><span class="periodico"><span class="cabecera-periodico">Diario de IA Educativa</span><time datetime="${diario.fecha}">${esc(fechaDiario)}</time>${dibujo(abre)}<strong>${esc(abre.titular)}</strong></span></span>` +
-    `<span class="losa"><b>El diario de hoy</b></span><em class="frase" id="quiosco-que" aria-hidden="true">Las noticias de IA educativa de este día, en el Diario de IA Educativa</em></a></div>`;
+    `<span class="escaparate">${quiosquero}<span class="periodico"><span class="cabecera-periodico">Diario de IA Educativa</span><time datetime="${diario.fecha}">${esc(fechaDiario)}</time>${dibujo(abre)}<strong>${esc(abre.titular)}</strong></span></span>` +
+    `<em class="frase" id="quiosco-que" aria-hidden="true">Las noticias de IA educativa de este día, en el Diario de IA Educativa</em></a></div>`;
 })();
 // La barra de arriba al leer una noticia y, al final, la anterior y la siguiente (web.js hace lo mismo con el blog)
 const FLECHA = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -167,7 +172,7 @@ const salida = leer('herramientas/plantilla.html')
   // El sello cambia con los estilos y el programa, para que el navegador no muestre los de antes
   .replaceAll('{{SELLO}}', createHash('sha1').update(leer('recursos/estilos.css') + leer('recursos/web.js')).digest('hex').slice(0, 8))
   .replace('{{PLANTAS}}', () => plantas).replace('{{DIBUJOS}}', () => defs)
-  .replace('{{ARTICULOS}}', () => articulos)
+  .replace('{{ARTICULOS}}', () => articulos).replace('{{LUMINOSO}}', () => luminoso)
   .replace('{{ESTILO_DIARIO}}', () => diario?.vineta ? `<style>\n${diario.vineta.css.replace(/<\//g, '')}\n</style>` : '')
   .replace('{{QUIOSCO}}', () => quiosco).replace('{{PERIODICO}}', () => periodico).replace('{{FECHA_DIARIO}}', () => esc(fechaDiario))
   .replace('{{TEJADO}}', () => campana + antena).replace('{{ASTROS}}', () => sol + luna).replace('{{GRUPOS}}', () => grupos)

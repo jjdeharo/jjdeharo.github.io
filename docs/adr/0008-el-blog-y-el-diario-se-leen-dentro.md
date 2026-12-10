@@ -14,8 +14,10 @@ La página no se conecta con ningún otro servidor (ADR 1).
 ## Decisión
 
 - **El Diario, en un quiosco de prensa** plantado en el césped, a la derecha del instituto (en
-  tableta y móvil, debajo): toldo de rayas, rótulo «Prensa» y, en el escaparate, el periódico del
-  día con el dibujo y el titular de la noticia de apertura. De noche, el escaparate se ilumina.
+  tableta y móvil, debajo): toldo de rayas, rótulo «Prensa» y, en el escaparate, una quiosquera
+  tras el mostrador, entre estantes de revistas (como las personas de las aulas), y el periódico
+  del día con el dibujo y el titular de la noticia de apertura. En la imagen para redes, el
+  periódico sale sin la fecha ni el titular, para que no se quede atrasada. De noche, el escaparate se ilumina.
   Abre una ventana con forma de periódico (`#diario`): la apertura, las demás noticias en
   columnas, las breves y la viñeta de Tiza y Algoritmo. Cada titular abre su noticia entera en la
   misma ventana (`#diario/noticia`), con el enlace a la conversación del grupo de donde sale, las
@@ -26,8 +28,13 @@ La página no se conecta con ningún otro servidor (ADR 1).
   trae menos de tres noticias, no cambia nada.
 - **El blog, en el tablón**: las hojas de los últimos artículos y, debajo, la lista de todos por
   años. Cada uno se lee entero en una hoja clavada en el corcho (`#blog/artículo`), con su fecha,
-  sus categorías y etiquetas, que buscan en el instituto, y el enlace al blog para comentar. Los
+  sus categorías y etiquetas y el enlace al blog para comentar. Los
   enlaces a otros artículos del blog se quedan en el tablón.
+- **Un buscador solo para el blog**, arriba del tablón: busca como el del instituto (ADR 7), pero
+  solo en los artículos, y sus resultados sustituyen a las hojas y a la lista en el mismo tablón.
+  Lo escrito se queda mientras el tablón está abierto, para volver a los resultados después de leer
+  uno; las flechas de un artículo abierto desde ellos siguen su orden. Las categorías y etiquetas
+  de un artículo buscan también en el blog, sin cerrar el tablón.
 - `herramientas/blog.mjs` guarda el texto de cada artículo en `recursos/blog/articulos/`, y la
   página lo pide al abrirlo (de su mismo sitio), para no cargar 2,6 MB de texto en cada visita.
   Las imágenes se reducen a 1000 px de ancho y se pasan a WebP con `sharp` (unas 480, 17 MB);

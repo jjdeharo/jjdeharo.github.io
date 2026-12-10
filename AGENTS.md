@@ -25,4 +25,6 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
 - Un tema con unas 15 aplicaciones o más se parte en apartados; las que no tienen
   apartado salen en «Otras».
 - El repositorio es público: nada personal.
+- El subtítulo de la portada es «N recursos libres de Juan José de Haro», también en la
+  descripción de la página: no se vuelve a «aplicaciones y recursos gratuitos».
 - Antes de dar un cambio por terminado, `npm run comprobar`.

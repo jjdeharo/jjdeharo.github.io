@@ -11,7 +11,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IES Bilateria · aplicaciones gratuitas</title>
-<meta name="description" content="{{TOTAL}} aplicaciones y recursos gratuitos de Juan José de Haro, con buscador y ordenados por temas.">
+<meta name="description" content="{{TOTAL}} recursos libres de Juan José de Haro, con buscador y ordenados por temas.">
 <meta name="author" content="Juan José de Haro">
 <link rel="canonical" href="https://jjdeharo.github.io/">
 <link rel="icon" href="recursos/favicon.svg" type="image/svg+xml">
@@ -25,7 +25,7 @@
 <meta property="og:image" content="https://jjdeharo.github.io/recursos/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Un instituto dibujado en corte, con un aula para cada tema">
+<meta property="og:image:alt" content="Un instituto dibujado en corte, con un aula para cada tema, y al lado un quiosco de prensa con el diario">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <script>
@@ -42,7 +42,7 @@
 <header>
   <div class="titulo">
     <h1><a href="#">IES Bilateria</a></h1>
-    <p>{{TOTAL}} aplicaciones y recursos gratuitos de Juan José de Haro</p>
+    <p>{{TOTAL}} recursos libres de Juan José de Haro</p>
   </div>
   <form role="search" id="buscador">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
@@ -55,7 +55,7 @@
   <div id="portada">
     {{IZQUIERDA}}
     <nav class="edificio" aria-label="Blog, diario, grupos y temas">
-      <a class="letrero" id="letrero" href="https://educacion.bilateria.org/" target="_blank" rel="noopener"><b>Bilateria</b><span>Blog sobre educación</span></a>
+      <a class="letrero" id="letrero" href="https://educacion.bilateria.org/" target="_blank" rel="noopener"><b>Bilateria</b><span>Blog sobre educación</span>{{LUMINOSO}}</a>
       {{GRUPOS}}
       <div class="tejado" aria-hidden="true">{{TEJADO}}</div>
       <div class="plantas">
@@ -102,11 +102,17 @@
 <dialog id="tablon" aria-labelledby="tablon-titulo">
   <div class="rotulo-tablon">
     <h2 id="tablon-titulo" tabindex="-1" autofocus><b>Bilateria</b> <span>Blog sobre educación</span></h2>
+    <form role="search" class="buscar-blog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+      <input type="search" id="q-blog" aria-label="Buscar en el blog" aria-describedby="hay-en-el-blog" placeholder="Buscar en el blog…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    </form>
     <a class="al-blog" href="https://educacion.bilateria.org/" target="_blank" rel="noopener">Ir al blog</a>
     <button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   </div>
   <div class="corcho">
     <div class="tablon-portada">
+      <p class="hay-en-el-blog" id="hay-en-el-blog" aria-live="polite"></p>
+      <ul class="encontrados" hidden></ul>
       <h3 class="oculto">Últimos artículos</h3>
       <ul class="notas">
 {{ARTICULOS}}

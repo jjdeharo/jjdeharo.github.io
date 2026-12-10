@@ -1,5 +1,16 @@
 # Cambios
 
+## 1.17.0 · 2026-12-10
+
+- Un buscador solo para el blog dentro del tablón: los resultados salen en el mismo tablón y cada artículo se lee allí.
+- Las categorías y etiquetas de un artículo buscan en el blog sin cerrar el tablón, y las flechas siguen el orden de los resultados.
+- Una quiosquera atiende el quiosco de prensa, detrás del mostrador, y el periódico del escaparate está recto.
+- La imagen para redes recoge el quiosco y los cuatro grupos de Telegram.
+- El quiosco ya no lleva el botón «El diario de hoy»: se abre pulsando en él, y ocupa menos.
+- La escalera «Nuevos» lleva a «Últimos recursos»: el número del día del Diario, el último artículo del blog y las últimas aplicaciones y recursos.
+- El subtítulo dice «203 recursos libres de Juan José de Haro».
+- Bajo el letrero del blog, un cartel luminoso por el que pasan los títulos de los tres últimos artículos.
+
 ## 1.16.0 · 2026-12-10
 
 - Los artículos del blog se leen enteros en el tablón, con sus imágenes, fórmulas y vídeos. Debajo de las hojas, la lista de todos, por años.

@@ -58,6 +58,16 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     const enElBlog = JSON.parse(fs.readFileSync(new URL('../datos/blog.json', import.meta.url))).length;
     if ((await p.locator('#tablon .archivo li').count()) !== enElBlog) mal('la lista del tablón no tiene todos los artículos');
     await revisar('tablón');
+    // El cartel luminoso del letrero: no lo leen los lectores de pantalla y no ensancha el letrero
+    if ((await p.locator('#letrero .luminoso[aria-hidden=true] .cinta span').count()) < 2) mal('el cartel luminoso del letrero no tiene los títulos');
+    // El buscador del tablón deja los resultados en el mismo tablón
+    await p.locator('#q-blog').fill('latex');
+    await p.waitForTimeout(200);
+    if ((await p.locator('#tablon .encontrados li').count()) < 2 || (await p.locator('#tablon .notas').isVisible())) mal('el buscador del blog no muestra sus resultados en el tablón');
+    await revisar('búsqueda en el blog');
+    await p.locator('#q-blog').fill('');
+    await p.waitForTimeout(200);
+    if (!(await p.locator('#tablon .notas').isVisible())) mal('al borrar la búsqueda del blog no vuelven las hojas');
     // Un artículo se lee en el tablón, con las flechas al siguiente y la vuelta a la lista
     await p.locator('#tablon .notas .hoja').first().click();
     await p.waitForFunction(() => document.querySelector('#tablon .cuerpo-articulo')?.textContent.length > 300, null, { timeout: 8000 }).catch(() => mal('el artículo no se carga en el tablón'));
