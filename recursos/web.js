@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // La portada, los temas y el buscador. La dirección dice qué se ve: #mates (un tema), #mates/funciones
 // (uno de sus apartados), #todas, #nuevas, #azar, #creditos,
-// #blog (el tablón con los últimos artículos), #buscar=palabras o #apps=una,otra (las que alguien ha elegido para compartirlas).
+// #blog (el tablón con los últimos artículos), #buscar=palabras (en las aplicaciones, la Biblioteca y el blog) o #apps=una,otra (las que alguien ha elegido para compartirlas).
 'use strict';
 (() => {
   const $ = (s) => document.querySelector(s);
   const temas = JSON.parse($('#temas').textContent);
   const fichas = [...document.querySelectorAll('#fichas .app')];
+  const articulos = JSON.parse($('#blog').textContent);
   const q = $('#q'), portada = $('#portada'), cesped = $('.cesped'), vista = $('#vista'), lado = $('#lado'), contenido = $('#contenido');
   const llano = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   const el = (etiqueta, atributos = {}, ...hijos) => { const n = document.createElement(etiqueta); for (const k in atributos) n.setAttribute(k, atributos[k]); n.append(...hijos); return n; };
@@ -14,6 +15,7 @@
   const rejilla = (lista, clase = '') => el('div', { class: ('rejilla ' + clase).trim() }, ...lista);
   const alfabetico = (a, b) => a.dataset.nombre.localeCompare(b.dataset.nombre, 'es');
 
+  for (const a of articulos) Object.assign(a, { t: llano(a.titulo), e: llano(a.etiquetas.join(' ')), r: llano(a.resumen) });
   const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // La franja del tema se queda fija arriba: se mide para que los saltos no dejen nada debajo de ella
@@ -114,6 +116,57 @@
     const palabras = llano(texto).split(/\s+/).filter(Boolean);
     const puntos = (f) => palabras.reduce((s, p) => s + (f.dataset.nombre.startsWith(p) ? 5 : con(f.dataset.nombre, p) ? 4 : con(f.dataset.cerca, p) ? 3 : con(f.dataset.buscar, p) ? 1 : 0), 0);
     return fichas.filter((f) => palabras.every((p) => f.dataset.buscar.includes(p))).map((f) => [puntos(f), f]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
+  }
+  // En el blog, las palabras tienen que empezar como lo buscado (si no, «ia» saldría en casi todos los resúmenes):
+  // primero las que lo llevan en el título, después en las categorías y etiquetas, y a igualdad, los más recientes
+  function buscarArticulos(texto) {
+    const palabras = llano(texto).split(/\s+/).filter(Boolean);
+    const puntos = (a) => palabras.reduce((s, p) => s + (a.t.startsWith(p) ? 5 : con(a.t, p) ? 4 : con(a.e, p) ? 3 : 1), 0);
+    return articulos.filter((a) => palabras.every((p) => con(a.t, p) || con(a.e, p) || con(a.r, p))).map((a) => [puntos(a), a])
+      .sort((x, y) => y[0] - x[0] || y[1].fecha.localeCompare(x[1].fecha)).map((x) => x[1]);
+  }
+  const fechaLarga = (f) => new Date(f + 'T12:00:00Z').toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  // La tarjeta de un artículo: toda ella abre el artículo en el blog, menos sus categorías y etiquetas, que buscan los que las llevan
+  function tarjeta(a) {
+    const imagen = a.miniatura ? el('img', { class: 'miniatura', src: 'recursos/blog/miniaturas/' + a.miniatura, width: 150, height: 150, loading: 'lazy', decoding: 'async', alt: '' })
+      : el('span', { class: 'miniatura sin', 'aria-hidden': 'true' }, 'B');
+    return el('article', { class: 'app articulo' }, imagen,
+      el('a', { class: 'abrir', href: a.url, target: '_blank', rel: 'noopener' }, el('strong', {}, a.titulo)),
+      el('time', { datetime: a.fecha }, fechaLarga(a.fecha)), el('span', {}, a.resumen),
+      ...(a.etiquetas.length ? [el('small', { class: 'donde' }, ...a.etiquetas.map((e) => el('a', { href: '#buscar=' + encodeURIComponent(e) }, e)))] : []));
+  }
+
+  // Los resultados, con casillas para buscar solo en las aplicaciones, la Biblioteca o el blog. Al abrir la página,
+  // todas marcadas; lo que se desmarca vale hasta que se cierra
+  const LUGARES = [['apps', 'Aplicaciones'], ['biblioteca', 'Biblioteca'], ['blog', 'Blog']];
+  const buscarEn = { apps: true, biblioteca: true, blog: true };
+  const lugar = (f) => (f.dataset.temas.split(/[ :]/)[0] === 'leer' ? 'biblioteca' : 'apps');
+  const resultados = (n) => `${n} ${n === 1 ? 'resultado' : 'resultados'}`;
+  function verBusqueda(texto) {
+    const halladas = buscar(texto), hallados = buscarArticulos(texto);
+    const cuantos = { apps: 0, biblioteca: 0, blog: hallados.length };
+    for (const f of halladas) cuantos[lugar(f)]++;
+    const vistas = halladas.filter((f) => buscarEn[lugar(f)]), leidos = buscarEn.blog ? hallados : [];
+    const n = vistas.length + leidos.length, ocultos = halladas.length + hallados.length - n;
+    const rotulo = n ? `${resultados(n)} con «${texto}»` : `Ningún resultado con «${texto}»`;
+    const casillas = el('div', { class: 'buscar-en', role: 'group', 'aria-labelledby': 'buscar-en' }, el('span', { id: 'buscar-en' }, 'Buscar en'), ...LUGARES.map(([id, nombre]) => {
+      const c = el('input', { type: 'checkbox', id: 'en-' + id, autocomplete: 'off' });
+      c.checked = buscarEn[id];
+      c.onchange = () => { buscarEn[id] = c.checked; verBusqueda(texto); document.getElementById('en-' + id).focus(); };
+      return el('label', {}, c, nombre, el('small', {}, String(cuantos[id]), el('span', { class: 'oculto' }, cuantos[id] === 1 ? ' resultado' : ' resultados')));
+    }));
+    const nota = n ? [] : [!Object.values(buscarEn).some(Boolean) ? 'Marca dónde quieres buscar.' : ocultos ? 'Hay resultados en lo que no está marcado.' : 'Prueba con otra palabra o entra en un aula.'];
+    // Si salen las dos cosas, cada una con su rótulo
+    const titular = (nombre, cuenta) => el('div', { class: 'rotulo neutro' }, el('h3', {}, nombre), el('small', {}, String(cuenta), el('span', { class: 'oculto' }, ' resultados')));
+    const ambos = vistas.length && leidos.length;
+    const nombres = LUGARES.filter(([id]) => id !== 'blog' && vistas.some((f) => lugar(f) === id)).map((x) => x[1]).join(' y ');
+    vista.classList.add('ancha'); lado.replaceChildren(); etiquetas('');
+    contenido.replaceChildren(el('div', { class: 'apps' }, volver(),
+      el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), ...(n ? [botonCompartir('esta búsqueda', () => location.href, true)] : [])),
+      casillas, ...(nota.length ? [el('p', { class: 'nota' }, ...nota)] : []),
+      ...(vistas.length ? [...(ambos ? [titular(nombres, vistas.length)] : []), rejilla(vistas)] : []),
+      ...(leidos.length ? [...(ambos ? [titular('Artículos del blog', leidos.length)] : []), rejilla(leidos.map(tarjeta), 'articulos')] : [])));
+    document.title = `${rotulo}. IES Bilateria`;
   }
 
   // Compartir: de una aplicación, su dirección; de lo demás, la de esta página que lo muestra
@@ -236,11 +289,8 @@
     else if (ids.length) {
       const r = ids.map((id) => fichas.find((f) => f.dataset.id === id)).filter(Boolean);
       verLista(r.length ? `Selección de ${cuantas(r.length)}` : 'Estos recursos ya no están', r);
-    } else if (texto) {
-      const r = buscar(texto);
-      const nota = r.length ? [] : ['Prueba con otra palabra o entra en un aula.'];
-      verLista(r.length ? `${cuantas(r.length)} con «${texto}»` : `Ningún recurso con «${texto}»`, r, nota);
-    } else document.title = 'IES Bilateria · aplicaciones gratuitas';
+    } else if (texto) verBusqueda(texto);
+    else document.title = 'IES Bilateria · aplicaciones gratuitas';
     antes = h;
     if (h === 'blog') abrirTablon();
   }
@@ -251,7 +301,8 @@
     // El tablón se abre y se cierra sobre la portada, sin más cambios
     if (tablon.open && h !== 'blog') tablon.close();
     if ((h === 'blog' && !antes) || (antes === 'blog' && !h)) { pintar(); return; }
-    const buscando = h.startsWith('buscar=') && (antes.startsWith('buscar=') || document.activeElement === q);
+    // Mientras se escribe, la página no se mueve; una etiqueta que busca lleva arriba, a los resultados
+    const buscando = h.startsWith('buscar=') && document.activeElement === q;
     const aula = document.getElementById('aula-' + h.split('/')[0]) || document.getElementById('aula-' + antes.split('/')[0]);
     const dibujo = aula && aula.querySelector('svg');
     const despues = () => { if (!buscando) { if (irAlApartado()) return; scrollTo(0, 0); const r = $('#rotulo'); if (r && !vista.hidden && document.activeElement !== q) r.focus({ preventScroll: true }); } };

@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.14.0 · 2026-12-10
+
+- El buscador encuentra también los artículos del blog, por su título, sus categorías y etiquetas o su resumen.
+- Casillas para buscar solo en las aplicaciones, la Biblioteca o el blog; al abrir la página, todas marcadas.
+
 ## 1.13.0 · 2026-12-08
 
 El sol y la luna forman parte del paisaje y cambian entre el día y la noche.

@@ -124,7 +124,9 @@ const salida = leer('herramientas/plantilla.html')
   .replace('{{TEJADO}}', () => campana + antena).replace('{{ASTROS}}', () => sol + luna).replace('{{GRUPOS}}', () => grupos)
   .replace('{{IZQUIERDA}}', () => arboles('izquierda')).replace('{{DERECHA}}', () => arboles('derecha'))
   .replace('{{FICHAS}}', () => apps.map(ficha).join('\n'))
-  .replace('{{TEMAS}}', () => JSON.stringify(temas.map((t) => ({ ...t, total: cuenta(t.id) }))));
+  .replace('{{TEMAS}}', () => JSON.stringify(temas.map((t) => ({ ...t, total: cuenta(t.id) }))))
+  // Todos los artículos del blog, para el buscador (web.js hace sus tarjetas)
+  .replace('{{BLOG}}', () => JSON.stringify(hay('datos/blog.json') ? json('datos/blog.json') : []).replace(/</g, '\\u003c'));
 fs.writeFileSync(new URL('index.html', RAIZ), salida);
 const sinCaptura = apps.filter((a) => !a.recorte && !hay(`capturas/${a.id}.webp`)).map(({ id, url }) => ({ id, url }));
 fs.writeFileSync(new URL('datos/sin-captura.json', RAIZ), JSON.stringify(sinCaptura, null, 1) + '\n');

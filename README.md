@@ -18,7 +18,9 @@ No guarda nada, no pide datos y no se comunica con ningún otro servidor.
   que no están en los otros dos sitios.
 
 Los artículos del tablón de anuncios, que abre el letrero del tejado, son los últimos del
-[blog](https://educacion.bilateria.org/): `herramientas/blog.mjs` los copia con sus portadas.
+[blog](https://educacion.bilateria.org/), y el buscador encuentra también los demás, por su
+título, sus categorías y etiquetas o su resumen: `herramientas/blog.mjs` los copia todos, con
+sus portadas y miniaturas (`datos/articulos.json` y `datos/blog.json`).
 
 Una tarea de GitHub lo mira cuatro veces al día, saca las capturas que faltan y publica los
 cambios. Una aplicación nueva entra sola, con un tema asignado por reglas; se afina

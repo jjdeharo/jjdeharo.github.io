@@ -12,3 +12,4 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [4](0004-se-comparte-con-un-enlace-que-lleva-dentro-lo-elegido.md) | Se comparte con un enlace que lleva dentro lo elegido | aceptado |
 | [5](0005-los-articulos-del-blog-se-copian-en-la-pagina.md) | Los artículos del blog se copian en la página | aceptado |
 | [6](0006-los-textos-estan-en-la-biblioteca.md) | Los textos están en la Biblioteca | aceptado |
+| [7](0007-el-buscador-tambien-busca-en-el-blog.md) | El buscador también busca en el blog, con casillas para elegir dónde | aceptado |

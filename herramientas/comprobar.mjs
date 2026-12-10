@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Comprueba la página montada: que cada tema muestra sus aplicaciones, que el buscador funciona, que nada se sale
+// Comprueba la página montada: que cada tema muestra sus aplicaciones, que el buscador funciona (también en el blog), que nada se sale
 // de la pantalla y que no hay fallos de accesibilidad (axe). Termina con error si algo falla.
 import fs from 'node:fs';
 import http from 'node:http';
@@ -93,6 +93,21 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.fill('#q', 'estadística');
     await p.waitForTimeout(150);
     if (!(await p.locator('#contenido .app').count())) mal('el buscador no encuentra «estadística»');
+    // El blog también: sus artículos salen después, las casillas los quitan y sus etiquetas buscan los que las llevan
+    await p.fill('#q', 'latex');
+    await p.waitForTimeout(150);
+    if (!(await p.locator('#contenido .articulo').count()) || !(await p.locator('#contenido .app:not(.articulo)').count())) mal('«latex» no encuentra aplicaciones y artículos');
+    await revisar('búsqueda');
+    await p.locator('#en-blog').click();
+    if (await p.locator('#contenido .articulo').count()) mal('la casilla del blog no quita los artículos');
+    await p.locator('#en-blog').click();
+    await p.locator('#en-apps').click(); await p.locator('#en-biblioteca').click();
+    if (await p.locator('#contenido .app:not(.articulo)').count()) mal('las casillas no quitan las aplicaciones');
+    await p.locator('#en-apps').click(); await p.locator('#en-biblioteca').click();
+    const etiqueta = p.locator('#contenido .articulo .donde a').first(), nombre = await etiqueta.innerText();
+    await etiqueta.click();
+    await p.waitForTimeout(200);
+    if ((await p.inputValue('#q')) !== nombre || !(await p.locator('#contenido .articulo').count())) mal('la etiqueta de un artículo no busca los que la llevan');
     await p.fill('#q', 'zzzz');
     await p.waitForTimeout(150);
     if (!/Ningún/.test(await p.locator('#rotulo').innerText())) mal('el buscador no avisa cuando no hay resultados');

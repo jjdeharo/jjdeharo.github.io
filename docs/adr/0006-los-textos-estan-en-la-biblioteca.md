@@ -31,7 +31,7 @@ la puerta) hablan de «recursos».
 - **Un edificio aparte**: pide otro dibujo y separa las guías de lo demás; el instituto
   ya tiene doce aulas y una era de lectura.
 - **Copiar solos todos los artículos del blog**: son cientos y muchos ya no están al día.
-  Los últimos salen en el tablón (ADR 5).
+  Los últimos salen en el tablón (ADR 5), y todos se encuentran con el buscador (ADR 7).
 
 ## Consecuencias
 

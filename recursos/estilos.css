@@ -233,6 +233,30 @@ main { flex: 1; display: flex; flex-direction: column; }
 .abrir:focus-visible { outline: none; box-shadow: none; }
 .app:has(.abrir:focus-visible) { outline: 3px solid var(--foco); outline-offset: 3px; box-shadow: 0 0 0 3px var(--foco-borde); }
 .app:has(.abrir:hover) strong { text-decoration: underline; text-underline-offset: 3px; }
+/* El buscador: dónde se busca, y los artículos del blog, con su miniatura a la izquierda */
+.buscar-en { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 14px 0 26px; }
+.buscar-en > span { margin-right: 2px; font-size: .95rem; color: var(--tinta-suave); }
+.buscar-en + .rotulo { margin-top: 0; }
+.buscar-en label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 14px 4px 10px; border: 2px solid var(--borde); border-radius: 22px; background: var(--hoja); font-weight: 600; cursor: pointer; }
+.buscar-en label:has(:checked) { background: #f3b73b; border-color: #f3b73b; color: #1d2b4a; }
+.buscar-en label:has(:focus-visible) { outline: 3px solid var(--foco); outline-offset: 2px; }
+.buscar-en input { width: 20px; height: 20px; margin: 0; accent-color: #1d2b4a; }
+.buscar-en small { font-weight: 400; font-size: .85rem; }
+.rotulo.neutro { background: color-mix(in srgb, var(--tinta) 12%, var(--hoja)); color: var(--tinta); }
+.rejilla.articulos { grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); }
+.articulo { display: grid; grid-template-columns: 88px 1fr; grid-template-rows: auto auto 1fr; align-content: start; column-gap: 14px; padding: 12px; }
+.articulo .miniatura { grid-row: 1 / 4; width: 88px; height: 88px; object-fit: cover; border: 2px solid var(--borde); border-radius: 8px; background: #fff; }
+.articulo .miniatura.sin { display: grid; place-items: center; background: #fffdf4; color: #1d2b4a; font-size: 2.2rem; font-weight: 700; }
+.app.articulo strong, .app.articulo > span { padding: 0; }
+.articulo time { font-size: .8rem; color: var(--tinta-suave); }
+.app.articulo > span { align-self: start; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.app.articulo .donde { grid-column: 1 / -1; padding: 10px 0 0; }
+.articulo .donde a { background: color-mix(in srgb, var(--tinta) 10%, var(--hoja)); color: var(--tinta); }
+@media (max-width: 640px) {
+  .articulo { grid-template-columns: 64px 1fr; column-gap: 10px; padding: 10px; }
+  .articulo .miniatura { width: 64px; height: 64px; }
+  .buscar-en label { padding: 2px 12px 2px 8px; }
+}
 /* Compartir: un botón en el aula, en cada apartado y en cada ficha, y el menú que abren */
 .compartir { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 8px; background: none; color: inherit; cursor: pointer; }
 .compartir svg, #menu svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
