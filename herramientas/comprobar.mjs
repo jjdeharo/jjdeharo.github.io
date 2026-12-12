@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Comprueba la página montada: que cada tema muestra sus aplicaciones, que el buscador funciona (también en el blog), que nada se sale
-// de la pantalla y que no hay fallos de accesibilidad (axe). Termina con error si algo falla.
+// de la pantalla y que no hay fallos de accesibilidad (axe), en castellano y, más corto, en los otros cuatro idiomas. Termina con error si algo falla.
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -22,7 +22,7 @@ const temas = JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos/temas.json')));
 for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
   const b = await playwright[nav].launch();
   for (const [ancho, alto] of [[1366, 768], [820, 1180], [390, 844]]) for (const colorScheme of ['light', 'dark']) {
-    const p = await b.newPage({ viewport: { width: ancho, height: alto }, colorScheme, reducedMotion: 'reduce' });
+    const p = await b.newPage({ viewport: { width: ancho, height: alto }, colorScheme, reducedMotion: 'reduce', locale: 'es-ES' });
     const donde = `${nav} ${ancho} ${colorScheme}`;
     const mal = (x) => fallos.push(`${donde}: ${x}`);
     p.on('pageerror', (e) => mal(e.message));
@@ -161,6 +161,40 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.fill('#q', 'zzzz');
     await p.waitForTimeout(150);
     if (!/Ningún/.test(await p.locator('#rotulo').innerText())) mal('el buscador no avisa cuando no hay resultados');
+    await p.close();
+  }
+  // Los otros idiomas: la página entera traducida, sin nada que se salga y sin fallos de accesibilidad, en un aula, en una
+  // búsqueda y con el tablón abierto; y el selector cambia el idioma sin perder lo que se ve
+  const { TEXTOS } = await import('data:text/javascript,' + encodeURIComponent(fs.readFileSync(path.join(RAIZ, 'recursos/textos.js'), 'utf8').replace('const TEXTOS = window.TEXTOS', 'export const TEXTOS')));
+  for (const [ancho, alto] of [[1366, 768], [390, 844]]) for (const l of ['ca', 'gl', 'eu', 'en']) {
+    const colorScheme = l === 'eu' || l === 'gl' ? 'dark' : 'light';
+    const p = await b.newPage({ viewport: { width: ancho, height: alto }, colorScheme, reducedMotion: 'reduce', locale: 'es-ES' });
+    const donde = `${nav} ${ancho} ${colorScheme} ${l}`;
+    const mal = (x) => fallos.push(`${donde}: ${x}`);
+    p.on('pageerror', (e) => mal(e.message));
+    p.on('response', (r) => r.status() >= 400 && mal(`${r.status()} ${r.url()}`));
+    const revisar = async (vista) => {
+      await p.waitForTimeout(150);
+      if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) mal(`${vista} se sale de la pantalla`);
+      await p.evaluate(axe);
+      for (const v of await p.evaluate(async () => (await window.axe.run()).violations.map((x) => `${x.id} (${x.nodes.length}): ${x.nodes[0].html.slice(0, 120)}`))) mal(`${vista}, accesibilidad: ${v}`);
+    };
+    await p.goto(base + '?lang=' + l);
+    if ((await p.evaluate(() => document.documentElement.lang)) !== l || (await p.locator('#idioma').inputValue()) !== l) mal('no abre en el idioma de la dirección');
+    if ((await p.locator('.titulo p').innerText()).trim() !== TEXTOS[l].subtitulo(await p.locator('.app').count())) mal('el subtítulo no está traducido');
+    await revisar('portada');
+    await p.goto(base + '?lang=' + l + '#mates');
+    if ((await p.locator('#contenido .volver').innerText()).trim() !== TEXTOS[l].todas_aulas) mal('el aula no está traducida');
+    await revisar('aula');
+    await p.goto(base + '?lang=' + l + '#buscar=' + { ca: 'grup', gl: 'grupo', eu: 'talde', en: 'group' }[l]);
+    if (!(await p.locator('#contenido .app').count())) mal('no encuentra con una palabra del idioma');
+    await revisar('búsqueda');
+    await p.goto(base + '?lang=' + l); await p.locator('#letrero').click(); await p.waitForTimeout(400);
+    await revisar('tablón');
+    await p.keyboard.press('Escape');
+    await p.goto(base + '?lang=' + l + '#mates');
+    await p.selectOption('#idioma', 'es'); await p.waitForTimeout(200);
+    if ((await p.locator('#contenido .volver').innerText()).trim() !== 'Todas las aulas' || !p.url().endsWith('?lang=es#mates')) mal('el selector no vuelve al castellano en la misma aula');
     await p.close();
   }
   await b.close();

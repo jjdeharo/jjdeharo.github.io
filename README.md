@@ -6,6 +6,8 @@ no es de clase está en la casa de al lado.
 
 **Abrir el índice:** https://jjdeharo.github.io/
 
+En castellano, català, galego, euskara e inglés: abre en el idioma del navegador y se cambia con el globo de la cabecera (o con `?lang=ca`, `gl`, `eu` o `en` en la dirección).
+
 No guarda nada, no pide datos y no se comunica con ningún otro servidor.
 
 ## De dónde salen las aplicaciones
@@ -44,6 +46,8 @@ Los textos de la Biblioteca se añaden a mano en el catálogo. Su imagen la hace
 | Los temas y sus apartados | `datos/temas.json` |
 | Los dibujos | `dibujos/` |
 | La página | `herramientas/plantilla.html`, `recursos/estilos.css` y `recursos/web.js` |
+| Los textos de la página en cada idioma | `recursos/textos.js` |
+| Los temas y las frases en catalán, gallego, euskera e inglés | `datos/idiomas/` |
 
 Después, `node herramientas/construir.mjs` rehace `index.html`, que no se edita a
 mano. Con `npm install`, `npx playwright install chromium firefox` y

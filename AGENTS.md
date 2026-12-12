@@ -27,4 +27,9 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
 - El repositorio es público: nada personal.
 - El subtítulo de la portada es «N recursos libres de Juan José de Haro», también en la
   descripción de la página: no se vuelve a «aplicaciones y recursos gratuitos».
+- La página está en cinco idiomas (ADR 9). Al añadir o cambiar una aplicación del catálogo, su
+  frase va también en `datos/idiomas/ca.json`, `gl.json`, `eu.json` y `en.json` (los nombres no
+  se traducen); un tema nuevo o un apartado, igual. Un texto nuevo de la interfaz lleva su clave en
+  los cinco idiomas de `recursos/textos.js` (`data-k`, `data-kh` o `data-ka` si está en el HTML).
+  `construir.mjs` avisa de lo que falta por traducir.
 - Antes de dar un cambio por terminado, `npm run comprobar`.

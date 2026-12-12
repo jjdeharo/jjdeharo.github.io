@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.18.0 · 2026-12-12
+
+- La página, en cinco idiomas: castellano, català, galego, euskara e inglés. Abre en el del navegador, y el globo de la cabecera lo cambia sin recargar y sin perder lo que se ve.
+- Se traducen los rótulos, los temas, sus apartados y la frase de cada aplicación; los nombres de las aplicaciones, el blog y el Diario siguen en castellano.
+- El buscador encuentra también con las palabras del idioma elegido.
+- Los enlaces que se comparten no llevan el idioma: cada cual ve la página en el suyo.
+
 ## 1.17.1 · 2026-12-10
 
 - En el móvil, la cabecera del tablón de Bilateria ocupa dos filas y el cierre queda a la derecha del buscador.

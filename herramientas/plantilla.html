@@ -29,6 +29,15 @@
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <script>
+  // El idioma: el de la dirección (?lang=) o, si no, el del navegador, entre los cinco de la página. No se guarda.
+  // Mientras web.js pone los textos de otro idioma, la página no se ve (como mucho 3 s, por si fallara)
+  (() => {
+    const I = ['es', 'ca', 'gl', 'eu', 'en'], d = document.documentElement;
+    const p = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+    const l = I.includes(p) ? p : (navigator.languages || [navigator.language]).map((x) => String(x).slice(0, 2).toLowerCase()).find((x) => I.includes(x)) || 'es';
+    d.lang = l;
+    if (l !== 'es') { d.classList.add('traduciendo'); setTimeout(() => d.classList.remove('traduciendo'), 3000); }
+  })();
   // El tema es siempre el del sistema al abrir la página
   document.documentElement.dataset.tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
   document.documentElement.classList.add('con-js');
@@ -42,20 +51,22 @@
 <header>
   <div class="titulo">
     <h1><a href="#">IES Bilateria</a></h1>
-    <p>{{TOTAL}} recursos libres de Juan José de Haro</p>
+    <p data-k="subtitulo" data-p="{{TOTAL}}">{{TOTAL}} recursos libres de Juan José de Haro</p>
   </div>
   <form role="search" id="buscador">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
-    <input type="search" id="q" aria-label="Buscar un recurso" placeholder="Buscar: grupos, examen…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <input type="search" id="q" aria-label="Buscar un recurso" placeholder="Buscar: grupos, examen…" data-ka="aria-label:buscar_aria;placeholder:buscar_ph" autocomplete="off" spellcheck="false" enterkeyhint="search">
   </form>
+  <label class="idioma" title="Idioma · Language" data-ka="title:idioma_t"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg><span id="idioma-codigo" aria-hidden="true">ES</span>
+    <select id="idioma" aria-label="Idioma · Language" autocomplete="off"><option value="es" lang="es">Castellano</option><option value="ca" lang="ca">Català</option><option value="gl" lang="gl">Galego</option><option value="eu" lang="eu">Euskara</option><option value="en" lang="en">English</option></select></label>
   <button type="button" id="tema" aria-label="Ver de noche"><span class="astros">{{ASTROS}}</span><span class="nube"><svg class="a-noche" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="a-dia" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Ver de noche</span></span></button>
 </header>
 
 <main>
   <div id="portada">
     {{IZQUIERDA}}
-    <nav class="edificio" aria-label="Blog, diario, grupos y temas">
-      <a class="letrero" id="letrero" href="https://educacion.bilateria.org/" target="_blank" rel="noopener"><b>Bilateria</b><span>Blog sobre educación</span>{{LUMINOSO}}</a>
+    <nav class="edificio" aria-label="Blog, diario, grupos y temas" data-ka="aria-label:edificio">
+      <a class="letrero" id="letrero" href="https://educacion.bilateria.org/" target="_blank" rel="noopener"><b>Bilateria</b><span data-k="blog_sub">Blog sobre educación</span>{{LUMINOSO}}</a>
       {{GRUPOS}}
       <div class="tejado" aria-hidden="true">{{TEJADO}}</div>
       <div class="plantas">
@@ -72,7 +83,7 @@
     <section id="contenido" aria-labelledby="rotulo"></section>
   </div>
 
-  <section id="texto-creditos">
+  <section id="texto-creditos" data-kh="creditos">
     <h3>Uso de IA</h3>
     <p>Esta página está hecha con IA, en el <a href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a> (cocreación), con Claude. El autor ha decidido la organización y el diseño, y ha probado la página para detectar errores y aspectos que mejorar. La accesibilidad y el funcionamiento se comprueban además con pruebas automáticas en cada cambio.</p>
     <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">Evaluación VCER de la versión 1.10.1: Recomendable (100 %), diciembre de 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Informe completo</a>.</p>
@@ -101,46 +112,48 @@
 
 <dialog id="tablon" aria-labelledby="tablon-titulo">
   <div class="rotulo-tablon">
-    <h2 id="tablon-titulo" tabindex="-1" autofocus><b>Bilateria</b> <span>Blog sobre educación</span></h2>
+    <h2 id="tablon-titulo" tabindex="-1" autofocus><b>Bilateria</b> <span data-k="blog_sub">Blog sobre educación</span></h2>
     <form role="search" class="buscar-blog">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
-      <input type="search" id="q-blog" aria-label="Buscar en el blog" aria-describedby="hay-en-el-blog" placeholder="Buscar en el blog…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <input type="search" id="q-blog" aria-label="Buscar en el blog" aria-describedby="hay-en-el-blog" placeholder="Buscar en el blog…" data-ka="aria-label:buscar_blog;placeholder:buscar_blog_ph" autocomplete="off" spellcheck="false" enterkeyhint="search">
     </form>
-    <a class="al-blog" href="https://educacion.bilateria.org/" target="_blank" rel="noopener">Ir al blog</a>
-    <button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <a class="al-blog" href="https://educacion.bilateria.org/" target="_blank" rel="noopener" data-k="ir_al_blog">Ir al blog</a>
+    <button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar" data-ka="aria-label:cerrar;title:cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   </div>
   <div class="corcho">
     <div class="tablon-portada">
       <p class="hay-en-el-blog" id="hay-en-el-blog" aria-live="polite"></p>
       <ul class="encontrados" hidden></ul>
-      <h3 class="oculto">Últimos artículos</h3>
+      <h3 class="oculto" data-k="ultimos_articulos">Últimos artículos</h3>
       <ul class="notas">
 {{ARTICULOS}}
       </ul>
-      <section class="archivo" aria-labelledby="archivo-titulo"><h3 id="archivo-titulo">Todos los artículos</h3></section>
+      <section class="archivo" aria-labelledby="archivo-titulo"><h3 id="archivo-titulo"><span data-k="todos_articulos">Todos los artículos</span></h3></section>
     </div>
     <article class="lectura" aria-labelledby="lectura-titulo" hidden></article>
   </div>
 </dialog>
 <dialog id="diario" aria-labelledby="diario-titulo">
   <div class="cabecera-diario">
-    <h2 id="diario-titulo" tabindex="-1" autofocus><b>Diario de IA Educativa</b> <span>{{FECHA_DIARIO}}</span></h2>
-    <a class="al-blog" href="https://diarioiaeducativa.github.io/" target="_blank" rel="noopener">Leer el diario</a>
-    <button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <h2 id="diario-titulo" tabindex="-1" autofocus><b>Diario de IA Educativa</b> <time datetime="{{FECHA_ISO}}" data-f="diario">{{FECHA_DIARIO}}</time></h2>
+    <a class="al-blog" href="https://diarioiaeducativa.github.io/" target="_blank" rel="noopener" data-k="leer_diario">Leer el diario</a>
+    <button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar" data-ka="aria-label:cerrar;title:cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   </div>
   <div class="hoja-diario">
 {{PERIODICO}}
   </div>
 </dialog>
-<div id="menu" popover role="dialog" aria-label="Compartir"></div>
-<div id="barra" role="region" aria-label="Recursos elegidos" hidden></div>
+<div id="menu" popover role="dialog" aria-label="Compartir" data-ka="aria-label:compartir"></div>
+<div id="barra" role="region" aria-label="Recursos elegidos" data-ka="aria-label:elegidos" hidden></div>
 
 <footer>
-  <p>© 2026 <a href="https://bilateria.org">Juan José de Haro</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versión {{VERSION}}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Código</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, contenidos <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. <a href="#creditos">Créditos y uso de IA</a>.</p>
+  <p data-kh="pie" data-p="{{VERSION}}">© 2026 <a href="https://bilateria.org">Juan José de Haro</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versión {{VERSION}}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Código</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, contenidos <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. <a href="#creditos">Créditos y uso de IA</a>.</p>
 </footer>
 
 <script id="temas" type="application/json">{{TEMAS}}</script>
 <script id="blog" type="application/json">{{BLOG}}</script>
+<script id="idiomas" type="application/json">{{IDIOMAS}}</script>
+<script src="recursos/textos.js?v={{SELLO}}"></script>
 <script src="recursos/web.js?v={{SELLO}}"></script>
 </body>
 </html>

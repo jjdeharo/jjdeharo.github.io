@@ -16,6 +16,9 @@ const llano = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const slug = (s) => llano(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
 
 const temas = json('datos/temas.json');
+// Los temas y las frases de las aplicaciones en los otros idiomas (datos/idiomas/LL.json); web.js los pone al elegir idioma
+const IDIOMAS = ['ca', 'gl', 'eu', 'en'];
+const idiomas = Object.fromEntries(IDIOMAS.filter((l) => hay(`datos/idiomas/${l}.json`)).map((l) => [l, json(`datos/idiomas/${l}.json`)]));
 const catalogo = json('datos/catalogo.json');
 const { version } = json('package.json');
 
@@ -88,15 +91,15 @@ const temaPorId = new Map(temas.map((t) => [t.id, t]));
 const donde = (a) => `<small class="donde">${a.temas.map((x) => {
   const [id, ap] = x.split(':'), t = temaPorId.get(id);
   const apartado = ap && (t.apartados || []).find(([i]) => i === ap)?.[1];
-  return `<a href="#${id}${apartado ? `/${ap}` : ''}" data-t="${id}" style="--pared:${t.pared};--letra:${t.texto}">${esc(t.nombre)}${apartado ? ` › ${esc(apartado)}` : ''}</a>`;
+  return `<a href="#${id}${apartado ? `/${ap}` : ''}" data-t="${id}" data-tn="${apartado ? x : id}" style="--pared:${t.pared};--letra:${t.texto}">${esc(t.nombre)}${apartado ? ` › ${esc(apartado)}` : ''}</a>`;
 }).join('')}</small>`;
 // Toda la ficha abre la aplicación (.abrir la cubre entera), menos las etiquetas, que llevan a su aula
-const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-alta="${a.alta}"` : ''} data-temas="${a.temas.join(' ')}" data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${imagen(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong>${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${donde(a)}</article>`;
+const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-alta="${a.alta}"` : ''} data-temas="${a.temas.join(' ')}" data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${imagen(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong lang="es">${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${donde(a)}</article>`;
 
-const aula = (t) => `<a class="aula${t.id === 'casa' ? ' casa' : ''}" style="--pared:${t.pared};--letra:${t.texto}" href="#${t.id}" id="aula-${t.id}" aria-describedby="frase-${t.id}"><svg viewBox="0 0 400 250" aria-hidden="true"><use href="#d-${t.id}"/></svg><em class="frase" id="frase-${t.id}" aria-hidden="true">${esc(t.frase)}</em><span class="losa"><b>${esc(t.nombre)}</b> <small>${cuenta(t.id)}<span class="oculto"> recursos</span></small></span></a>`;
+const aula = (t) => `<a class="aula${t.id === 'casa' ? ' casa' : ''}" style="--pared:${t.pared};--letra:${t.texto}" href="#${t.id}" id="aula-${t.id}" aria-describedby="frase-${t.id}"><svg viewBox="0 0 400 250" aria-hidden="true"><use href="#d-${t.id}"/></svg><em class="frase" id="frase-${t.id}" aria-hidden="true" data-tf="${t.id}">${esc(t.frase)}</em><span class="losa"><b data-tn="${t.id}">${esc(t.nombre)}</b> <small>${cuenta(t.id)}<span class="oculto" data-k="sr_recursos"> recursos</span></small></span></a>`;
 // La escalera recorre todo el instituto: las últimas, unas cuantas al azar y, por la puerta, todas
-const hueco = (d, ir, rotulo, ayuda) => `<a class="hueco" href="#${ir}" title="${ayuda}"><svg viewBox="0 0 150 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use href="#d-${d}"/></svg><span class="losa"><b>${rotulo}</b></span></a>`;
-const puerta = `<a class="hueco puerta" href="#todas" title="Todo, por orden alfabético"><svg viewBox="0 0 150 250" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><use href="#d-puerta"/></svg><span class="losa"><b>Todo</b></span></a>`;
+const hueco = (d, ir, rotulo, ayuda) => `<a class="hueco" href="#${ir}" title="${ayuda}" data-ka="title:hueco_${ir}_t"><svg viewBox="0 0 150 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use href="#d-${d}"/></svg><span class="losa"><b data-k="hueco_${ir}">${rotulo}</b></span></a>`;
+const puerta = `<a class="hueco puerta" href="#todas" title="Todo, por orden alfabético" data-ka="title:hueco_todas_t"><svg viewBox="0 0 150 250" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><use href="#d-puerta"/></svg><span class="losa"><b><span class="ancho" data-k="hueco_todas">Todo</span><span class="estrecho" data-k="todo_instituto">Todo el instituto</span></b></span></a>`;
 const A = temas.map(aula);
 const plantas = [...A.slice(0, 2), hueco('escalera', 'nuevas', 'Nuevos', 'Los últimos recursos'), ...A.slice(2, 4), ...A.slice(4, 6), hueco('escalera2', 'azar', 'Al azar', 'Unos cuantos recursos al azar'), ...A.slice(6, 8), ...A.slice(8, 10), puerta, ...A.slice(10)].join('\n');
 const defs = Object.entries(AULAS).map(([id, f]) => `<symbol id="d-${id}" viewBox="0 0 ${/escalera|puerta/.test(id) ? 150 : 400} 250">${f().replace(/(\d\.\d)0+(?=\D)/g, '$1')}</symbol>`).join('\n');
@@ -108,7 +111,7 @@ const grupos = `<div class="letrero grupos"><svg viewBox="0 0 24 24" aria-hidden
     ['vce', 'Vibe Coding Educativo', 'vceduca', 'Creación de aplicaciones educativas con IA, describiendo con palabras lo que se quiere.'],
     ['edumedia', 'EduMedia-IAG', 'EduMediaIAG', 'IA generativa para crear audio, vídeo e imagen en las propuestas didácticas.'],
     ['exelearning', 'eXeLearning', 'eXeLearning', 'Ayuda y recursos para quienes crean materiales didácticos con el programa eXeLearning.']].map(([id, nombre, tg, trata]) =>
-    `<a href="https://t.me/${tg}" target="_blank" rel="noopener" aria-describedby="trata-${id}"><img src="recursos/grupos/${id}.webp" width="160" height="160" alt=""><i class="oculto">Grupo de Telegram </i><span>${nombre.replace(/ (?=\w+$)/, ' <br>')}</span><small id="trata-${id}" aria-hidden="true"><b>${nombre}</b>${trata}</small></a>`).join('') + '</div>';
+    `<a href="https://t.me/${tg}" target="_blank" rel="noopener" aria-describedby="trata-${id}"><img src="recursos/grupos/${id}.webp" width="160" height="160" alt=""><i class="oculto" data-k="grupo_telegram">Grupo de Telegram </i><span>${nombre.replace(/ (?=\w+$)/, ' <br>')}</span><small id="trata-${id}" aria-hidden="true"><b>${nombre}</b><span data-k="grupo_${id}">${trata}</span></small></a>`).join('') + '</div>';
 
 // Los últimos artículos del blog, en el tablón de anuncios que abre el letrero del tejado. Cada hoja abre su artículo,
 // que se lee en el mismo tablón (#blog/artículo); debajo, la lista de todos (la hace web.js)
@@ -117,10 +120,10 @@ const fecha = (f) => new Date(f + 'T12:00:00Z').toLocaleDateString('es', { day: 
 // veces para que la vuelta no se note; su velocidad no depende de lo largos que sean (unos 6 caracteres por segundo)
 const titulares = json('datos/articulos.json').slice(0, 3).map((a) => esc(a.titulo));
 const pasada = titulares.map((t) => `<span>${t}</span><i>•</i>`).join('');
-const luminoso = titulares.length ? `<span class="luminoso" aria-hidden="true"><span class="cinta" style="--vuelta:${Math.round(titulares.join('   ').length / 6)}s">${pasada}${pasada}</span></span>` : '';
+const luminoso = titulares.length ? `<span class="luminoso" aria-hidden="true" lang="es"><span class="cinta" style="--vuelta:${Math.round(titulares.join('   ').length / 6)}s">${pasada}${pasada}</span></span>` : '';
 const articulos = json('datos/articulos.json').map((a) => `<li><a class="hoja" href="${a.slug ? `#blog/${esc(a.slug)}` : `${esc(a.url)}" target="_blank" rel="noopener`}">` +
   (a.imagen ? `<img src="recursos/blog/${a.imagen}" width="${a.ancho}" height="${a.alto}" loading="lazy" decoding="async" alt="">` : '') +
-  `<span><time datetime="${a.fecha}">${fecha(a.fecha)}</time><strong>${esc(a.titulo)}</strong><span class="resumen">${esc(a.resumen)}</span></span></a></li>`).join('\n');
+  `<span><time datetime="${a.fecha}" data-f="corta">${fecha(a.fecha)}</time><strong lang="es">${esc(a.titulo)}</strong><span class="resumen" lang="es">${esc(a.resumen)}</span></span></a></li>`).join('\n');
 
 // El Diario de IA Educativa del día: en el escaparate del quiosco, la portada con la noticia principal; al abrirlo, el
 // periódico con todos los titulares (herramientas/diario.mjs copia el número y sus dibujos)
@@ -129,48 +132,50 @@ const dibujo = (n, clase = '') => n.imagen ? `<img${clase ? ` class="${clase}"` 
 const fechaDiario = diario ? diario.fecha_texto.replace(/^\w/, (l) => l.toUpperCase()) : '';
 const quiosco = !diario ? '' : (() => {
   const [abre] = diario.noticias;
-  return `<div class="prado"><a class="quiosco" id="quiosco" href="#diario" aria-describedby="quiosco-que"><span class="toldo" aria-hidden="true"></span><span class="rotulo-quiosco" aria-hidden="true">Prensa</span>` +
-    `<span class="escaparate">${quiosquero}<span class="periodico"><span class="cabecera-periodico">Diario de IA Educativa</span><time datetime="${diario.fecha}">${esc(fechaDiario)}</time>${dibujo(abre)}<strong>${esc(abre.titular)}</strong></span></span>` +
-    `<em class="frase" id="quiosco-que" aria-hidden="true">Las noticias de IA educativa de este día, en el Diario de IA Educativa</em></a></div>`;
+  return `<div class="prado"><a class="quiosco" id="quiosco" href="#diario" aria-describedby="quiosco-que"><span class="toldo" aria-hidden="true"></span><span class="rotulo-quiosco" aria-hidden="true" data-k="prensa">Prensa</span>` +
+    `<span class="escaparate">${quiosquero}<span class="periodico"><span class="cabecera-periodico">Diario de IA Educativa</span><time datetime="${diario.fecha}" data-f="diario">${esc(fechaDiario)}</time>${dibujo(abre)}<strong lang="es">${esc(abre.titular)}</strong></span></span>` +
+    `<em class="frase" id="quiosco-que" aria-hidden="true" data-k="quiosco_que">Las noticias de IA educativa de este día, en el Diario de IA Educativa</em></a></div>`;
 })();
 // La barra de arriba al leer una noticia y, al final, la anterior y la siguiente (web.js hace lo mismo con el blog)
 const FLECHA = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-const pasos = (volver, rotulo, antes, despues, que) => `<nav class="pasos" aria-label="Navegación"><a class="a-portada" href="${volver}">${FLECHA('m12 19-7-7 7-7M19 12H5')}${rotulo}</a>` +
-  `<span class="flechas">${antes ? `<a class="flecha" href="${esc(antes[0])}" rel="prev" title="${que} anterior: ${esc(antes[1])}" aria-label="${que} anterior">${FLECHA('m15 18-6-6 6-6')}</a>` : `<span class="flecha" aria-hidden="true">${FLECHA('m15 18-6-6 6-6')}</span>`}` +
-  `${despues ? `<a class="flecha" href="${esc(despues[0])}" rel="next" title="${que} siguiente: ${esc(despues[1])}" aria-label="${que} siguiente">${FLECHA('m9 18 6-6-6-6')}</a>` : `<span class="flecha" aria-hidden="true">${FLECHA('m9 18 6-6-6-6')}</span>`}</span></nav>`;
-const siguientes = (antes, despues, que) => !antes && !despues ? '' : `<nav class="vecinas" aria-label="${que}s anterior y siguiente">` +
-  (antes ? `<a class="antes" href="${esc(antes[0])}"><small>${FLECHA('m15 18-6-6 6-6')}${que} anterior</small>${esc(antes[1])}</a>` : '<span></span>') +
-  (despues ? `<a class="despues" href="${esc(despues[0])}"><small>${que} siguiente${FLECHA('m9 18 6-6-6-6')}</small>${esc(despues[1])}</a>` : '') + '</nav>';
+// Los rótulos llevan su clave de textos.js (que: noticia o articulo), para que web.js los traduzca
+const Q = { noticia: 'Noticia', articulo: 'Artículo' };
+const pasos = (volver, rotulo, antes, despues, que) => `<nav class="pasos" aria-label="Navegación" data-ka="aria-label:navegacion"><a class="a-portada" href="${volver}">${FLECHA('m12 19-7-7 7-7M19 12H5')}<span data-k="portada_diario">${rotulo}</span></a>` +
+  `<span class="flechas">${antes ? `<a class="flecha" href="${esc(antes[0])}" rel="prev" title="${Q[que]} anterior: ${esc(antes[1])}" aria-label="${Q[que]} anterior" data-titulo="${esc(antes[1])}" data-ka="aria-label:ant_${que};title:ant_${que}|t">${FLECHA('m15 18-6-6 6-6')}</a>` : `<span class="flecha" aria-hidden="true">${FLECHA('m15 18-6-6 6-6')}</span>`}` +
+  `${despues ? `<a class="flecha" href="${esc(despues[0])}" rel="next" title="${Q[que]} siguiente: ${esc(despues[1])}" aria-label="${Q[que]} siguiente" data-titulo="${esc(despues[1])}" data-ka="aria-label:sig_${que};title:sig_${que}|t">${FLECHA('m9 18 6-6-6-6')}</a>` : `<span class="flecha" aria-hidden="true">${FLECHA('m9 18 6-6-6-6')}</span>`}</span></nav>`;
+const siguientes = (antes, despues, que) => !antes && !despues ? '' : `<nav class="vecinas" aria-label="${Q[que]} anterior y siguiente" data-ka="aria-label:vecinas_${que}">` +
+  (antes ? `<a class="antes" href="${esc(antes[0])}"><small>${FLECHA('m15 18-6-6 6-6')}<span data-k="ant_${que}">${Q[que]} anterior</span></small><span lang="es">${esc(antes[1])}</span></a>` : '<span></span>') +
+  (despues ? `<a class="despues" href="${esc(despues[0])}"><small><span data-k="sig_${que}">${Q[que]} siguiente</span>${FLECHA('m9 18 6-6-6-6')}</small><span lang="es">${esc(despues[1])}</span></a>` : '') + '</nav>';
 const periodico = !diario ? '' : (() => {
   const [abre, ...resto] = diario.noticias;
   const piezas = resto.filter((n) => n.tipo !== 'breve'), breves = resto.filter((n) => n.tipo === 'breve');
   // Cada titular abre su noticia, que se lee en la misma ventana (#diario/noticia)
-  const enlace = (n, dentro) => n.cuerpo ? `<a href="#diario/${esc(n.id)}">${dentro}</a>` : `<a href="${esc(n.url)}" target="_blank" rel="noopener">${dentro}</a>`;
+  const enlace = (n, dentro) => n.cuerpo ? `<a href="#diario/${esc(n.id)}" lang="es">${dentro}</a>` : `<a href="${esc(n.url)}" target="_blank" rel="noopener" lang="es">${dentro}</a>`;
   const fuera = (f) => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.texto)}</a>`;
   const portada = `<div class="portada-diario"><article class="abre">${enlace(abre, `${dibujo(abre)}<span><small>${esc(abre.antetitulo || abre.seccion)}</small><strong>${esc(abre.titular)}</strong><span class="entradilla">${esc(abre.entradilla)}</span></span>`)}</article>` +
     `<ul class="piezas">${piezas.map((n) => `<li>${enlace(n, `${dibujo(n)}<small>${esc(n.seccion)}</small><strong>${esc(n.titular)}</strong>`)}</li>`).join('')}</ul>` +
-    (breves.length ? `<section class="breves" aria-labelledby="breves-titulo"><h3 id="breves-titulo">Breves</h3><ul>${breves.map((n) => `<li>${n.texto ? `<p>${esc(n.texto)}</p><p class="breve-enlaces">${n.fuentes.map(fuera).join(' · ')}</p>` : enlace(n, esc(n.titular))}</li>`).join('')}</ul></section>` : '') +
+    (breves.length ? `<section class="breves" aria-labelledby="breves-titulo"><h3 id="breves-titulo" data-k="breves">Breves</h3><ul>${breves.map((n) => `<li lang="es">${n.texto ? `<p>${esc(n.texto)}</p><p class="breve-enlaces">${n.fuentes.map(fuera).join(' · ')}</p>` : enlace(n, esc(n.titular))}</li>`).join('')}</ul></section>` : '') +
     // La viñeta de Tiza y Algoritmo, con la noticia que comenta
-    (diario.vineta ? `<section class="vineta-diario" aria-labelledby="vineta-titulo"><h3 id="vineta-titulo">La viñeta de Tiza y Algoritmo</h3><div class="tira">${diario.vineta.paneles.join('')}</div>` +
-      (diario.vineta.origen ? `<p class="vineta-origen">A partir de <a href="#diario/${esc(diario.vineta.origen.id)}">${esc(diario.vineta.origen.titular)}</a>.</p>` : '') + '</section>' : '') + '</div>';
+    (diario.vineta ? `<section class="vineta-diario" aria-labelledby="vineta-titulo"><h3 id="vineta-titulo" data-k="vineta">La viñeta de Tiza y Algoritmo</h3><div class="tira" lang="es">${diario.vineta.paneles.join('')}</div>` +
+      (diario.vineta.origen ? `<p class="vineta-origen"><span data-k="a_partir">A partir de</span> <a href="#diario/${esc(diario.vineta.origen.id)}" lang="es">${esc(diario.vineta.origen.titular)}</a>.</p>` : '') + '</section>' : '') + '</div>';
   // Al leer, una barra con la vuelta a la portada y las flechas a la noticia anterior y la siguiente, que se repiten,
   // con su titular, al final
   const leidas = [abre, ...piezas].filter((n) => n.cuerpo);
   const noticias = leidas.map((n, i) => `<article class="noticia" id="noticia-${esc(n.id)}" aria-labelledby="titular-${esc(n.id)}" hidden>` +
-    pasos('#diario', 'Portada del diario', leidas[i - 1] && ['#diario/' + leidas[i - 1].id, leidas[i - 1].titular], leidas[i + 1] && ['#diario/' + leidas[i + 1].id, leidas[i + 1].titular], 'Noticia') +
-    `<small>${esc(n.antetitulo || n.seccion)}</small><h3 id="titular-${esc(n.id)}" tabindex="-1">${esc(n.titular)}</h3><p class="entradilla">${esc(n.entradilla)}</p>${dibujo(n)}` +
-    `<div class="cuerpo-noticia">${n.cuerpo}</div>` +
+    pasos('#diario', 'Portada del diario', leidas[i - 1] && ['#diario/' + leidas[i - 1].id, leidas[i - 1].titular], leidas[i + 1] && ['#diario/' + leidas[i + 1].id, leidas[i + 1].titular], 'noticia') +
+    `<small lang="es">${esc(n.antetitulo || n.seccion)}</small><h3 id="titular-${esc(n.id)}" tabindex="-1" lang="es">${esc(n.titular)}</h3><p class="entradilla" lang="es">${esc(n.entradilla)}</p>${dibujo(n)}` +
+    `<div class="cuerpo-noticia" lang="es">${n.cuerpo}</div>` +
     (n.origen?.url ? `<p class="origen">${fuera({ url: n.origen.url, texto: n.origen.texto })}</p>` : '') +
-    (n.fuentes.length ? `<section class="comprobado"><h4>Comprobado en</h4><ul>${n.fuentes.map((f) => `<li>${fuera(f)}</li>`).join('')}</ul></section>` : '') +
-    `<p class="en-el-diario"><a href="${esc(n.url)}" target="_blank" rel="noopener">Escuchar, comentar o compartir esta noticia en el Diario</a></p>` +
-    siguientes(leidas[i - 1] && ['#diario/' + leidas[i - 1].id, leidas[i - 1].titular], leidas[i + 1] && ['#diario/' + leidas[i + 1].id, leidas[i + 1].titular], 'Noticia') + '</article>').join('');
+    (n.fuentes.length ? `<section class="comprobado"><h4 data-k="comprobado">Comprobado en</h4><ul>${n.fuentes.map((f) => `<li>${fuera(f)}</li>`).join('')}</ul></section>` : '') +
+    `<p class="en-el-diario"><a href="${esc(n.url)}" target="_blank" rel="noopener" data-k="en_el_diario">Escuchar, comentar o compartir esta noticia en el Diario</a></p>` +
+    siguientes(leidas[i - 1] && ['#diario/' + leidas[i - 1].id, leidas[i - 1].titular], leidas[i + 1] && ['#diario/' + leidas[i + 1].id, leidas[i + 1].titular], 'noticia') + '</article>').join('');
   return portada + noticias;
 })();
 
 const salida = leer('herramientas/plantilla.html')
   .replaceAll('{{TOTAL}}', apps.length).replaceAll('{{VERSION}}', version)
   // El sello cambia con los estilos y el programa, para que el navegador no muestre los de antes
-  .replaceAll('{{SELLO}}', createHash('sha1').update(leer('recursos/estilos.css') + leer('recursos/web.js')).digest('hex').slice(0, 8))
+  .replaceAll('{{SELLO}}', createHash('sha1').update(leer('recursos/estilos.css') + leer('recursos/web.js') + leer('recursos/textos.js')).digest('hex').slice(0, 8))
   .replace('{{PLANTAS}}', () => plantas).replace('{{DIBUJOS}}', () => defs)
   .replace('{{ARTICULOS}}', () => articulos).replace('{{LUMINOSO}}', () => luminoso)
   .replace('{{ESTILO_DIARIO}}', () => diario?.vineta ? `<style>\n${diario.vineta.css.replace(/<\//g, '')}\n</style>` : '')
@@ -178,10 +183,16 @@ const salida = leer('herramientas/plantilla.html')
   .replace('{{TEJADO}}', () => campana + antena).replace('{{ASTROS}}', () => sol + luna).replace('{{GRUPOS}}', () => grupos)
   .replace('{{IZQUIERDA}}', () => arboles('izquierda')).replace('{{DERECHA}}', () => arboles('derecha'))
   .replace('{{FICHAS}}', () => apps.map(ficha).join('\n'))
+  .replace('{{IDIOMAS}}', () => JSON.stringify(idiomas).replace(/</g, '\\u003c'))
+  .replace('{{FECHA_ISO}}', () => diario?.fecha || '')
   .replace('{{TEMAS}}', () => JSON.stringify(temas.map((t) => ({ ...t, total: cuenta(t.id) }))))
   // Todos los artículos del blog, para el buscador (web.js hace sus tarjetas)
   .replace('{{BLOG}}', () => JSON.stringify(hay('datos/blog.json') ? json('datos/blog.json') : []).replace(/</g, '\\u003c'));
 fs.writeFileSync(new URL('index.html', RAIZ), salida);
+for (const [l, d] of Object.entries(idiomas)) {
+  const faltan = apps.filter((a) => !d.apps?.[a.id]).length + temas.filter((t) => !d.temas?.[t.id]).length;
+  if (faltan) console.warn(`${l}: ${faltan} frases o temas sin traducir (salen en castellano)`);
+}
 const sinCaptura = apps.filter((a) => !a.recorte && !hay(`capturas/${a.id}.webp`)).map(({ id, url }) => ({ id, url }));
 fs.writeFileSync(new URL('datos/sin-captura.json', RAIZ), JSON.stringify(sinCaptura, null, 1) + '\n');
 console.log(`${apps.length} recursos · ${sinCaptura.length} sin captura · index.html ${(salida.length / 1024).toFixed(0)} KB`);

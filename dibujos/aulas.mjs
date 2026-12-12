@@ -126,7 +126,7 @@ A.medios = () => r(0, 0, 400, 250, '#2f6d7a') + r(0, 226, 400, 24, '#27424c') +
   // Paneles acústicos
   [0, 1, 2].map(f => [0, 1, 2, 3, 4, 5].map(k => { const x = 14 + k * 44; const y = 16 + f * 36; return r(x, y, 40, 32, '#245863', 2) + ((k + f) % 2 ? [0, 1, 2, 3].map(i => p(`M${x + i * 10} ${y + 32}V${y}L${x + 10 + i * 10} ${y + 32}z`, '#2b6572')).join('') : [0, 1, 2].map(i => p(`M${x} ${y + i * 10.600}H${x + 40}L${x} ${y + 10.600 + i * 10.600}z`, '#2b6572')).join('')); }).join('')).join('') +
   // Rótulo
-  l('M332 0V16', TINTA, 3) + r(292, 16, 84, 32, '#1b2b38', 6) + `<rect class="aire" x="297" y="21" width="74" height="22" rx="4" fill="#e2432f"/>` + t(334, 36.500, 'EN EL AIRE', 11, '#fff', 'font-weight="700" text-anchor="middle"') +
+  l('M332 0V16', TINTA, 3) + r(292, 16, 84, 32, '#1b2b38', 6) + `<rect class="aire" x="297" y="21" width="74" height="22" rx="4" fill="#e2432f"/>` + t(334, 36.500, 'EN EL AIRE', 11, '#fff', 'font-weight="700" text-anchor="middle" data-k="en_el_aire"') +
   // Monitor con la onda de sonido
   r(30, 92, 104, 66, '#16222d', 4) + r(35, 97, 94, 56, '#0d161e') + l(`M38 125 ${Array.from({ length: 22 }, (_, i) => `M${40 + i * 4} ${125 - [4, 9, 16, 8, 20, 12, 6, 18, 22, 10, 5, 13, 20, 16, 8, 4, 12, 18, 9, 14, 6, 3][i]}V${125 + [4, 9, 16, 8, 20, 12, 6, 18, 22, 10, 5, 13, 20, 16, 8, 4, 12, 18, 9, 14, 6, 3][i]}`).join('')}`, '#57e0b0', 2.200) +
   persona({ x: 196, y: 226, piel: PIEL.morena, pelo: PELO.negro, peinado: 'melena', ropa: '#f2b632', mira: 0, cascos: true, boca: 'abierta', bi: [-28, -64, -16, -52], bd: [28, -64, 18, -54] }) +

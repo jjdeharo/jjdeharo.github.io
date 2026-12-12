@@ -2,16 +2,20 @@
 // La portada, los temas y el buscador. La dirección dice qué se ve: #mates (un tema), #mates/funciones
 // (uno de sus apartados), #todas, #nuevas, #azar, #creditos,
 // #blog (el tablón del blog), #blog/artículo (uno, para leerlo), #diario (el Diario de IA Educativa del día), #diario/noticia, #buscar=palabras (en las aplicaciones, la Biblioteca y el blog) o #apps=una,otra (las que alguien ha elegido para compartirlas).
+// El idioma lo elige la cabecera de la página (?lang= o el del navegador) y lo cambia el selector, sin recargar (ADR 9).
 'use strict';
 (() => {
   const $ = (s) => document.querySelector(s);
+  let LANG = document.documentElement.lang || 'es';
+  // Los textos de las vistas, en recursos/textos.js; si falta uno en un idioma, el castellano
+  const T = (k, ...a) => { const v = (window.TEXTOS[LANG] || {})[k] ?? window.TEXTOS.es[k]; return typeof v === 'function' ? v(...a) : v; };
   const temas = JSON.parse($('#temas').textContent);
   const fichas = [...document.querySelectorAll('#fichas .app')];
   const articulos = JSON.parse($('#blog').textContent);
   const q = $('#q'), portada = $('#portada'), cesped = $('.cesped'), vista = $('#vista'), lado = $('#lado'), contenido = $('#contenido');
   const llano = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   const el = (etiqueta, atributos = {}, ...hijos) => { const n = document.createElement(etiqueta); for (const k in atributos) n.setAttribute(k, atributos[k]); n.append(...hijos); return n; };
-  const volver = () => { const a = el('a', { class: 'volver', href: '#' }); a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>Todas las aulas'; return a; };
+  const volver = () => { const a = el('a', { class: 'volver', href: '#' }); a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>'; a.append(T('todas_aulas')); return a; };
   const rejilla = (lista, clase = '') => el('div', { class: ('rejilla ' + clase).trim() }, ...lista);
   const alfabetico = (a, b) => a.dataset.nombre.localeCompare(b.dataset.nombre, 'es');
 
@@ -46,7 +50,7 @@
   function verTema(t) {
     vista.classList.remove('ancha');
     vista.style.setProperty('--pared', t.pared); vista.style.setProperty('--letra', t.texto);
-    const fijo = el('div', { class: 'fijo' }, el('ul', { 'aria-label': 'Temas' }, ...temas.map((o) => el('li', {}, el('a', { href: '#' + o.id, ...(o === t && { 'aria-current': 'page' }) }, o.nombre)))));
+    const fijo = el('div', { class: 'fijo' }, el('ul', { 'aria-label': T('temas') }, ...temas.map((o) => el('li', {}, el('a', { href: '#' + o.id, ...(o === t && { 'aria-current': 'page' }) }, o.nombre)))));
     fijo.insertAdjacentHTML('afterbegin', `<svg class="dibujo" viewBox="0 0 400 250" aria-hidden="true"><use href="#d-${t.id}"/></svg>`);
     lado.replaceChildren(fijo);
     const fichasDe = (t) => [true, false].flatMap((si) => fichas.filter((f) => f.dataset.temas.split(' ').some((x) => x.split(':')[0] === t.id) && (f.dataset.temas.split(/[ :]/)[0] === t.id) === si)); // primero, las que tienen este tema como principal
@@ -58,14 +62,14 @@
       const suyas = fichasDe(t);
       const es = (f, id) => f.dataset.temas.split(' ').includes(`${t.id}:${id}`);
       const grupos = t.apartados.map(([id, nombre]) => [id, nombre, suyas.filter((f) => es(f, id))]);
-      grupos.push(['otras', 'Otras', suyas.filter((f) => !t.apartados.some(([id]) => es(f, id)))]); // las recién llegadas
+      grupos.push(['otras', T('otras'), suyas.filter((f) => !t.apartados.some(([id]) => es(f, id)))]); // las recién llegadas
       const llenos = grupos.filter((g) => g[2].length);
-      cabeza.append(el('nav', { class: 'apartados', 'aria-label': 'Apartados' }, ...llenos.map(([id, nombre]) => {
+      cabeza.append(el('nav', { class: 'apartados', 'aria-label': T('apartados') }, ...llenos.map(([id, nombre]) => {
         const b = el('button', { type: 'button', 'data-apartado': id }, nombre);
         b.onclick = () => { elegido = id; marcar(); document.getElementById('apartado-' + id).scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth' }); };
         return b;
       })));
-      apps.append(...llenos.flatMap(([id, nombre, lista]) => [el('div', { class: 'rotulo', id: 'apartado-' + id }, el('h3', {}, nombre), el('small', {}, String(lista.length), el('span', { class: 'oculto' }, ' recursos')), botonCompartir(nombre, () => enlace(`${t.id}/${id}`), true)), rejilla(lista)]));
+      apps.append(...llenos.flatMap(([id, nombre, lista]) => [el('div', { class: 'rotulo', id: 'apartado-' + id }, el('h3', {}, nombre), el('small', {}, String(lista.length), el('span', { class: 'oculto' }, T('sr_recursos'))), botonCompartir(nombre, () => enlace(`${t.id}/${id}`), true)), rejilla(lista)]));
     } else { franja.append(el('p', {}, t.frase)); apps.append(rejilla(fichasDe(t))); }
     etiquetas(t.id);
     contenido.replaceChildren(cabeza, apps);
@@ -86,34 +90,34 @@
   function verAzar() {
     const lista = [...fichas];
     for (let i = lista.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [lista[i], lista[j]] = [lista[j], lista[i]]; }
-    verLista('Al azar', lista.splice(0, 12));
+    verLista(T('al_azar'), lista.splice(0, 12));
     const caja = contenido.querySelector('.rejilla'), porFila = getComputedStyle(caja).gridTemplateColumns.split(' ').length;
     const vistas = [...caja.children].slice(0, porFila < 4 ? porFila * 2 : porFila);
     caja.replaceChildren(...vistas);
-    const otras = el('button', { type: 'button', class: 'otras' }, 'Otros');
+    const otras = el('button', { type: 'button', class: 'otras' }, T('otros'));
     otras.onclick = () => { verAzar(); contenido.querySelector('.otras').focus(); };
-    contenido.querySelector('.linea .compartir').replaceWith(otras, botonCompartir('estos recursos', () => enlace('apps=' + vistas.map((f) => f.dataset.id).join(',')), true));
+    contenido.querySelector('.linea .compartir').replaceWith(otras, botonCompartir(T('estos_recursos'), () => enlace('apps=' + vistas.map((f) => f.dataset.id).join(',')), true));
   }
   const creditos = $('#texto-creditos');
   creditos.remove();
-  for (const a of creditos.querySelectorAll('a')) { a.target = '_blank'; a.rel = 'noopener'; }
   function verCreditos() {
     vista.classList.add('ancha'); lado.replaceChildren();
-    contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, 'Créditos y uso de IA'), creditos));
-    document.title = 'Créditos. IES Bilateria';
+    for (const a of creditos.querySelectorAll('a')) { a.target = '_blank'; a.rel = 'noopener'; }
+    contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, T('creditos_t')), creditos));
+    document.title = `${T('creditos_corto')}. IES Bilateria`;
   }
   function verLista(rotulo, lista, nota, clase) {
     vista.classList.add('ancha');
     lado.replaceChildren();
     etiquetas('');
-    contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), ...(lista.length ? [botonCompartir(rotulo, () => location.href, true)] : [])), el('p', { class: 'nota' }, ...(nota || [])), rejilla(lista, clase)));
+    contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), ...(lista.length ? [botonCompartir(rotulo, () => enlace(location.hash.slice(1)), true)] : [])), el('p', { class: 'nota' }, ...(nota || [])), rejilla(lista, clase)));
     document.title = `${rotulo}. IES Bilateria`;
   }
 
   // Los últimos recursos: arriba, el número de hoy del Diario y el último artículo del blog; debajo, las últimas
   // aplicaciones y recursos del catálogo
   function verNuevos() {
-    const rotulo = 'Últimos recursos';
+    const rotulo = T('ultimos_recursos');
     verLista(rotulo, fichas.filter((f) => f.dataset.alta).sort((a, b) => b.dataset.alta.localeCompare(a.dataset.alta)).slice(0, 15));
     const arriba = [];
     const periodico = $('#quiosco .periodico');
@@ -144,7 +148,14 @@
     return articulos.filter((a) => palabras.every((p) => con(a.t, p) || con(a.e, p) || con(a.r, p))).map((a) => [puntos(a), a])
       .sort((x, y) => y[0] - x[0] || y[1].fecha.localeCompare(x[1].fecha)).map((x) => x[1]);
   }
-  const fechaLarga = (f) => new Date(f + 'T12:00:00Z').toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  // Las fechas, en el idioma elegido: larga (con el año), corta (sin el año si es el actual) y la del Diario (con el día de la semana)
+  const FORMATOS = { larga: { day: 'numeric', month: 'long', year: 'numeric' }, corta: { day: 'numeric', month: 'long' }, diario: { weekday: 'long', day: 'numeric', month: 'long' } };
+  const fechaEn = (f, forma = 'larga') => {
+    const o = { ...FORMATOS[forma], timeZone: 'UTC', ...(forma === 'corta' && f.slice(0, 4) !== String(new Date().getFullYear()) && { year: 'numeric' }) };
+    const t = new Date(f + 'T12:00:00Z').toLocaleDateString(LANG, o);
+    return forma === 'diario' ? t.replace(/^\p{Ll}/u, (l) => l.toUpperCase()) : t;
+  };
+  const fechaLarga = (f) => fechaEn(f);
   // La tarjeta de un artículo: toda ella abre el artículo en el blog, menos sus categorías y etiquetas, que buscan los que las llevan
   function tarjeta(a) {
     const imagen = a.miniatura ? el('img', { class: 'miniatura', src: 'recursos/blog/miniaturas/' + a.miniatura, width: 150, height: 150, loading: 'lazy', decoding: 'async', alt: '' })
@@ -157,34 +168,35 @@
 
   // Los resultados, con casillas para buscar solo en las aplicaciones, la Biblioteca o el blog. Al abrir la página,
   // todas marcadas; lo que se desmarca vale hasta que se cierra
-  const LUGARES = [['apps', 'Aplicaciones'], ['biblioteca', 'Biblioteca'], ['blog', 'Blog']];
+  const LUGARES = [['apps', 'lugar_apps'], ['biblioteca', 'lugar_biblioteca'], ['blog', 'lugar_blog']];
   const buscarEn = { apps: true, biblioteca: true, blog: true };
   const lugar = (f) => (f.dataset.temas.split(/[ :]/)[0] === 'leer' ? 'biblioteca' : 'apps');
-  const resultados = (n) => `${n} ${n === 1 ? 'resultado' : 'resultados'}`;
+  const resultados = (n) => T('resultados', n);
   function verBusqueda(texto) {
     const halladas = buscar(texto), hallados = buscarArticulos(texto);
     const cuantos = { apps: 0, biblioteca: 0, blog: hallados.length };
     for (const f of halladas) cuantos[lugar(f)]++;
     const vistas = halladas.filter((f) => buscarEn[lugar(f)]), leidos = buscarEn.blog ? hallados : [];
     const n = vistas.length + leidos.length, ocultos = halladas.length + hallados.length - n;
-    const rotulo = n ? `${resultados(n)} con «${texto}»` : `Ningún resultado con «${texto}»`;
-    const casillas = el('div', { class: 'buscar-en', role: 'group', 'aria-labelledby': 'buscar-en' }, el('span', { id: 'buscar-en' }, 'Buscar en'), ...LUGARES.map(([id, nombre]) => {
+    const rotulo = n ? T('con', resultados(n), texto) : T('ningun_resultado', texto);
+    const casillas = el('div', { class: 'buscar-en', role: 'group', 'aria-labelledby': 'buscar-en' }, el('span', { id: 'buscar-en' }, T('buscar_en')), ...LUGARES.map(([id, clave]) => {
+      const nombre = T(clave);
       const c = el('input', { type: 'checkbox', id: 'en-' + id, autocomplete: 'off' });
       c.checked = buscarEn[id];
       c.onchange = () => { buscarEn[id] = c.checked; verBusqueda(texto); document.getElementById('en-' + id).focus(); };
-      return el('label', {}, c, nombre, el('small', {}, String(cuantos[id]), el('span', { class: 'oculto' }, cuantos[id] === 1 ? ' resultado' : ' resultados')));
+      return el('label', {}, c, nombre, el('small', {}, String(cuantos[id]), el('span', { class: 'oculto' }, T('sr_resultados', cuantos[id]))));
     }));
-    const nota = n ? [] : [!Object.values(buscarEn).some(Boolean) ? 'Marca dónde quieres buscar.' : ocultos ? 'Hay resultados en lo que no está marcado.' : 'Prueba con otra palabra o entra en un aula.'];
+    const nota = n ? [] : [!Object.values(buscarEn).some(Boolean) ? T('marca_donde') : ocultos ? T('hay_sin_marcar') : T('prueba_otra')];
     // Si salen las dos cosas, cada una con su rótulo
-    const titular = (nombre, cuenta) => el('div', { class: 'rotulo neutro' }, el('h3', {}, nombre), el('small', {}, String(cuenta), el('span', { class: 'oculto' }, ' resultados')));
+    const titular = (nombre, cuenta) => el('div', { class: 'rotulo neutro' }, el('h3', {}, nombre), el('small', {}, String(cuenta), el('span', { class: 'oculto' }, T('sr_resultados', cuenta))));
     const ambos = vistas.length && leidos.length;
-    const nombres = LUGARES.filter(([id]) => id !== 'blog' && vistas.some((f) => lugar(f) === id)).map((x) => x[1]).join(' y ');
+    const nombres = LUGARES.filter(([id]) => id !== 'blog' && vistas.some((f) => lugar(f) === id)).map((x) => T(x[1])).join(T('y'));
     vista.classList.add('ancha'); lado.replaceChildren(); etiquetas('');
     contenido.replaceChildren(el('div', { class: 'apps' }, volver(),
-      el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), ...(n ? [botonCompartir('esta búsqueda', () => location.href, true)] : [])),
+      el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), ...(n ? [botonCompartir(T('esta_busqueda'), () => enlace(location.hash.slice(1)), true)] : [])),
       casillas, ...(nota.length ? [el('p', { class: 'nota' }, ...nota)] : []),
       ...(vistas.length ? [...(ambos ? [titular(nombres, vistas.length)] : []), rejilla(vistas)] : []),
-      ...(leidos.length ? [...(ambos ? [titular('Artículos del blog', leidos.length)] : []), rejilla(leidos.map(tarjeta), 'articulos')] : [])));
+      ...(leidos.length ? [...(ambos ? [titular(T('articulos_blog'), leidos.length)] : []), rejilla(leidos.map(tarjeta), 'articulos')] : [])));
     document.title = `${rotulo}. IES Bilateria`;
   }
 
@@ -197,12 +209,13 @@
     varias: '<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
   };
   const icono = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONO[n]}</svg>`;
-  const enlace = (h) => location.href.split('#')[0] + '#' + h;
+  // Sin el idioma: quien lo recibe ve la página en el suyo
+  const enlace = (h) => location.origin + location.pathname + '#' + h;
   const menu = $('#menu'), barra = $('#barra');
   let abridor = null, desde = 0;
   // que: lo que se comparte; direccion: función que da su enlace; varias: si ofrece elegir más (o la ficha de la que se parte)
   function botonCompartir(que, direccion, varias) {
-    const b = el('button', { type: 'button', class: 'compartir', 'aria-label': `Compartir ${que}`, title: 'Compartir', 'aria-expanded': 'false' });
+    const b = el('button', { type: 'button', class: 'compartir', 'aria-label': T('compartir_que', que), title: T('compartir'), 'aria-expanded': 'false' });
     b.innerHTML = icono('compartir');
     b.onclick = () => abrirMenu(b, que, direccion, varias);
     return b;
@@ -211,14 +224,14 @@
     if (b === abridor) { menu.hidePopover(); return; }
     const opcion = (n, texto, hacer) => { const o = el('button', { type: 'button' }); o.innerHTML = icono(n); o.append(el('span', {}, texto)); o.onclick = () => hacer(o); return o; };
     const url = direccion();
-    menu.replaceChildren(el('p', {}, 'Compartir ', el('b', {}, que)),
-      ...(navigator.share ? [opcion('enviar', 'Enviar', () => { menu.hidePopover(); navigator.share({ url }).catch(() => {}); })] : []),
-      opcion('copiar', 'Copiar el enlace', async (o) => {
+    menu.replaceChildren(el('p', {}, T('compartir') + ' ', el('b', {}, que)),
+      ...(navigator.share ? [opcion('enviar', T('enviar'), () => { menu.hidePopover(); navigator.share({ url }).catch(() => {}); })] : []),
+      opcion('copiar', T('copiar'), async (o) => {
         await copiar(url);
-        o.innerHTML = icono('hecho'); o.append(el('span', { role: 'status' }, 'Enlace copiado'));
+        o.innerHTML = icono('hecho'); o.append(el('span', { role: 'status' }, T('copiado')));
         setTimeout(() => { if (o.isConnected && menu.matches(':popover-open')) menu.hidePopover(); }, 1300);
       }),
-      ...(varias ? [opcion('varias', 'Elegir varios recursos', () => { menu.hidePopover(); elegirVarias(varias === true ? null : varias); })] : []));
+      ...(varias ? [opcion('varias', T('elegir_varios'), () => { menu.hidePopover(); elegirVarias(varias === true ? null : varias); })] : []));
     menu.showPopover();
     abridor = b; desde = scrollY; b.setAttribute('aria-expanded', 'true');
     // Junto al botón y siempre dentro de la pantalla
@@ -245,13 +258,13 @@
   const casilla = (f) => f.querySelector('.elegir');
   const elegidas = () => fichas.filter((f) => casilla(f).checked);
   const queda = el('p', { 'aria-live': 'polite' });
-  const bCompartir = el('button', { type: 'button', class: 'si', 'aria-expanded': 'false' }, 'Compartir');
-  const bSalir = el('button', { type: 'button' }, 'Salir');
+  const bCompartir = el('button', { type: 'button', class: 'si', 'aria-expanded': 'false' }, T('compartir'));
+  const bSalir = el('button', { type: 'button' }, T('salir'));
   barra.append(queda, bCompartir, bSalir);
-  const cuantas = (n) => `${n} ${n === 1 ? 'recurso' : 'recursos'}`;
+  const cuantas = (n) => T('recursos', n);
   function contar() {
     const n = elegidas().length;
-    queda.textContent = n ? cuantas(n) : 'Marca los que quieras';
+    queda.textContent = n ? cuantas(n) : T('marca_los');
     bCompartir.disabled = !n;
   }
   function elegirVarias(f) { document.body.classList.add('eligiendo'); barra.hidden = false; if (f) casilla(f).checked = true; contar(); }
@@ -259,9 +272,10 @@
   bSalir.onclick = () => { document.body.classList.remove('eligiendo'); barra.hidden = true; for (const f of fichas) casilla(f).checked = false; };
   for (const f of fichas) {
     const nombre = f.querySelector('strong').textContent, abrir = f.querySelector('.abrir');
-    const c = el('input', { type: 'checkbox', class: 'elegir', 'aria-label': `Elegir ${nombre}`, autocomplete: 'off' });
+    const c = el('input', { type: 'checkbox', class: 'elegir', 'aria-label': T('elegir', nombre), autocomplete: 'off', 'data-nombre': nombre });
     c.onchange = contar;
-    f.append(botonCompartir(nombre, () => abrir.href, f), c);
+    const b = botonCompartir(nombre, () => abrir.href, f); b.dataset.nombre = nombre;
+    f.append(b, c);
     // Mientras se eligen, pulsar la ficha la marca en vez de abrirla
     abrir.addEventListener('click', (e) => { if (document.body.classList.contains('eligiendo')) { e.preventDefault(); c.checked = !c.checked; contar(); } });
   }
@@ -333,9 +347,9 @@
   // El tablón: las hojas de los últimos artículos y la lista de todos, por años; o un artículo
   const corcho = $('#tablon .corcho'), lectura = $('#tablon .lectura'), archivo = $('#tablon .archivo');
   // Un artículo en una lista del tablón: su miniatura, su título y su fecha
-  const itemBlog = (a) => el('li', {}, el('a', { href: '#blog/' + a.slug },
+  const itemBlog = (a) => el('li', { lang: 'es' }, el('a', { href: '#blog/' + a.slug },
     a.miniatura ? el('img', { src: 'recursos/blog/miniaturas/' + a.miniatura, width: 150, height: 150, loading: 'lazy', decoding: 'async', alt: '' }) : el('span', { class: 'sin', 'aria-hidden': 'true' }, 'B'),
-    el('span', {}, el('strong', {}, a.titulo), el('time', { datetime: a.fecha }, fechaLarga(a.fecha)))));
+    el('span', {}, el('strong', {}, a.titulo), el('time', { datetime: a.fecha, lang: LANG, 'data-f': 'larga' }, fechaLarga(a.fecha)))));
   // El buscador del tablón: busca solo en el blog y deja los resultados en el mismo tablón, en lugar de las hojas y la
   // lista. Lo escrito se queda mientras la página está abierta, para volver a los resultados después de leer uno
   const qBlog = $('#q-blog'), encontrados = $('#tablon .encontrados'), hayBlog = $('#tablon .hay-en-el-blog');
@@ -346,7 +360,7 @@
     encontrados.hidden = !texto; $('#tablon .notas').hidden = archivo.hidden = Boolean(texto);
     $('#tablon .tablon-portada > h3').hidden = Boolean(texto);
     encontrados.replaceChildren(...lista.map(itemBlog));
-    hayBlog.textContent = !texto ? '' : lista.length ? `${lista.length === 1 ? 'Un artículo' : lista.length + ' artículos'} con «${texto}»` : `Ningún artículo con «${texto}». Prueba con otra palabra.`;
+    hayBlog.textContent = !texto ? '' : lista.length ? T('con', T('articulos', lista.length), texto) : T('ningun_articulo', texto);
   }
   // Si se escribe mientras se lee un artículo, se vuelve a la lista con los resultados
   qBlog.addEventListener('input', () => { buscarEnElBlog(); if (!lectura.hidden) ir('blog'); else corcho.scrollTop = 0; });
@@ -356,18 +370,19 @@
   function listaDelBlog() {
     if (archivo.querySelector('ul')) return;
     const porAnyo = Map.groupBy ? Map.groupBy(articulos, (a) => a.fecha.slice(0, 4)) : articulos.reduce((m, a) => m.set(a.fecha.slice(0, 4), [...(m.get(a.fecha.slice(0, 4)) || []), a]), new Map());
-    archivo.firstElementChild.append(el('span', {}, ` (${articulos.length})`));
+    archivo.firstElementChild.append(` (${articulos.length})`);
     for (const [anyo, lista] of porAnyo) archivo.append(el('h4', {}, anyo), el('ul', {}, ...lista.map(itemBlog)));
   }
   // Las mismas piezas que pone construir.mjs en las noticias del diario
   const escH = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const FLECHA = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  const flechaHtml = (destino, que, cual, d, rel) => destino ? `<a class="flecha" href="${escH(destino[0])}" rel="${rel}" title="${que} ${cual}: ${escH(destino[1])}" aria-label="${que} ${cual}">${FLECHA(d)}</a>` : `<span class="flecha" aria-hidden="true">${FLECHA(d)}</span>`;
-  const pasosHtml = (volver, rotulo, antes, despues, que) => `<nav class="pasos" aria-label="Navegación"><a class="a-portada" href="${volver}">${FLECHA('m12 19-7-7 7-7M19 12H5')}${rotulo}</a>` +
-    `<span class="flechas">${flechaHtml(antes, que, 'anterior', 'm15 18-6-6 6-6', 'prev')}${flechaHtml(despues, que, 'siguiente', 'm9 18 6-6-6-6', 'next')}</span></nav>`;
-  const siguientesHtml = (antes, despues, que) => !antes && !despues ? '' : `<nav class="vecinas" aria-label="${que}s anterior y siguiente">` +
-    (antes ? `<a class="antes" href="${escH(antes[0])}"><small>${FLECHA('m15 18-6-6 6-6')}${que} anterior</small>${escH(antes[1])}</a>` : '<span></span>') +
-    (despues ? `<a class="despues" href="${escH(despues[0])}"><small>${que} siguiente${FLECHA('m9 18 6-6-6-6')}</small>${escH(despues[1])}</a>` : '') + '</nav>';
+  // que: la clave del rótulo (articulo)
+  const flechaHtml = (destino, que, cual, d, rel) => destino ? `<a class="flecha" href="${escH(destino[0])}" rel="${rel}" title="${escH(T(cual + '_' + que))}: ${escH(destino[1])}" aria-label="${escH(T(cual + '_' + que))}">${FLECHA(d)}</a>` : `<span class="flecha" aria-hidden="true">${FLECHA(d)}</span>`;
+  const pasosHtml = (volver, rotulo, antes, despues, que) => `<nav class="pasos" aria-label="${escH(T('navegacion'))}"><a class="a-portada" href="${volver}">${FLECHA('m12 19-7-7 7-7M19 12H5')}${escH(rotulo)}</a>` +
+    `<span class="flechas">${flechaHtml(antes, que, 'ant', 'm15 18-6-6 6-6', 'prev')}${flechaHtml(despues, que, 'sig', 'm9 18 6-6-6-6', 'next')}</span></nav>`;
+  const siguientesHtml = (antes, despues, que) => !antes && !despues ? '' : `<nav class="vecinas" aria-label="${escH(T('vecinas_' + que))}">` +
+    (antes ? `<a class="antes" href="${escH(antes[0])}"><small>${FLECHA('m15 18-6-6 6-6')}${escH(T('ant_' + que))}</small><span lang="es">${escH(antes[1])}</span></a>` : '<span></span>') +
+    (despues ? `<a class="despues" href="${escH(despues[0])}"><small>${escH(T('sig_' + que))}${FLECHA('m9 18 6-6-6-6')}</small><span lang="es">${escH(despues[1])}</span></a>` : '') + '</nav>';
   // Con las flechas del teclado, al anterior y al siguiente
   addEventListener('keydown', (e) => {
     if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || /^(INPUT|TEXTAREA|SELECT|AUDIO)$/.test(e.target.tagName)) return;
@@ -385,15 +400,15 @@
     if (!a) { listaDelBlog(); leyendo = ''; corcho.scrollTop = volviendo ? bajadoBlog : 0; $('#tablon-titulo').focus({ preventScroll: true }); return; }
     if (leyendo === slug) return;
     leyendo = slug;
-    const titulo = el('h3', { id: 'lectura-titulo', tabindex: -1 }, a.titulo), cuerpo = el('div', { class: 'cuerpo-articulo' }, el('p', { class: 'cargando' }, 'Cargando el artículo…'));
+    const titulo = el('h3', { id: 'lectura-titulo', tabindex: -1, lang: 'es' }, a.titulo), cuerpo = el('div', { class: 'cuerpo-articulo', lang: 'es' }, el('p', { class: 'cargando', lang: LANG }, T('cargando')));
     // Arriba, la vuelta a la lista y las flechas al artículo anterior y al siguiente de la lista; al final, los mismos con su título
     const orden = enLista.includes(a) ? enLista : articulos, i = orden.indexOf(a), previo = orden[i - 1], proximo = orden[i + 1];
     const barra = el('div'), final = el('div');
-    barra.innerHTML = pasosHtml('#blog', 'Todos los artículos', previo && ['#blog/' + previo.slug, previo.titulo], proximo && ['#blog/' + proximo.slug, proximo.titulo], 'Artículo');
-    final.innerHTML = siguientesHtml(previo && ['#blog/' + previo.slug, previo.titulo], proximo && ['#blog/' + proximo.slug, proximo.titulo], 'Artículo');
+    barra.innerHTML = pasosHtml('#blog', T('todos_articulos'), previo && ['#blog/' + previo.slug, previo.titulo], proximo && ['#blog/' + proximo.slug, proximo.titulo], 'articulo');
+    final.innerHTML = siguientesHtml(previo && ['#blog/' + previo.slug, previo.titulo], proximo && ['#blog/' + proximo.slug, proximo.titulo], 'articulo');
     lectura.replaceChildren(...barra.childNodes, titulo,
-      el('p', { class: 'datos' }, el('time', { datetime: a.fecha }, fechaLarga(a.fecha)), ...a.etiquetas.flatMap((e) => [' · ', el('a', { href: '#blog', 'data-buscar': e, title: `Buscar en el blog: ${e}` }, e)])),
-      cuerpo, el('p', { class: 'en-el-blog' }, el('a', { href: a.url, target: '_blank', rel: 'noopener' }, 'Leer en el blog y comentar')), ...final.childNodes);
+      el('p', { class: 'datos' }, el('time', { datetime: a.fecha }, fechaLarga(a.fecha)), ...a.etiquetas.flatMap((e) => [' · ', el('a', { href: '#blog', 'data-buscar': e, title: `${T('buscar_blog')}: ${e}`, lang: 'es' }, e)])),
+      cuerpo, el('p', { class: 'en-el-blog' }, el('a', { href: a.url, target: '_blank', rel: 'noopener' }, T('leer_en_blog'))), ...final.childNodes);
     corcho.scrollTop = 0; titulo.focus({ preventScroll: true });
     document.title = `${a.titulo}. IES Bilateria`;
     try {
@@ -402,7 +417,7 @@
       const html = await r.text();
       if (leyendo === slug) cuerpo.innerHTML = html;
     } catch {
-      if (leyendo === slug) cuerpo.replaceChildren(el('p', {}, 'No se ha podido cargar el artículo. ', el('a', { href: a.url, target: '_blank', rel: 'noopener' }, 'Léelo en el blog'), '.'));
+      if (leyendo === slug) cuerpo.replaceChildren(el('p', { lang: LANG }, T('no_carga') + ' ', el('a', { href: a.url, target: '_blank', rel: 'noopener' }, T('leelo_en_blog')), '.'));
     }
   }
   // Una etiqueta del artículo busca en el instituto: primero se cierra el tablón
@@ -424,15 +439,15 @@
     portada.hidden = cesped.hidden = dentro; vista.hidden = !dentro; document.body.classList.toggle('dentro', dentro);
     if (document.activeElement !== q) q.value = texto;
     if (t) verTema(t);
-    else if (h === 'todas') verLista('Todo el instituto', [...fichas].sort(alfabetico), [`${fichas.length}, por orden alfabético.`]);
+    else if (h === 'todas') verLista(T('todo_instituto'), [...fichas].sort(alfabetico), [T('por_orden', fichas.length)]);
     else if (h === 'nuevas') verNuevos();
     else if (h === 'azar') verAzar();
     else if (h === 'creditos') verCreditos();
     else if (ids.length) {
       const r = ids.map((id) => fichas.find((f) => f.dataset.id === id)).filter(Boolean);
-      verLista(r.length ? `Selección de ${cuantas(r.length)}` : 'Estos recursos ya no están', r);
+      verLista(r.length ? T('seleccion', cuantas(r.length)) : T('ya_no_estan'), r);
     } else if (texto) verBusqueda(texto);
-    else document.title = 'IES Bilateria · aplicaciones gratuitas';
+    else document.title = T('titulo_pagina');
     antes = h;
     if (ventanaDe(h)) abrirVentana(h);
   }
@@ -485,7 +500,7 @@
   // En el cielo está el sol con el tema claro y la luna con el oscuro; la nube dice adonde lleva (los dibujos, en estilos.css)
   const ponTema = (t) => {
     raiz.dataset.tema = t;
-    const rotulo = t === 'oscuro' ? 'Ver de día' : 'Ver de noche';
+    const rotulo = t === 'oscuro' ? T('ver_dia') : T('ver_noche');
     $('#tema').setAttribute('aria-label', rotulo); $('#tema').title = rotulo;
     $('#tema .nube > span').textContent = rotulo;
   };
@@ -493,7 +508,73 @@
   $('#tema').addEventListener('click', () => ponTema(raiz.dataset.tema === 'oscuro' ? 'claro' : 'oscuro'));
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => ponTema(e.matches ? 'oscuro' : 'claro'));
 
-  for (const a of document.querySelectorAll('footer a:not([href^="#"])')) { a.target = '_blank'; a.rel = 'noopener'; }
+  // El idioma. Los textos fijos de la página (data-k, data-kh y data-ka) se guardan al abrirla: son los del castellano
+  const originales = new Map();
+  const nodosFijos = () => [...document.querySelectorAll('[data-k], [data-kh], [data-ka]'), ...(creditos.isConnected ? [] : [creditos])];
+  for (const n of nodosFijos()) originales.set(n, { k: n.textContent, kh: n.innerHTML, ka: Object.fromEntries((n.dataset.ka || '').split(';').filter(Boolean).map((x) => { const at = x.split(':')[0]; return [at, n.getAttribute(at)]; })) });
+  const idiomas = JSON.parse($('#idiomas')?.textContent || '{}');
+  // Los nombres y las frases de los temas y las frases de las aplicaciones en castellano, y lo que se busca de cada ficha
+  const temasEs = new Map(temas.map((t) => [t.id, { nombre: t.nombre, frase: t.frase, apartados: Object.fromEntries(t.apartados || []) }]));
+  const fichaEs = new Map(fichas.map((f) => [f, { frase: f.querySelector(':scope > span').textContent, buscar: f.dataset.buscar, cerca: f.dataset.cerca }]));
+  function ponerIdioma() {
+    const d = LANG === 'es' ? null : idiomas[LANG] || {};
+    const raiz = document.documentElement;
+    raiz.lang = LANG;
+    for (const n of nodosFijos()) {
+      const o = originales.get(n) || {}, dict = window.TEXTOS[LANG] || {}, es = LANG === 'es';
+      const valor = (k) => { const v = es ? undefined : dict[k]; return typeof v === 'function' ? v(n.dataset.p) : v; };
+      if (n.dataset.k) n.textContent = valor(n.dataset.k) ?? (es || !window.TEXTOS.es[n.dataset.k] ? o.k : T(n.dataset.k, n.dataset.p));
+      if (n.dataset.kh) n.innerHTML = valor(n.dataset.kh) ?? o.kh;
+      for (const x of (n.dataset.ka || '').split(';').filter(Boolean)) {
+        const [at, k] = x.split(':'), [clave, suf] = k.split('|'), v = valor(clave);
+        n.setAttribute(at, v === undefined ? o.ka[at] : v + (suf ? ': ' + n.dataset.titulo : ''));
+      }
+    }
+    // Los temas: nombres, frases y apartados, en los datos de las vistas y en la portada
+    for (const t of temas) {
+      const es = temasEs.get(t.id), tr = d?.temas?.[t.id] || {};
+      t.nombre = tr.nombre || es.nombre; t.frase = tr.frase || es.frase;
+      if (t.apartados) t.apartados = t.apartados.map(([id]) => [id, tr.apartados?.[id] || es.apartados[id]]);
+    }
+    const temaPorId = new Map(temas.map((t) => [t.id, t]));
+    for (const n of document.querySelectorAll('[data-tn]')) {
+      const [id, ap] = n.dataset.tn.split(':'), t = temaPorId.get(id);
+      n.textContent = ap ? `${t.nombre} › ${Object.fromEntries(t.apartados)[ap]}` : t.nombre;
+    }
+    for (const n of document.querySelectorAll('[data-tf]')) n.textContent = temaPorId.get(n.dataset.tf).frase;
+    // Las fichas: su frase, y se encuentran también por lo traducido
+    for (const f of fichas) {
+      const es = fichaEs.get(f), frase = d?.apps?.[f.dataset.id] || es.frase;
+      f.querySelector(':scope > span').textContent = frase;
+      const extra = d ? ' ' + llano([frase, ...f.dataset.temas.split(' ').map((x) => temaPorId.get(x.split(':')[0]).nombre)].join(' ')) : '';
+      f.dataset.buscar = es.buscar + extra; f.dataset.cerca = es.cerca + (d ? ' ' + llano(frase) : '');
+      const c = casilla(f), b = f.querySelector(':scope > .compartir');
+      c.setAttribute('aria-label', T('elegir', c.dataset.nombre)); b.setAttribute('aria-label', T('compartir_que', b.dataset.nombre)); b.title = T('compartir');
+    }
+    // Los textos que pone la hoja de estilos
+    raiz.style.setProperty('--t-tambien', JSON.stringify(T('tambien_en'))); raiz.style.setProperty('--t-compartir', JSON.stringify(T('compartir')));
+    // Las fechas
+    for (const n of document.querySelectorAll('time[data-f]')) if (n.dateTime) n.textContent = fechaEn(n.dateTime, n.dataset.f);
+    bCompartir.textContent = T('compartir'); bSalir.textContent = T('salir'); contar();
+    ponTema(raiz.dataset.tema);
+    for (const a of document.querySelectorAll('footer a:not([href^="#"])')) { a.target = '_blank'; a.rel = 'noopener'; }
+    $('#idioma').value = LANG; $('#idioma-codigo').textContent = LANG.toUpperCase();
+  }
+  $('#idioma').addEventListener('change', (e) => {
+    LANG = e.target.value;
+    // El elegido va en la dirección, para que se mantenga al recargar; no se guarda en el navegador
+    const u = new URL(location.href); u.searchParams.set('lang', LANG);
+    history.replaceState(history.state, '', u);
+    ponerIdioma();
+    // La lista del blog y el artículo abierto se rehacen con los textos nuevos
+    archivo.querySelectorAll('h4, ul').forEach((n) => n.remove()); leyendo = '';
+    if (qBlog.value) buscarEnElBlog();
+    const h = decodeURIComponent(location.hash.slice(1));
+    antes = '\u0000'; pintar();
+    if (!ventanaDe(h) && !vista.hidden) irAlApartado();
+  });
+  ponerIdioma();
+  document.documentElement.classList.remove('traduciendo');
   pintar();
   if (location.hash.includes('/')) addEventListener('load', () => setTimeout(irAlApartado, 60));
 })();
