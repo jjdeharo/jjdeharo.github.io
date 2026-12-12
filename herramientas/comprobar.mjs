@@ -191,10 +191,12 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await revisar('búsqueda');
     await p.goto(base + '?lang=' + l); await p.locator('#letrero').click(); await p.waitForTimeout(400);
     await revisar('tablón');
-    await p.keyboard.press('Escape');
+    // Al cerrarse, el tablón vuelve atrás en el historial: hay que esperar a que acabe antes de ir a otra parte
+    await p.keyboard.press('Escape'); await p.waitForFunction(() => !location.hash && !document.querySelector('#tablon').open);
     await p.goto(base + '?lang=' + l + '#mates');
-    await p.selectOption('#idioma', 'es'); await p.waitForTimeout(200);
-    if ((await p.locator('#contenido .volver').innerText()).trim() !== 'Todas las aulas' || !p.url().endsWith('?lang=es#mates')) mal('el selector no vuelve al castellano en la misma aula');
+    await p.selectOption('#idioma', 'es');
+    const vuelve = await p.waitForFunction(() => document.querySelector('#contenido .volver')?.textContent.trim() === 'Todas las aulas' && location.search + location.hash === '?lang=es#mates', null, { timeout: 5000 }).then(() => true, () => false);
+    if (!vuelve) mal(`el selector no vuelve al castellano en la misma aula (${await p.evaluate(() => [location.search + location.hash, document.querySelector('#contenido .volver')?.textContent, document.documentElement.lang, document.querySelector('#idioma').value].join(' | '))})`);
     await p.close();
   }
   await b.close();
