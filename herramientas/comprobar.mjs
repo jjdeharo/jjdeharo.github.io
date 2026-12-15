@@ -85,6 +85,20 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.locator('#tablon .notas .hoja').first().click();
     await p.waitForFunction(() => document.querySelector('#tablon .cuerpo-articulo')?.textContent.length > 300, null, { timeout: 8000 }).catch(() => mal('el artículo no se carga en el tablón'));
     await revisar('artículo');
+    // Se comparte con su dirección en el blog, desde un menú que se puede pulsar dentro del tablón
+    const comparte = async (boton, que, esperada) => {
+      await p.evaluate(() => { navigator.clipboard.writeText = async (t) => { window.copiado = t; }; window.copiado = ''; });
+      await boton.click();
+      await p.waitForTimeout(100);
+      const m = await p.locator('#menu').boundingBox();
+      if (!m || m.x < 0 || m.y < 0 || m.x + m.width > ancho || m.y + m.height > alto) mal(`${que}: el menú de compartir no se ve entero`);
+      await revisar(`${que}, menú de compartir`);
+      await p.locator('#menu').getByText('Copiar').click({ timeout: 3000 }).catch(() => mal(`${que}: el menú de compartir no responde`));
+      const copiado = await p.evaluate(() => window.copiado);
+      if (!copiado || copiado !== esperada) mal(`${que}: se comparte «${copiado}» y no «${esperada}»`);
+      await p.waitForFunction(() => !document.querySelector('#menu').matches(':popover-open'), null, { timeout: 4000 }).catch(() => mal(`${que}: el menú de compartir no se cierra`));
+    };
+    await comparte(p.locator('#tablon .lectura .pasos .compartir'), 'artículo', await p.locator('#tablon .en-el-blog a').getAttribute('href'));
     const primero = await p.evaluate(() => location.hash);
     await p.keyboard.press('ArrowRight');
     await p.waitForTimeout(400);
@@ -110,6 +124,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       await p.waitForTimeout(300);
       if (!(await p.locator('#diario .noticia:not([hidden]) .cuerpo-noticia').isVisible())) mal('la noticia no se abre en el diario');
       await revisar('noticia');
+      await comparte(p.locator('#diario .noticia:not([hidden]) .pasos .compartir'), 'noticia', await p.locator('#diario .noticia:not([hidden]) .en-el-diario a').getAttribute('href'));
       await p.keyboard.press('Escape');
       await p.waitForTimeout(600);
       if (await p.locator('#diario').isVisible() || (await p.evaluate(() => location.hash))) mal('el diario no se cierra');
@@ -153,6 +168,8 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.waitForTimeout(150);
     if (!(await p.locator('#contenido .articulo').count()) || !(await p.locator('#contenido .app:not(.articulo)').count())) mal('«latex» no encuentra aplicaciones y artículos');
     await revisar('búsqueda');
+    if ((await p.locator('#contenido .app > .compartir').count()) !== (await p.locator('#contenido .app').count())) mal('hay fichas o artículos sin botón de compartir');
+    await comparte(p.locator('#contenido .articulo > .compartir').first(), 'tarjeta de artículo', await p.evaluate(() => { const s = decodeURIComponent(document.querySelector('#contenido .articulo .abrir').hash).split('/')[1]; return JSON.parse(document.querySelector('#blog').textContent).find((a) => a.slug === s).url; }));
     await p.locator('#en-blog').click();
     if (await p.locator('#contenido .articulo').count()) mal('la casilla del blog no quita los artículos');
     await p.locator('#en-blog').click();

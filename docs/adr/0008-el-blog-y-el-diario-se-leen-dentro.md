@@ -49,7 +49,7 @@ La página no se conecta con ningún otro servidor (ADR 1).
 - `herramientas/limpiar.mjs`, común a los dos, deja del HTML solo lo que se lee (párrafos,
   títulos, listas, citas, tablas, código, imágenes y fórmulas) y quita botones, scripts, iconos y
   botones de compartir.
-- **Para moverse**: al leer, una barra fija arriba con la vuelta a la lista o la portada y las
+- **Para moverse**: al leer, una barra fija arriba con la vuelta a la lista o la portada, el botón de compartir (ADR 4) y las
   flechas a la noticia o el artículo anterior y siguiente, que también van con las flechas del
   teclado; al final, los dos con su título. Cada paso queda en el historial, así que el botón de
   volver atrás del navegador o del móvil deshace el último; cerrar la ventana vuelve a donde se

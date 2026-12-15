@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.19.0 · 2026-12-15
+
+- Al leer un artículo del blog o una noticia del Diario, un botón para compartirlos, con su propia dirección. Lo llevan también las tarjetas de los artículos en el buscador y en «Últimos recursos».
+- El botón de compartir de cada recurso está siempre a la vista, sin tener que pasar el ratón por encima.
+
 ## 1.18.1 · 2026-12-15
 
 - El título de la página y la tarjeta que muestran las redes al compartirla dicen «recursos educativos» en lugar de «aplicaciones gratuitas», en los cinco idiomas.

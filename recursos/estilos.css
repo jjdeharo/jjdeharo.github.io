@@ -287,8 +287,14 @@ main { flex: 1; display: flex; flex-direction: column; }
 }
 .app > .compartir { position: absolute; top: 6px; right: 6px; z-index: 2; background: var(--hoja); color: var(--tinta); border: 2px solid var(--borde); }
 .app > .compartir:hover, .app > .compartir[aria-expanded=true] { background: var(--fachada); color: #1d2b4a; }
-@media (hover: hover) { .app > .compartir { opacity: 0; } .app:hover > .compartir, .app > .compartir:focus-visible, .app > .compartir[aria-expanded=true] { opacity: 1; } }
-#menu { position: fixed; inset: auto; margin: 0; width: min(300px, 100vw - 24px); padding: 8px; border: 2px solid var(--borde); border-radius: 10px; background: var(--hoja); color: var(--tinta); box-shadow: 0 8px 26px #0005; }
+/* En la tarjeta de un artículo, el título deja sitio al botón */
+.app.articulo > .abrir { padding-right: 40px; }
+/* Al leer un artículo o una noticia, en la barra de arriba: con su rótulo o, en el móvil, solo el icono */
+.pasos .compartir { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: auto; height: 44px; padding: 0 14px; border: 2px solid currentColor; border-radius: 22px; font: 700 .95rem Lexend, sans-serif; }
+.pasos .compartir::after { content: var(--t-compartir, 'Compartir'); }
+.pasos .compartir:hover, .pasos .compartir[aria-expanded=true] { background: #f3b73b; border-color: #1d2b4a; color: #1d2b4a; }
+@media (max-width: 640px) { .pasos .compartir { width: 44px; padding: 0; } .pasos .compartir::after { content: none; } }
+#menu { font-family: Lexend, sans-serif; position: fixed; inset: auto; margin: 0; width: min(300px, 100vw - 24px); padding: 8px; border: 2px solid var(--borde); border-radius: 10px; background: var(--hoja); color: var(--tinta); box-shadow: 0 8px 26px #0005; }
 #menu p { margin: 4px 10px 6px; font-size: .9rem; color: var(--tinta-suave); overflow-wrap: anywhere; }
 #menu p b { color: var(--tinta); }
 #menu button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 10px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
@@ -373,7 +379,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 .lectura { position: relative; max-width: 780px; margin: 0 auto; padding: 22px clamp(16px, 5vw, 48px) 30px; background: var(--hoja); box-shadow: 1px 3px 9px #0007; font-size: 1.04rem; line-height: 1.6; }
 .lectura::before { content: ''; position: absolute; left: calc(50% - 10px); top: -9px; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff9 0 14%, #0000 34%), #e2574c; box-shadow: 1px 4px 4px #0006; }
 .a-portada { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: inherit; font-weight: 700; }
-.a-portada svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.a-portada svg { flex: none; width: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .lectura h3 { margin: 8px 0 4px; font-size: clamp(1.45rem, 3.4vw, 2rem); line-height: 1.2; text-wrap: balance; }
 .lectura h3:focus { outline: none; }
 .lectura .datos { margin: 0 0 18px; font-size: .88rem; color: var(--tinta-suave); }

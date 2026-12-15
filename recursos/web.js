@@ -126,7 +126,8 @@
       arriba.push(el('article', { class: 'app articulo' },
         img ? el('img', { class: 'miniatura', src: img.getAttribute('src'), width: 150, height: 150, loading: 'lazy', decoding: 'async', alt: '' }) : el('span', { class: 'miniatura sin', 'aria-hidden': 'true' }, 'D'),
         el('a', { class: 'abrir', href: '#diario' }, el('strong', {}, 'Diario de IA Educativa')),
-        el('time', { datetime: fecha.getAttribute('datetime') }, fecha.textContent), el('span', {}, periodico.querySelector('strong').textContent)));
+        el('time', { datetime: fecha.getAttribute('datetime') }, fecha.textContent), el('span', {}, periodico.querySelector('strong').textContent),
+        botonCompartir('Diario de IA Educativa', () => $('#diario .al-blog').href)));
     }
     const [ultimo] = [...articulos].sort((a, b) => b.fecha.localeCompare(a.fecha));
     if (ultimo) arriba.push(tarjeta(ultimo));
@@ -163,7 +164,8 @@
     return el('article', { class: 'app articulo' }, imagen,
       el('a', { class: 'abrir', href: '#blog/' + a.slug }, el('strong', {}, a.titulo)),
       el('time', { datetime: a.fecha }, fechaLarga(a.fecha)), el('span', {}, a.resumen),
-      ...(a.etiquetas.length ? [el('small', { class: 'donde' }, ...a.etiquetas.map((e) => el('a', { href: '#buscar=' + encodeURIComponent(e) }, e)))] : []));
+      ...(a.etiquetas.length ? [el('small', { class: 'donde' }, ...a.etiquetas.map((e) => el('a', { href: '#buscar=' + encodeURIComponent(e) }, e)))] : []),
+      botonCompartir(a.titulo, () => a.url));
   }
 
   // Los resultados, con casillas para buscar solo en las aplicaciones, la Biblioteca o el blog. Al abrir la página,
@@ -200,7 +202,8 @@
     document.title = `${rotulo}. IES Bilateria`;
   }
 
-  // Compartir: de una aplicación, su dirección; de lo demás, la de esta página que lo muestra
+  // Compartir: de una aplicación, un artículo o una noticia, su propia dirección (en las redes sale con su título y su
+  // imagen); de lo demás, la de esta página que lo muestra
   const ICONO = {
     compartir: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>',
     enviar: '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11zM21.854 2.147l-10.94 10.939"/>',
@@ -232,8 +235,10 @@
         setTimeout(() => { if (o.isConnected && menu.matches(':popover-open')) menu.hidePopover(); }, 1300);
       }),
       ...(varias ? [opcion('varias', T('elegir_varios'), () => { menu.hidePopover(); elegirVarias(varias === true ? null : varias); })] : []));
+    // Con el tablón o el diario abiertos solo responde lo que está dentro de ellos
+    (b.closest('dialog') || document.body).append(menu);
     menu.showPopover();
-    abridor = b; desde = scrollY; b.setAttribute('aria-expanded', 'true');
+    abridor = b; desde = b.getBoundingClientRect().top; b.setAttribute('aria-expanded', 'true');
     // Junto al botón y siempre dentro de la pantalla
     const r = b.getBoundingClientRect(), m = menu.getBoundingClientRect();
     menu.style.left = Math.max(12, Math.min(r.right - m.width, innerWidth - m.width - 12)) + 'px';
@@ -246,8 +251,8 @@
     if (menu.contains(document.activeElement) || document.activeElement === document.body) b.focus({ preventScroll: true });
     setTimeout(() => { if (abridor === b) abridor = null; }); // el mismo clic que lo cierra no lo vuelve a abrir
   });
-  // Al desplazarse se cierra, porque se queda lejos de su botón
-  addEventListener('scroll', () => { if (abridor && Math.abs(scrollY - desde) > 60 && menu.matches(':popover-open')) menu.hidePopover(); }, { passive: true });
+  // Al desplazarse se cierra si se queda lejos de su botón (también dentro del tablón y del diario, por eso «capture»)
+  addEventListener('scroll', () => { if (abridor && Math.abs(abridor.getBoundingClientRect().top - desde) > 60 && menu.matches(':popover-open')) menu.hidePopover(); }, { passive: true, capture: true });
   async function copiar(texto) {
     try { await navigator.clipboard.writeText(texto); } catch {
       const a = el('textarea', { style: 'position:fixed;opacity:0' }); a.value = texto; menu.append(a); a.select(); document.execCommand('copy'); a.remove();
@@ -321,7 +326,13 @@
       if (e.target === ventana && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) ventana.close();
     });
   }
+  // En cada noticia del diario, el botón de compartir, en la barra de arriba
+  for (const n of document.querySelectorAll('#diario .noticia')) {
+    const nombre = n.querySelector('h3').textContent, b = botonCompartir(nombre, () => n.querySelector('.en-el-diario a').href);
+    b.dataset.nombre = nombre; n.querySelector('.flechas').before(b);
+  }
   function abrirVentana(h) {
+    if (menu.matches(':popover-open')) menu.hidePopover();
     const [id, ventana, abre] = ventanaDe(h);
     if (!ventana.open) {
       ventana.showModal();
@@ -408,6 +419,7 @@
     const orden = enLista.includes(a) ? enLista : articulos, i = orden.indexOf(a), previo = orden[i - 1], proximo = orden[i + 1];
     const barra = el('div'), final = el('div');
     barra.innerHTML = pasosHtml('#blog', T('todos_articulos'), previo && ['#blog/' + previo.slug, previo.titulo], proximo && ['#blog/' + proximo.slug, proximo.titulo], 'articulo');
+    barra.querySelector('.flechas').before(botonCompartir(a.titulo, () => a.url));
     final.innerHTML = siguientesHtml(previo && ['#blog/' + previo.slug, previo.titulo], proximo && ['#blog/' + proximo.slug, proximo.titulo], 'articulo');
     lectura.replaceChildren(...barra.childNodes, titulo,
       el('p', { class: 'datos' }, el('time', { datetime: a.fecha }, fechaLarga(a.fecha)), ...a.etiquetas.flatMap((e) => [' · ', el('a', { href: '#blog', 'data-buscar': e, title: `${T('buscar_blog')}: ${e}`, lang: 'es' }, e)])),
@@ -554,6 +566,7 @@
       const c = casilla(f), b = f.querySelector(':scope > .compartir');
       c.setAttribute('aria-label', T('elegir', c.dataset.nombre)); b.setAttribute('aria-label', T('compartir_que', b.dataset.nombre)); b.title = T('compartir');
     }
+    for (const b of document.querySelectorAll('#diario .noticia .compartir')) { b.setAttribute('aria-label', T('compartir_que', b.dataset.nombre)); b.title = T('compartir'); }
     // Los textos que pone la hoja de estilos
     raiz.style.setProperty('--t-tambien', JSON.stringify(T('tambien_en'))); raiz.style.setProperty('--t-compartir', JSON.stringify(T('compartir')));
     // Las fechas
