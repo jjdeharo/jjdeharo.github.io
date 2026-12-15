@@ -165,7 +165,7 @@
       el('a', { class: 'abrir', href: '#blog/' + a.slug }, el('strong', {}, a.titulo)),
       el('time', { datetime: a.fecha }, fechaLarga(a.fecha)), el('span', {}, a.resumen),
       ...(a.etiquetas.length ? [el('small', { class: 'donde' }, ...a.etiquetas.map((e) => el('a', { href: '#buscar=' + encodeURIComponent(e) }, e)))] : []),
-      botonCompartir(a.titulo, () => a.url));
+      compartirArticulo(a));
   }
 
   // Los resultados, con casillas para buscar solo en las aplicaciones, la Biblioteca o el blog. Al abrir la página,
@@ -202,8 +202,8 @@
     document.title = `${rotulo}. IES Bilateria`;
   }
 
-  // Compartir: de una aplicación, un artículo o una noticia, su propia dirección (en las redes sale con su título y su
-  // imagen); de lo demás, la de esta página que lo muestra
+  // Compartir: de una aplicación, su dirección; de una noticia, la del Diario, porque aquí solo está el número del día;
+  // de lo demás, también de un artículo del blog, la de esta página que lo muestra
   const ICONO = {
     compartir: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>',
     enviar: '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11zM21.854 2.147l-10.94 10.939"/>',
@@ -223,6 +223,7 @@
     b.onclick = () => abrirMenu(b, que, direccion, varias);
     return b;
   }
+  const compartirArticulo = (a) => botonCompartir(a.titulo, () => enlace('blog/' + a.slug));
   function abrirMenu(b, que, direccion, varias) {
     if (b === abridor) { menu.hidePopover(); return; }
     const opcion = (n, texto, hacer) => { const o = el('button', { type: 'button' }); o.innerHTML = icono(n); o.append(el('span', {}, texto)); o.onclick = () => hacer(o); return o; };
@@ -360,7 +361,12 @@
   // Un artículo en una lista del tablón: su miniatura, su título y su fecha
   const itemBlog = (a) => el('li', { lang: 'es' }, el('a', { href: '#blog/' + a.slug },
     a.miniatura ? el('img', { src: 'recursos/blog/miniaturas/' + a.miniatura, width: 150, height: 150, loading: 'lazy', decoding: 'async', alt: '' }) : el('span', { class: 'sin', 'aria-hidden': 'true' }, 'B'),
-    el('span', {}, el('strong', {}, a.titulo), el('time', { datetime: a.fecha, lang: LANG, 'data-f': 'larga' }, fechaLarga(a.fecha)))));
+    el('span', {}, el('strong', {}, a.titulo), el('time', { datetime: a.fecha, lang: LANG, 'data-f': 'larga' }, fechaLarga(a.fecha)))), compartirArticulo(a));
+  // Las hojas de los últimos, que vienen ya en la página, también llevan el botón
+  for (const li of document.querySelectorAll('#tablon .notas li')) {
+    const a = articulos.find((x) => '#blog/' + x.slug === decodeURIComponent(li.querySelector('.hoja').hash));
+    if (a) { const b = compartirArticulo(a); b.dataset.nombre = a.titulo; li.append(b); }
+  }
   // El buscador del tablón: busca solo en el blog y deja los resultados en el mismo tablón, en lugar de las hojas y la
   // lista. Lo escrito se queda mientras la página está abierta, para volver a los resultados después de leer uno
   const qBlog = $('#q-blog'), encontrados = $('#tablon .encontrados'), hayBlog = $('#tablon .hay-en-el-blog');
@@ -419,7 +425,7 @@
     const orden = enLista.includes(a) ? enLista : articulos, i = orden.indexOf(a), previo = orden[i - 1], proximo = orden[i + 1];
     const barra = el('div'), final = el('div');
     barra.innerHTML = pasosHtml('#blog', T('todos_articulos'), previo && ['#blog/' + previo.slug, previo.titulo], proximo && ['#blog/' + proximo.slug, proximo.titulo], 'articulo');
-    barra.querySelector('.flechas').before(botonCompartir(a.titulo, () => a.url));
+    barra.querySelector('.flechas').before(compartirArticulo(a));
     final.innerHTML = siguientesHtml(previo && ['#blog/' + previo.slug, previo.titulo], proximo && ['#blog/' + proximo.slug, proximo.titulo], 'articulo');
     lectura.replaceChildren(...barra.childNodes, titulo,
       el('p', { class: 'datos' }, el('time', { datetime: a.fecha }, fechaLarga(a.fecha)), ...a.etiquetas.flatMap((e) => [' · ', el('a', { href: '#blog', 'data-buscar': e, title: `${T('buscar_blog')}: ${e}`, lang: 'es' }, e)])),
@@ -566,7 +572,7 @@
       const c = casilla(f), b = f.querySelector(':scope > .compartir');
       c.setAttribute('aria-label', T('elegir', c.dataset.nombre)); b.setAttribute('aria-label', T('compartir_que', b.dataset.nombre)); b.title = T('compartir');
     }
-    for (const b of document.querySelectorAll('#diario .noticia .compartir')) { b.setAttribute('aria-label', T('compartir_que', b.dataset.nombre)); b.title = T('compartir'); }
+    for (const b of document.querySelectorAll('#diario .noticia .compartir, #tablon .notas .compartir')) { b.setAttribute('aria-label', T('compartir_que', b.dataset.nombre)); b.title = T('compartir'); }
     // Los textos que pone la hoja de estilos
     raiz.style.setProperty('--t-tambien', JSON.stringify(T('tambien_en'))); raiz.style.setProperty('--t-compartir', JSON.stringify(T('compartir')));
     // Las fechas

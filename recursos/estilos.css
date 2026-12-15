@@ -289,6 +289,12 @@ main { flex: 1; display: flex; flex-direction: column; }
 .app > .compartir:hover, .app > .compartir[aria-expanded=true] { background: var(--fachada); color: #1d2b4a; }
 /* En la tarjeta de un artículo, el título deja sitio al botón */
 .app.articulo > .abrir { padding-right: 40px; }
+/* En las hojas del tablón, en su esquina; en la lista de todos, al final de cada fila */
+#tablon .notas li { position: relative; }
+#tablon .notas .compartir { position: absolute; top: 6px; right: 6px; z-index: 1; }
+#tablon .notas .hoja:not(:last-child) > span { padding-right: 34px; }
+:is(.archivo, .encontrados) li { display: flex; align-items: center; } :is(.archivo, .encontrados) li > a { flex: 1; min-width: 0; }
+:is(.archivo, .encontrados) .compartir { color: var(--tinta-suave); } :is(.archivo, .encontrados) .compartir svg { width: 18px; height: 18px; }
 /* Al leer un artículo o una noticia, en la barra de arriba: con su rótulo o, en el móvil, solo el icono */
 .pasos .compartir { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: auto; height: 44px; padding: 0 14px; border: 2px solid currentColor; border-radius: 22px; font: 700 .95rem Lexend, sans-serif; }
 .pasos .compartir::after { content: var(--t-compartir, 'Compartir'); }

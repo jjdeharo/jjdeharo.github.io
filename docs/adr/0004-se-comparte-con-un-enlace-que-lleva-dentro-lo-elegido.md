@@ -10,13 +10,13 @@ aplicación o unas cuantas. La página es estática y no guarda datos de nadie.
 ## Decisión
 
 Lo que se comparte va en la dirección: `#mates` (un aula), `#mates/funciones` (un
-apartado), `#buscar=palabras` y `#apps=una,otra` (varias elegidas, por su `id` del
-catálogo). De una sola aplicación se da su propia dirección, que la abre, y de un artículo
-del blog o una noticia del Diario, la suya en el blog o en el Diario: así, al pegarla en un
-chat o en una red, sale la tarjeta con su título y su imagen, y no la general de esta página.
+apartado), `#blog/artículo` (un artículo del blog, abierto en el tablón), `#buscar=palabras` y `#apps=una,otra` (varias elegidas, por su `id` del
+catálogo). De una sola aplicación se da su propia dirección, que la abre, y de una noticia
+del Diario, la suya en el Diario, porque aquí solo está el número del día y el enlace dejaría de
+servir al siguiente.
 
-Hay un botón de compartir en el aula, en cada apartado, en cada ficha, en la tarjeta de cada
-artículo y, al leer un artículo o una noticia, en la barra de arriba. Está siempre a la vista,
+Hay un botón de compartir en el aula, en cada apartado, en cada ficha, en cada
+artículo (en el buscador, en las hojas y en la lista del tablón) y, al leer un artículo o una noticia, en la barra de arriba. Está siempre a la vista,
 también con ratón. Todos abren el mismo menú: enviar (donde el dispositivo lo permite), copiar
 el enlace y, en las aplicaciones, elegir varias. El menú se coloca dentro de la ventana abierta
 (el tablón o el Diario), porque mientras hay una solo responde lo que está en ella. Las
@@ -28,11 +28,13 @@ etiquetas de las fichas usan esas mismas direcciones.
   que mantener y datos de quien comparte.
 - **Un botón de compartir general en la cabecera**: obliga a explicar después qué se
   quiere compartir.
-- **Para los artículos y las noticias, la dirección de esta página que los abre** (`#blog/artículo`):
-  quien la recibe los lee aquí, pero todas se verían con la misma tarjeta, la de la portada.
+- **Para los artículos, su dirección en el blog**: al pegarla saldría la tarjeta del artículo, con su
+  título y su imagen, pero sacaría del instituto a quien la recibe. Juanjo prefiere que se lean aquí.
 
 ## Consecuencias
 
 - Los `id` del catálogo y de los apartados forman parte de enlaces que otros ya tienen:
   no se cambian. Una aplicación retirada deja de salir en las selecciones que la
   incluían, sin dar error.
+- El enlace de un artículo se ve en los chats y las redes con la tarjeta general de la página, porque
+  lo que va detrás de `#` no llega al servidor.

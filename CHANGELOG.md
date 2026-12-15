@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.19.1 · 2026-12-15
+
+- Un artículo del blog se comparte con el enlace que lo abre en IES Bilateria, no con el del blog.
+- Todos los artículos del tablón llevan su botón de compartir, en las hojas y en la lista completa.
+
 ## 1.19.0 · 2026-12-15
 
 - Al leer un artículo del blog o una noticia del Diario, un botón para compartirlos, con su propia dirección. Lo llevan también las tarjetas de los artículos en el buscador y en «Últimos recursos».

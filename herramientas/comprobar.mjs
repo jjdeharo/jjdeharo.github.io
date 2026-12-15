@@ -57,6 +57,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     if (!(await p.locator('#tablon').isVisible()) || (await p.locator('#tablon .notas li').count()) < 3) mal('el letrero no abre el tablón');
     const enElBlog = JSON.parse(fs.readFileSync(new URL('../datos/blog.json', import.meta.url))).length;
     if ((await p.locator('#tablon .archivo li').count()) !== enElBlog) mal('la lista del tablón no tiene todos los artículos');
+    for (const z of ['.notas', '.archivo']) if ((await p.locator(`#tablon ${z} li > .compartir`).count()) !== (await p.locator(`#tablon ${z} li`).count())) mal(`en ${z} del tablón hay artículos sin botón de compartir`);
     if (ancho === 390) {
       for (const width of [317, ancho]) {
         await p.setViewportSize({ width, height: alto });
@@ -85,7 +86,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.locator('#tablon .notas .hoja').first().click();
     await p.waitForFunction(() => document.querySelector('#tablon .cuerpo-articulo')?.textContent.length > 300, null, { timeout: 8000 }).catch(() => mal('el artículo no se carga en el tablón'));
     await revisar('artículo');
-    // Se comparte con su dirección en el blog, desde un menú que se puede pulsar dentro del tablón
+    // Se comparte con el enlace que lo abre en esta página, desde un menú que se puede pulsar dentro del tablón
     const comparte = async (boton, que, esperada) => {
       await p.evaluate(() => { navigator.clipboard.writeText = async (t) => { window.copiado = t; }; window.copiado = ''; });
       await boton.click();
@@ -98,7 +99,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       if (!copiado || copiado !== esperada) mal(`${que}: se comparte «${copiado}» y no «${esperada}»`);
       await p.waitForFunction(() => !document.querySelector('#menu').matches(':popover-open'), null, { timeout: 4000 }).catch(() => mal(`${que}: el menú de compartir no se cierra`));
     };
-    await comparte(p.locator('#tablon .lectura .pasos .compartir'), 'artículo', await p.locator('#tablon .en-el-blog a').getAttribute('href'));
+    await comparte(p.locator('#tablon .lectura .pasos .compartir'), 'artículo', await p.evaluate(() => location.href));
     const primero = await p.evaluate(() => location.hash);
     await p.keyboard.press('ArrowRight');
     await p.waitForTimeout(400);
@@ -169,7 +170,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     if (!(await p.locator('#contenido .articulo').count()) || !(await p.locator('#contenido .app:not(.articulo)').count())) mal('«latex» no encuentra aplicaciones y artículos');
     await revisar('búsqueda');
     if ((await p.locator('#contenido .app > .compartir').count()) !== (await p.locator('#contenido .app').count())) mal('hay fichas o artículos sin botón de compartir');
-    await comparte(p.locator('#contenido .articulo > .compartir').first(), 'tarjeta de artículo', await p.evaluate(() => { const s = decodeURIComponent(document.querySelector('#contenido .articulo .abrir').hash).split('/')[1]; return JSON.parse(document.querySelector('#blog').textContent).find((a) => a.slug === s).url; }));
+    await comparte(p.locator('#contenido .articulo > .compartir').first(), 'tarjeta de artículo', await p.locator('#contenido .articulo .abrir').first().evaluate((a) => a.href));
     await p.locator('#en-blog').click();
     if (await p.locator('#contenido .articulo').count()) mal('la casilla del blog no quita los artículos');
     await p.locator('#en-blog').click();
