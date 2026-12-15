@@ -89,9 +89,14 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.keyboard.press('ArrowRight');
     await p.waitForTimeout(400);
     if ((await p.evaluate(() => location.hash)) === primero) mal('la flecha no pasa al artículo siguiente');
+    // «Ir al blog» lleva al artículo que se lee, también al pasar a otro, y a la portada del blog desde la lista
+    const alBlog = () => p.evaluate(() => [document.querySelector('#tablon .al-blog').href, document.querySelector('#tablon .en-el-blog a')?.href, decodeURIComponent(location.hash).split('/')[1]]);
+    const [arriba, abajo, cual] = await alBlog();
+    if (arriba !== abajo || !arriba.includes(cual)) mal('«Ir al blog» no lleva al artículo que se está leyendo');
     await p.locator('#tablon .lectura .pasos .a-portada').click();
     await p.waitForTimeout(300);
     if (!(await p.locator('#tablon .tablon-portada').isVisible())) mal('no se vuelve a la lista de artículos');
+    if ((await alBlog())[0] !== 'https://educacion.bilateria.org/') mal('desde la lista, «Ir al blog» no lleva a la portada del blog');
     await p.keyboard.press('Escape');
     await p.waitForTimeout(600);
     if (await p.locator('#tablon').isVisible() || (await p.evaluate(() => location.hash))) mal('el tablón no se cierra');

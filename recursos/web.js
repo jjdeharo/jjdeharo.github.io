@@ -391,12 +391,15 @@
     const a = zona && !zona.hidden && zona.querySelector(`.pasos a[rel="${e.key === 'ArrowLeft' ? 'prev' : 'next'}"]`);
     if (a) { e.preventDefault(); a.click(); }
   });
+  const alBlog = $('#tablon .al-blog'), portadaDelBlog = alBlog.href;
   let leyendo = '';
   async function verTablon(slug) {
     const a = slug && articulos.find((x) => x.slug === slug), portadaBlog = $('#tablon .tablon-portada');
     if (a && !portadaBlog.hidden) bajadoBlog = corcho.scrollTop;
     const volviendo = !a && portadaBlog.hidden;
     portadaBlog.hidden = Boolean(a); lectura.hidden = !a;
+    // «Ir al blog» lleva al artículo que se está leyendo o, si no hay ninguno, a la portada del blog
+    alBlog.href = a ? a.url : portadaDelBlog;
     if (!a) { listaDelBlog(); leyendo = ''; corcho.scrollTop = volviendo ? bajadoBlog : 0; $('#tablon-titulo').focus({ preventScroll: true }); return; }
     if (leyendo === slug) return;
     leyendo = slug;

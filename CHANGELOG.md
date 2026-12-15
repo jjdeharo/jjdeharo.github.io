@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.18.1 · 2026-12-15
+
+- El título de la página y la tarjeta que muestran las redes al compartirla dicen «recursos educativos» en lugar de «aplicaciones gratuitas», en los cinco idiomas.
+- Con un artículo del blog abierto en el tablón, «Ir al blog» lleva a ese artículo y no a la portada del blog.
+
 ## 1.18.0 · 2026-12-12
 
 - La página, en cinco idiomas: castellano, català, galego, euskara e inglés. Abre en el del navegador, y el globo de la cabecera lo cambia sin recargar y sin perder lo que se ve.

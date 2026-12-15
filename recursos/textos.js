@@ -5,7 +5,7 @@
 'use strict';
 const TEXTOS = window.TEXTOS = {};
 TEXTOS.es = {
-  titulo_pagina: 'IES Bilateria · aplicaciones gratuitas',
+  titulo_pagina: 'IES Bilateria · recursos educativos',
   subtitulo: (n) => `${n} recursos libres de Juan José de Haro`,
   buscar_aria: 'Buscar un recurso',
   buscar_ph: 'Buscar: grupos, examen…',
@@ -127,7 +127,7 @@ TEXTOS.es = {
 
 TEXTOS.ca = {
   tambien_en: 'També a',
-  titulo_pagina: 'IES Bilateria · aplicacions gratuïtes',
+  titulo_pagina: 'IES Bilateria · recursos educatius',
   subtitulo: (n) => `${n} ${n === 1 ? 'recurs lliure' : 'recursos lliures'} de Juan José de Haro`,
   buscar_aria: 'Cerca un recurs',
   buscar_ph: 'Cerca: grups, examen…',
@@ -248,7 +248,7 @@ TEXTOS.ca = {
 
 TEXTOS.gl = {
   tambien_en: 'Tamén en',
-  titulo_pagina: 'IES Bilateria · aplicacións gratuítas',
+  titulo_pagina: 'IES Bilateria · recursos educativos',
   subtitulo: (n) => `${n} ${n === 1 ? 'recurso libre' : 'recursos libres'} de Juan José de Haro`,
   buscar_aria: 'Buscar un recurso',
   buscar_ph: 'Buscar: grupos, exame…',
@@ -369,7 +369,7 @@ TEXTOS.gl = {
 
 TEXTOS.eu = {
   tambien_en: 'Hemen ere',
-  titulo_pagina: 'IES Bilateria · doako aplikazioak',
+  titulo_pagina: 'IES Bilateria · hezkuntza-baliabideak',
   subtitulo: (n) => `Juan José de Haroren ${n} baliabide libre`,
   buscar_aria: 'Bilatu baliabide bat',
   buscar_ph: 'Bilatu: taldeak, azterketa…',
@@ -490,7 +490,7 @@ TEXTOS.eu = {
 
 TEXTOS.en = {
   tambien_en: 'Also in',
-  titulo_pagina: 'IES Bilateria · free apps',
+  titulo_pagina: 'IES Bilateria · educational resources',
   subtitulo: (n) => `${n} open ${n === 1 ? 'resource' : 'resources'} by Juan José de Haro`,
   buscar_aria: 'Search for a resource',
   buscar_ph: 'Search: groups, exam…',

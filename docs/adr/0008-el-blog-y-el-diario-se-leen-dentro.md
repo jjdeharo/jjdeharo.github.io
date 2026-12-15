@@ -29,7 +29,8 @@ La página no se conecta con ningún otro servidor (ADR 1).
 - **El blog, en el tablón**: las hojas de los últimos artículos y, debajo, la lista de todos por
   años. Cada uno se lee entero en una hoja clavada en el corcho (`#blog/artículo`), con su fecha,
   sus categorías y etiquetas y el enlace al blog para comentar. Los
-  enlaces a otros artículos del blog se quedan en el tablón.
+  enlaces a otros artículos del blog se quedan en el tablón. «Ir al blog», en la cabecera, lleva al
+  artículo que se está leyendo y, si no hay ninguno abierto, a la portada del blog.
 - **Un buscador solo para el blog**, arriba del tablón: busca como el del instituto (ADR 7), pero
   solo en los artículos, y sus resultados sustituyen a las hojas y a la lista en el mismo tablón.
   Lo escrito se queda mientras el tablón está abierto, para volver a los resultados después de leer
