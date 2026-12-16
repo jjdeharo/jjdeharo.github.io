@@ -93,8 +93,9 @@ const donde = (a) => `<small class="donde">${a.temas.map((x) => {
   const apartado = ap && (t.apartados || []).find(([i]) => i === ap)?.[1];
   return `<a href="#${id}${apartado ? `/${ap}` : ''}" data-t="${id}" data-tn="${apartado ? x : id}" style="--pared:${t.pared};--letra:${t.texto}">${esc(t.nombre)}${apartado ? ` › ${esc(apartado)}` : ''}</a>`;
 }).join('')}</small>`;
-// Toda la ficha abre la aplicación (.abrir la cubre entera), menos las etiquetas, que llevan a su aula
-const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-alta="${a.alta}"` : ''} data-temas="${a.temas.join(' ')}" data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${imagen(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong lang="es">${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${donde(a)}</article>`;
+// Toda la ficha abre la aplicación (.abrir la cubre entera), menos las etiquetas, que llevan a su aula.
+// Lo que es de pago (los libros de Amazon) lo dice en la ficha y no cuenta en el total de «recursos libres»
+const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-alta="${a.alta}"` : ''} data-temas="${a.temas.join(' ')}" data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${imagen(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong lang="es">${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${a.pago ? '<b class="pago" data-k="de_pago">De pago · Amazon</b>' : ''}${donde(a)}</article>`;
 
 const aula = (t) => `<a class="aula${t.id === 'casa' ? ' casa' : ''}" style="--pared:${t.pared};--letra:${t.texto}" href="#${t.id}" id="aula-${t.id}" aria-describedby="frase-${t.id}"><svg viewBox="0 0 400 250" aria-hidden="true"><use href="#d-${t.id}"/></svg><em class="frase" id="frase-${t.id}" aria-hidden="true" data-tf="${t.id}">${esc(t.frase)}</em><span class="losa"><b data-tn="${t.id}">${esc(t.nombre)}</b> <small>${cuenta(t.id)}<span class="oculto" data-k="sr_recursos"> recursos</span></small></span></a>`;
 // La escalera recorre todo el instituto: las últimas, unas cuantas al azar y, por la puerta, todas
@@ -173,7 +174,7 @@ const periodico = !diario ? '' : (() => {
 })();
 
 const salida = leer('herramientas/plantilla.html')
-  .replaceAll('{{TOTAL}}', apps.length).replaceAll('{{VERSION}}', version)
+  .replaceAll('{{TOTAL}}', apps.filter((a) => !a.pago).length).replaceAll('{{VERSION}}', version)
   // El sello cambia con los estilos y el programa, para que el navegador no muestre los de antes
   .replaceAll('{{SELLO}}', createHash('sha1').update(leer('recursos/estilos.css') + leer('recursos/web.js') + leer('recursos/textos.js')).digest('hex').slice(0, 8))
   .replace('{{PLANTAS}}', () => plantas).replace('{{DIBUJOS}}', () => defs)

@@ -204,7 +204,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     };
     await p.goto(base + '?lang=' + l);
     if ((await p.evaluate(() => document.documentElement.lang)) !== l || (await p.locator('#idioma').inputValue()) !== l) mal('no abre en el idioma de la dirección');
-    if ((await p.locator('.titulo p').innerText()).trim() !== TEXTOS[l].subtitulo(await p.locator('.app').count())) mal('el subtítulo no está traducido');
+    if ((await p.locator('.titulo p').innerText()).trim() !== TEXTOS[l].subtitulo(await p.locator('.app:not(:has(.pago))').count())) mal('el subtítulo no está traducido');
     await revisar('portada');
     await p.goto(base + '?lang=' + l + '#mates');
     if ((await p.locator('#contenido .volver').innerText()).trim() !== TEXTOS[l].todas_aulas) mal('el aula no está traducida');

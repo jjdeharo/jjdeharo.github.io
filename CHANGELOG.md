@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.20.0 · 2026-12-16
+
+- La Biblioteca tiene un apartado nuevo, «Libros de pago», con los tres libros que se venden en Amazon: el cuaderno de la PAU de Matemàtiques Aplicades a les Ciències Socials, *Programación y estadística con R* (2.ª edición) y *Python 3 en la Escuela*. Cada ficha lo dice con la marca «De pago · Amazon», también en el buscador, y no cuentan en el total de recursos libres.
+- La Biblioteca ya no tiene artículos del blog, que parecían libros en la estantería: se leen en el tablón y se encuentran con el buscador. Se quita el apartado «Usar la IA y crear con ella», que solo tenía artículos.
+
 ## 1.19.1 · 2026-12-15
 
 - Un artículo del blog se comparte con el enlace que lo abre en IES Bilateria, no con el del blog.

@@ -14,8 +14,6 @@ const letra = (x, y, tam, s) => `<text x="${x}" y="${y}" font-size="${tam}" fill
 const TELA = {
   'redes-sociales': ['#2f4a7d', 'Redes sociales para la educación', `<path ${linea} d="M50 50L20 24M50 50L82 30M50 50L26 80M50 50L78 78M20 24L26 80M82 30L78 78"/>` + [[50, 50, 12], [20, 24, 9], [82, 30, 9], [26, 80, 9], [78, 78, 9]].map(([x, y, n]) => `<circle cx="${x}" cy="${y}" r="${n}" fill="#ffe9a8"/>`).join('')],
   'formulas-latex': ['#7a3b4e', 'Fórmulas matemáticas con LaTeX', `<path ${linea} d="M8 58L18 54L30 82L44 18H94"/>` + letra(70, 76, 44, 'x²')],
-  'roles-cooperativo': ['#2f6d7a', 'Los roles en el trabajo cooperativo', [[50, 20], [80, 50], [50, 80], [20, 50]].map(([x, y]) => `<circle cx="${x}" cy="${y - 8}" r="7" fill="#ffe9a8"/><path fill="#ffe9a8" d="M${x - 13} ${y + 14}q0-13 13-13t13 13z"/>`).join('')],
-  'tipografias-accesibles': ['#8a4a1f', 'Tipografías accesibles e inclusivas', letra(50, 78, 76, 'Aa')],
   'examenes-latex': ['#3d3a6e', 'Exámenes con LaTeX', [0, 1, 2].map((i) => `<rect x="12" y="${10 + i * 30}" width="20" height="20" rx="3" ${linea}/><path ${linea} d="M46 ${20 + i * 30}H${[90, 78, 86][i]}"/>`).join('') + `<path ${linea} d="M16 49l6 6 14-18"/>`],
   python: ['#24633d', 'Programació en Python', `<rect x="6" y="14" width="88" height="72" rx="7" ${linea}/><path ${linea} d="M22 36l14 14-14 14M46 66H70"/>`],
   programacions: ['#6b5217', 'Programacions i situacions d’aprenentatge', `<path ${linea} d="M18 84C18 60 50 66 50 46S82 34 82 16" stroke-dasharray="1 11"/><circle cx="18" cy="84" r="8" fill="#ffe9a8"/><path fill="#ffe9a8" d="M82 34C70 18 72 4 82 4S94 18 82 34z"/>`],

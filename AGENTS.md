@@ -10,8 +10,10 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
 - Entran todos los programas de Juanjo, educativos o no. Solo quedan fuera los
   privados, los ajenos, las pruebas, las versiones antiguas de otro que ya está y los que
   Juanjo ha dado por finalizados.
-- Los textos (guías, libros, apuntes, artículos de consulta) van en la Biblioteca, el tema
-  `leer`, si siguen al día (ADR 6). Su imagen se hace con `node herramientas/cubiertas.mjs ID`.
+- Los textos (guías, libros, apuntes) van en la Biblioteca, el tema `leer`, si siguen al
+  día (ADR 6). Los artículos del blog no: están en el tablón y el buscador. Los libros de
+  Amazon van en su apartado, `leer:pago`, con `"pago": true`; al sacar una edición nueva,
+  se cambia la ficha por la nueva. Su imagen se hace con `node herramientas/cubiertas.mjs ID`.
 - Si una colección reúne aplicaciones independientes (Conexión en Directo), cada una
   tiene su ficha, además de la de la colección.
 - Los `id` de `datos/catalogo.json` y de los apartados no se cambian: están en los

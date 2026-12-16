@@ -1,6 +1,6 @@
 # 6. Los textos están en la Biblioteca
 
-Fecha: 2026-12-08 · Estado: aceptado
+Fecha: 2026-12-08 · Actualizado: 2026-12-16 · Estado: aceptado
 
 ## Contexto
 
@@ -14,9 +14,24 @@ El aula «Boletines y guías» pasa a ser la Biblioteca, con siete apartados. Co
 `id`, `leer`, para que valgan los enlaces compartidos (ADR 4). Tiene el dibujo de las
 estanterías, que era el de «Estudiar y practicar», y esta, uno nuevo.
 
-Entra lo que sigue sirviendo de consulta. Quedan fuera lo que está sin actualizar o ya
-tiene sustituto, los artículos que solo presentan una aplicación que ya tiene ficha, las
-noticias y la opinión, que están en el blog.
+Entra lo que sigue sirviendo de consulta: guías, libros, apuntes y páginas dedicadas. Quedan
+fuera lo que está sin actualizar o ya tiene sustituto, y los artículos del blog, de cualquier
+tipo, que se leen en el tablón (ADR 5) y se encuentran con el buscador (ADR 7). Una página
+fija del blog dedicada a un tema (Exámenes con LaTeX, las programaciones) o una obra que el
+blog solo presenta (la novela *El profesor que no existía*) sí entran: no son artículos.
+
+Al principio entraron también trece artículos de consulta del blog, con un apartado propio,
+«Usar la IA y crear con ella». El 16-12-2026 Juanjo pidió quitarlos: en una estantería, con
+su cubierta, parecían obras más extensas, un libro o una web dedicada, y no lo son. El
+apartado se quedó vacío y se quitó.
+
+Los libros que vende en Amazon entran también, el mismo día y a petición suya, pero en su
+propio apartado, «Libros de pago», porque son de pago: el cuaderno de la PAU de MACS, la
+2.ª edición de *Programación y estadística con R* y *Python 3 en la Escuela*. Llevan
+`"pago": true` en el catálogo: su ficha dice «De pago · Amazon», también fuera de su aula
+(en el buscador, en «Todo»), y no cuentan en el total del subtítulo, que habla de recursos
+libres. Su imagen es la cubierta de Amazon. Solo entra la edición que está a la venta: la
+1.ª edición de R y el libro de Julia, sustituidos o retirados, no.
 
 Los textos se añaden a mano en `datos/catalogo.json`, sin `alta`, para que no llenen
 «Nuevos». La imagen de los que no tienen página propia que capturar es su cubierta,

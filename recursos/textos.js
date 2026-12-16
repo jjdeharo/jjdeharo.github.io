@@ -27,6 +27,7 @@ TEXTOS.es = {
   hueco_todas: 'Todo',
   hueco_todas_t: 'Todo, por orden alfabético',
   sr_recursos: ' recursos',
+  de_pago: 'De pago · Amazon',
   // En el dibujo del aula de audio y vídeo: el letrero luminoso de la radio (10 letras como mucho)
   en_el_aire: 'EN EL AIRE',
   // El quiosco y el Diario
@@ -149,6 +150,7 @@ TEXTOS.ca = {
   hueco_todas: 'Tot',
   hueco_todas_t: 'Tot, per ordre alfabètic',
   sr_recursos: ' recursos',
+  de_pago: 'De pagament · Amazon',
   // Al dibuix de l’aula d’àudio i vídeo: el rètol lluminós de la ràdio (10 caràcters com a màxim)
   en_el_aire: 'EN ANTENA',
   // El quiosc i el Diari
@@ -270,6 +272,7 @@ TEXTOS.gl = {
   hueco_todas: 'Todo',
   hueco_todas_t: 'Todo, por orde alfabética',
   sr_recursos: ' recursos',
+  de_pago: 'De pagamento · Amazon',
   // No debuxo da aula de audio e vídeo: o letreiro luminoso da radio (10 caracteres como máximo)
   en_el_aire: 'EN DIRECTO',
   // O quiosco e o Diario
@@ -391,6 +394,7 @@ TEXTOS.eu = {
   hueco_todas: 'Guztia',
   hueco_todas_t: 'Guztia, ordena alfabetikoan',
   sr_recursos: ' baliabide',
+  de_pago: 'Ordainpekoa · Amazon',
   // En el dibujo del aula de audio y vídeo: el letrero luminoso de la radio (10 letras como mucho)
   en_el_aire: 'ZUZENEAN',
   // El quiosco y el Diario
@@ -512,6 +516,7 @@ TEXTOS.en = {
   hueco_todas: 'All',
   hueco_todas_t: 'All resources in alphabetical order',
   sr_recursos: ' resources',
+  de_pago: 'Paid · Amazon',
   // In the audio and video classroom illustration: the illuminated radio sign (up to 10 characters)
   en_el_aire: 'ON AIR',
   // The newsstand and the newspaper
