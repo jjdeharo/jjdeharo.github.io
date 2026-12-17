@@ -134,22 +134,38 @@
     if (arriba.length) contenido.querySelector('.apps > .rejilla').before(rejilla(arriba, 'articulos destacados'));
   }
 
-  // Todas las palabras tienen que estar; primero las que las llevan en el nombre
+  // Lo buscado: las frases entre comillas (rectas, “curvas” o «angulares») tienen que estar tal cual, palabra por palabra
+  // y enteras; las palabras sueltas, como hasta ahora. Las frases se comparan sin tildes, en minúsculas y con todo lo que no
+  // es letra o número cambiado por un espacio (normal), igual que el texto de los artículos (recursos/blog/textos.json)
+  const normal = (s) => llano(s).replace(/[^a-z0-9]+/g, ' ').trim();
+  const normales = new Map(), normalDe = (s) => { let v = normales.get(s); if (v === undefined) { v = ' ' + normal(s) + ' '; normales.set(s, v); } return v; };
+  const consulta = (texto) => {
+    const frases = [], palabras = [];
+    for (const [, a, b, c, suelta] of texto.matchAll(/"([^"]*)"|“([^”]*)”|«([^»]*)»|(\S+)/g)) {
+      if (suelta === undefined) { const f = normal(a ?? b ?? c); if (f) frases.push(' ' + f + ' '); }
+      else palabras.push(...llano(suelta).replace(/["“”«»]/g, ' ').split(/\s+/).filter(Boolean));
+    }
+    return { frases, palabras };
+  };
+  const tiene = (s, f) => normalDe(s).includes(f);
+  // Todas las palabras y las frases tienen que estar; primero las que las llevan en el nombre
   const con = (s, p) => new RegExp('(^|[^a-z0-9])' + p.replace(/[^a-z0-9]/g, '.')).test(s);
   function buscar(texto) {
-    const palabras = llano(texto).split(/\s+/).filter(Boolean);
-    const puntos = (f) => palabras.reduce((s, p) => s + (f.dataset.nombre.startsWith(p) ? 5 : con(f.dataset.nombre, p) ? 4 : con(f.dataset.cerca, p) ? 3 : con(f.dataset.buscar, p) ? 1 : 0), 0);
-    return fichas.filter((f) => palabras.every((p) => f.dataset.buscar.includes(p))).map((f) => [puntos(f), f]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
+    const { frases, palabras } = consulta(texto), d = (f) => f.dataset;
+    const puntos = (f) => palabras.reduce((s, p) => s + (d(f).nombre.startsWith(p) ? 5 : con(d(f).nombre, p) ? 4 : con(d(f).cerca, p) ? 3 : con(d(f).buscar, p) ? 1 : 0), 0) +
+      frases.reduce((s, x) => s + (tiene(d(f).nombre, x) ? 5 : tiene(d(f).cerca, x) ? 3 : 1), 0);
+    return fichas.filter((f) => palabras.every((p) => d(f).buscar.includes(p)) && frases.every((x) => tiene(d(f).buscar, x)))
+      .map((f) => [puntos(f), f]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
   }
   // En el blog, las palabras tienen que empezar como lo buscado (si no, «ia» saldría en casi todos los resúmenes):
   // primero las que lo llevan en el título, después en las categorías y etiquetas, luego en el resumen y al final solo en
-  // el texto; a igualdad, los más recientes. Las palabras del texto (recursos/blog/palabras.json) se piden la primera vez
+  // el texto; a igualdad, los más recientes. El texto de los artículos (recursos/blog/textos.json) se pide la primera vez
   // que se busca; mientras llegan, se busca sin ellas, y al llegar se repiten las búsquedas que estén a la vista
   let cuerpos = null, pedidos = false;
   function pedirCuerpos() {
     if (pedidos) return;
     pedidos = true;
-    fetch('recursos/blog/palabras.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+    fetch('recursos/blog/textos.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
       if (!d) return;
       cuerpos = d;
       if (location.hash.startsWith('#buscar=')) pintar();
@@ -158,9 +174,13 @@
   }
   function buscarArticulos(texto) {
     pedirCuerpos();
-    const palabras = llano(texto).split(/\s+/).filter(Boolean), w = (a) => cuerpos?.[a.slug] || '';
-    const puntos = (a) => palabras.reduce((s, p) => s + (a.t.startsWith(p) ? 5 : con(a.t, p) ? 4 : con(a.e, p) ? 3 : con(a.r, p) ? 2 : 1), 0);
-    return articulos.filter((a) => palabras.every((p) => con(a.t, p) || con(a.e, p) || con(a.r, p) || con(w(a), p))).map((a) => [puntos(a), a])
+    const { frases, palabras } = consulta(texto), w = (a) => cuerpos?.[a.slug] || '';
+    const puntos = (a) => palabras.reduce((s, p) => s + (a.t.startsWith(p) ? 5 : con(a.t, p) ? 4 : con(a.e, p) ? 3 : con(a.r, p) ? 2 : 1), 0) +
+      frases.reduce((s, x) => s + (tiene(a.t, x) ? 5 : tiene(a.e, x) ? 3 : tiene(a.r, x) ? 2 : 1), 0);
+    // El texto ya viene normalizado: se le ponen los espacios de los extremos sin pasarlo por normalDe
+    const enTexto = (a, x) => (' ' + w(a) + ' ').includes(x);
+    return articulos.filter((a) => palabras.every((p) => con(a.t, p) || con(a.e, p) || con(a.r, p) || con(w(a), p)) &&
+      frases.every((x) => tiene(a.t, x) || tiene(a.e, x) || tiene(a.r, x) || enTexto(a, x))).map((a) => [puntos(a), a])
       .sort((x, y) => y[0] - x[0] || y[1].fecha.localeCompare(x[1].fecha)).map((x) => x[1]);
   }
   // Las fechas, en el idioma elegido: larga (con el año), corta (sin el año si es el actual) y la del Diario (con el día de la semana)
@@ -560,6 +580,25 @@
   $('#tema').addEventListener('click', () => ponTema(raiz.dataset.tema === 'oscuro' ? 'claro' : 'oscuro'));
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => ponTema(e.matches ? 'oscuro' : 'claro'));
 
+  // La valla: los avisos de Juanjo que no han caducado (la fecha es inclusive) y, si no queda ninguno, las novedades. Cambia
+  // cada 6 segundos; se para con el ratón encima o el foco dentro, con la pestaña oculta y si se piden menos animaciones
+  const valla = $('#valla');
+  if (valla) {
+    const hoy = new Date().toLocaleDateString('sv'), todos = [...valla.querySelectorAll('.avisos li')];
+    const suyos = todos.filter((li) => li.classList.contains('suyo') && (!li.dataset.hasta || li.dataset.hasta >= hoy));
+    const lista = suyos.length ? suyos : todos.filter((li) => !li.classList.contains('suyo'));
+    for (const li of todos) if (!lista.includes(li)) li.remove();
+    let n = 0, quieta = false;
+    lista[0]?.classList.add('actual');
+    const calma = matchMedia('(prefers-reduced-motion: reduce)');
+    for (const ev of ['mouseenter', 'focusin']) valla.addEventListener(ev, () => { quieta = true; });
+    for (const ev of ['mouseleave', 'focusout']) valla.addEventListener(ev, () => { quieta = false; });
+    if (lista.length > 1) setInterval(() => {
+      if (quieta || calma.matches || document.hidden) return;
+      lista[n].classList.remove('actual'); n = (n + 1) % lista.length; lista[n].classList.add('actual');
+    }, 6000);
+  }
+
   // El idioma. Los textos fijos de la página (data-k, data-kh y data-ka) se guardan al abrirla: son los del castellano
   const originales = new Map();
   const nodosFijos = () => [...document.querySelectorAll('[data-k], [data-kh], [data-ka]'), ...(creditos.isConnected ? [] : [creditos])];
@@ -567,6 +606,7 @@
   const idiomas = JSON.parse($('#idiomas')?.textContent || '{}');
   // Los nombres y las frases de los temas y las frases de las aplicaciones en castellano, y lo que se busca de cada ficha
   const temasEs = new Map(temas.map((t) => [t.id, { nombre: t.nombre, frase: t.frase, apartados: Object.fromEntries(t.apartados || []) }]));
+  const vallaEs = new Map([...document.querySelectorAll('[data-vm]')].map((n) => [n, n.textContent]));
   const fichaEs = new Map(fichas.map((f) => [f, { frase: f.querySelector(':scope > span').textContent, buscar: f.dataset.buscar, cerca: f.dataset.cerca }]));
   function ponerIdioma() {
     const d = LANG === 'es' ? null : idiomas[LANG] || {};
@@ -594,6 +634,8 @@
       n.textContent = ap ? `${t.nombre} › ${Object.fromEntries(t.apartados)[ap]}` : t.nombre;
     }
     for (const n of document.querySelectorAll('[data-tf]')) n.textContent = temaPorId.get(n.dataset.tf).frase;
+    // Los avisos de la valla que Juanjo ha traducido
+    for (const n of vallaEs.keys()) { const v = d?.valla?.[n.dataset.vm]; n.textContent = v || vallaEs.get(n); n.lang = v ? LANG : 'es'; }
     // Las fichas: su frase, y se encuentran también por lo traducido
     for (const f of fichas) {
       const es = fichaEs.get(f), frase = d?.apps?.[f.dataset.id] || es.frase;

@@ -117,15 +117,36 @@ const relacionados = (a) => {
 const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-alta="${a.alta}"` : ''} data-temas="${a.temas.join(' ')}" data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${imagen(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong lang="es">${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${relacionados(a)}${a.pago ? '<b class="pago" data-k="de_pago">De pago · Amazon</b>' : ''}${a.cuaderno ? '<b class="cuaderno" data-k="cuaderno_google">Gemini Notebook · cuenta de Google</b>' : ''}${donde(a)}</article>`;
 
 // La de los asistentes está en el hueco estrecho de la escalera: su dibujo se recorta por los lados (lo principal va en el centro)
-const ESTRECHA = 'asistentes';
-const aula = (t) => `<a class="aula${t.id === 'casa' ? ' casa' : ''}${t.id === ESTRECHA ? ' estrecha' : ''}" style="--pared:${t.pared};--letra:${t.texto}" href="#${t.id}" id="aula-${t.id}" aria-describedby="frase-${t.id}"><svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use href="#d-${t.id}"/></svg><em class="frase" id="frase-${t.id}" aria-hidden="true" data-tf="${t.id}">${esc(t.frase)}</em><span class="losa"><b data-tn="${t.id}">${esc(t.nombre)}</b> <small>${cuenta(t.id)}<span class="oculto" data-k="sr_recursos"> recursos</span></small></span></a>`;
-// La escalera recorre todo el instituto: arriba, las últimas; en medio, el aula de los asistentes; abajo, por la puerta, todas
-const hueco = (d, ir, rotulo, ayuda) => `<a class="hueco" href="#${ir}" title="${ayuda}" data-ka="title:hueco_${ir}_t"><svg viewBox="0 0 150 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use href="#d-${d}"/></svg><span class="losa"><b data-k="hueco_${ir}">${rotulo}</b></span></a>`;
+const ESTRECHAS = ['casa', 'asistentes'];
+const aula = (t) => `<a class="aula${ESTRECHAS.includes(t.id) ? ' estrecha' : ''}" style="--pared:${t.pared};--letra:${t.texto}" href="#${t.id}" id="aula-${t.id}" aria-describedby="frase-${t.id}"><svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use href="#d-${t.id}"/></svg><em class="frase" id="frase-${t.id}" aria-hidden="true" data-tf="${t.id}">${esc(t.frase)}</em><span class="losa"><b data-tn="${t.id}">${esc(t.nombre)}</b> <small>${cuenta(t.id)}<span class="oculto" data-k="sr_recursos"> recursos</span></small></span></a>`;
+// La puerta, abajo en el centro, lleva a todo el instituto
 const puerta = `<a class="hueco puerta" href="#todas" title="Todo, por orden alfabético" data-ka="title:hueco_todas_t"><svg viewBox="0 0 150 250" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><use href="#d-puerta"/></svg><span class="losa"><b><span class="ancho" data-k="hueco_todas">Todo</span><span class="estrecho" data-k="todo_instituto">Todo el instituto</span></b></span></a>`;
-// Las aulas, planta a planta, en el orden de datos/temas.json; la casa, al final, queda fuera del edificio
-const A = temas.filter((t) => t.id !== ESTRECHA).map(aula), estrecha = aula(temas.find((t) => t.id === ESTRECHA));
-const plantas = [...A.slice(0, 2), hueco('escalera', 'nuevas', 'Nuevos', 'Los últimos recursos'), ...A.slice(2, 4), ...A.slice(4, 6), estrecha, ...A.slice(6, 8), ...A.slice(8, 10), puerta, ...A.slice(10)].join('\n');
-const defs = Object.entries(AULAS).map(([id, f]) => `<symbol id="d-${id}" viewBox="0 0 ${/escalera|puerta/.test(id) ? 150 : 400} 250">${f().replace(/(\d\.\d)0+(?=\D)/g, '$1')}</symbol>`).join('\n');
+// Las aulas, planta a planta, en el orden de datos/temas.json; en la columna estrecha del centro, de arriba abajo, «Otros
+// proyectos» (id casa, que antes era la casa de fuera), los asistentes y la puerta
+const A = temas.filter((t) => !ESTRECHAS.includes(t.id)).map(aula), [casa, asistentes] = ESTRECHAS.map((id) => aula(temas.find((t) => t.id === id)));
+const plantas = [...A.slice(0, 2), casa, ...A.slice(2, 4), ...A.slice(4, 6), asistentes, ...A.slice(6, 8), ...A.slice(8, 10), puerta, ...A.slice(10)].join('\n');
+const defs = Object.entries(AULAS).map(([id, f]) => `<symbol id="d-${id}" viewBox="0 0 ${id === 'puerta' ? 150 : 400} 250">${f().replace(/(\d\.\d)0+(?=\D)/g, '$1')}</symbol>`).join('\n');
+
+// La valla publicitaria, donde antes estaba la casa: unos ojos tras unas gafas amarillas, como el cartel de El gran
+// Gatsby, y debajo un aviso que cambia. Los avisos de Juanjo están en datos/valla.json, con su texto en los cinco idiomas,
+// su enlace y la fecha hasta la que salen (inclusive); web.js los quita al pasar la fecha, sin tener que publicar. Si no
+// hay ninguno vigente, pasan las novedades: los últimos recursos, que llevan a su ficha en su aula, y el último artículo
+const hoy = new Date().toISOString().slice(0, 10);
+const avisos = (hay('datos/valla.json') ? json('datos/valla.json') : []).filter((m) => m.texto?.es && m.url && (!m.hasta || m.hasta >= hoy));
+for (const l of Object.keys(idiomas)) idiomas[l].valla = Object.fromEntries(avisos.map((m, i) => [i, m.texto[l]]).filter(([, v]) => v));
+const destino = (u) => /^https?:/.test(u) ? ` href="${esc(u)}" target="_blank" rel="noopener"` : ` href="${esc(u)}"`;
+const enSuAula = (a) => { const [id, ap] = a.temas[0].split(':'), t = temaPorId.get(id); const sitio = t.apartados ? ((t.apartados || []).some(([i]) => i === ap) ? ap : 'otras') + '/' : ''; return `#${id}/${sitio}${a.id}`; };
+const recientes = apps.filter((a) => a.alta).sort((a, b) => b.alta.localeCompare(a.alta)).slice(0, 5);
+const [ultimoArticulo] = json('datos/articulos.json');
+const OJOS = '<svg class="ojos" viewBox="0 0 200 64" aria-hidden="true">' +
+  [56, 144].map((x) => `<path d="M${x - 36} 32Q${x} 4 ${x + 36} 32Q${x} 60 ${x - 36} 32z" fill="#fffdf4"/><circle cx="${x}" cy="32" r="15" fill="#2f6fb5"/><circle cx="${x}" cy="32" r="10" fill="#3f8fd8"/><circle cx="${x}" cy="32" r="6.5" fill="#14182a"/><circle cx="${x + 4}" cy="27" r="3" fill="#fff"/><circle cx="${x}" cy="32" r="29" fill="none" stroke="#f2b632" stroke-width="6"/>`).join('') +
+  '<path d="M80 26Q100 14 120 26" fill="none" stroke="#f2b632" stroke-width="6" stroke-linecap="round"/><path d="M27 27L6 20M173 27L194 20" fill="none" stroke="#f2b632" stroke-width="5" stroke-linecap="round"/></svg>';
+const valla = `<div class="valla" id="valla"><a class="rotulo-valla" href="#nuevas" data-k="valla_rotulo" title="Los últimos recursos" data-ka="title:hueco_nuevas_t">Novedades</a>` +
+  `<div class="cartel">${OJOS}<ul class="avisos">` +
+  avisos.map((m, i) => `<li class="suyo"${m.hasta ? ` data-hasta="${m.hasta}"` : ''}><a${destino(m.url)}><strong data-vm="${i}" lang="es">${esc(m.texto.es)}</strong></a></li>`).join('') +
+  recientes.map((a) => `<li><a href="${enSuAula(a)}"><small data-k="valla_recurso">Nuevo recurso</small><strong>${esc(a.nombre)}</strong></a></li>`).join('') +
+  (ultimoArticulo?.slug ? `<li><a href="#blog/${esc(ultimoArticulo.slug)}"><small data-k="valla_blog">En el blog</small><strong lang="es">${esc(ultimoArticulo.titulo)}</strong></a></li>` : '') +
+  `</ul></div><span class="postes" aria-hidden="true"></span></div>`;
 
 // Los grupos de Telegram, en un letrero del tejado: el icono de Telegram y, de cada grupo, su foto y su nombre
 const TELEGRAM = 'M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z';
@@ -204,7 +225,7 @@ const salida = leer('herramientas/plantilla.html')
   .replace('{{ARTICULOS}}', () => articulos).replace('{{LUMINOSO}}', () => luminoso)
   .replace('{{ESTILO_DIARIO}}', () => diario?.vineta ? `<style>\n${diario.vineta.css.replace(/<\//g, '')}\n</style>` : '')
   .replace('{{QUIOSCO}}', () => quiosco).replace('{{PERIODICO}}', () => periodico).replace('{{FECHA_DIARIO}}', () => esc(fechaDiario))
-  .replace('{{TEJADO}}', () => campana + antena).replace('{{ASTROS}}', () => sol + luna).replace('{{GRUPOS}}', () => grupos)
+  .replace('{{VALLA}}', () => valla).replace('{{TEJADO}}', () => campana + antena).replace('{{ASTROS}}', () => sol + luna).replace('{{GRUPOS}}', () => grupos)
   .replace('{{IZQUIERDA}}', () => arboles('izquierda')).replace('{{DERECHA}}', () => arboles('derecha'))
   .replace('{{FICHAS}}', () => apps.map(ficha).join('\n'))
   .replace('{{IDIOMAS}}', () => JSON.stringify(idiomas).replace(/</g, '\\u003c'))
@@ -213,14 +234,15 @@ const salida = leer('herramientas/plantilla.html')
   // Todos los artículos del blog, para el buscador (web.js hace sus tarjetas)
   .replace('{{BLOG}}', () => JSON.stringify(hay('datos/blog.json') ? json('datos/blog.json') : []).replace(/</g, '\\u003c'));
 fs.writeFileSync(new URL('index.html', RAIZ), salida);
-// Las palabras del texto de cada artículo, para que los buscadores los encuentren también por lo que dicen dentro. Se
-// descargan solo cuando se busca (web.js); van sin tildes, en minúsculas y sin repetir, como las compara el buscador
-const palabrasDe = (html) => [...new Set(llano(html.replace(/<(script|style|svg|math)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')
+// El texto de cada artículo, para que los buscadores los encuentren también por lo que dicen dentro, palabra a palabra o
+// por una frase exacta entre comillas. Se descarga solo cuando se busca (web.js); va como lo compara el buscador: sin
+// tildes, en minúsculas y con todo lo que no es letra o número cambiado por un espacio
+const textoDe = (html) => llano(html.replace(/<(script|style|svg|math)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')
   .replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n)).replace(/&[a-z]+;/gi, ' '))
-  .match(/[a-z0-9]{2,}/g) || [])].sort().join(' ');
+  .replace(/[^a-z0-9]+/g, ' ').trim();
 const cuerpos = Object.fromEntries((hay('datos/blog.json') ? json('datos/blog.json') : []).filter((a) => hay(`recursos/blog/articulos/${a.slug}.html`))
-  .map((a) => [a.slug, palabrasDe(leer(`recursos/blog/articulos/${a.slug}.html`))]));
-fs.writeFileSync(new URL('recursos/blog/palabras.json', RAIZ), JSON.stringify(cuerpos) + '\n');
+  .map((a) => [a.slug, textoDe(leer(`recursos/blog/articulos/${a.slug}.html`))]));
+fs.writeFileSync(new URL('recursos/blog/textos.json', RAIZ), JSON.stringify(cuerpos) + '\n');
 for (const [l, d] of Object.entries(idiomas)) {
   const faltan = apps.filter((a) => !d.apps?.[a.id]).length + temas.filter((t) => !d.temas?.[t.id]).length;
   if (faltan) console.warn(`${l}: ${faltan} frases o temas sin traducir (salen en castellano)`);

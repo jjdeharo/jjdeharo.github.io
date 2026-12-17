@@ -102,8 +102,8 @@
    }
   },
   "casa": {
-   "nombre": "Outside the classroom",
-   "frase": "The weather, the neighbourhood and a village of AI agents."
+   "nombre": "Other projects",
+   "frase": "The weather, the neighbourhood, cooking and a village of AI agents."
   },
   "asistentes": {
    "nombre": "AI assistants",
@@ -274,7 +274,6 @@
   "biomas": "Characteristics and adaptations of the major ecosystems.",
   "eclipse-sonoro": "Turns changes in light during an eclipse into sound.",
   "batexe": "Accessibility buttons for web pages and eXeLearning resources.",
-  "plumamd": "Markdown editor for the browser or for installation on Linux.",
   "poemas": "Asks the chatbot of your choice for a poem about a word.",
   "md-epub": "Turns text into an e-book with a cover.",
   "pdf-tools": "An extension that merges and splits PDFs without uploading them.",

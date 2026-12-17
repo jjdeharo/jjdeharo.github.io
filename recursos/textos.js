@@ -19,8 +19,10 @@ TEXTOS.es = {
   grupo_vce: 'Creación de aplicaciones educativas con IA, describiendo con palabras lo que se quiere.',
   grupo_edumedia: 'IA generativa para crear audio, vídeo e imagen en las propuestas didácticas.',
   grupo_exelearning: 'Ayuda y recursos para quienes crean materiales didácticos con el programa eXeLearning.',
-  // La escalera y la puerta
-  hueco_nuevas: 'Nuevos',
+  // La valla y la puerta
+  valla_rotulo: 'Novedades',
+  valla_recurso: 'Nuevo recurso',
+  valla_blog: 'En el blog',
   hueco_nuevas_t: 'Los últimos recursos',
   hueco_todas: 'Todo',
   hueco_todas_t: 'Todo, por orden alfabético',
@@ -111,7 +113,7 @@ TEXTOS.es = {
   marca_los: 'Marca los que quieras',
   salir: 'Salir',
   // El pie y los créditos (HTML)
-  pie: (v) => `© 2026 <a href="https://bilateria.org">Juan José de Haro</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versión ${v}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Código</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, contenidos <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. <a href="#creditos">Créditos y uso de IA</a>.`,
+  pie: (v) => `© 2026 Juan José de Haro. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versión ${v}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Código</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, contenidos <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. <a href="#creditos">Créditos y uso de IA</a>.`,
   creditos: `<h3>Uso de IA</h3>
 <p>Esta página está hecha con IA, en el <a href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a> (cocreación), con Claude. El autor ha decidido la organización y el diseño, y ha probado la página para detectar errores y aspectos que mejorar. La accesibilidad y el funcionamiento se comprueban además con pruebas automáticas en cada cambio.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">Evaluación VCER de la versión 1.10.1: Recomendable (100 %), diciembre de 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Informe completo</a>.</p>
@@ -150,7 +152,9 @@ TEXTOS.ca = {
   grupo_edumedia: 'IA generativa per crear àudio, vídeo i imatges en les propostes didàctiques.',
   grupo_exelearning: 'Ajuda i recursos per a qui crea materials didàctics amb el programa eXeLearning.',
   // L’escala i la porta
-  hueco_nuevas: 'Nous',
+  valla_rotulo: 'Novetats',
+  valla_recurso: 'Recurs nou',
+  valla_blog: 'Al blog',
   hueco_nuevas_t: 'Els últims recursos',
   hueco_todas: 'Tot',
   hueco_todas_t: 'Tot, per ordre alfabètic',
@@ -237,7 +241,7 @@ TEXTOS.ca = {
   marca_los: 'Marca els que vulguis',
   salir: 'Sortir',
   // El peu i els crèdits (HTML)
-  pie: (v) => `© 2026 <a href="https://bilateria.org">Juan José de Haro</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versió ${v}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Codi</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, continguts <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca">CC BY-SA 4.0</a>. <a href="#creditos">Crèdits i ús de la IA</a>.`,
+  pie: (v) => `© 2026 Juan José de Haro. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versió ${v}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Codi</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, continguts <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca">CC BY-SA 4.0</a>. <a href="#creditos">Crèdits i ús de la IA</a>.`,
   creditos: `<h3>Ús de la IA</h3>
 <p>Aquesta pàgina s’ha fet amb IA, al <a href="https://jjdeharo.github.io/miae/?nivel=4">nivell 4 del MIAE</a> (cocreació), amb Claude. L’autor n’ha decidit l’organització i el disseny i ha provat la pàgina per detectar-hi errors i aspectes que cal millorar. A més, amb cada canvi es comproven l’accessibilitat i el funcionament amb proves automàtiques.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">Avaluació VCER de la versió 1.10.1: Recomanable (100 %), desembre de 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Informe complet</a>.</p>
@@ -276,7 +280,9 @@ TEXTOS.gl = {
   grupo_edumedia: 'IA xerativa para crear audio, vídeo e imaxes nas propostas didácticas.',
   grupo_exelearning: 'Axuda e recursos para quen crea materiais didácticos co programa eXeLearning.',
   // A escaleira e a porta
-  hueco_nuevas: 'Novos',
+  valla_rotulo: 'Novidades',
+  valla_recurso: 'Recurso novo',
+  valla_blog: 'No blog',
   hueco_nuevas_t: 'Os últimos recursos',
   hueco_todas: 'Todo',
   hueco_todas_t: 'Todo, por orde alfabética',
@@ -363,7 +369,7 @@ TEXTOS.gl = {
   marca_los: 'Marca os que queiras',
   salir: 'Saír',
   // O pé e os créditos (HTML)
-  pie: (v) => `© 2026 <a href="https://bilateria.org">Juan José de Haro</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versión ${v}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Código</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, contidos <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.gl">CC BY-SA 4.0</a>. <a href="#creditos">Créditos e uso da IA</a>.`,
+  pie: (v) => `© 2026 Juan José de Haro. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versión ${v}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Código</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, contidos <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.gl">CC BY-SA 4.0</a>. <a href="#creditos">Créditos e uso da IA</a>.`,
   creditos: `<h3>Uso da IA</h3>
 <p>Esta páxina está feita con IA, no <a href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 do MIAE</a> (cocreación), con Claude. O autor decidiu a organización e o deseño, e probou a páxina para detectar erros e ver que se podía mellorar. A accesibilidade e o funcionamento compróbanse tamén con probas automáticas en cada cambio.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">Avaliación VCER da versión 1.10.1: Recomendable (100 %), decembro de 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Informe completo</a>.</p>
@@ -401,8 +407,10 @@ TEXTOS.eu = {
   grupo_vce: 'Hezkuntzarako aplikazioak AArekin sortzea, nahi dena hitzez azalduz.',
   grupo_edumedia: 'AA sortzailea, proposamen didaktikoetarako audioa, bideoa eta irudiak sortzeko.',
   grupo_exelearning: 'eXeLearning programarekin material didaktikoak sortzen dituztenentzako laguntza eta baliabideak.',
-  // La escalera y la puerta
-  hueco_nuevas: 'Berriak',
+  // La valla y la puerta
+  valla_rotulo: 'Berrikuntzak',
+  valla_recurso: 'Baliabide berria',
+  valla_blog: 'Blogean',
   hueco_nuevas_t: 'Azken baliabideak',
   hueco_todas: 'Guztia',
   hueco_todas_t: 'Guztia, ordena alfabetikoan',
@@ -489,7 +497,7 @@ TEXTOS.eu = {
   marca_los: 'Markatu nahi dituzunak',
   salir: 'Irten',
   // El pie y los créditos (HTML)
-  pie: (v) => `© 2026 <a href="https://bilateria.org">Juan José de Haro</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">${v} bertsioa</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Kodea</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, edukiak <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.eu">CC BY-SA 4.0</a>. <a href="#creditos">Kredituak eta AAren erabilera</a>.`,
+  pie: (v) => `© 2026 Juan José de Haro. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">${v} bertsioa</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Kodea</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, edukiak <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.eu">CC BY-SA 4.0</a>. <a href="#creditos">Kredituak eta AAren erabilera</a>.`,
   creditos: `<h3>AAren erabilera</h3>
 <p>Orri hau AArekin egin da, Clauderekin, <a href="https://jjdeharo.github.io/miae/?nivel=4">MIAEren 4. mailan</a> (baterako sorkuntza). Egileak antolaketa eta diseinua erabaki ditu, eta orria probatu du akatsak eta hobetu beharreko alderdiak aurkitzeko. Aldaketa bakoitzean, proba automatikoek irisgarritasuna eta funtzionamendua ere egiaztatzen dituzte.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">1.10.1 bertsioaren VCER ebaluazioa: gomendagarria (% 100), 2026ko abendua</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Txosten osoa</a>.</p>
@@ -528,7 +536,9 @@ TEXTOS.en = {
   grupo_edumedia: 'Use generative AI to create audio, video and images for teaching.',
   grupo_exelearning: 'Help and resources for anyone creating teaching materials with eXeLearning.',
   // The stairs and the door
-  hueco_nuevas: 'New',
+  valla_rotulo: 'What’s new',
+  valla_recurso: 'New resource',
+  valla_blog: 'On the blog',
   hueco_nuevas_t: 'The latest resources',
   hueco_todas: 'All',
   hueco_todas_t: 'All resources in alphabetical order',
@@ -615,7 +625,7 @@ TEXTOS.en = {
   marca_los: 'Check the ones you want',
   salir: 'Exit',
   // Footer and credits (HTML)
-  pie: (v) => `© 2026 <a href="https://bilateria.org">Juan José de Haro</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Version ${v}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Code</a> under <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, content under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>. <a href="#creditos">Credits and use of AI</a>.`,
+  pie: (v) => `© 2026 Juan José de Haro. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Version ${v}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Code</a> under <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, content under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>. <a href="#creditos">Credits and use of AI</a>.`,
   creditos: `<h3>Use of AI</h3>
 <p>This page was built with Claude at <a href="https://jjdeharo.github.io/miae/?nivel=4">MIAE level 4</a> (co-creation). The author chose the layout and design and tested the page to spot bugs and find ways to improve it. Automated tests also check accessibility and functionality after every change.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">VCER assessment of version 1.10.1: Recommended (100%), December 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Full report</a>.</p>

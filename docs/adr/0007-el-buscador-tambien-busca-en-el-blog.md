@@ -27,10 +27,18 @@ desmarcar dónde se busca, con todo marcado de entrada.
   los que la llevan en el título, después en las etiquetas, después en el resumen y al final los que
   solo la llevan en el texto; a igualdad, los más recientes. Vale igual en el buscador general y en
   el del tablón.
-- Las palabras del texto de cada artículo, sin tildes, en minúsculas y sin repetir, las saca
-  `construir.mjs` de los artículos ya copiados y las guarda en `recursos/blog/palabras.json`
-  (unos 450 KB, 130 KB comprimidos). `web.js` las pide la primera vez que se busca, no al abrir la
-  página; mientras llegan, busca sin ellas y, al llegar, repite la búsqueda que está a la vista.
+- El texto de cada artículo lo saca `construir.mjs` de los artículos ya copiados y lo guarda en
+  `recursos/blog/textos.json`, sin tildes, en minúsculas y con todo lo que no es letra o número
+  cambiado por un espacio (1,1 MB, unos 370 KB comprimidos). `web.js` lo pide la primera vez que se
+  busca, no al abrir la página; mientras llega, busca sin él y, al llegar, repite la búsqueda que
+  está a la vista. Hasta el 17-12-2026 se guardaban solo sus palabras, sin repetir (130 KB
+  comprimidos), pero así no se podía buscar una frase.
+- **Frases exactas entre comillas**, en los dos buscadores, desde el 17-12-2026, a petición de Juanjo:
+  lo que va entre comillas rectas, “curvas” o «angulares» tiene que estar tal cual, con las palabras
+  enteras y en ese orden, sin distinguir tildes, mayúsculas ni signos de puntuación. En las
+  aplicaciones, en su nombre, su frase y sus palabras de búsqueda; en el blog, también en el texto.
+  Lo demás se busca como siempre, así que `"situación de aprendizaje" latex` pide las dos cosas. Una
+  comilla sin cerrar no cuenta: mientras se escribe, se busca por palabras.
 - La tarjeta de un artículo lleva su miniatura a la izquierda, el título, la fecha, el resumen
   en tres líneas y sus categorías y etiquetas. Toda la tarjeta abre el artículo, que desde el 10-12-2026 se lee en el tablón (ADR 8); cada
   etiqueta busca los artículos que la llevan. Los que no tienen portada llevan una «B».

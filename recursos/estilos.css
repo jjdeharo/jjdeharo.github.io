@@ -186,7 +186,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 .losa small { font-size: 1em; }
 [data-tema=oscuro] .losa { background: color-mix(in srgb, var(--pared, #f4ead2) 84%, #000); }
 .hueco .losa { justify-content: center; padding: 0 4px; white-space: nowrap; }
-/* El aula de los asistentes, en el hueco estrecho de la escalera: el dibujo ocupa lo que deja el rótulo, que va en dos o tres
+/* Las aulas de la columna estrecha del centro (Otros proyectos y los asistentes): el dibujo ocupa lo que deja el rótulo, que va en dos o tres
    líneas, y se recorta por los lados. En tableta y móvil es un aula como las demás */
 @media (min-width: 1001px) {
   .estrecha > svg { flex: 1; min-height: 0; height: 0; aspect-ratio: auto; }
@@ -196,13 +196,8 @@ main { flex: 1; display: flex; flex-direction: column; }
   .estrecha .losa b { text-wrap: balance; overflow-wrap: anywhere; hyphens: auto; }
   .estrecha .frase { left: -70px; right: -70px; bottom: 62px; }
 }
-/* La casa, fuera del instituto */
-.casa { position: absolute; right: calc(100% + var(--aire)); bottom: 0; width: var(--casa); padding: 6px 8px 8px; background: var(--fachada); z-index: 1; }
-.casa::before { content: ''; position: absolute; left: -16px; right: -16px; bottom: 100%; height: clamp(38px, 3.4vw, 62px); clip-path: polygon(50% 0, 100% 100%, 0 100%); background: #c4472f var(--tejas); }
-[data-tema=oscuro] .casa::before { filter: brightness(.72); }
 /* De qué trata el aula: sobre su dibujo, así que no se sale de la pantalla */
 .frase { position: absolute; left: 6px; right: 6px; bottom: 44px; z-index: 2; padding: 6px 9px 7px; border-radius: 6px; background: #1d2b4aee; color: #fff; font-style: normal; font-size: clamp(.76rem, calc(var(--an) * .055), .95rem); line-height: 1.3; opacity: 0; pointer-events: none; }
-.casa .frase { left: 0; right: 0; }
 @media (hover: hover) { .aula:hover .frase { opacity: 1; transition: opacity .15s .45s; } }
 .aula:focus-visible .frase { opacity: 1; }
 /* Al pasar por encima se enciende el aula */
@@ -519,8 +514,6 @@ footer p { margin: 0; text-align: center; }
   .arboles { display: none; }
   .plantas { grid-template-columns: repeat(3, var(--an)); }
   .hueco { order: 1; }
-  .casa { position: relative; inset: auto; width: auto; padding: 0; }
-  .casa::before { display: none; }
   .hueco > svg { flex: none; height: auto; aspect-ratio: 400 / 250; }
   .puerta { order: 2; background: linear-gradient(#f4ead2 0 calc(100% - 50px), #cdb98f 0); }
   .plantas > .puerta { grid-column: 1 / -1; }
@@ -686,4 +679,49 @@ footer p { margin: 0; text-align: center; }
   .franja h2 { font-size: 1.45rem; } .franja p { font-size: .86rem; line-height: 1.3; }
   .franja .volver { padding: 5px 10px 5px 6px; font-size: .88rem; }
   .apps { padding-top: 20px; }
+}
+
+/* La valla publicitaria, junto al instituto: los ojos tras las gafas amarillas, como el cartel de El gran Gatsby, y el aviso
+   que cambia (web.js); sin JavaScript se ve el primero. En tableta y móvil, a lo ancho y encima del edificio, sin postes */
+.valla { position: absolute; right: calc(100% + var(--aire)); bottom: 0; z-index: 1; width: calc(var(--casa) + 20px); display: flex; flex-direction: column; }
+.rotulo-valla { align-self: center; margin-bottom: 6px; padding: 2px 12px 3px; border: 3px solid #1d2b4a; border-radius: 6px; background: #fffdf4; color: #1d2b4a; font: 700 .8rem/1.2 Lexend, sans-serif; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.rotulo-valla:hover { background: #ffe08a; }
+.cartel { position: relative; border: 4px solid #1d2b4a; border-radius: 4px; background: #fffdf4; overflow: hidden; }
+.ojos { display: block; width: 100%; height: auto; padding: 7px 5px 5px; background: #1d2b4a; }
+.avisos { margin: 0; padding: 0; list-style: none; height: calc(var(--casa) * .42 + 30px); }
+.avisos li { display: none; height: 100%; }
+.avisos li.actual, html:not(.con-js) .avisos li:first-child { display: block; }
+.avisos li.actual { animation: aviso .5s ease both; }
+@keyframes aviso { from { opacity: 0; transform: translateY(5px); } }
+.avisos a { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 100%; padding: 6px 9px; color: #1d2b4a; text-align: center; text-decoration: none; }
+.avisos a:hover { background: #ffe08a; }
+.avisos a:focus-visible { outline-offset: -4px; }
+.avisos small { font: 700 .64rem/1.1 Lexend, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #b4512c; }
+.avisos strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; font: 700 clamp(.8rem, calc(var(--casa) * .078), 1.1rem)/1.2 Lexend, sans-serif; text-wrap: balance; }
+.postes { height: clamp(26px, 3.6vw, 52px); margin: 0 16%; border: solid #8c5a34; border-width: 0 7px; background: linear-gradient(#7a4c2b, #7a4c2b) center 35% / 100% 5px no-repeat; }
+[data-tema=oscuro] .rotulo-valla { background: #141d3f; border-color: #55659c; color: #ffe08a; box-shadow: 0 0 18px #ffd24d55; }
+[data-tema=oscuro] .cartel { border-color: #55659c; background: #141d3f; box-shadow: 0 0 22px #ffd24d44; }
+[data-tema=oscuro] .ojos { background: #0d1430; }
+[data-tema=oscuro] .avisos a { color: #ffe08a; }
+[data-tema=oscuro] .avisos small { color: #ff9b6b; }
+[data-tema=oscuro] .avisos a:hover { background: #ffe08a; color: #1d2b4a; }
+[data-tema=oscuro] .avisos a:hover small { color: #b4512c; }
+[data-tema=oscuro] .postes { filter: brightness(.6); }
+@media (prefers-reduced-motion: reduce) { .avisos li.actual { animation: none; } }
+/* Donde el edificio casi llena la pantalla, la valla tiene el ancho que tenía la casa, para que no se salga */
+@media (min-width: 1001px) and (max-width: 1300px) { .valla { width: var(--casa); } }
+@media (max-width: 1000px) {
+  #portada { padding-top: 240px; }
+  .valla { right: 0; left: 0; bottom: calc(100% + 108px); width: min(100%, 560px); margin: 0 auto; }
+  .cartel { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .ojos { height: 100%; padding: 6px 8px; }
+  .avisos { height: 92px; }
+  .avisos strong { font-size: clamp(.82rem, 3.4vw, 1rem); -webkit-line-clamp: 3; line-clamp: 3; }
+  .postes { display: none; }
+}
+@media (max-width: 640px) {
+  #portada { padding-top: 222px; }
+  .valla { bottom: calc(100% + 92px); }
+  .rotulo-valla { margin-bottom: 4px; font-size: .74rem; }
+  .avisos { height: 84px; }
 }

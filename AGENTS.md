@@ -45,4 +45,9 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   mano a `app/ies-bilateria/` del hosting de IONOS (`ssh ionos-webspace`), sin tocar el `config.php` de allí, que tiene
   la contraseña. Panel: https://bilateria.org/app/ies-bilateria/. Si cambia lo que se cuenta, se cambia también el
   párrafo de privacidad de los créditos, en los cinco idiomas.
+- La valla (ADR 14) muestra los avisos de Juanjo de `datos/valla.json` y, si no hay ninguno vigente, las novedades. Cuando
+  pida poner algo en la valla, se añade allí: `{"texto": {"es": "…", "ca": "…", "gl": "…", "eu": "…", "en": "…"}, "url": "…",
+  "hasta": "AAAA-MM-DD"}`, con las traducciones hechas por el agente, un enlace (una vista de la página, `#mates`, o una
+  dirección de fuera) y, si no dice fecha, una semana desde el día en que lo pide. Caduca solo: no hay que volver a publicar.
+  Los caducados se quitan del archivo la próxima vez que se toque. Texto corto: caben unas cuatro líneas.
 - Antes de dar un cambio por terminado, `npm run comprobar`.

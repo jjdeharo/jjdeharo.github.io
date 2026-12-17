@@ -52,7 +52,8 @@ tres huecos de la escalera: «Nuevos», «Al azar» y la puerta, «Todo».
 
 ## Consecuencias
 
-- El edificio tiene trece aulas. Un tema nuevo sigue pidiendo un dibujo y un hueco: ya solo queda el de «Nuevos».
+- Un tema nuevo sigue pidiendo un dibujo y un hueco. El último, el de «Nuevos», lo ocupa desde el 17-12-2026 «Otros
+  proyectos» ([ADR 14](0014-otros-proyectos-entra-en-el-instituto-y-su-sitio-lo-ocupa-una-valla.md)), y a «Últimos recursos» se llega desde la valla.
 - Un asistente nuevo es una ficha con `"cuaderno": true` y un tema `asistentes:…`; su retrato se añade en
   `herramientas/retratos.mjs` (su icono y sus rasgos) y se hace con `node herramientas/retratos.mjs ID`.
 - Si un cuaderno se borra o deja de ser público, su ficha se quita a mano: la tarea automática no lo detecta.

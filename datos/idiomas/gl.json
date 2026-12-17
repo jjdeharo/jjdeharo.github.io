@@ -102,8 +102,8 @@
    }
   },
   "casa": {
-   "nombre": "Fóra da clase",
-   "frase": "O tempo, o barrio e unha vila de axentes de IA."
+   "nombre": "Outros proxectos",
+   "frase": "O tempo, o barrio, a cociña e unha vila de axentes de IA."
   },
   "asistentes": {
    "nombre": "Asistentes de IA",
@@ -274,7 +274,6 @@
   "biomas": "Características e adaptacións dos grandes ecosistemas.",
   "eclipse-sonoro": "Converte en son os cambios de luz dunha eclipse.",
   "batexe": "Botóns de accesibilidade para páxinas web e recursos de eXeLearning.",
-  "plumamd": "Editor de Markdown no navegador ou instalado en Linux.",
   "poemas": "Pide un poema sobre unha palabra ao chatbot que se escolla.",
   "md-epub": "Converte un texto nun libro electrónico coa súa cuberta.",
   "pdf-tools": "Extensión que une e divide ficheiros PDF sen subilos a internet.",

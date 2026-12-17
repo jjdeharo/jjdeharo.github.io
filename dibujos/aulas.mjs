@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Dibujos: CC BY-SA 4.0, © 2026 Juan José de Haro
-// Las trece aulas del edificio, una por tema, y la escalera. Cada dibujo mide 400 × 250 (la escalera, 150 × 250).
+// Las aulas del edificio, una por tema, y la puerta. Cada dibujo mide 400 × 250 (la puerta, 150 × 250).
 import { r, c, e, p, l, t, g, sala, lampara, ventana, planta, persona, deEspaldas, portatilConCara, mesa, libros, oscuro, PIEL, PELO, TINTA } from './piezas.mjs';
 
 const A = {};
@@ -234,15 +234,7 @@ A.leer = () => r(0, 0, 400, 250, '#b4764a') + r(0, 226, 400, 24, '#6d4630') +
   // Un gato dormido en el suelo
   g('translate(206 244) scale(.95)', e(0, -11, 28, 13, '#3a3240') + c(-22, -15, 11, '#3a3240') + p('M-31-20L-30-31L-23-25zM-21-26L-14-31L-13-20z', '#3a3240') + l('M26-8Q36 2 14 1Q0 2-8 1', '#3a3240', 6) + l('M-28-14q2 2 4 0M-21-14q2 2 4 0', '#f4f1e8', 1.200));
 
-// El hueco de la escalera, de 150 × 250: con ventana arriba y la puerta de la calle abajo (en medio, el aula de los asistentes)
-const tramo = () => r(0, 0, 150, 250, '#f4ead2') + r(0, 226, 150, 24, '#cdb98f') +
-  Array.from({ length: 11 }, (_, i) => r(14 + i * 10.5, 226 - (i + 1) * 17, 136 - i * 10.5, 17.500, i % 2 ? '#d8c69d' : '#cfbb8e')).join('');
-const baranda = () => l('M14 190L126 8', '#8c5a34', 5) + Array.from({ length: 6 }, (_, i) => l(`M${20 + i * 21} ${180 - i * 34}V${212 - i * 34}`, '#8c5a34', 2.500)).join('');
-// Quien sube una caja con lo nuevo
-A.escalera = () => tramo() + ventana(18, 18, 30, 38) + baranda() +
-  persona({ x: 56, y: 172, esc: 0.72, piel: PIEL.morena, pelo: PELO.negro, peinado: 'corto', ropa: '#3fa66b', mira: 1, bi: [-22, -62, 6, -46], bd: [20, -74, 34, -46],
-    sobre: r(8, -86, 56, 42, '#c98f52', 2) + r(8, -86, 56, 9, '#dba96b', 2) + p('M36-76l4.200 8.800 9.600 1.300-7 6.700 1.700 9.600-8.500-4.600-8.500 4.600 1.700-9.600-7-6.700 9.600-1.300z', '#ffe08a') });
-// Los asistentes, en el hueco estrecho de la escalera: lo principal (la asistente con su cuaderno y la conversación) va en el
+// Los asistentes, en el hueco estrecho del centro: lo principal (la asistente con su cuaderno y la conversación) va en el
 // centro, entre x = 110 y x = 290, porque en el edificio se ven solo unas 230 unidades del medio; en el aula se ve entero
 const bocadillo = (x, y, w, h, cola, color, lineas) => r(x, y, w, h, color, 12) + p(cola, color) +
   lineas.map(([dx, dy, lw]) => l(`M${x + dx} ${y + dy}h${lw}`, '#8a6a7d', 3.2)).join('');
@@ -271,25 +263,35 @@ A.puerta = () => r(0, 0, 150, 250, '#f4ead2') + r(0, 226, 150, 24, '#cdb98f') + 
   p('M30 94Q30 46 73 46V96H30z', '#fff3c4') + p('M120 94Q120 46 77 46V96H120z', '#fff3c4') + l('M52 60L73 96M98 60L77 96M75 42V226', '#24633d', 3) + r(34, 108, 34, 50, '#24633d', 2) + r(82, 108, 34, 50, '#24633d', 2) + r(34, 168, 34, 48, '#24633d', 2) + r(82, 168, 34, 48, '#24633d', 2) +
   c(70, 146, 3.500, '#f2b632') + c(80, 146, 3.500, '#f2b632') + r(44, 236, 62, 10, '#b4512c', 2) + g('translate(75 18)', c(0, 0, 11, '#f2b632') + c(0, 0, 8, '#fffdf4') + l('M0 0V-5M0 0L4 2', TINTA, 1.600));
 
-// La casa, junto al instituto: el tiempo, el barrio, el pan y la música
-A.casa = () => sala('#f3c9a5', '#e3ac82', '#a8754a') + lampara(214, 10) +
-  ventana(34, 34, 92, 74) + `<g class="de-dia">${c(104, 54, 11, '#f2b632')}</g>` +
-  e(70, 66, 24, 10, '#fff') + c(62, 60, 12, '#fff') + c(78, 57, 14, '#fff') + l('M56 82l-4 10M70 82l-4 10M84 82l-4 10', '#3f7fd0', 3) +
-  r(141, 38, 16, 70, '#fff', 8) + r(147, 62, 4, 36, '#e2574c', 2) + c(149, 98, 6.5, '#e2574c') + l('M153 50h3M153 60h3M153 70h3M153 80h3', '#8a97ab', 1.6) +
-  // Plano del barrio
-  r(264, 28, 112, 78, '#8c5a34', 3) + r(270, 34, 100, 66, '#eaf3da') + '<g transform="translate(6 0)">' + l('M264 84Q292 62 314 74T364 46', '#5aa7dd', 7) + l('M284 34V72M284 54H364M334 34V100', '#cdbf97', 4) +
-  [[290, 40], [302, 40], [314, 40], [342, 64], [352, 64], [342, 82], [272, 92], [300, 88]].map(([x, y]) => r(x, y, 8, 8, '#d8693f')).join('') + p('M320 62C312 52 313 42 320 42S328 52 320 62z', '#e2574c') + c(320, 48.5, 2.6, '#fff') + '</g>' +
-  // Atril y guitarra
-  l('M62 168V224M62 206L46 226M62 206L78 226', TINTA, 4) + g('rotate(-5 62 150)', r(34, 130, 56, 40, TINTA, 3) + r(38, 133, 23, 33, '#fff') + r(63, 133, 23, 33, '#fff') +
-    l('M41 141h17M41 148h17M41 155h17M66 141h17M66 148h17M66 155h17', '#aeb8cc', 1.4) + c(46, 154, 2.4, TINTA) + l('M48.4 154V143', TINTA, 1.4) + c(54, 150, 2.4, TINTA) + l('M56.4 150V139', TINTA, 1.4) + c(72, 151, 2.4, TINTA) + l('M74.4 151V140', TINTA, 1.4)) +
-  g('translate(116 226) rotate(9)', r(-4, -128, 8, 70, '#6a3f26', 2) + r(-7, -140, 14, 16, '#4a2a18', 3) + e(0, -54, 18, 17, '#c4772f') + e(0, -24, 25, 24, '#c4772f') + c(0, -46, 8, '#4a2a18') + r(-9, -20, 18, 4, '#4a2a18', 1) + l('M-2-126V-18M2-126V-18', '#f4ead2', .9)) +
-  persona({ x: 240, y: 204, piel: PIEL.media, pelo: PELO.castano, peinado: 'mono', ropa: '#3f7fd0', bi: [-27, -72, -13, -57], bd: [27, -72, 13, -57], sobre: p('M-11-78H11L13-40H-13z', '#fff') + l('M-11-78L-8-88M11-78L8-88', '#fff', 3) }) +
-  // Encimera con el pan, la báscula y el horno
-  r(170, 160, 136, 68, '#6fa08c') + r(178, 170, 56, 50, '#5d8e7a', 3) + r(242, 170, 56, 50, '#5d8e7a', 3) + r(200, 174, 12, 4, '#f4ead2', 2) + r(264, 174, 12, 4, '#f4ead2', 2) +
-  r(304, 152, 88, 76, '#4d566b', 4) + r(314, 174, 68, 44, TINTA, 4) + r(319, 179, 58, 34, '#f2a13a', 3) + e(348, 206, 20, 9, '#b4702f') + r(319, 211, 58, 2.500, TINTA) + [320, 336, 360, 376].map(x => c(x, 163, 4, '#cfd8e3')).join('') +
-  r(164, 150, 232, 11, '#e7b777', 2) + e(240, 145, 22, 7, '#f4dfb8') +
-  p('M174 150Q172 130 196 130T218 150z', '#c98b4a') + l('M186 136l5 8M196 133l4 9M205 136l3 8', '#f4dfb8', 2.4) +
-  p('M282 150L286 138H308L312 150z', '#e2574c') + e(297, 136, 18, 4, '#cfd8e3') + c(297, 145, 3.600, '#fff') +
-  p('M336 150V122Q336 118 340 118H364Q368 118 368 122V150z', '#fffdf4') + p('M336 122L341 114H363L368 122z', '#e8dfc8') + p('M352 144V130M352 134q-7-1-7-6q7 0 7 6q0-6 7-6q0 5-7 6', 'none', 'stroke="#c98b4a" stroke-width="2"');
+// Otros proyectos, en el hueco estrecho de arriba: el tiempo (la ventana y el termómetro), el barrio (el plano), la cocina
+// (el recetario y el cuenco) y el pueblo de agentes (el robot). Como en el de los asistentes, lo principal va entre x = 110 y 290
+A.casa = () => sala('#f3c9a5', '#e3ac82', '#a8754a') + lampara(200, 2) +
+  // Estantería de la cocina con tarros, a la izquierda (solo se ve en el aula)
+  r(14, 52, 84, 6, '#8c5a34', 2) + r(14, 100, 84, 6, '#8c5a34', 2) +
+  [[20, '#e2574c'], [42, '#f2b632'], [64, '#3fa66b']].map(([x, col]) => r(x, 26, 18, 26, '#fffdf4', 4) + r(x, 36, 18, 16, col, 3) + r(x - 1, 22, 20, 6, '#8c5a34', 2)).join('') +
+  [[22, '#d9885c'], [48, '#9fdcc0'], [72, '#8a5cc2']].map(([x, col]) => r(x, 76, 20, 24, col, 9) + r(x + 3, 72, 14, 5, '#6a3f26', 2)).join('') +
+  // La ventana, con el sol de día, y el termómetro
+  ventana(116, 30, 62, 56) + `<g class="de-dia">${c(166, 42, 8, '#f2b632')}</g>` +
+  r(188, 30, 12, 60, '#fff', 6) + r(192, 50, 4, 32, '#e2574c', 2) + c(194, 84, 5.5, '#e2574c') + l('M197 40h2M197 50h2M197 60h2M197 70h2', '#8a97ab', 1.4) +
+  // El plano del barrio, con el río, las calles, las casas y una chincheta
+  r(212, 26, 78, 64, '#8c5a34', 3) + r(217, 31, 68, 54, '#eaf3da') +
+  l('M217 74Q234 58 250 66T285 46', '#5aa7dd', 6) + l('M232 31V85M217 52H285M264 31V85', '#cdbf97', 3.2) +
+  [[220, 35], [236, 35], [246, 35], [268, 56], [276, 56], [268, 70], [220, 78], [242, 76]].map(([x, y]) => r(x, y, 7, 7, '#d8693f')).join('') +
+  p('M252 56C246 49 247 42 252 42S258 49 252 56z', '#e2574c') + c(252, 47, 2.200, '#fff') +
+  // Quien cocina, con delantal, detrás de la mesa
+  persona({ x: 196, y: 232, piel: PIEL.media, pelo: PELO.castano, peinado: 'mono', ropa: '#3f7fd0', bi: [-26, -70, -14, -56], bd: [26, -70, 14, -56],
+    sobre: p('M-11-78H11L13-40H-13z', '#fff') + l('M-11-78L-8-88M11-78L8-88', '#fff', 3) }) +
+  mesa(108, 180, 184, 46, '#e7b777', '#b98549', 38) +
+  // El recetario abierto y el cuenco con la cuchara
+  p('M118 176L146 170V180L118 184z', '#fffdf4') + p('M174 176L146 170V180L174 184z', '#f4efe0') + r(144, 169, 4, 12, '#c98b4a', 1) +
+  l('M123 177l18-3M123 180.5l18-3M169 177l-18-3M169 180.5l-18-3', '#aeb8cc', 1.1) +
+  p('M180 166H212Q210 182 196 182T180 166z', '#e2574c') + e(196, 166, 16, 3.500, '#f4dfb8') + l('M204 168L214 150', '#8c5a34', 3) +
+  // El robot del pueblo de agentes, sobre la mesa, saludando
+  r(242, 146, 28, 28, '#9fb3c8', 5) + r(248, 154, 16, 10, '#dfe8f1', 3) + c(252, 159, 1.800, '#3fa66b') + c(260, 159, 1.800, '#e2574c') +
+  r(244, 122, 24, 20, '#cfd8e3', 5) + c(251, 132, 3.200, '#23304f') + c(261, 132, 3.200, '#23304f') + c(252, 131, 1, '#fff') + c(262, 131, 1, '#fff') +
+  r(254, 141, 4, 6, '#8a97ab') + l('M256 122V114', '#8a97ab', 2.200) + c(256, 112, 3.400, '#f2b632') +
+  l('M242 154L234 160', '#8a97ab', 4) + l('M270 152L280 138', '#8a97ab', 4) + c(281, 136, 3.400, '#cfd8e3') + r(244, 172, 8, 4, '#6b7a8f', 1) + r(260, 172, 8, 4, '#6b7a8f', 1) +
+  // Una planta, a la derecha
+  planta(350, 226, .95);
 
 export const AULAS = A;

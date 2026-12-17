@@ -102,8 +102,8 @@
    }
   },
   "casa": {
-   "nombre": "Ikasgelatik kanpo",
-   "frase": "Eguraldia, auzoa eta AA agenteen herri bat."
+   "nombre": "Beste proiektu batzuk",
+   "frase": "Eguraldia, auzoa, sukaldaritza eta AA agenteen herri bat."
   },
   "asistentes": {
    "nombre": "AA laguntzaileak",
@@ -274,7 +274,6 @@
   "biomas": "Ekosistema handien ezaugarriak eta egokitzapenak.",
   "eclipse-sonoro": "Eklipse bateko argi-aldaketak soinu bihurtzen ditu.",
   "batexe": "Web-orrietarako eta eXeLearning baliabideetarako irisgarritasun-botoiak.",
-  "plumamd": "Markdown editorea, nabigatzailean edo Linuxen instalatuta erabiltzeko.",
   "poemas": "Aukeratutako chatbotari hitz bati buruzko poema bat eskatzen dio.",
   "md-epub": "Testu bat azal eta guzti liburu elektroniko bihurtzen du.",
   "pdf-tools": "PDF fitxategiak elkartu eta zatitzeko luzapena, Internetera igo gabe.",

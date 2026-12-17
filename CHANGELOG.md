@@ -1,5 +1,13 @@
 # Cambios
 
+## 1.27.0 · 2026-12-17
+
+- «Fuera de clase» entra en el instituto con el nombre de «Otros proyectos» y un dibujo nuevo, en el hueco estrecho de arriba, donde estaba «Nuevos».
+- En el sitio de la casa, una valla publicitaria, con unos ojos tras unas gafas amarillas, como la de *El gran Gatsby*. Va pasando las novedades (los últimos recursos y el último artículo del blog) o los avisos del autor mientras están vigentes, y su rótulo lleva a «Últimos recursos». En tableta y móvil, encima del edificio.
+- Los dos buscadores admiten frases exactas entre comillas. En el blog, también dentro del texto de los artículos, que ahora se descarga entero la primera vez que se busca.
+- En el pie, el nombre del autor ya no lleva enlace.
+- Fuera PlumaMD: ahora es EdiMarkdown, que ya está en el índice.
+
 ## 1.26.0 · 2026-12-17
 
 - Contador de visitas, como el del Diario de IA Educativa: cuenta las visitas, las páginas que se ven y las veces que se abre cada recurso, sin cookies ni datos de quien visita. Las cifras se ven en un panel privado. El apartado de privacidad de los créditos lo explica, en los cinco idiomas.

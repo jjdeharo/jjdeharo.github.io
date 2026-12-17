@@ -20,8 +20,9 @@ las otras aulas («También en»), porque la propia ya la dicen el título y el 
 Dentro, el fondo toma en suave el color de la pared del aula, cada apartado empieza
 con un rótulo de ese color y cada aplicación va en una tarjeta blanca, para que se
 distinga dónde acaba una cosa y empieza otra.
-Lo que no es de clase (el tiempo, el barrio, la cocina) está en una casa junto al
-instituto, «Fuera de clase»; en pantallas pequeñas es un aula más. El blog y los
+Lo que no es de clase (el tiempo, el barrio, la cocina) está en «Otros proyectos», el
+hueco estrecho de arriba; hasta el 17-12-2026 era una casa junto al instituto, «Fuera de
+clase», y ahora en su sitio hay una valla con las novedades ([ADR 14](0014-otros-proyectos-entra-en-el-instituto-y-su-sitio-lo-ocupa-una-valla.md)). El blog y los
 grupos de Telegram son letreros del tejado (en el móvil, el de los grupos está en el
 césped, porque arriba no caben los nombres). El nombre del autor no forma parte del
 título: va en la línea pequeña de debajo.
@@ -41,7 +42,8 @@ icono.
 
 ## Consecuencias
 
-Un tema nuevo pide un dibujo nuevo y un hueco en el edificio, que tiene trece aulas: la de los asistentes de IA
-ocupa desde el 17-12-2026 el hueco central de la escalera, donde estaba «Al azar» ([ADR 10](0010-los-asistentes-de-ia-tienen-su-aula-en-el-hueco-de-la-escalera.md)).
+Un tema nuevo pide un dibujo nuevo y un hueco en el edificio, y ya no queda ninguno: desde el 17-12-2026 la columna
+estrecha del centro tiene, de arriba abajo, «Otros proyectos» (donde estaba «Nuevos»; [ADR 14](0014-otros-proyectos-entra-en-el-instituto-y-su-sitio-lo-ocupa-una-valla.md)), los asistentes de IA (donde
+estaba «Al azar»; [ADR 10](0010-los-asistentes-de-ia-tienen-su-aula-en-el-hueco-de-la-escalera.md)) y la puerta, «Todo».
 Las aplicaciones de Gemini no dejan hacer una captura sin cuenta, así que llevan un
 recorte del dibujo de su aula.

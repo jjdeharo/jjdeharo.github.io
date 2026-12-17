@@ -102,8 +102,8 @@
    }
   },
   "casa": {
-   "nombre": "Fora de classe",
-   "frase": "El temps, el barri i un poble d’agents d’IA."
+   "nombre": "Altres projectes",
+   "frase": "El temps, el barri, la cuina i un poble d’agents d’IA."
   },
   "asistentes": {
    "nombre": "Assistents d’IA",
@@ -274,7 +274,6 @@
   "biomas": "Característiques i adaptacions dels grans ecosistemes.",
   "eclipse-sonoro": "Converteix en so els canvis de llum d’un eclipsi.",
   "batexe": "Botons d’accessibilitat per a pàgines web i recursos d’eXeLearning.",
-  "plumamd": "Editor de Markdown al navegador o instal·lat a Linux.",
   "poemas": "Demana un poema sobre una paraula al xatbot que es triï.",
   "md-epub": "Converteix un text en un llibre electrònic amb la seva portada.",
   "pdf-tools": "Extensió que uneix i divideix fitxers PDF sense pujar-los a internet.",

@@ -35,10 +35,10 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     };
     await p.goto(base);
     await revisar('portada');
-    // La casa y los letreros, enteros también en ventanas altas o estrechas
+    // La valla y los letreros, enteros también en ventanas altas o estrechas
     if (ancho === 1366) for (const [w, h] of [[1920, 1080], [1920, 950], [1880, 900], [1440, 900], [1280, 720], [1001, 800], [360, 740]]) {
       await p.setViewportSize({ width: w, height: h });
-      const fuera = await p.evaluate(() => ['.casa', 'a.letrero', '.grupos', '.grupos > svg', '.quiosco'].filter((s) => document.querySelector(s)).filter((s) => { const x = document.querySelector(s).getBoundingClientRect(); return x.left < 0 || x.right > innerWidth || x.top < document.querySelector('#portada').getBoundingClientRect().top; }));
+      const fuera = await p.evaluate(() => ['.valla', 'a.letrero', '.grupos', '.grupos > svg', '.quiosco'].filter((s) => document.querySelector(s)).filter((s) => { const x = document.querySelector(s).getBoundingClientRect(); return x.left < 0 || x.right > innerWidth || x.top < document.querySelector('#portada').getBoundingClientRect().top; }));
       if (fuera.length) mal(`a ${w}×${h} se corta ${fuera.join(', ')}`);
     }
     await p.setViewportSize({ width: ancho, height: alto });
