@@ -28,6 +28,10 @@ TEXTOS.es = {
   de_pago: 'De pago · Amazon',
   // En las fichas de los asistentes: se abren en Gemini Notebook y piden entrar con una cuenta
   cuaderno_google: 'Gemini Notebook · cuenta de Google',
+  // En las fichas, los recursos relacionados directamente y la colección de la que forma parte una pieza
+  relacionado: 'Relacionado:',
+  relacionados: 'Relacionados:',
+  forma_parte: 'Forma parte de:',
   // Sobre los grupos de Telegram, en su letrero
   grupos_lema: 'Punto de encuentro y debate docente',
   // En el dibujo del aula de audio y vídeo: el letrero luminoso de la radio (10 letras como mucho)
@@ -152,6 +156,9 @@ TEXTOS.ca = {
   sr_recursos: ' recursos',
   de_pago: 'De pagament · Amazon',
   cuaderno_google: 'Gemini Notebook · compte de Google',
+  relacionado: 'Relacionat:',
+  relacionados: 'Relacionats:',
+  forma_parte: 'Forma part de:',
   grupos_lema: 'Punt de trobada i debat docent',
   // Al dibuix de l’aula d’àudio i vídeo: el rètol lluminós de la ràdio (10 caràcters com a màxim)
   en_el_aire: 'EN ANTENA',
@@ -274,6 +281,9 @@ TEXTOS.gl = {
   sr_recursos: ' recursos',
   de_pago: 'De pagamento · Amazon',
   cuaderno_google: 'Gemini Notebook · conta de Google',
+  relacionado: 'Relacionado:',
+  relacionados: 'Relacionados:',
+  forma_parte: 'Forma parte de:',
   grupos_lema: 'Punto de encontro e debate docente',
   // No debuxo da aula de audio e vídeo: o letreiro luminoso da radio (10 caracteres como máximo)
   en_el_aire: 'EN DIRECTO',
@@ -396,6 +406,9 @@ TEXTOS.eu = {
   sr_recursos: ' baliabide',
   de_pago: 'Ordainpekoa · Amazon',
   cuaderno_google: 'Gemini Notebook · Google kontua',
+  relacionado: 'Lotuta:',
+  relacionados: 'Lotuta:',
+  forma_parte: 'Bilduma:',
   grupos_lema: 'Irakasleen topagunea eta eztabaida',
   // En el dibujo del aula de audio y vídeo: el letrero luminoso de la radio (10 letras como mucho)
   en_el_aire: 'ZUZENEAN',
@@ -518,6 +531,9 @@ TEXTOS.en = {
   sr_recursos: ' resources',
   de_pago: 'Paid · Amazon',
   cuaderno_google: 'Gemini Notebook · Google account',
+  relacionado: 'Related:',
+  relacionados: 'Related:',
+  forma_parte: 'Part of:',
   grupos_lema: 'Where teachers meet and discuss',
   // In the audio and video classroom illustration: the illuminated radio sign (up to 10 characters)
   en_el_aire: 'ON AIR',

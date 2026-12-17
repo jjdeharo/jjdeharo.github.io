@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.22.0 · 2026-12-17
+
+- Las fichas de los recursos relacionados directamente se enlazan entre sí, con una línea «Relacionado:» bajo su frase: el asistente Gabriel Vega y la novela, el asistente del MIAE y el marco, la guía de los recursos adaptativos con su asistente y sus actividades, las calculadoras de intervalos, los recursos de Mendel, de Bayes y de LaTeX, entre otros. Las dinámicas de Conexión en Directo dicen «Forma parte de: Conexión en Directo».
+- El asistente de los recursos adaptativos se llama «Asistente de recursos adaptativos», para no confundirlo con la guía.
+
 ## 1.21.0 · 2026-12-17
 
 - Un aula nueva, «Asistentes de IA», en el hueco central de la escalera, donde estaba «Al azar»: los 27 asistentes que son cuadernos públicos de Gemini Notebook, los que antes eran GPT y los que siempre han sido cuadernos, en cuatro apartados (Preparar y dar clase, Currículo y normativa, Materias y Consulta). Cada ficha abre el cuaderno, avisa de que pide una cuenta de Google y lleva el retrato dibujado del asistente. Los de una materia salen también en Matemáticas o en Ciencias.

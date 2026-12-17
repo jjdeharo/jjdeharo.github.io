@@ -19,6 +19,9 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   añadir allí su icono y sus rasgos. Los cuadernos de conversaciones de los grupos de Telegram no entran (ADR 10).
 - Si una colección reúne aplicaciones independientes (Conexión en Directo), cada una
   tiene su ficha, además de la de la colección.
+- `relacionados` solo une recursos relacionados directamente: uno hecho a partir del otro, otra versión de la misma
+  herramienta o una guía y sus ejemplos. Compartir tema o plataforma no basta, porque eso ya lo dicen el aula y el
+  apartado; tampoco se enlaza lo que ya no está activo (ADR 11).
 - Los `id` de `datos/catalogo.json` y de los apartados no se cambian: están en los
   enlaces que la gente comparte (ADR 4).
 - Al crear, mudar o retirar una aplicación, se pone al día su entrada en

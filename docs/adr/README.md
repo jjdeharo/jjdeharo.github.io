@@ -16,3 +16,4 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [8](0008-el-blog-y-el-diario-se-leen-dentro.md) | El blog y el Diario de IA Educativa se leen dentro, sin salir del instituto | aceptado |
 | [9](0009-la-pagina-en-cinco-idiomas.md) | La página en cinco idiomas, con los datos traducidos junto al catálogo | aceptado |
 | [10](0010-los-asistentes-de-ia-tienen-su-aula-en-el-hueco-de-la-escalera.md) | Los asistentes de IA tienen su propia aula, en el hueco de la escalera | aceptado |
+| [11](0011-los-recursos-relacionados-directamente-se-enlazan-en-su-ficha.md) | Los recursos relacionados directamente se enlazan en su ficha | aceptado |

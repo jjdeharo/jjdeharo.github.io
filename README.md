@@ -63,7 +63,9 @@ Educativo, de donde se toma su dirección; `temas`, uno o más, el primero el
 principal (`"ciencias:genetica"` es el tema y su apartado); `buscar`, palabras que
 no salen en la ficha y deben encontrarla; `recorte`, el trozo de dibujo que hace
 de imagen cuando no se puede hacer una captura; `orden`, un número para que una
-colección y sus aplicaciones salgan delante y seguidas; y `alta`, la fecha de las que
+colección y sus aplicaciones salgan delante y seguidas; `coleccion`, en cada pieza de una colección, el `id` de
+la colección, para que su ficha diga «Forma parte de»; `relacionados`, los `id` de los recursos relacionados
+directamente, que salen en las dos fichas aunque se apunten en una; y `alta`, la fecha de las que
 no están en Vibe Coding Educativo, para que salgan en «Nuevos» (la escalera; su lista, «Últimos recursos», lleva además el
 número del día del Diario y el último artículo del blog).
 

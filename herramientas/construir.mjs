@@ -93,10 +93,25 @@ const donde = (a) => `<small class="donde">${a.temas.map((x) => {
   const apartado = ap && (t.apartados || []).find(([i]) => i === ap)?.[1];
   return `<a href="#${id}${apartado ? `/${ap}` : ''}" data-t="${id}" data-tn="${apartado ? x : id}" style="--pared:${t.pared};--letra:${t.texto}">${esc(t.nombre)}${apartado ? ` › ${esc(apartado)}` : ''}</a>`;
 }).join('')}</small>`;
-// Toda la ficha abre la aplicación (.abrir la cubre entera), menos las etiquetas, que llevan a su aula.
+// Los recursos relacionados directamente (uno hecho a partir del otro, otra versión de la misma herramienta, una guía y sus
+// ejemplos): se apuntan en una ficha del catálogo («relacionados») y salen en las dos. Las piezas de una colección dicen de
+// cuál forman parte («coleccion»)
+const porId = new Map(apps.map((a) => [a.id, a]));
+const relacion = new Map();
+for (const a of apps) for (const id of a.relacionados || []) {
+  if (!porId.has(id)) { console.warn(`Relacionado que no está: ${a.id} → ${id}`); continue; }
+  for (const [x, y] of [[a.id, id], [id, a.id]]) { if (!relacion.has(x)) relacion.set(x, []); if (!relacion.get(x).includes(y)) relacion.get(x).push(y); }
+}
+const enlace = (id) => `<a href="${esc(porId.get(id).url)}" target="_blank" rel="noopener" lang="es">${esc(porId.get(id).nombre)}</a>`;
+const relacionados = (a) => {
+  const r = relacion.get(a.id) || [], c = a.coleccion && porId.get(a.coleccion);
+  return (c ? `<small class="relacion"><span data-k="forma_parte">Forma parte de:</span> ${enlace(a.coleccion)}</small>` : '') +
+    (r.length ? `<small class="relacion"><span data-k="${r.length > 1 ? 'relacionados' : 'relacionado'}">${r.length > 1 ? 'Relacionados:' : 'Relacionado:'}</span> ${r.map(enlace).join(', ')}</small>` : '');
+};
+// Toda la ficha abre la aplicación (.abrir la cubre entera), menos las etiquetas, que llevan a su aula, y los relacionados.
 // Lo que es de pago (los libros de Amazon) lo dice en la ficha y no cuenta en el total de «recursos libres». Los asistentes
 // dicen que se abren en Gemini Notebook, que pide entrar con una cuenta de Google
-const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-alta="${a.alta}"` : ''} data-temas="${a.temas.join(' ')}" data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${imagen(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong lang="es">${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${a.pago ? '<b class="pago" data-k="de_pago">De pago · Amazon</b>' : ''}${a.cuaderno ? '<b class="cuaderno" data-k="cuaderno_google">Gemini Notebook · cuenta de Google</b>' : ''}${donde(a)}</article>`;
+const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-alta="${a.alta}"` : ''} data-temas="${a.temas.join(' ')}" data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${imagen(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong lang="es">${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${relacionados(a)}${a.pago ? '<b class="pago" data-k="de_pago">De pago · Amazon</b>' : ''}${a.cuaderno ? '<b class="cuaderno" data-k="cuaderno_google">Gemini Notebook · cuenta de Google</b>' : ''}${donde(a)}</article>`;
 
 // La de los asistentes está en el hueco estrecho de la escalera: su dibujo se recorta por los lados (lo principal va en el centro)
 const ESTRECHA = 'asistentes';
