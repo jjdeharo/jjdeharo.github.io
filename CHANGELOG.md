@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.21.0 · 2026-12-17
+
+- Un aula nueva, «Asistentes de IA», en el hueco central de la escalera, donde estaba «Al azar»: los 27 asistentes que son cuadernos públicos de Gemini Notebook, los que antes eran GPT y los que siempre han sido cuadernos, en cuatro apartados (Preparar y dar clase, Currículo y normativa, Materias y Consulta). Cada ficha abre el cuaderno, avisa de que pide una cuenta de Google y lleva el retrato dibujado del asistente. Los de una materia salen también en Matemáticas o en Ciencias.
+- El letrero de los grupos de Telegram dice para qué son: «Punto de encuentro y debate docente».
+- En el Diario, el botón de arriba dice «Leer en el diario» y, con una noticia abierta, lleva a esa noticia en el Diario de IA Educativa.
+
 ## 1.20.0 · 2026-12-16
 
 - La Biblioteca tiene un apartado nuevo, «Libros de pago», con los tres libros que se venden en Amazon: el cuaderno de la PAU de Matemàtiques Aplicades a les Ciències Socials, *Programación y estadística con R* (2.ª edición) y *Python 3 en la Escuela*. Cada ficha lo dice con la marca «De pago · Amazon», también en el buscador, y no cuentan en el total de recursos libres.

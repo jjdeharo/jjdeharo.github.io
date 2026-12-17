@@ -41,6 +41,7 @@ icono.
 
 ## Consecuencias
 
-Un tema nuevo pide un dibujo nuevo y un hueco en el edificio, que tiene doce aulas.
+Un tema nuevo pide un dibujo nuevo y un hueco en el edificio, que tiene trece aulas: la de los asistentes de IA
+ocupa desde el 17-12-2026 el hueco central de la escalera, donde estaba «Al azar» ([ADR 10](0010-los-asistentes-de-ia-tienen-su-aula-en-el-hueco-de-la-escalera.md)).
 Las aplicaciones de Gemini no dejan hacer una captura sin cuenta, así que llevan un
 recorte del dibujo de su aula.

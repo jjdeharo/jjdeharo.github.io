@@ -35,6 +35,10 @@ Una tarea de GitHub lo mira cinco veces al día (una, poco después de que salga
 cambios. Una aplicación nueva entra sola, con un tema asignado por reglas; se afina
 después en el catálogo.
 
+Los asistentes de IA (cuadernos públicos de Gemini Notebook) tienen su aula en el hueco central de la escalera.
+Se añaden a mano en el catálogo, con `"cuaderno": true`, y su imagen es un retrato que dibuja
+`herramientas/retratos.mjs`, porque Gemini Notebook no deja hacer capturas sin cuenta.
+
 Los textos de la Biblioteca se añaden a mano en el catálogo. Su imagen la hace
 `herramientas/cubiertas.mjs`, con la cubierta de `dibujos/cubiertas/` o una dibujada.
 
@@ -45,6 +49,7 @@ Los textos de la Biblioteca se añaden a mano en el catálogo. Su imagen la hace
 | El nombre, la frase o los temas de una aplicación | `datos/catalogo.json` |
 | Los temas y sus apartados | `datos/temas.json` |
 | Los dibujos | `dibujos/` |
+| Los retratos de los asistentes de IA | `herramientas/retratos.mjs` |
 | La página | `herramientas/plantilla.html`, `recursos/estilos.css` y `recursos/web.js` |
 | Los textos de la página en cada idioma | `recursos/textos.js` |
 | Los temas y las frases en catalán, gallego, euskera e inglés | `datos/idiomas/` |

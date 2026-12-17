@@ -127,7 +127,7 @@
         img ? el('img', { class: 'miniatura', src: img.getAttribute('src'), width: 150, height: 150, loading: 'lazy', decoding: 'async', alt: '' }) : el('span', { class: 'miniatura sin', 'aria-hidden': 'true' }, 'D'),
         el('a', { class: 'abrir', href: '#diario' }, el('strong', {}, 'Diario de IA Educativa')),
         el('time', { datetime: fecha.getAttribute('datetime') }, fecha.textContent), el('span', {}, periodico.querySelector('strong').textContent),
-        botonCompartir('Diario de IA Educativa', () => $('#diario .al-blog').href)));
+        botonCompartir('Diario de IA Educativa', () => portadaDelDiario)));
     }
     const [ultimo] = [...articulos].sort((a, b) => b.fecha.localeCompare(a.fecha));
     if (ultimo) arriba.push(tarjeta(ultimo));
@@ -346,11 +346,14 @@
   // El diario: la portada con los titulares o una noticia
   // Al volver de una noticia o un artículo, la lista se ve donde se había dejado
   let bajadoDiario = 0, bajadoBlog = 0;
+  const alDiario = $('#diario .al-blog'), portadaDelDiario = alDiario?.href || 'https://diarioiaeducativa.github.io/';
   function verDiario(id) {
     const hoja = $('.hoja-diario'), noticia = id && document.getElementById('noticia-' + id), portadaDiario = $('.portada-diario');
     if (noticia && !portadaDiario.hidden) bajadoDiario = hoja.scrollTop;
     const volviendo = !noticia && portadaDiario.hidden;
     portadaDiario.hidden = Boolean(noticia);
+    // «Leer en el diario» lleva a la noticia que se está leyendo o, si no hay ninguna, a la portada del Diario
+    if (alDiario) alDiario.href = noticia ? noticia.querySelector('.en-el-diario a').href : portadaDelDiario;
     for (const n of hoja.querySelectorAll('.noticia')) n.hidden = n !== noticia;
     hoja.scrollTop = volviendo ? bajadoDiario : 0;
     (noticia ? noticia.querySelector('h3') : $('#diario-titulo')).focus({ preventScroll: true });

@@ -104,6 +104,16 @@
   "casa": {
    "nombre": "Outside the classroom",
    "frase": "The weather, the neighbourhood and a village of AI agents."
+  },
+  "asistentes": {
+   "nombre": "AI assistants",
+   "frase": "Gemini Notebook notebooks for planning lessons and looking up regulations, subjects and education frameworks.",
+   "apartados": {
+    "docencia": "Planning and teaching",
+    "normativa": "Curriculum and regulations",
+    "materias": "Subjects",
+    "consulta": "Reference"
+   }
   }
  },
  "apps": {
@@ -301,6 +311,33 @@
   "miae": "A framework for levels of AI use in educational tasks.",
   "vibe-responsable": "Guide to publishing educational materials made with AI.",
   "prueba-celula": "Drawings of a cell made by AI models: which ones come out right and which have errors.",
-  "mis-recetas": "Home recipe book with ingredient search, filters and a cooking mode to follow the steps."
+  "mis-recetas": "Home recipe book with ingredient search, filters and a cooking mode to follow the steps.",
+  "ursula": "Designs prompts for preparing activities with AI, adapted to the level and subject.",
+  "maria": "Suggests cooperative learning and formative assessment activities, based on Pujolàs and Neus Sanmartí.",
+  "victor": "Gives guidance on using artificial intelligence in primary and secondary classes.",
+  "carla": "Sets out realistic case studies for working through a topic by reasoning.",
+  "sonia": "Makes concept maps, outlines and timelines in Mermaid code.",
+  "elena": "Prepares word searches and word games for primary and secondary school.",
+  "ferran": "Asks questions that make students reason, by level and subject.",
+  "luis": "Draws questions from a topic or a document, in a table ready for the Kahoot template.",
+  "manuel": "Helps apply Universal Design for Learning (UDL 3.0) in class.",
+  "bruno": "Answers questions about the LOMLOE and current Spanish education law.",
+  "anna": "Explains current education law in Catalonia, from early years to Baccalaureate. In Catalan.",
+  "isabel": "Prepares primary learning situations and individual support plans, with the Catalan curriculum. In Catalan.",
+  "daniel": "Prepares early years learning situations and individual support, with the Catalan curriculum. In Catalan.",
+  "hector": "Prepares lower secondary learning situations and individual support plans, with the Catalan curriculum. In Catalan.",
+  "eva": "Prepares Baccalaureate learning situations and individual support plans, with the Catalan curriculum. In Catalan.",
+  "natalia": "Answers questions about vocational training in Catalonia: courses, regulations, module planning and assessment. In Catalan.",
+  "eoi": "Helps teachers at official language schools in Catalonia plan, create activities and assess. In Catalan.",
+  "felix": "Physics and Chemistry learning situations for years 1 to 3 of lower secondary, with the Catalan curriculum. In Catalan.",
+  "nicolau": "Exercises, problems and university entrance exam practice for Baccalaureate Mathematics Applied to the Social Sciences. In Catalan.",
+  "olivia": "Helps prepare Baccalaureate Biology lessons, exercises and exams, with recent university entrance exams. In Catalan.",
+  "pau": "Explanations, problems and university entrance exams for science and technology Baccalaureate Mathematics. In Catalan.",
+  "asistente-miae": "Answers questions on the framework for integrating AI into school tasks and helps place a task on its levels.",
+  "etica-ia": "Answers questions on data protection, law and ethics when using AI in education.",
+  "cdd": "Looks up the areas and competences of the Spanish Framework for Teachers’ Digital Competence.",
+  "adaptativos-asistente": "Explains how adaptive learning resources work and their mathematical foundations.",
+  "darwin": "Talks as Charles Darwin, drawing on his books, letters and monographs.",
+  "gabriel-vega": "The teacher from the novel “El profesor que no existía” answers questions on what has been read, without giving away what comes next."
  }
 }

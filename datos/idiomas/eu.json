@@ -104,6 +104,16 @@
   "casa": {
    "nombre": "Ikasgelatik kanpo",
    "frase": "Eguraldia, auzoa eta AA agenteen herri bat."
+  },
+  "asistentes": {
+   "nombre": "AA laguntzaileak",
+   "frase": "Gemini Notebook-eko koadernoak, eskolak prestatzeko eta araudia, irakasgaiak eta hezkuntza-esparruak kontsultatzeko.",
+   "apartados": {
+    "docencia": "Eskolak prestatu eta eman",
+    "normativa": "Curriculuma eta araudia",
+    "materias": "Irakasgaiak",
+    "consulta": "Kontsulta"
+   }
   }
  },
  "apps": {
@@ -301,6 +311,33 @@
   "miae": "Hezkuntza-zereginetan AA erabiltzeko mailak jasotzen dituen esparrua.",
   "vibe-responsable": "AArekin egindako hezkuntza-materialak argitaratzeko gida.",
   "prueba-celula": "AA ereduek egindako zelula baten marrazkiak: zein dauden ondo eta zeinek dituzten akatsak.",
-  "mis-recetas": "Etxeko errezeta-liburua, osagaien araberako bilatzailea, iragazkiak eta pausoak jarraitzeko sukaldaritza modua dituena."
+  "mis-recetas": "Etxeko errezeta-liburua, osagaien araberako bilatzailea, iragazkiak eta pausoak jarraitzeko sukaldaritza modua dituena.",
+  "ursula": "AArekin jarduerak prestatzeko promptak diseinatzen ditu, mailara eta irakasgaira egokituta.",
+  "maria": "Lankidetzako jarduerak eta ebaluazio formatiboa proposatzen ditu, Pujolàs eta Neus Sanmartíren lanetan oinarrituta.",
+  "victor": "Adimen artifiziala lehen eta bigarren hezkuntzako eskoletan nola erabili orientatzen du.",
+  "carla": "Kasu praktiko errealistak planteatzen ditu gai bat arrazoituz lantzeko.",
+  "sonia": "Kontzeptu-mapak, eskemak eta denbora-lerroak egiten ditu Mermaid kodean.",
+  "elena": "Letra-zopak eta hitz-jokoak prestatzen ditu lehen eta bigarren hezkuntzarako.",
+  "ferran": "Arrazoiarazten duten galderak egiten ditu, mailaren eta irakasgaiaren arabera.",
+  "luis": "Gai edo dokumentu batetik galderak ateratzen ditu, Kahooten txantiloirako prest dagoen taula batean.",
+  "manuel": "Ikaskuntzarako Diseinu Unibertsala (DUA 3.0) eskoletan aplikatzen laguntzen du.",
+  "bruno": "LOMLOEri eta indarrean dagoen estatuko hezkuntza-araudiari buruzko zalantzak argitzen ditu.",
+  "anna": "Katalunian indarrean dagoen hezkuntza-araudia azaltzen du, haur hezkuntzatik batxilergora. Katalanez.",
+  "isabel": "Lehen hezkuntzako ikaskuntza-egoerak eta banakako laguntza-planak prestatzen ditu, Kataluniako curriculumarekin. Katalanez.",
+  "daniel": "Haur hezkuntzako ikaskuntza-egoerak eta banakako laguntza prestatzen ditu, Kataluniako curriculumarekin. Katalanez.",
+  "hector": "DBHko ikaskuntza-egoerak eta banakako laguntza-planak prestatzen ditu, Kataluniako curriculumarekin. Katalanez.",
+  "eva": "Batxilergoko ikaskuntza-egoerak eta banakako laguntza-planak prestatzen ditu, Kataluniako curriculumarekin. Katalanez.",
+  "natalia": "Kataluniako LHri buruzko zalantzak argitzen ditu: eskaintza, araudia, moduluka programatzea eta ebaluazioa. Katalanez.",
+  "eoi": "Kataluniako hizkuntza eskola ofizialetako irakasleei programatzen, jarduerak sortzen eta ebaluatzen laguntzen die. Katalanez.",
+  "felix": "DBHko 1. mailatik 3.era arteko Fisika eta Kimikako ikaskuntza-egoerak, Kataluniako curriculumarekin. Katalanez.",
+  "nicolau": "Batxilergoko Gizarte Zientziei Aplikatutako Matematikako ariketak, problemak eta USaP prestatzea. Katalanez.",
+  "olivia": "Batxilergoko Biologiako eskolak, ariketak eta azterketak prestatzen laguntzen du, azken urteetako USaP-ekin. Katalanez.",
+  "pau": "Zientzia eta teknologiako batxilergoko Matematikako azalpenak, problemak eta USaP. Katalanez.",
+  "asistente-miae": "AA hezkuntza-zereginetan integratzeko esparruari buruz erantzuten du, eta zeregin bat bere mailetan kokatzen laguntzen du.",
+  "etica-ia": "Datuen babesari, araudiari eta etikari buruzko zalantzak argitzen ditu, AA hezkuntzan erabiltzean.",
+  "cdd": "Irakasleen Gaitasun Digitalaren Erreferentzia Esparruko arloak eta gaitasunak kontsultatzen ditu.",
+  "adaptativos-asistente": "Hezkuntza-baliabide moldagarriak nola dabiltzan eta haien oinarri matematikoak azaltzen ditu.",
+  "darwin": "Charles Darwinek bezala hitz egiten du, bere liburu, gutun eta monografietan oinarrituta.",
+  "gabriel-vega": "«El profesor que no existía» eleberriko irakasleak irakurritakoari buruz erantzuten du, datorrena aurreratu gabe."
  }
 }

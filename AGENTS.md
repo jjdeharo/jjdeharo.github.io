@@ -14,6 +14,9 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   día (ADR 6). Los artículos del blog no: están en el tablón y el buscador. Los libros de
   Amazon van en su apartado, `leer:pago`, con `"pago": true`; al sacar una edición nueva,
   se cambia la ficha por la nueva. Su imagen se hace con `node herramientas/cubiertas.mjs ID`.
+- Los asistentes de IA son cuadernos públicos de Gemini Notebook y van en su aula, `asistentes`, con
+  `"cuaderno": true` y sin fecha de alta. Su imagen se hace con `node herramientas/retratos.mjs ID`, después de
+  añadir allí su icono y sus rasgos. Los cuadernos de conversaciones de los grupos de Telegram no entran (ADR 10).
 - Si una colección reúne aplicaciones independientes (Conexión en Directo), cada una
   tiene su ficha, además de la de la colección.
 - Los `id` de `datos/catalogo.json` y de los apartados no se cambian: están en los

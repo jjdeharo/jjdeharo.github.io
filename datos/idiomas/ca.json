@@ -104,6 +104,16 @@
   "casa": {
    "nombre": "Fora de classe",
    "frase": "El temps, el barri i un poble d’agents d’IA."
+  },
+  "asistentes": {
+   "nombre": "Assistents d’IA",
+   "frase": "Quaderns de Gemini Notebook per preparar classes i consultar normativa, matèries i marcs educatius.",
+   "apartados": {
+    "docencia": "Preparar i fer classe",
+    "normativa": "Currículum i normativa",
+    "materias": "Matèries",
+    "consulta": "Consulta"
+   }
   }
  },
  "apps": {
@@ -301,6 +311,33 @@
   "miae": "Marc amb els nivells d’ús de la IA en les tasques educatives.",
   "vibe-responsable": "Guia per publicar materials educatius fets amb IA.",
   "prueba-celula": "Dibuixos d’una cèl·lula fets per models d’IA: quins surten bé i quins tenen errors.",
-  "mis-recetas": "Receptari casolà amb cercador per ingredient, filtres i mode cuina per seguir els passos."
+  "mis-recetas": "Receptari casolà amb cercador per ingredient, filtres i mode cuina per seguir els passos.",
+  "ursula": "Dissenya prompts per preparar activitats amb IA, adaptades al nivell i a la matèria.",
+  "maria": "Proposa activitats cooperatives i d’avaluació formativa, a partir de Pujolàs i Neus Sanmartí.",
+  "victor": "Orienta sobre com fer servir la intel·ligència artificial a les classes de primària i secundària.",
+  "carla": "Planteja casos pràctics realistes per treballar un tema raonant.",
+  "sonia": "Fa mapes conceptuals, esquemes i línies de temps en codi Mermaid.",
+  "elena": "Prepara sopes de lletres i jocs de paraules per a primària i secundària.",
+  "ferran": "Formula preguntes que fan raonar, segons el nivell i la matèria.",
+  "luis": "Treu preguntes d’un tema o un document, en una taula a punt per a la plantilla de Kahoot.",
+  "manuel": "Ajuda a aplicar el Disseny Universal per a l’Aprenentatge (DUA 3.0) a les classes.",
+  "bruno": "Resol dubtes sobre la LOMLOE i la normativa educativa estatal vigent.",
+  "anna": "Explica la normativa educativa vigent a Catalunya, d’infantil a batxillerat. En català.",
+  "isabel": "Prepara situacions d’aprenentatge i plans de suport individualitzat de primària, amb el currículum de Catalunya. En català.",
+  "daniel": "Prepara situacions d’aprenentatge i suport individualitzat d’educació infantil, amb el currículum de Catalunya. En català.",
+  "hector": "Prepara situacions d’aprenentatge i plans de suport individualitzat d’ESO, amb el currículum de Catalunya. En català.",
+  "eva": "Prepara situacions d’aprenentatge i plans de suport individualitzat de batxillerat, amb el currículum de Catalunya. En català.",
+  "natalia": "Resol dubtes sobre l’FP a Catalunya: oferta, normativa, programació per mòduls i avaluació. En català.",
+  "eoi": "Ajuda el professorat de les escoles oficials d’idiomes de Catalunya a programar, crear activitats i avaluar. En català.",
+  "felix": "Situacions d’aprenentatge de Física i Química d’1r a 3r d’ESO, amb el currículum de Catalunya. En català.",
+  "nicolau": "Exercicis, problemes i preparació de la PAU de Matemàtiques Aplicades a les Ciències Socials de batxillerat. En català.",
+  "olivia": "Ajuda a preparar classes, exercicis i exàmens de Biologia de batxillerat, amb les PAU dels últims anys. En català.",
+  "pau": "Explicacions, problemes i PAU de Matemàtiques del batxillerat de ciències i tecnologia. En català.",
+  "asistente-miae": "Respon sobre el Marc d’Integració de la IA en les tasques educatives i ajuda a situar una tasca en els seus nivells.",
+  "etica-ia": "Respon dubtes sobre protecció de dades, normativa i ètica en fer servir la IA en educació.",
+  "cdd": "Consulta les àrees i competències del Marc de Referència de la Competència Digital Docent.",
+  "adaptativos-asistente": "Explica com funcionen els recursos educatius adaptatius i els seus fonaments matemàtics.",
+  "darwin": "Parla com Charles Darwin, a partir dels seus llibres, les seves cartes i les seves monografies.",
+  "gabriel-vega": "El professor de la novel·la «El profesor que no existía» respon sobre el que s’ha llegit, sense revelar el que ve."
  }
 }

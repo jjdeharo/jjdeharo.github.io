@@ -22,18 +22,20 @@ TEXTOS.es = {
   // La escalera y la puerta
   hueco_nuevas: 'Nuevos',
   hueco_nuevas_t: 'Los últimos recursos',
-  hueco_azar: 'Al azar',
-  hueco_azar_t: 'Unos cuantos recursos al azar',
   hueco_todas: 'Todo',
   hueco_todas_t: 'Todo, por orden alfabético',
   sr_recursos: ' recursos',
   de_pago: 'De pago · Amazon',
+  // En las fichas de los asistentes: se abren en Gemini Notebook y piden entrar con una cuenta
+  cuaderno_google: 'Gemini Notebook · cuenta de Google',
+  // Sobre los grupos de Telegram, en su letrero
+  grupos_lema: 'Punto de encuentro y debate docente',
   // En el dibujo del aula de audio y vídeo: el letrero luminoso de la radio (10 letras como mucho)
   en_el_aire: 'EN EL AIRE',
   // El quiosco y el Diario
   prensa: 'Prensa',
   quiosco_que: 'Las noticias de IA educativa de este día, en el Diario de IA Educativa',
-  leer_diario: 'Leer el diario',
+  leer_diario: 'Leer en el diario',
   portada_diario: 'Portada del diario',
   breves: 'Breves',
   vineta: 'La viñeta de Tiza y Algoritmo',
@@ -145,18 +147,18 @@ TEXTOS.ca = {
   // L’escala i la porta
   hueco_nuevas: 'Nous',
   hueco_nuevas_t: 'Els últims recursos',
-  hueco_azar: 'A l’atzar',
-  hueco_azar_t: 'Uns quants recursos a l’atzar',
   hueco_todas: 'Tot',
   hueco_todas_t: 'Tot, per ordre alfabètic',
   sr_recursos: ' recursos',
   de_pago: 'De pagament · Amazon',
+  cuaderno_google: 'Gemini Notebook · compte de Google',
+  grupos_lema: 'Punt de trobada i debat docent',
   // Al dibuix de l’aula d’àudio i vídeo: el rètol lluminós de la ràdio (10 caràcters com a màxim)
   en_el_aire: 'EN ANTENA',
   // El quiosc i el Diari
   prensa: 'Premsa',
   quiosco_que: 'Les notícies d’IA educativa d’aquest dia, al Diario de IA Educativa',
-  leer_diario: 'Llegir el diari',
+  leer_diario: 'Llegir al diari',
   portada_diario: 'Portada del diari',
   breves: 'Breus',
   vineta: 'La vinyeta de Tiza y Algoritmo',
@@ -267,18 +269,18 @@ TEXTOS.gl = {
   // A escaleira e a porta
   hueco_nuevas: 'Novos',
   hueco_nuevas_t: 'Os últimos recursos',
-  hueco_azar: 'Ao chou',
-  hueco_azar_t: 'Uns cantos recursos ao chou',
   hueco_todas: 'Todo',
   hueco_todas_t: 'Todo, por orde alfabética',
   sr_recursos: ' recursos',
   de_pago: 'De pagamento · Amazon',
+  cuaderno_google: 'Gemini Notebook · conta de Google',
+  grupos_lema: 'Punto de encontro e debate docente',
   // No debuxo da aula de audio e vídeo: o letreiro luminoso da radio (10 caracteres como máximo)
   en_el_aire: 'EN DIRECTO',
   // O quiosco e o Diario
   prensa: 'Prensa',
   quiosco_que: 'As novas de IA educativa deste día, no Diario de IA Educativa',
-  leer_diario: 'Ler o diario',
+  leer_diario: 'Ler no diario',
   portada_diario: 'Portada do diario',
   breves: 'Breves',
   vineta: 'A viñeta de Tiza y Algoritmo',
@@ -389,18 +391,18 @@ TEXTOS.eu = {
   // La escalera y la puerta
   hueco_nuevas: 'Berriak',
   hueco_nuevas_t: 'Azken baliabideak',
-  hueco_azar: 'Ausaz',
-  hueco_azar_t: 'Ausaz aukeratutako baliabide batzuk',
   hueco_todas: 'Guztia',
   hueco_todas_t: 'Guztia, ordena alfabetikoan',
   sr_recursos: ' baliabide',
   de_pago: 'Ordainpekoa · Amazon',
+  cuaderno_google: 'Gemini Notebook · Google kontua',
+  grupos_lema: 'Irakasleen topagunea eta eztabaida',
   // En el dibujo del aula de audio y vídeo: el letrero luminoso de la radio (10 letras como mucho)
   en_el_aire: 'ZUZENEAN',
   // El quiosco y el Diario
   prensa: 'Prentsa',
   quiosco_que: 'Egun horretako hezkuntzako AAri buruzko berriak, «Diario de IA Educativa» egunkarian',
-  leer_diario: 'Irakurri egunkaria',
+  leer_diario: 'Irakurri egunkarian',
   portada_diario: 'Egunkariaren azala',
   breves: 'Albiste laburrak',
   vineta: '«Tiza y Algoritmo»ren bineta',
@@ -511,18 +513,18 @@ TEXTOS.en = {
   // The stairs and the door
   hueco_nuevas: 'New',
   hueco_nuevas_t: 'The latest resources',
-  hueco_azar: 'Random',
-  hueco_azar_t: 'A few random resources',
   hueco_todas: 'All',
   hueco_todas_t: 'All resources in alphabetical order',
   sr_recursos: ' resources',
   de_pago: 'Paid · Amazon',
+  cuaderno_google: 'Gemini Notebook · Google account',
+  grupos_lema: 'Where teachers meet and discuss',
   // In the audio and video classroom illustration: the illuminated radio sign (up to 10 characters)
   en_el_aire: 'ON AIR',
   // The newsstand and the newspaper
   prensa: 'Press',
   quiosco_que: 'AI in education news for this day in Diario de IA Educativa',
-  leer_diario: 'Read the newspaper',
+  leer_diario: 'Read in the newspaper',
   portada_diario: 'Newspaper front page',
   breves: 'News briefs',
   vineta: 'The Tiza y Algoritmo cartoon',
