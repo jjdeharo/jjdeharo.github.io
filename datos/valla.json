@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "texto": {
+      "es": "Los antiguos GPT, ahora en el aula Asistentes de IA",
+      "ca": "Els antics GPT, ara a l’aula Assistents d’IA",
+      "gl": "Os antigos GPT, agora na aula Asistentes de IA",
+      "eu": "Lehengo GPTak, orain AA laguntzaileak ikasgelan",
+      "en": "The old GPTs are now in the AI assistants classroom"
+    },
+    "url": "#asistentes",
+    "hasta": "2026-12-24"
+  }
+]

@@ -128,7 +128,7 @@ const plantas = [...A.slice(0, 2), casa, ...A.slice(2, 4), ...A.slice(4, 6), asi
 const defs = Object.entries(AULAS).map(([id, f]) => `<symbol id="d-${id}" viewBox="0 0 ${id === 'puerta' ? 150 : 400} 250">${f().replace(/(\d\.\d)0+(?=\D)/g, '$1')}</symbol>`).join('\n');
 
 // La valla publicitaria, donde antes estaba la casa: unos ojos tras unas gafas amarillas, como el cartel de El gran
-// Gatsby, y debajo un aviso que cambia. Los avisos de Juanjo están en datos/valla.json, con su texto en los cinco idiomas,
+// Gatsby, y debajo un aviso que cambia. Encima, dos focos que de noche lo iluminan. Los avisos de Juanjo están en datos/valla.json, con su texto en los cinco idiomas,
 // su enlace y la fecha hasta la que salen (inclusive); web.js los quita al pasar la fecha, sin tener que publicar. Si no
 // hay ninguno vigente, pasan las novedades: los últimos recursos, que llevan a su ficha en su aula, y el último artículo
 const hoy = new Date().toISOString().slice(0, 10);
@@ -142,11 +142,11 @@ const OJOS = '<svg class="ojos" viewBox="0 0 200 64" aria-hidden="true">' +
   [56, 144].map((x) => `<path d="M${x - 36} 32Q${x} 4 ${x + 36} 32Q${x} 60 ${x - 36} 32z" fill="#fffdf4"/><circle cx="${x}" cy="32" r="15" fill="#2f6fb5"/><circle cx="${x}" cy="32" r="10" fill="#3f8fd8"/><circle cx="${x}" cy="32" r="6.5" fill="#14182a"/><circle cx="${x + 4}" cy="27" r="3" fill="#fff"/><circle cx="${x}" cy="32" r="29" fill="none" stroke="#f2b632" stroke-width="6"/>`).join('') +
   '<path d="M80 26Q100 14 120 26" fill="none" stroke="#f2b632" stroke-width="6" stroke-linecap="round"/><path d="M27 27L6 20M173 27L194 20" fill="none" stroke="#f2b632" stroke-width="5" stroke-linecap="round"/></svg>';
 const valla = `<div class="valla" id="valla"><a class="rotulo-valla" href="#nuevas" data-k="valla_rotulo" title="Los últimos recursos" data-ka="title:hueco_nuevas_t">Novedades</a>` +
-  `<div class="cartel">${OJOS}<ul class="avisos">` +
+  `<div class="tablero"><span class="focos" aria-hidden="true"><i></i><i></i></span><div class="cartel">${OJOS}<ul class="avisos">` +
   avisos.map((m, i) => `<li class="suyo"${m.hasta ? ` data-hasta="${m.hasta}"` : ''}><a${destino(m.url)}><strong data-vm="${i}" lang="es">${esc(m.texto.es)}</strong></a></li>`).join('') +
   recientes.map((a) => `<li><a href="${enSuAula(a)}"><small data-k="valla_recurso">Nuevo recurso</small><strong>${esc(a.nombre)}</strong></a></li>`).join('') +
   (ultimoArticulo?.slug ? `<li><a href="#blog/${esc(ultimoArticulo.slug)}"><small data-k="valla_blog">En el blog</small><strong lang="es">${esc(ultimoArticulo.titulo)}</strong></a></li>` : '') +
-  `</ul></div><span class="postes" aria-hidden="true"></span></div>`;
+  `</ul></div></div><span class="postes" aria-hidden="true"></span></div>`;
 
 // Los grupos de Telegram, en un letrero del tejado: el icono de Telegram y, de cada grupo, su foto y su nombre
 const TELEGRAM = 'M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z';

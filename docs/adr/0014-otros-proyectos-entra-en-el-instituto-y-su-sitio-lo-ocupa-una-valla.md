@@ -18,7 +18,8 @@ durante un tiempo y, si no dice nada, las últimas novedades.
   termómetro, el plano del barrio, quien cocina con el recetario y un robot del pueblo de agentes.
 - **La valla**, donde estaba la casa, sobre dos postes: arriba, unos ojos azules tras unas gafas amarillas redondas
   sobre fondo oscuro, que recuerdan el cartel del doctor Eckleburg de la novela, dibujados con el trazo plano del resto
-  de la página; debajo, el aviso. El rótulo «Novedades» lleva a «Últimos recursos», que se quedaba sin entrada.
+  de la página; debajo, el aviso. Encima, dos focos: de día, apagados; de noche (tema oscuro), encendidos, y el cartel
+  se ve iluminado, claro y con la luz cayendo desde arriba, como una valla de verdad (pedido por Juanjo el mismo día). El rótulo «Novedades» lleva a «Últimos recursos», que se quedaba sin entrada.
 - **Qué muestra**: los avisos de Juanjo de `datos/valla.json`, cada uno con su texto en los cinco idiomas (los traduce
   el agente), su enlace y su fecha final (inclusive; si no la dice, una semana). Si no queda ninguno vigente, pasan las
   novedades: los cinco últimos recursos con fecha de alta, que llevan a su ficha en su aula y la señalan (ADR 12), y el

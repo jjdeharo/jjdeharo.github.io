@@ -127,7 +127,7 @@ TEXTOS.es = {
   <li>Icono de Telegram, de <a href="https://simpleicons.org">Simple Icons</a> (CC0); la marca es de Telegram.</li>
   <li>Logotipo de <a href="https://github.com/exelearning/exelearning">eXeLearning</a>, del proyecto eXeLearning (AGPL v3).</li>
   <li>Imagen del grupo <a href="https://t.me/EduMediaIAG">EduMedia-IAG</a>, de Raül Torres, que lo creó.</li>
-  <li>Noticias y dibujos del <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a>, de Juan José de Haro y Raül Torres (CC BY-SA 4.0), redactados por agentes de IA a partir de las conversaciones de los grupos.</li>
+  <li>Noticias y dibujos del <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a>, de Juan José de Haro (CC BY-SA 4.0), redactados por agentes de IA a partir de las conversaciones de los grupos.</li>
   <li>Mapas de las capturas del Planificador de rutas y de El viaje del Beagle, de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> y quienes colaboran en él (ODbL).</li>
   <li>Emojis de las capturas, de <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a>, de Google (OFL 1.1).</li>
   <li>Cubierta de <i>Ciudadanía e identidad digital</i>, del <a href="https://www.libreria.educacion.gob.es/libro/ciudadania-e-identidad-digital_179846/">Ministerio de Educación</a>, y primera página de los capítulos de los informes ODITE, de <a href="https://ciberespiral.org/">Espiral</a>, para identificarlos.</li>
@@ -255,7 +255,7 @@ TEXTOS.ca = {
   <li>Icona de Telegram, de <a href="https://simpleicons.org">Simple Icons</a> (CC0). La marca és de Telegram.</li>
   <li>Logotip d’<a href="https://github.com/exelearning/exelearning">eXeLearning</a>, del projecte eXeLearning (AGPL v3).</li>
   <li>Imatge del grup <a href="https://t.me/EduMediaIAG">EduMedia-IAG</a>, de Raül Torres, que va crear el grup.</li>
-  <li>Notícies i dibuixos del <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a>, de Juan José de Haro i Raül Torres (CC BY-SA 4.0), elaborats per agents d’IA a partir de les converses dels grups.</li>
+  <li>Notícies i dibuixos del <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a>, de Juan José de Haro (CC BY-SA 4.0), elaborats per agents d’IA a partir de les converses dels grups.</li>
   <li>Mapes de les captures del Planificador de rutes i d’El viatge del Beagle, d’<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> i de qui hi col·labora (ODbL).</li>
   <li>Emojis de les captures, de <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a>, de Google (OFL 1.1).</li>
   <li>Coberta de <i>Ciudadanía e identidad digital</i>, del <a href="https://www.libreria.educacion.gob.es/libro/ciudadania-e-identidad-digital_179846/">Ministeri d’Educació</a>, i primera pàgina dels capítols dels informes ODITE, d’<a href="https://ciberespiral.org/">Espiral</a>, per identificar-los.</li>
@@ -383,7 +383,7 @@ TEXTOS.gl = {
   <li>Icona de Telegram, de <a href="https://simpleicons.org">Simple Icons</a> (CC0); a marca é de Telegram.</li>
   <li>Logotipo de <a href="https://github.com/exelearning/exelearning">eXeLearning</a>, do proxecto eXeLearning (AGPL v3).</li>
   <li>Imaxe do grupo <a href="https://t.me/EduMediaIAG">EduMedia-IAG</a>, de Raül Torres, que o creou.</li>
-  <li>Novas e debuxos do <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a>, de Juan José de Haro e Raül Torres (CC BY-SA 4.0), redactados por axentes de IA a partir das conversas dos grupos.</li>
+  <li>Novas e debuxos do <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a>, de Juan José de Haro (CC BY-SA 4.0), redactados por axentes de IA a partir das conversas dos grupos.</li>
   <li>Mapas das capturas do Planificador de rutas e de El viaje del Beagle, de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> e de quen colabora no proxecto (ODbL).</li>
   <li>Emojis das capturas, de <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a>, de Google (OFL 1.1).</li>
   <li>Cuberta de <i>Ciudadanía e identidad digital</i>, do <a href="https://www.libreria.educacion.gob.es/libro/ciudadania-e-identidad-digital_179846/">Ministerio de Educación</a>, e primeira páxina dos capítulos dos informes ODITE, de <a href="https://ciberespiral.org/">Espiral</a>, para identificalos.</li>
@@ -511,7 +511,7 @@ TEXTOS.eu = {
   <li>Telegramen ikonoa, <a href="https://simpleicons.org">Simple Icons</a> proiektuarena (CC0). Marka Telegramena da.</li>
   <li><a href="https://github.com/exelearning/exelearning">eXeLearning</a> logotipoa, eXeLearning proiektuarena (AGPL v3).</li>
   <li><a href="https://t.me/EduMediaIAG">EduMedia-IAG</a> taldearen irudia, taldea sortu zuen Raül Torresena.</li>
-  <li><a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a> egunkariko albisteak eta marrazkiak, Juan José de Haroren eta Raül Torresenak (CC BY-SA 4.0). AA agenteek idatzi dituzte albisteak, taldeetako elkarrizketetan oinarrituta.</li>
+  <li><a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a> egunkariko albisteak eta marrazkiak, Juan José de Harorenak (CC BY-SA 4.0). AA agenteek idatzi dituzte albisteak, taldeetako elkarrizketetan oinarrituta.</li>
   <li>Planificador de rutas eta El viaje del Beagle aplikazioetako pantaila-argazkien mapak, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> proiektuarenak eta haren kolaboratzaileenak (ODbL).</li>
   <li>Pantaila-argazkietako emojiak, Googleren <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a> bildumakoak (OFL 1.1).</li>
   <li><i>Ciudadanía e identidad digital</i> lanaren azala, <a href="https://www.libreria.educacion.gob.es/libro/ciudadania-e-identidad-digital_179846/">Hezkuntza Ministerioarena</a>, eta ODITE txostenetako kapituluen lehen orrialdeak, <a href="https://ciberespiral.org/">Espiral</a> elkartearenak, lan horiek identifikatzeko.</li>
@@ -639,7 +639,7 @@ TEXTOS.en = {
   <li>Telegram icon from <a href="https://simpleicons.org">Simple Icons</a> (CC0). The trademark belongs to Telegram.</li>
   <li><a href="https://github.com/exelearning/exelearning">eXeLearning</a> logo from the eXeLearning project (AGPL v3).</li>
   <li><a href="https://t.me/EduMediaIAG">EduMedia-IAG</a> group image by Raül Torres, who started the group.</li>
-  <li>News stories and illustrations from <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a>, by Juan José de Haro and Raül Torres (CC BY-SA 4.0). AI agents write the stories based on group conversations.</li>
+  <li>News stories and illustrations from <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a>, by Juan José de Haro (CC BY-SA 4.0). AI agents write the stories based on group conversations.</li>
   <li>Maps in the Route Planner and The Voyage of the Beagle screenshots, from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> and its contributors (ODbL).</li>
   <li>Emojis in the screenshots from <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a> by Google (OFL 1.1).</li>
   <li>Cover of <i>Ciudadanía e identidad digital</i> from the <a href="https://www.libreria.educacion.gob.es/libro/ciudadania-e-identidad-digital_179846/">Ministry of Education</a>, and the opening pages of chapters in the ODITE reports from <a href="https://ciberespiral.org/">Espiral</a>, shown to identify the publications.</li>

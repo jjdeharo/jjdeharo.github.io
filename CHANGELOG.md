@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.27.1 · 2026-12-17
+
+- La valla tiene dos focos que de noche la iluminan.
+- En los créditos, las noticias y los dibujos del Diario de IA Educativa figuran solo a nombre de Juan José de Haro.
+- Primer aviso en la valla, hasta el 24 de diciembre: los antiguos GPT están ahora en el aula Asistentes de IA.
+
 ## 1.27.0 · 2026-12-17
 
 - «Fuera de clase» entra en el instituto con el nombre de «Otros proyectos» y un dibujo nuevo, en el hueco estrecho de arriba, donde estaba «Nuevos».
