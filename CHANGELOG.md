@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.28.3 · 2026-12-17
+
+- En tableta y móvil, la prensa ocupa unos dos tercios del ancho, a escala con el edificio, en lugar de todo.
+- En los móviles más estrechos, los cuatro grupos de Telegram caben en una fila y el letrero ya no se corta.
+
 ## 1.28.2 · 2026-12-17
 
 - En «Sobre el autor», el MIAE lleva su nombre completo, «Marco para la integración de la IA generativa en las tareas educativas», en los cinco idiomas.
