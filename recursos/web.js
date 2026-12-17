@@ -554,7 +554,10 @@
     f.classList.add('senalada');
     f.scrollIntoView({ block: 'center', behavior: 'instant' });
     f.querySelector('.abrir')?.focus({ preventScroll: true });
-    setTimeout(() => addEventListener('click', () => f.classList.remove('senalada'), { once: true, capture: true }), 0);
+    // el resto se apaga mientras la ficha late (cuatro latidos de 0,8 s) y vuelve poco a poco
+    contenido.classList.add('enfocando');
+    clearTimeout(senalar.t); senalar.t = setTimeout(() => contenido.classList.remove('enfocando'), 3400);
+    setTimeout(() => addEventListener('click', () => { f.classList.remove('senalada'); contenido.classList.remove('enfocando'); }, { once: true, capture: true }), 0);
   }
 
   let volverA = '';
@@ -580,14 +583,17 @@
   $('#tema').addEventListener('click', () => ponTema(raiz.dataset.tema === 'oscuro' ? 'claro' : 'oscuro'));
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => ponTema(e.matches ? 'oscuro' : 'claro'));
 
-  // La valla: los avisos de Juanjo que no han caducado (la fecha es inclusive) y, si no queda ninguno, las novedades. Cambia
-  // cada 6 segundos; se para con el ratón encima o el foco dentro, con la pestaña oculta y si se piden menos animaciones
+  // La valla: los avisos de Juanjo que no han caducado (la fecha es inclusive) alternan con las novedades, de modo que sus
+  // avisos ocupan la mitad del tiempo (si hay varios, se reparten esa mitad); sin avisos, solo las novedades. Cambia cada
+  // 6 segundos; se para con el ratón encima o el foco dentro, con la pestaña oculta y si se piden menos animaciones
   const valla = $('#valla');
   if (valla) {
     const hoy = new Date().toLocaleDateString('sv'), todos = [...valla.querySelectorAll('.avisos li')];
     const suyos = todos.filter((li) => li.classList.contains('suyo') && (!li.dataset.hasta || li.dataset.hasta >= hoy));
-    const lista = suyos.length ? suyos : todos.filter((li) => !li.classList.contains('suyo'));
-    for (const li of todos) if (!lista.includes(li)) li.remove();
+    const otros = todos.filter((li) => !li.classList.contains('suyo'));
+    for (const li of todos) if (!suyos.includes(li) && !otros.includes(li)) li.remove();
+    const lista = !suyos.length ? otros : !otros.length ? suyos
+      : Array.from({ length: Math.max(suyos.length, otros.length) }, (_, i) => [suyos[i % suyos.length], otros[i % otros.length]]).flat();
     let n = 0, quieta = false;
     lista[0]?.classList.add('actual');
     const calma = matchMedia('(prefers-reduced-motion: reduce)');

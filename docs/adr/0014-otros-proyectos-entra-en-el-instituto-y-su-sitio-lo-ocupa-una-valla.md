@@ -19,10 +19,15 @@ durante un tiempo y, si no dice nada, las últimas novedades.
 - **La valla**, donde estaba la casa, sobre dos postes: arriba, unos ojos azules tras unas gafas amarillas redondas
   sobre fondo oscuro, que recuerdan el cartel del doctor Eckleburg de la novela, dibujados con el trazo plano del resto
   de la página; debajo, el aviso. Encima, dos focos: de día, apagados; de noche (tema oscuro), encendidos, y el cartel
-  se ve iluminado, claro y con la luz cayendo desde arriba, como una valla de verdad (pedido por Juanjo el mismo día). El rótulo «Novedades» lleva a «Últimos recursos», que se quedaba sin entrada.
+  se ve iluminado, claro y con la luz cayendo desde arriba, como una valla de verdad (pedido por Juanjo el mismo día). El rótulo «Novedades» lleva a «Últimos
+  recursos», que se quedaba sin entrada.
+- Entre la valla y la pared, un ciprés delgado, por detrás del borde de la valla y unos 85 px más alto que su rótulo, para
+  que se vea (pedido por Juanjo el mismo día). En pantallas estrechas, donde la valla sube encima del instituto, no sale.
 - **Qué muestra**: los avisos de Juanjo de `datos/valla.json`, cada uno con su texto en los cinco idiomas (los traduce
-  el agente), su enlace y su fecha final (inclusive; si no la dice, una semana). Si no queda ninguno vigente, pasan las
-  novedades: los cinco últimos recursos con fecha de alta, que llevan a su ficha en su aula y la señalan (ADR 12), y el
+  el agente), su enlace y su fecha final (inclusive; si no la dice, una semana). Mientras haya avisos vigentes, se alternan con las
+  novedades, uno y una, de modo que sus avisos ocupan la mitad del tiempo (si hay varios, se reparten esa mitad; lo pidió
+  Juanjo el mismo día, al poner el primero, para que la valla no se quedara una semana con un solo cartel). Sin avisos,
+  solo pasan las novedades: los cinco últimos recursos con fecha de alta, que llevan a su ficha en su aula y la señalan (ADR 12), y el
   último artículo del blog. La tarea diaria rehace la página, así que las novedades se ponen al día solas.
 - **Caducan en el navegador**: web.js compara la fecha con la del día, así que un aviso deja de salir sin publicar nada.
 - **Cómo cambia**: un aviso cada 6 segundos, con un fundido corto; se para con el ratón encima o el foco dentro, con la

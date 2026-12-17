@@ -141,7 +141,11 @@ const [ultimoArticulo] = json('datos/articulos.json');
 const OJOS = '<svg class="ojos" viewBox="0 0 200 64" aria-hidden="true">' +
   [56, 144].map((x) => `<path d="M${x - 36} 32Q${x} 4 ${x + 36} 32Q${x} 60 ${x - 36} 32z" fill="#fffdf4"/><circle cx="${x}" cy="32" r="15" fill="#2f6fb5"/><circle cx="${x}" cy="32" r="10" fill="#3f8fd8"/><circle cx="${x}" cy="32" r="6.5" fill="#14182a"/><circle cx="${x + 4}" cy="27" r="3" fill="#fff"/><circle cx="${x}" cy="32" r="29" fill="none" stroke="#f2b632" stroke-width="6"/>`).join('') +
   '<path d="M80 26Q100 14 120 26" fill="none" stroke="#f2b632" stroke-width="6" stroke-linecap="round"/><path d="M27 27L6 20M173 27L194 20" fill="none" stroke="#f2b632" stroke-width="5" stroke-linecap="round"/></svg>';
-const valla = `<div class="valla" id="valla"><a class="rotulo-valla" href="#nuevas" data-k="valla_rotulo" title="Los últimos recursos" data-ka="title:hueco_nuevas_t">Novedades</a>` +
+// Un ciprés pegado a la pared, detrás del borde de la valla y más alto que ella (44 × 340)
+const CIPRES = '<svg class="cipres-pared" viewBox="0 0 44 340" aria-hidden="true"><rect x="18" y="318" width="8" height="22" fill="#7a5136"/>' +
+  '<path d="M22 0C38 70 45 200 40 318Q22 330 4 318C-1 200 6 70 22 0z" fill="#2f6b4a"/>' +
+  '<path d="M24 22C32 90 35 200 32 298Q25 290 23 250C21 160 21 90 24 22z" fill="#3b7f59"/></svg>';
+const valla = CIPRES + `<div class="valla" id="valla"><a class="rotulo-valla" href="#nuevas" data-k="valla_rotulo" title="Los últimos recursos" data-ka="title:hueco_nuevas_t">Novedades</a>` +
   `<div class="tablero"><span class="focos" aria-hidden="true"><i></i><i></i></span><div class="cartel">${OJOS}<ul class="avisos">` +
   avisos.map((m, i) => `<li class="suyo"${m.hasta ? ` data-hasta="${m.hasta}"` : ''}><a${destino(m.url)}><strong data-vm="${i}" lang="es">${esc(m.texto.es)}</strong></a></li>`).join('') +
   recientes.map((a) => `<li><a href="${enSuAula(a)}"><small data-k="valla_recurso">Nuevo recurso</small><strong>${esc(a.nombre)}</strong></a></li>`).join('') +

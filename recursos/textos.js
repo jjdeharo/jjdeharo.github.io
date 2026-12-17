@@ -6,7 +6,7 @@
 const TEXTOS = window.TEXTOS = {};
 TEXTOS.es = {
   titulo_pagina: 'IES Bilateria · recursos educativos',
-  subtitulo: (n) => `${n} recursos libres de Juan José de Haro`,
+  subtitulo: '<span class="sub-ancho">La web de </span>Juan José de Haro<span class="sub-ancho">:</span><span class="sub-estrecho"> ·</span> educación, IA y software libre',
   buscar_aria: 'Buscar un recurso',
   buscar_ph: 'Buscar: grupos, examen…',
   idioma_t: 'Idioma',
@@ -138,7 +138,7 @@ TEXTOS.es = {
 TEXTOS.ca = {
   tambien_en: 'També a',
   titulo_pagina: 'IES Bilateria · recursos educatius',
-  subtitulo: (n) => `${n} ${n === 1 ? 'recurs lliure' : 'recursos lliures'} de Juan José de Haro`,
+  subtitulo: '<span class="sub-ancho">El web de </span>Juan José de Haro<span class="sub-ancho">:</span><span class="sub-estrecho"> ·</span> educació, IA i programari lliure',
   buscar_aria: 'Cerca un recurs',
   buscar_ph: 'Cerca: grups, examen…',
   idioma_t: 'Idioma',
@@ -266,7 +266,7 @@ TEXTOS.ca = {
 TEXTOS.gl = {
   tambien_en: 'Tamén en',
   titulo_pagina: 'IES Bilateria · recursos educativos',
-  subtitulo: (n) => `${n} ${n === 1 ? 'recurso libre' : 'recursos libres'} de Juan José de Haro`,
+  subtitulo: '<span class="sub-ancho">A web de </span>Juan José de Haro<span class="sub-ancho">:</span><span class="sub-estrecho"> ·</span> educación, IA e software libre',
   buscar_aria: 'Buscar un recurso',
   buscar_ph: 'Buscar: grupos, exame…',
   idioma_t: 'Idioma',
@@ -394,7 +394,7 @@ TEXTOS.gl = {
 TEXTOS.eu = {
   tambien_en: 'Hemen ere',
   titulo_pagina: 'IES Bilateria · hezkuntza-baliabideak',
-  subtitulo: (n) => `Juan José de Haroren ${n} baliabide libre`,
+  subtitulo: 'Juan José de Haro<span class="sub-ancho">ren webgunea:</span><span class="sub-estrecho"> ·</span> hezkuntza, AA eta software librea',
   buscar_aria: 'Bilatu baliabide bat',
   buscar_ph: 'Bilatu: taldeak, azterketa…',
   idioma_t: 'Hizkuntza',
@@ -522,7 +522,7 @@ TEXTOS.eu = {
 TEXTOS.en = {
   tambien_en: 'Also in',
   titulo_pagina: 'IES Bilateria · educational resources',
-  subtitulo: (n) => `${n} open ${n === 1 ? 'resource' : 'resources'} by Juan José de Haro`,
+  subtitulo: 'Juan José de Haro<span class="sub-ancho">’s website:</span><span class="sub-estrecho"> ·</span> education, AI and free software',
   buscar_aria: 'Search for a resource',
   buscar_ph: 'Search: groups, exam…',
   idioma_t: 'Language',

@@ -33,9 +33,10 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
 - Un tema con unas 15 aplicaciones o más se parte en apartados; las que no tienen
   apartado salen en «Otras».
 - El repositorio es público: nada personal.
-- El subtítulo de la portada es «N recursos libres de Juan José de Haro», también en la
-  descripción de la página: no se vuelve a «aplicaciones y recursos gratuitos».
-  El título y la tarjeta para redes dicen «recursos educativos», sin hablar de gratuitos.
+- IES Bilateria es la página principal de Juanjo, con todo lo que hace. Su subtítulo es «La web de Juan José de Haro:
+  educación, IA y software libre», y en el móvil, «Juan José de Haro · educación, IA y software libre» (decidido el
+  17-12-2026); la misma frase abre la descripción de la página y la tarjeta para redes. La descripción sigue con
+  «N recursos libres», sin volver a «aplicaciones y recursos gratuitos». El título dice «recursos educativos».
 - La página está en cinco idiomas (ADR 9). Al añadir o cambiar una aplicación del catálogo, su
   frase va también en `datos/idiomas/ca.json`, `gl.json`, `eu.json` y `en.json` (los nombres no
   se traducen); un tema nuevo o un apartado, igual. Un texto nuevo de la interfaz lleva su clave en
@@ -45,7 +46,7 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   mano a `app/ies-bilateria/` del hosting de IONOS (`ssh ionos-webspace`), sin tocar el `config.php` de allí, que tiene
   la contraseña. Panel: https://bilateria.org/app/ies-bilateria/. Si cambia lo que se cuenta, se cambia también el
   párrafo de privacidad de los créditos, en los cinco idiomas.
-- La valla (ADR 14) muestra los avisos de Juanjo de `datos/valla.json` y, si no hay ninguno vigente, las novedades. Cuando
+- La valla (ADR 14) muestra los avisos de Juanjo de `datos/valla.json` alternados con las novedades, de modo que sus avisos ocupan la mitad del tiempo; sin avisos vigentes, solo las novedades. Cuando
   pida poner algo en la valla, se añade allí: `{"texto": {"es": "…", "ca": "…", "gl": "…", "eu": "…", "en": "…"}, "url": "…",
   "hasta": "AAAA-MM-DD"}`, con las traducciones hechas por el agente, un enlace (una vista de la página, `#mates`, o una
   dirección de fuera) y, si no dice fecha, una semana desde el día en que lo pide. Caduca solo: no hay que volver a publicar.

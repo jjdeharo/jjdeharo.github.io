@@ -1,5 +1,13 @@
 # Cambios
 
+## 1.27.2 · 2026-12-17
+
+- Nuevo subtítulo, ahora que IES Bilateria es la página principal: «La web de Juan José de Haro: educación, IA y software libre» (en el móvil, «Juan José de Haro · educación, IA y software libre»), en los cinco idiomas. La misma frase abre la descripción de la página y la tarjeta para redes.
+- En la valla, los avisos de Juanjo se alternan con las novedades y ocupan la mitad del tiempo; antes, mientras había un aviso, no salía nada más.
+- Un ciprés pegado a la pared del instituto, junto a la valla, que sube por encima de ella.
+- La imagen para redes, rehecha con el instituto de ahora («Otros proyectos» dentro y la valla); en ella, la valla lleva un texto fijo para que no se quede atrasada.
+- Al llegar a un recurso desde un enlace («Ver en su aula», la valla o un enlace compartido), su ficha late cuatro veces, creciendo un poco, y el resto de la página se apaga mientras tanto, para que la vista vaya a ella.
+
 ## 1.27.1 · 2026-12-17
 
 - La valla tiene dos focos que de noche la iluminan.

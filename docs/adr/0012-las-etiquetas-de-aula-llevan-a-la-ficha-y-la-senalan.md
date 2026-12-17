@@ -19,7 +19,8 @@ llevaran allí.
   señala. Vale igual en los resultados, en las listas y, dentro de un aula, en las etiquetas de las otras aulas
   («También en»). El enlace se puede compartir.
 - **La señal**: un filo de la tinta y un borde ancho del amarillo de la fachada, el mismo color que marca un apartado
-  al saltar a él. Late dos veces y se queda hasta que se pulsa otra cosa o se cambia de vista; sin latido si el equipo
+  al saltar a él. Late cuatro veces, creciendo un poco, y mientras late el resto de la página se apaga, para que la vista vaya a
+  ella entre tanto como hay en pantalla (con dos latidos no se veía, dijo Juanjo el 17-12-2026); después se queda marcada hasta que se pulsa otra cosa o se cambia de vista; sin latido si el equipo
   pide menos animaciones. Se descartó el color del aula, que se había propuesto, porque es el del fondo de la vista y
   no destaca.
 - El borde amarillo de pasar el ratón por una ficha queda solo para los equipos con ratón: en una pantalla táctil se

@@ -151,6 +151,10 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.waitForTimeout(150);
     if (!(await p.evaluate(() => { const f = document.querySelector('#contenido .app.senalada'), r = f?.getBoundingClientRect();
       return f && f.dataset.id === location.hash.split('/').pop() && r.top < innerHeight && r.bottom > 0; }))) mal('la etiqueta no lleva a la ficha en su aula');
+    // mientras late, el resto se apaga unos segundos; el contraste se revisa cuando ya ha vuelto
+    if (!(await p.evaluate(() => document.querySelector('#contenido').classList.contains('enfocando')))) mal('al señalar la ficha, el resto no se apaga');
+    await p.waitForFunction(() => !document.querySelector('#contenido').classList.contains('enfocando'), null, { timeout: 6000 });
+    await p.waitForTimeout(1000);
     await revisar('señalada');
     await p.locator('.linea .compartir').click();
     await p.getByText('Elegir varios recursos').click();
@@ -206,7 +210,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     };
     await p.goto(base + '?lang=' + l);
     if ((await p.evaluate(() => document.documentElement.lang)) !== l || (await p.locator('#idioma').inputValue()) !== l) mal('no abre en el idioma de la dirección');
-    if ((await p.locator('.titulo p').innerText()).trim() !== TEXTOS[l].subtitulo(await p.locator('.app:not(:has(.pago))').count())) mal('el subtítulo no está traducido');
+    if ((await p.locator('.titulo p').innerHTML()).trim() !== TEXTOS[l].subtitulo) mal('el subtítulo no está traducido');
     await revisar('portada');
     await p.goto(base + '?lang=' + l + '#mates');
     if ((await p.locator('#contenido .volver').innerText()).trim() !== TEXTOS[l].todas_aulas) mal('el aula no está traducida');

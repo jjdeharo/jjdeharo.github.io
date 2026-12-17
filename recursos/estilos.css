@@ -49,6 +49,10 @@ h1 a { display: inline-flex; align-items: center; gap: .35em; }
 .escudo { display: none; flex: none; width: 1.5em; height: 1.5em; }
 .dentro .escudo { display: block; }
 .titulo p { margin: 4px 0 0; color: var(--tinta); text-wrap: balance; }
+/* El subtítulo: «La web de Juan José de Haro: …» en pantallas grandes; en el móvil, el nombre en una línea y los temas
+   en otra (el punto del medio solo se oye, para que no empiece una línea con él) */
+.sub-estrecho { display: none; }
+@media (max-width: 640px) { .sub-ancho { display: none; } .sub-estrecho { display: block; height: 0; overflow: hidden; } }
 #buscador { position: relative; width: min(440px, 42vw); }
 #buscador svg { position: absolute; left: 14px; top: 14px; width: 22px; height: 22px; fill: none; stroke: var(--tinta-suave); stroke-width: 2.4; stroke-linecap: round; pointer-events: none; }
 #q { width: 100%; height: 50px; padding: 0 14px 0 46px; font: inherit; color: var(--tinta); background: var(--papel); border: 2px solid var(--borde); border-radius: 10px; }
@@ -485,11 +489,12 @@ a.flecha:hover { background: #f3b73b; border-color: #1d2b4a; color: #1d2b4a; }
 @keyframes destacar { 0%, 60% { outline: 5px solid var(--fachada); outline-offset: 2px; } 100% { outline: 5px solid transparent; outline-offset: 2px; } }
 .rotulo.destacado { animation: destacar 1.8s ease-out; }
 /* La ficha a la que lleva una etiqueta («Ver en su aula»): un filo de la tinta y un borde ancho del amarillo de la fachada,
-   el mismo que señala un apartado (el color del aula no destaca: es el del fondo); late dos veces y se queda hasta que se
-   pulsa otra cosa */
-.app { scroll-margin-top: calc(var(--fijo, 0px) + 16px); }
-.app.senalada { border-color: var(--tinta); box-shadow: 0 0 0 3px var(--tinta), 0 0 0 10px var(--fachada); animation: senalar .75s ease-in-out 2; }
-@keyframes senalar { 50% { box-shadow: 0 0 0 3px var(--tinta), 0 0 0 16px var(--fachada); } }
+   el mismo que señala un apartado (el color del aula no destaca: es el del fondo); late cuatro veces, creciendo un poco, y se
+   queda hasta que se pulsa otra cosa. Mientras late, el resto de la página se apaga, para que la vista vaya a ella */
+.app { scroll-margin-top: calc(var(--fijo, 0px) + 16px); transition: opacity .9s, filter .9s; }
+.app.senalada { z-index: 3; border-color: var(--tinta); box-shadow: 0 0 0 3px var(--tinta), 0 0 0 10px var(--fachada); animation: senalar .8s ease-in-out 4; }
+@keyframes senalar { 50% { box-shadow: 0 0 0 3px var(--tinta), 0 0 0 18px var(--fachada); transform: scale(1.045); } }
+.enfocando .app:not(.senalada), .enfocando :is(.rotulo, .intro-aula) { opacity: .28; filter: grayscale(.7); transition: opacity .3s, filter .3s; }
 @media (prefers-reduced-motion: reduce) { .app.senalada { animation: none; } }
 /* Créditos */
 #texto-creditos { max-width: 74ch; padding-bottom: 12px; }
@@ -683,6 +688,11 @@ footer p { margin: 0; text-align: center; }
 
 /* La valla publicitaria, junto al instituto: los ojos tras las gafas amarillas, como el cartel de El gran Gatsby, y el aviso
    que cambia (web.js); sin JavaScript se ve el primero. En tableta y móvil, a lo ancho y encima del edificio, sin postes */
+/* El ciprés, pegado a la pared y por detrás del borde de la valla; sube por encima del rótulo */
+.cipres-pared { position: absolute; right: 100%; bottom: 0; width: 44px; height: 340px; margin-right: -2px; }
+[data-tema=oscuro] .cipres-pared [fill="#2f6b4a"] { fill: #1d3a30; }
+[data-tema=oscuro] .cipres-pared [fill="#3b7f59"] { fill: #254638; }
+[data-tema=oscuro] .cipres-pared [fill="#7a5136"] { fill: #43302a; }
 .valla { position: absolute; right: calc(100% + var(--aire)); bottom: 0; z-index: 1; width: calc(var(--casa) + 20px); display: flex; flex-direction: column; }
 .rotulo-valla { align-self: center; margin-bottom: 16px; padding: 2px 12px 3px; border: 3px solid #1d2b4a; border-radius: 6px; background: #fffdf4; color: #1d2b4a; font: 700 .8rem/1.2 Lexend, sans-serif; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
 .rotulo-valla:hover { background: #ffe08a; }
@@ -720,6 +730,7 @@ footer p { margin: 0; text-align: center; }
 @media (min-width: 1001px) and (max-width: 1300px) { .valla { width: var(--casa); } }
 @media (max-width: 1000px) {
   #portada { padding-top: 250px; }
+  .cipres-pared { display: none; }
   .valla { right: 0; left: 0; bottom: calc(100% + 108px); width: min(100%, 560px); margin: 0 auto; }
   .cartel { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   .ojos { height: 100%; padding: 6px 8px; }
