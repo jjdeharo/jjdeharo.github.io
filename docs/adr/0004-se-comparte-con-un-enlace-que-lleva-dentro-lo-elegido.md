@@ -10,7 +10,7 @@ aplicación o unas cuantas. La página es estática y no guarda datos de nadie.
 ## Decisión
 
 Lo que se comparte va en la dirección: `#mates` (un aula), `#mates/funciones` (un
-apartado), `#blog/artículo` (un artículo del blog, abierto en el tablón), `#buscar=palabras` y `#apps=una,otra` (varias elegidas, por su `id` del
+apartado), `#mates/funciones/id` (una ficha en su aula, señalada; ADR 12), `#blog/artículo` (un artículo del blog, abierto en el tablón), `#buscar=palabras` y `#apps=una,otra` (varias elegidas, por su `id` del
 catálogo). De una sola aplicación se da su propia dirección, que la abre, y de una noticia
 del Diario, la suya en el Diario, porque aquí solo está el número del día y el enlace dejaría de
 servir al siguiente.
@@ -20,7 +20,7 @@ artículo (en el buscador, en las hojas y en la lista del tablón) y, al leer un
 también con ratón. Todos abren el mismo menú: enviar (donde el dispositivo lo permite), copiar
 el enlace y, en las aplicaciones, elegir varias. El menú se coloca dentro de la ventana abierta
 (el tablón o el Diario), porque mientras hay una solo responde lo que está en ella. Las
-etiquetas de las fichas usan esas mismas direcciones.
+etiquetas de las fichas usan esas mismas direcciones, con la ficha al final (ADR 12).
 
 ## Alternativas
 

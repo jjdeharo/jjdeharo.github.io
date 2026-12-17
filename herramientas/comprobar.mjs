@@ -144,12 +144,14 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       if (h !== 'creditos' && (await p.locator('#contenido .app').count()) < 3) mal(`${h} no muestra aplicaciones`);
       await revisar(h);
     }
-    // Una etiqueta lleva a su apartado y las elegidas se comparten con un enlace que las muestra
+    // Una etiqueta lleva a la ficha en su aula y la señala, y las elegidas se comparten con un enlace que las muestra
     await p.evaluate(() => { location.hash = 'ia'; });
     await p.waitForTimeout(100);
     await p.locator('#contenido .donde a:visible').first().click();
     await p.waitForTimeout(150);
-    if (!(await p.evaluate(() => document.getElementById('apartado-' + location.hash.split('/')[1])?.getBoundingClientRect().top < innerHeight / 2))) mal('la etiqueta no lleva a su apartado');
+    if (!(await p.evaluate(() => { const f = document.querySelector('#contenido .app.senalada'), r = f?.getBoundingClientRect();
+      return f && f.dataset.id === location.hash.split('/').pop() && r.top < innerHeight && r.bottom > 0; }))) mal('la etiqueta no lleva a la ficha en su aula');
+    await revisar('señalada');
     await p.locator('.linea .compartir').click();
     await p.getByText('Elegir varios recursos').click();
     for (const i of [0, 1]) await p.locator('#contenido .app .abrir').nth(i).click();

@@ -470,6 +470,7 @@
   let antes = '';
   function pintar() {
     const h = decodeURIComponent(location.hash.slice(1));
+    for (const f of fichas) f.classList.remove('senalada');
     const t = temas.find((x) => x.id === h.split('/')[0]);
     const ids = h.startsWith('apps=') ? h.slice(5).split(',') : [];
     const texto = h.startsWith('buscar=') ? h.slice(7) : '';
@@ -511,16 +512,28 @@
   }
   addEventListener('hashchange', cambiar);
 
-  // #mates/funciones: el aula, en ese apartado
+  // #mates/funciones: el aula, en ese apartado. #mates/funciones/id (o #tema/id, si el aula no tiene apartados): además,
+  // la ficha de ese recurso, en el centro de la pantalla y señalada hasta que se pulse otra cosa (ADR 12)
   function irAlApartado() {
-    const id = decodeURIComponent(location.hash.slice(1)).split('/')[1];
+    const [tid, uno, dos] = decodeURIComponent(location.hash.slice(1)).split('/');
+    const [id, ficha] = temas.find((x) => x.id === tid)?.apartados ? [uno, dos] : ['', uno];
     const r = id && !vista.hidden && document.getElementById('apartado-' + id);
-    if (!r) return false;
-    elegido = id; marcar();
-    r.scrollIntoView({ behavior: 'instant' });
-    r.classList.add('destacado');
-    r.addEventListener('animationend', () => r.classList.remove('destacado'), { once: true });
+    const f = ficha && !vista.hidden && ((r && r.nextElementSibling) || contenido).querySelector(`.app[data-id="${CSS.escape(ficha)}"]`);
+    if (!r && !f) return false;
+    if (r) {
+      elegido = id; marcar();
+      r.scrollIntoView({ behavior: 'instant' });
+      if (!f) { r.classList.add('destacado'); r.addEventListener('animationend', () => r.classList.remove('destacado'), { once: true }); }
+    }
+    if (f) senalar(f);
     return true;
+  }
+  function senalar(f) {
+    for (const x of contenido.querySelectorAll('.app.senalada')) x.classList.remove('senalada');
+    f.classList.add('senalada');
+    f.scrollIntoView({ block: 'center', behavior: 'instant' });
+    f.querySelector('.abrir')?.focus({ preventScroll: true });
+    setTimeout(() => addEventListener('click', () => f.classList.remove('senalada'), { once: true, capture: true }), 0);
   }
 
   let volverA = '';

@@ -250,7 +250,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 .app .captura { display: block; width: 100%; height: auto; aspect-ratio: 640 / 400; border-bottom: 2px solid var(--borde); background: #fff; margin-bottom: 10px; }
 .app strong { display: block; padding: 0 12px; line-height: 1.25; }
 .app > span { display: block; margin-top: 3px; padding: 0 12px; font-size: .9rem; color: var(--tinta-suave); }
-.app:hover { outline: 4px solid var(--fachada); }
+@media (hover: hover) { .app:hover { outline: 4px solid var(--fachada); } } /* en una pantalla táctil se quedaría en la ficha tocada */
 .app :is(.pago, .cuaderno) { align-self: flex-start; margin: 8px 12px 0; padding: 1px 7px; border: 1.5px solid currentColor; border-radius: 5px; font-size: .76rem; font-weight: 700; color: var(--tinta); }
 .app .relacion { display: block; margin-top: 6px; padding: 0 12px; font-size: .8rem; line-height: 1.35; color: var(--tinta-suave); }
 .relacion a { position: relative; z-index: 2; color: var(--tinta); font-weight: 600; text-underline-offset: 2px; }
@@ -483,6 +483,13 @@ a.flecha:hover { background: #f3b73b; border-color: #1d2b4a; color: #1d2b4a; }
 /* Al llegar por un enlace a un apartado, su rótulo se destaca un momento */
 @keyframes destacar { 0%, 60% { outline: 5px solid var(--fachada); outline-offset: 2px; } 100% { outline: 5px solid transparent; outline-offset: 2px; } }
 .rotulo.destacado { animation: destacar 1.8s ease-out; }
+/* La ficha a la que lleva una etiqueta («Ver en su aula»): un filo de la tinta y un borde ancho del amarillo de la fachada,
+   el mismo que señala un apartado (el color del aula no destaca: es el del fondo); late dos veces y se queda hasta que se
+   pulsa otra cosa */
+.app { scroll-margin-top: calc(var(--fijo, 0px) + 16px); }
+.app.senalada { border-color: var(--tinta); box-shadow: 0 0 0 3px var(--tinta), 0 0 0 10px var(--fachada); animation: senalar .75s ease-in-out 2; }
+@keyframes senalar { 50% { box-shadow: 0 0 0 3px var(--tinta), 0 0 0 16px var(--fachada); } }
+@media (prefers-reduced-motion: reduce) { .app.senalada { animation: none; } }
 /* Créditos */
 #texto-creditos { max-width: 74ch; padding-bottom: 12px; }
 .apps #texto-creditos { padding-top: 6px; }

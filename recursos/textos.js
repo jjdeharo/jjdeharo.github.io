@@ -32,6 +32,7 @@ TEXTOS.es = {
   relacionado: 'Relacionado:',
   relacionados: 'Relacionados:',
   forma_parte: 'Forma parte de:',
+  ver_en_aula: 'Ver en su aula',
   // Sobre los grupos de Telegram, en su letrero
   grupos_lema: 'Punto de encuentro y debate docente',
   // En el dibujo del aula de audio y vídeo: el letrero luminoso de la radio (10 letras como mucho)
@@ -159,6 +160,7 @@ TEXTOS.ca = {
   relacionado: 'Relacionat:',
   relacionados: 'Relacionats:',
   forma_parte: 'Forma part de:',
+  ver_en_aula: 'Veure-ho a la seva aula',
   grupos_lema: 'Punt de trobada i debat docent',
   // Al dibuix de l’aula d’àudio i vídeo: el rètol lluminós de la ràdio (10 caràcters com a màxim)
   en_el_aire: 'EN ANTENA',
@@ -284,6 +286,7 @@ TEXTOS.gl = {
   relacionado: 'Relacionado:',
   relacionados: 'Relacionados:',
   forma_parte: 'Forma parte de:',
+  ver_en_aula: 'Ver na súa aula',
   grupos_lema: 'Punto de encontro e debate docente',
   // No debuxo da aula de audio e vídeo: o letreiro luminoso da radio (10 caracteres como máximo)
   en_el_aire: 'EN DIRECTO',
@@ -409,6 +412,7 @@ TEXTOS.eu = {
   relacionado: 'Lotuta:',
   relacionados: 'Lotuta:',
   forma_parte: 'Bilduma:',
+  ver_en_aula: 'Ikusi bere ikasgelan',
   grupos_lema: 'Irakasleen topagunea eta eztabaida',
   // En el dibujo del aula de audio y vídeo: el letrero luminoso de la radio (10 letras como mucho)
   en_el_aire: 'ZUZENEAN',
@@ -534,6 +538,7 @@ TEXTOS.en = {
   relacionado: 'Related:',
   relacionados: 'Related:',
   forma_parte: 'Part of:',
+  ver_en_aula: 'See it in its classroom',
   grupos_lema: 'Where teachers meet and discuss',
   // In the audio and video classroom illustration: the illuminated radio sign (up to 10 characters)
   en_el_aire: 'ON AIR',

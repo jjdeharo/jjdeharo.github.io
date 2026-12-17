@@ -17,3 +17,4 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [9](0009-la-pagina-en-cinco-idiomas.md) | La página en cinco idiomas, con los datos traducidos junto al catálogo | aceptado |
 | [10](0010-los-asistentes-de-ia-tienen-su-aula-en-el-hueco-de-la-escalera.md) | Los asistentes de IA tienen su propia aula, en el hueco de la escalera | aceptado |
 | [11](0011-los-recursos-relacionados-directamente-se-enlazan-en-su-ficha.md) | Los recursos relacionados directamente se enlazan en su ficha | aceptado |
+| [12](0012-las-etiquetas-de-aula-llevan-a-la-ficha-y-la-senalan.md) | Las etiquetas de aula llevan a la ficha y la señalan | aceptado |

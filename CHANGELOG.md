@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.24.0 · 2026-12-17
+
+- Las etiquetas de color de cada ficha («Ver en su aula») llevan ahora a la ficha dentro de su aula: la página baja hasta ella, la deja en el centro y la señala con un borde amarillo que late dos veces y se queda hasta que se pulsa otra cosa. Si el recurso está en dos aulas, cada etiqueta lleva a la suya.
+- En las pantallas táctiles, la ficha tocada ya no se queda con el borde de pasar el ratón por encima.
+
 ## 1.23.0 · 2026-12-17
 
 - Los dos buscadores, el general y el del tablón, encuentran también los artículos del blog por lo que dicen en su texto, no solo por el título, las categorías, las etiquetas y el resumen. Los que solo llevan la palabra en el texto salen al final. Las palabras de los artículos se descargan la primera vez que se busca, así que la página no pesa más al abrirla.
