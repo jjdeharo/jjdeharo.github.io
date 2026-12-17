@@ -4,6 +4,10 @@
 
 - En «Sobre el autor», el MIAE lleva su nombre completo, «Marco para la integración de la IA generativa en las tareas educativas», en los cinco idiomas.
 
+## 1.28.1 · 2026-12-17
+
+- En «Sobre el autor», el MIAE con un nombre largo que no era el suyo; corregido en la 1.28.2.
+
 ## 1.28.0 · 2026-12-17
 
 - IES Bilateria pasa a llamarse Escuela Bilateria: tiene recursos de todos los niveles, también de universidad, y «instituto» sonaba a secundaria. La puerta dice «Toda la escuela». La dirección no cambia.
