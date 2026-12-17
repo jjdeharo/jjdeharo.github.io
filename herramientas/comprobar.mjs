@@ -42,6 +42,12 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       if (fuera.length) mal(`a ${w}×${h} se corta ${fuera.join(', ')}`);
     }
     await p.setViewportSize({ width: ancho, height: alto });
+    // El gato anda por el tejado hasta otro sitio al pulsarlo, se sienta al llegar y se recuerda dónde se quedó
+    const sitioGato = () => p.evaluate(() => document.querySelector('.tejado .gato').style.left);
+    const gatoAntes = await sitioGato();
+    await p.locator('.tejado .gato').click({ force: true });
+    await p.waitForFunction(() => !document.querySelector('.tejado .gato').classList.contains('anda'), null, { timeout: 20000 });
+    if ((await sitioGato()) === gatoAntes || !(await p.evaluate(() => localStorage.getItem('bilateria-gato')))) mal('el gato no anda al pulsarlo');
     // El sol pasa a la noche y la luna vuelve al día
     const tema = () => p.evaluate(() => document.documentElement.dataset.tema);
     const alAbrir = await tema();

@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.27.3 · 2026-12-17
+
+- AulaMap y GeCo, relacionados: AulaMap incluye el motor de GeCo para hacer grupos.
+- Los enlaces de «Relacionado» llevan a la ficha del recurso dentro de IES Bilateria, en su aula y señalada, en lugar de abrir el recurso directamente.
+- El gato del tejado anda: al pulsarlo, y de vez en cuando por su cuenta, camina por el tejado hasta otro sitio libre, se sienta y mueve la cola. Se recuerda dónde se quedó.
+- El ciprés junto a la valla llega casi hasta el tejado y tiene más cuerpo, con el follaje irregular y luces y sombras.
+
 ## 1.27.2 · 2026-12-17
 
 - Nuevo subtítulo, ahora que IES Bilateria es la página principal: «La web de Juan José de Haro: educación, IA y software libre» (en el móvil, «Juan José de Haro · educación, IA y software libre»), en los cinco idiomas. La misma frase abre la descripción de la página y la tarjeta para redes.

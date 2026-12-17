@@ -20,3 +20,4 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [12](0012-las-etiquetas-de-aula-llevan-a-la-ficha-y-la-senalan.md) | Las etiquetas de aula llevan a la ficha y la señalan | aceptado |
 | [13](0013-contador-de-visitas-sin-datos-de-quien-visita.md) | Contador de visitas y de recursos abiertos, sin datos de quien visita | aceptado |
 | [14](0014-otros-proyectos-entra-en-el-instituto-y-su-sitio-lo-ocupa-una-valla.md) | «Otros proyectos» entra en el instituto y su sitio lo ocupa una valla con las novedades | aceptado |
+| [15](0015-el-gato-del-tejado-anda-por-el-tejado.md) | El gato del tejado anda por el tejado | aceptado |

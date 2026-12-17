@@ -26,7 +26,8 @@ otro servidor. Se cambió ese párrafo, en los cinco idiomas; no hace falta avis
   comparten la memoria del navegador). Solo cuenta en la portada de jjdeharo.github.io, ni robots ni
   navegadores automatizados (las pruebas no cuentan). `web.js` dice qué se ve (`contarVista()`, llamada
   desde `cambiar()`, porque el tablón y el Diario cambian la dirección sin `hashchange`) y qué recurso se
-  abre: un clic en la ficha o en un «Relacionado» (`data-r`), no cuando se eligen varias.
+  abre: un clic en la ficha, no cuando se eligen varias. Un «Relacionado» lleva a la ficha del otro, dentro de la
+  página, y cuenta como vista de esa aula (desde el 17-12-2026; antes abría el recurso y contaba como tal).
 - **Qué es una página**: su dirección sin el `#` (`/`, `/mates`, `/blog/artículo`), con un título en
   castellano. El tablón, el Diario, «Todo el instituto», los últimos, al azar y los créditos, cada uno la
   suya; el Diario, una sola, sin cada noticia. **Las búsquedas suman todas juntas, sin las palabras**,

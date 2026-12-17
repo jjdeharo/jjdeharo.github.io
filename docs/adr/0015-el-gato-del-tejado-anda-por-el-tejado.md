@@ -1,0 +1,39 @@
+# 15. El gato del tejado anda por el tejado
+
+Fecha: 2026-12-17 · Estado: aceptado
+
+## Contexto
+
+El gato estaba dibujado sentado junto a la antena, dentro del mismo dibujo. Juanjo pidió que, al pulsarlo, caminara
+hasta otro punto, como el mochuelo de Vilamussol, que vuela a otra percha y recuerda dónde se quedó; que lo hiciera
+solo por el tejado, y que de vez en cuando caminara también por su cuenta.
+
+## Decisión
+
+- El gato es una pieza aparte (`gato` en `dibujos/exterior.mjs`), un SVG con dos posturas: sentado, de frente y con la
+  cola aparte, y andando, de perfil, con las cuatro patas por separado. La antena se queda sin él.
+- Al pulsarlo, y por su cuenta cada 50 a 100 segundos si la pestaña está a la vista, anda a 70 px por segundo hasta otro
+  sitio del tejado, al menos a 40 px del anterior (si el hueco libre es más estrecho, como a 820 px, a cualquier otro sitio
+  libre); al llegar se sienta y mueve la cola tres veces. Mira hacia donde va.
+- Solo se para donde no tiene encima un cartel (el del blog, el de los grupos) ni el campanario. Se calcula en el
+  navegador, en cada pantalla, con la posición real de esos elementos y en pasos del 2 % del tejado, porque su sitio
+  cambia con el ancho. Si pasa por debajo de un cartel mientras anda, queda detrás de él.
+- Se recuerda dónde se quedó (`localStorage`, `bilateria-gato`, solo en el navegador de quien visita; no sale de él). Si
+  ese sitio no está libre en la pantalla de ahora, se sienta en el libre más cercano.
+- Si el equipo pide menos animaciones, aparece directamente en el sitio nuevo, sin andar ni mover la cola.
+- No salta fuera del tejado (a la valla o al quiosco): la altura es demasiada para que resulte creíble.
+
+## Alternativas descartadas
+
+- **Sitios fijos en %**: con el ancho de la pantalla cambian los carteles y el gato acababa delante del de los grupos.
+- **Dejarlo delante de los carteles al pasar**: los tapaba.
+
+## Consecuencias
+
+Si se añade algo encima del tejado, hay que sumarlo a lo que el gato evita (`libres()` en `web.js`).
+
+## Evidencia
+
+`npm run comprobar` pulsa el gato y comprueba que anda, que se sienta al llegar y que se guarda su sitio. A mano, con
+Playwright, a 820, 1100, 1366, 1920 y 412 px: a 1100 px solo queda libre el hueco entre el cartel del blog y el campanario, y
+el gato se mueve dentro de él.

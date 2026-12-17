@@ -121,6 +121,19 @@ main { flex: 1; display: flex; flex-direction: column; }
 .tejado svg { position: absolute; bottom: 100%; margin-bottom: -2px; }
 .campana { width: 106px; left: calc(50% - 53px); }
 .antena { width: 88px; left: 33%; }
+/* El gato: se sienta en el borde del tejado y, al pulsarlo o de vez en cuando por su cuenta, anda hasta otro sitio */
+.tejado .gato { width: 47px; left: 36%; margin-bottom: -3px; transform: translateX(-50%); cursor: pointer; transition: left 0s linear; }
+.gato .andando, .gato.anda .sentado { display: none; }
+.gato.anda .andando { display: inline; }
+.gato.izq .andando { transform: scaleX(-1); }
+.gato .pata { transform-box: fill-box; transform-origin: 50% 0; }
+.gato.anda .pata { animation: pata .32s ease-in-out infinite alternate; }
+.gato.anda .pb { animation-delay: -.32s; }
+@keyframes pata { from { transform: rotate(24deg); } to { transform: rotate(-24deg); } }
+.gato .cola { transform-box: fill-box; transform-origin: 0 100%; }
+.gato.mueve .cola { animation: cola .7s ease-in-out 3; }
+@keyframes cola { 50% { transform: rotate(-20deg); } }
+@media (prefers-reduced-motion: reduce) { .tejado .gato { transition: none !important; } .gato .pata, .gato .cola { animation: none !important; } }
 /* El blog, en un letrero del tejado que de noche se enciende */
 .letrero { position: absolute; left: 5%; bottom: calc(100% + 9px); z-index: 1; padding: 5px 18px 6px; border: 3px solid #1d2b4a; border-radius: 6px; background: #fffdf4; color: #1d2b4a; text-align: center; text-decoration: none; line-height: 1.15; white-space: nowrap; }
 .letrero::before { content: ''; position: absolute; left: 18%; right: 18%; top: 100%; height: 13px; border: solid #1d2b4a; border-width: 0 5px; }
@@ -550,6 +563,7 @@ footer p { margin: 0; text-align: center; }
   .puerta > svg { height: auto; aspect-ratio: 400 / 250; }
   .puerta .ancho { display: inline; } .puerta .estrecho { display: none; }
   .tejado { margin: 0 -14px; }
+  .tejado .gato { width: 36px; }
   .letrero { left: 0; padding: 3px 7px 4px; bottom: calc(100% + 7px); } .letrero::before { height: 9px; } .letrero b { font-size: 1.05rem; } .letrero span { font-size: .74rem; } .letrero .luminoso { font-size: .62rem; margin-top: 3px; } .campana { width: 84px; left: 54%; } .antena { width: 66px; left: auto; right: 5%; }
   .losa { height: 42px; padding: 0 12px; font-size: .86rem; }
   .rejilla { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
@@ -688,8 +702,10 @@ footer p { margin: 0; text-align: center; }
 
 /* La valla publicitaria, junto al instituto: los ojos tras las gafas amarillas, como el cartel de El gran Gatsby, y el aviso
    que cambia (web.js); sin JavaScript se ve el primero. En tableta y móvil, a lo ancho y encima del edificio, sin postes */
-/* El ciprés, pegado a la pared y por detrás del borde de la valla; sube por encima del rótulo */
-.cipres-pared { position: absolute; right: 100%; bottom: 0; width: 44px; height: 340px; margin-right: -2px; }
+/* El ciprés, pegado a la pared y por detrás del borde de la valla; llega casi hasta el tejado */
+.cipres-pared { position: absolute; right: 100%; bottom: 0; width: 76px; height: calc(100% - 52px); margin-right: -4px; }
+[data-tema=oscuro] .cipres-pared [fill="#24563b"] { fill: #16302a; }
+[data-tema=oscuro] .cipres-pared [stroke="#1f4a33"] { stroke: #10261f; }
 [data-tema=oscuro] .cipres-pared [fill="#2f6b4a"] { fill: #1d3a30; }
 [data-tema=oscuro] .cipres-pared [fill="#3b7f59"] { fill: #254638; }
 [data-tema=oscuro] .cipres-pared [fill="#7a5136"] { fill: #43302a; }

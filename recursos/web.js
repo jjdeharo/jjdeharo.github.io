@@ -605,6 +605,47 @@
     }, 6000);
   }
 
+  // El gato del tejado: al pulsarlo, y por su cuenta cada minuto o dos, anda hasta otro sitio del tejado (en % de su ancho)
+  // y allí se sienta y mueve la cola. Solo se para donde no tiene encima un cartel ni el campanario, que se mira en cada
+  // pantalla; al pasar por debajo de un cartel, queda detrás. Se recuerda dónde se quedó. Con menos animaciones, aparece allí
+  const gato = $('.tejado .gato');
+  if (gato) {
+    const SITIOS = Array.from({ length: 47 }, (_, i) => 4 + i * 2), quieto = matchMedia('(prefers-reduced-motion: reduce)');
+    const libres = () => {
+      const t = gato.parentElement.getBoundingClientRect(), { width: w, height: h } = gato.getBoundingClientRect();
+      const tapan = [...document.querySelectorAll('.edificio > .letrero, .tejado .campana')].map((n) => n.getBoundingClientRect())
+        .filter((r) => r.width && r.bottom > t.top - h && r.top < t.top + 4);
+      return SITIOS.filter((s) => { const x = t.left + s / 100 * t.width, a = x - w / 2 - 2, b = x + w / 2 + 2;
+        return a > t.left + 24 && b < t.right - 24 && tapan.every((r) => b < r.left || a > r.right); });
+    };
+    let aqui = Number(localStorage.getItem('bilateria-gato')), anda = false;
+    const sitio = (s) => { const L = libres(); return L.includes(s) ? s : L.sort((x, y) => Math.abs(x - s) - Math.abs(y - s))[0] ?? 36; };
+    aqui = sitio(SITIOS.includes(aqui) ? aqui : 38);
+    gato.style.left = aqui + '%';
+    const andar = () => {
+      if (anda) return;
+      // al menos a 40 px; si el hueco libre es estrecho (en tableta), a cualquier otro sitio libre
+      const ancho = gato.parentElement.clientWidth, L = libres().filter((s) => s !== aqui), lejos = L.filter((s) => Math.abs(s - aqui) / 100 * ancho >= 40);
+      const otros = lejos.length ? lejos : L;
+      if (!otros.length) return;
+      const a = otros[Math.floor(Math.random() * otros.length)];
+      try { localStorage.setItem('bilateria-gato', a); } catch { /* vale para esta visita */ }
+      const px = Math.abs(a - aqui) / 100 * ancho;
+      gato.classList.toggle('izq', a < aqui);
+      aqui = a;
+      if (quieto.matches) { gato.style.left = a + '%'; return; }
+      anda = true;
+      gato.classList.remove('mueve');
+      gato.classList.add('anda');
+      gato.style.transitionDuration = (px / 70).toFixed(2) + 's';
+      gato.style.left = a + '%';
+      gato.addEventListener('transitionend', () => { anda = false; gato.classList.remove('anda'); gato.classList.add('mueve'); }, { once: true });
+    };
+    gato.addEventListener('click', andar);
+    const porSuCuenta = () => setTimeout(() => { if (!document.hidden) andar(); porSuCuenta(); }, 50000 + Math.random() * 50000);
+    porSuCuenta();
+  }
+
   // El idioma. Los textos fijos de la página (data-k, data-kh y data-ka) se guardan al abrirla: son los del castellano
   const originales = new Map();
   const nodosFijos = () => [...document.querySelectorAll('[data-k], [data-kh], [data-ka]'), ...(creditos.isConnected ? [] : [creditos])];
@@ -692,13 +733,12 @@
     else if (h.startsWith('apps=')) window.contarVisita('/seleccion', 'Selección de recursos');
   }
   contarVista(); // después, en cada cambio de vista (cambiar(), también al abrir el tablón y el Diario, que no cambian el hash)
-  // Un recurso se abre desde su ficha o desde el «Relacionado» de otra; no cuando se están eligiendo varios (lo impide
-  // ese modo con preventDefault)
+  // Un recurso se abre desde su ficha (los «Relacionado» llevan a la ficha del otro, dentro de la página); no cuando se
+  // están eligiendo varios (lo impide ese modo con preventDefault)
   const abrirRecurso = (e) => {
     if (e.defaultPrevented || (e.type === 'auxclick' && e.button !== 1)) return;
     const a = e.target.closest?.('a'), f = a?.matches('.abrir') && a.closest('.app[data-id]');
     if (f) window.contarRecurso(f.dataset.id, f.querySelector('strong')?.textContent || '');
-    else if (a?.matches('.relacion a[data-r]')) window.contarRecurso(a.dataset.r, a.textContent);
   };
   addEventListener('click', abrirRecurso);
   addEventListener('auxclick', abrirRecurso);

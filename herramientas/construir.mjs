@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { AULAS } from '../dibujos/aulas.mjs';
-import { campana, antena, arboles, sol, luna, quiosquero } from '../dibujos/exterior.mjs';
+import { campana, antena, gato, arboles, sol, luna, quiosquero } from '../dibujos/exterior.mjs';
 
 const RAIZ = new URL('..', import.meta.url);
 const leer = (f) => fs.readFileSync(new URL(f, RAIZ), 'utf8');
@@ -105,7 +105,8 @@ for (const a of apps) for (const id of a.relacionados || []) {
   if (!porId.has(id)) { console.warn(`Relacionado que no está: ${a.id} → ${id}`); continue; }
   for (const [x, y] of [[a.id, id], [id, a.id]]) { if (!relacion.has(x)) relacion.set(x, []); if (!relacion.get(x).includes(y)) relacion.get(x).push(y); }
 }
-const enlace = (id) => `<a href="${esc(porId.get(id).url)}" data-r="${esc(id)}" target="_blank" rel="noopener" lang="es">${esc(porId.get(id).nombre)}</a>`;
+// Cada relacionado lleva a su ficha dentro de IES Bilateria, en su aula y señalada (ADR 12), no al recurso directamente
+const enlace = (id) => `<a href="${enSuAula(porId.get(id))}" lang="es">${esc(porId.get(id).nombre)}</a>`;
 const relacionados = (a) => {
   const r = relacion.get(a.id) || [], c = a.coleccion && porId.get(a.coleccion);
   return (c ? `<small class="relacion"><span data-k="forma_parte">Forma parte de:</span> ${enlace(a.coleccion)}</small>` : '') +
@@ -141,10 +142,9 @@ const [ultimoArticulo] = json('datos/articulos.json');
 const OJOS = '<svg class="ojos" viewBox="0 0 200 64" aria-hidden="true">' +
   [56, 144].map((x) => `<path d="M${x - 36} 32Q${x} 4 ${x + 36} 32Q${x} 60 ${x - 36} 32z" fill="#fffdf4"/><circle cx="${x}" cy="32" r="15" fill="#2f6fb5"/><circle cx="${x}" cy="32" r="10" fill="#3f8fd8"/><circle cx="${x}" cy="32" r="6.5" fill="#14182a"/><circle cx="${x + 4}" cy="27" r="3" fill="#fff"/><circle cx="${x}" cy="32" r="29" fill="none" stroke="#f2b632" stroke-width="6"/>`).join('') +
   '<path d="M80 26Q100 14 120 26" fill="none" stroke="#f2b632" stroke-width="6" stroke-linecap="round"/><path d="M27 27L6 20M173 27L194 20" fill="none" stroke="#f2b632" stroke-width="5" stroke-linecap="round"/></svg>';
-// Un ciprés pegado a la pared, detrás del borde de la valla y más alto que ella (44 × 340)
-const CIPRES = '<svg class="cipres-pared" viewBox="0 0 44 340" aria-hidden="true"><rect x="18" y="318" width="8" height="22" fill="#7a5136"/>' +
-  '<path d="M22 0C38 70 45 200 40 318Q22 330 4 318C-1 200 6 70 22 0z" fill="#2f6b4a"/>' +
-  '<path d="M24 22C32 90 35 200 32 298Q25 290 23 250C21 160 21 90 24 22z" fill="#3b7f59"/></svg>';
+// Un ciprés pegado a la pared, detrás del borde de la valla: casi tan alto como el edificio, como uno de verdad junto a
+// tres plantas, con el contorno irregular del follaje, la luz por la derecha y unas vetas oscuras (80 × 500, se estira)
+const CIPRES = '<svg class="cipres-pared" viewBox="0 0 80 500" preserveAspectRatio="none" aria-hidden="true"><rect x="36" y="470" width="8" height="30" fill="#7a5136"/><path d="M40.5 0.0 40.9 4.0 43.4 16.0 44.3 28.0 46.6 40.0 51.2 52.0 52.6 64.0 53.5 76.0 55.2 88.0 56.4 100.0 58.6 112.0 60.6 124.0 60.0 136.0 63.9 148.0 64.6 160.0 65.8 172.0 65.6 184.0 66.9 196.0 69.9 208.0 67.5 220.0 72.1 232.0 71.4 244.0 71.6 256.0 71.5 268.0 73.1 280.0 74.0 292.0 75.1 304.0 74.5 316.0 75.5 328.0 75.8 340.0 74.3 352.0 73.7 364.0 70.2 376.0 71.7 388.0 67.1 400.0 67.5 412.0 65.9 424.0 67.4 436.0 65.2 448.0 64.6 460.0 64.3 472.0 19.6 472.0 15.6 460.0 13.3 448.0 12.2 436.0 14.4 424.0 10.5 412.0 12.4 400.0 12.1 388.0 6.9 376.0 8.1 364.0 5.4 352.0 6.3 340.0 8.2 328.0 4.7 316.0 8.7 304.0 8.8 292.0 9.1 280.0 8.2 268.0 7.9 256.0 8.3 244.0 9.7 232.0 9.5 220.0 10.0 208.0 14.8 196.0 15.3 184.0 17.0 172.0 18.1 160.0 17.6 148.0 17.0 136.0 21.0 124.0 20.2 112.0 24.8 100.0 27.1 88.0 25.6 76.0 28.8 64.0 30.6 52.0 31.9 40.0 35.4 28.0 36.3 16.0 39.1 4.0 39.5 0.0z" fill="#24563b"/><path d="M44.4 0.0 44.8 4.0 46.8 16.0 47.2 28.0 51.0 40.0 52.8 52.0 52.5 64.0 54.2 76.0 53.2 88.0 55.7 100.0 59.1 112.0 60.5 124.0 60.8 136.0 59.1 148.0 61.1 160.0 65.6 172.0 63.4 184.0 65.4 196.0 64.7 208.0 67.6 220.0 69.2 232.0 67.4 244.0 67.0 256.0 68.2 268.0 67.3 280.0 69.1 292.0 71.6 304.0 69.5 316.0 71.4 328.0 72.7 340.0 71.1 352.0 67.0 364.0 67.7 376.0 65.2 388.0 65.2 400.0 64.4 412.0 66.9 424.0 63.4 436.0 63.4 448.0 60.7 460.0 62.9 472.0 28.0 472.0 26.7 460.0 26.0 448.0 23.2 436.0 25.1 424.0 23.4 412.0 23.4 400.0 18.5 388.0 20.1 376.0 20.2 364.0 19.6 352.0 15.3 340.0 15.6 328.0 17.6 316.0 17.8 304.0 17.3 292.0 19.3 280.0 19.4 268.0 17.4 256.0 18.4 244.0 19.7 232.0 23.3 220.0 24.0 208.0 23.6 196.0 25.7 184.0 26.3 172.0 24.3 160.0 28.3 148.0 26.0 136.0 27.2 124.0 28.5 112.0 33.2 100.0 31.3 88.0 34.3 76.0 34.2 64.0 35.3 52.0 38.7 40.0 39.8 28.0 42.0 16.0 43.4 4.0 43.6 0.0z" fill="#2f6b4a"/><path d="M52.2 0.0 52.3 4.0 52.8 16.0 55.1 28.0 55.2 40.0 54.1 52.0 57.6 64.0 58.4 76.0 57.0 88.0 58.9 100.0 59.9 112.0 59.6 124.0 59.0 136.0 62.1 148.0 61.6 160.0 61.4 172.0 62.0 184.0 62.1 196.0 65.6 208.0 63.7 220.0 62.5 232.0 66.8 244.0 65.7 256.0 65.9 268.0 64.4 280.0 64.0 292.0 63.9 304.0 66.2 316.0 65.9 328.0 66.9 340.0 66.3 352.0 66.0 364.0 63.1 376.0 65.1 388.0 63.1 400.0 66.0 412.0 64.2 424.0 61.6 436.0 60.3 448.0 62.7 460.0 62.7 472.0 40.7 472.0 42.5 460.0 41.0 448.0 41.7 436.0 42.8 424.0 38.6 412.0 42.0 400.0 37.8 388.0 39.2 376.0 40.5 364.0 36.5 352.0 35.9 340.0 37.3 328.0 39.7 316.0 36.1 304.0 38.3 292.0 36.1 280.0 40.3 268.0 37.0 256.0 37.3 244.0 39.0 232.0 39.7 220.0 38.1 208.0 42.3 196.0 42.4 184.0 40.2 172.0 40.2 160.0 43.7 148.0 42.3 136.0 45.0 124.0 45.7 112.0 47.1 100.0 44.1 88.0 45.0 76.0 47.1 64.0 47.6 52.0 49.3 40.0 48.9 28.0 50.6 16.0 51.7 4.0 51.8 0.0z" fill="#3b7f59"/><path d="M37.9 221.0q-0.1 19.2 0.0 38.3 M24.0 275.0q0.5 14.6 0.9 29.3 M35.3 77.6q1.2 10.0 0.6 20.0 M44.0 56.8q0.6 19.6 0.3 39.2 M28.6 103.0q-1.8 14.8 -0.9 29.6 M26.0 136.8q-0.2 14.1 1.0 28.2 M40.5 247.6q0.6 14.5 -0.1 29.0 M49.5 151.3q1.4 20.0 0.6 39.9 M29.3 166.1q-1.7 12.2 0.8 24.4 M46.8 200.2q1.8 13.3 1.0 26.5 M36.6 40.2q-0.1 19.0 1.4 38.0 M23.0 199.0q1.1 15.9 -0.7 31.8 M35.8 74.9q1.0 19.6 -1.1 39.2 M27.6 138.6q1.2 9.7 -1.0 19.3 M33.6 263.7q0.9 11.1 -1.1 22.2 M21.0 297.5q-1.1 13.6 -0.7 27.3 M45.3 428.4q1.5 12.3 -0.9 24.7 M47.0 197.7q-1.6 16.1 1.5 32.1 M32.0 125.3q-0.7 17.5 -0.6 35.0 M32.9 69.4q-1.0 15.4 0.3 30.8 M34.9 188.7q-0.1 19.6 0.2 39.1 M25.0 386.6q1.6 10.7 1.0 21.4 M29.6 139.8q1.8 17.1 -0.9 34.3 M47.8 420.1q-0.3 15.6 -1.2 31.3 M43.7 55.5q0.8 11.6 -0.7 23.2 M39.0 369.5q-1.3 12.2 0.7 24.5" fill="none" stroke="#1f4a33" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>';
 const valla = CIPRES + `<div class="valla" id="valla"><a class="rotulo-valla" href="#nuevas" data-k="valla_rotulo" title="Los últimos recursos" data-ka="title:hueco_nuevas_t">Novedades</a>` +
   `<div class="tablero"><span class="focos" aria-hidden="true"><i></i><i></i></span><div class="cartel">${OJOS}<ul class="avisos">` +
   avisos.map((m, i) => `<li class="suyo"${m.hasta ? ` data-hasta="${m.hasta}"` : ''}><a${destino(m.url)}><strong data-vm="${i}" lang="es">${esc(m.texto.es)}</strong></a></li>`).join('') +
@@ -229,7 +229,7 @@ const salida = leer('herramientas/plantilla.html')
   .replace('{{ARTICULOS}}', () => articulos).replace('{{LUMINOSO}}', () => luminoso)
   .replace('{{ESTILO_DIARIO}}', () => diario?.vineta ? `<style>\n${diario.vineta.css.replace(/<\//g, '')}\n</style>` : '')
   .replace('{{QUIOSCO}}', () => quiosco).replace('{{PERIODICO}}', () => periodico).replace('{{FECHA_DIARIO}}', () => esc(fechaDiario))
-  .replace('{{VALLA}}', () => valla).replace('{{TEJADO}}', () => campana + antena).replace('{{ASTROS}}', () => sol + luna).replace('{{GRUPOS}}', () => grupos)
+  .replace('{{VALLA}}', () => valla).replace('{{TEJADO}}', () => campana + antena + gato).replace('{{ASTROS}}', () => sol + luna).replace('{{GRUPOS}}', () => grupos)
   .replace('{{IZQUIERDA}}', () => arboles('izquierda')).replace('{{DERECHA}}', () => arboles('derecha'))
   .replace('{{FICHAS}}', () => apps.map(ficha).join('\n'))
   .replace('{{IDIOMAS}}', () => JSON.stringify(idiomas).replace(/</g, '\\u003c'))

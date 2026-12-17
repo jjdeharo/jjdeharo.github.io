@@ -11,7 +11,9 @@ dicen que un recurso está hecho a partir de otro, ni que dos son versiones de l
 ## Decisión
 
 - **Una línea «Relacionado:» (o «Relacionados:») bajo la frase de la ficha**, con el nombre de cada recurso
-  relacionado; cada nombre abre ese recurso, como la ficha. Se apunta en una sola ficha del catálogo
+  relacionado; cada nombre lleva a la ficha de ese recurso dentro de IES Bilateria, en su aula y señalada (ADR 12),
+  no al recurso directamente: así se ve qué es antes de abrirlo (lo pidió Juanjo el 17-12-2026; hasta entonces abría el
+  recurso). Se apunta en una sola ficha del catálogo
   (`relacionados`, con sus `id`) y `construir.mjs` la pone en las dos. En un grupo en que todos se relacionan con
   todos, cada ficha apunta a las que vienen después.
 - **Las piezas de una colección dicen «Forma parte de:»** y el nombre de la colección (`coleccion`, con su `id`).

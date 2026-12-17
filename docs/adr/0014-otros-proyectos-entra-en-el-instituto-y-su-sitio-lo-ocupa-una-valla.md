@@ -21,8 +21,10 @@ durante un tiempo y, si no dice nada, las últimas novedades.
   de la página; debajo, el aviso. Encima, dos focos: de día, apagados; de noche (tema oscuro), encendidos, y el cartel
   se ve iluminado, claro y con la luz cayendo desde arriba, como una valla de verdad (pedido por Juanjo el mismo día). El rótulo «Novedades» lleva a «Últimos
   recursos», que se quedaba sin entrada.
-- Entre la valla y la pared, un ciprés delgado, por detrás del borde de la valla y unos 85 px más alto que su rótulo, para
-  que se vea (pedido por Juanjo el mismo día). En pantallas estrechas, donde la valla sube encima del instituto, no sale.
+- Entre la valla y la pared, un ciprés, por detrás del borde de la valla. Llega casi hasta el tejado y tiene cuerpo, como
+  uno de verdad junto a un edificio de tres plantas, con el contorno irregular del follaje, la luz por la derecha y unas
+  vetas oscuras (Juanjo lo pidió el mismo día, primero más alto que la valla y después «el doble de alto… que quede
+  realista»). En pantallas estrechas, donde la valla sube encima del instituto, no sale.
 - **Qué muestra**: los avisos de Juanjo de `datos/valla.json`, cada uno con su texto en los cinco idiomas (los traduce
   el agente), su enlace y su fecha final (inclusive; si no la dice, una semana). Mientras haya avisos vigentes, se alternan con las
   novedades, uno y una, de modo que sus avisos ocupan la mitad del tiempo (si hay varios, se reparten esa mitad; lo pidió
