@@ -1,8 +1,8 @@
 # Cambios
 
-## 1.28.1 · 2026-12-17
+## 1.28.2 · 2026-12-17
 
-- En «Sobre el autor», el MIAE lleva su nombre completo: Marco de integración de la IA (MIAE), en los cinco idiomas.
+- En «Sobre el autor», el MIAE lleva su nombre completo, «Marco para la integración de la IA generativa en las tareas educativas», en los cinco idiomas.
 
 ## 1.28.0 · 2026-12-17
 
