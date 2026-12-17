@@ -21,8 +21,8 @@ No guarda nada, no pide datos y no se comunica con ningún otro servidor.
 
 El letrero del tejado abre el tablón del [blog](https://educacion.bilateria.org/): los últimos
 artículos clavados en el corcho y, debajo, la lista de todos, que se leen enteros en el mismo
-tablón. El buscador también los encuentra, por su título, sus categorías y etiquetas o su
-resumen. `herramientas/blog.mjs` los copia todos, con sus portadas y miniaturas
+tablón. El buscador también los encuentra, por su título, sus categorías y etiquetas, su
+resumen o su texto (las palabras de cada uno, en `recursos/blog/palabras.json`, que hace `construir.mjs`). `herramientas/blog.mjs` los copia todos, con sus portadas y miniaturas
 (`datos/articulos.json` y `datos/blog.json`), y el texto de cada uno, con sus imágenes
 reducidas (`recursos/blog/articulos/` y `recursos/blog/imagenes/`). La limpieza del texto, que
 comparte con el Diario, está en `herramientas/limpiar.mjs`.

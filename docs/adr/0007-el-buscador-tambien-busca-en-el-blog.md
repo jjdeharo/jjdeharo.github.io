@@ -23,8 +23,14 @@ desmarcar dónde se busca, con todo marcado de entrada.
 - Primero salen las aplicaciones y la Biblioteca, como antes, y después los artículos; si hay
   de las dos cosas, cada una con su rótulo.
 - En el blog, cada palabra buscada tiene que ser el comienzo de una palabra del título, de las
-  categorías y etiquetas o del resumen. Primero salen los que la llevan en el título, después
-  en las etiquetas y después en el resumen; a igualdad, los más recientes.
+  categorías y etiquetas, del resumen o, desde el 17-12-2026, del texto del artículo. Primero salen
+  los que la llevan en el título, después en las etiquetas, después en el resumen y al final los que
+  solo la llevan en el texto; a igualdad, los más recientes. Vale igual en el buscador general y en
+  el del tablón.
+- Las palabras del texto de cada artículo, sin tildes, en minúsculas y sin repetir, las saca
+  `construir.mjs` de los artículos ya copiados y las guarda en `recursos/blog/palabras.json`
+  (unos 450 KB, 130 KB comprimidos). `web.js` las pide la primera vez que se busca, no al abrir la
+  página; mientras llegan, busca sin ellas y, al llegar, repite la búsqueda que está a la vista.
 - La tarjeta de un artículo lleva su miniatura a la izquierda, el título, la fecha, el resumen
   en tres líneas y sus categorías y etiquetas. Toda la tarjeta abre el artículo, que desde el 10-12-2026 se lee en el tablón (ADR 8); cada
   etiqueta busca los artículos que la llevan. Los que no tienen portada llevan una «B».
@@ -33,8 +39,10 @@ desmarcar dónde se busca, con todo marcado de entrada.
 
 - **Pedir los artículos al blog al buscar**: cada búsqueda se conectaría con otro servidor
   (ADR 1), y sin el blog no habría resultados.
-- **Buscar en el texto entero de los artículos**: pesaría varias veces más y llenaría los
-  resultados de artículos que solo mencionan la palabra de pasada.
+- **Buscar solo en el título, las etiquetas y el resumen** (como hasta el 17-12-2026): Juanjo
+  buscaba términos que estaban en los artículos y no salían. Se había descartado el texto entero
+  porque pesaría varias veces más y llenaría los resultados de artículos que lo mencionan de
+  pasada; se resuelve pidiendo las palabras solo al buscar y poniendo esos artículos al final.
 - **Buscar por trozos de palabra, como en las aplicaciones**: los resúmenes son largos y «ia»
   saldría en casi todos («historia», «diferencia»).
 - **Tarjetas con la imagen arriba, como las aplicaciones**: muchas portadas son cuadradas y

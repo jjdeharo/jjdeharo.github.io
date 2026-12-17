@@ -142,11 +142,25 @@
     return fichas.filter((f) => palabras.every((p) => f.dataset.buscar.includes(p))).map((f) => [puntos(f), f]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
   }
   // En el blog, las palabras tienen que empezar como lo buscado (si no, «ia» saldría en casi todos los resúmenes):
-  // primero las que lo llevan en el título, después en las categorías y etiquetas, y a igualdad, los más recientes
+  // primero las que lo llevan en el título, después en las categorías y etiquetas, luego en el resumen y al final solo en
+  // el texto; a igualdad, los más recientes. Las palabras del texto (recursos/blog/palabras.json) se piden la primera vez
+  // que se busca; mientras llegan, se busca sin ellas, y al llegar se repiten las búsquedas que estén a la vista
+  let cuerpos = null, pedidos = false;
+  function pedirCuerpos() {
+    if (pedidos) return;
+    pedidos = true;
+    fetch('recursos/blog/palabras.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (!d) return;
+      cuerpos = d;
+      if (location.hash.startsWith('#buscar=')) pintar();
+      if (qBlog.value.trim()) buscarEnElBlog();
+    }).catch(() => {});
+  }
   function buscarArticulos(texto) {
-    const palabras = llano(texto).split(/\s+/).filter(Boolean);
-    const puntos = (a) => palabras.reduce((s, p) => s + (a.t.startsWith(p) ? 5 : con(a.t, p) ? 4 : con(a.e, p) ? 3 : 1), 0);
-    return articulos.filter((a) => palabras.every((p) => con(a.t, p) || con(a.e, p) || con(a.r, p))).map((a) => [puntos(a), a])
+    pedirCuerpos();
+    const palabras = llano(texto).split(/\s+/).filter(Boolean), w = (a) => cuerpos?.[a.slug] || '';
+    const puntos = (a) => palabras.reduce((s, p) => s + (a.t.startsWith(p) ? 5 : con(a.t, p) ? 4 : con(a.e, p) ? 3 : con(a.r, p) ? 2 : 1), 0);
+    return articulos.filter((a) => palabras.every((p) => con(a.t, p) || con(a.e, p) || con(a.r, p) || con(w(a), p))).map((a) => [puntos(a), a])
       .sort((x, y) => y[0] - x[0] || y[1].fecha.localeCompare(x[1].fecha)).map((x) => x[1]);
   }
   // Las fechas, en el idioma elegido: larga (con el año), corta (sin el año si es el actual) y la del Diario (con el día de la semana)

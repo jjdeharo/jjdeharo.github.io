@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.23.0 · 2026-12-17
+
+- Los dos buscadores, el general y el del tablón, encuentran también los artículos del blog por lo que dicen en su texto, no solo por el título, las categorías, las etiquetas y el resumen. Los que solo llevan la palabra en el texto salen al final. Las palabras de los artículos se descargan la primera vez que se busca, así que la página no pesa más al abrirla.
+
 ## 1.22.0 · 2026-12-17
 
 - Las fichas de los recursos relacionados directamente se enlazan entre sí, con una línea «Relacionado:» bajo su frase: el asistente Gabriel Vega y la novela, el asistente del MIAE y el marco, la guía de los recursos adaptativos con su asistente y sus actividades, las calculadoras de intervalos, los recursos de Mendel, de Bayes y de LaTeX, entre otros. Las dinámicas de Conexión en Directo dicen «Forma parte de: Conexión en Directo».

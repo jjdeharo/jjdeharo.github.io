@@ -210,6 +210,14 @@ const salida = leer('herramientas/plantilla.html')
   // Todos los artículos del blog, para el buscador (web.js hace sus tarjetas)
   .replace('{{BLOG}}', () => JSON.stringify(hay('datos/blog.json') ? json('datos/blog.json') : []).replace(/</g, '\\u003c'));
 fs.writeFileSync(new URL('index.html', RAIZ), salida);
+// Las palabras del texto de cada artículo, para que los buscadores los encuentren también por lo que dicen dentro. Se
+// descargan solo cuando se busca (web.js); van sin tildes, en minúsculas y sin repetir, como las compara el buscador
+const palabrasDe = (html) => [...new Set(llano(html.replace(/<(script|style|svg|math)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')
+  .replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n)).replace(/&[a-z]+;/gi, ' '))
+  .match(/[a-z0-9]{2,}/g) || [])].sort().join(' ');
+const cuerpos = Object.fromEntries((hay('datos/blog.json') ? json('datos/blog.json') : []).filter((a) => hay(`recursos/blog/articulos/${a.slug}.html`))
+  .map((a) => [a.slug, palabrasDe(leer(`recursos/blog/articulos/${a.slug}.html`))]));
+fs.writeFileSync(new URL('recursos/blog/palabras.json', RAIZ), JSON.stringify(cuerpos) + '\n');
 for (const [l, d] of Object.entries(idiomas)) {
   const faltan = apps.filter((a) => !d.apps?.[a.id]).length + temas.filter((t) => !d.temas?.[t.id]).length;
   if (faltan) console.warn(`${l}: ${faltan} frases o temas sin traducir (salen en castellano)`);
