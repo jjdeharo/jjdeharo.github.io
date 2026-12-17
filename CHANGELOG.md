@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.24.1 · 2026-12-17
+
+- Se retira «Enlaces de Mermaid», que deja de estar publicada.
+
 ## 1.24.0 · 2026-12-17
 
 - Las etiquetas de color de cada ficha («Ver en su aula») llevan ahora a la ficha dentro de su aula: la página baja hasta ella, la deja en el centro y la señala con un borde amarillo que late dos veces y se queda hasta que se pulsa otra cosa. Si el recurso está en dos aulas, cada etiqueta lleva a la suya.
