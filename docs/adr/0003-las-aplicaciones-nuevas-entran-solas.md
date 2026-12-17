@@ -17,7 +17,9 @@ Una tarea de GitHub, cuatro veces al día (`.github/workflows/actualizar.yml`):
 2. Busca los cambios subidos por jjdeharo en los últimos días a cualquier
    repositorio público. Entran los creados desde el 7 de diciembre de 2026 que
    tienen página, descripción y a jjdeharo como principal autor. Entran todas,
-   educativas o no; una se deja fuera con el tema `fuera-del-indice` en su repositorio.
+   educativas o no; una se deja fuera con el tema `fuera-del-indice` en su repositorio. Si ya había entrado, `descubrir.mjs` mira el
+   tema de todas las que tiene apuntadas y la quita también de `datos/descubiertas.json` (así salió «Mis recetas»,
+   el 17-12-2026).
 3. Asigna un tema por reglas, saca la captura, comprueba la página y la publica.
 
 ## Alternativas descartadas

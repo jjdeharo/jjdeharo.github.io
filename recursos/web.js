@@ -74,7 +74,7 @@
     etiquetas(t.id);
     contenido.replaceChildren(cabeza, apps);
     medir(); marcar();
-    document.title = `${t.nombre}. IES Bilateria`;
+    document.title = `${t.nombre}. Escuela Bilateria`;
   }
 
   // Cada aplicación dice en qué temas y apartados está. Dentro de un aula, solo los de las otras aulas (aula = su id)
@@ -98,20 +98,27 @@
     otras.onclick = () => { verAzar(); contenido.querySelector('.otras').focus(); };
     contenido.querySelector('.linea .compartir').replaceWith(otras, botonCompartir(T('estos_recursos'), () => enlace('apps=' + vistas.map((f) => f.dataset.id).join(',')), true));
   }
-  const creditos = $('#texto-creditos');
-  creditos.remove();
+  const creditos = $('#texto-creditos'), autor = $('#texto-autor');
+  creditos.remove(); autor.remove();
+  // «Sobre el autor»: el despacho y quién hace la escuela, con sus perfiles; lo de fuera se abre aparte
+  function verAutor() {
+    vista.classList.add('ancha'); lado.replaceChildren();
+    for (const a of autor.querySelectorAll('a')) if (!a.getAttribute('href').startsWith('#')) { a.target = '_blank'; a.rel = 'noopener'; }
+    contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, T('autor_t')), autor));
+    document.title = `${T('autor_t')}. Escuela Bilateria`;
+  }
   function verCreditos() {
     vista.classList.add('ancha'); lado.replaceChildren();
     for (const a of creditos.querySelectorAll('a')) { a.target = '_blank'; a.rel = 'noopener'; }
     contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, T('creditos_t')), creditos));
-    document.title = `${T('creditos_corto')}. IES Bilateria`;
+    document.title = `${T('creditos_corto')}. Escuela Bilateria`;
   }
   function verLista(rotulo, lista, nota, clase) {
     vista.classList.add('ancha');
     lado.replaceChildren();
     etiquetas('');
     contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), ...(lista.length ? [botonCompartir(rotulo, () => enlace(location.hash.slice(1)), true)] : [])), el('p', { class: 'nota' }, ...(nota || [])), rejilla(lista, clase)));
-    document.title = `${rotulo}. IES Bilateria`;
+    document.title = `${rotulo}. Escuela Bilateria`;
   }
 
   // Los últimos recursos: arriba, el número de hoy del Diario y el último artículo del blog; debajo, las últimas
@@ -233,7 +240,7 @@
       casillas, ...(nota.length ? [el('p', { class: 'nota' }, ...nota)] : []),
       ...(vistas.length ? [...(ambos ? [titular(nombres, vistas.length)] : []), rejilla(vistas)] : []),
       ...(leidos.length ? [...(ambos ? [titular(T('articulos_blog'), leidos.length)] : []), rejilla(leidos.map(tarjeta), 'articulos')] : [])));
-    document.title = `${rotulo}. IES Bilateria`;
+    document.title = `${rotulo}. Escuela Bilateria`;
   }
 
   // Compartir: de una aplicación, su dirección; de una noticia, la del Diario, porque aquí solo está el número del día;
@@ -468,7 +475,7 @@
       el('p', { class: 'datos' }, el('time', { datetime: a.fecha }, fechaLarga(a.fecha)), ...a.etiquetas.flatMap((e) => [' · ', el('a', { href: '#blog', 'data-buscar': e, title: `${T('buscar_blog')}: ${e}`, lang: 'es' }, e)])),
       cuerpo, el('p', { class: 'en-el-blog' }, el('a', { href: a.url, target: '_blank', rel: 'noopener' }, T('leer_en_blog'))), ...final.childNodes);
     corcho.scrollTop = 0; titulo.focus({ preventScroll: true });
-    document.title = `${a.titulo}. IES Bilateria`;
+    document.title = `${a.titulo}. Escuela Bilateria`;
     try {
       const r = await fetch(`recursos/blog/articulos/${encodeURIComponent(slug)}.html`, { cache: 'no-cache' });
       if (!r.ok) throw new Error(r.status);
@@ -478,7 +485,7 @@
       if (leyendo === slug) cuerpo.replaceChildren(el('p', { lang: LANG }, T('no_carga') + ' ', el('a', { href: a.url, target: '_blank', rel: 'noopener' }, T('leelo_en_blog')), '.'));
     }
   }
-  // Una etiqueta del artículo busca en el instituto: primero se cierra el tablón
+  // Una etiqueta del artículo busca en la escuela: primero se cierra el tablón
   // Una categoría o etiqueta del artículo busca los artículos que la llevan, en el mismo tablón
   lectura.addEventListener('click', (e) => {
     const a = e.target.closest('a[data-buscar]');
@@ -494,7 +501,7 @@
     const t = temas.find((x) => x.id === h.split('/')[0]);
     const ids = h.startsWith('apps=') ? h.slice(5).split(',') : [];
     const texto = h.startsWith('buscar=') ? h.slice(7) : '';
-    const dentro = Boolean(t || texto || ids.length || ['todas', 'nuevas', 'azar', 'creditos'].includes(h));
+    const dentro = Boolean(t || texto || ids.length || ['todas', 'nuevas', 'azar', 'creditos', 'autor'].includes(h));
     portada.hidden = cesped.hidden = dentro; vista.hidden = !dentro; document.body.classList.toggle('dentro', dentro);
     if (document.activeElement !== q) q.value = texto;
     if (t) verTema(t);
@@ -502,6 +509,7 @@
     else if (h === 'nuevas') verNuevos();
     else if (h === 'azar') verAzar();
     else if (h === 'creditos') verCreditos();
+    else if (h === 'autor') verAutor();
     else if (ids.length) {
       const r = ids.map((id) => fichas.find((f) => f.dataset.id === id)).filter(Boolean);
       verLista(r.length ? T('seleccion', cuantas(r.length)) : T('ya_no_estan'), r);
@@ -605,12 +613,20 @@
     }, 6000);
   }
 
+  // El cartel «Sobre el autor»: en tableta y móvil cuelga en la fila de la puerta, que cambia de altura con el ancho
+  const cartel = $('.cartel-autor'), puertaHueco = $('.hueco.puerta');
+  if (cartel && puertaHueco) {
+    const colocar = () => cartel.style.setProperty('--fila-puerta', puertaHueco.offsetTop + 'px');
+    new ResizeObserver(colocar).observe(puertaHueco.parentElement);
+    colocar();
+  }
+
   // El gato del tejado: al pulsarlo, y por su cuenta cada minuto o dos, anda hasta otro sitio del tejado (en % de su ancho)
   // y allí se sienta y mueve la cola. Solo se para donde no tiene encima un cartel ni el campanario, que se mira en cada
   // pantalla; al pasar por debajo de un cartel, queda detrás. Se recuerda dónde se quedó. Con menos animaciones, aparece allí
   const gato = $('.tejado .gato');
   if (gato) {
-    const SITIOS = Array.from({ length: 47 }, (_, i) => 4 + i * 2), quieto = matchMedia('(prefers-reduced-motion: reduce)');
+    const SITIOS = Array.from({ length: 93 }, (_, i) => 4 + i), quieto = matchMedia('(prefers-reduced-motion: reduce)');
     const libres = () => {
       const t = gato.parentElement.getBoundingClientRect(), { width: w, height: h } = gato.getBoundingClientRect();
       const tapan = [...document.querySelectorAll('.edificio > .letrero, .tejado .campana')].map((n) => n.getBoundingClientRect())
@@ -618,10 +634,28 @@
       return SITIOS.filter((s) => { const x = t.left + s / 100 * t.width, a = x - w / 2 - 2, b = x + w / 2 + 2;
         return a > t.left + 24 && b < t.right - 24 && tapan.every((r) => b < r.left || a > r.right); });
     };
-    let aqui = Number(localStorage.getItem('bilateria-gato')), anda = false;
-    const sitio = (s) => { const L = libres(); return L.includes(s) ? s : L.sort((x, y) => Math.abs(x - s) - Math.abs(y - s))[0] ?? 36; };
-    aqui = sitio(SITIOS.includes(aqui) ? aqui : 38);
-    gato.style.left = aqui + '%';
+    // sin sitio guardado, se queda donde lo pone la hoja de estilos, a la izquierda de la antena
+    const guardado = Number(localStorage.getItem('bilateria-gato')); let aqui, anda = false;
+    if (SITIOS.includes(guardado)) {
+      const L = libres(); aqui = L.includes(guardado) ? guardado : L.sort((x, y) => Math.abs(x - guardado) - Math.abs(y - guardado))[0] ?? guardado;
+      gato.style.left = aqui + '%';
+    } else {
+      // donde lo pone la hoja de estilos, salvo que allí lo tape algo (en el móvil, el letrero del blog): entonces, al sitio libre más cercano
+      const t = gato.parentElement.getBoundingClientRect(), g = gato.getBoundingClientRect(), L = libres();
+      aqui = (g.left + g.width / 2 - t.left) / t.width * 100;
+      if (!L.some((x) => Math.abs(x - aqui) <= 2) && L.length) { aqui = L.sort((x, y) => Math.abs(x - aqui) - Math.abs(y - aqui))[0]; gato.style.left = aqui + '%'; }
+    }
+    gato.classList.toggle('sin-sitio', !libres().length);
+    gato.classList.add('colocado');
+    // si al cambiar el ancho de la ventana algo le queda encima, pasa al sitio libre más cercano
+    let tRes;
+    addEventListener('resize', () => { clearTimeout(tRes); tRes = setTimeout(() => {
+      if (anda) return; const L = libres();
+      // sin sitio fijado, está donde lo pone la hoja de estilos, que depende del ancho
+      if (!gato.style.left) { const t = gato.parentElement.getBoundingClientRect(), g = gato.getBoundingClientRect(); aqui = (g.left + g.width / 2 - t.left) / t.width * 100; }
+      if (L.length && !L.some((x) => Math.abs(x - aqui) <= 2)) { aqui = L.sort((x, y) => Math.abs(x - aqui) - Math.abs(y - aqui))[0]; gato.style.left = aqui + '%'; }
+      gato.classList.toggle('sin-sitio', !L.length);
+    }, 150); });
     const andar = () => {
       if (anda) return;
       // al menos a 40 px; si el hueco libre es estrecho (en tableta), a cualquier otro sitio libre
@@ -648,7 +682,7 @@
 
   // El idioma. Los textos fijos de la página (data-k, data-kh y data-ka) se guardan al abrirla: son los del castellano
   const originales = new Map();
-  const nodosFijos = () => [...document.querySelectorAll('[data-k], [data-kh], [data-ka]'), ...(creditos.isConnected ? [] : [creditos])];
+  const nodosFijos = () => [...document.querySelectorAll('[data-k], [data-kh], [data-ka]'), ...(creditos.isConnected ? [] : [creditos]), ...(autor.isConnected ? [] : [...autor.querySelectorAll('[data-kh]')])];
   for (const n of nodosFijos()) originales.set(n, { k: n.textContent, kh: n.innerHTML, ka: Object.fromEntries((n.dataset.ka || '').split(';').filter(Boolean).map((x) => { const at = x.split(':')[0]; return [at, n.getAttribute(at)]; })) });
   const idiomas = JSON.parse($('#idiomas')?.textContent || '{}');
   // Los nombres y las frases de los temas y las frases de las aplicaciones en castellano, y lo que se busca de cada ficha
@@ -722,7 +756,7 @@
 
   // El contador (ADR 13; la cuenta, en la plantilla): cada vista suma con una ruta que es su dirección sin el # y un
   // título en castellano. Las búsquedas suman todas juntas, sin las palabras, y las selecciones también
-  const VISTAS = { blog: 'Tablón del blog', diario: 'Diario de IA Educativa', todas: 'Todo el instituto', nuevas: 'Últimos recursos', azar: 'Al azar', creditos: 'Créditos' };
+  const VISTAS = { blog: 'Tablón del blog', diario: 'Diario de IA Educativa', todas: 'Toda la escuela', autor: 'Sobre el autor', nuevas: 'Últimos recursos', azar: 'Al azar', creditos: 'Créditos' };
   function contarVista() {
     const h = decodeURIComponent(location.hash.slice(1)), [id, resto] = h.split('/');
     if (!h) window.contarVisita('/', 'Portada');

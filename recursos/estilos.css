@@ -49,10 +49,8 @@ h1 a { display: inline-flex; align-items: center; gap: .35em; }
 .escudo { display: none; flex: none; width: 1.5em; height: 1.5em; }
 .dentro .escudo { display: block; }
 .titulo p { margin: 4px 0 0; color: var(--tinta); text-wrap: balance; }
-/* El subtítulo: «La web de Juan José de Haro: …» en pantallas grandes; en el móvil, el nombre en una línea y los temas
-   en otra (el punto del medio solo se oye, para que no empiece una línea con él) */
-.sub-estrecho { display: none; }
-@media (max-width: 640px) { .sub-ancho { display: none; } .sub-estrecho { display: block; height: 0; overflow: hidden; } }
+/* El subtítulo no sale en el móvil: con el nombre de la escuela ya ocupaba varias líneas */
+@media (max-width: 640px) { .titulo p { display: none; } }
 #buscador { position: relative; width: min(440px, 42vw); }
 #buscador svg { position: absolute; left: 14px; top: 14px; width: 22px; height: 22px; fill: none; stroke: var(--tinta-suave); stroke-width: 2.4; stroke-linecap: round; pointer-events: none; }
 #q { width: 100%; height: 50px; padding: 0 14px 0 46px; font: inherit; color: var(--tinta); background: var(--papel); border: 2px solid var(--borde); border-radius: 10px; }
@@ -64,7 +62,7 @@ h1 a { display: inline-flex; align-items: center; gap: .35em; }
 .idioma svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .idioma select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
 .idioma:focus-within { outline: 3px solid var(--foco); outline-offset: 1px; }
-/* La puerta dice «Todo» y, donde tiene una planta para ella sola, «Todo el instituto» */
+/* La puerta dice «Todo» y, donde tiene una planta para ella sola, «Toda la escuela» */
 .puerta .estrecho { display: none; }
 /* Mientras se ponen los textos de otro idioma, al abrir */
 .traduciendo body { visibility: hidden; }
@@ -122,8 +120,10 @@ main { flex: 1; display: flex; flex-direction: column; }
 .campana { width: 106px; left: calc(50% - 53px); }
 .antena { width: 88px; left: 33%; }
 /* El gato: se sienta en el borde del tejado y, al pulsarlo o de vez en cuando por su cuenta, anda hasta otro sitio */
-.tejado .gato { width: 47px; left: 36%; margin-bottom: -3px; transform: translateX(-50%); cursor: pointer; transition: left 0s linear; }
+.tejado .gato { width: 47px; left: calc(33% + 26px); margin-bottom: -3px; transform: translateX(-50%); cursor: pointer; transition: left 0s linear; }
 .gato .andando, .gato.anda .sentado { display: none; }
+/* hasta que web.js lo pone donde se quedó, no se ve: así no salta de un sitio a otro al cargar */
+.con-js .tejado .gato:not(.colocado), .tejado .gato.sin-sitio { visibility: hidden; }
 .gato.anda .andando { display: inline; }
 .gato.izq .andando { transform: scaleX(-1); }
 .gato .pata { transform-box: fill-box; transform-origin: 50% 0; }
@@ -132,6 +132,8 @@ main { flex: 1; display: flex; flex-direction: column; }
 @keyframes pata { from { transform: rotate(24deg); } to { transform: rotate(-24deg); } }
 .gato .cola { transform-box: fill-box; transform-origin: 0 100%; }
 .gato.mueve .cola { animation: cola .7s ease-in-out 3; }
+/* con el ratón encima, mientras está sentado, mueve la cola sin parar */
+.gato:not(.anda):hover .cola { animation: cola .7s ease-in-out infinite; }
 @keyframes cola { 50% { transform: rotate(-20deg); } }
 @media (prefers-reduced-motion: reduce) { .tejado .gato { transition: none !important; } .gato .pata, .gato .cola { animation: none !important; } }
 /* El blog, en un letrero del tejado que de noche se enciende */
@@ -760,3 +762,39 @@ footer p { margin: 0; text-align: center; }
   .rotulo-valla { margin-bottom: 14px; font-size: .74rem; }
   .avisos { height: 84px; }
 }
+
+/* «Sobre el autor»: el cartel cuelga de un brazo de hierro. En escritorio sale de la pared derecha, a la altura de la
+   primera planta, sobre la prensa (con la ventana baja el edificio se encoge y el rótulo de la prensa sube: el cartel
+   sube con él, sin pasar del alero); en tableta y móvil, del borde derecho de la fila de la puerta (--fila-puerta, de web.js) */
+.cartel-autor { position: absolute; z-index: 2; left: 100%; top: clamp(36px, calc(100% - 420px), 56px); width: min(150px, calc(var(--casa) + var(--aire) - 6px)); height: 70px; text-decoration: none; }
+.cartel-autor .brazo { position: absolute; left: 0; top: 0; right: 0; height: 5px; border-radius: 2px; background: #2c3446; }
+.cartel-autor .brazo::before { content: ''; position: absolute; left: 0; top: 0; width: 5px; height: 18px; border-radius: 2px; background: #2c3446; }
+.cartel-autor .cadenas { position: absolute; left: 22%; right: 10%; top: 5px; height: 12px; border: dashed #2c3446; border-width: 0 2px; }
+.cartel-autor .tabla { position: absolute; left: 12%; right: 0; top: 17px; display: grid; place-items: center; padding: 6px 8px 7px; border: 3px solid #1d2b4a;
+  border-radius: 6px; background: #fffdf4; color: #1d2b4a; font-weight: 800; font-size: .95rem; line-height: 1.15; text-align: center; box-shadow: 0 3px 0 #1d2b4a33; }
+.cartel-autor:hover .tabla { background: #ffe08a; }
+.cartel-autor:focus-visible { outline: none; } .cartel-autor:focus-visible .tabla { outline: 3px solid var(--foco); outline-offset: 3px; }
+[data-tema=oscuro] .cartel-autor .tabla { background: #141d3f; border-color: #55659c; color: #ffe08a; box-shadow: 0 0 20px #ffd24d55; }
+[data-tema=oscuro] .cartel-autor:hover .tabla { background: #ffe08a; color: #1d2b4a; }
+[data-tema=oscuro] .cartel-autor :is(.brazo, .brazo::before) { background: #8592b8; }
+[data-tema=oscuro] .cartel-autor .cadenas { border-color: #8592b8; }
+@media (max-width: 1000px) {
+  .cartel-autor { left: auto; right: 8px; top: calc(var(--fila-puerta, 0px) + 10px); width: min(150px, 30%); }
+  .cartel-autor .brazo { left: 0; right: 0; } .cartel-autor .brazo::before { left: auto; right: 0; }
+  .cartel-autor .cadenas { left: 10%; right: 22%; } .cartel-autor .tabla { left: 0; right: 12%; }
+}
+@media (max-width: 640px) { .cartel-autor .tabla { font-size: .8rem; padding: 4px 6px 5px; } }
+/* La vista: el despacho a un lado y el texto al otro; en el móvil, uno encima del otro */
+.autor { display: grid; grid-template-columns: minmax(220px, 360px) minmax(0, 46rem); gap: 28px 36px; align-items: start; margin-top: 18px; }
+.autor .despacho { width: 100%; height: auto; border-radius: 10px; }
+.autor-texto { line-height: 1.6; }
+.autor-texto h3 { margin: 0; font-size: 1.5rem; }
+.autor-texto .cargo { margin: 2px 0 14px; color: var(--tinta-suave); }
+.autor-texto .perfiles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.autor-texto .perfiles a { padding: 4px 12px; border: 2px solid currentColor; border-radius: 8px; font-weight: 700; text-decoration: none; }
+.autor-texto .perfiles a:hover { background: var(--tinta); color: var(--papel); }
+@media (max-width: 760px) { .autor { grid-template-columns: 1fr; } .autor .despacho { max-width: 420px; } }
+/* en los móviles más estrechos, algo más pequeño para que quepa entre los letreros; si aun así no cabe, no sale */
+@media (max-width: 380px) { .tejado .gato { width: 30px; } }
+/* La antena, por delante del gato: si se sienta junto a ella, el mástil pasa por delante y no queda tapada */
+.tejado .antena { z-index: 1; pointer-events: none; }

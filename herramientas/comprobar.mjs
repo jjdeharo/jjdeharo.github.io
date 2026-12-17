@@ -40,6 +40,12 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       await p.setViewportSize({ width: w, height: h });
       const fuera = await p.evaluate(() => ['.valla', 'a.letrero', '.grupos', '.grupos > svg', '.quiosco'].filter((s) => document.querySelector(s)).filter((s) => { const x = document.querySelector(s).getBoundingClientRect(); return x.left < 0 || x.right > innerWidth || x.top < document.querySelector('#portada').getBoundingClientRect().top; }));
       if (fuera.length) mal(`a ${w}×${h} se corta ${fuera.join(', ')}`);
+      // el cartel «Sobre el autor» se ve entero y no tapa aulas, la puerta, el quiosco ni el rótulo de la prensa
+      const tapa = await p.evaluate(() => { const c = document.querySelector('.cartel-autor .tabla').getBoundingClientRect();
+        if (c.left < 0 || c.right > innerWidth || !c.width) return 'se corta';
+        return [...document.querySelectorAll('.hueco, .quiosco, .rotulo-quiosco')].map((n) => [n, n.getBoundingClientRect()])
+          .filter(([, r]) => r.width && r.left < c.right && r.right > c.left && r.top < c.bottom && r.bottom > c.top).map(([n]) => n.className).join(', '); });
+      if (tapa) mal(`a ${w}×${h} el cartel del autor: ${tapa}`);
     }
     await p.setViewportSize({ width: ancho, height: alto });
     // El gato anda por el tejado hasta otro sitio al pulsarlo, se sienta al llegar y se recuerda dónde se quedó
@@ -144,6 +150,14 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       if (!total || vistas !== total) mal(`${t.id}: anuncia ${total} y muestra ${vistas}`);
       await revisar(t.id);
     }
+    // El cartel lleva a «Sobre el autor», con su título y los enlaces de fuera en otra pestaña
+    await p.evaluate(() => { location.hash = ''; scrollTo(0, 0); });
+    await p.waitForTimeout(100);
+    await p.locator('.cartel-autor').click();
+    await p.waitForTimeout(150);
+    if (await p.evaluate(() => location.hash !== '#autor' || !document.querySelector('#contenido .autor .despacho')
+      || [...document.querySelectorAll('#contenido .autor a')].some((a) => !a.getAttribute('href').startsWith('#') && a.target !== '_blank'))) mal('el cartel no lleva a «Sobre el autor»');
+    await revisar('autor');
     for (const h of ['nuevas', 'azar', 'creditos']) {
       await p.evaluate((x) => { location.hash = x; }, h);
       await p.waitForTimeout(80);
@@ -216,11 +230,15 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     };
     await p.goto(base + '?lang=' + l);
     if ((await p.evaluate(() => document.documentElement.lang)) !== l || (await p.locator('#idioma').inputValue()) !== l) mal('no abre en el idioma de la dirección');
-    if ((await p.locator('.titulo p').innerHTML()).trim() !== TEXTOS[l].subtitulo) mal('el subtítulo no está traducido');
+    if ((await p.locator('.titulo p').textContent()).trim() !== TEXTOS[l].subtitulo) mal('el subtítulo no está traducido');
     await revisar('portada');
     await p.goto(base + '?lang=' + l + '#mates');
     if ((await p.locator('#contenido .volver').innerText()).trim() !== TEXTOS[l].todas_aulas) mal('el aula no está traducida');
     await revisar('aula');
+    await p.goto(base + '?lang=' + l + '#autor');
+    if ((await p.locator('#rotulo').innerText()).trim() !== TEXTOS[l].autor_t || (await p.locator('.cartel-autor .tabla').textContent()).trim() !== TEXTOS[l].autor_cartel
+      || (await p.locator('#contenido .autor-texto .cargo').innerHTML()) !== TEXTOS[l].autor.match(/<p class="cargo">(.*?)<\/p>/)[1]) mal('«Sobre el autor» no está traducido');
+    await revisar('autor');
     await p.goto(base + '?lang=' + l + '#buscar=' + { ca: 'grup', gl: 'grupo', eu: 'talde', en: 'group' }[l]);
     if (!(await p.locator('#contenido .app').count())) mal('no encuentra con una palabra del idioma');
     await revisar('búsqueda');

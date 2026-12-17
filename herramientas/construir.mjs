@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { AULAS } from '../dibujos/aulas.mjs';
+import { despacho } from '../dibujos/autor.mjs';
 import { campana, antena, gato, arboles, sol, luna, quiosquero } from '../dibujos/exterior.mjs';
 
 const RAIZ = new URL('..', import.meta.url);
@@ -105,7 +106,7 @@ for (const a of apps) for (const id of a.relacionados || []) {
   if (!porId.has(id)) { console.warn(`Relacionado que no está: ${a.id} → ${id}`); continue; }
   for (const [x, y] of [[a.id, id], [id, a.id]]) { if (!relacion.has(x)) relacion.set(x, []); if (!relacion.get(x).includes(y)) relacion.get(x).push(y); }
 }
-// Cada relacionado lleva a su ficha dentro de IES Bilateria, en su aula y señalada (ADR 12), no al recurso directamente
+// Cada relacionado lleva a su ficha dentro de Escuela Bilateria, en su aula y señalada (ADR 12), no al recurso directamente
 const enlace = (id) => `<a href="${enSuAula(porId.get(id))}" lang="es">${esc(porId.get(id).nombre)}</a>`;
 const relacionados = (a) => {
   const r = relacion.get(a.id) || [], c = a.coleccion && porId.get(a.coleccion);
@@ -120,12 +121,15 @@ const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-al
 // La de los asistentes está en el hueco estrecho de la escalera: su dibujo se recorta por los lados (lo principal va en el centro)
 const ESTRECHAS = ['casa', 'asistentes'];
 const aula = (t) => `<a class="aula${ESTRECHAS.includes(t.id) ? ' estrecha' : ''}" style="--pared:${t.pared};--letra:${t.texto}" href="#${t.id}" id="aula-${t.id}" aria-describedby="frase-${t.id}"><svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use href="#d-${t.id}"/></svg><em class="frase" id="frase-${t.id}" aria-hidden="true" data-tf="${t.id}">${esc(t.frase)}</em><span class="losa"><b data-tn="${t.id}">${esc(t.nombre)}</b> <small>${cuenta(t.id)}<span class="oculto" data-k="sr_recursos"> recursos</span></small></span></a>`;
-// La puerta, abajo en el centro, lleva a todo el instituto
-const puerta = `<a class="hueco puerta" href="#todas" title="Todo, por orden alfabético" data-ka="title:hueco_todas_t"><svg viewBox="0 0 150 250" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><use href="#d-puerta"/></svg><span class="losa"><b><span class="ancho" data-k="hueco_todas">Todo</span><span class="estrecho" data-k="todo_instituto">Todo el instituto</span></b></span></a>`;
+// La puerta, abajo en el centro, lleva a toda la escuela
+const puerta = `<a class="hueco puerta" href="#todas" title="Todo, por orden alfabético" data-ka="title:hueco_todas_t"><svg viewBox="0 0 150 250" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><use href="#d-puerta"/></svg><span class="losa"><b><span class="ancho" data-k="hueco_todas">Todo</span><span class="estrecho" data-k="todo_instituto">Toda la escuela</span></b></span></a>`;
 // Las aulas, planta a planta, en el orden de datos/temas.json; en la columna estrecha del centro, de arriba abajo, «Otros
 // proyectos» (id casa, que antes era la casa de fuera), los asistentes y la puerta
 const A = temas.filter((t) => !ESTRECHAS.includes(t.id)).map(aula), [casa, asistentes] = ESTRECHAS.map((id) => aula(temas.find((t) => t.id === id)));
-const plantas = [...A.slice(0, 2), casa, ...A.slice(2, 4), ...A.slice(4, 6), asistentes, ...A.slice(6, 8), ...A.slice(8, 10), puerta, ...A.slice(10)].join('\n');
+// El cartel «Sobre el autor» cuelga de un brazo de hierro: en escritorio, de la pared derecha, sobre la prensa; en tableta y
+// móvil, del borde derecho de la fila de la puerta (web.js le dice a qué altura está)
+const cartelAutor = `<a class="cartel-autor" href="#autor"><span class="brazo" aria-hidden="true"></span><span class="cadenas" aria-hidden="true"></span><span class="tabla" data-k="autor_cartel">Sobre el autor</span></a>`;
+const plantas = [...A.slice(0, 2), casa, ...A.slice(2, 4), ...A.slice(4, 6), asistentes, ...A.slice(6, 8), ...A.slice(8, 10), puerta, cartelAutor, ...A.slice(10)].join('\n');
 const defs = Object.entries(AULAS).map(([id, f]) => `<symbol id="d-${id}" viewBox="0 0 ${id === 'puerta' ? 150 : 400} 250">${f().replace(/(\d\.\d)0+(?=\D)/g, '$1')}</symbol>`).join('\n');
 
 // La valla publicitaria, donde antes estaba la casa: unos ojos tras unas gafas amarillas, como el cartel de El gran
@@ -229,7 +233,7 @@ const salida = leer('herramientas/plantilla.html')
   .replace('{{ARTICULOS}}', () => articulos).replace('{{LUMINOSO}}', () => luminoso)
   .replace('{{ESTILO_DIARIO}}', () => diario?.vineta ? `<style>\n${diario.vineta.css.replace(/<\//g, '')}\n</style>` : '')
   .replace('{{QUIOSCO}}', () => quiosco).replace('{{PERIODICO}}', () => periodico).replace('{{FECHA_DIARIO}}', () => esc(fechaDiario))
-  .replace('{{VALLA}}', () => valla).replace('{{TEJADO}}', () => campana + antena + gato).replace('{{ASTROS}}', () => sol + luna).replace('{{GRUPOS}}', () => grupos)
+  .replace('{{DESPACHO}}', () => despacho).replace('{{VALLA}}', () => valla).replace('{{TEJADO}}', () => campana + antena + gato).replace('{{ASTROS}}', () => sol + luna).replace('{{GRUPOS}}', () => grupos)
   .replace('{{IZQUIERDA}}', () => arboles('izquierda')).replace('{{DERECHA}}', () => arboles('derecha'))
   .replace('{{FICHAS}}', () => apps.map(ficha).join('\n'))
   .replace('{{IDIOMAS}}', () => JSON.stringify(idiomas).replace(/</g, '\\u003c'))

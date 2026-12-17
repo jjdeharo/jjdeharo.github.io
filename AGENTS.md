@@ -27,15 +27,17 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
 - Al crear, mudar o retirar una aplicación, se pone al día su entrada en
   `datos/catalogo.json` en el mismo trabajo: nombre corto, una frase que diga qué
   hace (sin tono publicitario) y sus temas. Si su imagen ha cambiado, `node herramientas/capturar.mjs ID`.
-- Una que no deba salir: el tema (*topic*) `fuera-del-indice` en su repositorio. Si llega
+- Una que no deba salir: el tema (*topic*) `fuera-del-indice` en su repositorio, y se quita su línea de
+  `datos/catalogo.json` y de `datos/idiomas/*.json`; `descubrir.mjs` la saca también de `datos/descubiertas.json`. Si llega
   de Vibe Coding Educativo, su entrada de `datos/catalogo.json` se queda con `"fuera": true`:
   si se borra, vuelve a entrar sola. Así está el boletín de EduMedia-IAG, que no es suyo.
 - Un tema con unas 15 aplicaciones o más se parte en apartados; las que no tienen
   apartado salen en «Otras».
 - El repositorio es público: nada personal.
-- IES Bilateria es la página principal de Juanjo, con todo lo que hace. Su subtítulo es «La web de Juan José de Haro:
-  educación, IA y software libre», y en el móvil, «Juan José de Haro · educación, IA y software libre» (decidido el
-  17-12-2026); la misma frase abre la descripción de la página y la tarjeta para redes. La descripción sigue con
+- Escuela Bilateria (hasta la 1.28.0, IES Bilateria; ADR 16) es la página principal de Juanjo, con todo lo que hace.
+  El nombre no se traduce. Su subtítulo es «La web de Juan José de Haro: educación, IA y software libre», y en el
+  móvil no sale (decidido el 17-12-2026); la misma frase abre la descripción de la página y la tarjeta para redes.
+  El cartel de la pared lleva a «Sobre el autor» (`#autor`), con su presentación y sus perfiles, sin correo. La descripción sigue con
   «N recursos libres», sin volver a «aplicaciones y recursos gratuitos». El título dice «recursos educativos».
 - La página está en cinco idiomas (ADR 9). Al añadir o cambiar una aplicación del catálogo, su
   frase va también en `datos/idiomas/ca.json`, `gl.json`, `eu.json` y `en.json` (los nombres no

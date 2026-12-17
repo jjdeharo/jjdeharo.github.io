@@ -39,7 +39,7 @@ otro servidor. Se cambió ese párrafo, en los cinco idiomas; no hace falta avis
   su nombre (`n`).
 - **El panel**, solo para Juanjo: las cifras y la gráfica del Diario, sin idiomas, y dos tablas del
   periodo elegido, páginas y recursos abiertos (cada recurso lleva a su ficha, `#apps=id`). La primera vez
-  que se abre en un navegador, salta a `?nocontar=1&volver=1` de IES Bilateria y vuelve, para que ese
+  que se abre en un navegador, salta a `?nocontar=1&volver=1` de Escuela Bilateria y vuelve, para que ese
   navegador no cuente.
 
 ## Consecuencias

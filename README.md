@@ -1,8 +1,8 @@
-# IES Bilateria
+# Escuela Bilateria
 
 Índice de todas las aplicaciones de Juan José de Haro, educativas o no, y de sus guías,
-libros y apuntes, con buscador y por temas. Cada tema es un aula de un instituto dibujado en corte; al lado,
-una valla publicitaria va pasando las novedades.
+libros y apuntes, con buscador y por temas. Cada tema es un aula de una escuela dibujada en corte; a un lado,
+una valla publicitaria va pasando las novedades y, al otro, un cartel lleva a «Sobre el autor».
 
 **Abrir el índice:** https://jjdeharo.github.io/
 

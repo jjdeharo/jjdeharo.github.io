@@ -21,9 +21,9 @@ await p.addStyleTag({ content: `
   .grupos .lema { bottom: calc(100% + 5px) !important; }
   /* La valla, con un texto fijo en lugar del aviso o la novedad del día */
   .valla .avisos li { display: none !important; }
-  .valla .avisos::before { content: 'Lo último de IES Bilateria'; display: grid; place-items: center; height: 100%; padding: 8px; text-align: center; font-weight: 700; font-size: 13px; }
+  .valla .avisos::before { content: 'Lo último de la escuela'; display: grid; place-items: center; height: 100%; padding: 8px; text-align: center; font-weight: 700; font-size: 13px; }
   .cesped { height: 96px !important; display: flex; align-items: center; justify-content: space-between; padding: 0 44px; color: #12301c; }
-  .cesped::before { content: 'IES Bilateria'; font-size: 46px; font-weight: 700; letter-spacing: -.025em; }
+  .cesped::before { content: 'Escuela Bilateria'; font-size: 46px; font-weight: 700; letter-spacing: -.025em; }
   .cesped::after { content: '@jjdeharo · CC BY-SA 4.0'; font-size: 20px; }` });
 await p.evaluate(() => document.fonts.ready);
 await p.waitForTimeout(400);

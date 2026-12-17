@@ -1,5 +1,14 @@
 # Cambios
 
+## 1.28.0 · 2026-12-17
+
+- IES Bilateria pasa a llamarse Escuela Bilateria: tiene recursos de todos los niveles, también de universidad, y «instituto» sonaba a secundaria. La puerta dice «Toda la escuela». La dirección no cambia.
+- Un cartel colgado de un brazo de hierro, en la pared derecha y sobre la prensa (en tableta y móvil, junto a la puerta), lleva a «Sobre el autor»: quién hace la escuela, con un dibujo de su despacho, su presentación y enlaces a su blog y sus perfiles, en los cinco idiomas.
+- En el móvil ya no sale el subtítulo, que con el nombre nuevo ocupaba demasiado.
+- El gato vuelve a sentarse a la izquierda de la antena y ya no aparece un momento en otro sitio al cargar la página. Con el ratón encima, mueve la cola. La antena queda por delante de él, así que no la tapa aunque se siente a su lado. En los móviles estrechos ya no se queda debajo del letrero del blog.
+- Fuera «Mis recetas», que no es para la escuela. Un programa que se marca con `fuera-del-indice` después de haber entrado ya no vuelve solo.
+- La imagen para redes, rehecha con el nombre nuevo y el cartel.
+
 ## 1.27.3 · 2026-12-17
 
 - AulaMap y GeCo, relacionados: AulaMap incluye el motor de GeCo para hacer grupos.

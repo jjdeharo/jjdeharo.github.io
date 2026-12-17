@@ -27,12 +27,14 @@ for (let pagina = 1; pagina <= 10; pagina++) {
 }
 
 const nuevas = [];
+const fuera = new Set();
 for (const nombre of nombres) {
   const [dueno, repo] = nombre.split('/');
   if (nombre === `${CUENTA}/${CUENTA}.github.io`) continue;
   const x = await api(`repos/${nombre}`);
   if (x.created_at.slice(0, 10) < DESDE || !x.has_pages || x.fork || x.archived || !x.description) continue;
-  if (x.topics?.includes('fuera-del-indice') || /^(prueba|test|img|gist)/i.test(repo)) continue;
+  if (x.topics?.includes('fuera-del-indice')) { fuera.add(nombre); continue; }
+  if (/^(prueba|test|img|gist)/i.test(repo)) continue;
   const [primero] = await api(`repos/${nombre}/contributors?per_page=1`);
   if (primero?.login !== CUENTA) continue;
   const base = `https://${dueno.toLowerCase()}.github.io/`;
@@ -44,8 +46,10 @@ for (const nombre of nombres) {
   const titulo = (html.match(/<title>([^<]+)/i)?.[1] || repo).split(/\s[|·—–-]\s|[:.]\s/)[0].trim();
   nuevas.push({ repo: nombre, alta: x.created_at.slice(0, 10), url, nombre: titulo, frase: x.description.replace(/\s*\.?$/, '.') });
 }
-// Las de antes se mantienen: con el tiempo dejan de salir entre los cambios recientes
-const todas = [...antes.filter((a) => !nuevas.some((n) => n.repo === a.repo)), ...nuevas].sort((a, b) => a.repo.localeCompare(b.repo));
+// Las de antes se mantienen: con el tiempo dejan de salir entre los cambios recientes. Pero una que ya estaba
+// y luego se marca con fuera-del-indice se quita: se mira el tema de cada una, no solo el de las recientes
+for (const a of antes) if (!fuera.has(a.repo) && (await api(`repos/${a.repo}`)).topics?.includes('fuera-del-indice')) fuera.add(a.repo);
+const todas = [...antes.filter((a) => !fuera.has(a.repo) && !nuevas.some((n) => n.repo === a.repo)), ...nuevas].sort((a, b) => a.repo.localeCompare(b.repo));
 fs.writeFileSync(archivo, JSON.stringify(todas, null, 1) + '\n');
 console.log(`${nombres.size} repositorios mirados, ${nuevas.length} aplicaciones desde el ${DESDE}`);
 for (const n of nuevas) console.log(`  ${n.nombre}: ${n.url}`);

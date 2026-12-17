@@ -16,8 +16,15 @@ solo por el tejado, y que de vez en cuando caminara también por su cuenta.
   sitio del tejado, al menos a 40 px del anterior (si el hueco libre es más estrecho, como a 820 px, a cualquier otro sitio
   libre); al llegar se sienta y mueve la cola tres veces. Mira hacia donde va.
 - Solo se para donde no tiene encima un cartel (el del blog, el de los grupos) ni el campanario. Se calcula en el
-  navegador, en cada pantalla, con la posición real de esos elementos y en pasos del 2 % del tejado, porque su sitio
-  cambia con el ancho. Si pasa por debajo de un cartel mientras anda, queda detrás de él.
+  navegador, en cada pantalla, con la posición real de esos elementos y en pasos del 1 % del tejado, porque su sitio
+  cambia con el ancho (con pasos del 2 %, a 1001 px el único hueco caía entre dos). Si pasa por debajo de un cartel
+  mientras anda, queda detrás de él. La antena va por delante del gato: si se sienta junto a ella, el mástil pasa por
+  delante y no la tapa (impedirle sentarse allí le dejaba a 1366 px solo unos 30 px para moverse). Si al cambiar el
+  ancho de la ventana algo le queda encima, pasa al sitio libre más cercano.
+- La primera vez, sin sitio guardado, se sienta a la izquierda de la antena, donde lo pone la hoja de estilos, y no se
+  ve hasta que `web.js` lo coloca, para que no aparezca un momento en un sitio y salte a otro. En los móviles de menos de
+  381 px es algo más pequeño, y por debajo de 360 px no cabe entre los carteles y no sale.
+- Con el ratón encima, mientras está sentado, mueve la cola.
 - Se recuerda dónde se quedó (`localStorage`, `bilateria-gato`, solo en el navegador de quien visita; no sale de él). Si
   ese sitio no está libre en la pantalla de ahora, se sienta en el libre más cercano.
 - Si el equipo pide menos animaciones, aparece directamente en el sitio nuevo, sin andar ni mover la cola.
@@ -35,5 +42,5 @@ Si se añade algo encima del tejado, hay que sumarlo a lo que el gato evita (`li
 ## Evidencia
 
 `npm run comprobar` pulsa el gato y comprueba que anda, que se sienta al llegar y que se guarda su sitio. A mano, con
-Playwright, a 820, 1100, 1366, 1920 y 412 px: a 1100 px solo queda libre el hueco entre el cartel del blog y el campanario, y
+Playwright, a 320, 340, 360, 390, 412, 820, 1001, 1050, 1100, 1366 y 1920 px: a 1100 px solo queda libre el hueco entre el cartel del blog y el campanario, y
 el gato se mueve dentro de él.

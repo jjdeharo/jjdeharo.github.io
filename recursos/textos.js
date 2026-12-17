@@ -5,8 +5,8 @@
 'use strict';
 const TEXTOS = window.TEXTOS = {};
 TEXTOS.es = {
-  titulo_pagina: 'IES Bilateria · recursos educativos',
-  subtitulo: '<span class="sub-ancho">La web de </span>Juan José de Haro<span class="sub-ancho">:</span><span class="sub-estrecho"> ·</span> educación, IA y software libre',
+  titulo_pagina: 'Escuela Bilateria · recursos educativos',
+  subtitulo: 'La web de Juan José de Haro: educación, IA y software libre',
   buscar_aria: 'Buscar un recurso',
   buscar_ph: 'Buscar: grupos, examen…',
   idioma_t: 'Idioma',
@@ -79,11 +79,14 @@ TEXTOS.es = {
   otros: 'Otros',
   estos_recursos: 'estos recursos',
   ultimos_recursos: 'Últimos recursos',
-  todo_instituto: 'Todo el instituto',
+  todo_instituto: 'Toda la escuela',
   por_orden: (n) => `${n}, por orden alfabético.`,
   recursos: (n) => `${n} ${n === 1 ? 'recurso' : 'recursos'}`,
   seleccion: (cuantos) => `Selección de ${cuantos}`,
   ya_no_estan: 'Estos recursos ya no están',
+  autor_cartel: 'Sobre el autor',
+  autor_t: 'Sobre el autor',
+  autor: `<h3>Juan José de Haro</h3><p class="cargo">Doctor en Biología · docente de Biología, Matemáticas y Digitalización</p><p>Su trabajo se centra en la inteligencia artificial aplicada a la educación, el software libre y los recursos educativos abiertos. Todo lo que hace está en esta escuela: aplicaciones, guías, libros y asistentes de IA, con el blog <a href="https://educacion.bilateria.org/">Bilateria</a> y el <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a>.</p><p>Creó en Telegram las comunidades docentes <a href="https://t.me/ChatGPTedu">ChatGPT-IA-edu</a>, <a href="https://t.me/vceduca">Vibe Coding Educativo</a> y <a href="https://t.me/eXeLearning">eXeLearning</a>, que administra junto con otras personas. Ha impartido cursos y conferencias para el INTEF y varias comunidades autónomas, y es autor del <a href="https://jjdeharo.github.io/miae/">MIAE</a> y de la guía <a href="https://vibe-coding-educativo.github.io/vibe-responsable/">Vibe coding responsable</a>.</p><p>Entomólogo de formación, comparte sus observaciones de insectos y otras especies en <a href="https://www.inaturalist.org/observations?place_id=any&amp;user_id=jjdeharo&amp;verifiable=any">iNaturalist</a>.</p><p class="perfiles"><a href="https://educacion.bilateria.org/">Blog</a><a href="https://github.com/jjdeharo">GitHub</a><a href="https://scholar.google.es/citations?user=qDZ1GOUAAAAJ&amp;hl=es">Google Scholar</a><a href="https://orcid.org/0000-0002-8064-5583">ORCID</a><a href="https://www.inaturalist.org/observations?place_id=any&amp;user_id=jjdeharo&amp;verifiable=any">iNaturalist</a><a href="https://www.linkedin.com/in/jjdeharo">LinkedIn</a><a href="https://bsky.app/profile/jjdeharo.bsky.social">Bluesky</a><a href="https://x.com/jjdeharo">X</a><a href="#leer/pago">Libros</a></p>`,
   creditos_t: 'Créditos y uso de IA',
   creditos_corto: 'Créditos',
   // La búsqueda
@@ -137,8 +140,8 @@ TEXTOS.es = {
 
 TEXTOS.ca = {
   tambien_en: 'També a',
-  titulo_pagina: 'IES Bilateria · recursos educatius',
-  subtitulo: '<span class="sub-ancho">El web de </span>Juan José de Haro<span class="sub-ancho">:</span><span class="sub-estrecho"> ·</span> educació, IA i programari lliure',
+  titulo_pagina: 'Escuela Bilateria · recursos educatius',
+  subtitulo: 'El web de Juan José de Haro: educació, IA i programari lliure',
   buscar_aria: 'Cerca un recurs',
   buscar_ph: 'Cerca: grups, examen…',
   idioma_t: 'Idioma',
@@ -207,11 +210,14 @@ TEXTOS.ca = {
   otros: 'Altres',
   estos_recursos: 'aquests recursos',
   ultimos_recursos: 'Últims recursos',
-  todo_instituto: 'Tot l’institut',
+  todo_instituto: 'Tota l’escola',
   por_orden: (n) => `${n}, per ordre alfabètic.`,
   recursos: (n) => `${n} ${n === 1 ? 'recurs' : 'recursos'}`,
   seleccion: (cuantos) => `Selecció de ${cuantos}`,
   ya_no_estan: 'Aquests recursos ja no hi són',
+  autor_cartel: 'Sobre l’autor',
+  autor_t: 'Sobre l’autor',
+  autor: `<h3>Juan José de Haro</h3><p class="cargo">Doctor en Biologia · docent de Biologia, Matemàtiques i Digitalització</p><p>La seva feina se centra en la intel·ligència artificial aplicada a l’educació, el programari lliure i els recursos educatius oberts. Tot el que fa és en aquesta escola: aplicacions, guies, llibres i assistents d’IA, amb el blog <a href="https://educacion.bilateria.org/">Bilateria</a> i el <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a>.</p><p>Va crear a Telegram les comunitats docents <a href="https://t.me/ChatGPTedu">ChatGPT-IA-edu</a>, <a href="https://t.me/vceduca">Vibe Coding Educativo</a> i <a href="https://t.me/eXeLearning">eXeLearning</a>, que administra juntament amb altres persones. Ha impartit cursos i conferències per a l’INTEF i diverses comunitats autònomes, i és autor del <a href="https://jjdeharo.github.io/miae/">MIAE</a> i de la guia <a href="https://vibe-coding-educativo.github.io/vibe-responsable/">Vibe coding responsable</a>.</p><p>Entomòleg de formació, comparteix les seves observacions d’insectes i altres espècies a <a href="https://www.inaturalist.org/observations?place_id=any&amp;user_id=jjdeharo&amp;verifiable=any">iNaturalist</a>.</p><p class="perfiles"><a href="https://educacion.bilateria.org/">Blog</a><a href="https://github.com/jjdeharo">GitHub</a><a href="https://scholar.google.es/citations?user=qDZ1GOUAAAAJ&amp;hl=es">Google Scholar</a><a href="https://orcid.org/0000-0002-8064-5583">ORCID</a><a href="https://www.inaturalist.org/observations?place_id=any&amp;user_id=jjdeharo&amp;verifiable=any">iNaturalist</a><a href="https://www.linkedin.com/in/jjdeharo">LinkedIn</a><a href="https://bsky.app/profile/jjdeharo.bsky.social">Bluesky</a><a href="https://x.com/jjdeharo">X</a><a href="#leer/pago">Llibres</a></p>`,
   creditos_t: 'Crèdits i ús de la IA',
   creditos_corto: 'Crèdits',
   // La cerca
@@ -265,8 +271,8 @@ TEXTOS.ca = {
 
 TEXTOS.gl = {
   tambien_en: 'Tamén en',
-  titulo_pagina: 'IES Bilateria · recursos educativos',
-  subtitulo: '<span class="sub-ancho">A web de </span>Juan José de Haro<span class="sub-ancho">:</span><span class="sub-estrecho"> ·</span> educación, IA e software libre',
+  titulo_pagina: 'Escuela Bilateria · recursos educativos',
+  subtitulo: 'A web de Juan José de Haro: educación, IA e software libre',
   buscar_aria: 'Buscar un recurso',
   buscar_ph: 'Buscar: grupos, exame…',
   idioma_t: 'Idioma',
@@ -335,11 +341,14 @@ TEXTOS.gl = {
   otros: 'Outros',
   estos_recursos: 'estes recursos',
   ultimos_recursos: 'Últimos recursos',
-  todo_instituto: 'Todo o instituto',
+  todo_instituto: 'Toda a escola',
   por_orden: (n) => `${n}, por orde alfabética.`,
   recursos: (n) => `${n} ${n === 1 ? 'recurso' : 'recursos'}`,
   seleccion: (cuantos) => `Selección de ${cuantos}`,
   ya_no_estan: 'Estes recursos xa non están dispoñibles',
+  autor_cartel: 'Sobre o autor',
+  autor_t: 'Sobre o autor',
+  autor: `<h3>Juan José de Haro</h3><p class="cargo">Doutor en Bioloxía · docente de Bioloxía, Matemáticas e Dixitalización</p><p>O seu traballo céntrase na intelixencia artificial aplicada á educación, o software libre e os recursos educativos abertos. Todo o que fai está nesta escola: aplicacións, guías, libros e asistentes de IA, co blog <a href="https://educacion.bilateria.org/">Bilateria</a> e o <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a>.</p><p>Creou en Telegram as comunidades docentes <a href="https://t.me/ChatGPTedu">ChatGPT-IA-edu</a>, <a href="https://t.me/vceduca">Vibe Coding Educativo</a> e <a href="https://t.me/eXeLearning">eXeLearning</a>, que administra xunto con outras persoas. Impartiu cursos e conferencias para o INTEF e varias comunidades autónomas, e é autor do <a href="https://jjdeharo.github.io/miae/">MIAE</a> e da guía <a href="https://vibe-coding-educativo.github.io/vibe-responsable/">Vibe coding responsable</a>.</p><p>Entomólogo de formación, comparte as súas observacións de insectos e outras especies en <a href="https://www.inaturalist.org/observations?place_id=any&amp;user_id=jjdeharo&amp;verifiable=any">iNaturalist</a>.</p><p class="perfiles"><a href="https://educacion.bilateria.org/">Blog</a><a href="https://github.com/jjdeharo">GitHub</a><a href="https://scholar.google.es/citations?user=qDZ1GOUAAAAJ&amp;hl=es">Google Scholar</a><a href="https://orcid.org/0000-0002-8064-5583">ORCID</a><a href="https://www.inaturalist.org/observations?place_id=any&amp;user_id=jjdeharo&amp;verifiable=any">iNaturalist</a><a href="https://www.linkedin.com/in/jjdeharo">LinkedIn</a><a href="https://bsky.app/profile/jjdeharo.bsky.social">Bluesky</a><a href="https://x.com/jjdeharo">X</a><a href="#leer/pago">Libros</a></p>`,
   creditos_t: 'Créditos e uso da IA',
   creditos_corto: 'Créditos',
   // A busca
@@ -393,8 +402,8 @@ TEXTOS.gl = {
 
 TEXTOS.eu = {
   tambien_en: 'Hemen ere',
-  titulo_pagina: 'IES Bilateria · hezkuntza-baliabideak',
-  subtitulo: 'Juan José de Haro<span class="sub-ancho">ren webgunea:</span><span class="sub-estrecho"> ·</span> hezkuntza, AA eta software librea',
+  titulo_pagina: 'Escuela Bilateria · hezkuntza-baliabideak',
+  subtitulo: 'Juan José de Haroren webgunea: hezkuntza, AA eta software librea',
   buscar_aria: 'Bilatu baliabide bat',
   buscar_ph: 'Bilatu: taldeak, azterketa…',
   idioma_t: 'Hizkuntza',
@@ -463,11 +472,14 @@ TEXTOS.eu = {
   otros: 'Beste batzuk',
   estos_recursos: 'baliabide hauek',
   ultimos_recursos: 'Azken baliabideak',
-  todo_instituto: 'Institutu osoa',
+  todo_instituto: 'Eskola osoa',
   por_orden: (n) => `${n} baliabide, ordena alfabetikoan.`,
   recursos: (n) => `${n} baliabide`,
   seleccion: (cuantos) => `Hautaketa: ${cuantos}`,
   ya_no_estan: 'Baliabide hauek jada ez daude eskuragarri',
+  autor_cartel: 'Egileari buruz',
+  autor_t: 'Egileari buruz',
+  autor: `<h3>Juan José de Haro</h3><p class="cargo">Biologian doktorea · Biologia, Matematika eta Digitalizazio irakaslea</p><p>Hezkuntzari aplikatutako adimen artifizialean, software librean eta hezkuntza-baliabide irekietan oinarritzen da bere lana. Egiten duen guztia eskola honetan dago: aplikazioak, gidak, liburuak eta AA laguntzaileak, <a href="https://educacion.bilateria.org/">Bilateria</a> blogarekin eta <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a> egunkariarekin batera.</p><p>Telegramen <a href="https://t.me/ChatGPTedu">ChatGPT-IA-edu</a>, <a href="https://t.me/vceduca">Vibe Coding Educativo</a> eta <a href="https://t.me/eXeLearning">eXeLearning</a> irakasle-komunitateak sortu zituen, eta beste pertsona batzuekin batera kudeatzen ditu. INTEFentzat eta hainbat autonomia-erkidegorentzat ikastaroak eta hitzaldiak eman ditu, eta <a href="https://jjdeharo.github.io/miae/">MIAE</a> markoaren eta <a href="https://vibe-coding-educativo.github.io/vibe-responsable/">Vibe coding responsable</a> gidaren egilea da.</p><p>Entomologoa ikasketaz, intsektuen eta beste espezie batzuen behaketak partekatzen ditu <a href="https://www.inaturalist.org/observations?place_id=any&amp;user_id=jjdeharo&amp;verifiable=any">iNaturalist</a> plataforman.</p><p class="perfiles"><a href="https://educacion.bilateria.org/">Blog</a><a href="https://github.com/jjdeharo">GitHub</a><a href="https://scholar.google.es/citations?user=qDZ1GOUAAAAJ&amp;hl=es">Google Scholar</a><a href="https://orcid.org/0000-0002-8064-5583">ORCID</a><a href="https://www.inaturalist.org/observations?place_id=any&amp;user_id=jjdeharo&amp;verifiable=any">iNaturalist</a><a href="https://www.linkedin.com/in/jjdeharo">LinkedIn</a><a href="https://bsky.app/profile/jjdeharo.bsky.social">Bluesky</a><a href="https://x.com/jjdeharo">X</a><a href="#leer/pago">Liburuak</a></p>`,
   creditos_t: 'Kredituak eta AAren erabilera',
   creditos_corto: 'Kredituak',
   // La búsqueda
@@ -521,8 +533,8 @@ TEXTOS.eu = {
 
 TEXTOS.en = {
   tambien_en: 'Also in',
-  titulo_pagina: 'IES Bilateria · educational resources',
-  subtitulo: 'Juan José de Haro<span class="sub-ancho">’s website:</span><span class="sub-estrecho"> ·</span> education, AI and free software',
+  titulo_pagina: 'Escuela Bilateria · educational resources',
+  subtitulo: 'Juan José de Haro’s website: education, AI and free software',
   buscar_aria: 'Search for a resource',
   buscar_ph: 'Search: groups, exam…',
   idioma_t: 'Language',
@@ -596,6 +608,9 @@ TEXTOS.en = {
   recursos: (n) => `${n} ${n === 1 ? 'resource' : 'resources'}`,
   seleccion: (cuantos) => `A selection of ${cuantos}`,
   ya_no_estan: 'These resources are no longer available',
+  autor_cartel: 'About the author',
+  autor_t: 'About the author',
+  autor: `<h3>Juan José de Haro</h3><p class="cargo">PhD in Biology · teacher of Biology, Mathematics and Digital Skills</p><p>His work focuses on artificial intelligence in education, free software and open educational resources. Everything he does is in this school: apps, guides, books and AI assistants, together with the <a href="https://educacion.bilateria.org/">Bilateria</a> blog and the <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a>.</p><p>He set up the teacher communities <a href="https://t.me/ChatGPTedu">ChatGPT-IA-edu</a>, <a href="https://t.me/vceduca">Vibe Coding Educativo</a> and <a href="https://t.me/eXeLearning">eXeLearning</a> on Telegram, which he runs with other people. He has given courses and talks for INTEF and several Spanish regional governments, and is the author of the <a href="https://jjdeharo.github.io/miae/">MIAE</a> and of the <a href="https://vibe-coding-educativo.github.io/vibe-responsable/">Vibe coding responsable</a> guide.</p><p>An entomologist by training, he shares his observations of insects and other species on <a href="https://www.inaturalist.org/observations?place_id=any&amp;user_id=jjdeharo&amp;verifiable=any">iNaturalist</a>.</p><p class="perfiles"><a href="https://educacion.bilateria.org/">Blog</a><a href="https://github.com/jjdeharo">GitHub</a><a href="https://scholar.google.es/citations?user=qDZ1GOUAAAAJ&amp;hl=es">Google Scholar</a><a href="https://orcid.org/0000-0002-8064-5583">ORCID</a><a href="https://www.inaturalist.org/observations?place_id=any&amp;user_id=jjdeharo&amp;verifiable=any">iNaturalist</a><a href="https://www.linkedin.com/in/jjdeharo">LinkedIn</a><a href="https://bsky.app/profile/jjdeharo.bsky.social">Bluesky</a><a href="https://x.com/jjdeharo">X</a><a href="#leer/pago">Books</a></p>`,
   creditos_t: 'Credits and use of AI',
   creditos_corto: 'Credits',
   // Search
