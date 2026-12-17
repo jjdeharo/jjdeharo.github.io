@@ -121,8 +121,9 @@ const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-al
 // La de los asistentes está en el hueco estrecho de la escalera: su dibujo se recorta por los lados (lo principal va en el centro)
 const ESTRECHAS = ['casa', 'asistentes'];
 const aula = (t) => `<a class="aula${ESTRECHAS.includes(t.id) ? ' estrecha' : ''}" style="--pared:${t.pared};--letra:${t.texto}" href="#${t.id}" id="aula-${t.id}" aria-describedby="frase-${t.id}"><svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use href="#d-${t.id}"/></svg><em class="frase" id="frase-${t.id}" aria-hidden="true" data-tf="${t.id}">${esc(t.frase)}</em><span class="losa"><b data-tn="${t.id}">${esc(t.nombre)}</b> <small>${cuenta(t.id)}<span class="oculto" data-k="sr_recursos"> recursos</span></small></span></a>`;
-// La puerta, abajo en el centro, lleva a toda la escuela
-const puerta = `<a class="hueco puerta" href="#todas" title="Todo, por orden alfabético" data-ka="title:hueco_todas_t"><svg viewBox="0 0 150 250" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><use href="#d-puerta"/></svg><span class="losa"><b><span class="ancho" data-k="hueco_todas">Todo</span><span class="estrecho" data-k="todo_instituto">Toda la escuela</span></b></span></a>`;
+// La puerta, abajo en el centro, lleva a toda la escuela, con el total como las aulas: todo lo que hay, también los libros
+// de pago (que no cuentan en los «recursos libres» de la descripción)
+const puerta = `<a class="hueco puerta" href="#todas" title="Todo, por orden alfabético" data-ka="title:hueco_todas_t"><svg viewBox="0 0 150 250" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><use href="#d-puerta"/></svg><span class="losa"><b><span class="ancho" data-k="hueco_todas">Todo</span><span class="estrecho" data-k="todo_instituto">Toda la escuela</span></b> <small>${apps.length}<span class="oculto" data-k="sr_recursos"> recursos</span></small></span></a>`;
 // Las aulas, planta a planta, en el orden de datos/temas.json; en la columna estrecha del centro, de arriba abajo, «Otros
 // proyectos» (id casa, que antes era la casa de fuera), los asistentes y la puerta
 const A = temas.filter((t) => !ESTRECHAS.includes(t.id)).map(aula), [casa, asistentes] = ESTRECHAS.map((id) => aula(temas.find((t) => t.id === id)));

@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.28.4 · 2026-12-17
+
+- La puerta «Todo» lleva el total de recursos, como las aulas, contando también los libros de pago: hoy, 219. La imagen para redes lo enseña.
+- En pantallas anchas, el cartel «Sobre el autor» cuelga algo más bajo para no tocar la nube del botón de día y noche.
+
 ## 1.28.3 · 2026-12-17
 
 - En tableta y móvil, la prensa ocupa unos dos tercios del ancho, a escala con el edificio, en lugar de todo.

@@ -769,7 +769,7 @@ footer p { margin: 0; text-align: center; }
 /* «Sobre el autor»: el cartel cuelga de un brazo de hierro. En escritorio sale de la pared derecha, a la altura de la
    primera planta, sobre la prensa (con la ventana baja el edificio se encoge y el rótulo de la prensa sube: el cartel
    sube con él, sin pasar del alero); en tableta y móvil, del borde derecho de la fila de la puerta (--fila-puerta, de web.js) */
-.cartel-autor { position: absolute; z-index: 2; left: 100%; top: clamp(36px, calc(100% - 420px), 56px); width: min(150px, calc(var(--casa) + var(--aire) - 6px)); height: 70px; text-decoration: none; }
+.cartel-autor { position: absolute; z-index: 2; left: 100%; top: clamp(36px, calc(100% - 420px), 84px); width: min(150px, calc(var(--casa) + var(--aire) - 6px)); height: 70px; text-decoration: none; }
 .cartel-autor .brazo { position: absolute; left: 0; top: 0; right: 0; height: 5px; border-radius: 2px; background: #2c3446; }
 .cartel-autor .brazo::before { content: ''; position: absolute; left: 0; top: 0; width: 5px; height: 18px; border-radius: 2px; background: #2c3446; }
 .cartel-autor .cadenas { position: absolute; left: 22%; right: 10%; top: 5px; height: 12px; border: dashed #2c3446; border-width: 0 2px; }

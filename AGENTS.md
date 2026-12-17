@@ -38,7 +38,8 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   El nombre no se traduce. Su subtítulo es «La web de Juan José de Haro: educación, IA y software libre», y en el
   móvil no sale (decidido el 17-12-2026); la misma frase abre la descripción de la página y la tarjeta para redes.
   El cartel de la pared lleva a «Sobre el autor» (`#autor`), con su presentación y sus perfiles, sin correo. La descripción sigue con
-  «N recursos libres», sin volver a «aplicaciones y recursos gratuitos». El título dice «recursos educativos».
+  «N recursos libres», sin volver a «aplicaciones y recursos gratuitos». La puerta «Todo» lleva el total que se ve,
+  con los libros de pago incluidos (ADR 6). El título dice «recursos educativos».
 - La página está en cinco idiomas (ADR 9). Al añadir o cambiar una aplicación del catálogo, su
   frase va también en `datos/idiomas/ca.json`, `gl.json`, `eu.json` y `en.json` (los nombres no
   se traducen); un tema nuevo o un apartado, igual. Un texto nuevo de la interfaz lleva su clave en

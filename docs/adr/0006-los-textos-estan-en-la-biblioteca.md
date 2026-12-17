@@ -30,7 +30,7 @@ propio apartado, «Libros de pago», porque son de pago: el cuaderno de la PAU d
 2.ª edición de *Programación y estadística con R* y *Python 3 en la Escuela*. Llevan
 `"pago": true` en el catálogo: su ficha dice «De pago · Amazon», también fuera de su aula
 (en el buscador, en «Todo»), y no cuentan en el total de la descripción de la página, que habla de recursos
-libres (hasta el 17-12-2026 el total iba en el subtítulo). Su imagen es la cubierta de Amazon. Solo entra la edición que está a la venta: la
+libres (hasta el 17-12-2026 el total iba en el subtítulo). El total que se ve, en la puerta «Todo» como el número de cada aula, cuenta todo lo que hay, también los libros de pago (desde la 1.28.4, a petición suya). Su imagen es la cubierta de Amazon. Solo entra la edición que está a la venta: la
 1.ª edición de R y el libro de Julia, sustituidos o retirados, no.
 
 Los textos se añaden a mano en `datos/catalogo.json`, sin `alta`, para que no llenen
