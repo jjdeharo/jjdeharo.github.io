@@ -42,6 +42,40 @@
   document.documentElement.dataset.tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
   document.documentElement.classList.add('con-js');
 </script>
+<script>
+  // Contador de visitas (ADR 13; el mismo del Diario de IA Educativa). El navegador recuerda qué páginas y recursos ha
+  // contado en la visita en curso, que acaba tras 30 minutos sin abrir nada; a bilateria.org solo le llega la suma: la
+  // página o el recurso y si empieza una visita. Sin cookies ni datos de quien lee. La cuenta caduca a los 13 meses de
+  // guardarse y las visitas no la alargan (AEPD, «Uso de cookies para herramientas de medición de audiencia», 2024,
+  // garantía 2). No cuenta los robots, los navegadores automatizados, lo que no es la portada de jjdeharo.github.io (las
+  // otras webs de esa dirección comparten su memoria) ni los navegadores marcados con ?nocontar=1 (?nocontar=0 lo deshace).
+  // El panel marca así el navegador desde el que se entra, con un salto de ida y vuelta (volver=1; la vuelta es fija).
+  window.contarVisita = window.contarRecurso = () => {};
+  try { (() => {
+    const s = localStorage, q = new URLSearchParams(location.search), M = 18e5, ahora = Date.now();
+    if (q.get('nocontar') === '1') s.setItem('iesb.nocontar', '1'); else if (q.get('nocontar') === '0') s.removeItem('iesb.nocontar');
+    if (q.get('volver') === '1') { location.replace('https://bilateria.org/app/ies-bilateria/?marcado=1'); return; }
+    let c = +s.getItem('iesb.desde');
+    if (c && ahora - c > 395 * 864e5) {
+      const v = JSON.parse(s.getItem('iesb.visita') || 'null');
+      s.removeItem('iesb.visita'); s.removeItem('iesb.desde'); c = 0;
+      if (v && ahora - v.t < M) s.setItem('iesb.visita', JSON.stringify(v)); // la visita en curso no vuelve a contar
+    }
+    if (!c && s.getItem('iesb.visita') !== null) s.setItem('iesb.desde', ahora);
+    if (location.hostname !== 'jjdeharo.github.io' || !/^\/(index\.html)?$/.test(location.pathname) || navigator.webdriver
+      || s.getItem('iesb.nocontar') || /bot|crawl|spider|slurp|preview|lighthouse|headless/i.test(navigator.userAgent)) return;
+    const contar = (clave, datos) => {
+      const t = Date.now(); let v = JSON.parse(s.getItem('iesb.visita') || 'null');
+      const nueva = !v || !(t - v.t < M);
+      if (nueva) v = { t, p: [] };
+      const cuenta = !v.p.includes(clave); v.t = t; if (cuenta) v.p.push(clave);
+      s.setItem('iesb.visita', JSON.stringify(v)); if (!s.getItem('iesb.desde')) s.setItem('iesb.desde', t);
+      if (nueva || cuenta) navigator.sendBeacon('https://bilateria.org/app/ies-bilateria/contar.php', new URLSearchParams({ n: nueva ? '1' : '0', ...(cuenta ? datos : {}) }));
+    };
+    window.contarVisita = (ruta, titulo) => contar('p:' + ruta, { p: ruta, t: titulo });
+    window.contarRecurso = (id, nombre) => contar('r:' + id, { r: id, tr: nombre });
+  })(); } catch {}
+</script>
 </head>
 <body>
 <svg class="defs" width="0" height="0" aria-hidden="true"><defs>
@@ -50,7 +84,7 @@
 
 <header>
   <div class="titulo">
-    <h1><a href="#">IES Bilateria</a></h1>
+    <h1><a href="#"><svg class="escudo" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 24 32 6l28 18z" fill="#d85a3f"/><path d="M8 24h48v36H8z" fill="#f3b73b"/><g><path d="M13 28h17v12H13z" fill="#4b3f83"/><path d="M34 28h17v12H34z" fill="#9fdcc0"/><path d="M13 45h17v12H13z" fill="#ff9d7e"/><path d="M34 45h17v12H34z" fill="#3f7fd0"/></g></svg>IES Bilateria</a></h1>
     <p data-k="subtitulo" data-p="{{TOTAL}}">{{TOTAL}} recursos libres de Juan José de Haro</p>
   </div>
   <form role="search" id="buscador">
@@ -88,7 +122,7 @@
     <p>Esta página está hecha con IA, en el <a href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a> (cocreación), con Claude. El autor ha decidido la organización y el diseño, y ha probado la página para detectar errores y aspectos que mejorar. La accesibilidad y el funcionamiento se comprueban además con pruebas automáticas en cada cambio.</p>
     <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">Evaluación VCER de la versión 1.10.1: Recomendable (100 %), diciembre de 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Informe completo</a>.</p>
     <h3>Privacidad</h3>
-    <p>Esta página no pide ni guarda datos y no se comunica con ningún otro servidor: los artículos del blog y las noticias del Diario se copian en ella. Solo el pódcast de algunos artículos se reproduce desde Internet Archive, y únicamente si se pulsa para escucharlo.</p>
+    <p>Esta página no pide datos ni usa cookies. Para saber cuántas visitas recibe, qué partes se leen y qué recursos se abren, el navegador guarda la hora de la última visita y envía a bilateria.org, el servidor del autor, solo qué página o qué recurso se ha abierto; no se guarda la dirección IP ni nada que identifique a quien la visita. Lo guardado en el navegador se borra a los 13 meses; las cifras se guardan 25 meses, y después solo queda el total de cada año. Los artículos del blog y las noticias del Diario se copian en la página. Solo el pódcast de algunos artículos se reproduce desde Internet Archive, y únicamente si se pulsa para escucharlo.</p>
     <h3>Licencias</h3>
     <p>© 2026 <a href="https://bilateria.org">Juan José de Haro</a>. El <a href="https://github.com/jjdeharo/jjdeharo.github.io">código</a> se publica con la licencia <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, y los textos, los dibujos y las capturas, con <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>, salvo el material de otros:</p>
     <ul>

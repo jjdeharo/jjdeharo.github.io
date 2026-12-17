@@ -1,5 +1,14 @@
 # Cambios
 
+## 1.26.0 · 2026-12-17
+
+- Contador de visitas, como el del Diario de IA Educativa: cuenta las visitas, las páginas que se ven y las veces que se abre cada recurso, sin cookies ni datos de quien visita. Las cifras se ven en un panel privado. El apartado de privacidad de los créditos lo explica, en los cinco idiomas.
+
+## 1.25.0 · 2026-12-17
+
+- Dentro de las aulas y en las búsquedas, la cabecera lleva delante de «IES Bilateria» el instituto en pequeño (el dibujo del icono de la pestaña), que lleva a la portada.
+- El cartel de los grupos de Telegram mide solo lo que ocupan los grupos, y su lema, «Punto de encuentro y debate docente», va encima del cartel, como las letras que se apoyan en lo alto de un letrero.
+
 ## 1.24.1 · 2026-12-17
 
 - Se retira «Enlaces de Mermaid», que deja de estar publicada.

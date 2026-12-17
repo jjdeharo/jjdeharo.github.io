@@ -18,3 +18,4 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [10](0010-los-asistentes-de-ia-tienen-su-aula-en-el-hueco-de-la-escalera.md) | Los asistentes de IA tienen su propia aula, en el hueco de la escalera | aceptado |
 | [11](0011-los-recursos-relacionados-directamente-se-enlazan-en-su-ficha.md) | Los recursos relacionados directamente se enlazan en su ficha | aceptado |
 | [12](0012-las-etiquetas-de-aula-llevan-a-la-ficha-y-la-senalan.md) | Las etiquetas de aula llevan a la ficha y la señalan | aceptado |
+| [13](0013-contador-de-visitas-sin-datos-de-quien-visita.md) | Contador de visitas y de recursos abiertos, sin datos de quien visita | aceptado |

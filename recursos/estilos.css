@@ -44,6 +44,10 @@ header { display: flex; align-items: center; gap: 16px 24px; padding: 18px clamp
 .titulo { flex: 1; }
 h1 { margin: 0; font-size: clamp(1.6rem, 2.7vw, 2.5rem); line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; }
 h1 a { text-decoration: none; }
+/* Dentro de un aula o en una búsqueda, el instituto en pequeño (el de la pestaña) delante del nombre, que lleva a la portada */
+h1 a { display: inline-flex; align-items: center; gap: .35em; }
+.escudo { display: none; flex: none; width: 1.5em; height: 1.5em; }
+.dentro .escudo { display: block; }
 .titulo p { margin: 4px 0 0; color: var(--tinta); text-wrap: balance; }
 #buscador { position: relative; width: min(440px, 42vw); }
 #buscador svg { position: absolute; left: 14px; top: 14px; width: 22px; height: 22px; fill: none; stroke: var(--tinta-suave); stroke-width: 2.4; stroke-linecap: round; pointer-events: none; }
@@ -137,7 +141,9 @@ main { flex: 1; display: flex; flex-direction: column; }
 .grupos { left: auto; right: 0; display: flex; align-items: stretch; gap: 0; padding: 3px 4px; }
 .grupos > svg { position: absolute; left: -15px; top: -13px; width: 30px; }
 .grupos { flex-wrap: wrap; justify-content: center; }
-.grupos .lema { flex: 1 0 100%; margin: 0 0 2px; padding: 0 12px; font-size: .66rem; font-weight: 700; line-height: 1.15; text-align: center; }
+/* El lema, encima del cartel, como las letras que se apoyan en lo alto de un letrero; fuera del cartel, para que este mida
+   solo lo que ocupan los grupos */
+.grupos .lema { position: absolute; left: 50%; bottom: calc(100% + 1px); transform: translateX(-50%); margin: 0; white-space: nowrap; font-size: .76rem; font-weight: 800; line-height: 1.1; letter-spacing: .01em; color: var(--tinta); }
 .grupos a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 2px 2px; border-radius: 5px; color: inherit; text-decoration: none; }
 .grupos img { flex: none; width: 28px; height: 28px; border-radius: 50%; }
 .letrero.grupos span { font-size: .62rem; line-height: 1.1; text-align: center; }
@@ -158,7 +164,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 @media (min-width: 1401px) and (min-height: 860px) {
   .grupos img { width: 34px; height: 34px; }
   .letrero.grupos span { font-size: .7rem; }
-  .grupos .lema { font-size: .76rem; }
+  .grupos .lema { font-size: .88rem; }
   .grupos > svg { width: 36px; left: -18px; top: -8px; }
   .letrero b { font-size: 1.75rem; }
   .letrero > span { font-size: 1.05rem; }
@@ -671,7 +677,7 @@ footer p { margin: 0; text-align: center; }
 /* Móvil, dentro: la cabecera en una fila y lo demás bajo, para que las aplicaciones se vean sin desplazarse */
 @media (max-width: 640px) {
   .dentro header { flex-wrap: nowrap; gap: 10px; padding-top: 10px; }
-  .dentro .titulo { flex: none; } .dentro h1 { width: min-content; font-size: 1.05rem; }
+  .dentro .titulo { flex: none; } .dentro h1 { width: min-content; font-size: 1.05rem; } .dentro .escudo { width: 1.9em; height: 1.9em; }
   .dentro #buscador { order: 0; flex: 1; width: auto; }
   .dentro .idioma { padding: 0 10px; } .dentro .idioma span { display: none; }
   #vista { margin-top: 10px; }

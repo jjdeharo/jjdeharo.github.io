@@ -41,4 +41,8 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   se traducen); un tema nuevo o un apartado, igual. Un texto nuevo de la interfaz lleva su clave en
   los cinco idiomas de `recursos/textos.js` (`data-k`, `data-kh` o `data-ka` si está en el HTML).
   `construir.mjs` avisa de lo que falta por traducir.
+- El contador de visitas (ADR 13) cuenta en la plantilla y en `web.js`; su servidor, `ionos/estadisticas/`, se copia a
+  mano a `app/ies-bilateria/` del hosting de IONOS (`ssh ionos-webspace`), sin tocar el `config.php` de allí, que tiene
+  la contraseña. Panel: https://bilateria.org/app/ies-bilateria/. Si cambia lo que se cuenta, se cambia también el
+  párrafo de privacidad de los créditos, en los cinco idiomas.
 - Antes de dar un cambio por terminado, `npm run comprobar`.

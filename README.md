@@ -53,6 +53,7 @@ Los textos de la Biblioteca se añaden a mano en el catálogo. Su imagen la hace
 | La página | `herramientas/plantilla.html`, `recursos/estilos.css` y `recursos/web.js` |
 | Los textos de la página en cada idioma | `recursos/textos.js` |
 | Los temas y las frases en catalán, gallego, euskera e inglés | `datos/idiomas/` |
+| El contador de visitas y su panel (ADR 13) | la cabecera de `herramientas/plantilla.html`, el final de `recursos/web.js` y `ionos/estadisticas/`, que se copia a mano al hosting |
 
 Después, `node herramientas/construir.mjs` rehace `index.html`, que no se edita a
 mano. Con `npm install`, `npx playwright install chromium firefox` y

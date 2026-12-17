@@ -493,6 +493,7 @@
 
   // Al entrar en un aula o salir de ella, el dibujo crece o vuelve a su sitio
   function cambiar() {
+    contarVista();
     const h = decodeURIComponent(location.hash.slice(1));
     // El tablón y el diario se abren, cambian y se cierran sobre lo que se estaba viendo, sin más cambios
     for (const [id, ventana] of ventanas) if (ventana.open && ventanaDe(h)?.[0] !== id) ventana.close();
@@ -629,4 +630,28 @@
   document.documentElement.classList.remove('traduciendo');
   pintar();
   if (location.hash.includes('/')) addEventListener('load', () => setTimeout(irAlApartado, 60));
+
+  // El contador (ADR 13; la cuenta, en la plantilla): cada vista suma con una ruta que es su dirección sin el # y un
+  // título en castellano. Las búsquedas suman todas juntas, sin las palabras, y las selecciones también
+  const VISTAS = { blog: 'Tablón del blog', diario: 'Diario de IA Educativa', todas: 'Todo el instituto', nuevas: 'Últimos recursos', azar: 'Al azar', creditos: 'Créditos' };
+  function contarVista() {
+    const h = decodeURIComponent(location.hash.slice(1)), [id, resto] = h.split('/');
+    if (!h) window.contarVisita('/', 'Portada');
+    else if (temasEs.has(id)) window.contarVisita('/' + id, temasEs.get(id).nombre);
+    else if (id === 'blog' && resto) window.contarVisita('/blog/' + resto, articulos.find((a) => a.slug === resto)?.titulo || resto);
+    else if (VISTAS[id]) window.contarVisita('/' + id, VISTAS[id]);
+    else if (h.startsWith('buscar=')) window.contarVisita('/buscar', 'Búsquedas');
+    else if (h.startsWith('apps=')) window.contarVisita('/seleccion', 'Selección de recursos');
+  }
+  contarVista(); // después, en cada cambio de vista (cambiar(), también al abrir el tablón y el Diario, que no cambian el hash)
+  // Un recurso se abre desde su ficha o desde el «Relacionado» de otra; no cuando se están eligiendo varios (lo impide
+  // ese modo con preventDefault)
+  const abrirRecurso = (e) => {
+    if (e.defaultPrevented || (e.type === 'auxclick' && e.button !== 1)) return;
+    const a = e.target.closest?.('a'), f = a?.matches('.abrir') && a.closest('.app[data-id]');
+    if (f) window.contarRecurso(f.dataset.id, f.querySelector('strong')?.textContent || '');
+    else if (a?.matches('.relacion a[data-r]')) window.contarRecurso(a.dataset.r, a.textContent);
+  };
+  addEventListener('click', abrirRecurso);
+  addEventListener('auxclick', abrirRecurso);
 })();

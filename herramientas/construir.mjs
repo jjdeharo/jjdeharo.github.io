@@ -105,7 +105,7 @@ for (const a of apps) for (const id of a.relacionados || []) {
   if (!porId.has(id)) { console.warn(`Relacionado que no está: ${a.id} → ${id}`); continue; }
   for (const [x, y] of [[a.id, id], [id, a.id]]) { if (!relacion.has(x)) relacion.set(x, []); if (!relacion.get(x).includes(y)) relacion.get(x).push(y); }
 }
-const enlace = (id) => `<a href="${esc(porId.get(id).url)}" target="_blank" rel="noopener" lang="es">${esc(porId.get(id).nombre)}</a>`;
+const enlace = (id) => `<a href="${esc(porId.get(id).url)}" data-r="${esc(id)}" target="_blank" rel="noopener" lang="es">${esc(porId.get(id).nombre)}</a>`;
 const relacionados = (a) => {
   const r = relacion.get(a.id) || [], c = a.coleccion && porId.get(a.coleccion);
   return (c ? `<small class="relacion"><span data-k="forma_parte">Forma parte de:</span> ${enlace(a.coleccion)}</small>` : '') +
