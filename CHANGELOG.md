@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.32.0 · 2026-12-18
+
+- El gato del tejado acompaña dentro de las aulas: sale por la puerta del aula, llega en poco más de 2 segundos y se sienta en el suelo. En la Biblioteca no entra, porque ya está dibujado durmiendo bajo la mesa.
+- Al sentarse sugiere un recurso del aula, con el enlace a su ficha: primero lo nuevo del último mes que no se ha abierto; si no hay, algo que no se haya abierto nunca. El bocadillo se queda hasta que se pulsa; al pulsar el gato, cambia de sitio y sugiere otro.
+- Para eso, el navegador apunta los recursos que se abren. No sale de él, se olvida a los 13 meses y lo dice el párrafo de privacidad de los créditos.
+
 ## 1.31.0 · 2026-12-18
 
 - El final de cada aula, más recogido: solo el plano de la escuela, centrado. Se quitan las puertas de las aulas de al lado, la de salir y la línea «Estás en», que repetían lo que ya dice el plano. Su puerta lleva ahora a «Todas las aulas».

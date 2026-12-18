@@ -65,6 +65,101 @@
     e.insertAdjacentHTML('afterbegin', dibujoDe(t.id, 'fondo', '.5 0 1 250', 'none') + dibujoDe(t.id, 'dibujo'));
     return e;
   }
+  // El gato acompaña dentro (ADR 18): sale por la puerta del aula (en el móvil, entra por la izquierda) y se sienta en el
+  // suelo libre, entre la puerta y el dibujo (al entrar, en 2,2 s como mucho), y al sentarse sugiere un recurso del aula
+  // (lo nuevo o lo que no se ha abierto) en un bocadillo que se queda hasta que se pulsa. Al pulsarlo, cambia de sitio y sugiere otro; por su cuenta, de vez
+  // en cuando, solo cambia de sitio y vuelve a decir lo mismo. En la Biblioteca no entra: ya está dibujado, durmiendo bajo la mesa
+  // Los recursos que se abren, para que el gato no sugiera los que ya se conocen: solo en este navegador, sin enviarse a
+  // ningún sitio, y cada uno se olvida a los 13 meses, como lo demás que se guarda (ADR 13)
+  const ABIERTOS = 'bilateria-abiertos';
+  const abiertos = () => {
+    let a = {}; try { a = JSON.parse(localStorage.getItem(ABIERTOS)) || {}; } catch { /* sin nada guardado */ }
+    const limite = new Date(Date.now() - 395 * 864e5).toISOString().slice(0, 10);
+    for (const [id, dia] of Object.entries(a)) if (dia < limite) delete a[id];
+    return a;
+  };
+  const apuntarAbierto = (e) => {
+    const a = e.target.closest?.('.app .abrir'), f = a?.closest('.app');
+    if (!f || (a.getAttribute('href') || '#').startsWith('#') || document.body.classList.contains('eligiendo')) return;
+    const todos = abiertos(); todos[f.dataset.id] = new Date().toISOString().slice(0, 10);
+    try { localStorage.setItem(ABIERTOS, JSON.stringify(todos)); } catch { /* vale para esta visita */ }
+  };
+  document.addEventListener('click', apuntarAbierto); document.addEventListener('auxclick', apuntarAbierto);
+  function gatoEnElAula(t) {
+    const escena = contenido.querySelector('.escena'), modelo = $('.tejado .gato');
+    if (!escena || !modelo || t.id === 'leer') return;
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const boton = el('button', { type: 'button', class: 'gato-aula', 'aria-label': T('gato_t') });
+    const svg = modelo.cloneNode(true); svg.setAttribute('class', 'gato'); svg.removeAttribute('style');
+    boton.append(svg);
+    const bocadillo = el('p', { class: 'bocadillo', 'aria-live': 'polite' }); bocadillo.hidden = true;
+    escena.append(boton, bocadillo);
+    // el suelo libre, en px desde el borde izquierdo de la escena
+    const tramo = () => {
+      const e = escena.getBoundingClientRect(), puerta = escena.querySelector('.salir-arriba'), d = escena.querySelector('.dibujo').getBoundingClientRect();
+      const p = puerta && getComputedStyle(puerta).display !== 'none' ? puerta.getBoundingClientRect() : null, medio = boton.offsetWidth / 2 + 8;
+      return [p ? p.right - e.left + medio : 24 + medio, d.left - e.left - medio];
+    };
+    let aqui, anda = false, ultima = '';
+    const ir = (x, despues, prisa) => {
+      boton.classList.toggle('izq', x < aqui);
+      const px = Math.abs(x - aqui); aqui = x;
+      if (quieto || px < 2) { boton.style.left = x + 'px'; despues?.(); return; }
+      anda = true; svg.classList.remove('mueve'); svg.classList.add('anda');
+      boton.style.transitionDuration = Math.min(px / 90, prisa ? 2.2 : Infinity).toFixed(2) + 's';
+      boton.style.left = x + 'px';
+      boton.addEventListener('transitionend', () => { anda = false; svg.classList.remove('anda'); svg.classList.add('mueve'); despues?.(); }, { once: true });
+    };
+    const otroSitio = () => {
+      const [a, b] = tramo(); if (b - a < 10) return aqui;
+      for (let i = 0; i < 20; i++) { const x = a + Math.random() * (b - a); if (Math.abs(x - aqui) >= 60) return x; }
+      return a + Math.random() * (b - a);
+    };
+    const decir = () => {
+      bocadillo.hidden = false;
+      const e = escena.clientWidth, w = bocadillo.offsetWidth;
+      bocadillo.style.left = Math.min(Math.max(aqui - w / 2, 8), e - w - 8) + 'px';
+      bocadillo.style.bottom = `calc(4% + ${boton.offsetHeight + 12}px)`;
+      bocadillo.style.setProperty('--pico', (aqui - parseFloat(bocadillo.style.left)) + 'px');
+    };
+    // Qué sugiere: lo llegado en el último mes que no se ha abierto, empezando por lo más nuevo; si no hay, algo que no se
+    // haya abierto; si ya se ha abierto todo, cualquiera. Nunca lo mismo dos veces seguidas, si hay otra cosa
+    const sugerir = () => {
+      const todas = [...contenido.querySelectorAll('.apps .app')], ya = abiertos();
+      const sinAbrir = todas.filter((f) => !ya[f.dataset.id]), mes = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+      const nuevas = sinAbrir.filter((f) => (f.dataset.alta || '') >= mes).sort((a, b) => b.dataset.alta.localeCompare(a.dataset.alta));
+      const [grupo, clave] = nuevas.length ? [nuevas, 'gato_nuevo'] : sinAbrir.length ? [sinAbrir, 'gato_prueba'] : [todas, 'gato_todo'];
+      const posibles = grupo.length > 1 ? grupo.filter((f) => f.dataset.id !== ultima) : grupo;
+      if (!posibles.length) return;
+      const f = clave === 'gato_nuevo' ? posibles[0] : posibles[Math.floor(Math.random() * posibles.length)]; ultima = f.dataset.id;
+      const ap = f.dataset.temas.split(' ').find((x) => x.split(':')[0] === t.id)?.split(':')[1];
+      const destino = `#${t.id}/${ap ? ap + '/' : ''}${f.dataset.id}`;
+      const enlace = el('a', { href: destino }, f.querySelector('.abrir strong')?.textContent || f.dataset.id);
+      enlace.onclick = (ev) => { ev.preventDefault(); history.replaceState(null, '', destino); bocadillo.hidden = true; senalar(f); };
+      bocadillo.replaceChildren(el('small', {}, T(clave)), enlace);
+      decir();
+    };
+    // entra: por la puerta, o por la izquierda si no hay puerta
+    requestAnimationFrame(() => {
+      const [a, b] = tramo();
+      if (b - a < 10) { boton.remove(); return; }
+      const puerta = escena.querySelector('.salir-arriba');
+      const p = puerta && getComputedStyle(puerta).display !== 'none' ? puerta.querySelector('svg').getBoundingClientRect() : null;
+      aqui = p ? p.left + p.width / 2 - escena.getBoundingClientRect().left : -boton.offsetWidth;
+      boton.style.left = aqui + 'px';
+      boton.classList.add('dentro');
+      requestAnimationFrame(() => ir(a + Math.random() * (b - a), sugerir, true));
+    });
+    boton.onclick = () => { if (anda) return; bocadillo.hidden = true; ir(otroSitio(), sugerir); };
+    const porSuCuenta = () => setTimeout(() => {
+      if (!boton.isConnected) return;
+      if (!document.hidden && !anda) { const hablaba = !bocadillo.hidden; bocadillo.hidden = true; ir(otroSitio(), hablaba ? decir : null); }
+      porSuCuenta();
+    }, 40000 + Math.random() * 40000);
+    porSuCuenta();
+    // si cambia el ancho y se queda fuera del suelo libre, vuelve a él
+    new ResizeObserver(() => { if (anda || aqui === undefined) return; const [a, b] = tramo(); if (aqui < a || aqui > b) { aqui = Math.min(Math.max(aqui, a), Math.max(a, b)); boton.style.left = aqui + 'px'; } if (!bocadillo.hidden) decir(); }).observe(escena);
+  }
   const enFachada = () => [...document.querySelectorAll('.plantas > :is(.aula, .hueco)')].map((a) => {
     const id = a.getAttribute('href').slice(1), t = temas.find((x) => x.id === id);
     // la puerta del edificio saca a la fachada, como la del aula
@@ -106,6 +201,7 @@
     etiquetas(t.id);
     apps.append(plano(t));
     contenido.replaceChildren(escena(t, fichasDe(t).length), cabeza, apps);
+    gatoEnElAula(t);
     medir(); marcar();
     document.title = `${t.nombre}. Escuela Bilateria`;
   }

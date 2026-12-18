@@ -29,6 +29,7 @@ solo por el tejado, y que de vez en cuando caminara también por su cuenta.
   ese sitio no está libre en la pantalla de ahora, se sienta en el libre más cercano.
 - Si el equipo pide menos animaciones, aparece directamente en el sitio nuevo, sin andar ni mover la cola.
 - No salta fuera del tejado (a la valla o al quiosco): la altura es demasiada para que resulte creíble.
+- Dentro de las aulas acompaña un gato igual, que entra por la puerta del aula y sugiere recursos ([ADR 18](0018-el-gato-acompana-dentro-de-las-aulas.md)).
 
 ## Alternativas descartadas
 

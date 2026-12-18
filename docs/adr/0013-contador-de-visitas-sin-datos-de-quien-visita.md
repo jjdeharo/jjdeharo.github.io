@@ -65,3 +65,6 @@ otro servidor. Se cambió ese párrafo, en los cinco idiomas; no hace falta avis
 - Panel, con un usuario de prueba que se borró después, en los tres navegadores, en escritorio y móvil,
   con tema claro y oscuro: cifras, gráfica y tablas correctas, sin errores ni desbordamiento. Los datos
   de prueba se borraron.
+
+Desde la 1.32.0, el navegador guarda también la lista de recursos abiertos, solo para que el gato de las aulas no sugiera
+los ya conocidos ([ADR 18](0018-el-gato-acompana-dentro-de-las-aulas.md)): no se envía al contador ni a ningún otro sitio.

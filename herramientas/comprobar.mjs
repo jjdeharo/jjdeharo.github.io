@@ -150,6 +150,21 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       if (!total || vistas !== total) mal(`${t.id}: anuncia ${total} y muestra ${vistas}`);
       await revisar(t.id);
     }
+    // El gato entra en el aula, sugiere un recurso de ella al sentarse y otro al pulsarlo, que lleva a su ficha señalada; en la Biblioteca no entra
+    await p.evaluate(() => { location.hash = 'mates'; scrollTo(0, 0); });
+    await p.waitForFunction(() => { const g = document.querySelector('.gato-aula'); return g && g.classList.contains('dentro') && !g.querySelector('.anda'); }, null, { timeout: 20000 }).catch(() => mal('el gato no entra en el aula'));
+    if (!(await p.locator('.bocadillo a').isVisible())) mal('el gato no sugiere nada al sentarse al entrar');
+    await p.locator('.gato-aula').click();
+    const sugiere = await p.locator('.bocadillo a').waitFor({ state: 'visible', timeout: 20000 }).then(() => true, () => false);
+    if (!sugiere) mal('el gato no sugiere un recurso');
+    else {
+      await p.locator('.bocadillo a').click();
+      await p.waitForTimeout(200);
+      if (!(await p.evaluate(() => { const f = document.querySelector('.app.senalada'); return f && location.hash.endsWith('/' + f.dataset.id) && document.querySelectorAll('.gato-aula').length === 1; }))) mal('la sugerencia del gato no lleva a la ficha');
+    }
+    await p.evaluate(() => { location.hash = 'leer'; });
+    await p.waitForTimeout(300);
+    if (await p.locator('.gato-aula').count()) mal('el gato entra en la Biblioteca, donde ya está dibujado');
     // El cartel lleva a «Sobre el autor», con su título y los enlaces de fuera en otra pestaña
     await p.evaluate(() => { location.hash = ''; scrollTo(0, 0); });
     await p.waitForTimeout(100);
