@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.33.1 · 2026-12-18
+
+- Se quita «Frecuencia de especies», retirada.
+
 ## 1.33.0 · 2026-12-18
 
 - Cada recurso se enseña en un objeto de clase según lo que es: las aplicaciones, en una tableta; las páginas web, en una pantalla de ordenador; los libros, en un lector; los apuntes, en una libreta de espiral con algo de su materia; los documentos, en un portapapeles; la prensa, en un periódico; los programas para instalar, en un portátil; los bots, en un móvil con una conversación, y los asistentes, en una videollamada.

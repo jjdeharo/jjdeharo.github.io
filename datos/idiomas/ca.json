@@ -247,7 +247,6 @@
   "evaluacion-metodo": "Compara les notes d’abans i de després de canviar la manera d’ensenyar.",
   "igualdad-medias": "Prova amb bootstrap i amb la t de Student.",
   "kolmogorov": "Comprova si unes dades segueixen una distribució normal.",
-  "frecuencias-especies": "Calcula les freqüències de cada espècie en un mostreig.",
   "ficha-lectura": "Registre dels llibres llegits, amb el resum de cadascun.",
   "creador-prompts": "Emplena les parts variables d’un prompt desat en un fitxer.",
   "formulas-ia": "Passa les fórmules que escriu un xatbot a un format que admeten altres programes.",

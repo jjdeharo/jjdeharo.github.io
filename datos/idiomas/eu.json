@@ -247,7 +247,6 @@
   "evaluacion-metodo": "Irakasteko modua aldatu aurreko eta ondorengo notak alderatzen ditu.",
   "igualdad-medias": "Bootstrap eta Student-en t proba erabiltzen ditu.",
   "kolmogorov": "Datuek banaketa normala jarraitzen duten egiaztatzen du.",
-  "frecuencias-especies": "Laginketa batean espezie bakoitzaren maiztasunak kalkulatzen ditu.",
   "ficha-lectura": "Irakurritako liburuen erregistroa, bakoitzaren laburpenarekin.",
   "creador-prompts": "Fitxategi batean gordetako prompt baten atal aldakorrak betetzen ditu.",
   "formulas-ia": "Chatbot batek idatzitako formulak beste programa batzuek onartzen duten formatura pasatzen ditu.",

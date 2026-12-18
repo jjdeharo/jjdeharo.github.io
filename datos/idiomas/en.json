@@ -247,7 +247,6 @@
   "evaluacion-metodo": "Compares grades before and after a change in teaching method.",
   "igualdad-medias": "Compares means using bootstrapping and Student's t-test.",
   "kolmogorov": "Checks whether a data set follows a normal distribution.",
-  "frecuencias-especies": "Calculates how often each species occurs in a survey.",
   "ficha-lectura": "A record of books you've read, with a summary of each.",
   "creador-prompts": "Fills in the variable parts of a prompt saved in a file.",
   "formulas-ia": "Converts formulas written by a chatbot into a format other programs can use.",

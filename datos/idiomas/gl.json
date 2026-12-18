@@ -247,7 +247,6 @@
   "evaluacion-metodo": "Compara as notas de antes e despois de cambiar a forma de ensinar.",
   "igualdad-medias": "Proba con bootstrap e coa t de Student.",
   "kolmogorov": "Comproba se uns datos seguen unha distribución normal.",
-  "frecuencias-especies": "Calcula as frecuencias de cada especie nunha mostraxe.",
   "ficha-lectura": "Rexistro dos libros lidos, co seu resumo.",
   "creador-prompts": "Enche as partes variables dun prompt gardado nun ficheiro.",
   "formulas-ia": "Pasa as fórmulas que escribe un chatbot a un formato que admiten outros programas.",
