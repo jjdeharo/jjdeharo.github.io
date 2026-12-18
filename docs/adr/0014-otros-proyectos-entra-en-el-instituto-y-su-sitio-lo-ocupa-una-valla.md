@@ -29,11 +29,19 @@ durante un tiempo y, si no dice nada, las últimas novedades.
   el agente), su enlace y su fecha final (inclusive; si no la dice, una semana). Mientras haya avisos vigentes, se alternan con las
   novedades, uno y una, de modo que sus avisos ocupan la mitad del tiempo (si hay varios, se reparten esa mitad; lo pidió
   Juanjo el mismo día, al poner el primero, para que la valla no se quedara una semana con un solo cartel). Sin avisos,
-  solo pasan las novedades: los cinco últimos recursos con fecha de alta, que llevan a su ficha en su aula y la señalan (ADR 12), y el
-  último artículo del blog. La tarea diaria rehace la página, así que las novedades se ponen al día solas.
+  solo pasan las novedades: el último artículo del blog, el primero desde el 18-12-2026 (iba el último, y en una visita corta
+  no llegaba a verse), y los cinco últimos recursos con fecha de alta, que llevan a su ficha en su aula y la señalan (ADR 12). La tarea diaria rehace la página, así que las novedades se ponen al día solas.
 - **Caducan en el navegador**: web.js compara la fecha con la del día, así que un aviso deja de salir sin publicar nada.
-- **Cómo cambia**: un aviso cada 6 segundos, con un fundido corto; se para con el ratón encima o el foco dentro, con la
+- **Cómo cambia**: un aviso cada 6 a 9 segundos, con un fundido corto; se para con el ratón encima o el foco dentro, con la
   pestaña oculta y si el sistema pide menos animaciones. Sin JavaScript se ve el primero.
+- **Los ojos parpadean** (18-12-2026, pedido por Juanjo, «de vez en cuando de forma realista»), y el aviso cambia mientras
+  están cerrados: hacerlos coincidir también es idea suya. Para que no se note un ritmo de reloj, entre aviso y aviso pasan
+  de 6 a 9 segundos, al azar; en la mitad de ellos hay además un parpadeo suelto, y uno de cada ocho es doble. Los dos ojos
+  a la vez: 90 ms para cerrarse, 45 cerrados y 190 para abrirse. Baja el párpado de arriba, siguiendo la curva del ojo, y
+  el de abajo sube apenas; cerrado queda la línea de las pestañas. Son de un azul más claro que el fondo, porque del mismo
+  color parecía que el ojo desaparecía. Con el ratón encima, el aviso se queda quieto y los ojos siguen. Quietos del todo
+  si la valla no está a la vista, con la pestaña oculta o con menos animaciones. El trazado se calcula en `web.js`, porque
+  Safari no anima el de un SVG con CSS.
 - **En tableta y móvil**, a lo ancho y encima del edificio, con los ojos a un lado y el aviso al otro, sin postes, para
   que se vea sin bajar.
 
@@ -51,6 +59,6 @@ durante un tiempo y, si no dice nada, las últimas novedades.
 ## Validación
 
 Chromium, Firefox y WebKit, en escritorio, tableta y móvil, con tema claro y oscuro (capturas revisadas). Con dos avisos
-de prueba y el reloj simulado: el día 17 salen los dos y no las novedades; a los 6 segundos cambia; con el ratón encima
+de prueba y el reloj simulado: el día 17 salen los dos y no las novedades; a los 6 segundos, el intervalo que tenía entonces, cambia; con el ratón encima
 no; en catalán sale la traducción y el que no la tiene, en castellano; el día 19 queda solo el segundo, y el 21 vuelven
 las novedades. Pulsar la de un recurso lleva a su aula y lo señala. Los avisos de prueba se quitaron.

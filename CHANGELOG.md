@@ -1,5 +1,13 @@
 # Cambios
 
+## 1.39.0 · 2026-12-18
+
+- Los ojos de la valla de novedades parpadean, y el aviso cambia mientras están cerrados.
+- El último artículo del blog sale el primero entre las novedades de la valla, antes que los recursos nuevos.
+- En la ficha ampliada, pulsar una de las aulas de «Está en» cierra la ficha y lleva a ese recurso en el aula.
+- Los documentos con PDF o EPUB se pueden leer en PageKeeper desde su ficha ampliada.
+- Al salir de un aula por la puerta, el gato sale de dentro de la torre de la campana y se sienta a su lado.
+
 ## 1.38.0 · 2026-12-18
 
 - Se quitan cinco aplicaciones que se abrían en Gemini y que Gemini o Gemini Notebook ya hacen de serie: Tutor IA, Tutor socrático, Asistente de estudio inteligente, Tutor del teorema de Bayes y Tutor de diseño experimental.

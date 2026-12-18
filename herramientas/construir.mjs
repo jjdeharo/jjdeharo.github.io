@@ -128,9 +128,10 @@ const relacionados = (a) => {
     (r.length ? `<small class="relacion"><span data-k="${r.length > 1 ? 'relacionados' : 'relacionado'}">${r.length > 1 ? 'Relacionados:' : 'Relacionado:'}</span> ${r.map(enlace).join(', ')}</small>` : '');
 };
 // Toda la ficha abre la aplicación (.abrir la cubre entera), menos las etiquetas, que llevan a su aula, y los relacionados.
+// El PDF o EPUB de un documento (`archivo`, uno o uno por idioma) se puede leer en PageKeeper desde la ficha ampliada (ADR 19).
 // Lo que es de pago (los libros de Amazon) lo dice en la ficha y no cuenta en el total de «recursos libres». Los asistentes
 // dicen que se abren en Gemini Notebook, que pide entrar con una cuenta de Google
-const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-alta="${a.alta}"` : ''} data-temas="${a.temas.join(' ')}" data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${objeto(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong lang="es">${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${relacionados(a)}${a.pago ? '<b class="pago" data-k="de_pago">De pago · Amazon</b>' : ''}${a.cuaderno ? '<b class="cuaderno" data-k="cuaderno_google">Gemini Notebook · cuenta de Google</b>' : ''}${donde(a)}</article>`;
+const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-alta="${a.alta}"` : ''} data-temas="${a.temas.join(' ')}"${a.archivo ? ` data-archivo="${esc(JSON.stringify(typeof a.archivo === 'string' ? { es: a.archivo } : a.archivo))}"` : ''} data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${objeto(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong lang="es">${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${relacionados(a)}${a.pago ? '<b class="pago" data-k="de_pago">De pago · Amazon</b>' : ''}${a.cuaderno ? '<b class="cuaderno" data-k="cuaderno_google">Gemini Notebook · cuenta de Google</b>' : ''}${donde(a)}</article>`;
 
 // La de los asistentes está en el hueco estrecho de la escalera: su dibujo se recorta por los lados (lo principal va en el centro)
 const ESTRECHAS = ['casa', 'asistentes'];
@@ -159,7 +160,7 @@ const enSuAula = (a) => { const [id, ap] = a.temas[0].split(':'), t = temaPorId.
 const recientes = apps.filter((a) => a.alta).sort((a, b) => b.alta.localeCompare(a.alta)).slice(0, 5);
 const [ultimoArticulo] = json('datos/articulos.json');
 const OJOS = '<svg class="ojos" viewBox="0 0 200 64" aria-hidden="true">' +
-  [56, 144].map((x) => `<path d="M${x - 36} 32Q${x} 4 ${x + 36} 32Q${x} 60 ${x - 36} 32z" fill="#fffdf4"/><circle cx="${x}" cy="32" r="15" fill="#2f6fb5"/><circle cx="${x}" cy="32" r="10" fill="#3f8fd8"/><circle cx="${x}" cy="32" r="6.5" fill="#14182a"/><circle cx="${x + 4}" cy="27" r="3" fill="#fff"/><circle cx="${x}" cy="32" r="29" fill="none" stroke="#f2b632" stroke-width="6"/>`).join('') +
+  [56, 144].map((x) => `<path d="M${x - 36} 32Q${x} 4 ${x + 36} 32Q${x} 60 ${x - 36} 32z" fill="#fffdf4"/><circle cx="${x}" cy="32" r="15" fill="#2f6fb5"/><circle cx="${x}" cy="32" r="10" fill="#3f8fd8"/><circle cx="${x}" cy="32" r="6.5" fill="#14182a"/><circle cx="${x + 4}" cy="27" r="3" fill="#fff"/><g class="parpado" data-x="${x}"><path/><path/><path/></g><circle cx="${x}" cy="32" r="29" fill="none" stroke="#f2b632" stroke-width="6"/>`).join('') +
   '<path d="M80 26Q100 14 120 26" fill="none" stroke="#f2b632" stroke-width="6" stroke-linecap="round"/><path d="M27 27L6 20M173 27L194 20" fill="none" stroke="#f2b632" stroke-width="5" stroke-linecap="round"/></svg>';
 // Un ciprés pegado a la pared, detrás del borde de la valla: casi tan alto como el edificio, como uno de verdad junto a
 // tres plantas, con el contorno irregular del follaje, la luz por la derecha y unas vetas oscuras (80 × 500, se estira)
@@ -167,8 +168,8 @@ const CIPRES = '<svg class="cipres-pared" viewBox="0 0 80 500" preserveAspectRat
 const valla = CIPRES + `<div class="valla" id="valla"><a class="rotulo-valla" href="#nuevas" data-k="valla_rotulo" title="Los últimos recursos" data-ka="title:hueco_nuevas_t">Novedades</a>` +
   `<div class="tablero"><span class="focos" aria-hidden="true"><i></i><i></i></span><div class="cartel">${OJOS}<ul class="avisos">` +
   avisos.map((m, i) => `<li class="suyo"${m.hasta ? ` data-hasta="${m.hasta}"` : ''}><a${destino(m.url)}><strong data-vm="${i}" lang="es">${esc(m.texto.es)}</strong></a></li>`).join('') +
-  recientes.map((a) => `<li><a href="${enSuAula(a)}"><small data-k="valla_recurso">Nuevo recurso</small><strong>${esc(a.nombre)}</strong></a></li>`).join('') +
   (ultimoArticulo?.slug ? `<li><a href="#blog/${esc(ultimoArticulo.slug)}"><small data-k="valla_blog">En el blog</small><strong lang="es">${esc(ultimoArticulo.titulo)}</strong></a></li>` : '') +
+  recientes.map((a) => `<li><a href="${enSuAula(a)}"><small data-k="valla_recurso">Nuevo recurso</small><strong>${esc(a.nombre)}</strong></a></li>`).join('') +
   `</ul></div></div><span class="postes" aria-hidden="true"></span></div>`;
 
 // Los grupos de Telegram, en un letrero del tejado: el icono de Telegram y, de cada grupo, su foto y su nombre
@@ -272,4 +273,11 @@ for (const [l, d] of Object.entries(idiomas)) {
 }
 const sinCaptura = apps.filter((a) => !a.recorte && !DIBUJADOS[a.tipo] && !hay(`capturas/${a.id}.webp`)).map(({ id, url }) => ({ id, url }));
 fs.writeFileSync(new URL('datos/sin-captura.json', RAIZ), JSON.stringify(sinCaptura, null, 1) + '\n');
+// Los documentos que se leen en PageKeeper siguen en su sitio
+if (!process.argv.includes('--sin-red')) {
+  await Promise.all(apps.filter((a) => a.archivo).flatMap((a) => (typeof a.archivo === 'string' ? [a.archivo] : Object.values(a.archivo)).map(async (u) => {
+    const r = await fetch(u, { method: 'HEAD' }).catch(() => null);
+    if (r && [404, 410].includes(r.status)) console.warn(`El documento de ${a.id} ya no está: ${u}`);
+  })));
+}
 console.log(`${apps.length} recursos · ${sinCaptura.length} sin captura · index.html ${(salida.length / 1024).toFixed(0)} KB`);

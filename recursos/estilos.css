@@ -119,8 +119,11 @@ main { flex: 1; display: flex; flex-direction: column; }
 .tejado svg { position: absolute; bottom: 100%; margin-bottom: -2px; }
 .campana { width: 106px; left: calc(50% - 53px); }
 .antena { width: 88px; left: 33%; }
+/* Cuando el gato sale de la torre, la campana y la jamba del otro lado quedan por delante de él */
+.delante { pointer-events: none; } .delante[class*=sale-] { z-index: 1; }
+.jamba { display: none; } .sale-izquierda .derecha, .sale-derecha .izquierda { display: inline; }
 /* El gato: se sienta en el borde del tejado y, al pulsarlo o de vez en cuando por su cuenta, anda hasta otro sitio */
-.tejado .gato { width: 47px; left: calc(33% + 26px); margin-bottom: -3px; transform: translateX(-50%); cursor: pointer; transition: left 0s linear; }
+.tejado .gato { width: 47px; left: calc(33% + 26px); margin-bottom: -2px; transform: translateX(-50%); cursor: pointer; transition: left 0s linear; }
 .gato .andando, .gato.anda .sentado { display: none; }
 /* hasta que web.js lo pone donde se quedó, no se ve: así no salta de un sitio a otro al cargar */
 .con-js .tejado .gato:not(.colocado), .tejado .gato.sin-sitio { visibility: hidden; }
@@ -419,7 +422,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 /* «Acciones»: lo que se puede hacer en cada vista, junto a su título (en el aula, en la barra fija) */
 .acciones { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 10px; border: 0; border-radius: 8px; background: color-mix(in srgb, currentColor, transparent 91%);
   color: inherit; font: 700 1rem Lexend, sans-serif; cursor: pointer; }
-.acciones svg, .abrir-app svg, #ficha .cerrar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.acciones svg, .abrir-app svg, .leer-pk svg, #ficha .cerrar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .acciones svg { stroke-width: 3; }
 .acciones:hover, .acciones[aria-expanded=true] { background: color-mix(in srgb, currentColor, transparent 80%); }
 #menu hr { margin: 6px 4px; border: 0; border-top: 1px solid color-mix(in srgb, var(--tinta), transparent 82%); }
@@ -440,10 +443,10 @@ main { flex: 1; display: flex; flex-direction: column; }
 .ficha-texto .donde { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
 .ficha-texto .donde > span { margin-right: 2px; font-size: .85rem; color: var(--tinta-suave); }
 .ficha-botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-.abrir-app, #ficha .ficha-botones .compartir { display: inline-flex; align-items: center; gap: 8px; width: auto; height: 46px; padding: 0 18px; border: 2px solid #1d2b4a; border-radius: 23px; font: 700 1rem Lexend, sans-serif; text-decoration: none; }
+.abrir-app, .leer-pk, #ficha .ficha-botones .compartir { display: inline-flex; align-items: center; gap: 8px; width: auto; height: 46px; padding: 0 18px; border: 2px solid #1d2b4a; border-radius: 23px; font: 700 1rem Lexend, sans-serif; text-decoration: none; }
 .abrir-app { background: #f3b73b; color: #1d2b4a; }
 .abrir-app:hover { background: #ffe08a; }
-#ficha .ficha-botones .compartir { border-color: currentColor; }
+.leer-pk { color: inherit; } .leer-pk, #ficha .ficha-botones .compartir { border-color: currentColor; }
 @media (max-width: 640px) { .ficha-imagen { padding-top: 44px; } .ficha-texto { padding: 14px 16px 18px; } .ficha-texto h2 { font-size: 1.25rem; } }
 /* En las hojas del tablón, en su esquina; en la lista de todos, al final de cada fila */
 #tablon .notas li { position: relative; }
@@ -823,10 +826,12 @@ footer p { margin: 0; text-align: center; }
 .rotulo-valla:hover { background: #ffe08a; }
 .cartel { position: relative; border: 4px solid #1d2b4a; border-radius: 4px; background: #fffdf4; overflow: hidden; }
 .ojos { display: block; width: 100%; height: auto; padding: 7px 5px 5px; background: #1d2b4a; }
+.parpado { display: none; fill: #5f7bb8; }
+.parpado path:last-child { fill: none; stroke: #101a33; stroke-width: 3; }
 .avisos { margin: 0; padding: 0; list-style: none; height: calc(var(--casa) * .42 + 30px); }
 .avisos li { display: none; height: 100%; }
 .avisos li.actual, html:not(.con-js) .avisos li:first-child { display: block; }
-.avisos li.actual { animation: aviso .5s ease both; }
+.avisos li.actual { animation: aviso .25s ease both; }
 @keyframes aviso { from { opacity: 0; transform: translateY(5px); } }
 .avisos a { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 100%; padding: 6px 9px; color: #1d2b4a; text-align: center; text-decoration: none; }
 .avisos a:hover { background: #ffe08a; }

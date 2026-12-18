@@ -20,6 +20,9 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
 - Cada recurso lleva su `tipo` en el catálogo, que decide en qué objeto se enseña (ADR 20, con la tabla): `app` si se usa,
   `web` si se lee o se consulta, `recopilacion` si reúne muchas cosas entre las que se busca, `libro`, `apuntes`, `documento`, `prensa`, `programa`, `bot` o `asistente`. Unos apuntes o un
   bot nuevos necesitan su dibujo en `dibujos/objetos.mjs`, y el bot, su icono en `recursos/bots/`. `construir.mjs` avisa de lo que falta.
+- Un documento con un PDF o EPUB libre lleva `archivo` en el catálogo, la dirección o una por idioma, y su ficha ofrece
+  leerlo en PageKeeper (ADR 19, con las condiciones). Al sacar una versión nueva del documento (el MIAE lleva el número en
+  el nombre del archivo; en Zenodo cambia el del registro), se cambia también ahí. `construir.mjs` avisa si uno ya no está.
 - Si una colección reúne aplicaciones independientes (Conexión en Directo), cada una
   tiene su ficha, además de la de la colección.
 - `relacionados` solo une recursos relacionados directamente: uno hecho a partir del otro, otra versión de la misma

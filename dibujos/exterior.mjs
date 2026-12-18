@@ -3,10 +3,14 @@
 // El tejado, los árboles y la farola que rodean el edificio.
 import { r, c, e, p, l, g, TINTA, persona, PIEL, PELO } from './piezas.mjs';
 
-// Espadaña con la campana, en el centro del tejado (140 × 92)
-export const campana = `<svg class="campana" viewBox="0 0 140 92" aria-hidden="true">` +
+// Espadaña con la campana, en el centro del tejado (140 × 92). La campana va aparte, encima, para que el gato pase por detrás
+// de ella y por delante de la pared al salir. Con ella van las dos jambas, ocultas: solo se ve, al salir el gato, la del lado
+// contrario al que va, que lo tapa mientras sale de dentro
+const MURO = '#fbe6b4', marco = (clase) => `<svg class="campana ${clase}" viewBox="0 0 140 92" aria-hidden="true">`;
+export const campana = marco('torre') +
   l('M70 14V0', TINTA, 2.5) + p('M70 1L92 7L70 13z', '#e2574c') + p('M22 44L70 14L118 44z', '#c4472f') + p('M16 44H124V50H16z', '#8f2f1f') +
-  r(28, 50, 84, 42, '#fbe6b4') + p('M50 92V70A20 20 0 0 1 90 70V92z', '#23304f') +
+  r(28, 50, 84, 42, MURO) + p('M50 92V70A20 20 0 0 1 90 70V92z', '#8fa3cc') + '</svg>' + marco('delante') +
+  `<g class="jamba izquierda">${p('M28 50H70A20 20 0 0 0 50 70V92H28z', MURO)}</g><g class="jamba derecha">${p('M112 50H70A20 20 0 0 1 90 70V92H112z', MURO)}</g>` +
   `<g class="badajo">${l('M70 52V58', '#8c5a34', 3)}${p('M70 57C60 57 60 70 56 78H84C80 70 80 57 70 57z', '#f2b632')}${c(70, 81, 4, '#b98549')}</g>` + '</svg>';
 
 // Antena (150 × 92); el gato, que antes estaba sentado a su lado, es ahora una pieza aparte que se mueve por el tejado

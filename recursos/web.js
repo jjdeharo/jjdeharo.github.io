@@ -59,9 +59,11 @@
   function escena(t, n) {
     const salir = el('a', { class: 'salir-arriba', href: '#', title: T('todas_aulas') }, el('span', { class: 'oculto' }, T('todas_aulas')));
     salir.insertAdjacentHTML('afterbegin', PUERTA_AULA);
-    // al pulsarla, se abre y después se sale a la escuela
+    // al pulsarla, se abre y después se sale a la escuela, donde el gato sale de dentro de la torre de la campana
     salir.addEventListener('click', (e) => {
-      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      porLaPuerta = true;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       e.preventDefault(); salir.classList.add('abierta');
       setTimeout(() => { location.hash = ''; }, 450);
     });
@@ -411,6 +413,7 @@
     puerta: '<path d="M13 4h3a2 2 0 0 1 2 2v14M2 20h3M13 20h9M10 12v.01M13 4.56v16.157a.5.5 0 0 1-.68.47L5 18.5V5.28a1 1 0 0 1 .76-.97l6-1.5a1 1 0 0 1 1.24.97z"/>',
     abrir: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
     cerrar: '<path d="M18 6 6 18M6 6l12 12"/>',
+    libro: '<path d="M10 2v8l3-3 3 3V2M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>',
   };
   const icono = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONO[n]}</svg>`;
   // Sin el idioma: quien lo recibe ve la página en el suyo
@@ -522,13 +525,22 @@
     cerrar.onclick = () => ficha.close();
     const ir = el('a', { class: 'abrir-app', href: abrir.href, target: '_blank', rel: 'noopener' }); ir.innerHTML = icono('abrir'); ir.append(el('span', {}, T('abrir_app')));
     const compartir = botonCompartir(nombre, () => abrir.href, f); compartir.append(el('span', {}, T('compartir')));
+    // Los documentos con PDF o EPUB, además, en PageKeeper, en el idioma de la página si lo hay. El nombre con que se guarda
+    // lleva el idioma si hay varios: PageKeeper no vuelve a descargar un libro con el nombre de otro que ya tiene
+    const archivos = JSON.parse(f.dataset.archivo || '{}'), lengua = archivos[LANG] ? LANG : 'es';
+    let leer = '';
+    if (archivos[lengua]) {
+      const comoSeGuarda = nombre + (Object.keys(archivos).length > 1 ? ` (${lengua})` : '');
+      leer = el('a', { class: 'leer-pk', href: `https://pagekeeper.github.io/#libro=${encodeURIComponent(archivos[lengua])}&nombre=${encodeURIComponent(comoSeGuarda)}`, target: '_blank', rel: 'noopener', title: T('pk_t') });
+      leer.innerHTML = icono('libro'); leer.append(el('span', {}, T('leer_pk')));
+    }
     const donde = f.querySelector('.donde').cloneNode(true);
     for (const i of donde.children) i.hidden = false;
     donde.hidden = !donde.children.length; donde.classList.remove('tambien'); donde.prepend(el('span', {}, T('esta_en')));
     ficha.replaceChildren(cerrar, el('div', { class: 'ficha-imagen' }, imagen), el('div', { class: 'ficha-texto' },
       el('h2', { id: 'ficha-titulo', lang: abrir.querySelector('strong').lang || null }, nombre), el('p', {}, f.querySelector(':scope > span').textContent),
       ...[...f.querySelectorAll(':scope > :is(.pago, .cuaderno, .relacion)')].map((x) => x.cloneNode(true)), donde,
-      el('div', { class: 'ficha-botones' }, ir, compartir)));
+      el('div', { class: 'ficha-botones' }, ir, leer, compartir)));
     ficha.dataset.id = f.dataset.id;
     if (!ficha.open) ficha.showModal();
     ficha.scrollTop = 0; ficha.focus({ preventScroll: true }); // la ventana, sin marcar ningún botón al abrirla con el dedo
@@ -709,7 +721,7 @@
     qBlog.value = a.dataset.buscar; buscarEnElBlog(); ir('blog');
   }, true);
 
-  let antes = '';
+  let antes = '', porLaPuerta = false, saleElGato = () => {};
   function pintar() {
     const h = decodeURIComponent(location.hash.slice(1));
     const t = temas.find((x) => x.id === h.split('/')[0]);
@@ -731,6 +743,8 @@
     else document.title = T('titulo_pagina');
     antes = h;
     if (ventanaDe(h)) abrirVentana(h);
+    if (porLaPuerta && !dentro) saleElGato();
+    porLaPuerta = false;
   }
 
   // Al entrar en un aula o salir de ella, el dibujo crece o vuelve a su sitio
@@ -761,7 +775,16 @@
   // la ficha de ese recurso, ampliada; al cerrarla se está en el aula, a su altura (ADR 12 y 19). Las etiquetas de aula
   // («También en», «Está en») llevan a la ficha en esa aula sin ampliarla: quien las pulsa quiere ver dónde está
   let soloLlevar = '';
-  document.addEventListener('click', (e) => { const a = e.target.closest('.donde a'); if (a) soloLlevar = a.getAttribute('href'); });
+  // y, si se pulsan en la ficha ampliada, se cierra
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('.donde a');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    soloLlevar = a.getAttribute('href');
+    if (!ficha.open) return;
+    if (soloLlevar === location.hash) { e.preventDefault(); irAlApartado(); } // ya se está en esa aula
+    else ficha.dataset.id = ''; // al cerrarse no cambia la dirección: lo hace el enlace
+    ficha.close();
+  });
   function irAlApartado() {
     const [tid, uno, dos] = decodeURIComponent(location.hash.slice(1)).split('/');
     const [id, ficha] = temas.find((x) => x.id === tid)?.apartados ? [uno, dos] : ['', uno];
@@ -807,8 +830,7 @@
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => ponTema(e.matches ? 'oscuro' : 'claro'));
 
   // La valla: los avisos de Juanjo que no han caducado (la fecha es inclusive) alternan con las novedades, de modo que sus
-  // avisos ocupan la mitad del tiempo (si hay varios, se reparten esa mitad); sin avisos, solo las novedades. Cambia cada
-  // 6 segundos; se para con el ratón encima o el foco dentro, con la pestaña oculta y si se piden menos animaciones
+  // avisos ocupan la mitad del tiempo (si hay varios, se reparten esa mitad); sin avisos, solo las novedades. Se para con el ratón encima o el foco dentro, con la pestaña oculta y si se piden menos animaciones
   const valla = $('#valla');
   if (valla) {
     const hoy = new Date().toLocaleDateString('sv'), todos = [...valla.querySelectorAll('.avisos li')];
@@ -822,10 +844,46 @@
     const calma = matchMedia('(prefers-reduced-motion: reduce)');
     for (const ev of ['mouseenter', 'focusin']) valla.addEventListener(ev, () => { quieta = true; });
     for (const ev of ['mouseleave', 'focusout']) valla.addEventListener(ev, () => { quieta = false; });
-    if (lista.length > 1) setInterval(() => {
-      if (quieta || calma.matches || document.hidden) return;
-      lista[n].classList.remove('actual'); n = (n + 1) % lista.length; lista[n].classList.add('actual');
-    }, 6000);
+    // Los ojos parpadean al cambiar el aviso, que cambia mientras están cerrados. Entre cambio y cambio hay de 6 a 9 segundos, sin
+    // intervalo fijo, y en la mitad de ellos, además, un parpadeo suelto; uno de cada ocho es doble. Los dos ojos a la vez, en unas
+    // tres décimas, más deprisa al cerrarse que al abrirse. El párpado de arriba baja siguiendo la curva del ojo y el de abajo
+    // apenas sube. Quietos si la valla no se ve o con menos animaciones
+    const parpados = [...valla.querySelectorAll('.parpado')], CIERRA = 90, CERRADO = 45, ABRE = 190;
+    let enMarcha = false, alCerrar = null;
+    const cierra = (k) => {   // k: de 0, abiertos, a 1, cerrados
+      for (const g of parpados) {
+        const x = +g.dataset.x, borde = (y) => `M${x - 36} 32Q${x} ${y} ${x + 36} 32`, [arriba, abajo, linea] = g.children;
+        g.style.display = k ? 'inline' : '';
+        arriba.setAttribute('d', borde(4 - 5 * k) + `Q${x} ${4 + 46 * k} ${x - 36} 32z`);
+        abajo.setAttribute('d', borde(60 + 4 * k) + `Q${x} ${60 - 10 * k} ${x - 36} 32z`);
+        linea.setAttribute('d', borde(4 + 46 * k));
+      }
+    };
+    const seVe = () => { const c = valla.getBoundingClientRect(); return !document.hidden && c.height > 0 && c.bottom > 0 && c.top < innerHeight; };
+    function parpadea(otraVez = Math.random() < .125) {
+      if (enMarcha) return;
+      if (!seVe()) { alCerrar?.(); alCerrar = null; return; }
+      enMarcha = true;
+      let inicio;
+      requestAnimationFrame(function paso(ahora) {
+        const t = ahora - (inicio ??= ahora), a = (t - CIERRA - CERRADO) / ABRE;
+        if (t >= CIERRA && alCerrar) { alCerrar(); alCerrar = null; }
+        if (a >= 1) { cierra(0); enMarcha = false; if (otraVez) setTimeout(parpadea, 110, false); return; }
+        cierra(t < CIERRA ? (t / CIERRA) ** 2 || .001 : a < 0 ? 1 : (1 - a) ** 2);
+        requestAnimationFrame(paso);
+      });
+    }
+    const siguiente = () => {
+      const espera = 6000 + Math.random() * 3000;
+      if (Math.random() < .5) setTimeout(() => { if (!calma.matches) parpadea(); }, 2000 + Math.random() * (espera - 3500));
+      setTimeout(() => {
+        siguiente();
+        if (calma.matches || document.hidden) return;
+        if (!quieta && lista.length > 1) alCerrar = () => { lista[n].classList.remove('actual'); n = (n + 1) % lista.length; lista[n].classList.add('actual'); };
+        parpadea();
+      }, espera);
+    };
+    siguiente();
   }
 
   // El cartel «Sobre el autor»: en tableta y móvil cuelga en la fila de la puerta, que cambia de altura con el ancho
@@ -839,7 +897,8 @@
   // El gato del tejado: al pulsarlo, y por su cuenta cada minuto o dos, anda hasta otro sitio del tejado (en % de su ancho)
   // y allí se sienta y mueve la cola. Solo se para donde no tiene encima un cartel ni el campanario, que se mira en cada
   // pantalla; al pasar por debajo de un cartel, queda detrás. Se recuerda dónde se quedó. Con menos animaciones, aparece allí
-  const gato = $('.tejado .gato');
+  // Al salir de un aula por su puerta, sale de dentro de la torre de la campana: se le ve por el hueco, pasa por detrás de la campana y por delante de la pared, y se sienta a un lado, al azar
+  const gato = $('.tejado .gato'), torre = $('.tejado .torre'), delante = $('.tejado .delante');
   if (gato) {
     const SITIOS = Array.from({ length: 93 }, (_, i) => 4 + i), quieto = matchMedia('(prefers-reduced-motion: reduce)');
     const libres = () => {
@@ -879,16 +938,36 @@
       if (!otros.length) return;
       const a = otros[Math.floor(Math.random() * otros.length)];
       try { localStorage.setItem('bilateria-gato', a); } catch { /* vale para esta visita */ }
-      const px = Math.abs(a - aqui) / 100 * ancho;
+      camina(a);
+    };
+    const sentarse = () => { anda = false; gato.classList.remove('anda'); gato.classList.add('mueve'); delante.classList.remove('sale-izquierda', 'sale-derecha'); };
+    gato.addEventListener('transitionend', sentarse);
+    gato.addEventListener('transitioncancel', sentarse); // se ha entrado en un aula mientras andaba
+    const camina = (a) => {
+      const px = Math.abs(a - aqui) / 100 * gato.parentElement.clientWidth;
       gato.classList.toggle('izq', a < aqui);
       aqui = a;
-      if (quieto.matches) { gato.style.left = a + '%'; return; }
+      if (quieto.matches || !px) { gato.style.left = a + '%'; sentarse(); return; }
       anda = true;
       gato.classList.remove('mueve');
       gato.classList.add('anda');
       gato.style.transitionDuration = (px / 70).toFixed(2) + 's';
       gato.style.left = a + '%';
-      gato.addEventListener('transitionend', () => { anda = false; gato.classList.remove('anda'); gato.classList.add('mueve'); }, { once: true });
+    };
+    saleElGato = () => {
+      const t = gato.parentElement.getBoundingClientRect(), c = torre.getBoundingClientRect(), L = libres();
+      if (!c.width || !L.length) return;
+      const centro = (c.left + c.width / 2 - t.left) / t.width * 100, lejos = (s) => Math.abs(s - centro) / 100 * t.width;
+      // el sitio libre pegado a la torre por cada lado; si en uno lo tapa un cartel, el otro
+      const lados = [L.filter((s) => s < centro).pop(), L.find((s) => s > centro)].filter((s) => s !== undefined && lejos(s) < c.width / 2 + gato.clientWidth * 1.5);
+      const a = lados[Math.floor(Math.random() * lados.length)] ?? L.reduce((x, y) => (lejos(y) < lejos(x) ? y : x));
+      try { localStorage.setItem('bilateria-gato', a); } catch { /* vale para esta visita */ }
+      gato.classList.remove('sin-sitio');
+      if (quieto.matches) { camina(a); return; }
+      // empieza a andar dentro, desde el otro lado del hueco, cuando la fachada ya está en su sitio
+      anda = true; aqui = centro - Math.sign(a - centro) * (c.width * .26 - gato.clientWidth * .34) / t.width * 100; delante.classList.add(a < centro ? 'sale-izquierda' : 'sale-derecha');
+      gato.style.transitionDuration = '0s'; gato.style.left = aqui + '%'; gato.style.visibility = 'hidden'; gato.getBoundingClientRect();
+      setTimeout(() => { gato.style.visibility = ''; camina(a); }, 420);
     };
     gato.addEventListener('click', andar);
     const porSuCuenta = () => setTimeout(() => { if (!document.hidden) andar(); porSuCuenta(); }, 50000 + Math.random() * 50000);

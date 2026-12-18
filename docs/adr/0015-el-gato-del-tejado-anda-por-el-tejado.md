@@ -24,6 +24,12 @@ solo por el tejado, y que de vez en cuando caminara también por su cuenta.
 - La primera vez, sin sitio guardado, se sienta a la izquierda de la antena, donde lo pone la hoja de estilos, y no se
   ve hasta que `web.js` lo coloca, para que no aparezca un momento en un sitio y salte a otro. En los móviles de menos de
   381 px es algo más pequeño, y por debajo de 360 px no cabe entre los carteles y no sale.
+- Al salir de un aula por su puerta, sale de dentro de la torre de la campana y se sienta a su lado, a la izquierda o a la
+  derecha al azar (18-12-2026, pedido por Juanjo, que descartó que saliera de detrás). Sale ya andando, por detrás de la
+  campana y por delante de la pared. Para eso la torre son dos piezas, y entre ellas va el gato: detrás, la torre; delante,
+  la campana y la jamba del lado contrario, que lo tapa mientras sale de dentro. El fondo del hueco es claro: sobre el azul
+  oscuro que tenía, el gato no se distinguía. Si un cartel tapa uno de los lados, como a 1100 px, va al otro. Solo con la
+  puerta: en tableta y móvil las aulas no la tienen, y al volver con la flecha el gato sigue donde estaba.
 - Con el ratón encima, mientras está sentado, mueve la cola.
 - Se recuerda dónde se quedó (`localStorage`, `bilateria-gato`, solo en el navegador de quien visita; no sale de él). Si
   ese sitio no está libre en la pantalla de ahora, se sienta en el libre más cercano.

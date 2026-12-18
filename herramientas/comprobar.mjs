@@ -54,6 +54,11 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.locator('.tejado .gato').click({ force: true });
     await p.waitForFunction(() => !document.querySelector('.tejado .gato').classList.contains('anda'), null, { timeout: 20000 });
     if ((await sitioGato()) === gatoAntes || !(await p.evaluate(() => localStorage.getItem('bilateria-gato')))) mal('el gato no anda al pulsarlo');
+    // Los ojos de la valla parpadean y se vuelven a abrir; con menos animaciones, que es como se hace el resto, están quietos
+    await p.emulateMedia({ reducedMotion: 'no-preference' });
+    await p.waitForFunction(() => document.querySelector('.parpado').style.display, null, { timeout: 25000, polling: 20 }).catch(() => mal('los ojos de la valla no parpadean'));
+    await p.waitForFunction(() => !document.querySelector('.parpado').style.display, null, { timeout: 3000 }).catch(() => mal('los ojos de la valla se quedan cerrados'));
+    await p.emulateMedia({ reducedMotion: 'reduce' });
     // El sol pasa a la noche y la luna vuelve al día
     const tema = () => p.evaluate(() => document.documentElement.dataset.tema);
     const alAbrir = await tema();
@@ -160,7 +165,16 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     if (!(await p.locator('.bocadillo a').isVisible())) mal('el gato no sugiere nada al sentarse al entrar');
     // al salir y volver a entrar, sugiere otra cosa
     const dijo = await p.locator('.bocadillo a').getAttribute('href').catch(() => '');
-    await p.evaluate(() => { location.hash = ''; }); await p.waitForTimeout(300);
+    // Se sale por la puerta, si la hay, y el gato del tejado sale de dentro de la torre y se sienta a su lado
+    if (await p.locator('.salir-arriba').isVisible()) {
+      await p.emulateMedia({ reducedMotion: 'no-preference' });
+      await p.locator('.salir-arriba').click();
+      await p.waitForFunction(() => document.querySelector('.tejado .gato').classList.contains('anda'), null, { timeout: 5000 }).catch(() => mal('el gato no sale de la torre'));
+      await p.waitForFunction(() => !document.querySelector('.tejado .gato').classList.contains('anda'), null, { timeout: 9000 }).catch(() => mal('el gato no se sienta al salir'));
+      const lejos = await p.evaluate(() => { const g = document.querySelector('.tejado .gato').getBoundingClientRect(), c = document.querySelector('.tejado .campana').getBoundingClientRect(); return Math.max(g.left - c.right, c.left - g.right); });
+      await p.emulateMedia({ reducedMotion: 'reduce' });
+      if (lejos < 0 || lejos > 60) mal(`el gato no queda al lado de la torre (${Math.round(lejos)} px)`);
+    } else { await p.evaluate(() => { location.hash = ''; }); await p.waitForTimeout(300); }
     await p.evaluate(() => { location.hash = 'mates'; scrollTo(0, 0); });
     await p.locator('.bocadillo a').waitFor({ state: 'visible', timeout: 20000 }).catch(() => {});
     if (dijo === await p.locator('.bocadillo a').getAttribute('href').catch(() => '')) mal('el gato repite lo mismo al volver a entrar');
@@ -175,6 +189,24 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       await p.keyboard.press('Escape');
       await p.waitForTimeout(200);
       if (await p.evaluate(() => document.querySelector('#ficha').open || location.hash.split('/').length > 2 || location.hash.split('/').pop() === document.querySelector('#ficha').dataset.id)) mal('al cerrar la ficha ampliada no queda la dirección del aula');
+    }
+    // En la ficha ampliada, las aulas de «Está en» la cierran y llevan al recurso en esa aula, también a la que ya se ve
+    for (const cual of [0, 1]) {
+      const ida = await p.evaluate(() => { const f = [...document.querySelectorAll('.app')].find((x) => x.dataset.temas.split(' ').length > 1 && x.dataset.temas.split(' ')[0].includes(':')); const [t, ap] = f.dataset.temas.split(' ')[0].split(':'); return `${t}/${ap}/${f.dataset.id}`; });
+      await p.evaluate(() => { location.hash = ''; }); await p.waitForTimeout(300);
+      await p.evaluate((h) => { location.hash = h; }, ida); await p.waitForTimeout(900);
+      const enlaceAula = p.locator('#ficha .donde a').nth(cual), destino = await enlaceAula.getAttribute('href');
+      await enlaceAula.click(); await p.waitForTimeout(900);
+      const va = await p.evaluate((d) => { const id = d.split('/').pop(), f = document.querySelector(`#contenido .app[data-id="${id}"]`), r = f?.getBoundingClientRect(); return !document.querySelector('#ficha').open && location.hash.split('/')[0] === d.split('/')[0] && document.querySelector('#contenido .escena') && r.top < innerHeight && r.bottom > 0; }, destino);
+      if (!va) mal(`«Está en» no cierra la ficha y lleva a ${destino}`);
+    }
+    // Los documentos con PDF o EPUB se pueden leer en PageKeeper; los demás recursos no lo ofrecen
+    for (const [h, si] of [['leer/guias/miae', true], ['leer/apuntes/python', false]]) {
+      await p.evaluate(() => { location.hash = ''; }); await p.waitForTimeout(300);
+      await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(900);
+      const va = await p.evaluate(() => document.querySelector('#ficha[open]') && (document.querySelector('#ficha .leer-pk')?.href || ''));
+      if (va === null || (si ? !/^https:\/\/pagekeeper\.github\.io\/#libro=https%3A.+&nombre=MIAE/.test(va) : va)) mal(`el botón de PageKeeper en ${h}: ${va}`);
+      await p.keyboard.press('Escape'); await p.waitForTimeout(200);
     }
     // Un enlace a una ficha abre su aula con la ficha ampliada encima
     await p.evaluate(() => { location.hash = ''; });

@@ -22,6 +22,14 @@ menú, y ampliar la ficha.
   latido con el que se señalaba la ficha (ADR 12). Las etiquetas de aula («También en», «Está en») llevan a la ficha en
   esa aula sin ampliarla. Dentro de la misma aula, ir a un apartado o a una ficha ya no vuelve a pintar el aula: solo
   se va allí (antes, el gato volvía a entrar).
+- Esas etiquetas, pulsadas en la ficha ampliada, la cierran (18-12-2026, pedido por Juanjo). Antes se quedaba abierta: se
+  cerraba al cambiar de recurso, y ellas llevan al mismo recurso en otra aula.
+- Los documentos que PageKeeper puede abrir llevan, entre «Abrir» y «Compartir», «Leer en PageKeeper» (18-12-2026, pedido
+  por Juanjo). Son los que tienen `archivo` en el catálogo: la dirección de un PDF o EPUB, o una por idioma. PageKeeper
+  descarga el archivo desde el navegador, así que el servidor tiene que permitirlo (`Access-Control-Allow-Origin`): lo
+  hacen GitHub Pages y Zenodo, en Zenodo solo con la dirección de su API (`/api/records/N/files/X.pdf/content`, que
+  PageKeeper admite desde la 1.8.3), y la carpeta `libros/` de bilateria.org, con su `.htaccess`. No lo llevan los libros
+  de pago, los que son una página web ni «Ciudadanía e identidad digital», que está en la librería del ministerio.
 - La aplicación se abre desde «Abrir», en la ficha ampliada, o directamente desde la ficha con Ctrl, Mayúsculas o la
   rueda del ratón (en otra pestaña), como cualquier enlace. Mientras se eligen varias, pulsar la ficha la marca.
 - Primero solo la imagen ampliaba la ficha, con una lupa que salía al pasar el ratón (y siempre en las pantallas
