@@ -187,8 +187,11 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.waitForTimeout(100);
     await p.locator('.cartel-autor').click();
     await p.waitForTimeout(150);
-    if (await p.evaluate(() => location.hash !== '#autor' || !document.querySelector('#contenido .autor .despacho')
+    if (await p.evaluate(() => location.hash !== '#autor' || !document.querySelector('#contenido .escena use[href="#d-despacho"]') || !document.querySelector('#contenido .salir-arriba') || !document.querySelector('#contenido .plano') || !document.querySelector('#contenido .perfiles a')
       || [...document.querySelectorAll('#contenido .autor a')].some((a) => !a.getAttribute('href').startsWith('#') && a.target !== '_blank'))) mal('el cartel no lleva a «Sobre el autor»');
+    // un solo corcho a la vista, en la pared o abajo, y sin pisar la placa
+    if (await p.evaluate(() => { const c = [...document.querySelectorAll('#contenido .perfiles')].filter((x) => x.checkVisibility()); if (c.length !== 1) return true;
+      const a = c[0].getBoundingClientRect(), b = document.querySelector('#contenido .placa').getBoundingClientRect(); return a.left < b.right && a.top < b.bottom && b.top < a.bottom; })) mal('el corcho de los perfiles no se ve bien');
     await revisar('autor');
     for (const h of ['nuevas', 'azar', 'creditos']) {
       await p.evaluate((x) => { location.hash = x; }, h);

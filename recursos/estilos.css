@@ -885,16 +885,32 @@ footer p { margin: 0; text-align: center; }
   .cartel-autor .cadenas { left: 10%; right: 22%; } .cartel-autor .tabla { left: 0; right: 12%; }
 }
 @media (max-width: 640px) { .cartel-autor .tabla { font-size: .8rem; padding: 4px 6px 5px; } }
-/* La vista: el despacho a un lado y el texto al otro; en el móvil, uno encima del otro */
-.autor { display: grid; grid-template-columns: minmax(220px, 360px) minmax(0, 46rem); gap: 28px 36px; align-items: start; margin-top: 18px; }
-.autor .despacho { width: 100%; height: auto; border-radius: 10px; }
-.autor-texto { line-height: 1.6; }
-.autor-texto h3 { margin: 0; font-size: 1.5rem; }
-.autor-texto .cargo { margin: 2px 0 14px; color: var(--tinta-suave); }
-.autor-texto .perfiles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-.autor-texto .perfiles a { padding: 4px 12px; border: 2px solid currentColor; border-radius: 8px; font-weight: 700; text-decoration: none; }
-.autor-texto .perfiles a:hover { background: var(--tinta); color: var(--papel); }
-@media (max-width: 760px) { .autor { grid-template-columns: 1fr; } .autor .despacho { max-width: 420px; } }
+/* La vista: el despacho es una sala como las aulas; debajo, la presentación en su hoja y los perfiles en un corcho */
+.autor-texto { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(270px, 1fr); gap: 28px 32px; align-items: start; max-width: 1240px; margin: 0 auto; }
+.hoja-autor { padding: 26px 32px 24px; border: 2px solid var(--borde); border-radius: 10px; background: var(--hoja); font-size: 1.05rem; line-height: 1.6; }
+.hoja-autor h3 { margin: 0; font-size: 1.5rem; }
+.hoja-autor .cargo { margin: 2px 0 14px; color: var(--tinta-suave); }
+.hoja-autor p:last-child { margin-bottom: 0; }
+.perfiles { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; margin: 0; padding: 24px 18px 22px; background: #c9955b; border: 10px solid #8c5a34; border-radius: 6px; }
+.perfiles a { position: relative; display: grid; place-items: center; min-height: 48px; padding: 10px 6px 8px; background: #fffdf4; color: #1d2b4a; font-weight: 700; text-align: center; text-decoration: none; box-shadow: 0 2px 4px rgb(0 0 0 / .25); }
+.perfiles a:nth-child(3n + 1) { rotate: -1.2deg; }
+.perfiles a:nth-child(3n + 2) { rotate: 1.2deg; background: #ffe08a; }
+.perfiles a:nth-child(4n + 3) { background: #e6f4ea; }
+.perfiles a:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
+.perfiles a::before { content: ''; position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #e2574c; box-shadow: inset -2px -2px 0 rgb(0 0 0 / .25); }
+.perfiles a:hover { text-decoration: underline; text-underline-offset: 3px; outline: 3px solid #1d2b4a; }
+/* Con sitio en la pared, el corcho va allí, entre la puerta y la ventana, y la hoja se queda sola debajo */
+.escena .perfiles { display: none; }
+@media (min-width: 1001px) {
+  .escena .perfiles { position: absolute; top: 12%; height: 57%; left: clamp(242px, 23.5vw, 340px); right: calc(var(--alto-escena) * 1.6 * .7 + 14px); max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 12px;
+    padding: 16px 14px 12px; border-width: 8px; border-radius: 4px; box-shadow: 0 4px 0 rgb(0 0 0 / .15); }
+  .escena .perfiles a { min-height: 0; padding: 4px 2px; font-size: clamp(.8rem, 1.1vw, .95rem); line-height: 1.1; }
+  .autor-texto { grid-template-columns: minmax(0, 900px); justify-content: center; }
+  .autor-texto .perfiles { display: none; }
+}
+@media (max-width: 860px) { .autor-texto { grid-template-columns: 1fr; gap: 22px; } .hoja-autor { padding: 18px 18px 16px; } }
+/* En el móvil, el dibujo se arrima lo justo para que la placa no tape la ventana */
+@media (max-width: 640px) { .escena.despacho .dibujo { right: min(0px, 100vw - 368px); } }
 /* en los móviles más estrechos, algo más pequeño para que quepa entre los letreros; si aun así no cabe, no sale */
 @media (max-width: 380px) { .tejado .gato { width: 30px; } }
 /* La antena, por delante del gato: si se sienta junto a ella, el mástil pasa por delante y no queda tapada */

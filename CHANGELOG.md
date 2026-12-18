@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.34.0 · 2026-12-18
+
+- «Sobre el autor» es una sala más de la escuela: el despacho ocupa todo el ancho, con su puerta, su placa y la barra de las aulas; la presentación va en una hoja, los perfiles son notas clavadas en un corcho, en la pared si cabe, y al final está el plano para ir a un aula. El gato entra y se sienta, sin sugerir nada. Entre los perfiles está también Zenodo.
+
 ## 1.33.1 · 2026-12-18
 
 - Se quita «Frecuencia de especies», retirada.

@@ -65,10 +65,10 @@
       e.preventDefault(); salir.classList.add('abierta');
       setTimeout(() => { location.hash = ''; }, 450);
     });
-    const cuantos = T('recursos', n).replace(String(n), '').trim();
     const e = el('div', { class: 'escena' }, el('p', { class: 'placa', 'aria-hidden': 'true' }, t.nombre), salir,
-      el('div', { class: 'aula-corcho', 'aria-hidden': 'true' }, el('p', { class: 'aula-frase' }, t.frase), el('p', { class: 'aula-total' }, el('b', {}, String(n)), cuantos)));
-    e.insertAdjacentHTML('afterbegin', dibujoDe(t.id, 'fondo', '.5 0 1 250', 'none') + dibujoDe(t.id, 'dibujo'));
+      ...(t.frase ? [el('div', { class: 'aula-corcho', 'aria-hidden': 'true' }, el('p', { class: 'aula-frase' }, t.frase), el('p', { class: 'aula-total' }, el('b', {}, String(n)), T('recursos', n).replace(String(n), '').trim()))] : []));
+    if (t.dibujo) e.classList.add(t.dibujo);
+    e.insertAdjacentHTML('afterbegin', dibujoDe(t.dibujo || t.id, 'fondo', '.5 0 1 250', 'none') + dibujoDe(t.dibujo || t.id, 'dibujo'));
     return e;
   }
   // El gato acompaña dentro (ADR 18): sale por la puerta del aula (en el móvil, entra por la izquierda), da unos pasos y se
@@ -95,7 +95,7 @@
     const escena = contenido.querySelector('.escena'), modelo = $('.tejado .gato');
     if (!escena || !modelo || t.id === 'leer') return;
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const boton = el('button', { type: 'button', class: 'gato-aula', 'aria-label': T('gato_t') });
+    const boton = el('button', { type: 'button', class: 'gato-aula', 'aria-label': T(t.dibujo ? 'gato_solo' : 'gato_t') });
     const svg = modelo.cloneNode(true); svg.setAttribute('class', 'gato'); svg.removeAttribute('style');
     boton.append(svg);
     const bocadillo = el('p', { class: 'bocadillo', 'aria-live': 'polite' }); bocadillo.hidden = true;
@@ -104,7 +104,7 @@
     const tramo = () => {
       const e = escena.getBoundingClientRect(), puerta = escena.querySelector('.salir-arriba'), d = escena.querySelector('.dibujo').getBoundingClientRect();
       const p = puerta && getComputedStyle(puerta).display !== 'none' ? puerta.getBoundingClientRect() : null, medio = boton.offsetWidth / 2 + 8;
-      return [p ? p.right - e.left + medio : 24 + medio, d.left - e.left - medio];
+      return [p ? p.right - e.left + medio : 24 + medio, d.left - e.left + (t.dibujo ? d.width * .15 : 0) - medio]; // en el despacho, el suelo libre sigue hasta la planta
     };
     let aqui, anda = false, ultima = '';
     const ir = (x, despues, entrada) => {
@@ -194,13 +194,14 @@
       el('div', { class: 'tejado-plano', 'aria-hidden': 'true' }), plantas, el('div', { class: 'cesped-plano', 'aria-hidden': 'true' }));
   }
 
+  const aOtraAula = () => opcion('puerta', T('otra_aula'), () => { menu.hidePopover(); contenido.querySelector('.plano')?.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth' }); });
   function verTema(t) {
     vista.classList.remove('ancha');
     vista.style.setProperty('--pared', t.pared); vista.style.setProperty('--letra', t.texto);
     const fichasDe = (t) => [true, false].flatMap((si) => fichas.filter((f) => f.dataset.temas.split(' ').some((x) => x.split(':')[0] === t.id) && (f.dataset.temas.split(/[ :]/)[0] === t.id) === si)); // primero, las que tienen este tema como principal
     const apps = el('div', { class: 'apps' });
     const franja = el('div', { class: 'franja' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, t.nombre), botonAcciones(() => [compartirEsto(t.nombre, () => enlace(t.id)),
-      [elegirOpcion(), opcion('puerta', T('otra_aula'), () => { menu.hidePopover(); contenido.querySelector('.plano')?.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth' }); })]])));
+      [elegirOpcion(), aOtraAula()]])));
     const cabeza = el('div', { class: 'cabeza' }, franja);
     elegido = '';
     if (t.apartados) {
@@ -247,12 +248,19 @@
   }
   const creditos = $('#texto-creditos'), autor = $('#texto-autor');
   creditos.remove(); autor.remove();
-  // «Sobre el autor»: el despacho y quién hace la escuela, con sus perfiles; lo de fuera se abre aparte
+  // «Sobre el autor»: el despacho, una sala más (ADR 17), con quién hace la escuela en una hoja y sus perfiles en un corcho.
+  // El gato entra, pero no sugiere nada. Lo de fuera se abre aparte
   function verAutor() {
-    vista.classList.add('ancha');
+    const t = { id: 'autor', dibujo: 'despacho', nombre: T('autor_t'), pared: '#d9e8c9', texto: '#1d2b4a' };
+    vista.classList.remove('ancha');
+    vista.style.setProperty('--pared', t.pared); vista.style.setProperty('--letra', t.texto);
     for (const a of autor.querySelectorAll('a')) if (!a.getAttribute('href').startsWith('#')) { a.target = '_blank'; a.rel = 'noopener'; }
-    contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, T('autor_t')), botonAcciones(() => [compartirEsto(T('autor_t'), () => enlace('autor'))])), autor));
-    document.title = `${T('autor_t')}. Escuela Bilateria`;
+    // el corcho, en la pared si cabe; si no, junto a la hoja o debajo (los estilos enseñan uno de los dos)
+    const sala = escena(t); sala.append(autor.querySelector('.perfiles').cloneNode(true));
+    contenido.replaceChildren(sala, el('div', { class: 'cabeza' }, el('div', { class: 'franja' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, t.nombre),
+      botonAcciones(() => [compartirEsto(t.nombre, () => enlace('autor')), [aOtraAula()]])))), el('div', { class: 'apps' }, autor, plano(t)));
+    gatoEnElAula(t);
+    document.title = `${t.nombre}. Escuela Bilateria`;
   }
   function verCreditos() {
     vista.classList.add('ancha');
