@@ -75,15 +75,16 @@
   // sienta a su lado, y al sentarse sugiere un recurso del aula (lo nuevo o lo que no se ha abierto) en un bocadillo que se
   // queda hasta que se pulsa. Sentado no se mueve: solo al pulsarlo cambia de sitio, por el suelo libre entre la puerta y el
   // dibujo, y sugiere otro. En la Biblioteca no entra: ya está dibujado, durmiendo bajo la mesa
-  // Los recursos que se abren, para que el gato no sugiera los que ya se conocen: solo en este navegador, sin enviarse a
-  // ningún sitio, y cada uno se olvida a los 13 meses, como lo demás que se guarda (ADR 13)
-  const ABIERTOS = 'bilateria-abiertos';
-  const abiertos = () => {
-    let a = {}; try { a = JSON.parse(localStorage.getItem(ABIERTOS)) || {}; } catch { /* sin nada guardado */ }
+  // Los recursos que se abren y los que el gato ha sugerido, para que no repita ni sugiera los que ya se conocen: solo en este
+  // navegador, sin enviarse a ningún sitio, y cada uno se olvida a los 13 meses, como lo demás que se guarda (ADR 13)
+  const ABIERTOS = 'bilateria-abiertos', SUGERIDOS = 'bilateria-sugeridos', enEstaVisita = {};
+  const guardados = (cual) => {
+    let a = {}; try { a = JSON.parse(localStorage.getItem(cual)) || {}; } catch { /* sin nada guardado */ }
     const limite = new Date(Date.now() - 395 * 864e5).toISOString().slice(0, 10);
     for (const [id, dia] of Object.entries(a)) if (dia < limite) delete a[id];
     return a;
   };
+  const abiertos = () => guardados(ABIERTOS), sugeridos = () => Object.assign(enEstaVisita, guardados(SUGERIDOS));
   const apuntarAbierto = (e) => {
     const a = e.target.closest?.('.app .abrir'), f = a?.closest('.app');
     if (!f || (a.getAttribute('href') || '#').startsWith('#') || document.body.classList.contains('eligiendo')) return;
@@ -106,7 +107,7 @@
       const p = puerta && getComputedStyle(puerta).display !== 'none' ? puerta.getBoundingClientRect() : null, medio = boton.offsetWidth / 2 + 8;
       return [p ? p.right - e.left + medio : 24 + medio, d.left - e.left + (t.dibujo ? d.width * .15 : 0) - medio]; // en el despacho, el suelo libre sigue hasta la planta
     };
-    let aqui, anda = false, ultima = '';
+    let aqui, anda = false;
     const ir = (x, despues, entrada) => {
       boton.classList.toggle('izq', x < aqui);
       const px = Math.abs(x - aqui); aqui = x;
@@ -136,16 +137,19 @@
       bocadillo.style.bottom = `calc(4% + ${boton.offsetHeight + 12}px)`;
       bocadillo.style.setProperty('--pico', (aqui - parseFloat(bocadillo.style.left)) + 'px');
     };
-    // Qué sugiere: lo llegado en el último mes que no se ha abierto, empezando por lo más nuevo; si no hay, algo que no se
-    // haya abierto; si ya se ha abierto todo, cualquiera. Nunca lo mismo dos veces seguidas, si hay otra cosa
+    // Qué sugiere, entre lo que no se ha abierto (o entre todo, si ya se ha abierto todo): lo que aún no ha sugerido nunca en este
+    // navegador, primero lo llegado en el último mes, de lo más nuevo a lo más antiguo, y después lo demás, al azar. Cuando ya lo
+    // ha sugerido todo, vuelve a lo que hace más tiempo que no dice: así no repite al volver a entrar
     const sugerir = () => {
-      const todas = [...contenido.querySelectorAll('.apps .app')], ya = abiertos();
+      const todas = [...contenido.querySelectorAll('.apps .app')], ya = abiertos(), dichos = sugeridos();
       const sinAbrir = todas.filter((f) => !ya[f.dataset.id]), mes = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
-      const nuevas = sinAbrir.filter((f) => (f.dataset.alta || '') >= mes).sort((a, b) => b.dataset.alta.localeCompare(a.dataset.alta));
-      const [grupo, clave] = nuevas.length ? [nuevas, 'gato_nuevo'] : sinAbrir.length ? [sinAbrir, 'gato_prueba'] : [todas, 'gato_todo'];
-      const posibles = grupo.length > 1 ? grupo.filter((f) => f.dataset.id !== ultima) : grupo;
-      if (!posibles.length) return;
-      const f = clave === 'gato_nuevo' ? posibles[0] : posibles[Math.floor(Math.random() * posibles.length)]; ultima = f.dataset.id;
+      const esNueva = (f) => (f.dataset.alta || '') >= mes, grupo = sinAbrir.length ? sinAbrir : todas;
+      if (!grupo.length) return;
+      const sinDecir = grupo.filter((f) => !dichos[f.dataset.id]), nuevas = sinDecir.filter(esNueva).sort((a, b) => b.dataset.alta.localeCompare(a.dataset.alta));
+      const f = nuevas[0] || sinDecir[Math.floor(Math.random() * sinDecir.length)] || grupo.reduce((a, b) => (dichos[b.dataset.id] < dichos[a.dataset.id] ? b : a));
+      const clave = !sinAbrir.length ? 'gato_todo' : esNueva(f) ? 'gato_nuevo' : 'gato_prueba';
+      dichos[f.dataset.id] = new Date().toISOString();
+      try { localStorage.setItem(SUGERIDOS, JSON.stringify(dichos)); } catch { /* vale para esta visita */ }
       const ap = f.dataset.temas.split(' ').find((x) => x.split(':')[0] === t.id)?.split(':')[1];
       const destino = `#${t.id}/${ap ? ap + '/' : ''}${f.dataset.id}`;
       const enlace = el('a', { href: destino }, f.querySelector('.abrir strong')?.textContent || f.dataset.id);

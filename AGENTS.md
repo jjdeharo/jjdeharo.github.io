@@ -18,7 +18,7 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   `"cuaderno": true` y sin fecha de alta. Su imagen se hace con `node herramientas/retratos.mjs ID`, después de
   añadir allí su icono y sus rasgos. Los cuadernos de conversaciones de los grupos de Telegram no entran (ADR 10).
 - Cada recurso lleva su `tipo` en el catálogo, que decide en qué objeto se enseña (ADR 20, con la tabla): `app` si se usa,
-  `web` si se lee o se consulta, `libro`, `apuntes`, `documento`, `prensa`, `programa`, `bot` o `asistente`. Unos apuntes o un
+  `web` si se lee o se consulta, `recopilacion` si reúne muchas cosas entre las que se busca, `libro`, `apuntes`, `documento`, `prensa`, `programa`, `bot` o `asistente`. Unos apuntes o un
   bot nuevos necesitan su dibujo en `dibujos/objetos.mjs`, y el bot, su icono en `recursos/bots/`. `construir.mjs` avisa de lo que falta.
 - Si una colección reúne aplicaciones independientes (Conexión en Directo), cada una
   tiene su ficha, además de la de la colección.

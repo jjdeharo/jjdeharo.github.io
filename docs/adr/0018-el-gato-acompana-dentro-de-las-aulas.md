@@ -20,14 +20,16 @@ que, si se le daba alguna función, mejor.
   animaciones). Es el mismo dibujo que el del tejado (`gato` en `dibujos/exterior.mjs`),
   copiado de él, con las mismas posturas.
 - **Su función: sugiere un recurso.** En cuanto se sienta al entrar, un bocadillo sugiere un recurso del aula. Juanjo
-  pidió algo más útil que el azar; sugiere, por este orden:
-  1. lo que ha llegado al aula en el último mes (por su fecha de alta) y no se ha abierto, empezando por lo más nuevo:
+  pidió algo más útil que el azar; sugiere, entre lo que no se ha abierto y por este orden:
+  1. lo que ha llegado al aula en el último mes (por su fecha de alta) y aún no ha sugerido, empezando por lo más nuevo:
      «Nuevo en esta aula:»;
-  2. si no hay nada nuevo, un recurso del aula que no se haya abierto nunca, al azar: «¿Has probado esto?»;
-  3. si ya se ha abierto toda el aula, cualquiera: «Ya has abierto toda el aula. ¿Repites?».
+  2. lo demás que aún no ha sugerido, al azar: «¿Has probado esto?»;
+  3. cuando ya lo ha sugerido todo, lo que hace más tiempo que no dice.
 
-  Nunca repite el mismo dos veces seguidas si hay otro. Para saber qué se ha abierto, la página apunta cada recurso que se
-  abre desde su ficha (`localStorage`, `bilateria-abiertos`, con el día): queda solo en ese navegador, no se envía a
+  Si ya se ha abierto toda el aula, hace lo mismo con todos: «Ya has abierto toda el aula. ¿Repites?». Hasta la 1.34.0 solo
+  recordaba lo último que había dicho mientras no se saliera del aula, y al volver a entrar repetía siempre la misma
+  novedad (lo vio Juanjo). Para saber qué se ha abierto y qué ha sugerido, la página apunta cada recurso que se abre desde su
+  ficha (`localStorage`, `bilateria-abiertos`, con el día) y cada uno que dice el gato (`bilateria-sugeridos`, con la hora): queda solo en ese navegador, no se envía a
   ningún sitio y cada uno se olvida a los 13 meses, como lo demás que se guarda (ADR 13). Lo dice el párrafo de
   privacidad de los créditos, en los cinco idiomas. El enlace lleva a su ficha, señalada como las
   etiquetas de aula (ADR 12), sin volver a pintar el aula, y deja la dirección de la ficha para compartirla. El bocadillo
@@ -53,6 +55,6 @@ que, si se le daba alguna función, mejor.
 
 ## Evidencia
 
-`npm run comprobar` entra en Matemáticas, espera a que el gato se siente, lo pulsa, sigue la sugerencia y comprueba que
+`npm run comprobar` entra dos veces en la misma aula y comprueba que el gato no repite; entra en Matemáticas, espera a que el gato se siente, lo pulsa, sigue la sugerencia y comprueba que
 la ficha queda señalada, que la dirección acaba en su `id` y que sigue habiendo un solo gato; y que en la Biblioteca no
 hay gato. A mano, con Playwright: Chrome a 1366 px, Firefox a 1912 px de noche y Safari en un móvil de 390 px.

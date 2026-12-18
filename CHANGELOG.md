@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.35.0 · 2026-12-18
+
+- Objeto nuevo para las recopilaciones: un cajón de fichero. Lo llevan el Repositorio de Vibe Coding Educativo, Metaceval, Estilos de eXeLearning y HackeXe.
+- Entran la Sala de lectura de ChatGPT-IA-edu y el Campus virtual.
+- Se quita «Preguntas sobre vibe coding», sin uso.
+- El gato de las aulas recuerda lo que ya ha sugerido y no lo repite al volver a entrar.
+
 ## 1.34.0 · 2026-12-18
 
 - «Sobre el autor» es una sala más de la escuela: el despacho ocupa todo el ancho, con su puerta, su placa y la barra de las aulas; la presentación va en una hoja, los perfiles son notas clavadas en un corcho, en la pared si cabe, y al final está el plano para ir a un aula. El gato entra y se sienta, sin sugerir nada. Entre los perfiles está también Zenodo.

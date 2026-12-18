@@ -158,6 +158,12 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.evaluate(() => { location.hash = 'mates'; scrollTo(0, 0); });
     await p.waitForFunction(() => { const g = document.querySelector('.gato-aula'); return g && g.classList.contains('dentro') && !g.querySelector('.anda'); }, null, { timeout: 20000 }).catch(() => mal('el gato no entra en el aula'));
     if (!(await p.locator('.bocadillo a').isVisible())) mal('el gato no sugiere nada al sentarse al entrar');
+    // al salir y volver a entrar, sugiere otra cosa
+    const dijo = await p.locator('.bocadillo a').getAttribute('href').catch(() => '');
+    await p.evaluate(() => { location.hash = ''; }); await p.waitForTimeout(300);
+    await p.evaluate(() => { location.hash = 'mates'; scrollTo(0, 0); });
+    await p.locator('.bocadillo a').waitFor({ state: 'visible', timeout: 20000 }).catch(() => {});
+    if (dijo === await p.locator('.bocadillo a').getAttribute('href').catch(() => '')) mal('el gato repite lo mismo al volver a entrar');
     await p.locator('.gato-aula').click();
     const sugiere = await p.locator('.bocadillo a').waitFor({ state: 'visible', timeout: 20000 }).then(() => true, () => false);
     if (!sugiere) mal('el gato no sugiere un recurso');

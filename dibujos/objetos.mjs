@@ -4,7 +4,7 @@
 // conversación de los bots.
 export const TIPOS = {
   app: 'tableta', web: 'pantalla de ordenador', libro: 'lector de libros electrónicos', apuntes: 'libreta de espiral', documento: 'portapapeles',
-  prensa: 'periódico', programa: 'ordenador portátil', bot: 'móvil con una conversación', asistente: 'videollamada',
+  prensa: 'periódico', programa: 'ordenador portátil', bot: 'móvil con una conversación', asistente: 'videollamada', recopilacion: 'cajón de fichero',
 };
 
 const AZUL = '#2a4b9b', ROJO = '#c8372d', NEGRO = '#2b2f3a', VERDE = '#2e7d4f', GRIS = '#8b93a5';

@@ -15,7 +15,8 @@ dentro de la misma aula, y un banco de tipos con su imagen, hecho tras repasar t
   | `tipo` | Qué es | Objeto |
   |---|---|---|
   | `app` | se usa en el navegador | tableta |
-  | `web` | se lee o se consulta (guías, catálogos, sitios) | pantalla de ordenador |
+  | `web` | se lee o se consulta (guías, sitios) | pantalla de ordenador |
+  | `recopilacion` | reúne muchos recursos, documentos o fichas entre los que se busca | cajón de fichero |
   | `libro` | libro o capítulo, gratis o de pago | lector de libros electrónicos |
   | `apuntes` | apuntes y cursos | libreta de espiral |
   | `documento` | un documento suelto: lista de comprobación, rúbrica | portapapeles |
@@ -24,7 +25,8 @@ dentro de la misma aula, y un banco de tipos con su imagen, hecho tras repasar t
   | `bot` | se le escribe en Telegram | móvil con una conversación |
   | `asistente` | cuaderno de Gemini Notebook | videollamada |
 
-  Las colecciones llevan el tipo de lo que son (una aplicación o una web), porque un objeto propio para tres no compensa.
+  Una colección de piezas que tienen aquí su ficha (Conexión en Directo) lleva el tipo de lo que son. La recopilación se añadió
+  en la 1.35.0, al entrar la Sala de lectura y el campus virtual: con ellas ya eran seis.
   Cuando haya vídeos, pódcast o presentaciones se añadirán con su objeto (televisor, micrófono, proyector).
 - **Lo que entra solo** (ADR 3) recibe un tipo supuesto por su aula y su dirección, y `construir.mjs` avisa de que falta
   apuntarlo. Un tipo que no existe detiene la construcción.
@@ -43,6 +45,7 @@ dentro de la misma aula, y un banco de tipos con su imagen, hecho tras repasar t
 - **Un monitor con solo el borde oscuro**: parecía un recuadro negro; hacen falta el pie, la cámara o el teclado.
 - **Un cuadro para los asistentes**: un cuadro se mira, y a un asistente se le habla. La primera videollamada, con los
   botones vacíos, tampoco se entendía: llevan sus iconos y el recuadro de quien llama.
+- **Una carpeta para las recopilaciones**: hacía pensar en un documento suelto más que en muchas cosas ordenadas.
 - **Que el aula decidiera el objeto**: en la Biblioteca hay libros, pero también webs, documentos y boletines.
 
 ## Evidencia
