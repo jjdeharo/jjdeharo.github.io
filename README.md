@@ -39,8 +39,13 @@ Los asistentes de IA (cuadernos públicos de Gemini Notebook) tienen su aula en 
 Se añaden a mano en el catálogo, con `"cuaderno": true`, y su imagen es un retrato que dibuja
 `herramientas/retratos.mjs`, porque Gemini Notebook no deja hacer capturas sin cuenta.
 
-Los textos de la Biblioteca se añaden a mano en el catálogo. Su imagen la hace
+Los textos de la Biblioteca se añaden a mano en el catálogo. La imagen de los libros y los documentos la hace
 `herramientas/cubiertas.mjs`, con la cubierta de `dibujos/cubiertas/` o una dibujada.
+
+Cada ficha enseña su recurso en un objeto según su `tipo` (ADR 20): `app`, una tableta; `web`, una pantalla de ordenador;
+`libro`, un lector; `apuntes`, una libreta; `documento`, un portapapeles; `prensa`, un periódico; `programa`, un portátil;
+`bot`, un móvil, y `asistente`, una videollamada. Lo escrito en las libretas y las conversaciones de los bots está en
+`dibujos/objetos.mjs`.
 
 ## Cambiar algo
 
@@ -50,6 +55,7 @@ Los textos de la Biblioteca se añaden a mano en el catálogo. Su imagen la hace
 | Los temas y sus apartados | `datos/temas.json` |
 | Los dibujos | `dibujos/` |
 | Los retratos de los asistentes de IA | `herramientas/retratos.mjs` |
+| Las libretas de los apuntes y las conversaciones de los bots | `dibujos/objetos.mjs` |
 | La página | `herramientas/plantilla.html`, `recursos/estilos.css` y `recursos/web.js` |
 | Los textos de la página en cada idioma | `recursos/textos.js` |
 | Los temas y las frases en catalán, gallego, euskera e inglés | `datos/idiomas/` |
@@ -60,7 +66,7 @@ Después, `node herramientas/construir.mjs` rehace `index.html`, que no se edita
 mano. Con `npm install`, `npx playwright install chromium firefox` y
 `npm run comprobar` se pasan las pruebas.
 
-En el catálogo, `vce` es la fecha con la que la aplicación figura en Vibe Coding
+En el catálogo, `tipo` dice en qué objeto se enseña el recurso; `vce` es la fecha con la que la aplicación figura en Vibe Coding
 Educativo, de donde se toma su dirección; `temas`, uno o más, el primero el
 principal (`"ciencias:genetica"` es el tema y su apartado); `buscar`, palabras que
 no salen en la ficha y deben encontrarla; `recorte`, el trozo de dibujo que hace

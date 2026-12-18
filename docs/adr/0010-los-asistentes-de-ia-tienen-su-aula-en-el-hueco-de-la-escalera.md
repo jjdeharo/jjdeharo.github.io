@@ -37,7 +37,7 @@ tres huecos de la escalera: «Nuevos», «Al azar» y la puerta, «Todo».
 - **La imagen es un retrato dibujado**, porque Gemini Notebook no deja hacer una captura sin cuenta:
   `herramientas/retratos.mjs` dibuja a cada asistente con las piezas de las personas de las aulas, señalando una
   pizarra con lo suyo; los que no tienen nombre de persona son un portátil con cara. La persona va a la izquierda,
-  porque arriba a la derecha está el botón de compartir de la ficha.
+  porque arriba a la derecha está el recuadro de quien llama: el retrato sale en una videollamada (ADR 20).
 - **Sin fecha de alta**: no salen en «Nuevos», para que 27 de golpe no echen de la lista a lo demás.
 
 ## Alternativas descartadas

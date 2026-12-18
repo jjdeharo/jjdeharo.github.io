@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { AULAS } from '../dibujos/aulas.mjs';
 import { despacho } from '../dibujos/autor.mjs';
+import { TIPOS, COMUN, libreta, charla } from '../dibujos/objetos.mjs';
 import { campana, antena, gato, arboles, sol, luna, quiosquero } from '../dibujos/exterior.mjs';
 
 const RAIZ = new URL('..', import.meta.url);
@@ -81,11 +82,24 @@ const nombreTema = new Map(temas.map((t) => [t.id, t.nombre]));
 for (const a of apps) for (const t of a.temas) if (!nombreTema.has(t.split(':')[0])) throw new Error(`Tema desconocido en ${a.id}: ${t}`);
 const cuenta = (id) => apps.filter((a) => a.temas.some((t) => t.split(':')[0] === id)).length;
 
+// El objeto en que se enseña cada recurso depende de su tipo (ADR 20), que se apunta en el catálogo. A una que acaba de entrar
+// sola se le supone por su aula y su dirección hasta que se apunte
+const suTipo = ({ tipo, cuaderno, url, temas: [t] }) => tipo || (cuaderno ? 'asistente' : /^https:\/\/t\.me\//.test(url) ? 'bot' : /^https:\/\/(github\.com|addons\.mozilla\.org|chromewebstore\.google\.com)\//.test(url) ? 'programa'
+  : { 'leer:libros': 'libro', 'leer:pago': 'libro', 'leer:apuntes': 'apuntes', 'leer:prensa': 'prensa' }[t] || (t.startsWith('leer') ? 'web' : 'app'));
+for (const a of apps) {
+  if (!a.tipo) console.warn(`Sin tipo en el catálogo: ${a.id} (sale como «${suTipo(a)}»)`);
+  a.tipo = suTipo(a);
+  if (!TIPOS[a.tipo]) throw new Error(`Tipo desconocido en ${a.id}: ${a.tipo} (los que hay: ${Object.keys(TIPOS).join(', ')})`);
+}
+const DIBUJADOS = { apuntes: libreta, bot: charla }; // los que no llevan captura
+const enVertical = (a) => ['libro', 'documento'].includes(a.tipo);
 const imagen = (a) => {
+  if (DIBUJADOS[a.tipo]) return DIBUJADOS[a.tipo](a, console.warn);
   if (a.recorte) { const [aula, ...caja] = a.recorte; return `<svg class="captura" viewBox="${caja.join(' ')}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#d-${aula}" width="400" height="250"/></svg>`; }
-  if (hay(`capturas/${a.id}.webp`)) return `<img class="captura" src="capturas/${a.id}.webp" width="640" height="400" loading="lazy" decoding="async" alt="">`;
+  if (hay(`capturas/${a.id}.webp`)) return `<img class="captura" src="capturas/${a.id}.webp" ${enVertical(a) ? 'width="390" height="520"' : 'width="640" height="400"'} loading="lazy" decoding="async" alt="">`;
   return `<svg class="captura" viewBox="0 0 400 250" aria-hidden="true"><use href="#d-${a.temas[0].split(':')[0]}"/></svg>`;
 };
+const objeto = (a) => `<div class="objeto o-${a.tipo}"><div>${imagen(a)}</div></div>`;
 const busca = (v) => llano(v.filter(Boolean).join(' ')).replace(/\s+/g, ' ');
 // Dónde está cada una: su tema y, si lo tiene, su apartado, con el color del aula. Cada etiqueta lleva a la ficha en esa aula,
 // que web.js busca y señala (#tema/apartado/id, o #tema/id en un aula sin apartados; ADR 12). Dentro de un aula, web.js
@@ -116,7 +130,7 @@ const relacionados = (a) => {
 // Toda la ficha abre la aplicación (.abrir la cubre entera), menos las etiquetas, que llevan a su aula, y los relacionados.
 // Lo que es de pago (los libros de Amazon) lo dice en la ficha y no cuenta en el total de «recursos libres». Los asistentes
 // dicen que se abren en Gemini Notebook, que pide entrar con una cuenta de Google
-const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-alta="${a.alta}"` : ''} data-temas="${a.temas.join(' ')}" data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${imagen(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong lang="es">${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${relacionados(a)}${a.pago ? '<b class="pago" data-k="de_pago">De pago · Amazon</b>' : ''}${a.cuaderno ? '<b class="cuaderno" data-k="cuaderno_google">Gemini Notebook · cuenta de Google</b>' : ''}${donde(a)}</article>`;
+const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-alta="${a.alta}"` : ''} data-temas="${a.temas.join(' ')}" data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${objeto(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong lang="es">${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${relacionados(a)}${a.pago ? '<b class="pago" data-k="de_pago">De pago · Amazon</b>' : ''}${a.cuaderno ? '<b class="cuaderno" data-k="cuaderno_google">Gemini Notebook · cuenta de Google</b>' : ''}${donde(a)}</article>`;
 
 // La de los asistentes está en el hueco estrecho de la escalera: su dibujo se recorta por los lados (lo principal va en el centro)
 const ESTRECHAS = ['casa', 'asistentes'];
@@ -230,7 +244,7 @@ const salida = leer('herramientas/plantilla.html')
   .replaceAll('{{TOTAL}}', apps.filter((a) => !a.pago).length).replaceAll('{{VERSION}}', version)
   // El sello cambia con los estilos y el programa, para que el navegador no muestre los de antes
   .replaceAll('{{SELLO}}', createHash('sha1').update(leer('recursos/estilos.css') + leer('recursos/web.js') + leer('recursos/textos.js')).digest('hex').slice(0, 8))
-  .replace('{{PLANTAS}}', () => plantas).replace('{{DIBUJOS}}', () => defs)
+  .replace('{{PLANTAS}}', () => plantas).replace('{{DIBUJOS}}', () => defs + '\n' + COMUN)
   .replace('{{ARTICULOS}}', () => articulos).replace('{{LUMINOSO}}', () => luminoso)
   .replace('{{ESTILO_DIARIO}}', () => diario?.vineta ? `<style>\n${diario.vineta.css.replace(/<\//g, '')}\n</style>` : '')
   .replace('{{QUIOSCO}}', () => quiosco).replace('{{PERIODICO}}', () => periodico).replace('{{FECHA_DIARIO}}', () => esc(fechaDiario))
@@ -256,6 +270,6 @@ for (const [l, d] of Object.entries(idiomas)) {
   const faltan = apps.filter((a) => !d.apps?.[a.id]).length + temas.filter((t) => !d.temas?.[t.id]).length;
   if (faltan) console.warn(`${l}: ${faltan} frases o temas sin traducir (salen en castellano)`);
 }
-const sinCaptura = apps.filter((a) => !a.recorte && !hay(`capturas/${a.id}.webp`)).map(({ id, url }) => ({ id, url }));
+const sinCaptura = apps.filter((a) => !a.recorte && !DIBUJADOS[a.tipo] && !hay(`capturas/${a.id}.webp`)).map(({ id, url }) => ({ id, url }));
 fs.writeFileSync(new URL('datos/sin-captura.json', RAIZ), JSON.stringify(sinCaptura, null, 1) + '\n');
 console.log(`${apps.length} recursos · ${sinCaptura.length} sin captura · index.html ${(salida.length / 1024).toFixed(0)} KB`);

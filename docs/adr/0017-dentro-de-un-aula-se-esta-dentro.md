@@ -35,6 +35,15 @@ Juanjo eligió entre dos maquetas aplicadas sobre la página publicada (la otra 
 La escena mide entre 190 y 280 px de alto según el ancho, para que en un portátil las primeras fichas se vean sin
 desplazarse.
 
+## Los separadores de los apartados (1.33.0)
+
+Eran una franja del color del aula a todo el ancho, con el nombre a un lado y el número y el botón de compartir al otro:
+en pantallas grandes, largas y vacías (Juanjo, 18-12-2026). Ahora el nombre va en una placa como la de la escena, con el
+número y el botón al lado, sobre una línea del color del aula, como una balda en la que se apoyan las fichas. Se probó
+también la placa con una línea fina hasta el número al otro extremo; se eligió la balda porque deja el número junto al
+nombre. Fuera de un aula (la búsqueda) no hay color de aula y la línea es neutra: sin ese valor de reserva, el navegador
+descartaba el borde entero.
+
 ## Alternativas descartadas
 
 - **Las aulas de al lado y una puerta para salir, al final, junto al plano** (1.29.0 y 1.30.0): dos puertas a la

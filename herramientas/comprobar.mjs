@@ -148,6 +148,10 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       await p.waitForTimeout(80);
       const vistas = await p.locator('#contenido .app').count();
       if (!total || vistas !== total) mal(`${t.id}: anuncia ${total} y muestra ${vistas}`);
+      // Cada ficha, con su objeto, que cabe en su hueco (ADR 20)
+      const sinObjeto = await p.locator('#contenido .app').evaluateAll((x) => x.filter((f) => { const o = f.querySelector('.objeto'), d = o?.firstElementChild;
+        return !d?.querySelector('.captura') || getComputedStyle(d).paddingTop === '0px' && !o.matches('.o-apuntes') || d.offsetHeight > o.clientHeight + 1 || d.offsetWidth > o.clientWidth + 1; }).map((f) => f.dataset.id));
+      if (sinObjeto.length) mal(`${t.id}: fichas sin objeto o que no cabe: ${sinObjeto.join(', ')}`);
       await revisar(t.id);
     }
     // El gato entra en el aula, sugiere un recurso de ella al sentarse y otro al pulsarlo, que lleva a su ficha señalada; en la Biblioteca no entra
@@ -159,9 +163,22 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     if (!sugiere) mal('el gato no sugiere un recurso');
     else {
       await p.locator('.bocadillo a').click();
+      await p.waitForTimeout(300);
+      if (!(await p.evaluate(() => { const d = document.querySelector('#ficha'); return d.open && location.hash.endsWith('/' + d.dataset.id) && document.querySelectorAll('.gato-aula').length === 1; }))) mal('la sugerencia del gato no abre la ficha ampliada');
+      // al cerrarla queda la dirección del aula, para que al recargar no se vuelva a abrir
+      await p.keyboard.press('Escape');
       await p.waitForTimeout(200);
-      if (!(await p.evaluate(() => { const f = document.querySelector('.app.senalada'); return f && location.hash.endsWith('/' + f.dataset.id) && document.querySelectorAll('.gato-aula').length === 1; }))) mal('la sugerencia del gato no lleva a la ficha');
+      if (await p.evaluate(() => document.querySelector('#ficha').open || location.hash.split('/').length > 2 || location.hash.split('/').pop() === document.querySelector('#ficha').dataset.id)) mal('al cerrar la ficha ampliada no queda la dirección del aula');
     }
+    // Un enlace a una ficha abre su aula con la ficha ampliada encima
+    await p.evaluate(() => { location.hash = ''; });
+    await p.waitForTimeout(200);
+    const aFicha = await p.evaluate(() => { const f = [...document.querySelectorAll('.app')].find((x) => x.dataset.temas.split(' ')[0].includes(':')); const [t, ap] = f.dataset.temas.split(' ')[0].split(':'); return [`${t}/${ap}/${f.dataset.id}`, f.dataset.id]; });
+    await p.evaluate((h) => { location.hash = h; }, aFicha[0]);
+    await p.waitForTimeout(900);
+    if (!(await p.evaluate((id) => document.querySelector('#ficha').open && document.querySelector('#ficha').dataset.id === id, aFicha[1]))) mal('un enlace a una ficha no la abre ampliada');
+    await p.keyboard.press('Escape');
+    await p.waitForTimeout(200);
     await p.evaluate(() => { location.hash = 'leer'; });
     await p.waitForTimeout(300);
     if (await p.locator('.gato-aula').count()) mal('el gato entra en la Biblioteca, donde ya está dibujado');
@@ -179,19 +196,15 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       if (h !== 'creditos' && (await p.locator('#contenido .app').count()) < 3) mal(`${h} no muestra aplicaciones`);
       await revisar(h);
     }
-    // Una etiqueta lleva a la ficha en su aula y la señala, y las elegidas se comparten con un enlace que las muestra
+    // Una etiqueta lleva a la ficha en su aula, a la vista y sin ampliarla, y las elegidas se comparten con un enlace que las muestra
     await p.evaluate(() => { location.hash = 'ia'; });
     await p.waitForTimeout(100);
     await p.locator('#contenido .donde a:visible').first().click();
     await p.waitForTimeout(150);
-    if (!(await p.evaluate(() => { const f = document.querySelector('#contenido .app.senalada'), r = f?.getBoundingClientRect();
-      return f && f.dataset.id === location.hash.split('/').pop() && r.top < innerHeight && r.bottom > 0; }))) mal('la etiqueta no lleva a la ficha en su aula');
-    // mientras late, el resto se apaga unos segundos; el contraste se revisa cuando ya ha vuelto
-    if (!(await p.evaluate(() => document.querySelector('#contenido').classList.contains('enfocando')))) mal('al señalar la ficha, el resto no se apaga');
-    await p.waitForFunction(() => !document.querySelector('#contenido').classList.contains('enfocando'), null, { timeout: 6000 });
-    await p.waitForTimeout(1000);
-    await revisar('señalada');
-    await p.locator('.linea .compartir').click();
+    if (!(await p.evaluate(() => { const id = location.hash.split('/').pop(), f = document.querySelector(`#contenido .app[data-id="${CSS.escape(id)}"]`), r = f?.getBoundingClientRect();
+      return f && !document.querySelector('#ficha').open && r.top < innerHeight && r.bottom > 0; }))) mal('la etiqueta no lleva a la ficha en su aula');
+    await revisar('ficha en su aula');
+    await p.locator('.linea .acciones').click();
     await p.getByText('Elegir varios recursos').click();
     for (const i of [0, 1]) await p.locator('#contenido .app .abrir').nth(i).click();
     if ((await p.locator('#barra p').innerText()) !== '2 recursos') mal('no se pueden elegir varias');
@@ -210,8 +223,30 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.waitForTimeout(150);
     if (!(await p.locator('#contenido .articulo').count()) || !(await p.locator('#contenido .app:not(.articulo)').count())) mal('«latex» no encuentra aplicaciones y artículos');
     await revisar('búsqueda');
-    if ((await p.locator('#contenido .app > .compartir').count()) !== (await p.locator('#contenido .app').count())) mal('hay fichas o artículos sin botón de compartir');
-    await comparte(p.locator('#contenido .articulo > .compartir').first(), 'tarjeta de artículo', await p.locator('#contenido .articulo .abrir').first().evaluate((a) => a.href));
+    // Las fichas no llevan botón de compartir: pulsarlas abre la ficha ampliada, que se comparte y se cierra con Escape
+    if (await p.locator('#contenido .app > .compartir').count()) mal('quedan fichas o artículos con botón de compartir');
+    const primera = p.locator('#contenido .app:not(.articulo)').first();
+    const suEnlace = await primera.locator('.abrir').evaluate((a) => a.href);
+    await primera.locator('.abrir').click();
+    await p.waitForTimeout(200);
+    if (!(await p.evaluate(() => document.querySelector('#ficha').open))) mal('pulsar la ficha no abre la ficha ampliada');
+    else {
+      await revisar('ficha ampliada');
+      if (!(await p.locator('#ficha .objeto .captura').count())) mal('la ficha ampliada no enseña el recurso en su objeto');
+      if ((await p.locator('#ficha .abrir-app').getAttribute('href')) !== suEnlace) mal('«Abrir» de la ficha ampliada no lleva a la aplicación');
+      await comparte(p.locator('#ficha .ficha-botones .compartir'), 'ficha ampliada', suEnlace);
+      await p.keyboard.press('Escape');
+      await p.waitForTimeout(200);
+      if (await p.evaluate(() => document.querySelector('#ficha').open)) mal('la ficha ampliada no se cierra con Escape');
+      // elegir varias desde ella la cierra, para poder marcar las demás
+      await primera.locator('.abrir').click();
+      await p.waitForTimeout(200);
+      await p.locator('#ficha .ficha-botones .compartir').click();
+      await p.locator('#menu').getByText('Elegir varios recursos').click();
+      await p.waitForTimeout(200);
+      if (await p.evaluate(() => document.querySelector('#ficha').open || !document.body.classList.contains('eligiendo'))) mal('elegir varias desde la ficha ampliada no la cierra');
+      await p.getByText('Salir', { exact: true }).click();
+    }
     await p.locator('#en-blog').click();
     if (await p.locator('#contenido .articulo').count()) mal('la casilla del blog no quita los artículos');
     await p.locator('#en-blog').click();

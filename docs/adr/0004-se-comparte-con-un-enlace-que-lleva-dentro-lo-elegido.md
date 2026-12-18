@@ -15,9 +15,10 @@ catálogo). De una sola aplicación se da su propia dirección, que la abre, y d
 del Diario, la suya en el Diario, porque aquí solo está el número del día y el enlace dejaría de
 servir al siguiente.
 
-Hay un botón de compartir en el aula, en cada apartado, en cada ficha, en cada
-artículo (en el buscador, en las hojas y en la lista del tablón) y, al leer un artículo o una noticia, en la barra de arriba. Está siempre a la vista,
-también con ratón. Todos abren el mismo menú: enviar (donde el dispositivo lo permite), copiar
+Hay un botón de compartir en cada apartado, en la ficha ampliada, en las hojas y la lista del tablón y, al leer un
+artículo o una noticia, en la barra de arriba. Está siempre a la vista, también con ratón. Desde la 1.33.0 las fichas y
+las tarjetas de artículo ya no lo llevan cada una (eran más de doscientos iconos iguales): la ficha se comparte desde su
+ficha ampliada, y el aula, una lista o una búsqueda, desde el botón «Acciones» (ADR 19). Todos abren el mismo menú: enviar (donde el dispositivo lo permite), copiar
 el enlace y, en las aplicaciones, elegir varias. El menú se coloca dentro de la ventana abierta
 (el tablón o el Diario), porque mientras hay una solo responde lo que está en ella. Las
 etiquetas de las fichas usan esas mismas direcciones, con la ficha al final (ADR 12).

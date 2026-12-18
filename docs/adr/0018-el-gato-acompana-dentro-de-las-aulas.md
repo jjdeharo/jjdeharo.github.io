@@ -10,9 +10,14 @@ que, si se le daba alguna función, mejor.
 ## Decisión
 
 - Al entrar en un aula, el gato sale por la puerta del aula (en tableta y móvil, donde no hay puerta, entra por la
-  izquierda) y anda por el suelo de la escena, en 2,2 segundos como mucho (Juanjo lo vio tardar demasiado al cruzar
-  pantallas anchas), hasta un sitio libre, entre la puerta y el dibujo, para no ponerse
-  delante de los personajes ni de la puerta. Es el mismo dibujo que el del tejado (`gato` en `dibujos/exterior.mjs`),
+  izquierda): la puerta se abre (la hoja gira sobre las bisagras y deja ver el hueco oscuro), el gato sale andando,
+  despacio para que se vea, se sienta a su lado y la puerta se cierra (así lo pidió Juanjo: con la primera versión
+  parecía que el gato ya estuviera sentado). Da unos pasos y se sienta a su lado (Juanjo lo vio tardar demasiado al cruzar pantallas anchas; como mucho
+  se aleja 40 px del borde de la puerta). Al pulsarlo cambia de sitio por el suelo libre, entre la puerta y el dibujo,
+  para no ponerse delante de los personajes ni de la puerta. Para que tenga sitio junto a la puerta, la puerta ya no
+  lleva el letrero «Todas las aulas» a la vista: se entiende sin él, y lo conservan su texto para lectores de pantalla
+  y su título al pasar el ratón. Al pulsarla, también se abre antes de salir a la escuela (si el equipo no pide menos
+  animaciones). Es el mismo dibujo que el del tejado (`gato` en `dibujos/exterior.mjs`),
   copiado de él, con las mismas posturas.
 - **Su función: sugiere un recurso.** En cuanto se sienta al entrar, un bocadillo sugiere un recurso del aula. Juanjo
   pidió algo más útil que el azar; sugiere, por este orden:
@@ -27,8 +32,10 @@ que, si se le daba alguna función, mejor.
   privacidad de los créditos, en los cinco idiomas. El enlace lleva a su ficha, señalada como las
   etiquetas de aula (ADR 12), sin volver a pintar el aula, y deja la dirección de la ficha para compartirla. El bocadillo
   se queda hasta que se pulsa el enlace o el gato; al pulsar el gato, cambia de sitio y sugiere otro.
-- De vez en cuando (cada 40 a 80 segundos, si la pestaña está a la vista) cambia de sitio por su cuenta; el bocadillo se
-  esconde mientras anda y vuelve con la misma sugerencia.
+- El bocadillo sale encima del gato, hacia la derecha para no tapar la puerta; en el móvil, a su lado y a ras de suelo,
+  porque encima tapaba la placa con el nombre del aula.
+- Sentado no se mueve: solo se levanta si se pulsa (Juanjo, 18-12-2026). Al principio cambiaba de sitio por su cuenta cada
+  40 a 80 segundos, como el del tejado.
 - Es un botón, con su nombre para los lectores de pantalla («El gato te sugiere un recurso de esta aula»), y el bocadillo
   se anuncia (`aria-live`).
 - Un halo claro lo separa de las paredes y los suelos oscuros (Participar en directo, de noche).

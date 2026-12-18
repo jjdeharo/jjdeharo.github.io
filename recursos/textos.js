@@ -73,6 +73,9 @@ TEXTOS.es = {
   tambien_en: 'También en',
   todas_aulas: 'Todas las aulas',
   otra_aula: 'Ir a otra aula',
+  acciones: 'Acciones',
+  abrir_app: 'Abrir',
+  esta_en: 'Está en',
   gato_t: 'El gato te sugiere un recurso de esta aula',
   gato_prueba: '¿Has probado esto?',
   gato_nuevo: 'Nuevo en esta aula:',
@@ -140,7 +143,7 @@ TEXTOS.es = {
   <li>Emojis de las capturas, de <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a>, de Google (OFL 1.1).</li>
   <li>Cubierta de <i>Ciudadanía e identidad digital</i>, del <a href="https://www.libreria.educacion.gob.es/libro/ciudadania-e-identidad-digital_179846/">Ministerio de Educación</a>, y primera página de los capítulos de los informes ODITE, de <a href="https://ciberespiral.org/">Espiral</a>, para identificarlos.</li>
 </ul>
-<p>La imagen del grupo ChatGPT-IA-edu, la foto de la captura del Visor 360° y la mayoría de las cubiertas de los artículos y los apuntes están generadas con IA.</p>`,
+<p>La imagen del grupo ChatGPT-IA-edu, el icono de Karla bot, la foto de la captura del Visor 360° y la mayoría de las cubiertas de los artículos están generadas con IA.</p>`,
 };
 
 TEXTOS.ca = {
@@ -209,6 +212,9 @@ TEXTOS.ca = {
   // Les vistes
   todas_aulas: 'Totes les aules',
   otra_aula: 'Anar a una altra aula',
+  acciones: 'Accions',
+  abrir_app: 'Obrir',
+  esta_en: 'És a',
   gato_t: 'El gat et suggereix un recurs d’aquesta aula',
   gato_prueba: 'Has provat això?',
   gato_nuevo: 'Nou en aquesta aula:',
@@ -276,7 +282,7 @@ TEXTOS.ca = {
   <li>Emojis de les captures, de <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a>, de Google (OFL 1.1).</li>
   <li>Coberta de <i>Ciudadanía e identidad digital</i>, del <a href="https://www.libreria.educacion.gob.es/libro/ciudadania-e-identidad-digital_179846/">Ministeri d’Educació</a>, i primera pàgina dels capítols dels informes ODITE, d’<a href="https://ciberespiral.org/">Espiral</a>, per identificar-los.</li>
 </ul>
-<p>La imatge del grup ChatGPT-IA-edu, la foto de la captura del Visor 360° i la majoria de les cobertes dels articles i els apunts s’han generat amb IA.</p>`,
+<p>La imatge del grup ChatGPT-IA-edu, la icona de Karla bot, la foto de la captura del Visor 360° i la majoria de les cobertes dels articles s’han generat amb IA.</p>`,
 };
 
 TEXTOS.gl = {
@@ -345,6 +351,9 @@ TEXTOS.gl = {
   // As vistas
   todas_aulas: 'Todas as aulas',
   otra_aula: 'Ir a outra aula',
+  acciones: 'Accións',
+  abrir_app: 'Abrir',
+  esta_en: 'Está en',
   gato_t: 'O gato suxíreche un recurso desta aula',
   gato_prueba: 'Probaches isto?',
   gato_nuevo: 'Novo nesta aula:',
@@ -412,7 +421,7 @@ TEXTOS.gl = {
   <li>Emojis das capturas, de <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a>, de Google (OFL 1.1).</li>
   <li>Cuberta de <i>Ciudadanía e identidad digital</i>, do <a href="https://www.libreria.educacion.gob.es/libro/ciudadania-e-identidad-digital_179846/">Ministerio de Educación</a>, e primeira páxina dos capítulos dos informes ODITE, de <a href="https://ciberespiral.org/">Espiral</a>, para identificalos.</li>
 </ul>
-<p>A imaxe do grupo ChatGPT-IA-edu, a foto da captura do Visor 360° e a maioría das cubertas dos artigos e dos apuntamentos xeráronse con IA.</p>`,
+<p>A imaxe do grupo ChatGPT-IA-edu, a icona de Karla bot, a foto da captura do Visor 360° e a maioría das cubertas dos artigos xeráronse con IA.</p>`,
 };
 
 TEXTOS.eu = {
@@ -481,6 +490,9 @@ TEXTOS.eu = {
   // Las vistas
   todas_aulas: 'Ikasgela guztiak',
   otra_aula: 'Beste ikasgela batera joan',
+  acciones: 'Ekintzak',
+  abrir_app: 'Ireki',
+  esta_en: 'Hemen dago',
   gato_t: 'Katuak gela honetako baliabide bat iradokitzen dizu',
   gato_prueba: 'Probatu duzu hau?',
   gato_nuevo: 'Berria ikasgela honetan:',
@@ -548,7 +560,7 @@ TEXTOS.eu = {
   <li>Pantaila-argazkietako emojiak, Googleren <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a> bildumakoak (OFL 1.1).</li>
   <li><i>Ciudadanía e identidad digital</i> lanaren azala, <a href="https://www.libreria.educacion.gob.es/libro/ciudadania-e-identidad-digital_179846/">Hezkuntza Ministerioarena</a>, eta ODITE txostenetako kapituluen lehen orrialdeak, <a href="https://ciberespiral.org/">Espiral</a> elkartearenak, lan horiek identifikatzeko.</li>
 </ul>
-<p>ChatGPT-IA-edu taldearen irudia, Visor 360° aplikazioaren pantaila-argazkiko argazkia eta artikuluen eta apunteen azal gehienak AArekin sortu dira.</p>`,
+<p>ChatGPT-IA-edu taldearen irudia, Karla bot-en ikonoa, Visor 360° aplikazioaren pantaila-argazkiko argazkia eta artikuluen azal gehienak AArekin sortu dira.</p>`,
 };
 
 TEXTOS.en = {
@@ -617,6 +629,9 @@ TEXTOS.en = {
   // The views
   todas_aulas: 'All classrooms',
   otra_aula: 'Go to another classroom',
+  acciones: 'Actions',
+  abrir_app: 'Open',
+  esta_en: 'Found in',
   gato_t: 'The cat suggests a resource from this classroom',
   gato_prueba: 'Have you tried this?',
   gato_nuevo: 'New in this classroom:',
@@ -684,5 +699,5 @@ TEXTOS.en = {
   <li>Emojis in the screenshots from <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a> by Google (OFL 1.1).</li>
   <li>Cover of <i>Ciudadanía e identidad digital</i> from the <a href="https://www.libreria.educacion.gob.es/libro/ciudadania-e-identidad-digital_179846/">Ministry of Education</a>, and the opening pages of chapters in the ODITE reports from <a href="https://ciberespiral.org/">Espiral</a>, shown to identify the publications.</li>
 </ul>
-<p>The ChatGPT-IA-edu group image, the photo in the 360° Viewer screenshot and most cover images for articles and notes were generated with AI.</p>`,
+<p>The ChatGPT-IA-edu group image, the Karla bot icon, the photo in the 360° Viewer screenshot and most cover images for articles were generated with AI.</p>`,
 };

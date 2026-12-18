@@ -1,5 +1,15 @@
 # Cambios
 
+## 1.33.0 · 2026-12-18
+
+- Cada recurso se enseña en un objeto de clase según lo que es: las aplicaciones, en una tableta; las páginas web, en una pantalla de ordenador; los libros, en un lector; los apuntes, en una libreta de espiral con algo de su materia; los documentos, en un portapapeles; la prensa, en un periódico; los programas para instalar, en un portátil; los bots, en un móvil con una conversación, y los asistentes, en una videollamada.
+- Al pulsar una ficha se abre la ficha ampliada: la imagen grande, de qué trata, los relacionados, las aulas donde está y los botones «Abrir» y «Compartir». La aplicación se abre desde «Abrir» o, directamente, con Ctrl+clic o la rueda del ratón.
+- Un enlace a una ficha, la sugerencia del gato o un relacionado abren la ficha ampliada encima de su aula, en vez de hacer latir la ficha y apagar el resto. Las etiquetas de aula llevan a la ficha sin ampliarla.
+- Las fichas y las tarjetas de artículo ya no llevan cada una su botón de compartir. En su lugar, cada vista (aula, listas, buscador, «Sobre el autor» y créditos) tiene un botón «Acciones» con lo que se puede hacer allí: compartirla, elegir varios recursos o, en un aula, ir a otra.
+- Los separadores de los apartados ya no son franjas largas y vacías en las pantallas anchas: el nombre va en una placa como la del aula, con el número y el botón de compartir al lado, sobre una línea del color del aula que separa un apartado del siguiente. Igual en los resultados de búsqueda, con una línea neutra.
+- El gato de las aulas entra por la puerta: se abre, sale andando, se sienta a su lado y la puerta se cierra. Da solo unos pasos y ya no se levanta si no se pulsa. La puerta del aula ya no lleva el letrero «Todas las aulas»: se entiende sin él, y al pulsarla se abre antes de salir a la escuela.
+- La barra fija del aula queda siempre por encima de las fichas al bajar.
+
 ## 1.32.0 · 2026-12-18
 
 - El gato del tejado acompaña dentro de las aulas: sale por la puerta del aula, llega en poco más de 2 segundos y se sienta en el suelo. En la Biblioteca no entra, porque ya está dibujado durmiendo bajo la mesa.

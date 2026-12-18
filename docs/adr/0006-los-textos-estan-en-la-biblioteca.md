@@ -34,9 +34,10 @@ libres (hasta el 17-12-2026 el total iba en el subtítulo). El total que se ve, 
 1.ª edición de R y el libro de Julia, sustituidos o retirados, no.
 
 Los textos se añaden a mano en `datos/catalogo.json`, sin `alta`, para que no llenen
-«Nuevos». La imagen de los que no tienen página propia que capturar es su cubierta,
-entera, en una estantería; si no tienen cubierta, una encuadernación dibujada. Las hace
-`herramientas/cubiertas.mjs`.
+«Nuevos». La imagen de los libros y los documentos es su cubierta o su primera hoja,
+entera; si no tienen, una encuadernación dibujada. Las hace `herramientas/cubiertas.mjs`.
+Cada uno sale en el objeto de su tipo (ADR 20), que desde la 1.33.0 sustituye a la estantería
+donde estaban dibujados; los apuntes, en una libreta.
 
 Como ya no todo son aplicaciones, los rótulos comunes (el buscador, lo que se comparte,
 la puerta) hablan de «recursos».

@@ -53,22 +53,28 @@
   const dibujoDe = (id, clase = '', caja = '0 0 400 250', ajuste = '') => `<svg class="${clase}" viewBox="${caja}"${ajuste ? ` preserveAspectRatio="${ajuste}"` : ''} aria-hidden="true"><use href="#d-${id}" width="${id === 'puerta' ? 150 : 400}" height="250"/></svg>`;
   // La puerta del aula, por donde se ha entrado: lleva a la fachada
   const PUERTA_AULA = '<svg class="puerta-aula" viewBox="0 0 98 168" aria-hidden="true"><rect width="98" height="168" fill="#e2c597" rx="4"/><rect x="4" y="4" width="90" height="164" fill="#8c5a34" rx="3"/>' +
-    '<rect x="12" y="12" width="74" height="156" fill="#b98549"/><rect x="22" y="22" width="54" height="40" fill="#bfe4f6" stroke="#8c5a34" stroke-width="3"/><path d="M49 22v40M22 42h54" stroke="#8c5a34" stroke-width="2"/>' +
-    '<rect x="22" y="76" width="54" height="34" fill="none" stroke="#8c5a34" stroke-width="2.5" rx="2"/><rect x="22" y="118" width="54" height="34" fill="none" stroke="#8c5a34" stroke-width="2.5" rx="2"/><rect x="68" y="90" width="10" height="5" fill="#f2b632" rx="2"/></svg>';
+    '<rect x="12" y="12" width="74" height="156" fill="#2b2230"/><g class="hoja"><rect x="12" y="12" width="74" height="156" fill="#b98549"/><rect x="22" y="22" width="54" height="40" fill="#bfe4f6" stroke="#8c5a34" stroke-width="3"/><path d="M49 22v40M22 42h54" stroke="#8c5a34" stroke-width="2"/>' +
+    '<rect x="22" y="76" width="54" height="34" fill="none" stroke="#8c5a34" stroke-width="2.5" rx="2"/><rect x="22" y="118" width="54" height="34" fill="none" stroke="#8c5a34" stroke-width="2.5" rx="2"/><rect x="68" y="90" width="10" height="5" fill="#f2b632" rx="2"/></g></svg>';
   // Y en medio, un corcho con de qué trata el aula y cuántos recursos tiene
   function escena(t, n) {
-    const salir = el('a', { class: 'salir-arriba', href: '#' }, el('span', {}, T('todas_aulas')));
+    const salir = el('a', { class: 'salir-arriba', href: '#', title: T('todas_aulas') }, el('span', { class: 'oculto' }, T('todas_aulas')));
     salir.insertAdjacentHTML('afterbegin', PUERTA_AULA);
+    // al pulsarla, se abre y después se sale a la escuela
+    salir.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      e.preventDefault(); salir.classList.add('abierta');
+      setTimeout(() => { location.hash = ''; }, 450);
+    });
     const cuantos = T('recursos', n).replace(String(n), '').trim();
     const e = el('div', { class: 'escena' }, el('p', { class: 'placa', 'aria-hidden': 'true' }, t.nombre), salir,
       el('div', { class: 'aula-corcho', 'aria-hidden': 'true' }, el('p', { class: 'aula-frase' }, t.frase), el('p', { class: 'aula-total' }, el('b', {}, String(n)), cuantos)));
     e.insertAdjacentHTML('afterbegin', dibujoDe(t.id, 'fondo', '.5 0 1 250', 'none') + dibujoDe(t.id, 'dibujo'));
     return e;
   }
-  // El gato acompaña dentro (ADR 18): sale por la puerta del aula (en el móvil, entra por la izquierda) y se sienta en el
-  // suelo libre, entre la puerta y el dibujo (al entrar, en 2,2 s como mucho), y al sentarse sugiere un recurso del aula
-  // (lo nuevo o lo que no se ha abierto) en un bocadillo que se queda hasta que se pulsa. Al pulsarlo, cambia de sitio y sugiere otro; por su cuenta, de vez
-  // en cuando, solo cambia de sitio y vuelve a decir lo mismo. En la Biblioteca no entra: ya está dibujado, durmiendo bajo la mesa
+  // El gato acompaña dentro (ADR 18): sale por la puerta del aula (en el móvil, entra por la izquierda), da unos pasos y se
+  // sienta a su lado, y al sentarse sugiere un recurso del aula (lo nuevo o lo que no se ha abierto) en un bocadillo que se
+  // queda hasta que se pulsa. Sentado no se mueve: solo al pulsarlo cambia de sitio, por el suelo libre entre la puerta y el
+  // dibujo, y sugiere otro. En la Biblioteca no entra: ya está dibujado, durmiendo bajo la mesa
   // Los recursos que se abren, para que el gato no sugiera los que ya se conocen: solo en este navegador, sin enviarse a
   // ningún sitio, y cada uno se olvida a los 13 meses, como lo demás que se guarda (ADR 13)
   const ABIERTOS = 'bilateria-abiertos';
@@ -101,12 +107,12 @@
       return [p ? p.right - e.left + medio : 24 + medio, d.left - e.left - medio];
     };
     let aqui, anda = false, ultima = '';
-    const ir = (x, despues, prisa) => {
+    const ir = (x, despues, entrada) => {
       boton.classList.toggle('izq', x < aqui);
       const px = Math.abs(x - aqui); aqui = x;
       if (quieto || px < 2) { boton.style.left = x + 'px'; despues?.(); return; }
       anda = true; svg.classList.remove('mueve'); svg.classList.add('anda');
-      boton.style.transitionDuration = Math.min(px / 90, prisa ? 2.2 : Infinity).toFixed(2) + 's';
+      boton.style.transitionDuration = (entrada ? Math.min(Math.max(px / 70, 1.4), 2.2) : px / 90).toFixed(2) + 's'; // al entrar, despacio, para verlo salir
       boton.style.left = x + 'px';
       boton.addEventListener('transitionend', () => { anda = false; svg.classList.remove('anda'); svg.classList.add('mueve'); despues?.(); }, { once: true });
     };
@@ -115,10 +121,18 @@
       for (let i = 0; i < 20; i++) { const x = a + Math.random() * (b - a); if (Math.abs(x - aqui) >= 60) return x; }
       return a + Math.random() * (b - a);
     };
+    // encima del gato; en el móvil, a su lado, a ras de suelo, para no tapar la placa del aula
     const decir = () => {
       bocadillo.hidden = false;
-      const e = escena.clientWidth, w = bocadillo.offsetWidth;
-      bocadillo.style.left = Math.min(Math.max(aqui - w / 2, 8), e - w - 8) + 'px';
+      const e = escena.clientWidth, lado = e < 640;
+      bocadillo.classList.toggle('al-lado', lado);
+      const w = bocadillo.offsetWidth;
+      if (lado) {
+        bocadillo.style.left = Math.min(aqui + boton.offsetWidth / 2 + 12, e - w - 8) + 'px';
+        bocadillo.style.bottom = `calc(4% + ${Math.max(0, (boton.offsetHeight - bocadillo.offsetHeight) / 2)}px)`;
+        return;
+      }
+      bocadillo.style.left = Math.min(Math.max(aqui - 30, 8), e - w - 8) + 'px'; // hacia la derecha, sin tapar la puerta
       bocadillo.style.bottom = `calc(4% + ${boton.offsetHeight + 12}px)`;
       bocadillo.style.setProperty('--pico', (aqui - parseFloat(bocadillo.style.left)) + 'px');
     };
@@ -135,28 +149,31 @@
       const ap = f.dataset.temas.split(' ').find((x) => x.split(':')[0] === t.id)?.split(':')[1];
       const destino = `#${t.id}/${ap ? ap + '/' : ''}${f.dataset.id}`;
       const enlace = el('a', { href: destino }, f.querySelector('.abrir strong')?.textContent || f.dataset.id);
-      enlace.onclick = (ev) => { ev.preventDefault(); history.replaceState(null, '', destino); bocadillo.hidden = true; senalar(f); };
+      enlace.onclick = () => { bocadillo.hidden = true; }; // lleva a la dirección de la ficha, que la abre ampliada
       bocadillo.replaceChildren(el('small', {}, T(clave)), enlace);
       decir();
     };
-    // entra: por la puerta, o por la izquierda si no hay puerta
+    // entra: se abre la puerta, sale andando, se sienta a su lado y la puerta se cierra; en el móvil, sin puerta, entra por
+    // la izquierda. Sentado, ya no se mueve si no se pulsa
     requestAnimationFrame(() => {
-      const [a, b] = tramo();
-      if (b - a < 10) { boton.remove(); return; }
       const puerta = escena.querySelector('.salir-arriba');
-      const p = puerta && getComputedStyle(puerta).display !== 'none' ? puerta.querySelector('svg').getBoundingClientRect() : null;
-      aqui = p ? p.left + p.width / 2 - escena.getBoundingClientRect().left : -boton.offsetWidth;
-      boton.style.left = aqui + 'px';
-      boton.classList.add('dentro');
-      requestAnimationFrame(() => ir(a + Math.random() * (b - a), sugerir, true));
+      const hayPuerta = puerta && getComputedStyle(puerta).display !== 'none';
+      if (hayPuerta && !quieto) puerta.classList.add('abierta');
+      setTimeout(() => {
+        // las medidas, ya con la página colocada
+        const [a, b] = tramo();
+        if (b - a < 10) { boton.remove(); puerta?.classList.remove('abierta'); return; }
+        const destino = a + Math.random() * Math.min(40, b - a);
+        if (quieto) { aqui = destino; boton.style.left = aqui + 'px'; boton.classList.add('dentro'); sugerir(); return; }
+        const p = hayPuerta ? puerta.querySelector('svg').getBoundingClientRect() : null;
+        aqui = p ? p.left + p.width / 2 - escena.getBoundingClientRect().left : -boton.offsetWidth;
+        boton.style.left = aqui + 'px';
+        boton.classList.add('dentro');
+        void boton.offsetLeft; // que se coloque en la puerta antes de echar a andar
+        requestAnimationFrame(() => ir(destino, () => { sugerir(); if (p) setTimeout(() => puerta.classList.remove('abierta'), 300); }, true));
+      }, hayPuerta && !quieto ? 450 : 0);
     });
     boton.onclick = () => { if (anda) return; bocadillo.hidden = true; ir(otroSitio(), sugerir); };
-    const porSuCuenta = () => setTimeout(() => {
-      if (!boton.isConnected) return;
-      if (!document.hidden && !anda) { const hablaba = !bocadillo.hidden; bocadillo.hidden = true; ir(otroSitio(), hablaba ? decir : null); }
-      porSuCuenta();
-    }, 40000 + Math.random() * 40000);
-    porSuCuenta();
     // si cambia el ancho y se queda fuera del suelo libre, vuelve a él
     new ResizeObserver(() => { if (anda || aqui === undefined) return; const [a, b] = tramo(); if (aqui < a || aqui > b) { aqui = Math.min(Math.max(aqui, a), Math.max(a, b)); boton.style.left = aqui + 'px'; } if (!bocadillo.hidden) decir(); }).observe(escena);
   }
@@ -182,7 +199,8 @@
     vista.style.setProperty('--pared', t.pared); vista.style.setProperty('--letra', t.texto);
     const fichasDe = (t) => [true, false].flatMap((si) => fichas.filter((f) => f.dataset.temas.split(' ').some((x) => x.split(':')[0] === t.id) && (f.dataset.temas.split(/[ :]/)[0] === t.id) === si)); // primero, las que tienen este tema como principal
     const apps = el('div', { class: 'apps' });
-    const franja = el('div', { class: 'franja' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, t.nombre), botonCompartir(t.nombre, () => enlace(t.id), true)));
+    const franja = el('div', { class: 'franja' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, t.nombre), botonAcciones(() => [compartirEsto(t.nombre, () => enlace(t.id)),
+      [elegirOpcion(), opcion('puerta', T('otra_aula'), () => { menu.hidePopover(); contenido.querySelector('.plano')?.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth' }); })]])));
     const cabeza = el('div', { class: 'cabeza' }, franja);
     elegido = '';
     if (t.apartados) {
@@ -225,7 +243,7 @@
     caja.replaceChildren(...vistas);
     const otras = el('button', { type: 'button', class: 'otras' }, T('otros'));
     otras.onclick = () => { verAzar(); contenido.querySelector('.otras').focus(); };
-    contenido.querySelector('.linea .compartir').replaceWith(otras, botonCompartir(T('estos_recursos'), () => enlace('apps=' + vistas.map((f) => f.dataset.id).join(',')), true));
+    contenido.querySelector('.linea .acciones').replaceWith(otras, botonAcciones(() => [compartirEsto(T('estos_recursos'), () => enlace('apps=' + vistas.map((f) => f.dataset.id).join(','))), [elegirOpcion()]]));
   }
   const creditos = $('#texto-creditos'), autor = $('#texto-autor');
   creditos.remove(); autor.remove();
@@ -233,19 +251,19 @@
   function verAutor() {
     vista.classList.add('ancha');
     for (const a of autor.querySelectorAll('a')) if (!a.getAttribute('href').startsWith('#')) { a.target = '_blank'; a.rel = 'noopener'; }
-    contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, T('autor_t')), autor));
+    contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, T('autor_t')), botonAcciones(() => [compartirEsto(T('autor_t'), () => enlace('autor'))])), autor));
     document.title = `${T('autor_t')}. Escuela Bilateria`;
   }
   function verCreditos() {
     vista.classList.add('ancha');
     for (const a of creditos.querySelectorAll('a')) { a.target = '_blank'; a.rel = 'noopener'; }
-    contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, T('creditos_t')), creditos));
+    contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, T('creditos_t')), botonAcciones(() => [compartirEsto(T('creditos_corto'), () => enlace('creditos'))])), creditos));
     document.title = `${T('creditos_corto')}. Escuela Bilateria`;
   }
   function verLista(rotulo, lista, nota, clase) {
     vista.classList.add('ancha');
     etiquetas('');
-    contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), ...(lista.length ? [botonCompartir(rotulo, () => enlace(location.hash.slice(1)), true)] : [])), el('p', { class: 'nota' }, ...(nota || [])), rejilla(lista, clase)));
+    contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), ...(lista.length ? [botonAcciones(() => [compartirEsto(rotulo, () => enlace(location.hash.slice(1))), [elegirOpcion()]])] : [])), el('p', { class: 'nota' }, ...(nota || [])), rejilla(lista, clase)));
     document.title = `${rotulo}. Escuela Bilateria`;
   }
 
@@ -261,8 +279,7 @@
       arriba.push(el('article', { class: 'app articulo' },
         img ? el('img', { class: 'miniatura', src: img.getAttribute('src'), width: 150, height: 150, loading: 'lazy', decoding: 'async', alt: '' }) : el('span', { class: 'miniatura sin', 'aria-hidden': 'true' }, 'D'),
         el('a', { class: 'abrir', href: '#diario' }, el('strong', {}, 'Diario de IA Educativa')),
-        el('time', { datetime: fecha.getAttribute('datetime') }, fecha.textContent), el('span', {}, periodico.querySelector('strong').textContent),
-        botonCompartir('Diario de IA Educativa', () => portadaDelDiario)));
+        el('time', { datetime: fecha.getAttribute('datetime') }, fecha.textContent), el('span', {}, periodico.querySelector('strong').textContent)));
     }
     const [ultimo] = [...articulos].sort((a, b) => b.fecha.localeCompare(a.fecha));
     if (ultimo) arriba.push(tarjeta(ultimo));
@@ -333,8 +350,7 @@
     return el('article', { class: 'app articulo' }, imagen,
       el('a', { class: 'abrir', href: '#blog/' + a.slug }, el('strong', {}, a.titulo)),
       el('time', { datetime: a.fecha }, fechaLarga(a.fecha)), el('span', {}, a.resumen),
-      ...(a.etiquetas.length ? [el('small', { class: 'donde' }, ...a.etiquetas.map((e) => el('a', { href: '#buscar=' + encodeURIComponent(e) }, e)))] : []),
-      compartirArticulo(a));
+      ...(a.etiquetas.length ? [el('small', { class: 'donde' }, ...a.etiquetas.map((e) => el('a', { href: '#buscar=' + encodeURIComponent(e) }, e)))] : []));
   }
 
   // Los resultados, con casillas para buscar solo en las aplicaciones, la Biblioteca o el blog. Al abrir la página,
@@ -364,7 +380,7 @@
     const nombres = LUGARES.filter(([id]) => id !== 'blog' && vistas.some((f) => lugar(f) === id)).map((x) => T(x[1])).join(T('y'));
     vista.classList.add('ancha'); etiquetas('');
     contenido.replaceChildren(el('div', { class: 'apps' }, volver(),
-      el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), ...(n ? [botonCompartir(T('esta_busqueda'), () => enlace(location.hash.slice(1)), true)] : [])),
+      el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), ...(n ? [botonAcciones(() => [compartirEsto(T('esta_busqueda'), () => enlace(location.hash.slice(1))), vistas.length ? [elegirOpcion()] : []])] : [])),
       casillas, ...(nota.length ? [el('p', { class: 'nota' }, ...nota)] : []),
       ...(vistas.length ? [...(ambos ? [titular(nombres, vistas.length)] : []), rejilla(vistas)] : []),
       ...(leidos.length ? [...(ambos ? [titular(T('articulos_blog'), leidos.length)] : []), rejilla(leidos.map(tarjeta), 'articulos')] : [])));
@@ -379,6 +395,10 @@
     copiar: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
     hecho: '<path d="M20 6 9 17l-5-5"/>',
     varias: '<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
+    mas: '<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',
+    puerta: '<path d="M13 4h3a2 2 0 0 1 2 2v14M2 20h3M13 20h9M10 12v.01M13 4.56v16.157a.5.5 0 0 1-.68.47L5 18.5V5.28a1 1 0 0 1 .76-.97l6-1.5a1 1 0 0 1 1.24.97z"/>',
+    abrir: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+    cerrar: '<path d="M18 6 6 18M6 6l12 12"/>',
   };
   const icono = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONO[n]}</svg>`;
   // Sin el idioma: quien lo recibe ve la página en el suyo
@@ -393,19 +413,37 @@
     return b;
   }
   const compartirArticulo = (a) => botonCompartir(a.titulo, () => enlace('blog/' + a.slug));
-  function abrirMenu(b, que, direccion, varias) {
-    if (b === abridor) { menu.hidePopover(); return; }
-    const opcion = (n, texto, hacer) => { const o = el('button', { type: 'button' }); o.innerHTML = icono(n); o.append(el('span', {}, texto)); o.onclick = () => hacer(o); return o; };
+  const opcion = (n, texto, hacer) => { const o = el('button', { type: 'button' }); o.innerHTML = icono(n); o.append(el('span', {}, texto)); o.onclick = () => hacer(o); return o; };
+  // Compartir algo: su nombre, enviarlo (si el sistema deja) y copiar el enlace
+  const compartirEsto = (que, direccion) => {
     const url = direccion();
-    menu.replaceChildren(el('p', {}, T('compartir') + ' ', el('b', {}, que)),
+    return [el('p', {}, T('compartir') + ' ', el('b', {}, que)),
       ...(navigator.share ? [opcion('enviar', T('enviar'), () => { menu.hidePopover(); navigator.share({ url }).catch(() => {}); })] : []),
       opcion('copiar', T('copiar'), async (o) => {
         await copiar(url);
         o.innerHTML = icono('hecho'); o.append(el('span', { role: 'status' }, T('copiado')));
         setTimeout(() => { if (o.isConnected && menu.matches(':popover-open')) menu.hidePopover(); }, 1300);
-      }),
-      ...(varias ? [opcion('varias', T('elegir_varios'), () => { menu.hidePopover(); elegirVarias(varias === true ? null : varias); })] : []));
-    // Con el tablón o el diario abiertos solo responde lo que está dentro de ellos
+      })];
+  };
+  const elegirOpcion = (f) => opcion('varias', T('elegir_varios'), () => { menu.hidePopover(); elegirVarias(f || null); });
+  function abrirMenu(b, que, direccion, varias) {
+    if (b === abridor) { menu.hidePopover(); return; }
+    menu.replaceChildren(...compartirEsto(que, direccion), ...(varias ? [elegirOpcion(varias === true ? null : varias)] : []));
+    mostrarMenu(b);
+  }
+  // El botón «Acciones» de cada vista (menos la portada): lo que se puede hacer allí, en grupos separados por una raya
+  function botonAcciones(grupos) {
+    const b = el('button', { type: 'button', class: 'acciones', 'aria-haspopup': 'true', 'aria-expanded': 'false' });
+    b.innerHTML = icono('mas'); b.append(el('span', {}, T('acciones')));
+    b.onclick = () => {
+      if (b === abridor) { menu.hidePopover(); return; }
+      menu.replaceChildren(...grupos().filter((g) => g.length).flatMap((g, i) => (i ? [el('hr'), ...g] : g)));
+      mostrarMenu(b);
+    };
+    return b;
+  }
+  function mostrarMenu(b) {
+    // Con el tablón, el diario o la ficha abiertos solo responde lo que está dentro de ellos
     (b.closest('dialog') || document.body).append(menu);
     menu.showPopover();
     abridor = b; desde = b.getBoundingClientRect().top; b.setAttribute('aria-expanded', 'true');
@@ -442,18 +480,55 @@
     queda.textContent = n ? cuantas(n) : T('marca_los');
     bCompartir.disabled = !n;
   }
-  function elegirVarias(f) { document.body.classList.add('eligiendo'); barra.hidden = false; if (f) casilla(f).checked = true; contar(); }
+  // desde la ficha ampliada, se cierra para poder marcar las demás
+  function elegirVarias(f) { if (ficha.open) ficha.close(); document.body.classList.add('eligiendo'); barra.hidden = false; if (f) casilla(f).checked = true; contar(); }
   bCompartir.onclick = () => abrirMenu(bCompartir, cuantas(elegidas().length), () => { const e = elegidas(); return e.length === 1 ? e[0].querySelector('.abrir').href : enlace('apps=' + e.map((f) => f.dataset.id).join(',')); });
   bSalir.onclick = () => { document.body.classList.remove('eligiendo'); barra.hidden = true; for (const f of fichas) casilla(f).checked = false; };
   for (const f of fichas) {
     const nombre = f.querySelector('strong').textContent, abrir = f.querySelector('.abrir');
     const c = el('input', { type: 'checkbox', class: 'elegir', 'aria-label': T('elegir', nombre), autocomplete: 'off', 'data-nombre': nombre });
     c.onchange = contar;
-    const b = botonCompartir(nombre, () => abrir.href, f); b.dataset.nombre = nombre;
-    f.append(b, c);
-    // Mientras se eligen, pulsar la ficha la marca en vez de abrirla
-    abrir.addEventListener('click', (e) => { if (document.body.classList.contains('eligiendo')) { e.preventDefault(); c.checked = !c.checked; contar(); } });
+    f.append(c);
+    // Pulsar la ficha, en cualquier sitio, la amplía (como los libros de la Biblioteca); la aplicación se abre desde la
+    // ficha ampliada, o directamente con Ctrl, Mayúsculas o la rueda. Mientras se eligen, pulsarla la marca
+    abrir.setAttribute('aria-haspopup', 'dialog');
+    abrir.addEventListener('click', (e) => {
+      if (document.body.classList.contains('eligiendo')) { e.preventDefault(); c.checked = !c.checked; contar(); return; }
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button || !ficha.showModal) return;
+      e.preventDefault(); verFicha(f);
+    });
   }
+
+  // La ficha ampliada: la imagen grande, de qué trata, con qué está relacionada, dónde está, abrirla y compartirla.
+  // Se cierra con la X, con Escape, pulsando fuera o al ir a otro sitio (un relacionado, un aula)
+  const ficha = el('dialog', { id: 'ficha', 'aria-labelledby': 'ficha-titulo', tabindex: -1 });
+  document.body.append(ficha);
+  function verFicha(f) {
+    const abrir = f.querySelector('.abrir'), nombre = f.querySelector('strong').textContent;
+    const imagen = f.querySelector('.objeto').cloneNode(true); imagen.querySelector('.captura').removeAttribute('loading');
+    const cerrar = el('button', { type: 'button', class: 'cerrar', 'aria-label': T('cerrar') }); cerrar.innerHTML = icono('cerrar');
+    cerrar.onclick = () => ficha.close();
+    const ir = el('a', { class: 'abrir-app', href: abrir.href, target: '_blank', rel: 'noopener' }); ir.innerHTML = icono('abrir'); ir.append(el('span', {}, T('abrir_app')));
+    const compartir = botonCompartir(nombre, () => abrir.href, f); compartir.append(el('span', {}, T('compartir')));
+    const donde = f.querySelector('.donde').cloneNode(true);
+    for (const i of donde.children) i.hidden = false;
+    donde.hidden = !donde.children.length; donde.classList.remove('tambien'); donde.prepend(el('span', {}, T('esta_en')));
+    ficha.replaceChildren(cerrar, el('div', { class: 'ficha-imagen' }, imagen), el('div', { class: 'ficha-texto' },
+      el('h2', { id: 'ficha-titulo', lang: abrir.querySelector('strong').lang || null }, nombre), el('p', {}, f.querySelector(':scope > span').textContent),
+      ...[...f.querySelectorAll(':scope > :is(.pago, .cuaderno, .relacion)')].map((x) => x.cloneNode(true)), donde,
+      el('div', { class: 'ficha-botones' }, ir, compartir)));
+    ficha.dataset.id = f.dataset.id;
+    if (!ficha.open) ficha.showModal();
+    ficha.scrollTop = 0; ficha.focus({ preventScroll: true }); // la ventana, sin marcar ningún botón al abrirla con el dedo
+  }
+  ficha.addEventListener('click', (e) => { if (e.target === ficha) ficha.close(); });
+  // Al seguir un enlace de dentro se cierra; si se había abierto con la dirección de la ficha, al cerrarla queda la del
+  // aula (o del apartado), para que al recargar no se vuelva a abrir
+  addEventListener('hashchange', () => { if (ficha.open && !location.hash.endsWith('/' + ficha.dataset.id)) ficha.close(); });
+  ficha.addEventListener('close', () => {
+    const h = location.hash;
+    if (ficha.dataset.id && h.endsWith('/' + ficha.dataset.id)) { const aula = h.slice(0, h.lastIndexOf('/')); history.replaceState(history.state, '', aula); antes = decodeURIComponent(aula.slice(1)); }
+  });
 
   // El letrero del blog abre el tablón de anuncios, y el quiosco, el diario del día; cada ventana crece desde lo que la
   // abre. Dentro se leen los artículos y las noticias enteros. La dirección dice qué se ve (#blog, #blog/artículo,
@@ -625,7 +700,6 @@
   let antes = '';
   function pintar() {
     const h = decodeURIComponent(location.hash.slice(1));
-    for (const f of fichas) f.classList.remove('senalada');
     const t = temas.find((x) => x.id === h.split('/')[0]);
     const ids = h.startsWith('apps=') ? h.slice(5).split(',') : [];
     const texto = h.startsWith('buscar=') ? h.slice(7) : '';
@@ -656,6 +730,8 @@
     if (ventanaDe(h)) { abrirVentana(h); return; }
     if (h === antes) return;
     if (ventanaDe(antes) && !h) { pintar(); return; }
+    // Dentro de la misma aula (un apartado, una ficha, un relacionado), solo se va allí: el aula no se vuelve a pintar
+    if (temas.some((x) => x.id === h.split('/')[0]) && h.split('/')[0] === antes.split('/')[0] && contenido.querySelector('.escena')) { antes = h; irAlApartado(); return; }
     // Mientras se escribe, la página no se mueve; una etiqueta que busca lleva arriba, a los resultados
     const buscando = h.startsWith('buscar=') && document.activeElement === q;
     const aula = document.getElementById('aula-' + h.split('/')[0]) || document.getElementById('aula-' + antes.split('/')[0]);
@@ -670,7 +746,10 @@
   addEventListener('hashchange', cambiar);
 
   // #mates/funciones: el aula, en ese apartado. #mates/funciones/id (o #tema/id, si el aula no tiene apartados): además,
-  // la ficha de ese recurso, en el centro de la pantalla y señalada hasta que se pulse otra cosa (ADR 12)
+  // la ficha de ese recurso, ampliada; al cerrarla se está en el aula, a su altura (ADR 12 y 19). Las etiquetas de aula
+  // («También en», «Está en») llevan a la ficha en esa aula sin ampliarla: quien las pulsa quiere ver dónde está
+  let soloLlevar = '';
+  document.addEventListener('click', (e) => { const a = e.target.closest('.donde a'); if (a) soloLlevar = a.getAttribute('href'); });
   function irAlApartado() {
     const [tid, uno, dos] = decodeURIComponent(location.hash.slice(1)).split('/');
     const [id, ficha] = temas.find((x) => x.id === tid)?.apartados ? [uno, dos] : ['', uno];
@@ -682,18 +761,14 @@
       r.scrollIntoView({ behavior: 'instant' });
       if (!f) { r.classList.add('destacado'); r.addEventListener('animationend', () => r.classList.remove('destacado'), { once: true }); }
     }
-    if (f) senalar(f);
+    if (f) {
+      f.scrollIntoView({ block: 'center', behavior: 'instant' });
+      f.querySelector('.abrir')?.focus({ preventScroll: true });
+      const llevar = decodeURIComponent(soloLlevar.slice(1)) === decodeURIComponent(location.hash.slice(1));
+      soloLlevar = '';
+      if (!llevar) verFicha(f);
+    }
     return true;
-  }
-  function senalar(f) {
-    for (const x of contenido.querySelectorAll('.app.senalada')) x.classList.remove('senalada');
-    f.classList.add('senalada');
-    f.scrollIntoView({ block: 'center', behavior: 'instant' });
-    f.querySelector('.abrir')?.focus({ preventScroll: true });
-    // el resto se apaga mientras la ficha late (cuatro latidos de 0,8 s) y vuelve poco a poco
-    contenido.classList.add('enfocando');
-    clearTimeout(senalar.t); senalar.t = setTimeout(() => contenido.classList.remove('enfocando'), 3400);
-    setTimeout(() => addEventListener('click', () => { f.classList.remove('senalada'); contenido.classList.remove('enfocando'); }, { once: true, capture: true }), 0);
   }
 
   let volverA = '';
@@ -851,8 +926,8 @@
       f.querySelector(':scope > span').textContent = frase;
       const extra = d ? ' ' + llano([frase, ...f.dataset.temas.split(' ').map((x) => temaPorId.get(x.split(':')[0]).nombre)].join(' ')) : '';
       f.dataset.buscar = es.buscar + extra; f.dataset.cerca = es.cerca + (d ? ' ' + llano(frase) : '');
-      const c = casilla(f), b = f.querySelector(':scope > .compartir');
-      c.setAttribute('aria-label', T('elegir', c.dataset.nombre)); b.setAttribute('aria-label', T('compartir_que', b.dataset.nombre)); b.title = T('compartir');
+      const c = casilla(f);
+      c.setAttribute('aria-label', T('elegir', c.dataset.nombre));
     }
     for (const b of document.querySelectorAll('#diario .noticia .compartir, #tablon .notas .compartir')) { b.setAttribute('aria-label', T('compartir_que', b.dataset.nombre)); b.title = T('compartir'); }
     // Los textos que pone la hoja de estilos
