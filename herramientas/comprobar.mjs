@@ -116,7 +116,8 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       if (!copiado || copiado !== esperada) mal(`${que}: se comparte «${copiado}» y no «${esperada}»`);
       await p.waitForFunction(() => !document.querySelector('#menu').matches(':popover-open'), null, { timeout: 4000 }).catch(() => mal(`${que}: el menú de compartir no se cierra`));
     };
-    await comparte(p.locator('#tablon .lectura .pasos .compartir'), 'artículo', await p.evaluate(() => location.href));
+    // con su página propia, que lleva su imagen para las redes (ADR 21)
+    await comparte(p.locator('#tablon .lectura .pasos .compartir'), 'artículo', await p.evaluate(() => location.origin + '/blog/' + location.hash.split('/')[1] + '/'));
     const primero = await p.evaluate(() => location.hash);
     await p.keyboard.press('ArrowRight');
     await p.waitForTimeout(400);
@@ -245,6 +246,8 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     if (!(await p.evaluate(() => { const id = location.hash.split('/').pop(), f = document.querySelector(`#contenido .app[data-id="${CSS.escape(id)}"]`), r = f?.getBoundingClientRect();
       return f && !document.querySelector('#ficha').open && r.top < innerHeight && r.bottom > 0; }))) mal('la etiqueta no lleva a la ficha en su aula');
     await revisar('ficha en su aula');
+    // El aula en la que se está se comparte con su página propia (ADR 21)
+    await comparte(p.locator('.linea .acciones'), 'aula', await p.evaluate(() => location.origin + '/aula/' + location.hash.slice(1).split('/')[0] + '/'));
     await p.locator('.linea .acciones').click();
     await p.getByText('Elegir varios recursos').click();
     for (const i of [0, 1]) await p.locator('#contenido .app .abrir').nth(i).click();
@@ -342,6 +345,25 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     const vuelve = await p.waitForFunction(() => document.querySelector('#contenido .volver')?.textContent.trim() === 'Todas las aulas' && location.search + location.hash === '?lang=es#mates', null, { timeout: 5000 }).then(() => true, () => false);
     if (!vuelve) mal(`el selector no vuelve al castellano en la misma aula (${await p.evaluate(() => [location.search + location.hash, document.querySelector('#contenido .volver')?.textContent, document.documentElement.lang, document.querySelector('#idioma').value].join(' | '))})`);
     await p.close();
+  }
+  await b.close();
+}
+// Las páginas para compartir (ADR 21): una por aula y una por artículo, con su imagen, y llevan a su sitio en la escuela, con el
+// apartado y el idioma si los traen
+const og = (f) => fs.readFileSync(path.join(RAIZ, f), 'utf8').match(/property="og:image" content="([^"]+)"/)?.[1];
+for (const t of temas) {
+  const img = fs.existsSync(path.join(RAIZ, `aula/${t.id}/index.html`)) && og(`aula/${t.id}/index.html`);
+  if (!img) fallos.push(`falta la página para compartir el aula ${t.id}`);
+  else if (img.startsWith('https://jjdeharo.github.io/') && !fs.existsSync(path.join(RAIZ, img.slice(27)))) fallos.push(`la imagen del aula ${t.id} no está: ${img}`);
+}
+const articulo = JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos/blog.json')))[0];
+if (!fs.existsSync(path.join(RAIZ, `blog/${articulo.slug}/index.html`))) fallos.push(`falta la página para compartir «${articulo.titulo}»`);
+{
+  const b = await playwright.chromium.launch(), p = await b.newPage({ locale: 'es-ES' });
+  for (const [ir, llega] of [['aula/mates/', '/#mates'], ['aula/mates/?lang=ca#funciones', '/?lang=ca#mates/funciones'], [`blog/${articulo.slug}/`, `/#blog/${articulo.slug}`]]) {
+    await p.goto(base + ir);
+    const ok = await p.waitForFunction((x) => location.pathname + location.search + location.hash === x, llega, { timeout: 5000 }).then(() => true, () => false);
+    if (!ok) fallos.push(`${ir} no lleva a ${llega} (${await p.evaluate(() => location.pathname + location.search + location.hash)})`);
   }
   await b.close();
 }

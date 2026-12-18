@@ -206,7 +206,7 @@
     vista.style.setProperty('--pared', t.pared); vista.style.setProperty('--letra', t.texto);
     const fichasDe = (t) => [true, false].flatMap((si) => fichas.filter((f) => f.dataset.temas.split(' ').some((x) => x.split(':')[0] === t.id) && (f.dataset.temas.split(/[ :]/)[0] === t.id) === si)); // primero, las que tienen este tema como principal
     const apps = el('div', { class: 'apps' });
-    const franja = el('div', { class: 'franja' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, t.nombre), botonAcciones(() => [compartirEsto(t.nombre, () => enlace(t.id)),
+    const franja = el('div', { class: 'franja' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, t.nombre), botonAcciones(() => [compartirEsto(t.nombre, () => pagina(`aula/${t.id}/`)),
       [elegirOpcion(), aOtraAula()]])));
     const cabeza = el('div', { class: 'cabeza' }, franja);
     elegido = '';
@@ -221,7 +221,7 @@
         b.onclick = () => { elegido = id; marcar(); document.getElementById('apartado-' + id).scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth' }); };
         return b;
       })));
-      apps.append(...llenos.flatMap(([id, nombre, lista]) => [el('div', { class: 'rotulo', id: 'apartado-' + id }, el('h3', {}, nombre), el('small', {}, String(lista.length), el('span', { class: 'oculto' }, T('sr_recursos'))), botonCompartir(nombre, () => enlace(`${t.id}/${id}`), true)), rejilla(lista)]));
+      apps.append(...llenos.flatMap(([id, nombre, lista]) => [el('div', { class: 'rotulo', id: 'apartado-' + id }, el('h3', {}, nombre), el('small', {}, String(lista.length), el('span', { class: 'oculto' }, T('sr_recursos'))), botonCompartir(nombre, () => pagina(`aula/${t.id}/#${id}`), true)), rejilla(lista)]));
     } else { franja.append(el('p', {}, t.frase)); apps.append(rejilla(fichasDe(t))); }
     etiquetas(t.id);
     apps.append(plano(t));
@@ -418,6 +418,9 @@
   const icono = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONO[n]}</svg>`;
   // Sin el idioma: quien lo recibe ve la página en el suyo
   const enlace = (h) => location.origin + location.pathname + '#' + h;
+  // Un aula, uno de sus apartados o un artículo se comparten con su página propia (aula/id/, aula/id/#apartado, blog/artículo/),
+  // que lleva su imagen y su título para las redes y pasa enseguida a su sitio aquí (ADR 21)
+  const pagina = (ruta) => new URL(ruta, location.href.replace(/[?#].*$/, '')).href;
   const menu = $('#menu'), barra = $('#barra');
   let abridor = null, desde = 0;
   // que: lo que se comparte; direccion: función que da su enlace; varias: si ofrece elegir más (o la ficha de la que se parte)
@@ -427,7 +430,7 @@
     b.onclick = () => abrirMenu(b, que, direccion, varias);
     return b;
   }
-  const compartirArticulo = (a) => botonCompartir(a.titulo, () => enlace('blog/' + a.slug));
+  const compartirArticulo = (a) => botonCompartir(a.titulo, () => pagina(`blog/${a.slug}/`));
   const opcion = (n, texto, hacer) => { const o = el('button', { type: 'button' }); o.innerHTML = icono(n); o.append(el('span', {}, texto)); o.onclick = () => hacer(o); return o; };
   // Compartir algo: su nombre, enviarlo (si el sistema deja) y copiar el enlace
   const compartirEsto = (que, direccion) => {

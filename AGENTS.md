@@ -28,6 +28,9 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
 - `relacionados` solo une recursos relacionados directamente: uno hecho a partir del otro, otra versión de la misma
   herramienta o una guía y sus ejemplos. Compartir tema o plataforma no basta, porque eso ya lo dicen el aula y el
   apartado; tampoco se enlaza lo que ya no está activo (ADR 11).
+- Un aula, un apartado o un artículo se comparten con su página propia (`aula/ID/`, `blog/SLUG/`), que hace
+  `construir.mjs` y no se edita (ADR 21). Si cambia el dibujo o el nombre de un aula, o hay una nueva, se rehace su imagen
+  para redes con `node herramientas/imagen-aulas.mjs ID`; `construir.mjs` avisa si falta.
 - Los `id` de `datos/catalogo.json` y de los apartados no se cambian: están en los
   enlaces que la gente comparte (ADR 4).
 - Al crear, mudar o retirar una aplicación, se pone al día su entrada en

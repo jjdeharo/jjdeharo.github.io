@@ -37,5 +37,6 @@ etiquetas de las fichas usan esas mismas direcciones, con la ficha al final (ADR
 - Los `id` del catálogo y de los apartados forman parte de enlaces que otros ya tienen:
   no se cambian. Una aplicación retirada deja de salir en las selecciones que la
   incluían, sin dar error.
-- El enlace de un artículo se ve en los chats y las redes con la tarjeta general de la página, porque
-  lo que va detrás de `#` no llega al servidor.
+- Lo que va detrás de `#` no llega al servidor, así que las redes enseñan con estas direcciones la tarjeta general de la
+  página. Por eso, desde la 1.40.0, un aula, un apartado o un artículo se comparten con su página propia (`aula/ID/`,
+  `aula/ID/#apartado`, `blog/SLUG/`), que lleva su imagen y pasa a la dirección de aquí (ADR 21).

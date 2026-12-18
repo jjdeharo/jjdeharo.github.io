@@ -73,6 +73,10 @@ for (const x of entradas) {
     a.miniatura = `${x.id}-${medio.id}.${TIPO[t.mime_type]}`;
     await guardar(t.source_url, new URL(a.miniatura, MINIATURAS));
   }
+  // La imagen que enseñan las redes al compartir el artículo desde aquí (ADR 21): su portada en el blog, la original o, si
+  // es muy grande, la de 1024 px. No se copia: la piden las redes, no quien visita la página
+  const g = medio?.media_details, grande = g?.width > 2000 ? g.sizes?.large : g && { source_url: medio.source_url, width: g.width, height: g.height };
+  if (grande?.source_url && /\.(jpe?g|png|webp)$/i.test(grande.source_url)) a.redes = { url: grande.source_url, ancho: grande.width, alto: grande.height };
   todos.push(a);
 }
 

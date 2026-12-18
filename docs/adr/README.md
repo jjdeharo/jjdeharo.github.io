@@ -26,3 +26,4 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [18](0018-el-gato-acompana-dentro-de-las-aulas.md) | El gato acompaña dentro de las aulas y sugiere un recurso | aceptado |
 | [19](0019-la-ficha-se-amplia-y-cada-vista-tiene-sus-acciones.md) | La ficha se amplía y cada vista tiene su botón «Acciones» | aceptado |
 | [20](0020-cada-recurso-se-ensena-en-un-objeto-segun-su-tipo.md) | Cada recurso se enseña en un objeto según su tipo | aceptado |
+| [21](0021-las-aulas-y-los-articulos-se-comparten-con-su-pagina.md) | Las aulas y los artículos se comparten con una página propia, que lleva su imagen | aceptado |

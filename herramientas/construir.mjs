@@ -258,6 +258,63 @@ const salida = leer('herramientas/plantilla.html')
   // Todos los artículos del blog, para el buscador (web.js hace sus tarjetas)
   .replace('{{BLOG}}', () => JSON.stringify(hay('datos/blog.json') ? json('datos/blog.json') : []).replace(/</g, '\\u003c'));
 fs.writeFileSync(new URL('index.html', RAIZ), salida);
+
+// Las páginas para compartir un aula o un artículo (ADR 21): lo que va detrás de # no llega a las redes, que enseñarían
+// siempre la tarjeta general. Cada una lleva su título, su descripción y su imagen, y a quien la abre lo pasa enseguida a su
+// sitio en la escuela, con el idioma (?lang=) y el apartado (#apartado) si los trae. Sin redirección en la cabecera,
+// porque algunas redes la siguen y leerían la tarjeta general
+const SITIO = 'https://jjdeharo.github.io/';
+const resumir = (s, n = 200) => s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…';
+const compartida = ({ ruta, titulo, descripcion, imagen, alt, destino }) => `<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- La hace herramientas/construir.mjs: no se edita -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>${esc(titulo)}</title>
+<meta name="description" content="${esc(descripcion)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Escuela Bilateria">
+<meta property="og:url" content="${SITIO}${ruta}">
+<meta property="og:title" content="${esc(titulo)}">
+<meta property="og:description" content="${esc(descripcion)}">
+<meta property="og:image" content="${esc(imagen.url)}">${imagen.ancho ? `
+<meta property="og:image:width" content="${imagen.ancho}">
+<meta property="og:image:height" content="${imagen.alto}">` : ''}
+<meta property="og:image:alt" content="${esc(alt)}">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<script>location.replace('/' + location.search + '#' + ${JSON.stringify(destino)} + (location.hash.length > 1 ? '/' + location.hash.slice(1) : ''));</script>
+</head>
+<body>
+<p><a href="/#${esc(destino)}">${esc(titulo)}</a></p>
+</body>
+</html>
+`;
+const OG = { url: SITIO + 'recursos/og.png', ancho: 1200, alto: 630 };
+const paginas = { aula: new Map(), blog: new Map() };
+for (const t of temas) {
+  const foto = `recursos/aulas/${t.id}.jpg`;
+  if (!hay(foto)) console.warn(`Aula sin imagen para redes: ${t.id} (node herramientas/imagen-aulas.mjs ${t.id})`);
+  paginas.aula.set(t.id, compartida({ ruta: `aula/${t.id}/`, titulo: `${t.nombre} · Escuela Bilateria`, descripcion: `${t.frase} ${cuenta(t.id)} recursos.`,
+    imagen: hay(foto) ? { url: SITIO + foto, ancho: 1200, alto: 630 } : OG, alt: `El aula «${t.nombre}» de Escuela Bilateria, con sus recursos`, destino: t.id }));
+}
+for (const a of hay('datos/blog.json') ? json('datos/blog.json') : []) {
+  if (!hay(`recursos/blog/articulos/${a.slug}.html`)) continue; // los que no se leen aquí se comparten con su dirección en el blog
+  paginas.blog.set(a.slug, compartida({ ruta: `blog/${a.slug}/`, titulo: a.titulo, descripcion: resumir(a.resumen),
+    imagen: a.redes || OG, alt: a.titulo, destino: `blog/${a.slug}` }));
+}
+for (const [carpeta, lista] of Object.entries(paginas)) {
+  const dir = new URL(carpeta + '/', RAIZ);
+  fs.mkdirSync(dir, { recursive: true });
+  for (const d of fs.readdirSync(dir)) if (!lista.has(d)) fs.rmSync(new URL(d, dir), { recursive: true, force: true });
+  for (const [id, html] of lista) {
+    const f = new URL(`${id}/index.html`, dir);
+    if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== html) { fs.mkdirSync(new URL(`${id}/`, dir), { recursive: true }); fs.writeFileSync(f, html); }
+  }
+}
 // El texto de cada artículo, para que los buscadores los encuentren también por lo que dicen dentro, palabra a palabra o
 // por una frase exacta entre comillas. Se descarga solo cuando se busca (web.js); va como lo compara el buscador: sin
 // tildes, en minúsculas y con todo lo que no es letra o número cambiado por un espacio

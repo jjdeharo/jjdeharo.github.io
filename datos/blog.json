@@ -19,7 +19,12 @@
    "Vibe Coding Educativo",
    "Vilamussol"
   ],
-  "miniatura": "4594-4604.jpg"
+  "miniatura": "4594-4604.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-vilamussol.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Diario de IA Educativa: un periódico que escriben agentes de IA a partir de tres comunidades docentes",
@@ -39,7 +44,12 @@
    "Telegram",
    "Vibe Coding Educativo"
   ],
-  "miniatura": "4583-4582.jpg"
+  "miniatura": "4583-4582.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/11/00-portada-diario-ia-educativa.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "El tiempo en Montflorit: una web de barrio que aprende de sus errores",
@@ -61,7 +71,12 @@
    "meteorología",
    "Vibe Coding Educativo"
   ],
-  "miniatura": "4565-4575.jpg"
+  "miniatura": "4565-4575.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/11/00-portada-tiempo-en-montflorit.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Sirena: diagramas para clase sin saber dibujar ni programar",
@@ -79,7 +94,12 @@
    "organizadores gráficos",
    "Sirena"
   ],
-  "miniatura": "4484-4483.jpg"
+  "miniatura": "4484-4483.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/11/00-portada-sirena.jpg",
+   "ancho": 1200,
+   "alto": 630
+  }
  },
  {
   "titulo": "Cuatro formas de usar la IA: chat, agente en la nube, aplicación de escritorio y consola",
@@ -101,7 +121,12 @@
    "consola",
    "terminal"
   ],
-  "miniatura": "4236-4235.jpg"
+  "miniatura": "4236-4235.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/11/00-portada-agentes-escritorio-consolas.jpg",
+   "ancho": 1200,
+   "alto": 630
+  }
  },
  {
   "titulo": "Cómo publicar los recursos de eXeLearning",
@@ -121,7 +146,12 @@
    "REA",
    "Visor Web-ZIP"
   ],
-  "miniatura": "4180-4185.jpg"
+  "miniatura": "4180-4185.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/11/00-portada-publicar-exelearning-v2.jpg",
+   "ancho": 1200,
+   "alto": 630
+  }
  },
  {
   "titulo": "Agentes de IA con mente colectiva que aprenden mientras duermen",
@@ -141,7 +171,12 @@
    "Codex",
    "memoria"
   ],
-  "miniatura": "4154-4175.jpg"
+  "miniatura": "4154-4175.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/11/00-portada-mente-colectiva.jpg",
+   "ancho": 1200,
+   "alto": 675
+  }
  },
  {
   "titulo": "Consolas de IA: qué son y cómo se instalan",
@@ -160,7 +195,12 @@
    "consola",
    "terminal"
   ],
-  "miniatura": "4045-4051.jpg"
+  "miniatura": "4045-4051.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/09/00-portada-consolas-2026.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Marco para la integración de la IA generativa en las tareas educativas (MIAE), v.2.1",
@@ -172,7 +212,12 @@
    "Inteligencia Artificial",
    "MIAE"
   ],
-  "miniatura": "4032-4036.jpg"
+  "miniatura": "4032-4036.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/09/miae-v2-1-portada.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "EdiMarkdown: escribir en Markdown y convertir a cualquier formato",
@@ -189,7 +234,12 @@
    "EdiMarkdown",
    "EdiMarkWeb"
   ],
-  "miniatura": "3998-4091.jpg"
+  "miniatura": "3998-4091.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/09/00-portada-edimarkdown.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Convertir una imagen o PDF en una ficha interactiva hablando con la IA",
@@ -205,7 +255,12 @@
    "MCP",
    "OpenWorksheets"
   ],
-  "miniatura": "3986-3988.jpg"
+  "miniatura": "3986-3988.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/08/00-portada.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Un agente de IA hace el boletín semanal de dos comunidades docentes",
@@ -226,7 +281,12 @@
    "Telegram",
    "Vibe Coding Educativo"
   ],
-  "miniatura": "3923-3950.jpg"
+  "miniatura": "3923-3950.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/08/boletin-semanal-agente.jpg",
+   "ancho": 1254,
+   "alto": 1254
+  }
  },
  {
   "titulo": "Metodología para la creación de sistemas educativos adaptativos bayesianos",
@@ -240,7 +300,12 @@
    "Metodologías activas",
    "Vibe coding"
   ],
-  "miniatura": "3818-3827.png"
+  "miniatura": "3818-3827.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/07/imagen.png",
+   "ancho": 706,
+   "alto": 709
+  }
  },
  {
   "titulo": "OpenWorksheets: una alternativa libre para crear fichas interactivas",
@@ -268,7 +333,12 @@
    "Autoevaluación",
    "Evaluación"
   ],
-  "miniatura": "3747-3757.png"
+  "miniatura": "3747-3757.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/06/imagen.png",
+   "ancho": 706,
+   "alto": 703
+  }
  },
  {
   "titulo": "Creación de recursos educativos adaptativos mediante vibe coding",
@@ -282,7 +352,12 @@
    "Inteligencia Artificial",
    "Vibe coding"
   ],
-  "miniatura": "3706-3726.png"
+  "miniatura": "3706-3726.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/05/recursos.png",
+   "ancho": 703,
+   "alto": 708
+  }
  },
  {
   "titulo": "METAC: Recursos metodológicos para el aula",
@@ -296,7 +371,12 @@
    "Metodologías activas",
    "Trabajo cooperativo"
   ],
-  "miniatura": "3687-3697.png"
+  "miniatura": "3687-3697.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/04/metac.png",
+   "ancho": 677,
+   "alto": 669
+  }
  },
  {
   "titulo": "Utilidades para eXeLearning: EdEX, eXeConvert, Visor Web-ZIP y ELPX Translator Desktop",
@@ -310,7 +390,12 @@
    "Software libre",
    "REA"
   ],
-  "miniatura": "3627-3639.png"
+  "miniatura": "3627-3639.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/03/2026-03-07_17-54.png",
+   "ancho": 1106,
+   "alto": 730
+  }
  },
  {
   "titulo": "Visor Web-ZIP: Publica y comparte tus recursos educativos desde tu almacenamiento favorito en la nube",
@@ -323,7 +408,12 @@
    "Herramientas",
    "Software libre"
   ],
-  "miniatura": "3535-3545.png"
+  "miniatura": "3535-3545.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/01/icono.png",
+   "ancho": 812,
+   "alto": 812
+  }
  },
  {
   "titulo": "La elección de herramientas para el Vibe Coding Educativo",
@@ -335,7 +425,12 @@
    "Agentes",
    "Vibe coding"
   ],
-  "miniatura": "3521-3525.png"
+  "miniatura": "3521-3525.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/12/vce.png",
+   "ancho": 989,
+   "alto": 536
+  }
  },
  {
   "titulo": "Ilustración científica con Gemini. Parte II: Creación de materiales a partir de fotografías propias",
@@ -348,7 +443,12 @@
    "Gemini",
    "Inteligencia Artificial"
   ],
-  "miniatura": "3496-3507.png"
+  "miniatura": "3496-3507.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-14-1024x1024.png",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Ilustración científica con Gemini. Parte I: Cómo obtener ilustraciones precisas a partir de prompts e imágenes modelo",
@@ -360,7 +460,12 @@
    "ciencia",
    "Inteligencia Artificial"
   ],
-  "miniatura": "3419-3470.png"
+  "miniatura": "3419-3470.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/12/imatge-10-1024x572.png",
+   "ancho": 1024,
+   "alto": 572
+  }
  },
  {
   "titulo": "Marco para la integración de la IA generativa en las tareas educativas (v.2 revisada)",
@@ -371,7 +476,12 @@
   "etiquetas": [
    "Inteligencia Artificial"
   ],
-  "miniatura": "3374-3411.png"
+  "miniatura": "3374-3411.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/11/iniciomiae.png",
+   "ancho": 1536,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Agentes de inteligencia artificial para la educación",
@@ -389,7 +499,12 @@
    "GPT",
    "prompts"
   ],
-  "miniatura": "3322-3351.png"
+  "miniatura": "3322-3351.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/10/imatge-12.png",
+   "ancho": 949,
+   "alto": 615
+  }
  },
  {
   "titulo": "Creación de herramientas educativas con inteligencia artificial: guía para docentes",
@@ -402,7 +517,12 @@
    "Recursos Educativos Abiertos (REA)",
    "Vibe coding"
   ],
-  "miniatura": "3272-3282.png"
+  "miniatura": "3272-3282.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/09/creacion_herramientas.png",
+   "ancho": 458,
+   "alto": 695
+  }
  },
  {
   "titulo": "Licencias libres para docentes: apps educativas y materiales didácticos",
@@ -415,7 +535,12 @@
    "Software libre",
    "Vibe coding"
   ],
-  "miniatura": "3239-3258.png"
+  "miniatura": "3239-3258.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/09/Captura-de-pantalla-de-2025-09-05-18-03-00.png",
+   "ancho": 948,
+   "alto": 657
+  }
  },
  {
   "titulo": "Guía básica para usar la inteligencia artificial desde la terminal (parte II)",
@@ -429,7 +554,12 @@
    "consola",
    "terminal"
   ],
-  "miniatura": "3177-3228.png"
+  "miniatura": "3177-3228.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/08/Captura-de-pantalla-de-2025-09-01-10-36-42.png",
+   "ancho": 746,
+   "alto": 747
+  }
  },
  {
   "titulo": "Guía básica para usar la inteligencia artificial desde la terminal (parte I)",
@@ -445,7 +575,12 @@
    "Vibe coding",
    "qwen"
   ],
-  "miniatura": "3133-3225.png"
+  "miniatura": "3133-3225.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/08/Captura-de-pantalla-de-2025-09-01-10-33-48.png",
+   "ancho": 746,
+   "alto": 747
+  }
  },
  {
   "titulo": "Prompts JSON: Instrucciones secretas para la IA",
@@ -456,7 +591,12 @@
   "etiquetas": [
    "EDUPROMPTS"
   ],
-  "miniatura": "3103-3117.png"
+  "miniatura": "3103-3117.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/08/Captura-de-pantalla-de-2025-08-03-18-24-00.png",
+   "ancho": 639,
+   "alto": 634
+  }
  },
  {
   "titulo": "Inteligencia artificial y matemáticas: cálculo y formato",
@@ -471,7 +611,12 @@
    "Markdown",
    "Matemáticas"
   ],
-  "miniatura": "3081-3092.png"
+  "miniatura": "3081-3092.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/07/Captura-de-pantalla-de-2025-07-02-10-45-37.png",
+   "ancho": 1109,
+   "alto": 737
+  }
  },
  {
   "titulo": "Cómo crear un chatbot en Gemini con canvas",
@@ -483,7 +628,12 @@
    "Inteligencia Artificial",
    "Vibe coding"
   ],
-  "miniatura": "3041-3055.png"
+  "miniatura": "3041-3055.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/06/Captura-de-pantalla-de-2025-06-10-13-35-12.png",
+   "ancho": 1016,
+   "alto": 711
+  }
  },
  {
   "titulo": "Cómo conectar una aplicación con una hoja de cálculo de Google",
@@ -494,7 +644,12 @@
   "etiquetas": [
    "Vibe coding"
   ],
-  "miniatura": "2994-3033.png"
+  "miniatura": "2994-3033.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/06/Captura-de-pantalla-de-2025-06-04-08-26-50.png",
+   "ancho": 735,
+   "alto": 736
+  }
  },
  {
   "titulo": "El profesor que no existía",
@@ -506,7 +661,12 @@
    "Inteligencia Artificial",
    "Inteligencia humana"
   ],
-  "miniatura": "2908-2915.png"
+  "miniatura": "2908-2915.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/05/image-3.png",
+   "ancho": 1024,
+   "alto": 1536
+  }
  },
  {
   "titulo": "Cómo activar la IA en nuestros recursos educativos",
@@ -518,7 +678,12 @@
    "Inteligencia Artificial",
    "Vibe coding"
   ],
-  "miniatura": "2855-2878.png"
+  "miniatura": "2855-2878.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/05/ia.png",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Diseño experimental con inteligencia artificial siguiendo el método científico",
@@ -530,7 +695,12 @@
    "EDUPROMPTS",
    "Inteligencia Artificial"
   ],
-  "miniatura": "2683-2685.webp"
+  "miniatura": "2683-2685.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/02/cientifico.webp",
+   "ancho": 800,
+   "alto": 457
+  }
  },
  {
   "titulo": "Cómo fomentar el pensamiento crítico con inteligencia artificial: el método de los 3 expertos",
@@ -542,7 +712,12 @@
    "EDUPROMPTS",
    "Inteligencia Artificial"
   ],
-  "miniatura": "2662-2663.webp"
+  "miniatura": "2662-2663.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/02/3exp.webp",
+   "ancho": 1792,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Cómo planificar una unidad didáctica gamificada con inteligencia artificial",
@@ -555,7 +730,12 @@
    "Gamificación",
    "Inteligencia Artificial"
   ],
-  "miniatura": "2593-2594.webp"
+  "miniatura": "2593-2594.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/02/gamifica.webp",
+   "ancho": 1792,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Búsqueda profunda con IA: analiza, investiga y resume en minutos lo que antes necesitaba horas",
@@ -566,7 +746,12 @@
   "etiquetas": [
    "Inteligencia Artificial"
   ],
-  "miniatura": "2740-2749.png"
+  "miniatura": "2740-2749.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/03/screenshot-chatgpt_com-2025_03_14-09_20_28.png",
+   "ancho": 726,
+   "alto": 404
+  }
  },
  {
   "titulo": "Cómo vincular teoría y práctica en el aula con inteligencia artificial",
@@ -578,7 +763,12 @@
    "EDUPROMPTS",
    "Inteligencia Artificial"
   ],
-  "miniatura": "2590-2591.webp"
+  "miniatura": "2590-2591.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/02/practica.webp",
+   "ancho": 1792,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Cómo evaluar proyectos en grupo con inteligencia artificial",
@@ -591,7 +781,12 @@
    "Evaluación",
    "Inteligencia Artificial"
   ],
-  "miniatura": "2587-2588.webp"
+  "miniatura": "2587-2588.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/02/evaluacion.webp",
+   "ancho": 1792,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Barra de inteligencia artificial de Firefox",
@@ -619,7 +814,12 @@
    "Inteligencia Artificial",
    "Evaluación adaptativa"
   ],
-  "miniatura": "2578-2580.webp"
+  "miniatura": "2578-2580.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/02/DALL·E-2025-02-10-13.01.47-A-modern-and-visually-appealing-cover-image-for-Como-crear-evaluaciones-adaptativas-con-inteligencia-artificial-y-el-Diseno-Universal-para-el-Aprendi.webp",
+   "ancho": 1792,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Cómo diseñar actividades educativas basadas en los ODS con inteligencia artificial",
@@ -632,7 +832,12 @@
    "Inteligencia Artificial",
    "Recursos Educativos Abiertos (REA)"
   ],
-  "miniatura": "2575-2576.webp"
+  "miniatura": "2575-2576.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/02/DALL·E-2025-02-10-12.51.09-A-modern-and-visually-appealing-cover-image-for-Como-disenar-actividades-educativas-basadas-en-los-ODS-con-inteligencia-artificial.-The-image-should.webp",
+   "ancho": 1792,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Cómo crear situaciones de aprendizaje con inteligencia artificial",
@@ -644,7 +849,12 @@
    "EDUPROMPTS",
    "Situaciones de Aprendizaje"
   ],
-  "miniatura": "2616-2617.webp"
+  "miniatura": "2616-2617.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/02/sda.webp",
+   "ancho": 1792,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Cómo diseñar un ABP con inteligencia artificial",
@@ -657,7 +867,12 @@
    "EDUPROMPTS",
    "Inteligencia Artificial"
   ],
-  "miniatura": "2572-2573.webp"
+  "miniatura": "2572-2573.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/02/DALL·E-2025-02-10-12.23.13-A-modern-visually-appealing-book-cover-for-Como-disenar-un-ABP-con-inteligencia-artificial.-The-cover-should-feature-an-educational-and-futuristic-.webp",
+   "ancho": 1792,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Cómo crear fichas y ejercicios en minutos: diseños rápidos con IA y Canva",
@@ -671,7 +886,12 @@
    "Herramientas",
    "Inteligencia Artificial"
   ],
-  "miniatura": "2457-2470.webp"
+  "miniatura": "2457-2470.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/02/canva.webp",
+   "ancho": 1792,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Cómo crear aplicaciones educativas con IA para integrarlas en tus recursos digitales",
@@ -687,7 +907,12 @@
    "Recursos Educativos Abiertos (REA)",
    "Vibe coding"
   ],
-  "miniatura": "2360-2386.jpg"
+  "miniatura": "2360-2386.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/01/fondo.jpeg",
+   "ancho": 1024,
+   "alto": 768
+  }
  },
  {
   "titulo": "Cómo crear mini-aplicaciones educativas con DeepSeek",
@@ -700,7 +925,12 @@
    "Recursos Educativos Abiertos (REA)",
    "Vibe coding"
   ],
-  "miniatura": "2305-2339.jpg"
+  "miniatura": "2305-2339.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/01/deep.jpg",
+   "ancho": 1024,
+   "alto": 768
+  }
  },
  {
   "titulo": "Cómo crear mini-aplicaciones educativas con Claude",
@@ -716,7 +946,12 @@
    "Inteligencia Artificial",
    "Vibe coding"
   ],
-  "miniatura": "2190-2205.jpg"
+  "miniatura": "2190-2205.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/01/appsclaude.jpeg",
+   "ancho": 1024,
+   "alto": 768
+  }
  },
  {
   "titulo": "¿Qué IA me conviene? Comparativa de chatbots gratuitos",
@@ -728,7 +963,12 @@
    "ChatGPT",
    "Inteligencia Artificial"
   ],
-  "miniatura": "2157-2167.webp"
+  "miniatura": "2157-2167.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2025/01/eb6ebb14-535c-4aeb-b1ac-3b03ba24fbbf.webp",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Estrategias y métodos de enseñanza",
@@ -739,7 +979,12 @@
   "etiquetas": [
    "Metodologías activas"
   ],
-  "miniatura": "2129-2137.jpg"
+  "miniatura": "2129-2137.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/11/baa9988e-a8f9-4c73-8a16-383087bca630.jpg",
+   "ancho": 1024,
+   "alto": 768
+  }
  },
  {
   "titulo": "Cómo convertir un PDF o DOCX al formato Markdown",
@@ -752,7 +997,12 @@
    "Inteligencia Artificial",
    "Markdown"
   ],
-  "miniatura": "2103-2108.webp"
+  "miniatura": "2103-2108.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/11/markdown.webp",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "¿Podemos utilizar la IA para evaluar al alumnado?",
@@ -766,7 +1016,12 @@
    "Evaluación",
    "Inteligencia Artificial"
   ],
-  "miniatura": "2078-2090.webp"
+  "miniatura": "2078-2090.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/11/DALL·E-2024-11-08-10.27.33-A-realistic-photograph-depicting-artificial-intelligence-correcting-exams.-The-scene-shows-a-computer-screen-displaying-digital-exams-with-answers-mar.webp",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Cómo hacer diagramas en árbol con IA y Markmap (organizadores gráficos)",
@@ -782,7 +1037,12 @@
    "Markdown",
    "Software libre"
   ],
-  "miniatura": "2034-2042.png"
+  "miniatura": "2034-2042.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/11/fondo.png",
+   "ancho": 803,
+   "alto": 794
+  }
  },
  {
   "titulo": "Aplicaciones docentes de Gemini Notebook (antes NotebookLM)",
@@ -795,7 +1055,12 @@
    "gemini",
    "Gemini Notebook"
   ],
-  "miniatura": "2004-2023.webp"
+  "miniatura": "2004-2023.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/10/DALL·E-2024-10-27-05.50.45-An-illustration-depicting-a-teacher-using-Google-NotebookLM-an-AI-powered-note-taking-tool-in-a-classroom-setting.-The-teacher-is-engaging-with-a-di.webp",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Cómo añadir recursos interactivos creados con Claude a eXeLearning",
@@ -807,7 +1072,12 @@
    "Claude",
    "Inteligencia Artificial"
   ],
-  "miniatura": "1987-1996.webp"
+  "miniatura": "1987-1996.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/10/DALL·E-2024-10-08-19.49.46-Cover-image-for-a-blog-article-about-adding-interactive-resources-created-with-Claude-AI-into-eXeLearning.-The-image-should-include-a-laptop-displayin.webp",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Modelos bayesianos de la cognición humana",
@@ -819,7 +1089,12 @@
    "Inteligencia Artificial",
    "Inteligencia humana"
   ],
-  "miniatura": "1968-1981.webp"
+  "miniatura": "1968-1981.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/10/bayes.webp",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Cómo crear un GPT educativo personalizado",
@@ -831,7 +1106,12 @@
    "GPTs personalizados",
    "Inteligencia Artificial"
   ],
-  "miniatura": "1948-1954.webp"
+  "miniatura": "1948-1954.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/09/DALL·E-2024-09-27-11.42.38-A-minimalist-and-professional-diagram-depicting-the-process-of-creating-a-personalized-GPT.-It-features-clean-and-modern-lines-with-simple-icons-repre.webp",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Markdown: el formato oculto tras el texto de la IA. Cómo activarlo en Google Docs y otros editores para trabajar con él",
@@ -843,7 +1123,12 @@
    "Inteligencia Artificial",
    "Markdown"
   ],
-  "miniatura": "1912-1931.webp"
+  "miniatura": "1912-1931.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/08/markdown.webp",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Evaluación de la eficacia del formato de archivo en la generación de respuestas correctas por ChatGPT",
@@ -856,7 +1141,12 @@
    "Inteligencia Artificial",
    "Markdown"
   ],
-  "miniatura": "1872-1877.webp"
+  "miniatura": "1872-1877.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/08/formatos.webp",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Marc per a la integració de la IA generativa en les tasques educatives",
@@ -867,7 +1157,12 @@
   "etiquetas": [
    "Inteligencia Artificial"
   ],
-  "miniatura": "1850-1763.webp"
+  "miniatura": "1850-1763.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/08/DALL·E-2024-08-02-08.45.19-An-illustration-depicting-the-ethical-integration-of-generative-AI-in-educational-tasks.-The-image-should-show-a-five-level-scale-represented-visually.webp",
+   "ancho": 1792,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Conversión de texto y fórmulas generadas por ChatGPT (y otras IA) a documentos de texto DOCX, ODT y Google Docs",
@@ -881,7 +1176,12 @@
    "LaTeX",
    "Markdown"
   ],
-  "miniatura": "1808-1836.webp"
+  "miniatura": "1808-1836.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/08/DALL·E-2024-08-07-10.36.28-A-photograph-for-a-blog-header-showing-a-computer-desk-setup.-The-scene-includes-a-laptop-displaying-a-text-editor-with-AI-generated-text-and-mathemat.webp",
+   "ancho": 1792,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Marco para la integración de la IA generativa en las tareas educativas",
@@ -893,7 +1193,12 @@
    "ChatGPT",
    "Inteligencia Artificial"
   ],
-  "miniatura": "1760-1763.webp"
+  "miniatura": "1760-1763.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/08/DALL·E-2024-08-02-08.45.19-An-illustration-depicting-the-ethical-integration-of-generative-AI-in-educational-tasks.-The-image-should-show-a-five-level-scale-represented-visually.webp",
+   "ancho": 1792,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Nuestro cerebro, ¿funciona de forma probabilística?",
@@ -904,7 +1209,12 @@
   "etiquetas": [
    "Inteligencia Artificial"
   ],
-  "miniatura": "1723-1724.webp"
+  "miniatura": "1723-1724.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/07/bayesiano.webp",
+   "ancho": 1792,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Adaptación de actividades a la LOMLOE",
@@ -918,7 +1228,12 @@
    "LOMLOE",
    "ChatGPT"
   ],
-  "miniatura": "1717-1718.webp"
+  "miniatura": "1717-1718.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/07/DALL·E-2024-07-05-09.07.44-An-oil-painting-showing-a-teacher-in-a-modern-classroom-setting-working-on-educational-activities-with-the-assistance-of-artificial-intelligence.-The.webp",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Úrsula: diseñadora de prompts educativos",
@@ -931,7 +1246,12 @@
    "Inteligencia Artificial",
    "prompts"
   ],
-  "miniatura": "1687-1690.webp"
+  "miniatura": "1687-1690.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/06/DALL·E-2024-06-30-05.53.29-A-face-of-a-woman-representing-Ursula-an-educational-prompt-designer.-She-has-intelligent-eyes-glasses-and-a-friendly-smile.-Her-hair-is-shoulder-l.webp",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Prompts educativos creados con el modelo R-I-T-A",
@@ -944,7 +1264,12 @@
    "GPTs personalizados",
    "Inteligencia Artificial"
   ],
-  "miniatura": "1665-1668.webp"
+  "miniatura": "1665-1668.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/06/rita.webp",
+   "ancho": 1792,
+   "alto": 1024
+  }
  },
  {
   "titulo": "HACKeXe: cómo aumentar el poder de eXeLearning",
@@ -959,7 +1284,12 @@
    "código",
    "TiddlyWiki"
   ],
-  "miniatura": "1633-1647.webp"
+  "miniatura": "1633-1647.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/06/DALL·E-2024-06-02-08.53.56-Create-a-comic-style-illustration-to-introduce-the-article-HACKeXe_-como-aumentar-el-poder-de-eXeLearning.-The-image-should-feature-a-high-tech-fut.webp",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Guía de la LOMLOE para el profesorado. Cómo elaborar actividades competenciales",
@@ -971,7 +1301,12 @@
    "Inteligencia Artificial",
    "LOMLOE"
   ],
-  "miniatura": "1598-1631.webp"
+  "miniatura": "1598-1631.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/05/DALL·E-2024-05-18-05.42.20-A-modern-clean-design-for-an-article-cover-without-text.-The-background-is-a-combination-of-soft-pastel-colors-with-icons-representing-education-suc.webp",
+   "ancho": 1792,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Diseño y desarrollo de situaciones de aprendizaje con IA",
@@ -984,7 +1319,12 @@
    "Inteligencia Artificial",
    "Situaciones de Aprendizaje"
   ],
-  "miniatura": "1557-1565.webp"
+  "miniatura": "1557-1565.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/05/ia.webp",
+   "ancho": 1792,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Disseny i desenvolupament de situacions d’aprenentatge amb IA",
@@ -997,7 +1337,12 @@
    "Inteligencia Artificial",
    "Situaciones de Aprendizaje"
   ],
-  "miniatura": "1542-1545.webp"
+  "miniatura": "1542-1545.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/05/68d8d1d0-ce0d-45a0-9679-76529cb766d0.webp",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Barra de accesibilidad de eXeLearning",
@@ -1009,7 +1354,12 @@
    "DUA",
    "eXeLearning"
   ],
-  "miniatura": "1527-1588.webp"
+  "miniatura": "1527-1588.webp",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/03/batexe.webp",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Creación de GPT educativos",
@@ -1022,7 +1372,12 @@
    "GPTs personalizados",
    "Inteligencia Artificial"
   ],
-  "miniatura": "1503-1509.png"
+  "miniatura": "1503-1509.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/01/gpts.png",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "GPT personalitzats que dissenyen situacions d’aprenentatge",
@@ -1035,7 +1390,12 @@
    "Inteligencia Artificial",
    "Situaciones de Aprendizaje"
   ],
-  "miniatura": "1483-1486.png"
+  "miniatura": "1483-1486.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2024/01/gpt.png",
+   "ancho": 1792,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Lo más leído en el blog BILATERIA de 2023",
@@ -1047,7 +1407,12 @@
    "Resumen",
    "2023"
   ],
-  "miniatura": "1466-1468.png"
+  "miniatura": "1466-1468.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2023/12/DALL·E-2023-12-31-10.05.24-An-abstract-and-artistic-representation-of-online-education-and-technology.-The-image-features-a-colorful-modern-design-with-symbolic-elements-like-b.png",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Cuatro Neuromitos Educativos",
@@ -1058,7 +1423,12 @@
   "etiquetas": [
    "Neuromitos"
   ],
-  "miniatura": "1443-1450.png"
+  "miniatura": "1443-1450.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2023/12/DALL·E-2023-12-09-12.27.09-An-illustration-blending-four-common-neuromyths-in-education-into-a-cohesive-scene.-In-the-center-a-large-brain-is-prominently-displayed-with-a-sect.png",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "GPTs ignorantes y otros aspectos de los GPT",
@@ -1071,7 +1441,12 @@
    "Inteligencia Artificial",
    "GPT"
   ],
-  "miniatura": "1436-1440.png"
+  "miniatura": "1436-1440.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2023/12/DALL·E-2023-12-06-13.04.03-A-visually-engaging-and-informative-digital-artwork-for-a-blog-article-titled-GPTs-ignorantes-y-otros-aspectos-de-los-GPT.-The-image-features-a-cent.png",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "La Mística y la Inteligencia Artificial",
@@ -1082,7 +1457,12 @@
   "etiquetas": [
    "Inteligencia Artificial"
   ],
-  "miniatura": "1399-1403.png"
+  "miniatura": "1399-1403.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2023/11/DALL·E-2023-11-18-09.24.56-A-digital-artwork-blending-the-themes-of-mysticism-and-artificial-intelligence.-On-one-side-a-serene-mystical-landscape-with-ancient-symbols-and-a-c.png",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "GPT personalizados (retirados)",
@@ -1094,7 +1474,12 @@
    "ChatGPT",
    "Inteligencia Artificial"
   ],
-  "miniatura": "1374-1382.png"
+  "miniatura": "1374-1382.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2023/11/gpts.png",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Especialista en la Creació de Situacions d’Aprenentatge per a l’Educació Bàsica amb ChatGPT Personalitzat",
@@ -1107,7 +1492,12 @@
    "Inteligencia Artificial",
    "Situaciones de Aprendizaje"
   ],
-  "miniatura": "1354-1366.png"
+  "miniatura": "1354-1366.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2023/11/sda.png",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "3 Prompts de ChatGPT que como Profesores Debemos Enseñar para Fomentar el Aprendizaje Autónomo con IA",
@@ -1120,7 +1510,12 @@
    "ChatGPT",
    "Inteligencia Artificial"
   ],
-  "miniatura": "1321-1325.jpg"
+  "miniatura": "1321-1325.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2023/09/ia_prof.jpeg",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Disseny i Concreció de Situacions d’Aprenentatge amb ChatGPT",
@@ -1133,7 +1528,12 @@
    "Inteligencia Artificial",
    "Situaciones de Aprendizaje"
   ],
-  "miniatura": "1291-1313.jpg"
+  "miniatura": "1291-1313.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2023/09/chat.jpg",
+   "ancho": 512,
+   "alto": 512
+  }
  },
  {
   "titulo": "Análisis del Progreso de Rendimiento del Alumnado con ChatGPT",
@@ -1146,7 +1546,12 @@
    "Evaluación",
    "Inteligencia Artificial"
   ],
-  "miniatura": "1158-1268.jpg"
+  "miniatura": "1158-1268.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2023/08/0a8c4b58-80e0-4b1d-bb13-7b591c76508d.jpeg",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Autoevaluación Docente: Evaluación y Análisis de la Eficiencia de las Pruebas con ChatGPT",
@@ -1160,7 +1565,12 @@
    "Inteligencia Artificial",
    "ChatGPT"
   ],
-  "miniatura": "1132-1269.jpg"
+  "miniatura": "1132-1269.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2023/07/d5d8a8cf-1670-4105-9daa-fdb816b7224e.jpeg",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Análisis de los Resultados de las Calificaciones de Múltiples Pruebas con ChatGPT",
@@ -1173,7 +1583,12 @@
    "Inteligencia Artificial",
    "ChatGPT"
   ],
-  "miniatura": "1109-1261.jpg"
+  "miniatura": "1109-1261.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2023/07/18dc092f-9fee-4d53-aa11-e275333a12cc.jpeg",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Análisis de los Resultados de las Calificaciones de Una Prueba con ChatGPT",
@@ -1187,7 +1602,12 @@
    "Inteligencia Artificial",
    "ChatGPT"
   ],
-  "miniatura": "1096-1262.jpg"
+  "miniatura": "1096-1262.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2023/07/68b17a08-c0f0-400f-8fb3-5cca251a72c8.jpeg",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Creación de equipos cooperativos con ChatGPT-4",
@@ -1201,7 +1621,12 @@
    "ChatGPT",
    "Grupos cooperativos"
   ],
-  "miniatura": "1064-1263.jpg"
+  "miniatura": "1064-1263.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2023/07/6e018f1c-eb6a-4bc5-9b51-d592ef29693f.jpeg",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Disseny de Situacions d’Aprenentatge a Educació Bàsica i Batxillerat amb ChatGPT",
@@ -1215,7 +1640,12 @@
    "Situaciones de Aprendizaje",
    "Situació d'aprenentatge"
   ],
-  "miniatura": "905-1287.jpg"
+  "miniatura": "905-1287.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2023/06/sdaambia.jpeg",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Cómo detectar textos escritos por ChatGPT",
@@ -1227,7 +1657,12 @@
    "Inteligencia Artificial",
    "ChatGPT"
   ],
-  "miniatura": "886-1265.jpg"
+  "miniatura": "886-1265.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2023/06/0c033823-f212-4b2f-a567-48517d2f3c2d.jpeg",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Diagramas MERMAID en educación y su aplicación al DUA a través de ChatGPT",
@@ -1242,7 +1677,12 @@
    "Mermaid",
    "organizadores gráficos"
   ],
-  "miniatura": "820-1267.jpg"
+  "miniatura": "820-1267.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2023/05/62a334b1-714b-4d1c-ac33-7e07ad194dce.jpeg",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "Análisis de la Riqueza y Complejidad Léxica de los Recursos de Texto",
@@ -1260,7 +1700,12 @@
    "rarefacción",
    "redundancia"
   ],
-  "miniatura": "751-1273.jpg"
+  "miniatura": "751-1273.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2023/05/c8341709-720b-4a79-a0a8-1c10ef6d65c8.jpeg",
+   "ancho": 1024,
+   "alto": 1024
+  }
  },
  {
   "titulo": "ChatGPT-IA-edu: Un espacio en Telegram para el intercambio de conocimientos sobre inteligencia artificial en la educación",
@@ -1274,7 +1719,12 @@
    "ChatGPT-IA-edu",
    "Telegram"
   ],
-  "miniatura": "733-977.png"
+  "miniatura": "733-977.png",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2023/06/chat-fotor-2023061613824.png",
+   "ancho": 608,
+   "alto": 608
+  }
  },
  {
   "titulo": "Herramienta para el Análisis de Legibilidad de Recursos de Texto: Aplicación en la Creación de Contenido Didáctico y su uso junto con ChatGPT",
