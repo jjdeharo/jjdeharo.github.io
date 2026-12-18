@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.30.0 · 2026-12-18
+
+- En pantallas anchas, la pared del aula ya no queda vacía: la placa con el nombre va sobre la puerta del aula, que lleva a «Todas las aulas», y en medio un corcho dice de qué trata el aula y cuántos recursos tiene.
+- Al final de cada aula, entre las dos de al lado, la puerta para salir a «Todas las aulas».
+
 ## 1.29.0 · 2026-12-18
 
 - Al entrar en un aula se está dentro de ella: su dibujo ocupa todo el ancho, con la pared y el suelo alargados hasta el borde, y el nombre cuelga en una placa. La animación de entrar lleva el dibujo de la fachada a su sitio.

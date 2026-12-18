@@ -18,13 +18,20 @@ Juanjo eligió entre dos maquetas aplicadas sobre la página publicada (la otra 
   (`viewBox=".5 0 1 250"`, `preserveAspectRatio="none"`). Así vale para cualquier dibujo, también los que no usan
   `sala()`, y de noche cambia igual que el dibujo. En «Participar en directo» lo que se alarga es el telón, que encaja
   con el escenario.
-- **La placa.** El nombre del aula cuelga a la izquierda como la placa de una puerta. Es decorativa (`aria-hidden`): el
-  título sigue en la franja de debajo, que se queda fija al desplazarse. En tableta y móvil esa franja no está fija y
-  el título solo sirve para los lectores de pantalla.
+- **La placa.** El nombre del aula va en una placa. Es decorativa (`aria-hidden`): el título sigue en la franja de
+  debajo, que se queda fija al desplazarse. En tableta y móvil esa franja no está fija y el título solo sirve para los
+  lectores de pantalla.
+- **La pared, ocupada (1.30.0).** En pantallas anchas la escena quedaba vacía entre la placa y el dibujo; Juanjo lo vio
+  «desolado». Desde más de 1000 px, la placa va sobre la puerta del aula, por donde se ha entrado, que lleva a la
+  fachada («Todas las aulas»); el marco claro la separa de las paredes oscuras (la Biblioteca). Desde más de 1200 px,
+  en medio hay un corcho con la frase del aula (la que en la fachada sale al pasar por encima) y cuántos recursos
+  tiene. Por debajo, la placa cuelga del techo a media altura, como antes.
 - **Desaparece el lateral** (`#lado`). Las fichas ocupan todo el ancho: cinco por fila en un portátil, en vez de tres.
 - **Las aulas de al lado.** Al final, dos puertas llevan a la anterior y a la siguiente en el orden de la fachada (sin
   la puerta «Todo»). Cada una se ajusta a su contenido y va a un extremo; en el móvil, una debajo de la otra. Juanjo
-  pidió que se ajustaran: en la maqueta ocupaban media fila cada una.
+  pidió que se ajustaran: en la maqueta ocupaban media fila cada una. Entre las dos, a propuesta suya, la puerta del
+  aula para salir a la fachada, igual que la de arriba. No es el portalón de la entrada, porque en el plano ese lleva a
+  «Todo».
 - **El plano de la escuela.** Debajo, «Ir a otra aula»: la fachada en pequeño (tejado, plantas y césped) con el aula en
   la que se está encendida y las demás algo apagadas. Cada aula lleva a ella. Sale en todos los tamaños.
 - La animación de entrar (`view-transition-name: aula`) lleva ahora el dibujo de la fachada a su sitio en la escena.
@@ -34,6 +41,8 @@ desplazarse.
 
 ## Alternativas descartadas
 
+- **Una puerta en lugar del icono de la escuela en la cabecera**: el icono es la marca de la página (pestaña, imagen
+  para redes) y está también en la portada; además, en la fachada la puerta quiere decir «Todo».
 - **La vista dentro del edificio**: tejado encima, pilares de la fachada a los lados, césped debajo y el plano en el
   lateral. Daba la idea de edificio, pero no la de haber entrado. El plano sí se ha aprovechado.
 - **Alargar también la última columna del dibujo** por la derecha, dejando un margen: donde algo toca el borde (la
