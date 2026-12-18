@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.38.0 · 2026-12-18
+
+- Se quitan cinco aplicaciones que se abrían en Gemini y que Gemini o Gemini Notebook ya hacen de serie: Tutor IA, Tutor socrático, Asistente de estudio inteligente, Tutor del teorema de Bayes y Tutor de diseño experimental.
+- El aula «Estudiar y practicar» ya no tiene el apartado «Tutores con IA», que se quedaba vacío.
+
 ## 1.37.0 · 2026-12-18
 
 - Entran tres aplicaciones de matemáticas que seguían en bilateria.org: «Dominio de funciones», «Práctica de probabilidad» y «Sector circular».

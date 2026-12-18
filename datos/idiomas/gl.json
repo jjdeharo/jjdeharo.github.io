@@ -51,9 +51,8 @@
   },
   "estudiar": {
    "nombre": "Estudar e practicar",
-   "frase": "Temporizadores, titores, mecanografía e exercicios que se adaptan a cada estudante.",
+   "frase": "Temporizadores, mecanografía e exercicios que se adaptan a cada estudante.",
    "apartados": {
-    "tutores": "Titores con IA",
     "adaptan": "Exercicios que se adaptan",
     "teclado": "Mecanografía",
     "tiempo": "Tempo e lecturas"
@@ -126,12 +125,8 @@
   "tipos-metabolicos": "Test sobre as fontes de enerxía, de carbono e de electróns dos seres vivos.",
   "clave-insectos": "Identifica a orde dun insecto respondendo a preguntas con imaxes.",
   "sonidos-edad": "Tons cada vez máis agudos para comprobar como cambia a audición cos anos.",
-  "diseno-experimental-tutor": "Ensina o método científico no bacharelato conversando coa IA de Gemini.",
   "edimarkdown": "Editor para pasar as respostas da IA, coas súas fórmulas, a Word, LibreOffice, PDF ou EPUB.",
   "pomodoro": "Temporizador para estudar por tramos, con descansos entre eles.",
-  "tutor-ia": "Explica un documento ou uns apuntamentos e resolve dúbidas, coa IA de Gemini.",
-  "asistente-estudio": "Converte os apuntamentos en preguntas, resumos e mapas, coa IA de Gemini.",
-  "tutor-socratico": "Traballa a comprensión lectora con preguntas que se adaptan a cada resposta, coa IA de Gemini.",
   "temporizador-estudio": "Tramos de traballo e de descanso coa duración que se escolla.",
   "ajedrez": "Partidas para dúas persoas na mesma pantalla.",
   "keyblitz": "Xogo de mecanografía no que hai que escribir as palabras antes de que caian.",
@@ -155,7 +150,6 @@
   "signo-logaritmicas": "Para ver onde son positivas e onde son negativas.",
   "signo-polinomicas": "As raíces dividen a recta e en cada tramo búscase o signo.",
   "signo-racionales": "Para ver onde son positivas e onde son negativas.",
-  "tutor-bayes": "Explicacións e problemas resoltos paso a paso coa IA de Gemini.",
   "binomial": "Cambia os parámetros e mostra as probabilidades na gráfica.",
   "normal": "A campá de Gauss, coa probabilidade de cada intervalo.",
   "bayes": "Mostra como cambia unha probabilidade cos datos dunha proba.",

@@ -51,9 +51,8 @@
   },
   "estudiar": {
    "nombre": "Estudiar i practicar",
-   "frase": "Temporitzadors, tutors, mecanografia i exercicis que s’adapten a cada estudiant.",
+   "frase": "Temporitzadors, mecanografia i exercicis que s’adapten a cada estudiant.",
    "apartados": {
-    "tutores": "Tutors amb IA",
     "adaptan": "Exercicis que s’adapten",
     "teclado": "Mecanografia",
     "tiempo": "Temps i lectures"
@@ -126,12 +125,8 @@
   "tipos-metabolicos": "Test sobre les fonts d’energia, de carboni i d’electrons dels éssers vius.",
   "clave-insectos": "Identifica l’ordre d’un insecte responent preguntes amb imatges.",
   "sonidos-edad": "Tons cada cop més aguts per comprovar com canvia l’audició amb els anys.",
-  "diseno-experimental-tutor": "Ensenya el mètode científic a batxillerat mitjançant una conversa amb la IA de Gemini.",
   "edimarkdown": "Editor per passar les respostes de la IA, amb les fórmules, a Word, LibreOffice, PDF o EPUB.",
   "pomodoro": "Temporitzador per estudiar per blocs, amb pauses entremig.",
-  "tutor-ia": "Explica un document o uns apunts i resol dubtes, amb la IA de Gemini.",
-  "asistente-estudio": "Converteix els apunts en preguntes, resums i mapes, amb la IA de Gemini.",
-  "tutor-socratico": "Treballa la comprensió lectora amb preguntes que s’adapten a cada resposta, amb la IA de Gemini.",
   "temporizador-estudio": "Períodes de treball i de descans amb la durada que es triï.",
   "ajedrez": "Partides per a dues persones a la mateixa pantalla.",
   "keyblitz": "Joc de mecanografia en què cal escriure les paraules abans que caiguin.",
@@ -155,7 +150,6 @@
   "signo-logaritmicas": "Per veure on són positives i on són negatives.",
   "signo-polinomicas": "Les arrels divideixen la recta i es busca el signe en cada tram.",
   "signo-racionales": "Per veure on són positives i on són negatives.",
-  "tutor-bayes": "Explicacions i problemes resolts pas a pas amb la IA de Gemini.",
   "binomial": "Permet canviar els paràmetres i mostra les probabilitats a la gràfica.",
   "normal": "La campana de Gauss, amb la probabilitat de cada interval.",
   "bayes": "Mostra com canvia una probabilitat amb les dades d’una prova.",

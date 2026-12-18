@@ -51,9 +51,8 @@
   },
   "estudiar": {
    "nombre": "Ikasi eta praktikatu",
-   "frase": "Tenporizadoreak, tutoreak, mekanografia eta ikasle bakoitzera egokitzen diren ariketak.",
+   "frase": "Tenporizadoreak, mekanografia eta ikasle bakoitzera egokitzen diren ariketak.",
    "apartados": {
-    "tutores": "AA bidezko tutoreak",
     "adaptan": "Ariketa moldagarriak",
     "teclado": "Mekanografia",
     "tiempo": "Denbora eta irakurgaiak"
@@ -126,12 +125,8 @@
   "tipos-metabolicos": "Izaki bizidunen energia-, karbono- eta elektroi-iturriei buruzko testa.",
   "clave-insectos": "Intsektu bat zein ordenatakoa den identifikatzen du, irudidun galderei erantzunez.",
   "sonidos-edad": "Gero eta tonu zorrotzagoak, adinarekin entzumena nola aldatzen den egiaztatzeko.",
-  "diseno-experimental-tutor": "Batxilergoan metodo zientifikoa irakasten du, Geminiren AArekin solasean.",
   "edimarkdown": "AAren erantzunak, formulekin batera, Word, LibreOffice, PDF edo EPUB formatura pasatzeko editorea.",
   "pomodoro": "Tarteka ikasteko tenporizadorea, tarte batetik bestera atseden hartzeko.",
-  "tutor-ia": "Dokumentu bat edo apunte batzuk azaltzen ditu eta zalantzak argitzen ditu, Geminiren AArekin.",
-  "asistente-estudio": "Apunteak galdera, laburpen eta mapa bihurtzen ditu, Geminiren AArekin.",
-  "tutor-socratico": "Irakurmena lantzen du erantzun bakoitzera egokitzen diren galderekin, Geminiren AArekin.",
   "temporizador-estudio": "Lan- eta atseden-tarteak, bakoitzaren iraupena aukeran.",
   "ajedrez": "Bi lagunek pantaila berean jokatzeko partidak.",
   "keyblitz": "Mekanografia-jokoa: hitzak erori aurretik idatzi behar dira.",
@@ -155,7 +150,6 @@
   "signo-logaritmicas": "Non diren positiboak eta non negatiboak ikusteko.",
   "signo-polinomicas": "Erroek zuzena zatitzen dute, eta tarte bakoitzean zeinua bilatzen da.",
   "signo-racionales": "Non diren positiboak eta non negatiboak ikusteko.",
-  "tutor-bayes": "Azalpenak eta urratsez urrats ebatzitako problemak, Geminiren AArekin.",
   "binomial": "Parametroak aldatzen ditu eta probabilitateak grafikoan erakusten ditu.",
   "normal": "Gaussen kanpaia, tarte bakoitzaren probabilitatearekin.",
   "bayes": "Proba bateko datuekin probabilitatea nola aldatzen den erakusten du.",

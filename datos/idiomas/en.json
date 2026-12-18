@@ -51,9 +51,8 @@
   },
   "estudiar": {
    "nombre": "Study and practise",
-   "frase": "Timers, tutors, typing practice and exercises that adapt to each student.",
+   "frase": "Timers, typing practice and exercises that adapt to each student.",
    "apartados": {
-    "tutores": "AI tutors",
     "adaptan": "Adaptive exercises",
     "teclado": "Typing",
     "tiempo": "Time and reading"
@@ -126,12 +125,8 @@
   "tipos-metabolicos": "Quiz on where living things get their energy, carbon and electrons.",
   "clave-insectos": "Identifies an insect's order through questions with pictures.",
   "sonidos-edad": "Plays increasingly high-pitched tones to explore how hearing changes with age.",
-  "diseno-experimental-tutor": "Teaches the scientific method at Baccalaureate level through a conversation with Gemini AI.",
   "edimarkdown": "Editor that exports AI responses and their formulas to Word, LibreOffice, PDF or EPUB.",
   "pomodoro": "Timer for study sessions with breaks in between.",
-  "tutor-ia": "Uses Gemini AI to explain a document or notes and answer questions.",
-  "asistente-estudio": "Uses Gemini AI to turn notes into questions, summaries and maps.",
-  "tutor-socratico": "Uses Gemini AI to develop reading comprehension with questions that adapt to each answer.",
   "temporizador-estudio": "Timed work sessions and breaks of your chosen length.",
   "ajedrez": "Chess for two players on the same screen.",
   "keyblitz": "Typing game where you type the words before they fall.",
@@ -155,7 +150,6 @@
   "signo-logaritmicas": "See where the functions are positive or negative.",
   "signo-polinomicas": "The roots divide the number line into intervals. Find the sign in each one.",
   "signo-racionales": "See where the functions are positive or negative.",
-  "tutor-bayes": "Explanations and step-by-step solutions with Gemini AI.",
   "binomial": "Adjusts the parameters and shows the probabilities on the graph.",
   "normal": "The bell curve, with the probability for each interval.",
   "bayes": "Shows how a probability changes given the results of a test.",
