@@ -22,3 +22,4 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [14](0014-otros-proyectos-entra-en-el-instituto-y-su-sitio-lo-ocupa-una-valla.md) | «Otros proyectos» entra en el instituto y su sitio lo ocupa una valla con las novedades | aceptado |
 | [15](0015-el-gato-del-tejado-anda-por-el-tejado.md) | El gato del tejado anda por el tejado | aceptado |
 | [16](0016-escuela-bilateria-y-sobre-el-autor.md) | El índice se llama Escuela Bilateria y un cartel lleva a «Sobre el autor» | aceptado |
+| [17](0017-dentro-de-un-aula-se-esta-dentro.md) | Dentro de un aula se está dentro: el dibujo a lo ancho, las aulas de al lado y el plano | aceptado |

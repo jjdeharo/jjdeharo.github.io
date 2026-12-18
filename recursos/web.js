@@ -12,7 +12,7 @@
   const temas = JSON.parse($('#temas').textContent);
   const fichas = [...document.querySelectorAll('#fichas .app')];
   const articulos = JSON.parse($('#blog').textContent);
-  const q = $('#q'), portada = $('#portada'), cesped = $('.cesped'), vista = $('#vista'), lado = $('#lado'), contenido = $('#contenido');
+  const q = $('#q'), portada = $('#portada'), cesped = $('.cesped'), vista = $('#vista'), contenido = $('#contenido');
   const llano = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   const el = (etiqueta, atributos = {}, ...hijos) => { const n = document.createElement(etiqueta); for (const k in atributos) n.setAttribute(k, atributos[k]); n.append(...hijos); return n; };
   const volver = () => { const a = el('a', { class: 'volver', href: '#' }); a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>'; a.append(T('todas_aulas')); return a; };
@@ -47,12 +47,41 @@
   addEventListener('resize', () => { medir(); marcar(); });
   for (const e of ['wheel', 'touchmove', 'pointerdown', 'mousedown', 'keydown']) addEventListener(e, (ev) => { if (ev.type !== 'keydown' || /^(Arrow|Page|Home|End)/.test(ev.key)) elegido = ''; }, { passive: true });
 
+  // Dentro de un aula se está dentro (ADR 17): su dibujo a lo ancho, con la pared y el suelo alargados hasta los bordes
+  // (una franja detrás estira su primera columna) y el nombre en la placa de la puerta. Al final,
+  // las aulas de al lado, en el orden de la fachada, y el plano de la escuela, con el aula en la que se está encendida
+  const escA = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const flecha = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const dibujoDe = (id, clase = '', caja = '0 0 400 250', ajuste = '') => `<svg class="${clase}" viewBox="${caja}"${ajuste ? ` preserveAspectRatio="${ajuste}"` : ''} aria-hidden="true"><use href="#d-${id}" width="${id === 'puerta' ? 150 : 400}" height="250"/></svg>`;
+  function escena(t) {
+    const e = el('div', { class: 'escena', 'aria-hidden': 'true' }, el('p', { class: 'placa' }, t.nombre));
+    e.insertAdjacentHTML('afterbegin', dibujoDe(t.id, 'fondo', '.5 0 1 250', 'none') + dibujoDe(t.id, 'dibujo'));
+    return e;
+  }
+  const enFachada = () => [...document.querySelectorAll('.plantas > :is(.aula, .hueco)')].map((a) => {
+    const id = a.getAttribute('href').slice(1), t = temas.find((x) => x.id === id);
+    return { id, dibujo: t ? id : 'puerta', nombre: t ? t.nombre : T('hueco_todas'), pared: t ? t.pared : '#f4ead2', letra: t ? t.texto : '#1d2b4a', estrecha: !t || a.classList.contains('estrecha') };
+  });
+  function pasillo(t) {
+    const aulas = enFachada().filter((a) => a.dibujo !== 'puerta'), i = aulas.findIndex((a) => a.id === t.id);
+    const puerta = (a, cual) => { const p = el('a', { class: cual, href: '#' + a.id, style: `--pared:${a.pared};--letra:${a.letra}` });
+      p.innerHTML = dibujoDe(a.dibujo, '', '0 0 400 250', 'xMidYMid slice') + `<span><small>${cual === 'antes' ? flecha('m15 18-6-6 6-6') : ''}${escA(T('al_lado'))}${cual === 'despues' ? flecha('m9 18 6-6-6-6') : ''}</small><b>${escA(a.nombre)}</b></span>`;
+      return p; };
+    const vecinas = el('nav', { class: 'pasillo', 'aria-label': T('aulas_al_lado') }, ...(i > 0 ? [puerta(aulas[i - 1], 'antes')] : []), ...(i < aulas.length - 1 ? [puerta(aulas[i + 1], 'despues')] : []));
+    const plano = el('nav', { class: 'plano', 'aria-label': T('otra_aula') }, el('h3', {}, T('otra_aula')));
+    const plantas = el('div', { class: 'plantas-plano' });
+    for (const a of enFachada()) {
+      const p = el('a', { href: '#' + a.id, title: a.nombre, style: `--pared:${a.pared}`, ...(a.estrecha && { class: 'estrecha' }), ...(a.id === t.id && { 'aria-current': 'page' }) });
+      p.innerHTML = dibujoDe(a.dibujo, '', a.dibujo === 'puerta' ? '0 0 150 250' : '0 0 400 250', 'xMidYMid slice') + `<span class="oculto">${escA(a.nombre)}</span>`;
+      plantas.append(p);
+    }
+    plano.append(el('div', { class: 'tejado-plano', 'aria-hidden': 'true' }), plantas, el('div', { class: 'cesped-plano', 'aria-hidden': 'true' }), el('p', {}, T('estas_en'), ' ', el('b', {}, t.nombre)));
+    return [vecinas, plano];
+  }
+
   function verTema(t) {
     vista.classList.remove('ancha');
     vista.style.setProperty('--pared', t.pared); vista.style.setProperty('--letra', t.texto);
-    const fijo = el('div', { class: 'fijo' }, el('ul', { 'aria-label': T('temas') }, ...temas.map((o) => el('li', {}, el('a', { href: '#' + o.id, ...(o === t && { 'aria-current': 'page' }) }, o.nombre)))));
-    fijo.insertAdjacentHTML('afterbegin', `<svg class="dibujo" viewBox="0 0 400 250" aria-hidden="true"><use href="#d-${t.id}"/></svg>`);
-    lado.replaceChildren(fijo);
     const fichasDe = (t) => [true, false].flatMap((si) => fichas.filter((f) => f.dataset.temas.split(' ').some((x) => x.split(':')[0] === t.id) && (f.dataset.temas.split(/[ :]/)[0] === t.id) === si)); // primero, las que tienen este tema como principal
     const apps = el('div', { class: 'apps' });
     const franja = el('div', { class: 'franja' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, t.nombre), botonCompartir(t.nombre, () => enlace(t.id), true)));
@@ -72,7 +101,8 @@
       apps.append(...llenos.flatMap(([id, nombre, lista]) => [el('div', { class: 'rotulo', id: 'apartado-' + id }, el('h3', {}, nombre), el('small', {}, String(lista.length), el('span', { class: 'oculto' }, T('sr_recursos'))), botonCompartir(nombre, () => enlace(`${t.id}/${id}`), true)), rejilla(lista)]));
     } else { franja.append(el('p', {}, t.frase)); apps.append(rejilla(fichasDe(t))); }
     etiquetas(t.id);
-    contenido.replaceChildren(cabeza, apps);
+    apps.append(...pasillo(t));
+    contenido.replaceChildren(escena(t), cabeza, apps);
     medir(); marcar();
     document.title = `${t.nombre}. Escuela Bilateria`;
   }
@@ -102,20 +132,19 @@
   creditos.remove(); autor.remove();
   // «Sobre el autor»: el despacho y quién hace la escuela, con sus perfiles; lo de fuera se abre aparte
   function verAutor() {
-    vista.classList.add('ancha'); lado.replaceChildren();
+    vista.classList.add('ancha');
     for (const a of autor.querySelectorAll('a')) if (!a.getAttribute('href').startsWith('#')) { a.target = '_blank'; a.rel = 'noopener'; }
     contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, T('autor_t')), autor));
     document.title = `${T('autor_t')}. Escuela Bilateria`;
   }
   function verCreditos() {
-    vista.classList.add('ancha'); lado.replaceChildren();
+    vista.classList.add('ancha');
     for (const a of creditos.querySelectorAll('a')) { a.target = '_blank'; a.rel = 'noopener'; }
     contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('h2', { id: 'rotulo', tabindex: -1 }, T('creditos_t')), creditos));
     document.title = `${T('creditos_corto')}. Escuela Bilateria`;
   }
   function verLista(rotulo, lista, nota, clase) {
     vista.classList.add('ancha');
-    lado.replaceChildren();
     etiquetas('');
     contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), ...(lista.length ? [botonCompartir(rotulo, () => enlace(location.hash.slice(1)), true)] : [])), el('p', { class: 'nota' }, ...(nota || [])), rejilla(lista, clase)));
     document.title = `${rotulo}. Escuela Bilateria`;
@@ -234,7 +263,7 @@
     const titular = (nombre, cuenta) => el('div', { class: 'rotulo neutro' }, el('h3', {}, nombre), el('small', {}, String(cuenta), el('span', { class: 'oculto' }, T('sr_resultados', cuenta))));
     const ambos = vistas.length && leidos.length;
     const nombres = LUGARES.filter(([id]) => id !== 'blog' && vistas.some((f) => lugar(f) === id)).map((x) => T(x[1])).join(T('y'));
-    vista.classList.add('ancha'); lado.replaceChildren(); etiquetas('');
+    vista.classList.add('ancha'); etiquetas('');
     contenido.replaceChildren(el('div', { class: 'apps' }, volver(),
       el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), ...(n ? [botonCompartir(T('esta_busqueda'), () => enlace(location.hash.slice(1)), true)] : [])),
       casillas, ...(nota.length ? [el('p', { class: 'nota' }, ...nota)] : []),

@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.29.0 · 2026-12-18
+
+- Al entrar en un aula se está dentro de ella: su dibujo ocupa todo el ancho, con la pared y el suelo alargados hasta el borde, y el nombre cuelga en una placa. La animación de entrar lleva el dibujo de la fachada a su sitio.
+- Fuera el lateral con la lista de aulas: las fichas ocupan todo el ancho (cinco por fila en un portátil, antes tres).
+- Al final de cada aula, las puertas de las aulas de al lado y el plano de la escuela, con la que se está viendo encendida, para pasar a otra sin volver a la portada; también en el móvil, donde antes no se podía.
 ## 1.28.4 · 2026-12-17
 
 - La puerta «Todo» lleva el total de recursos, como las aulas, contando también los libros de pago: hoy, 219. La imagen para redes lo enseña.

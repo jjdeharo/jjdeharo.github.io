@@ -229,17 +229,23 @@ main { flex: 1; display: flex; flex-direction: column; }
 
 /* Un tema por dentro */
 /* El fondo es la pared del aula, en suave; cada apartado lleva su rótulo y cada aplicación va en su hoja */
-#vista { --suelo: color-mix(in srgb, var(--pared, #8fd0ef) 20%, var(--papel)); flex: 1; display: grid; grid-template-columns: minmax(280px, 25vw) 1fr; margin-top: 18px; background: var(--suelo); }
+#vista { --suelo: color-mix(in srgb, var(--pared, #8fd0ef) 20%, var(--papel)); flex: 1; margin-top: 18px; background: var(--suelo); }
 #vista.ancha { --suelo: color-mix(in srgb, var(--tinta) 6%, var(--papel)); }
-#vista.ancha { grid-template-columns: 1fr; }
-#vista.ancha #lado { display: none; }
-#lado { background: var(--pared); color: var(--letra); }
-#lado .fijo { position: sticky; top: 0; max-height: 100svh; overflow: auto; }
-#lado .dibujo { display: block; width: 100%; aspect-ratio: 400 / 250; view-transition-name: aula; }
+/* Dentro de un aula se está dentro (ADR 17): el dibujo a lo ancho, con la pared y el suelo alargados hasta el borde por
+   una franja que estira su primera columna, y el nombre en la placa de la puerta */
+.escena { --alto-escena: clamp(190px, 20vw, 280px); position: relative; height: var(--alto-escena); overflow: hidden; background: var(--pared); }
+.escena svg { position: absolute; top: 0; height: 100%; }
+.escena .fondo { left: 0; width: 100%; }
+.escena .dibujo { right: 0; aspect-ratio: 400 / 250; view-transition-name: aula; }
+.placa { position: absolute; left: clamp(16px, 3vw, 44px); top: 50%; translate: 0 -62%; max-width: calc(100% - var(--alto-escena) * 1.6 - 60px); margin: 0; padding: 10px 22px 12px;
+  border: 3px solid #1d2b4a; border-radius: 8px; background: #fffdf4; color: #1d2b4a; box-shadow: 0 6px 0 rgb(0 0 0 / .18);
+  font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.7rem); line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
+.placa::before { content: ''; position: absolute; left: 50%; bottom: 100%; width: 2px; height: 100vh; background: #1d2b4a; }
+[data-tema=oscuro] .placa { background: #fff6d8; }
 .cabeza { position: sticky; top: 0; z-index: 3; background: var(--pared); color: var(--letra); padding: 14px clamp(16px, 3vw, 44px); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .franja { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .franja .volver { margin: 0; }
-.franja h2 { margin: 0; font-size: clamp(2rem, 2.7vw, 2.7rem); line-height: 1.1; letter-spacing: -.03em; }
+.franja h2 { margin: 0; font-size: 1.45rem; line-height: 1.1; letter-spacing: -.02em; }
 .franja p { margin: 0; font-size: 1.05rem; }
 .apps { padding: 30px clamp(16px, 3vw, 44px) 48px; }
 .apps h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1.1; letter-spacing: -.025em; }
@@ -247,10 +253,30 @@ main { flex: 1; display: flex; flex-direction: column; }
 /* Dentro de un tema, su nombre manda: el del sitio va más pequeño */
 .dentro h1 { font-size: 1.4rem; }
 .dentro .titulo p { display: none; }
-#lado ul { list-style: none; margin: 0; padding: 16px 24px 24px; }
-#lado li a { display: block; padding: 5px 10px; margin: 0 -10px; border-radius: 6px; text-decoration: none; font-size: .95rem; }
-#lado li a[aria-current] { font-weight: 700; background: color-mix(in srgb, var(--letra), transparent 92%); }
-#lado li a:hover { background: color-mix(in srgb, var(--letra), transparent 84%); }
+/* Al final del aula, las de al lado, una en cada extremo, y el plano de la escuela con la que se está viendo encendida */
+.pasillo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 44px; }
+.pasillo a { display: flex; align-items: center; gap: 14px; padding: 8px 18px 8px 8px; border: 3px solid var(--borde); border-radius: 10px; background: var(--pared); color: var(--letra); text-decoration: none; }
+.pasillo a.despues { margin-left: auto; flex-direction: row-reverse; padding: 8px 8px 8px 18px; text-align: right; }
+.pasillo a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.pasillo a > svg { flex: none; width: 104px; aspect-ratio: 400 / 250; border: 5px solid #8c5a34; border-bottom: 0; border-radius: 34px 34px 0 0; }
+.pasillo small { display: flex; align-items: center; gap: 4px; font-size: .8rem; }
+.pasillo .despues small { justify-content: flex-end; }
+.pasillo small svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.pasillo b { font-size: 1.1rem; line-height: 1.2; }
+.plano { max-width: 560px; margin: 48px auto 0; }
+.plano h3 { margin: 0 0 14px; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; }
+.tejado-plano { height: 16px; margin: 0 -10px; background: #c4472f var(--tejas); background-size: 14px 10px; clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 100%, 0 100%); }
+.plantas-plano { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, .5fr) repeat(2, minmax(0, 1fr)); gap: 4px; padding: 0 4px 4px; background: var(--fachada); }
+.plantas-plano a { position: relative; display: flex; flex-direction: column; background: var(--pared); border-bottom: 9px solid var(--pared); filter: saturate(.6) brightness(.93); }
+.plantas-plano a:not(.estrecha) { aspect-ratio: 400 / 290; }
+/* las de la columna estrecha toman el alto de su planta, sin estirarla (como en la fachada) */
+.plantas-plano a.estrecha { contain: size; }
+.plantas-plano svg { display: block; width: 100%; flex: 1; height: 0; min-height: 0; }
+.plantas-plano a:hover { filter: none; outline: 3px solid #fff; z-index: 1; }
+.plantas-plano a[aria-current] { filter: none; z-index: 1; outline: 3px solid #fff; box-shadow: 0 0 0 6px #1d2b4a, 0 0 24px 8px #ffe08a; }
+.cesped-plano { height: 12px; margin: 0 -10px; background: var(--cesped); border-top: 4px solid color-mix(in srgb, var(--cesped), #fff 18%); }
+.plano p { margin: 12px 0 0; }
+[data-tema=oscuro] .tejado-plano { filter: brightness(.72); }
 .volver { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 7px 14px 7px 10px; border-radius: 8px; font-weight: 700; text-decoration: none; background: color-mix(in srgb, currentColor, transparent 91%); }
 .volver:hover { text-decoration: underline; text-underline-offset: 3px; }
 .volver svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -542,14 +568,13 @@ footer p { margin: 0; text-align: center; }
   #vista { display: flex; flex-direction: column; }
   #contenido { display: contents; }
   .cabeza { display: contents; }
+  .escena { order: -3; }
   .franja { order: -2; background: var(--pared); color: var(--letra); padding: 14px clamp(16px, 3vw, 44px); }
-  #lado { order: -1; }
+  /* El nombre ya está en la placa; el título sigue ahí para los lectores de pantalla */
+  .franja h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   /* Se quedan fijos solo los botones, en una fila que se desliza */
   .apartados { position: sticky; top: 0; z-index: 3; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; background: var(--pared); color: var(--letra); padding: 10px clamp(16px, 3vw, 44px); }
   .apartados button { flex: none; min-height: 44px; }
-  #lado .fijo { position: static; max-height: none; }
-  #lado .dibujo { width: min(100%, 480px); margin: 0 auto; }
-  #lado ul { display: none; }
 }
 /* Móvil: dos aulas por planta */
 @media (max-width: 640px) {
@@ -683,14 +708,6 @@ footer p { margin: 0; text-align: center; }
   *, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; }
 }
 @media print { header form, #tema, .arboles { display: none; } }
-/* Tableta y móvil: el nombre del tema a la izquierda y su aula a la derecha */
-@media (max-width: 1000px) {
-  #vista:not(.ancha) { flex-flow: row wrap; align-content: flex-start; }
-  #vista:not(.ancha) .franja { width: 54%; align-content: center; }
-  #vista:not(.ancha) #lado { width: 46%; display: flex; align-items: flex-end; }
-  #vista:not(.ancha) .fijo { width: 100%; }
-  #vista:not(.ancha) :is(.apartados, .apps) { width: 100%; }
-}
 /* Móvil, dentro: la cabecera en una fila y lo demás bajo, para que las aplicaciones se vean sin desplazarse */
 @media (max-width: 640px) {
   .dentro header { flex-wrap: nowrap; gap: 10px; padding-top: 10px; }
@@ -698,8 +715,12 @@ footer p { margin: 0; text-align: center; }
   .dentro #buscador { order: 0; flex: 1; width: auto; }
   .dentro .idioma { padding: 0 10px; } .dentro .idioma span { display: none; }
   #vista { margin-top: 10px; }
-  #vista:not(.ancha) .franja { width: 58%; padding: 10px 8px 10px 16px; gap: 8px; align-content: center; }
-  #vista:not(.ancha) #lado { width: 42%; }
+  #vista:not(.ancha) .franja { padding: 10px 16px; gap: 8px; }
+  .escena { --alto-escena: 190px; }
+  .escena .dibujo { right: -16%; }
+  .placa { top: 40%; max-width: 62%; padding: 8px 14px 10px; font-size: 1.45rem; }
+  .pasillo a > svg { width: 84px; }
+  .pasillo b { font-size: 1rem; }
   .franja h2 { font-size: 1.45rem; } .franja p { font-size: .86rem; line-height: 1.3; }
   .franja .volver { padding: 5px 10px 5px 6px; font-size: .88rem; }
   .apps { padding-top: 20px; }

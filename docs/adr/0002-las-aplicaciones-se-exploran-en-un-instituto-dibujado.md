@@ -20,6 +20,9 @@ las otras aulas («También en»), porque la propia ya la dicen el título y el 
 Dentro, el fondo toma en suave el color de la pared del aula, cada apartado empieza
 con un rótulo de ese color y cada aplicación va en una tarjeta blanca, para que se
 distinga dónde acaba una cosa y empieza otra.
+Desde el 18-12-2026, al entrar se está dentro del aula: su dibujo a lo ancho, con la pared alargada hasta el
+borde y el nombre en una placa, y al final las aulas de al lado y el plano de la escuela; ya no hay lateral con la
+lista de aulas ([ADR 17](0017-dentro-de-un-aula-se-esta-dentro.md)).
 Lo que no es de clase (el tiempo, el barrio, la cocina) está en «Otros proyectos», el
 hueco estrecho de arriba; hasta el 17-12-2026 era una casa junto al instituto, «Fuera de
 clase», y ahora en su sitio hay una valla con las novedades ([ADR 14](0014-otros-proyectos-entra-en-el-instituto-y-su-sitio-lo-ocupa-una-valla.md)). El blog y los
