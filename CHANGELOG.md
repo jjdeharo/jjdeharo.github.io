@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.37.0 · 2026-12-18
+
+- Entran tres aplicaciones de matemáticas que seguían en bilateria.org: «Dominio de funciones», «Práctica de probabilidad» y «Sector circular».
+
 ## 1.36.0 · 2026-12-18
 
 - Repaso de todos los recursos: se quitan 17 que daban resultados falsos, no funcionaban, estaban superados o tenían poco interés.
