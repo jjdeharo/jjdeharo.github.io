@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.31.0 · 2026-12-18
+
+- El final de cada aula, más recogido: solo el plano de la escuela, centrado. Se quitan las puertas de las aulas de al lado, la de salir y la línea «Estás en», que repetían lo que ya dice el plano. Su puerta lleva ahora a «Todas las aulas».
+
 ## 1.30.0 · 2026-12-18
 
 - En pantallas anchas, la pared del aula ya no queda vacía: la placa con el nombre va sobre la puerta del aula, que lleva a «Todas las aulas», y en medio un corcho dice de qué trata el aula y cuántos recursos tiene.

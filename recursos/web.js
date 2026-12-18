@@ -48,12 +48,10 @@
   for (const e of ['wheel', 'touchmove', 'pointerdown', 'mousedown', 'keydown']) addEventListener(e, (ev) => { if (ev.type !== 'keydown' || /^(Arrow|Page|Home|End)/.test(ev.key)) elegido = ''; }, { passive: true });
 
   // Dentro de un aula se está dentro (ADR 17): su dibujo a lo ancho, con la pared y el suelo alargados hasta los bordes
-  // (una franja detrás estira su primera columna) y el nombre en la placa de la puerta. Al final,
-  // las aulas de al lado, en el orden de la fachada, y el plano de la escuela, con el aula en la que se está encendida
+  // (una franja detrás estira su primera columna), la puerta con la placa encima y un corcho. Al final, el plano de la escuela
   const escA = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-  const flecha = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const dibujoDe = (id, clase = '', caja = '0 0 400 250', ajuste = '') => `<svg class="${clase}" viewBox="${caja}"${ajuste ? ` preserveAspectRatio="${ajuste}"` : ''} aria-hidden="true"><use href="#d-${id}" width="${id === 'puerta' ? 150 : 400}" height="250"/></svg>`;
-  // La puerta del aula: arriba, en la pared, por donde se ha entrado; abajo, entre las de al lado. Las dos llevan a la fachada
+  // La puerta del aula, por donde se ha entrado: lleva a la fachada
   const PUERTA_AULA = '<svg class="puerta-aula" viewBox="0 0 98 168" aria-hidden="true"><rect width="98" height="168" fill="#e2c597" rx="4"/><rect x="4" y="4" width="90" height="164" fill="#8c5a34" rx="3"/>' +
     '<rect x="12" y="12" width="74" height="156" fill="#b98549"/><rect x="22" y="22" width="54" height="40" fill="#bfe4f6" stroke="#8c5a34" stroke-width="3"/><path d="M49 22v40M22 42h54" stroke="#8c5a34" stroke-width="2"/>' +
     '<rect x="22" y="76" width="54" height="34" fill="none" stroke="#8c5a34" stroke-width="2.5" rx="2"/><rect x="22" y="118" width="54" height="34" fill="none" stroke="#8c5a34" stroke-width="2.5" rx="2"/><rect x="68" y="90" width="10" height="5" fill="#f2b632" rx="2"/></svg>';
@@ -69,25 +67,19 @@
   }
   const enFachada = () => [...document.querySelectorAll('.plantas > :is(.aula, .hueco)')].map((a) => {
     const id = a.getAttribute('href').slice(1), t = temas.find((x) => x.id === id);
-    return { id, dibujo: t ? id : 'puerta', nombre: t ? t.nombre : T('hueco_todas'), pared: t ? t.pared : '#f4ead2', letra: t ? t.texto : '#1d2b4a', estrecha: !t || a.classList.contains('estrecha') };
+    // la puerta del edificio saca a la fachada, como la del aula
+    return t ? { id, dibujo: id, nombre: t.nombre, pared: t.pared, estrecha: a.classList.contains('estrecha') } : { id: '', dibujo: 'puerta', nombre: T('todas_aulas'), pared: '#f4ead2', estrecha: true };
   });
-  function pasillo(t) {
-    const aulas = enFachada().filter((a) => a.dibujo !== 'puerta'), i = aulas.findIndex((a) => a.id === t.id);
-    const puerta = (a, cual) => { const p = el('a', { class: cual, href: '#' + a.id, style: `--pared:${a.pared};--letra:${a.letra}` });
-      p.innerHTML = dibujoDe(a.dibujo, '', '0 0 400 250', 'xMidYMid slice') + `<span><small>${cual === 'antes' ? flecha('m15 18-6-6 6-6') : ''}${escA(T('al_lado'))}${cual === 'despues' ? flecha('m9 18 6-6-6-6') : ''}</small><b>${escA(a.nombre)}</b></span>`;
-      return p; };
-    const salida = el('a', { class: 'salida', href: '#' }, el('b', {}, T('todas_aulas')));
-    salida.insertAdjacentHTML('afterbegin', PUERTA_AULA);
-    const vecinas = el('nav', { class: 'pasillo', 'aria-label': T('aulas_al_lado') }, i > 0 ? puerta(aulas[i - 1], 'antes') : el('span'), salida, ...(i < aulas.length - 1 ? [puerta(aulas[i + 1], 'despues')] : []));
-    const plano = el('nav', { class: 'plano', 'aria-label': T('otra_aula') }, el('h3', {}, T('otra_aula')));
+  // Al final del aula, el plano de la escuela, con la que se está viendo encendida: cada aula lleva a ella
+  function plano(t) {
     const plantas = el('div', { class: 'plantas-plano' });
     for (const a of enFachada()) {
       const p = el('a', { href: '#' + a.id, title: a.nombre, style: `--pared:${a.pared}`, ...(a.estrecha && { class: 'estrecha' }), ...(a.id === t.id && { 'aria-current': 'page' }) });
       p.innerHTML = dibujoDe(a.dibujo, '', a.dibujo === 'puerta' ? '0 0 150 250' : '0 0 400 250', 'xMidYMid slice') + `<span class="oculto">${escA(a.nombre)}</span>`;
       plantas.append(p);
     }
-    plano.append(el('div', { class: 'tejado-plano', 'aria-hidden': 'true' }), plantas, el('div', { class: 'cesped-plano', 'aria-hidden': 'true' }), el('p', {}, T('estas_en'), ' ', el('b', {}, t.nombre)));
-    return [vecinas, plano];
+    return el('nav', { class: 'plano', 'aria-label': T('otra_aula') }, el('h3', {}, T('otra_aula')),
+      el('div', { class: 'tejado-plano', 'aria-hidden': 'true' }), plantas, el('div', { class: 'cesped-plano', 'aria-hidden': 'true' }));
   }
 
   function verTema(t) {
@@ -112,7 +104,7 @@
       apps.append(...llenos.flatMap(([id, nombre, lista]) => [el('div', { class: 'rotulo', id: 'apartado-' + id }, el('h3', {}, nombre), el('small', {}, String(lista.length), el('span', { class: 'oculto' }, T('sr_recursos'))), botonCompartir(nombre, () => enlace(`${t.id}/${id}`), true)), rejilla(lista)]));
     } else { franja.append(el('p', {}, t.frase)); apps.append(rejilla(fichasDe(t))); }
     etiquetas(t.id);
-    apps.append(...pasillo(t));
+    apps.append(plano(t));
     contenido.replaceChildren(escena(t, fichasDe(t).length), cabeza, apps);
     medir(); marcar();
     document.title = `${t.nombre}. Escuela Bilateria`;
