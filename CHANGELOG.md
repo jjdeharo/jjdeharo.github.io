@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.36.0 · 2026-12-18
+
+- Repaso de todos los recursos: se quitan 17 que daban resultados falsos, no funcionaban, estaban superados o tenían poco interés.
+- Ocho aplicaciones de matemáticas (los signos de funciones, tres de monotonía y las derivadas compuestas) daban soluciones equivocadas y están corregidas.
+- Las aplicaciones que seguían en bilateria.org están ahora en GitHub, en `jjdeharo.github.io/app/`; las direcciones antiguas llevan a las nuevas hasta el 18 de junio de 2027.
+
 ## 1.35.0 · 2026-12-18
 
 - Objeto nuevo para las recopilaciones: un cajón de fichero. Lo llevan el Repositorio de Vibe Coding Educativo, Metaceval, Estilos de eXeLearning y HackeXe.
