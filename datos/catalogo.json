@@ -49,7 +49,7 @@
  {"id": "calendario-ods", "tipo": "web", "vce": "2025-06-29T04:06:32.097Z", "temas": ["organizar:preparar", "crear"], "nombre": "Calendario ODS", "frase": "Días internacionales ligados a los Objetivos de Desarrollo Sostenible, con ideas para la clase.", "buscar": "efemérides sociales medioambiente onu"},
  {"id": "comparativa-chatbots", "tipo": "web", "vce": "2025-06-29T04:15:02.733Z", "temas": ["ia:guias"], "nombre": "Comparativa de chatbots gratuitos", "frase": "Ordena los chatbots según la importancia que se dé a cada función.", "buscar": "chatgpt gemini claude elegir"},
  {"id": "multiprompt", "tipo": "app", "vce": "2025-06-29T04:33:50.016Z", "temas": ["ia:prompts"], "nombre": "Multiprompt", "frase": "Envía el mismo prompt a varios chatbots a la vez.", "buscar": "chatgpt gemini claude"},
- {"id": "editor-json", "tipo": "app", "vce": "2025-06-29T04:38:30.013Z", "temas": ["textos:escribir"], "nombre": "Editor JSON", "frase": "Abre, edita y comprueba archivos JSON.", "buscar": "datos programación informática"},
+ {"id": "editor-json", "vce": "2025-06-29T04:38:30.013Z", "nombre": "Editor JSON", "fuera": true},
  {"id": "enlaces-drive", "tipo": "app", "vce": "2025-06-29T04:39:59.742Z", "temas": ["textos:web"], "nombre": "Enlaces de Google Drive", "frase": "Convierte el enlace de un documento público en un enlace de descarga directa.", "buscar": "docs hojas"},
  {"id": "selector-colores", "vce": "2025-06-29T04:41:28.992Z", "nombre": "Selector de colores", "fuera": true},
  {"id": "tempocero", "tipo": "app", "vce": "2025-06-29T04:44:42.083Z", "temas": ["organizar:clase"], "nombre": "TempoCero", "frase": "Cuenta atrás para las actividades con tiempo limitado.", "buscar": "temporizador cronómetro reloj"},
