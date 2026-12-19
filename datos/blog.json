@@ -246,7 +246,7 @@
   "slug": "convertir-una-imagen-o-pdf-en-una-ficha-interactiva-hablando-con-la-ia",
   "url": "https://educacion.bilateria.org/convertir-una-imagen-o-pdf-en-una-ficha-interactiva-hablando-con-la-ia",
   "fecha": "2026-08-23",
-  "resumen": "Hacer una ficha interactiva a partir de un PDF tiene dos partes. Una es decidir qué se pregunta. La otra es colocar los campos: abrir el documento, dibujar una caja encima de cada línea de puntos, ajustar el tamaño, escribir la solución, repetirlo veinte veces y descubrir al final que un campo tapa el enunciado […]",
+  "resumen": "OpenWorksheets incluye un servidor MCP que permite a una IA convertir un PDF o una imagen en una ficha interactiva, o crearla desde cero, a partir de una conversación. La IA coloca los campos, comprueba el resultado en una vista previa y guarda la ficha. El artículo explica qué hace falta para instalarlo, qué se le puede pedir y cuáles son sus límites, también en privacidad.",
   "etiquetas": [
    "Herramientas",
    "Inteligencia Artificial",
@@ -321,7 +321,13 @@
    "Inteligencia Artificial",
    "LaTeX",
    "Software libre"
-  ]
+  ],
+  "miniatura": "3774-4768.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-3774.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Evidencias de aprendizaje con IA",
@@ -799,7 +805,13 @@
    "Inteligencia Artificial",
    "ChatGPT",
    "Firefox"
-  ]
+  ],
+  "miniatura": "2700-4767.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-2700.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Cómo crear evaluaciones adaptativas con inteligencia artificial y el Diseño Universal para el Aprendizaje (DUA)",
@@ -1402,7 +1414,7 @@
   "slug": "lo-mas-leido-en-el-blog-bilateria-de-2023",
   "url": "https://educacion.bilateria.org/lo-mas-leido-en-el-blog-bilateria-de-2023",
   "fecha": "2023-12-31",
-  "resumen": "Durante este año se han recibido un total de 36.091 visitantes diferentes (un 8.2% más que en 2022) con un total de 58.357 páginas vistas. En la siguiente lista podemos ver los 10 artículos más leídos del blog, junto a su fecha de publicación. Disseny de Situacions d’Aprenentatge a Educació Bàsica i Batxillerat amb ChatGPT. […]",
+  "resumen": "Los diez artículos más leídos en 2023 en el blog BILATERIA, con su fecha de publicación y el número de visitas recibidas durante el año. Destacan los dedicados a las situaciones de aprendizaje con ChatGPT, los exámenes con LaTeX y los usos educativos de la inteligencia artificial.",
   "etiquetas": [
    "Resumen",
    "2023"
@@ -1419,7 +1431,7 @@
   "slug": "cuatro-neuromitos-educativos",
   "url": "https://educacion.bilateria.org/cuatro-neuromitos-educativos",
   "fecha": "2023-12-09",
-  "resumen": "La educación es un campo fértil para la aparición y propagación de mitos, especialmente aquellos relacionados con la neurociencia. Estos «neuromitos» suelen originarse en malentendidos o interpretaciones erróneas de investigaciones científicas, y pueden llevar a prácticas educativas ineficaces o incluso dañinas. En este post, hablaremos de algunos de los neuromitos en educación y aclararemos qué […]",
+  "resumen": "Revisión de cuatro neuromitos frecuentes en educación: el uso de solo el 10 % del cerebro, los estilos de aprendizaje, las diferencias entre el cerebro de niños y niñas y el reparto de la creatividad y la lógica entre los dos hemisferios. Para cada uno se explica qué dice la investigación científica, con sus referencias.",
   "etiquetas": [
    "Neuromitos"
   ],
@@ -1522,7 +1534,7 @@
   "slug": "disseny-i-concrecio-de-situacions-daprenentatge-amb-chatgpt",
   "url": "https://educacion.bilateria.org/disseny-i-concrecio-de-situacions-daprenentatge-amb-chatgpt",
   "fecha": "2023-09-07",
-  "resumen": "Aquest article és obsolet. Si us plau, llegiu Disseny i desenvolupament de situacions d’aprenentatge amb IA que el substitueix. Aquest article és una actualització del treball anterior: Disseny de Situacions d’Aprenentatge a Educació Bàsica i Batxillerat amb ChatGPT, ja que des que es va escriure aquell hi ha hagut modificacions importants. Dos Mètodes per Crear […]",
+  "resumen": "Article obsolet, substituït per «Disseny i desenvolupament de situacions d’aprenentatge amb IA». Explica com dissenyar i concretar una situació d’aprenentatge amb ChatGPT mitjançant tres plantilles de prompts, que es poden fer servir en un document de text o en un formulari web, i com traslladar-ne el resultat als models del Departament d’Educació.",
   "etiquetas": [
    "ChatGPT",
    "Inteligencia Artificial",
@@ -1633,7 +1645,7 @@
   "slug": "disseny-duna-situacio-daprenentatge-de-secundaria-i-batxillerat-amb-chatgpt",
   "url": "https://educacion.bilateria.org/disseny-duna-situacio-daprenentatge-de-secundaria-i-batxillerat-amb-chatgpt",
   "fecha": "2023-06-15",
-  "resumen": "Aquest article és obsolet. Si us plau, llegiu Disseny i desenvolupament de situacions d’aprenentatge amb IA que el substitueix. En aquest article us oferim les instruccions que cal donar al ChatGPT per dissenyar totalment una situació d’aprenentatge (SA). La creació d’una Situació d’Aprenentatge té dues parts: El disseny, on es fan els objectius, criteris d’avaluació, […]",
+  "resumen": "Article obsolet, substituït per «Disseny i desenvolupament de situacions d’aprenentatge amb IA». Recull les instruccions per dissenyar amb ChatGPT una situació d’aprenentatge d’Educació Bàsica o Batxillerat a partir dels sabers, d’una activitat ja feta o d’una idea, i per desenvolupar-ne després les activitats, amb plantilles i exemples.",
   "etiquetas": [
    "ChatGPT",
    "Inteligencia Artificial",
@@ -1737,7 +1749,13 @@
    "ChatGPT",
    "eXeLearning",
    "Legibilidad"
-  ]
+  ],
+  "miniatura": "711-4762.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-711.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Usos educativos de ChatGPT",
@@ -1748,69 +1766,105 @@
   "etiquetas": [
    "Inteligencia Artificial",
    "ChatGPT"
-  ]
+  ],
+  "miniatura": "694-4761.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-694.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Tipografías accesibles e inclusivas para los materiales educativos, documentos en papel y digitales",
   "slug": "tipografias-accesibles-e-inclusivas-para-los-materiales-educativos-documentos-en-papel-y-digitales",
   "url": "https://educacion.bilateria.org/tipografias-accesibles-e-inclusivas-para-los-materiales-educativos-documentos-en-papel-y-digitales",
   "fecha": "2023-02-06",
-  "resumen": "La accesibilidad e inclusión son conceptos cruciales en la educación y se deben tener en cuenta para la creación de materiales educativos. La accesibilidad se refiere a la facilidad de acceso y uso de los materiales por parte de todas las personas, independientemente de sus capacidades. La inclusión, por su parte, se enfoca en garantizar […]",
+  "resumen": "Las tipografías influyen en la accesibilidad de los materiales educativos. Se explica cuándo conviene usar letras con serifa o sin ella, en papel o en pantalla, se recomiendan fuentes libres de buena legibilidad y se presentan dos diseñadas para necesidades específicas: OpenDyslexic y Atkinson Hyperlegible. Incluye pautas para crear textos inclusivos.",
   "etiquetas": [
    "DUA",
    "Software libre",
    "discapacidad visual",
    "dislexia"
-  ]
+  ],
+  "miniatura": "680-4759.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-680.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Tipografía OpenDyslexic para el alumnado con problemas de dislexia",
   "slug": "fuente-opendyslexic-para-el-alumnado-con-problemas-de-dislexia",
   "url": "https://educacion.bilateria.org/fuente-opendyslexic-para-el-alumnado-con-problemas-de-dislexia",
   "fecha": "2023-01-15",
-  "resumen": "Investigando sobre como mejorar un texto para personas con problemas de dislexia encontré esta fuente, OpenDyslexic, que desconocía. Es una tipografía, creada por Abelardo González en 2011, un diseñador gráfico con experiencia en trabajar con personas con dislexia (https://opendyslexic.org). La tipografía tiene un diseño especial que ayuda a las personas con dislexia a diferenciar fácilmente […]",
+  "resumen": "OpenDyslexic es una tipografía gratuita diseñada para facilitar la lectura a las personas con dislexia, con letras de base más ancha, más separadas y ligeramente inclinadas. El artículo describe sus características y reúne las precauciones que conviene tener en cuenta al redactar un texto para alumnado con dislexia.",
   "etiquetas": [
    "DUA",
    "dislexia"
-  ]
+  ],
+  "miniatura": "670-4757.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-670.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Los roles en el trabajo cooperativo",
   "slug": "los-roles-en-el-trabajo-cooperativo",
   "url": "https://educacion.bilateria.org/los-roles-en-el-trabajo-cooperativo",
   "fecha": "2023-01-03",
-  "resumen": "Un buen reparto de las tareas en un equipo implica que cada miembro del grupo sepa cuál es su función y las responsabilidades que debe llevar a cabo. En los equipos que son estables a largo plazo y están formados por personas con diferentes habilidades y experiencias, es posible definir roles o tareas específicas para […]",
+  "resumen": "Descripción de cinco roles para los equipos de trabajo cooperativo: coordinación, supervisión, portavocía, secretaría y ayudante, con las funciones de cada uno. Se incluyen criterios para decidir si conviene asignar roles, según el proyecto, su duración y las características del equipo, y formas de elegirlos y de rotarlos.",
   "etiquetas": [
    "Metodologías activas",
    "Trabajo cooperativo",
    "formación de grupos",
    "roles",
    "trabajo en equipo"
-  ]
+  ],
+  "miniatura": "649-4755.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-649.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Aprendizaje basado en situaciones problematizadas",
   "slug": "aprendizaje-basado-en-situaciones-problematizadas",
   "url": "https://educacion.bilateria.org/aprendizaje-basado-en-situaciones-problematizadas",
   "fecha": "2023-01-02",
-  "resumen": "En artículo queremos proponer la inclusión del aprendizaje basado en problemas (ABProblemas) y el aprendizaje basado en proyectos (ABProyectos) en una misma categoría llamada aprendizaje basado en situaciones problematizadas. Tanto el aprendizaje basado en problemas (ABProblemas) como el aprendizaje basado en proyectos son metodologías de aprendizaje que comparten algunas similitudes, pero que también tienen diferencias. […]",
+  "resumen": "El aprendizaje basado en problemas y el aprendizaje basado en proyectos parten de una situación problemática que el alumnado debe resolver. El artículo compara sus similitudes y diferencias y propone agruparlos en una misma categoría: el aprendizaje basado en situaciones problematizadas.",
   "etiquetas": [
    "ABP",
    "Aprendizaje basado en problemas (ABP)",
    "Aprendizaje basado en proyectos (ABPj)"
-  ]
+  ],
+  "miniatura": "645-4753.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-645.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Como aplicar los principios del DUA en un examen",
   "slug": "como-aplicar-los-principios-del-dua-en-un-examen",
   "url": "https://educacion.bilateria.org/como-aplicar-los-principios-del-dua-en-un-examen",
   "fecha": "2023-01-02",
-  "resumen": "El Diseño Universal para el Aprendizaje (DUA) es un enfoque educativo que se centra en hacer que el contenido y la tecnología sean accesibles para todos los alumnos y alumnas, independientemente de sus necesidades educativas o habilidades. El DUA promueve el uso de múltiples formas de implicación, representación y acción y expresión para mejorar la […]",
+  "resumen": "El Diseño Universal para el Aprendizaje (DUA) también puede aplicarse a los exámenes. A partir de sus tres principios, implicación, representación y acción y expresión, se proponen ideas para ofrecer distintos tipos de preguntas, materiales y formas de respuesta que permitan a todo el alumnado demostrar su aprendizaje.",
   "etiquetas": [
    "DUA",
    "examen",
    "inclusión"
-  ]
+  ],
+  "miniatura": "633-4751.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-633.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Explorando la literatura a través de la derivada: Una aventura matemática en el mundo de las letras",
@@ -1821,7 +1875,13 @@
   "etiquetas": [
    "Inteligencia Artificial",
    "ChatGPT"
-  ]
+  ],
+  "miniatura": "606-4750.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-606.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Una clase de Biología diseñada y planificada mediante inteligencia artificial",
@@ -1835,7 +1895,13 @@
    "Trabajo cooperativo",
    "ChatGPT",
    "EDUTEAMS"
-  ]
+  ],
+  "miniatura": "587-4749.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-587.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "La inteligencia artificial en ayuda de la docencia, ChatGPT",
@@ -1846,27 +1912,39 @@
   "etiquetas": [
    "Inteligencia Artificial",
    "ChatGPT"
-  ]
+  ],
+  "miniatura": "560-4748.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-560.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "REA: Asignación y gestión de DOI con Zenodo",
   "slug": "rea-asignacion-y-gestion-de-doi-con-zenodo",
   "url": "https://educacion.bilateria.org/rea-asignacion-y-gestion-de-doi-con-zenodo",
   "fecha": "2022-10-08",
-  "resumen": "Los Recursos Educativos Abiertos (REA) y los Identificadores de Objetos Digitales (DOI) en Zenodo No hace mucho tiempo se publicó en este mismo blog el artículo: Identificadores digitales de objetos electrónicos (DOI) aplicados a la creación de recursos educativos abiertos (REA), donde se explicaba por qué los creadores de recursos educativos deben asignar un DOI […]",
+  "resumen": "Presentación que explica cómo subir un recurso educativo abierto (REA) a Zenodo para obtener un DOI y cómo actualizarlo cuando se publican nuevas versiones. Se presenta también la comunidad Recursos Educativos Abiertos de Zenodo, donde cualquier docente puede añadir sus materiales.",
   "etiquetas": [
    "Recursos Educativos Abiertos (REA)",
    "DOI",
    "REA",
    "Zenodo"
-  ]
+  ],
+  "miniatura": "549-4746.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-549.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Eines per l’avaluació del diari d’aprenentatge individual i del treball en equip",
   "slug": "eines-per-lavaluacio-del-diari-daprenentatge-individual-i-del-treball-en-equip",
   "url": "https://educacion.bilateria.org/eines-per-lavaluacio-del-diari-daprenentatge-individual-i-del-treball-en-equip",
   "fecha": "2022-08-09",
-  "resumen": "DOI: 10.5281/zenodo.6965728 Introducció En aquest article proporcionem una sèrie de documents amb la finalitat de donar les eines per fer un diari d’aprenentatge i avaluar, tant el diari com el treball fet. També es donen documents per fer el diari en el cas que es treballi en equip i la seva avaluació, tant del diari […]",
+  "resumen": "Recull de documents per portar un diari d’aprenentatge, individual o en equip, i per avaluar-lo. Inclou instruccions per a l’alumnat, rúbriques d’un sol punt i escales de valoració en full de càlcul, amb versions per a Google Classroom, i explica el paper del diari en l’avaluació formadora, formativa i sumativa.",
   "etiquetas": [
    "Evaluación",
    "Avaluació",
@@ -1874,46 +1952,70 @@
    "Escales de valoració",
    "Rúbriques",
    "Rúbriques d'un sol punt"
-  ]
+  ],
+  "miniatura": "533-4744.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-533.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Diario del alumnado y rúbrica de un solo punto, para evaluar sin calificar",
   "slug": "rubrica-de-un-solo-punto-y-diario-del-alumnado-evaluar-sin-calificar",
   "url": "https://educacion.bilateria.org/rubrica-de-un-solo-punto-y-diario-del-alumnado-evaluar-sin-calificar",
   "fecha": "2022-07-28",
-  "resumen": "En ocasiones se ha confundido la evaluación con la «nota», cuando la realidad es que toda calificación es evaluativa, pero no toda evaluación califica. La evaluación debe servir para que el alumnado pueda regular su aprendizaje, de forma que sea consciente de lo que debe mejorar o rectificar y de lo que ya ha conseguido. […]",
+  "resumen": "Evaluar y calificar no son lo mismo: la evaluación debe dar al alumnado información que le permita regular su aprendizaje. Se explica cómo ofrecer una retroalimentación útil con dos herramientas, el diario del alumnado, que recoge la observación sistemática de cada estudiante, y las rúbricas de un solo punto.",
   "etiquetas": [
    "Evaluación",
    "dirario del alumnado",
    "evaluación formadora",
    "evaluación formativa",
    "rúbricas de un solo punto"
-  ]
+  ],
+  "miniatura": "521-4742.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-521.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Identificadores digitales de objetos electrónicos (DOI) aplicados a la creación de recursos educativos abiertos (REA)",
   "slug": "identificadores-digitales-de-objetos-electronicos-doi-aplicados-a-la-creacion-de-recursos-educativos-abiertos-rea",
   "url": "https://educacion.bilateria.org/identificadores-digitales-de-objetos-electronicos-doi-aplicados-a-la-creacion-de-recursos-educativos-abiertos-rea",
   "fecha": "2022-07-17",
-  "resumen": "El identificador de objeto digital, DOI, por sus siglas en inglés: Digital Object Identifier, es un código alfanumérico que identifica de forma única un recurso digital en Internet. El identificador DOI puede aplicarse a un artículo publicado en una revista científica, un documento que hemos creado para nuestras clases, un vídeo, la imagen de un […]",
+  "resumen": "El DOI es un código que identifica de forma única y permanente un recurso digital. El artículo explica qué ventajas tiene asignarlo a los recursos educativos abiertos, como conservar el acceso aunque cambie la web y distinguir cada versión, y cómo obtenerlo de forma gratuita en Zenodo, el repositorio del CERN.",
   "etiquetas": [
    "Recursos Educativos Abiertos (REA)",
    "DOI",
    "REA",
    "Zenodo"
-  ]
+  ],
+  "miniatura": "508-4740.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-508.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Declaración sobre el conocimiento libre",
   "slug": "declaracion-sobre-el-conocimiento-libre",
   "url": "https://educacion.bilateria.org/declaracion-sobre-el-conocimiento-libre",
   "fecha": "2021-11-01",
-  "resumen": "En 2007 la Free Knowledge Foundation (organismo nacido en España y que actualmente pertenece a la Free Software Foundation Europe), elaboró un manifiesto sobre el conocimiento libre que actualmente está disponible desde la web de Wikieducator. La FKF tiene como objetivo la difusión del conocimiento libre, que es definido como: El conocimiento libre [es aquel […]",
+  "resumen": "Reproducción de la Declaración sobre el conocimiento libre que la Free Knowledge Foundation elaboró en 2007. El texto defiende el acceso al conocimiento como un derecho, su relación con el software y los formatos libres y las cuatro libertades que debe tener cualquier persona que use un recurso de conocimiento.",
   "etiquetas": [
    "Software libre",
    "Conocimiento libre",
    "Cultura libre"
-  ]
+  ],
+  "miniatura": "488-4738.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-488.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "iNaturalist y Natusfera, ciencia ciudadana con la ayuda de inteligencia artificial",
@@ -1926,21 +2028,33 @@
    "Inteligencia Artificial",
    "Biodiversidad",
    "ChatGPT"
-  ]
+  ],
+  "miniatura": "466-4737.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-466.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Comprendiendo la ciencia",
   "slug": "comprendiendo-la-ciencia",
   "url": "https://educacion.bilateria.org/comprendiendo-la-ciencia",
   "fecha": "2021-07-10",
-  "resumen": "Continuamente se habla de ciencia y del conocimiento científico de forma que el propio hecho científico se ha convertido en una especie de dogma para algunas personas. Conviene saber en qué se basa el método científico, especialmente cuando se enseña a los alumnos de ESO y Bachillerato, donde se dan una serie de pasos (problema, […]",
+  "resumen": "Explicación de los fundamentos del método científico para su enseñanza en ESO y Bachillerato: la reproducibilidad, la falsabilidad, el contraste de hipótesis, la construcción de teorías y el principio de parsimonia o navaja de Ockham. La ciencia se acerca a la verdad descartando hipótesis, sin tener nunca la certeza de haberla alcanzado.",
   "etiquetas": [
    "ciencia",
    "falsación",
    "método científico",
    "Popper",
    "reproducibilidad"
-  ]
+  ],
+  "miniatura": "419-4735.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-419.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Google Lens y su uso en las Ciencias Naturales",
@@ -1955,227 +2069,347 @@
    "Google Lens",
    "taxonomía",
    "zoología"
-  ]
+  ],
+  "miniatura": "383-4734.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-383.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Qué es LaTeX",
   "slug": "que-es-latex",
   "url": "https://educacion.bilateria.org/que-es-latex",
   "fecha": "2020-08-27",
-  "resumen": "LaTeX es un sistema de composición de textos de alta calidad. Es conocido sobre todo entre los docentes de ciencias porque se utiliza por numerosos programas y servicios de Internet para hacer fórmulas. Por ejemplo, con el código $y=\\sqrt{x^2+x}$ obtenemos: y=\\sqrt{x^2+x} Pero con LaTeX podemos hacer muchas más cosas, como todo tipo de documentos, libros, […]",
+  "resumen": "LaTeX es un sistema de composición de textos de alta calidad que permite crear fórmulas, exámenes, libros y presentaciones mediante instrucciones escritas. Esta introducción muestra la estructura de un documento, las clases más habituales, un ejemplo completo, los programas para empezar a utilizarlo y algunos manuales.",
   "etiquetas": [
    "LaTeX"
-  ]
+  ],
+  "miniatura": "364-4733.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-364.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Preguntas de selección múltiple y espacios en blanco de la clase ‘exam’ en LaTeX",
   "slug": "preguntas-de-seleccion-multiple-y-espacios-en-blanco-de-la-clase-exam-en-latex",
   "url": "https://educacion.bilateria.org/preguntas-de-seleccion-multiple-y-espacios-en-blanco-de-la-clase-exam-en-latex",
   "fecha": "2020-08-19",
-  "resumen": "En el artículo Exámenes con la clase ‘exam’ en LaTeX ya se habló acerca de cómo hacer exámenes con el tipo de documento exam, aunque, sobre todo, se trató el caso de preguntas con respuestas redactadas o escritas por el alumno con diferentes opciones, así como el tema de las calificaciones. Solo muy de pasada, […]",
+  "resumen": "Cómo crear preguntas de selección múltiple y de rellenar espacios en blanco con la clase exam de LaTeX. Se explican los entornos para las opciones, en vertical o en horizontal, la forma de cambiar las letras o los símbolos y la manera de imprimir el examen con las soluciones o sin ellas, con ejemplos de código.",
   "etiquetas": [
    "Clase exam",
    "LaTeX",
    "espacios en blanco",
    "selección múltiple"
-  ]
+  ],
+  "miniatura": "315-4732.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-315.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Encabezados y pies de la clase ‘exam’ en LaTeX",
   "slug": "encabezados-y-pies-de-la-clase-exam-en-latex",
   "url": "https://educacion.bilateria.org/encabezados-y-pies-de-la-clase-exam-en-latex",
   "fecha": "2020-08-16",
-  "resumen": "En el artículo anterior titulado Exámenes con la clase ‘exam’ en LaTeX hablamos del tipo de documento exam, aunque dejamos para otro momento el tema de los encabezados y pies, por lo que le dedicamos ahora este espacio. Los documentos de la clase exam disponen de un sistema de gestión de encabezados y pies muy […]",
+  "resumen": "La clase exam de LaTeX dispone de un sistema propio de encabezados y pies. Se explica cómo definirlos para todo el documento, cómo diferenciar la primera página, la última y las pares e impares, cómo añadir líneas de separación y textos de varias líneas, y cómo numerar las páginas, con ejemplos de código.",
   "etiquetas": [
    "Clase exam",
    "LaTeX",
    "encabezados y pies"
-  ]
+  ],
+  "miniatura": "286-4731.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-286.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Exámenes con la clase ‘exam’ en LaTeX",
   "slug": "examenes-con-la-clase-exam-en-latex",
   "url": "https://educacion.bilateria.org/examenes-con-la-clase-exam-en-latex",
   "fecha": "2020-08-11",
-  "resumen": "LaTeX tiene la clase exam, probablemente poco conocida, que dispone de una enorme cantidad de utilidades para elaborar exámenes escritos. Una de las cosas interesantes que tiene es la posibilidad de hacer los exámenes con las soluciones, que pueden ser imprimidas o no. Además de esto, podemos controlar la puntuación de cada pregunta y subpregunta, […]",
+  "resumen": "Introducción a la clase exam de LaTeX para elaborar exámenes escritos. Se explica cómo crear preguntas con varios niveles de apartados, asignar la puntuación, reservar espacios para las respuestas (líneas, puntos, cuadrículas o recuadros) e incluir las soluciones, que pueden imprimirse o no, con ejemplos de código.",
   "etiquetas": [
    "Examen",
    "LaTeX",
    "Clase exam"
-  ]
+  ],
+  "miniatura": "234-4729.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-234.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Dónde publicar los recursos creados con eXeLearning",
   "slug": "donde-publicar-los-recursos-creados-con-exelearning",
   "url": "https://educacion.bilateria.org/donde-publicar-los-recursos-creados-con-exelearning",
   "fecha": "2020-07-17",
-  "resumen": "Actualizado el 8 de noviembre de 2026: hoy hay formas más sencillas de publicar los recursos de eXeLearning, recogidas en «Cómo publicar los recursos de eXeLearning». Para el que no lo sepa, eXeLearning, o simplemente eXe, es una herramienta de autor, disponible en versión de escritorio para todos los sistemas operativos, con la que podemos […]",
+  "resumen": "Selección, hecha en 2020, de tres servicios para alojar los recursos creados con eXeLearning: BSCW Social, Graasp y ViSH, cada uno con una presentación que explica cómo subir el material. Hoy existen formas más sencillas, recogidas en el artículo «Cómo publicar los recursos de eXeLearning».",
   "etiquetas": [
    "Herramientas",
    "eXeLearning"
-  ]
+  ],
+  "miniatura": "226-4727.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-226.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Los ladrillos de la actividad docente",
   "slug": "los-ladrillos-de-la-actividad-docente",
   "url": "https://educacion.bilateria.org/los-ladrillos-de-la-actividad-docente",
   "fecha": "2020-07-15",
-  "resumen": "En la práctica de la docencia los profesores y profesoras utilizan una serie de objetos metodológicos con los cuales dan forma a la estructura de su actividad. Esto que acabo de decir quizás parezca algo teórico pero existe una dificultad en definir la unidad básica de la acción del docente. Hemos querido sistematizar y enumerar […]",
+  "resumen": "Propuesta de las unidades básicas, o ladrillos, con las que se construye cualquier actividad docente. Dos listas recogen los contenidos que el profesorado puede crear para trabajar en línea, sincrónicos y asincrónicos, y las tareas que puede hacer el alumnado, individualmente o en equipo. Casi todas sirven también en la clase presencial.",
   "etiquetas": [
    "Contenidos",
    "Trabajo online"
-  ]
+  ],
+  "miniatura": "221-4725.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-221.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Formación en línea para menores",
   "slug": "formacion-en-linea-para-menores",
   "url": "https://educacion.bilateria.org/formacion-en-linea-para-menores",
   "fecha": "2020-07-14",
-  "resumen": "El día 13 de julio he realizado una sesión de teleformación para asesores en el ámbito lingüístico y humanitario del CEFIRE de la Comunidad Valenciana. Hubo una parte teórica y otra práctica (centralizada a través de Moodle) con ejercicios de reflexión individual y en grupo. Dejo aquí la parte teórica representada en la presentación y […]",
+  "resumen": "Materiales de una sesión de formación en línea para asesores del CEFIRE de la Comunidad Valenciana, impartida en julio de 2020. Incluye la presentación teórica sobre la enseñanza en línea con menores e infografías sobre netiqueta, comunicación, contenidos que puede crear el profesorado y tareas para el alumnado.",
   "etiquetas": [
    "COVID19",
    "formación online"
-  ]
+  ],
+  "miniatura": "213-4723.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-213.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "¿Qué notificaciones de Google Classroom recibimos?",
   "slug": "que-notificaciones-de-google-classroom-recibimos",
   "url": "https://educacion.bilateria.org/que-notificaciones-de-google-classroom-recibimos",
   "fecha": "2020-04-11",
-  "resumen": "Muchas veces no está claro qué notificaciones reciben los alumnos por correo o por la aplicación del móvil. De forma que a lo mejor les estamos escribiendo y ellos simplemente no se enteran ya que nadie les avisa. Esto último sucede con la asignación de tareas mediante la cita expresa de su correo: +nombre@dominio cuando […]",
+  "resumen": "Resultado de las pruebas hechas en 2020 para saber qué notificaciones de Google Classroom llegan al alumnado y al profesorado, por correo y en la aplicación del móvil. Algunas acciones, como asignar una tarea citando el correo dentro de un documento, no generaban ningún aviso y obligaban a comunicarlo con un mensaje privado.",
   "etiquetas": [
    "Herramientas",
    "classroom"
-  ]
+  ],
+  "miniatura": "203-4721.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-203.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Organización de los Centros Educativos con motivo de la pandemia COVID-19. Infografía",
   "slug": "organizacion-de-los-centros-educativos-con-motivo-de-la-pandemia-covid-19-infografia",
   "url": "https://educacion.bilateria.org/organizacion-de-los-centros-educativos-con-motivo-de-la-pandemia-covid-19-infografia",
   "fecha": "2020-04-02",
-  "resumen": "Hablando y leyendo lo que numerosos profesores están comentando en Internet se pueden ver que determinados centros educativos carecen de una coordinación efectiva o simplemente han planteado las clases online como si fuesen clases presenciales, sin tener en cuenta el cambio tan dramático que el confinamiento y el medio digital supone para profesores y alumnos. […]",
+  "resumen": "Infografía con ideas para organizar un centro educativo durante el confinamiento por la COVID-19. Resume qué cambió al pasar a la enseñanza a distancia, los errores más frecuentes, como trasladar a casa el horario presencial, y algunas buenas prácticas para la coordinación del profesorado y del equipo directivo.",
   "etiquetas": [
    "COVID19",
    "Equipo Directivo"
-  ]
+  ],
+  "miniatura": "199-4719.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-199.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Cómo crear un PDF, con Drive, desde el móvil",
   "slug": "como-crear-un-pdf-con-drive-desde-el-movil",
   "url": "https://educacion.bilateria.org/como-crear-un-pdf-con-drive-desde-el-movil",
   "fecha": "2020-03-26",
-  "resumen": "Cuando los alumnos hacen fotos de sus trabajos suelen enviar varias fotos en formato jpg que dificulta bastante su corrección. Es más sencillo si nos envían un documento PDF con varias páginas con las fotos, de este modo se puede utilizar algún programa apropiado para poner comentarios. En esta infografía se muestra cómo hacer un […]",
+  "resumen": "Infografía que muestra, en seis pasos, cómo reunir en un único PDF las fotos de un trabajo con la aplicación de Google Drive para Android. De este modo, el alumnado envía un solo documento con varias páginas en lugar de imágenes sueltas, y resulta más fácil añadir comentarios.",
   "etiquetas": [
    "COVID19",
    "Herramientas",
    "classroom",
    "Drive",
    "PDF"
-  ]
+  ],
+  "miniatura": "192-4717.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-192.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Google Classroom desde casa",
   "slug": "google-classroom-en-casa",
   "url": "https://educacion.bilateria.org/google-classroom-en-casa",
   "fecha": "2020-03-24",
-  "resumen": "He creado esta infografía para ayudar a aquellos que están usando Google Classroom como medio principal de educación durante estos días de confinamiento forzoso. Esta infografía se complementa con la que hay en Educación y COVID-19.",
+  "resumen": "Infografía para utilizar Google Classroom como medio principal de enseñanza durante el confinamiento de 2020. Reúne consejos para mantener el curso claro y ordenado, cuidar la comunicación con el alumnado, que trabaja solo desde casa, y variar el tipo de actividades.",
   "etiquetas": [
    "COVID19",
    "Google classroom"
-  ]
+  ],
+  "miniatura": "179-4715.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-179.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Educació i COVID-19",
   "slug": "educacio-i-covid-19",
   "url": "https://educacion.bilateria.org/educacio-i-covid-19",
   "fecha": "2020-03-23",
-  "resumen": "[Versión en castellano] Algunes consideracions sobre la forma d’actuar durant aquests dies de tancament forçós i la relació amb els nostres alumnes, basades en observacions de camp. Aquesta infografia es pot complementar amb la que hi ha a Google Classroom desde casa.",
+  "resumen": "Infografia amb consideracions per a l’ensenyament a distància durant el confinament per la COVID-19. Resumeix què ha canviat per a l’alumnat, els errors més freqüents, com enviar tasques sense explicar-les, i algunes bones pràctiques: acompanyar i guiar, reduir el ritme i fomentar el diàleg.",
   "etiquetas": [
    "COVID19"
-  ]
+  ],
+  "miniatura": "170-4713.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-170.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Educación y COVID-19",
   "slug": "educacion-y-covid-19",
   "url": "https://educacion.bilateria.org/educacion-y-covid-19",
   "fecha": "2020-03-22",
-  "resumen": "[Versió en català] Algunas consideraciones sobre la forma de actuar durante estos días de encierro forzoso y la relación con nuestros alumnos y alumnas, basadas en observaciones de campo. Esta infografía se puede complementar con la que hay en Google Classroom desde casa .",
+  "resumen": "Infografía con consideraciones para la enseñanza a distancia durante el confinamiento por la COVID-19. Resume qué ha cambiado para el alumnado, los errores más frecuentes, como mandar tareas sin explicarlas, y algunas buenas prácticas: acompañar y guiar, reducir el ritmo y fomentar el diálogo.",
   "etiquetas": [
    "COVID19"
-  ]
+  ],
+  "miniatura": "153-4711.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-153.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Selección de herramientas para impartir clases online con motivo del COVID-19",
   "slug": "clases-online",
   "url": "https://educacion.bilateria.org/clases-online",
   "fecha": "2020-03-14",
-  "resumen": "Con motivo de los momentos que se están viviendo debido a la pandemia formada por el virus SARS-COV-2, un gran número de docentes se están viendo obligados a realizar sus clases por Internet. Esto supone una auténtica novedad para muchos y por este motivo queremos dar aquí unas pocas herramientas para poder crear nuestras clases. […]",
+  "resumen": "Selección de herramientas para dar clase por Internet, publicada al inicio de la pandemia de COVID-19. Incluye opciones para grabar la pantalla y la voz, y para hacer videoconferencias o emitir en directo, junto con algunas recomendaciones: acompañar al alumnado, reducir la carga de trabajo y acordar un horario.",
   "etiquetas": [
    "COVID19",
    "Herramientas",
    "clases online"
-  ]
+  ],
+  "miniatura": "141-4709.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-141.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Creación de rutas con IGN Mapas de España, Google MyMaps y su aplicación al aula",
   "slug": "creacion-de-rutas-con-ign-mapas-de-espana-google-mymaps-y-su-aplicacion-al-aula",
   "url": "https://educacion.bilateria.org/creacion-de-rutas-con-ign-mapas-de-espana-google-mymaps-y-su-aplicacion-al-aula",
   "fecha": "2019-11-24",
-  "resumen": "Introducción En este artículo veremos cómo crear mapas donde aparezca un ruta que hemos seguido a pie o mediante cualquier otro método de locomoción. La ruta se va grabando mediante la aplicación IGN Mapas de España (solo disponible para Android, aunque la versión básica también está disponible para iOS) a través de los datos del GPS del […]",
+  "resumen": "Cómo grabar una ruta con el GPS del móvil mediante la aplicación IGN Mapas de España, exportarla en formato KML e incorporarla a Google MyMaps para añadir textos, fotos y vídeos. Se proponen aplicaciones en el aula, como rutas históricas, literarias, matemáticas o botánicas que el alumnado puede recorrer y documentar.",
   "etiquetas": [
    "Gamificación",
    "Herramientas",
    "Google MyMaps",
    "IGN Mapas de España",
    "mapas"
-  ]
+  ],
+  "miniatura": "113-4707.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-113.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "La «serie Asimov» para hallar el inverso de e",
   "slug": "la-serie-asimov-para-hallar-el-inverso-de-e",
   "url": "https://educacion.bilateria.org/la-serie-asimov-para-hallar-el-inverso-de-e",
   "fecha": "2019-08-30",
-  "resumen": "Leyendo el libro «De los números y su historia» de Isaac Asimov me he tropezado con la «serie Asimov», un serie que Asimov descubrió por sí mismo y que dice no conocer a nadie más que la haya propuesto con antelación, aunque, según él mismo dice, seguramente alguien lo habrá hecho en algún momento de […]",
+  "resumen": "En su libro «De los números y su historia», Isaac Asimov presenta una serie que descubrió por su cuenta para calcular el inverso del número e. El artículo explica paso a paso cómo se obtiene, a partir del desarrollo en serie de la función exponencial, hasta llegar a una expresión de gran sencillez.",
   "etiquetas": [
    "Matemáticas",
    "Isaac Asimov",
    "Número de Euler",
    "Número e",
    "Series numéricas"
-  ]
+  ],
+  "miniatura": "86-4705.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-86.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "El juego «Quién es quién» y los logaritmos",
   "slug": "quien-es-quien-y-los-logaritmos",
   "url": "https://educacion.bilateria.org/quien-es-quien-y-los-logaritmos",
   "fecha": "2019-08-22",
-  "resumen": "El juego de quién es quién consiste en responder a una serie de preguntas de tipo Sí/No para descubrir quién es el personaje que tiene nuestro oponente. Las características que podemos mirar son: Color del pelo Sexo Presencia de bigote Presencia de barba Pendientes Color de la piel Gorra en la cabeza Adornos en el […]",
+  "resumen": "El juego «Quién es quién» sirve para introducir las potencias de 2 y los logaritmos. Cada pregunta de sí o no divide los personajes en dos grupos, de modo que los logaritmos permiten calcular cuántas preguntas hacen falta: con 24 personajes, bastan cinco si ninguna es redundante.",
   "etiquetas": [
    "Matemáticas",
    "logaritmos",
    "quién es quién"
-  ]
+  ],
+  "miniatura": "68-4703.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-68.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "Flippity para gamificar la selección de nombres en clase y un par de trucos",
   "slug": "flippity-para-gamificar-la-seleccion-de-nombres-algunos-trucos",
   "url": "https://educacion.bilateria.org/flippity-para-gamificar-la-seleccion-de-nombres-algunos-trucos",
   "fecha": "2019-07-29",
-  "resumen": "Aviso (10 de diciembre de 2026): este artículo ya no tiene aplicación. Flippity ya no usa hojas de cálculo de Google: los nombres se pegan directamente en la ruleta desde su botón «Demo». Los pasos y los trucos que se explican aquí dependían de la hoja y ya no sirven. Flippity está formado por una […]",
+  "resumen": "Artículo de 2019, ya sin aplicación, sobre la ruleta de nombres de Flippity para elegir alumnos al azar en clase. Explicaba cómo prepararla con una hoja de cálculo de Google, eliminar los nombres que ya habían salido y reunir varios cursos en una sola hoja. Se conserva como histórico, porque Flippity ya no usa esas hojas.",
   "etiquetas": [
    "Gamificación",
    "Herramientas",
    "Flippity"
-  ]
+  ],
+  "miniatura": "47-4701.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-47.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  },
  {
   "titulo": "73, el número primo de Sheldon",
   "slug": "numero-primo-de-sheldon",
   "url": "https://educacion.bilateria.org/numero-primo-de-sheldon",
   "fecha": "2019-07-28",
-  "resumen": "En el capítulo 73 de la serie The Big Ban Theory uno de los protagonistas, Sheldon Cooper, dice que 73 es el mejor número. Lo justifica del siguiente modo: El mejor número es el 73 (…) El 73 es el vigésimo primer número primo, leído al revés es el 37 que es el décimo segundo […]",
+  "resumen": "Sheldon Cooper, personaje de «The Big Bang Theory», afirma que el 73 es el mejor número. El artículo explica las dos propiedades que lo justifican, la del producto y la del espejo, y cómo Carl Pomerance y Chris Spicer demostraron que es el único número primo que cumple las dos.",
   "etiquetas": [
    "Matemáticas"
-  ]
+  ],
+  "miniatura": "19-4699.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-19.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
  }
 ]
