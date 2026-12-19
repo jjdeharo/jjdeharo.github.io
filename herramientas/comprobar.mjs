@@ -202,7 +202,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       if (!va) mal(`«Está en» no cierra la ficha y lleva a ${destino}`);
     }
     // Los documentos con PDF o EPUB se pueden leer en PageKeeper; los demás recursos no lo ofrecen
-    for (const [h, si] of [['leer/guias/miae', true], ['leer/apuntes/python', false]]) {
+    for (const [h, si] of [['leer/guias/miae', true], ['leer/apuntes/biologia-1', false]]) {
       await p.evaluate(() => { location.hash = ''; }); await p.waitForTimeout(300);
       await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(900);
       const va = await p.evaluate(() => document.querySelector('#ficha[open]') && (document.querySelector('#ficha .leer-pk')?.href || ''));

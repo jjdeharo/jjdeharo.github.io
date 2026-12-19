@@ -4,6 +4,7 @@
 
 - La escuela se puede instalar como aplicación en el ordenador, el móvil y la tableta, y así instalada se abre también sin conexión.
 - Vuelven el Editor JSON, el Selector de colores y la Calculadora de pan.
+- Se retira el curso «Programació en Python», que ya casi nadie abría. Sigue el libro «Python 3 en la Escuela».
 
 ## 1.40.0 · 2026-12-18
 
