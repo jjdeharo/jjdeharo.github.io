@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.40.1 · 2026-12-19
+
+- Vuelve el Editor JSON, que sí se usa.
+
 ## 1.40.0 · 2026-12-18
 
 - Al compartir un aula o uno de sus apartados, el enlace sale en las redes y los chats con la imagen de esa sala, tal como se ve en la portada, y su nombre.
