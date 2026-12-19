@@ -29,7 +29,8 @@ Juanjo eligió entre dos maquetas aplicadas sobre la página publicada (la otra 
 - **Desaparece el lateral** (`#lado`). Las fichas ocupan todo el ancho: cinco por fila en un portátil, en vez de tres.
 - **El plano de la escuela.** Al final, «Ir a otra aula»: la fachada en pequeño (tejado, plantas y césped), centrada,
   con el aula en la que se está encendida y las demás algo apagadas. Cada aula lleva a ella, y su puerta, a la fachada
-  («Todas las aulas»), como la del aula. Sale en todos los tamaños.
+  («Todas las aulas»), como la del aula. Sale en todos los tamaños. Desde la 1.42.0 lleva en el tejado el letrero del
+  blog, que abre el tablón (ADR 23).
 - La animación de entrar (`view-transition-name: aula`) lleva ahora el dibujo de la fachada a su sitio en la escena.
 
 La escena mide entre 190 y 280 px de alto según el ancho, para que en un portátil las primeras fichas se vean sin
@@ -41,8 +42,7 @@ Eran una franja del color del aula a todo el ancho, con el nombre a un lado y el
 en pantallas grandes, largas y vacías (Juanjo, 18-12-2026). Ahora el nombre va en una placa como la de la escena, con el
 número y el botón al lado, sobre una línea del color del aula, como una balda en la que se apoyan las fichas. Se probó
 también la placa con una línea fina hasta el número al otro extremo; se eligió la balda porque deja el número junto al
-nombre. Fuera de un aula (la búsqueda) no hay color de aula y la línea es neutra: sin ese valor de reserva, el navegador
-descartaba el borde entero.
+nombre. La búsqueda, desde la 1.42.0, tiene su propia sala y su color (ADR 23).
 
 ## Alternativas descartadas
 

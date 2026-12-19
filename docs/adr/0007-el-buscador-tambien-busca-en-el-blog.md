@@ -16,7 +16,7 @@ desmarcar dónde se busca, con todo marcado de entrada.
   cuadrada de su portada en `recursos/blog/miniaturas/`. Lo hace la tarea de
   `actualizar.yml`, cuatro veces al día, como con el tablón. `construir.mjs` mete la lista en
   la página y `web.js` hace las tarjetas al buscar.
-- Bajo el título de los resultados hay tres casillas, Aplicaciones, Biblioteca (lo que tiene
+- En la franja de la conserjería, donde salen los resultados (ADR 23), hay tres casillas, Aplicaciones, Biblioteca (lo que tiene
   `leer` como tema principal) y Blog, cada una con cuántos resultados hay en ella. Al abrir la
   página están todas marcadas; lo que se desmarca vale mientras la página sigue abierta y no
   va en la dirección.

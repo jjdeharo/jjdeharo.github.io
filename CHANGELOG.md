@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.42.0 · 2026-12-19
+
+- Lo que se busca sale ahora en la conserjería, una sala más de la escuela, con lo buscado y el número de resultados en el corcho.
+- Al final de la búsqueda, el plano de la escuela enseña encendidas, con su cifra, las aulas donde hay resultados.
+- El letrero del blog está también en el plano de todas las aulas. En la búsqueda dice cuántos artículos hay y, al pulsarlo, abre el tablón con esa búsqueda.
+
 ## 1.41.0 · 2026-12-19
 
 - La escuela se puede instalar como aplicación en el ordenador, el móvil y la tableta, y así instalada se abre también sin conexión.

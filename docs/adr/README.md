@@ -28,3 +28,4 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [20](0020-cada-recurso-se-ensena-en-un-objeto-segun-su-tipo.md) | Cada recurso se enseña en un objeto según su tipo | aceptado |
 | [21](0021-las-aulas-y-los-articulos-se-comparten-con-su-pagina.md) | Las aulas y los artículos se comparten con una página propia, que lleva su imagen | aceptado |
 | [22](0022-la-escuela-se-instala-solo-con-su-pagina.md) | La escuela se instala como aplicación, limitada a su página | aceptado |
+| [23](0023-lo-buscado-sale-en-la-conserjeria.md) | Lo buscado sale en la conserjería | aceptado |

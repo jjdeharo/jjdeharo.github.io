@@ -267,6 +267,18 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.waitForTimeout(150);
     if (!(await p.locator('#contenido .articulo').count()) || !(await p.locator('#contenido .app:not(.articulo)').count())) mal('«latex» no encuentra aplicaciones y artículos');
     await revisar('búsqueda');
+    // Los resultados salen en la conserjería (ADR 23): la sala no se rehace al escribir, y el corcho, el plano y el letrero del blog cuentan lo que se ve
+    if (!(await p.locator('#contenido .escena.conserjeria use[href="#d-conserjeria"]').count())) mal('la búsqueda no está en la conserjería');
+    await p.evaluate(() => { window.__sala = document.querySelector('.escena.conserjeria'); });
+    await p.fill('#q', 'late'); await p.waitForTimeout(100); await p.fill('#q', 'latex'); await p.waitForTimeout(150);
+    const cuenta = await p.evaluate(() => { const n = (s) => document.querySelectorAll('#contenido ' + s).length, cifra = (s) => parseInt(document.querySelector('#contenido ' + s)?.textContent || '0', 10);
+      return { misma: window.__sala === document.querySelector('.escena.conserjeria'), total: n('.rejilla > *') === cifra('.aula-total b'), blog: n('.articulo') === cifra('.letrero-plano b'), aulas: n('.plantas-plano a.con') }; });
+    if (!cuenta.misma) mal('la conserjería se rehace al escribir');
+    if (!cuenta.total || !cuenta.blog || !cuenta.aulas) mal('las cifras de la conserjería no son las de los resultados: ' + JSON.stringify(cuenta));
+    await p.locator('.letrero-plano').click(); await p.waitForTimeout(400);
+    if (await p.evaluate(() => !document.querySelector('#tablon').open || document.querySelector('#q-blog').value !== 'latex' || !document.querySelector('#tablon .encontrados').children.length)) mal('el letrero del plano no abre el tablón con lo buscado');
+    await p.locator('#tablon .cerrar').click(); await p.waitForTimeout(400);
+    if (await p.evaluate(() => document.querySelector('#tablon').open || location.hash !== '#buscar=latex')) mal('al cerrar el tablón no se vuelve a la búsqueda');
     // Las fichas no llevan botón de compartir: pulsarlas abre la ficha ampliada, que se comparte y se cierra con Escape
     if (await p.locator('#contenido .app > .compartir').count()) mal('quedan fichas o artículos con botón de compartir');
     const primera = p.locator('#contenido .app:not(.articulo)').first();

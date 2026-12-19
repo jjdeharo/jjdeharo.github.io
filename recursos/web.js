@@ -189,18 +189,27 @@
     return t ? { id, dibujo: id, nombre: t.nombre, pared: t.pared, estrecha: a.classList.contains('estrecha') } : { id: '', dibujo: 'puerta', nombre: T('todas_aulas'), pared: '#f4ead2', estrecha: true };
   });
   // Al final del aula, el plano de la escuela, con la que se está viendo encendida: cada aula lleva a ella
-  function plano(t) {
+  // En la búsqueda no se está en ninguna: se encienden las que tienen resultados (con = cuántos hay en cada una)
+  function plano(t, con) {
+    const titulo = T(con && Object.keys(con).length ? 'donde_hay' : con ? 'todas_aulas' : 'otra_aula');
     const plantas = el('div', { class: 'plantas-plano' });
     for (const a of enFachada()) {
-      const p = el('a', { href: '#' + a.id, title: a.nombre, style: `--pared:${a.pared}`, ...(a.estrecha && { class: 'estrecha' }), ...(a.id === t.id && { 'aria-current': 'page' }) });
-      p.innerHTML = dibujoDe(a.dibujo, '', a.dibujo === 'puerta' ? '0 0 150 250' : '0 0 400 250', 'xMidYMid slice') + `<span class="oculto">${escA(a.nombre)}</span>`;
+      const p = el('a', { href: '#' + a.id, title: con?.[a.id] ? `${a.nombre}: ${T('resultados', con[a.id])}` : a.nombre, style: `--pared:${a.pared}`, class: [a.estrecha && 'estrecha', con?.[a.id] && 'con'].filter(Boolean).join(' '), ...(a.id === t.id && { 'aria-current': 'page' }) });
+      p.innerHTML = dibujoDe(a.dibujo, '', a.dibujo === 'puerta' ? '0 0 150 250' : '0 0 400 250', 'xMidYMid slice') + `<span class="oculto">${escA(a.nombre)}</span>` + (con?.[a.id] ? `<b>${con[a.id]}<span class="oculto">${escA(T('sr_resultados', con[a.id]))}</span></b>` : '');
       plantas.append(p);
     }
-    return el('nav', { class: 'plano', 'aria-label': T('otra_aula') }, el('h3', {}, T('otra_aula')),
+    // El blog, en el letrero del tejado, como en la fachada: abre el tablón y, desde la búsqueda, con lo buscado ya puesto
+    const letrero = el('a', { href: '#blog', class: con?.blog ? 'letrero-plano con' : 'letrero-plano', ...(con?.blog && { title: `${T('lugar_blog')}: ${T('resultados', con.blog)}` }) }, el('strong', {}, 'Bilateria'), el('span', {}, T('lugar_blog')),
+      ...(con?.blog ? [el('b', {}, String(con.blog), el('span', { class: 'oculto' }, T('sr_resultados', con.blog)))] : []));
+    if (con?.blog) letrero.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button || !HTMLDialogElement.prototype.showModal) return;
+      e.preventDefault(); e.stopPropagation(); qBlog.value = hecha.texto; buscarEnElBlog(); ir('blog');
+    });
+    return el('nav', { class: con && Object.keys(con).length ? 'plano buscado' : 'plano', 'aria-label': titulo }, el('h3', {}, titulo), letrero,
       el('div', { class: 'tejado-plano', 'aria-hidden': 'true' }), plantas, el('div', { class: 'cesped-plano', 'aria-hidden': 'true' }));
   }
 
-  const aOtraAula = () => opcion('puerta', T('otra_aula'), () => { menu.hidePopover(); contenido.querySelector('.plano')?.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth' }); });
+  const aOtraAula = (clave = 'otra_aula') => opcion('puerta', T(clave), () => { menu.hidePopover(); contenido.querySelector('.plano')?.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth' }); });
   function verTema(t) {
     vista.classList.remove('ancha');
     vista.style.setProperty('--pared', t.pared); vista.style.setProperty('--letra', t.texto);
@@ -373,6 +382,26 @@
   const buscarEn = { apps: true, biblioteca: true, blog: true };
   const lugar = (f) => (f.dataset.temas.split(/[ :]/)[0] === 'leer' ? 'biblioteca' : 'apps');
   const resultados = (n) => T('resultados', n);
+  // La búsqueda se atiende en la conserjería, una sala más (ADR 17 y 23): lo buscado y cuánto hay, en el corcho, y al final
+  // el plano con las aulas que tienen resultados encendidas y el letrero del blog, si los hay en él. Mientras se escribe, la sala se queda como está y solo cambian
+  // el corcho, las cifras de las casillas y las fichas. El gato no entra: quien busca ya sabe lo que quiere
+  const CONSERJERIA = { id: 'conserjeria', dibujo: 'conserjeria', pared: '#ecd9ae', texto: '#1d2b4a' };
+  let hecha = {}; // la búsqueda que está a la vista, para las acciones y las casillas
+  function salaBusqueda() {
+    const t = { ...CONSERJERIA, nombre: T('conserjeria'), frase: ' ' };
+    vista.classList.remove('ancha');
+    vista.style.setProperty('--pared', t.pared); vista.style.setProperty('--letra', t.texto);
+    const casillas = el('div', { class: 'buscar-en', role: 'group', 'aria-labelledby': 'buscar-en' }, el('span', { id: 'buscar-en' }, T('buscar_en')), ...LUGARES.map(([id, clave]) => {
+      const c = el('input', { type: 'checkbox', id: 'en-' + id, autocomplete: 'off' });
+      c.checked = buscarEn[id];
+      c.onchange = () => { buscarEn[id] = c.checked; verBusqueda(hecha.texto); };
+      return el('label', {}, c, T(clave), el('small', { 'data-en': id }));
+    }));
+    const acciones = botonAcciones(() => [compartirEsto(T('esta_busqueda'), () => enlace(location.hash.slice(1))), [...(hecha.vistas.length ? [elegirOpcion()] : []), aOtraAula(contenido.querySelector('.plano.buscado') ? 'donde_hay' : 'todas_aulas')]]);
+    contenido.replaceChildren(escena(t, 0), el('div', { class: 'cabeza' }, el('div', { class: 'franja' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }), acciones)), casillas), el('div', { class: 'apps' }));
+    contenido.dataset.lengua = LANG;
+    medir();
+  }
   function verBusqueda(texto) {
     const halladas = buscar(texto), hallados = buscarArticulos(texto);
     const cuantos = { apps: 0, biblioteca: 0, blog: hallados.length };
@@ -380,24 +409,24 @@
     const vistas = halladas.filter((f) => buscarEn[lugar(f)]), leidos = buscarEn.blog ? hallados : [];
     const n = vistas.length + leidos.length, ocultos = halladas.length + hallados.length - n;
     const rotulo = n ? T('con', resultados(n), texto) : T('ningun_resultado', texto);
-    const casillas = el('div', { class: 'buscar-en', role: 'group', 'aria-labelledby': 'buscar-en' }, el('span', { id: 'buscar-en' }, T('buscar_en')), ...LUGARES.map(([id, clave]) => {
-      const nombre = T(clave);
-      const c = el('input', { type: 'checkbox', id: 'en-' + id, autocomplete: 'off' });
-      c.checked = buscarEn[id];
-      c.onchange = () => { buscarEn[id] = c.checked; verBusqueda(texto); document.getElementById('en-' + id).focus(); };
-      return el('label', {}, c, nombre, el('small', {}, String(cuantos[id]), el('span', { class: 'oculto' }, T('sr_resultados', cuantos[id]))));
-    }));
-    const nota = n ? [] : [!Object.values(buscarEn).some(Boolean) ? T('marca_donde') : ocultos ? T('hay_sin_marcar') : T('prueba_otra')];
+    const nota = n ? '' : !Object.values(buscarEn).some(Boolean) ? T('marca_donde') : ocultos ? T('hay_sin_marcar') : T('prueba_otra');
+    hecha = { texto, vistas };
+    etiquetas('');
+    if (!contenido.querySelector('.escena.conserjeria') || contenido.dataset.lengua !== LANG) salaBusqueda();
+    $('#rotulo').textContent = rotulo;
+    contenido.querySelector('.linea .acciones').hidden = !n;
+    contenido.querySelector('.aula-frase').replaceChildren(el('b', {}, T('lo_buscado', texto)), ...(nota ? [el('small', {}, nota)] : []));
+    contenido.querySelector('.aula-total').replaceChildren(el('b', {}, String(n)), resultados(n).replace(String(n), '').trim());
+    for (const s of contenido.querySelectorAll('[data-en]')) s.replaceChildren(String(cuantos[s.dataset.en]), el('span', { class: 'oculto' }, T('sr_resultados', cuantos[s.dataset.en])));
     // Si salen las dos cosas, cada una con su rótulo
-    const titular = (nombre, cuenta) => el('div', { class: 'rotulo neutro' }, el('h3', {}, nombre), el('small', {}, String(cuenta), el('span', { class: 'oculto' }, T('sr_resultados', cuenta))));
+    const titular = (nombre, cuenta) => el('div', { class: 'rotulo' }, el('h3', {}, nombre), el('small', {}, String(cuenta), el('span', { class: 'oculto' }, T('sr_resultados', cuenta))));
     const ambos = vistas.length && leidos.length;
     const nombres = LUGARES.filter(([id]) => id !== 'blog' && vistas.some((f) => lugar(f) === id)).map((x) => T(x[1])).join(T('y'));
-    vista.classList.add('ancha'); etiquetas('');
-    contenido.replaceChildren(el('div', { class: 'apps' }, volver(),
-      el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), ...(n ? [botonAcciones(() => [compartirEsto(T('esta_busqueda'), () => enlace(location.hash.slice(1))), vistas.length ? [elegirOpcion()] : []])] : [])),
-      casillas, ...(nota.length ? [el('p', { class: 'nota' }, ...nota)] : []),
+    const con = leidos.length ? { blog: leidos.length } : {};
+    for (const f of vistas) for (const id of new Set(f.dataset.temas.split(' ').map((x) => x.split(':')[0]))) con[id] = (con[id] || 0) + 1;
+    contenido.querySelector('.apps').replaceChildren(...(nota ? [el('p', { class: 'nota' }, nota)] : []),
       ...(vistas.length ? [...(ambos ? [titular(nombres, vistas.length)] : []), rejilla(vistas)] : []),
-      ...(leidos.length ? [...(ambos ? [titular(T('articulos_blog'), leidos.length)] : []), rejilla(leidos.map(tarjeta), 'articulos')] : [])));
+      ...(leidos.length ? [...(ambos ? [titular(T('articulos_blog'), leidos.length)] : []), rejilla(leidos.map(tarjeta), 'articulos')] : []), plano(CONSERJERIA, con));
     document.title = `${rotulo}. Escuela Bilateria`;
   }
 

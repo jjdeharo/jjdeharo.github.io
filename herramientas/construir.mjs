@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { AULAS } from '../dibujos/aulas.mjs';
 import { despacho } from '../dibujos/autor.mjs';
+import { conserjeria } from '../dibujos/conserjeria.mjs';
 import { TIPOS, COMUN, libreta, charla } from '../dibujos/objetos.mjs';
 import { campana, antena, gato, arboles, sol, luna, quiosquero } from '../dibujos/exterior.mjs';
 
@@ -146,7 +147,7 @@ const A = temas.filter((t) => !ESTRECHAS.includes(t.id)).map(aula), [casa, asist
 // móvil, del borde derecho de la fila de la puerta (web.js le dice a qué altura está)
 const cartelAutor = `<a class="cartel-autor" href="#autor"><span class="brazo" aria-hidden="true"></span><span class="cadenas" aria-hidden="true"></span><span class="tabla" data-k="autor_cartel">Sobre el autor</span></a>`;
 const plantas = [...A.slice(0, 2), casa, ...A.slice(2, 4), ...A.slice(4, 6), asistentes, ...A.slice(6, 8), ...A.slice(8, 10), puerta, cartelAutor, ...A.slice(10)].join('\n');
-const defs = Object.entries({ ...AULAS, despacho }).map(([id, f]) => `<symbol id="d-${id}" viewBox="0 0 ${id === 'puerta' ? 150 : 400} 250">${f().replace(/(\d\.\d)0+(?=\D)/g, '$1')}</symbol>`).join('\n');
+const defs = Object.entries({ ...AULAS, despacho, conserjeria }).map(([id, f]) => `<symbol id="d-${id}" viewBox="0 0 ${id === 'puerta' ? 150 : 400} 250">${f().replace(/(\d\.\d)0+(?=\D)/g, '$1')}</symbol>`).join('\n');
 
 // La valla publicitaria, donde antes estaba la casa: unos ojos tras unas gafas amarillas, como el cartel de El gran
 // Gatsby, y debajo un aviso que cambia. Encima, dos focos que de noche lo iluminan. Los avisos de Juanjo están en datos/valla.json, con su texto en los cinco idiomas,
