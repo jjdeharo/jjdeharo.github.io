@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.48.0 · 2026-12-19
+
+- Cada aula tiene una página sencilla en cada uno de los cinco idiomas, con todos sus recursos, para que Google y otros buscadores la encuentren. Se llega también desde los créditos.
+- La escuela tiene mapa del sitio, y la portada anuncia a los buscadores la dirección de cada idioma.
+
 ## 1.46.0 · 2026-12-19
 
 - La escuela tiene un buzón para escribir a Juan José de Haro: un fallo, una idea, una pregunta o un saludo. Está junto al quiosco y, en tableta y móvil, junto a la puerta.

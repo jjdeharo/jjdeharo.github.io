@@ -1153,6 +1153,7 @@
   const temasEs = new Map(temas.map((t) => [t.id, { nombre: t.nombre, frase: t.frase, apartados: Object.fromEntries(t.apartados || []) }]));
   const vallaEs = new Map([...document.querySelectorAll('[data-vm]')].map((n) => [n, n.textContent]));
   const fichaEs = new Map(fichas.map((f) => [f, { frase: f.querySelector(':scope > span').textContent, buscar: f.dataset.buscar, cerca: f.dataset.cerca }]));
+  const descripcion = $('meta[name=description]'), descripcionEs = descripcion.content;
   function ponerIdioma() {
     const d = LANG === 'es' ? null : idiomas[LANG] || {};
     const raiz = document.documentElement;
@@ -1198,6 +1199,7 @@
     bCompartir.textContent = T('compartir'); bSalir.textContent = T('salir'); contar();
     ponTema(raiz.dataset.tema);
     for (const a of document.querySelectorAll('footer a:not([href^="#"])')) { a.target = '_blank'; a.rel = 'noopener'; }
+    descripcion.content = LANG === 'es' ? descripcionEs : `${T('subtitulo')}. ${T('recursos', descripcionEs.match(/\d+/)[0])}.`;
     $('#idioma').value = LANG; $('#idioma-codigo').textContent = LANG.toUpperCase();
   }
   $('#idioma').addEventListener('change', (e) => {

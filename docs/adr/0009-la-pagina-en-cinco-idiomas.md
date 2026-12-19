@@ -42,7 +42,7 @@ comunica con otros servidores. Una tarea automática la rehace cinco veces al d�
 
 - Una página por idioma (`/ca/`, `/en/`…): cada una pesaría lo mismo (más de 600 KB, con el
   blog y el Diario dentro) y la tarea automática rehace la página cinco veces al día; el
-  repositorio crecería cinco veces más deprisa.
+  repositorio crecería cinco veces más deprisa. Las aulas sí tienen una página ligera por idioma, para los buscadores (ADR 26).
 - Guardar el idioma elegido en el navegador: la página dice que no guarda nada, y el idioma del
   navegador ya acierta casi siempre.
 - Traducir los nombres de las aplicaciones: llevarían a una aplicación que se llama de otra

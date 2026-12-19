@@ -426,6 +426,50 @@ if (!fs.existsSync(path.join(RAIZ, `blog/${articulo.slug}/index.html`))) fallos.
   }
   await b.close();
 }
+// Las páginas de las aulas para los buscadores (ADR 26): una por aula e idioma, completas, anunciadas en los demás idiomas y en el mapa
+{
+  const SITIO = 'https://jjdeharo.github.io/', LENGUAS = ['es', 'ca', 'gl', 'eu', 'en'], leida = (f) => (fs.existsSync(path.join(RAIZ, f)) ? fs.readFileSync(path.join(RAIZ, f), 'utf8') : '');
+  const mapa = leida('sitemap.xml'), portada = leida('index.html');
+  const deAula = (id) => [...portada.matchAll(/<article class="app"[^>]* data-temas="([^"]*)"[\s\S]*?<a class="abrir" href="([^"]*)"/g)].filter((m) => m[1].split(' ').some((x) => x.split(':')[0] === id)).map((m) => m[2]);
+  if ((mapa.match(/<loc>/g) || []).length !== LENGUAS.length * temas.length + 6) fallos.push('el mapa del sitio no lleva la portada y todas las aulas');
+  if (!leida('robots.txt').includes(`Sitemap: ${SITIO}sitemap.xml`)) fallos.push('robots.txt no dice dónde está el mapa');
+  for (const l of LENGUAS) {
+    if (!portada.includes(`hreflang="${l}" href="${SITIO}?lang=${l}"`)) fallos.push(`la portada no anuncia el idioma ${l}`);
+    for (const t of temas) {
+      const r = `${l}/${t.id}/`, h = leida(r + 'index.html'), mal = (x) => fallos.push(`${r}: ${x}`);
+      if (!h) { mal('falta la página'); continue; }
+      if (/noindex/.test(h)) mal('lleva noindex');
+      if (!h.includes(`<html lang="${l}">`) || !h.includes(`<link rel="canonical" href="${SITIO}${r}">`) || !mapa.includes(`<loc>${SITIO}${r}</loc>`)) mal('su idioma, su dirección oficial o el mapa no están bien');
+      if (LENGUAS.some((x) => !h.includes(`hreflang="${x}" href="${SITIO}${x}/${t.id}/"`))) mal('no anuncia los otros idiomas');
+      const suyos = deAula(t.id), faltan = suyos.filter((u) => !h.includes(`href="${u}"`));
+      if (!suyos.length || faltan.length) mal(`le faltan recursos: ${faltan.join(', ')}`);
+    }
+  }
+  for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
+    const b = await playwright[nav].launch();
+    for (const [i, t] of temas.entries()) {
+      const l = LENGUAS[i % 5], [width, height] = [[1366, 768], [390, 844], [320, 600], [820, 1180]][i % 4], colorScheme = i % 2 ? 'dark' : 'light', r = `${l}/${t.id}/`;
+      const p = await b.newPage({ viewport: { width, height }, colorScheme, locale: 'es-ES' }), mal = (x) => fallos.push(`${nav} ${r} ${width}: ${x}`);
+      p.on('pageerror', (e) => mal(e.message)); p.on('response', (x) => x.status() >= 400 && mal(`${x.status()} ${x.url()}`));
+      await p.goto(base + r);
+      await p.evaluate(async () => { const f = [...document.images]; for (const x of f) x.loading = 'eager'; await Promise.all(f.map((x) => x.decode().catch(() => {}))); });
+      if (await p.evaluate(() => [...document.images].some((x) => !x.naturalWidth))) mal('falta una imagen');
+      if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) mal('se sale de la pantalla');
+      for (const tema of [colorScheme === 'dark' ? 'oscuro' : 'claro', colorScheme === 'dark' ? 'claro' : 'oscuro']) {
+        if ((await p.evaluate(() => document.documentElement.dataset.tema)) !== tema) mal(`no está en tema ${tema}`);
+        await p.evaluate(axe);
+        for (const v of await p.evaluate(async () => (await window.axe.run()).violations.map((x) => `${x.id} (${x.nodes.length}): ${x.nodes[0].html.slice(0, 120)}`))) mal(`${tema}, accesibilidad: ${v}`);
+        await p.locator('#tema').click();
+      }
+      await p.locator('.entrar').click();
+      const entra = await p.waitForFunction((x) => location.pathname + location.search + location.hash === x && document.querySelector('#rotulo'), `/?lang=${l}#${t.id}`, { timeout: 8000 }).then(() => true, () => false);
+      if (!entra) mal('no entra en el aula de la escuela');
+      else if ((await p.evaluate(() => document.querySelector('link[rel=canonical]').href)) !== `${SITIO}?lang=${l}`) mal('la portada no pone la dirección oficial de su idioma');
+      await p.close();
+    }
+    await b.close();
+  }
+}
 // Instalada como aplicación (ADR 22): el navegador la acepta, abarca solo su página y, tras abrirla una vez, se abre sin conexión.
 // En el navegador, sin instalar, no se guarda ninguna copia
 for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {

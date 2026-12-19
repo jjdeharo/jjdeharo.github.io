@@ -17,7 +17,7 @@ escuela. Juanjo pidió una imagen distinta para cada aula, la sala tal como se v
   `/#ID/apartado`) si los traen. La redirección la hace el programa y no una etiqueta `refresh` de la cabecera, porque algunas
   redes siguen esa etiqueta y leerían la tarjeta general.
 - Las hace `construir.mjs` cada vez que monta la página, así que un artículo nuevo tiene la suya sin hacer nada; las que ya
-  no corresponden a un aula o a un artículo se borran. Llevan `noindex`, para que los buscadores no las tomen por páginas.
+  no corresponden a un aula o a un artículo se borran. Llevan `noindex`, para que los buscadores no las tomen por páginas: las suyas son otras (ADR 26).
 - El botón de compartir de un aula, de un apartado y de un artículo copia esa dirección. Lo demás (una ficha, varias
   elegidas, una búsqueda, una noticia del Diario) se comparte como antes.
 - La imagen de un aula es `recursos/aulas/ID.jpg` (1200 × 630): su dibujo de la portada, entero y enmarcado, y una franja

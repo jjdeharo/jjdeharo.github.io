@@ -10,6 +10,9 @@ En castellano, català, galego, euskara e inglés: abre en el idioma del navegad
 
 No usa cookies. Cuenta las visitas sin datos de quien visita (ADR 13) y solo pide datos a quien escribe en el buzón (ADR 25).
 
+Cada aula tiene además una página sencilla en cada idioma, para los buscadores (`es/mates/`, `ca/mates/`…; ADR 26). Las hace
+`herramientas/paginas.mjs`, con `sitemap.xml` y `robots.txt`, al montar la página.
+
 ## De dónde salen las aplicaciones
 
 - **Del repositorio de [Vibe Coding Educativo](https://vibe-coding-educativo.github.io/app_edu/)**:
@@ -57,6 +60,7 @@ Cada ficha enseña su recurso en un objeto según su `tipo` (ADR 20): `app`, una
 | Los retratos de los asistentes de IA | `herramientas/retratos.mjs` |
 | Las libretas de los apuntes y las conversaciones de los bots | `dibujos/objetos.mjs` |
 | La página | `herramientas/plantilla.html`, `recursos/estilos.css` y `recursos/web.js` |
+| Las páginas de las aulas para los buscadores (ADR 26) | `herramientas/paginas.mjs` y `recursos/paginas.css` |
 | Los textos de la página en cada idioma | `recursos/textos.js` |
 | Los temas y las frases en catalán, gallego, euskera e inglés | `datos/idiomas/` |
 | Los avisos de la valla (ADR 14) | `datos/valla.json` |

@@ -31,6 +31,8 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
 - Un aula, un apartado o un artículo se comparten con su página propia (`aula/ID/`, `blog/SLUG/`), que hace
   `construir.mjs` y no se edita (ADR 21). Si cambia el dibujo o el nombre de un aula, o hay una nueva, se rehace su imagen
   para redes con `node herramientas/imagen-aulas.mjs ID`; `construir.mjs` avisa si falta.
+- Las páginas de las aulas para los buscadores (`es/`, `ca/`, `gl/`, `eu/`, `en/`), `sitemap.xml` y `robots.txt` los hace
+  `herramientas/paginas.mjs` desde `construir.mjs` y no se editan (ADR 26). Los enlaces de los créditos llevan a la de «Organizar y evaluar».
 - Los `id` de `datos/catalogo.json` y de los apartados no se cambian: están en los
   enlaces que la gente comparte (ADR 4).
 - Al crear, mudar o retirar una aplicación, se pone al día su entrada en

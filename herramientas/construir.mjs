@@ -9,6 +9,7 @@ import { conserjeria } from '../dibujos/conserjeria.mjs';
 import { vestibulo } from '../dibujos/vestibulo.mjs';
 import { TIPOS, COMUN, libreta, charla } from '../dibujos/objetos.mjs';
 import { buzon } from '../dibujos/buzon.mjs';
+import { paginas as paginasDeAulas } from './paginas.mjs';
 import { campana, antena, gato, arboles, sol, luna, quiosquero } from '../dibujos/exterior.mjs';
 
 const RAIZ = new URL('..', import.meta.url);
@@ -321,6 +322,8 @@ for (const [carpeta, lista] of Object.entries(paginas)) {
     if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== html) { fs.mkdirSync(new URL(`${id}/`, dir), { recursive: true }); fs.writeFileSync(f, html); }
   }
 }
+// Las páginas de las aulas para los buscadores, en cinco idiomas, con el mapa del sitio (ADR 26)
+const cuantas = paginasDeAulas({ RAIZ, temas, idiomas, apps, imagen, version, sello: createHash('sha1').update(leer('recursos/paginas.css')).digest('hex').slice(0, 8) });
 // El texto de cada artículo, para que los buscadores los encuentren también por lo que dicen dentro, palabra a palabra o
 // por una frase exacta entre comillas. Se descarga solo cuando se busca (web.js); va como lo compara el buscador: sin
 // tildes, en minúsculas y con todo lo que no es letra o número cambiado por un espacio
@@ -343,4 +346,4 @@ if (!process.argv.includes('--sin-red')) {
     if (r && [404, 410].includes(r.status)) console.warn(`El documento de ${a.id} ya no está: ${u}`);
   })));
 }
-console.log(`${apps.length} recursos · ${sinCaptura.length} sin captura · index.html ${(salida.length / 1024).toFixed(0)} KB`);
+console.log(`${apps.length} recursos · ${sinCaptura.length} sin captura · ${cuantas} páginas de aulas · index.html ${(salida.length / 1024).toFixed(0)} KB`);
