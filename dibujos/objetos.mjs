@@ -30,7 +30,6 @@ const HOJAS = {
     `<g fill="#f3a08f" stroke="${ROJO}" stroke-width="4"><ellipse cx="359" cy="187" rx="34" ry="18" transform="rotate(25 359 187)"/><ellipse cx="333" cy="311" rx="34" ry="18" transform="rotate(-20 333 311)"/></g>` +
     l('M344 180l8 14l9 -9l8 16M315 316l10 -12l9 10l12 -13', ROJO, 3) + l('M315 240H428M404 285L428 305', NEGRO, 3) + t(436, 251, 31, 'nucli') + t(436, 316, 31, 'membrana'),
   'biologia-2': titulo('El DNA', 165) + l(peldanos, GRIS) + l(helice(1), AZUL, 8) + l(helice(-1), ROJO, 8) + t(170, 352, 48, 'A – T', VERDE) + t(400, 352, 48, 'C – G', VERDE),
-  python: titulo('Python', 166) + t(125, 170, 36, `<tspan fill="${ROJO}">for</tspan> i <tspan fill="${ROJO}">in</tspan> range(3):`) + t(170, 225, 36, `print(<tspan fill="${VERDE}">"Hola"</tspan>)`) + l('M130 262H590', GRIS, 3) + t(130, 325, 42, '→ Hola Hola Hola', NEGRO),
   programacions: titulo('Programació', 318) + ['Objectius', 'Activitats', 'Avaluació'].map((s, i) => `<rect x="135" y="${130 + i * 80}" width="46" height="46" rx="7" fill="#fff" stroke="${AZUL}" stroke-width="5"/>` + l(`M145 ${153 + i * 80}l12 14l28 -38`, VERDE, 7) + t(210, 168 + i * 80, 46, s)).join(''),
   'cursos-mit': titulo('Ondas', 152) + l('M130 215H590M130 320V118', NEGRO, 3) + l(curva(0, 440, 10, (x) => [130 + x, 215 - 62 * Math.sin(x / 220 * 2 * Math.PI)]), AZUL, 7) +
     l('M185 148V120M405 148V120M185 130H405M196 122l-11 8l11 8M394 122l11 8l-11 8', ROJO, 4) + t(322, 116, 42, 'λ', ROJO) + t(270, 355, 50, 'v = λ · f', ROJO),
