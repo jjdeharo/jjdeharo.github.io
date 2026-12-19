@@ -26,7 +26,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     const donde = `${nav} ${ancho} ${colorScheme}`;
     const mal = (x) => fallos.push(`${donde}: ${x}`);
     p.on('pageerror', (e) => mal(e.message));
-    p.on('response', (r) => r.status() >= 400 && mal(`${r.status()} ${r.url()}`));
+    p.on('response', (r) => r.status() >= 400 && !r.url().endsWith('/buzon/enviar.php') && mal(`${r.status()} ${r.url()}`));
     const revisar = async (vista) => {
       await p.waitForTimeout(150);
       if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) mal(`${vista} se sale de la pantalla`);
@@ -221,6 +221,40 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.evaluate(() => { location.hash = 'leer'; });
     await p.waitForTimeout(300);
     if (await p.locator('.gato-aula').count()) mal('el gato entra en la Biblioteca, donde ya está dibujado');
+    // El buzón (ADR 25): se ve entero, sin tapar aulas ni el quiosco; se escribe, se envía y, si falla, no se pierde lo escrito
+    await p.goto(base + '#'); await p.waitForTimeout(150);
+    const tapaBuzon = await p.evaluate(() => { const piezas = [...document.querySelectorAll('.buzon-fachada svg, .buzon-fachada > span')].map((n) => n.getBoundingClientRect());
+      return piezas.some((c) => !c.width || c.left < 0 || c.right > innerWidth) ? 'no se ve entero' : [...document.querySelectorAll('.aula, .cartel-autor .tabla, .escaparate, .rotulo-quiosco')].filter((n) => { const r = n.getBoundingClientRect(); return piezas.some((c) => c.left < r.right - 3 && c.right > r.left + 3 && c.top < r.bottom - 3 && c.bottom > r.top + 3); }).map((n) => n.id || n.className).join(', '); });
+    if (tapaBuzon) mal(`el buzón: ${tapaBuzon}`);
+    let estadoBuzon = 429, cartas = [];
+    await p.route('**/buzon/enviar.php', (r) => { cartas.push(new URLSearchParams(r.request().postData())); return r.fulfill({ status: estadoBuzon, headers: { 'access-control-allow-origin': '*' }, body: '{}' }); });
+    await p.locator('.buzon-fachada svg').click();
+    await p.waitForTimeout(150);
+    if (await p.evaluate(() => location.hash !== '#buzon' || !document.querySelector('#buzon').open || !document.querySelector('#buzon .sobre-recurso').hidden)) mal('el buzón de la fachada no abre su hoja');
+    await revisar('buzón');
+    await p.locator('.enviar-buzon').click();
+    if (cartas.length) mal('el buzón envía un mensaje vacío');
+    await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+    if (await p.evaluate(() => location.hash || document.querySelector('#buzon').open)) mal('el buzón no se cierra con Escape');
+    await p.goto(base + '#' + temas[0].id); await p.waitForTimeout(150);
+    const suFicha = await p.evaluate(() => { const f = document.querySelector('#contenido .app'); f.querySelector('.abrir').click(); return { id: f.dataset.id, nombre: f.querySelector('strong').textContent }; });
+    await p.locator('#ficha .avisar').click(); await p.waitForTimeout(150);
+    if ((await p.locator('#buzon .sobre-recurso b').innerText()) !== suFicha.nombre) mal('«Avisar de un fallo» no pone el recurso en el buzón');
+    await p.locator('#buzon-mensaje').fill('Prueba'); await p.locator('#buzon-contacto').fill('ana@example.org');
+    await p.locator('.enviar-buzon').click(); await p.waitForTimeout(200);
+    if (!(await p.locator('.aviso-buzon').innerText()) || (await p.locator('#buzon-mensaje').inputValue()) !== 'Prueba') mal('si el buzón falla, no avisa o pierde lo escrito');
+    await revisar('buzón con aviso');
+    estadoBuzon = 200; await p.locator('.enviar-buzon').click(); await p.waitForTimeout(200);
+    const carta = cartas.at(-1);
+    if (cartas.length !== 2 || carta.get('m') !== 'Prueba' || carta.get('c') !== 'ana@example.org' || carta.get('r') !== suFicha.id || carta.get('tr') !== suFicha.nombre || carta.get('apodo')) mal('el buzón no envía lo escrito');
+    if (!(await p.locator('#buzon .enviado p').innerText()).includes('ana@example.org')) mal('el buzón no confirma el envío');
+    await revisar('buzón enviado');
+    await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+    if (!(await p.evaluate(() => document.querySelector('#ficha').open && !document.querySelector('#buzon').open))) mal('al cerrar el buzón no se vuelve a la ficha');
+    await p.locator('#ficha .avisar').click(); await p.locator('.nota-buzon a').click(); await p.waitForTimeout(200);
+    if (await p.evaluate(() => location.hash !== '#creditos' || document.querySelector('#buzon').open || document.querySelector('#ficha').open)) mal('«Privacidad» del buzón no lleva a los créditos');
+    await p.unroute('**/buzon/enviar.php');
+    await p.goto(base + '#'); await p.waitForTimeout(150);
     // El cartel lleva a «Sobre el autor», con su título y los enlaces de fuera en otra pestaña
     await p.evaluate(() => { location.hash = ''; scrollTo(0, 0); });
     await p.waitForTimeout(100);

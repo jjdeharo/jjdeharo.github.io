@@ -135,13 +135,33 @@ TEXTOS.es = {
   elegir: (nombre) => `Elegir ${nombre}`,
   marca_los: 'Marca los que quieras',
   salir: 'Salir',
+  // El buzón (ADR 25)
+  buzon: 'Buzón',
+  buzon_t: 'Deja un mensaje en el buzón',
+  buzon_que: 'Un fallo, una idea, una pregunta, un saludo… Le llega a Juan José de Haro y no se publica.',
+  buzon_sobre: 'Sobre:',
+  buzon_quitar: 'Quitar el recurso',
+  buzon_mensaje: 'Mensaje',
+  buzon_contacto: 'Para responderte (opcional)',
+  buzon_contacto_ph: 'Correo o usuario de Telegram',
+  buzon_nota: 'No escribas datos de otras personas ni del alumnado.',
+  privacidad: 'Privacidad',
+  buzon_enviando: 'Enviando…',
+  buzon_hecho: 'Tu mensaje está en el buzón',
+  buzon_gracias: (c) => `Gracias por escribir. Si hace falta, recibirás la respuesta en ${c}.`,
+  buzon_sin: 'Gracias por escribir. Como no has dejado ningún contacto, no podrás recibir respuesta.',
+  buzon_otro: 'Escribir otro',
+  buzon_error: 'No se ha podido enviar. Comprueba la conexión y vuelve a intentarlo: lo que has escrito sigue aquí.',
+  buzon_lleno: 'El buzón está lleno ahora mismo. Vuelve a intentarlo dentro de un rato: lo que has escrito sigue aquí.',
+  avisar_fallo: 'Avisar de un fallo',
   // El pie y los créditos (HTML)
   pie: (v) => `© 2026 Juan José de Haro. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versión ${v}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Código</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, contenidos <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. <a href="#creditos">Créditos y uso de IA</a>.`,
   creditos: `<h3>Uso de IA</h3>
 <p>Esta página está hecha con IA, en el <a href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a> (cocreación), con Claude. El autor ha decidido la organización y el diseño, y ha probado la página para detectar errores y aspectos que mejorar. La accesibilidad y el funcionamiento se comprueban además con pruebas automáticas en cada cambio.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">Evaluación VCER de la versión 1.10.1: Recomendable (100 %), diciembre de 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Informe completo</a>.</p>
 <h3>Privacidad</h3>
-<p>Esta página no pide datos ni usa cookies. Para saber cuántas visitas recibe, qué partes se leen y qué recursos se abren, el navegador guarda la hora de la última visita y envía a bilateria.org, el servidor del autor, solo qué página o qué recurso se ha abierto; no se guarda la dirección IP ni nada que identifique a quien la visita. Además, guarda en el propio navegador, sin enviarla a ningún sitio, la lista de los recursos que se abren y de los que sugiere el gato de las aulas, para que no repita ni sugiera los que ya se conocen. Lo guardado en el navegador se borra a los 13 meses; las cifras se guardan 25 meses, y después solo queda el total de cada año. Si la página se instala como aplicación, guarda además en el aparato una copia de lo que se ve, para abrirla sin conexión; se borra al borrar los datos del navegador. Los artículos del blog y las noticias del Diario se copian en la página. Solo el pódcast de algunos artículos se reproduce desde Internet Archive, y únicamente si se pulsa para escucharlo.</p>
+<p>Esta página no usa cookies y solo pide datos a quien escribe en el buzón. Para saber cuántas visitas recibe, qué partes se leen y qué recursos se abren, el navegador guarda la hora de la última visita y envía a bilateria.org, el servidor del autor, solo qué página o qué recurso se ha abierto; no se guarda la dirección IP ni nada que identifique a quien la visita. Además, guarda en el propio navegador, sin enviarla a ningún sitio, la lista de los recursos que se abren y de los que sugiere el gato de las aulas, para que no repita ni sugiera los que ya se conocen. Lo guardado en el navegador se borra a los 13 meses; las cifras se guardan 25 meses, y después solo queda el total de cada año. Si la página se instala como aplicación, guarda además en el aparato una copia de lo que se ve, para abrirla sin conexión; se borra al borrar los datos del navegador. Los artículos del blog y las noticias del Diario se copian en la página. Solo el pódcast de algunos artículos se reproduce desde Internet Archive, y únicamente si se pulsa para escucharlo.</p>
+<p>Lo que se escribe en el buzón (el mensaje, el recurso del que trata y, si se quiere, un contacto para la respuesta) pasa por bilateria.org y le llega al autor por Telegram. Solo se usa para leerlo y contestar. En bilateria.org se guarda únicamente si Telegram no responde, y se borra en cuanto se entrega. Para pedir que se borre un mensaje, basta con escribir otro en el mismo buzón.</p>
 <h3>Licencias</h3>
 <p>© 2026 <a href="https://bilateria.org">Juan José de Haro</a>. El <a href="https://github.com/jjdeharo/jjdeharo.github.io">código</a> se publica con la licencia <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, y los textos, los dibujos y las capturas, con <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>, salvo el material de otros:</p>
 <ul>
@@ -286,13 +306,33 @@ TEXTOS.ca = {
   elegir: (nombre) => `Triar ${nombre}`,
   marca_los: 'Marca els que vulguis',
   salir: 'Sortir',
+  // El buzón (ADR 25)
+  buzon: 'Bústia',
+  buzon_t: 'Deixa un missatge a la bústia',
+  buzon_que: 'Un error, una idea, una pregunta, una salutació… Arriba a Juan José de Haro i no es publica.',
+  buzon_sobre: 'Sobre:',
+  buzon_quitar: 'Treure el recurs',
+  buzon_mensaje: 'Missatge',
+  buzon_contacto: 'Per respondre’t (opcional)',
+  buzon_contacto_ph: 'Correu o usuari de Telegram',
+  buzon_nota: 'No hi escriguis dades d’altres persones ni de l’alumnat.',
+  privacidad: 'Privacitat',
+  buzon_enviando: 'S’està enviant…',
+  buzon_hecho: 'El teu missatge és a la bústia',
+  buzon_gracias: (c) => `Gràcies per escriure. Si cal, rebràs la resposta a ${c}.`,
+  buzon_sin: 'Gràcies per escriure. Com que no has deixat cap contacte, no podràs rebre resposta.',
+  buzon_otro: 'Escriure’n un altre',
+  buzon_error: 'No s’ha pogut enviar. Comprova la connexió i torna-ho a provar: el que has escrit continua aquí.',
+  buzon_lleno: 'La bústia és plena ara mateix. Torna-ho a provar d’aquí a una estona: el que has escrit continua aquí.',
+  avisar_fallo: 'Avisar d’un error',
   // El peu i els crèdits (HTML)
   pie: (v) => `© 2026 Juan José de Haro. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versió ${v}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Codi</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, continguts <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca">CC BY-SA 4.0</a>. <a href="#creditos">Crèdits i ús de la IA</a>.`,
   creditos: `<h3>Ús de la IA</h3>
 <p>Aquesta pàgina s’ha fet amb IA, al <a href="https://jjdeharo.github.io/miae/?nivel=4">nivell 4 del MIAE</a> (cocreació), amb Claude. L’autor n’ha decidit l’organització i el disseny i ha provat la pàgina per detectar-hi errors i aspectes que cal millorar. A més, amb cada canvi es comproven l’accessibilitat i el funcionament amb proves automàtiques.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">Avaluació VCER de la versió 1.10.1: Recomanable (100 %), desembre de 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Informe complet</a>.</p>
 <h3>Privadesa</h3>
-<p>Aquesta pàgina no demana dades ni fa servir galetes. Per saber quantes visites rep, quines parts es llegeixen i quins recursos s’obren, el navegador desa l’hora de l’última visita i envia a bilateria.org, el servidor de l’autor, només quina pàgina o quin recurs s’ha obert; no es desa l’adreça IP ni res que identifiqui qui la visita. A més, desa al mateix navegador, sense enviar-la enlloc, la llista dels recursos que s’obren i dels que suggereix el gat de les aules, perquè no repeteixi ni suggereixi els que ja es coneixen. El que es desa al navegador s’esborra als 13 mesos; les xifres es desen 25 mesos, i després només en queda el total de cada any. Si la pàgina s’instal·la com a aplicació, desa a més al dispositiu una còpia del que es veu, per obrir-la sense connexió; s’esborra en esborrar les dades del navegador. Els articles del blog i les notícies del diari es copien a la pàgina. Només el pòdcast d’alguns articles es reprodueix des d’Internet Archive, i només si prems per escoltar-lo.</p>
+<p>Aquesta pàgina no fa servir galetes i només demana dades a qui escriu a la bústia. Per saber quantes visites rep, quines parts es llegeixen i quins recursos s’obren, el navegador desa l’hora de l’última visita i envia a bilateria.org, el servidor de l’autor, només quina pàgina o quin recurs s’ha obert; no es desa l’adreça IP ni res que identifiqui qui la visita. A més, desa al mateix navegador, sense enviar-la enlloc, la llista dels recursos que s’obren i dels que suggereix el gat de les aules, perquè no repeteixi ni suggereixi els que ja es coneixen. El que es desa al navegador s’esborra als 13 mesos; les xifres es desen 25 mesos, i després només en queda el total de cada any. Si la pàgina s’instal·la com a aplicació, desa a més al dispositiu una còpia del que es veu, per obrir-la sense connexió; s’esborra en esborrar les dades del navegador. Els articles del blog i les notícies del diari es copien a la pàgina. Només el pòdcast d’alguns articles es reprodueix des d’Internet Archive, i només si prems per escoltar-lo.</p>
+<p>El que s’escriu a la bústia (el missatge, el recurs de què tracta i, si es vol, un contacte per a la resposta) passa per bilateria.org i arriba a l’autor per Telegram. Només s’utilitza per llegir-ho i contestar. A bilateria.org es desa únicament si Telegram no respon, i s’esborra tan bon punt es lliura. Per demanar que s’esborri un missatge, n’hi ha prou d’escriure’n un altre a la mateixa bústia.</p>
 <h3>Llicències</h3>
 <p>© 2026 <a href="https://bilateria.org">Juan José de Haro</a>. El <a href="https://github.com/jjdeharo/jjdeharo.github.io">codi</a> es publica amb la llicència <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, i els textos, els dibuixos i les captures, amb <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca">CC BY-SA 4.0</a>, tret del material d’altres persones i entitats:</p>
 <ul>
@@ -437,13 +477,33 @@ TEXTOS.gl = {
   elegir: (nombre) => `Escoller ${nombre}`,
   marca_los: 'Marca os que queiras',
   salir: 'Saír',
+  // El buzón (ADR 25)
+  buzon: 'Correo',
+  buzon_t: 'Deixa unha mensaxe na caixa do correo',
+  buzon_que: 'Un fallo, unha idea, unha pregunta, un saúdo… Chégalle a Juan José de Haro e non se publica.',
+  buzon_sobre: 'Sobre:',
+  buzon_quitar: 'Quitar o recurso',
+  buzon_mensaje: 'Mensaxe',
+  buzon_contacto: 'Para responderche (opcional)',
+  buzon_contacto_ph: 'Correo ou usuario de Telegram',
+  buzon_nota: 'Non escribas datos doutras persoas nin do alumnado.',
+  privacidad: 'Privacidade',
+  buzon_enviando: 'Enviando…',
+  buzon_hecho: 'A túa mensaxe está na caixa do correo',
+  buzon_gracias: (c) => `Grazas por escribir. Se fai falta, recibirás a resposta en ${c}.`,
+  buzon_sin: 'Grazas por escribir. Como non deixaches ningún contacto, non poderás recibir resposta.',
+  buzon_otro: 'Escribir outra',
+  buzon_error: 'Non se puido enviar. Comproba a conexión e téntao de novo: o que escribiches segue aquí.',
+  buzon_lleno: 'A caixa do correo está chea agora mesmo. Téntao de novo dentro dun pouco: o que escribiches segue aquí.',
+  avisar_fallo: 'Avisar dun fallo',
   // O pé e os créditos (HTML)
   pie: (v) => `© 2026 Juan José de Haro. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versión ${v}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Código</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, contidos <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.gl">CC BY-SA 4.0</a>. <a href="#creditos">Créditos e uso da IA</a>.`,
   creditos: `<h3>Uso da IA</h3>
 <p>Esta páxina está feita con IA, no <a href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 do MIAE</a> (cocreación), con Claude. O autor decidiu a organización e o deseño, e probou a páxina para detectar erros e ver que se podía mellorar. A accesibilidade e o funcionamento compróbanse tamén con probas automáticas en cada cambio.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">Avaliación VCER da versión 1.10.1: Recomendable (100 %), decembro de 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Informe completo</a>.</p>
 <h3>Privacidade</h3>
-<p>Esta páxina non pide datos nin usa cookies. Para saber cantas visitas recibe, que partes se len e que recursos se abren, o navegador garda a hora da última visita e envía a bilateria.org, o servidor do autor, só que páxina ou que recurso se abriu; non se garda o enderezo IP nin nada que identifique a quen a visita. Ademais, garda no propio navegador, sen enviala a ningures, a lista dos recursos que se abren e dos que suxire o gato das aulas, para que non repita nin suxira os que xa se coñecen. O que se garda no navegador bórrase aos 13 meses; as cifras gárdanse 25 meses, e despois só queda o total de cada ano. Se a páxina se instala como aplicación, garda ademais no dispositivo unha copia do que se ve, para abrila sen conexión; bórrase ao borrar os datos do navegador. Os artigos do blog e as novas do Diario cópianse na páxina. Só o pódcast dalgúns artigos se reproduce desde Internet Archive, e unicamente se premes para escoitalo.</p>
+<p>Esta páxina non usa cookies e só lle pide datos a quen escribe na caixa do correo. Para saber cantas visitas recibe, que partes se len e que recursos se abren, o navegador garda a hora da última visita e envía a bilateria.org, o servidor do autor, só que páxina ou que recurso se abriu; non se garda o enderezo IP nin nada que identifique a quen a visita. Ademais, garda no propio navegador, sen enviala a ningures, a lista dos recursos que se abren e dos que suxire o gato das aulas, para que non repita nin suxira os que xa se coñecen. O que se garda no navegador bórrase aos 13 meses; as cifras gárdanse 25 meses, e despois só queda o total de cada ano. Se a páxina se instala como aplicación, garda ademais no dispositivo unha copia do que se ve, para abrila sen conexión; bórrase ao borrar os datos do navegador. Os artigos do blog e as novas do Diario cópianse na páxina. Só o pódcast dalgúns artigos se reproduce desde Internet Archive, e unicamente se premes para escoitalo.</p>
+<p>O que se escribe na caixa do correo (a mensaxe, o recurso do que trata e, se se quere, un contacto para a resposta) pasa por bilateria.org e chégalle ao autor por Telegram. Só se usa para lelo e contestar. En bilateria.org gárdase unicamente se Telegram non responde, e bórrase en canto se entrega. Para pedir que se borre unha mensaxe, abonda con escribir outra na mesma caixa.</p>
 <h3>Licenzas</h3>
 <p>© 2026 <a href="https://bilateria.org">Juan José de Haro</a>. O <a href="https://github.com/jjdeharo/jjdeharo.github.io">código</a> publícase coa licenza <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, e os textos, os debuxos e as capturas, con <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.gl">CC BY-SA 4.0</a>, agás o material doutras persoas:</p>
 <ul>
@@ -588,13 +648,33 @@ TEXTOS.eu = {
   elegir: (nombre) => `Hautatu ${nombre}`,
   marca_los: 'Markatu nahi dituzunak',
   salir: 'Irten',
+  // El buzón (ADR 25)
+  buzon: 'Postontzia',
+  buzon_t: 'Utzi mezu bat postontzian',
+  buzon_que: 'Akats bat, ideia bat, galdera bat, agur bat… Juan José de Harori iristen zaio, eta ez da argitaratzen.',
+  buzon_sobre: 'Honi buruz:',
+  buzon_quitar: 'Kendu baliabidea',
+  buzon_mensaje: 'Mezua',
+  buzon_contacto: 'Zuri erantzuteko (aukerakoa)',
+  buzon_contacto_ph: 'Posta edo Telegrameko erabiltzailea',
+  buzon_nota: 'Ez idatzi beste pertsona batzuen edo ikasleen daturik.',
+  privacidad: 'Pribatutasuna',
+  buzon_enviando: 'Bidaltzen…',
+  buzon_hecho: 'Zure mezua postontzian dago',
+  buzon_gracias: (c) => `Eskerrik asko idazteagatik. Beharrezkoa bada, hemen jasoko duzu erantzuna: ${c}.`,
+  buzon_sin: 'Eskerrik asko idazteagatik. Kontakturik utzi ez duzunez, ezin izango duzu erantzunik jaso.',
+  buzon_otro: 'Idatzi beste bat',
+  buzon_error: 'Ezin izan da bidali. Egiaztatu konexioa eta saiatu berriro: idatzitakoa hemen dago oraindik.',
+  buzon_lleno: 'Postontzia beteta dago une honetan. Saiatu berriro geroxeago: idatzitakoa hemen dago oraindik.',
+  avisar_fallo: 'Jakinarazi akats bat',
   // El pie y los créditos (HTML)
   pie: (v) => `© 2026 Juan José de Haro. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">${v} bertsioa</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Kodea</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, edukiak <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.eu">CC BY-SA 4.0</a>. <a href="#creditos">Kredituak eta AAren erabilera</a>.`,
   creditos: `<h3>AAren erabilera</h3>
 <p>Orri hau AArekin egin da, Clauderekin, <a href="https://jjdeharo.github.io/miae/?nivel=4">MIAEren 4. mailan</a> (baterako sorkuntza). Egileak antolaketa eta diseinua erabaki ditu, eta orria probatu du akatsak eta hobetu beharreko alderdiak aurkitzeko. Aldaketa bakoitzean, proba automatikoek irisgarritasuna eta funtzionamendua ere egiaztatzen dituzte.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">1.10.1 bertsioaren VCER ebaluazioa: gomendagarria (% 100), 2026ko abendua</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Txosten osoa</a>.</p>
 <h3>Pribatutasuna</h3>
-<p>Orri honek ez du daturik eskatzen eta ez du cookierik erabiltzen. Zenbat bisita jasotzen dituen, zein atal irakurtzen diren eta zein baliabide irekitzen diren jakiteko, nabigatzaileak azken bisitaren ordua gordetzen du, eta bilateria.org-era, egilearen zerbitzarira, zein orri edo baliabide ireki den bakarrik bidaltzen du; ez da IP helbidea gordetzen, ezta bisitaria identifikatzen duen ezer ere. Gainera, irekitako baliabideen eta ikasgeletako katuak iradokitakoen zerrenda nabigatzailean bertan gordetzen du, inora bidali gabe, katuak errepika ez dezan eta dagoeneko ezagutzen direnak iradoki ez ditzan. Nabigatzailean gordetakoa 13 hilabetera ezabatzen da; zifrak 25 hilabetez gordetzen dira, eta gero urte bakoitzeko guztizkoa baino ez da geratzen. Orria aplikazio gisa instalatzen bada, ikusten denaren kopia bat ere gordetzen du gailuan, konexiorik gabe irekitzeko; nabigatzaileko datuak ezabatzean ezabatzen da. Blogeko artikuluak eta egunkariko albisteak orrian bertan kopiatuta daude. Artikulu batzuen podcastak baino ez dira Internet Archive-tik erreproduzitzen, eta entzuteko botoia sakatzen baduzu bakarrik.</p>
+<p>Orri honek ez du cookierik erabiltzen, eta postontzian idazten duenari baino ez dizkio datuak eskatzen. Zenbat bisita jasotzen dituen, zein atal irakurtzen diren eta zein baliabide irekitzen diren jakiteko, nabigatzaileak azken bisitaren ordua gordetzen du, eta bilateria.org-era, egilearen zerbitzarira, zein orri edo baliabide ireki den bakarrik bidaltzen du; ez da IP helbidea gordetzen, ezta bisitaria identifikatzen duen ezer ere. Gainera, irekitako baliabideen eta ikasgeletako katuak iradokitakoen zerrenda nabigatzailean bertan gordetzen du, inora bidali gabe, katuak errepika ez dezan eta dagoeneko ezagutzen direnak iradoki ez ditzan. Nabigatzailean gordetakoa 13 hilabetera ezabatzen da; zifrak 25 hilabetez gordetzen dira, eta gero urte bakoitzeko guztizkoa baino ez da geratzen. Orria aplikazio gisa instalatzen bada, ikusten denaren kopia bat ere gordetzen du gailuan, konexiorik gabe irekitzeko; nabigatzaileko datuak ezabatzean ezabatzen da. Blogeko artikuluak eta egunkariko albisteak orrian bertan kopiatuta daude. Artikulu batzuen podcastak baino ez dira Internet Archive-tik erreproduzitzen, eta entzuteko botoia sakatzen baduzu bakarrik.</p>
+<p>Postontzian idatzitakoa (mezua, zein baliabideri buruzkoa den eta, nahi izanez gero, erantzuna jasotzeko kontaktua) bilateria.org-etik pasatzen da, eta Telegram bidez iristen zaio egileari. Irakurtzeko eta erantzuteko baino ez da erabiltzen. Telegramek erantzuten ez badu bakarrik gordetzen da bilateria.org-en, eta entregatu bezain laster ezabatzen da. Mezu bat ezabatzeko eskatzeko, nahikoa da postontzi berean beste bat idaztea.</p>
 <h3>Lizentziak</h3>
 <p>© 2026 <a href="https://bilateria.org">Juan José de Haro</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Kodea</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a> lizentziarekin argitaratzen da, eta testuak, marrazkiak eta pantaila-argazkiak, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.eu">CC BY-SA 4.0</a> lizentziarekin, beste egile batzuen materiala izan ezik:</p>
 <ul>
@@ -739,13 +819,33 @@ TEXTOS.en = {
   elegir: (nombre) => `Select ${nombre}`,
   marca_los: 'Check the ones you want',
   salir: 'Exit',
+  // El buzón (ADR 25)
+  buzon: 'Mailbox',
+  buzon_t: 'Leave a message in the mailbox',
+  buzon_que: 'A bug, an idea, a question, a hello… It goes to Juan José de Haro and is not published.',
+  buzon_sobre: 'About:',
+  buzon_quitar: 'Remove the resource',
+  buzon_mensaje: 'Message',
+  buzon_contacto: 'To get a reply (optional)',
+  buzon_contacto_ph: 'Email or Telegram username',
+  buzon_nota: 'Don’t include details about other people or students.',
+  privacidad: 'Privacy',
+  buzon_enviando: 'Sending…',
+  buzon_hecho: 'Your message is in the mailbox',
+  buzon_gracias: (c) => `Thanks for writing. If a reply is needed, you’ll get it at ${c}.`,
+  buzon_sin: 'Thanks for writing. As you didn’t leave any contact details, you won’t be able to get a reply.',
+  buzon_otro: 'Write another',
+  buzon_error: 'It couldn’t be sent. Check your connection and try again: what you wrote is still here.',
+  buzon_lleno: 'The mailbox is full right now. Try again in a while: what you wrote is still here.',
+  avisar_fallo: 'Report a problem',
   // Footer and credits (HTML)
   pie: (v) => `© 2026 Juan José de Haro. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Version ${v}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Code</a> under <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, content under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>. <a href="#creditos">Credits and use of AI</a>.`,
   creditos: `<h3>Use of AI</h3>
 <p>This page was built with Claude at <a href="https://jjdeharo.github.io/miae/?nivel=4">MIAE level 4</a> (co-creation). The author chose the layout and design and tested the page to spot bugs and find ways to improve it. Automated tests also check accessibility and functionality after every change.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">VCER assessment of version 1.10.1: Recommended (100%), December 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Full report</a>.</p>
 <h3>Privacy</h3>
-<p>This page does not ask for any data and uses no cookies. To know how many visits it gets, which parts are read and which resources are opened, the browser stores the time of the last visit and sends bilateria.org, the author’s server, only which page or resource was opened; neither the IP address nor anything that identifies the visitor is stored. It also keeps, in the browser itself and without sending it anywhere, the list of resources opened and of those suggested by the cat in the classrooms, so that it does not repeat itself or suggest ones already known. What is stored in the browser is deleted after 13 months; the figures are kept for 25 months, after which only the total for each year remains. If the page is installed as an app, it also keeps on the device a copy of what is viewed, so that it opens offline; it is deleted when the browser data is cleared. The page includes copies of the blog articles and stories from Diario de IA Educativa. It only contacts another server when you choose to play a podcast from Internet Archive, available with some articles.</p>
+<p>This page uses no cookies and only asks for data from people who write to the mailbox. To know how many visits it gets, which parts are read and which resources are opened, the browser stores the time of the last visit and sends bilateria.org, the author’s server, only which page or resource was opened; neither the IP address nor anything that identifies the visitor is stored. It also keeps, in the browser itself and without sending it anywhere, the list of resources opened and of those suggested by the cat in the classrooms, so that it does not repeat itself or suggest ones already known. What is stored in the browser is deleted after 13 months; the figures are kept for 25 months, after which only the total for each year remains. If the page is installed as an app, it also keeps on the device a copy of what is viewed, so that it opens offline; it is deleted when the browser data is cleared. The page includes copies of the blog articles and stories from Diario de IA Educativa. It only contacts another server when you choose to play a podcast from Internet Archive, available with some articles.</p>
+<p>What is written in the mailbox (the message, the resource it is about and, optionally, contact details for the reply) goes through bilateria.org and reaches the author via Telegram. It is only used to read it and reply. It is stored on bilateria.org only if Telegram does not respond, and deleted as soon as it is delivered. To ask for a message to be deleted, just write another one in the same mailbox.</p>
 <h3>Licenses</h3>
 <p>© 2026 <a href="https://bilateria.org">Juan José de Haro</a>. The <a href="https://github.com/jjdeharo/jjdeharo.github.io">code</a> is released under <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, and the text, illustrations and screenshots under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>, except for the following material from others:</p>
 <ul>

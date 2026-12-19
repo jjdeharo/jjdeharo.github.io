@@ -461,7 +461,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 /* «Acciones»: lo que se puede hacer en cada vista, junto a su título (en el aula, en la barra fija) */
 .acciones { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 10px; border: 0; border-radius: 8px; background: color-mix(in srgb, currentColor, transparent 91%);
   color: inherit; font: 700 1rem Lexend, sans-serif; cursor: pointer; }
-.acciones svg, .abrir-app svg, .leer-pk svg, #ficha .cerrar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.acciones svg, .abrir-app svg, .leer-pk svg, .avisar svg, #ficha .cerrar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .acciones svg { stroke-width: 3; }
 .acciones:hover, .acciones[aria-expanded=true] { background: color-mix(in srgb, currentColor, transparent 80%); }
 #menu hr { margin: 6px 4px; border: 0; border-top: 1px solid color-mix(in srgb, var(--tinta), transparent 82%); }
@@ -482,10 +482,10 @@ main { flex: 1; display: flex; flex-direction: column; }
 .ficha-texto .donde { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
 .ficha-texto .donde > span { margin-right: 2px; font-size: .85rem; color: var(--tinta-suave); }
 .ficha-botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-.abrir-app, .leer-pk, #ficha .ficha-botones .compartir { display: inline-flex; align-items: center; gap: 8px; width: auto; height: 46px; padding: 0 18px; border: 2px solid #1d2b4a; border-radius: 23px; font: 700 1rem Lexend, sans-serif; text-decoration: none; }
+.abrir-app, .leer-pk, .avisar, #ficha .ficha-botones .compartir { display: inline-flex; align-items: center; gap: 8px; width: auto; height: 46px; padding: 0 18px; border: 2px solid #1d2b4a; border-radius: 23px; font: 700 1rem Lexend, sans-serif; text-decoration: none; }
 .abrir-app { background: #f3b73b; color: #1d2b4a; }
 .abrir-app:hover { background: #ffe08a; }
-.leer-pk { color: inherit; } .leer-pk, #ficha .ficha-botones .compartir { border-color: currentColor; }
+.leer-pk, .avisar { color: inherit; } .leer-pk, .avisar, #ficha .ficha-botones .compartir { border-color: currentColor; }
 @media (max-width: 640px) { .ficha-imagen { padding-top: 44px; } .ficha-texto { padding: 14px 16px 18px; } .ficha-texto h2 { font-size: 1.25rem; } }
 /* En las hojas del tablón, en su esquina; en la lista de todos, al final de cada fila */
 #tablon .notas li { position: relative; }
@@ -995,3 +995,55 @@ footer p { margin: 0; text-align: center; }
   .conserjeria ~ .cabeza .franja { gap: 6px; } .conserjeria ~ .cabeza .franja :is(.volver, .acciones) { padding-inline: 7px 9px; font-size: .82rem; }
   .buscar-en label { gap: 0 4px; padding: 3px 4px; font-size: .74rem; } .buscar-en input { width: 15px; height: 15px; }
 }
+
+/* El buzón (ADR 25). En escritorio está de pie en el césped, por delante del borde de la escuela y del quiosco, sin tapar ni el
+   aula ni el periódico, con su rótulo plantado en la hierba: por eso la portada baja hasta cubrir el césped. En tableta está
+   junto a la puerta y en el móvil, en el hueco de al lado, bajo el cartel del autor (--fila-puerta, de web.js) */
+.buzon-fachada { position: absolute; z-index: 3; left: calc(100% - 8px); bottom: -6px; width: calc(var(--aire) + 16px); text-decoration: none; }
+.dibujo-buzon { display: block; width: 100%; height: auto; overflow: visible; }
+.dibujo-buzon .carta { transition: transform .35s ease-in; }
+.buzon-fachada:hover .carta, .buzon-fachada:focus-visible .carta { transform: translateY(5px); }
+.echada .dibujo-buzon .carta { transform: translateY(22px); transition-duration: .7s; }
+.buzon-fachada > span { position: absolute; left: 50%; top: calc(100% - 6px); transform: translateX(-50%); padding: 2px 8px 3px; border: 2px solid #1d2b4a; border-radius: 5px; background: #fffdf4; color: #1d2b4a; font: 700 .7rem/1.2 Lexend, sans-serif; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.buzon-fachada:is(:hover, :focus-visible) > span { background: #ffe08a; }
+.buzon-fachada:focus-visible { outline: none; } .buzon-fachada:focus-visible > span { outline: 3px solid var(--foco); outline-offset: 2px; }
+[data-tema=oscuro] .buzon-fachada > span { background: #141d3f; border-color: #55659c; color: #ffe08a; box-shadow: 0 0 14px #ffd24d55; }
+[data-tema=oscuro] .buzon-fachada:is(:hover, :focus-visible) > span { background: #ffe08a; color: #1d2b4a; }
+@media (min-width: 1001px) { #portada { padding-bottom: 30px; margin-bottom: -30px; } }
+@media (max-width: 1000px) {
+  .buzon-fachada { left: 18%; bottom: auto; top: calc(var(--fila-puerta, 0px) + 33px); width: 38px; }
+  .buzon-fachada > span { top: auto; bottom: calc(100% + 4px); }
+}
+@media (max-width: 640px) {
+  .buzon-fachada { left: calc(50% + 10px); top: calc(var(--pie-puerta, 0px) + 8px); width: min(44px, 11.5vw); transform: translateY(-100%); }
+  .buzon-fachada > span { left: calc(100% + 5px); bottom: 12px; transform: none; padding: 2px 6px 3px; font-size: .66rem; letter-spacing: .05em; }
+}
+@media (max-width: 370px) { .buzon-fachada > span { left: calc(100% + 2px); padding-inline: 4px; font-size: .58rem; } }
+
+/* La hoja para escribir, con el borde de los sobres de correo aéreo */
+#buzon { --raya: #fffdf4; width: min(560px, 100vw - 24px); max-width: none; max-height: calc(100svh - 24px); padding: 0; border: 0; border-radius: 8px; background: #fffdf4; color: #1d2b4a; overflow: auto; box-shadow: 0 22px 60px #000a;
+  opacity: 0; transform: scale(.12); transition: transform .34s cubic-bezier(.2, .75, .25, 1), opacity .2s, display .34s allow-discrete, overlay .34s allow-discrete; }
+[data-tema=oscuro] #buzon { --raya: #1c2133; background: #1c2133; color: #eef2ff; }
+#buzon::before { content: ''; display: block; height: 10px; background: repeating-linear-gradient(-45deg, #d93d2f 0 14px, var(--raya) 14px 24px, #3f7fd0 24px 38px, var(--raya) 38px 48px); }
+#buzon[open] { opacity: 1; transform: none; }
+@starting-style { #buzon[open] { opacity: 0; transform: scale(.12); } }
+#buzon::backdrop { background: #0a1230b8; }
+.cabecera-buzon { display: flex; align-items: center; gap: 14px; padding: 14px 18px 0; }
+.cabecera-buzon .dibujo-buzon { flex: none; width: 40px; }
+.cabecera-buzon h2 { flex: 1; margin: 0; font-size: 1.35rem; line-height: 1.2; text-wrap: balance; } .cabecera-buzon h2:focus, .enviado h3:focus { outline: none; box-shadow: none; }
+.cabecera-buzon .cerrar { align-self: flex-start; }
+.hoja-buzon { display: flex; flex-direction: column; padding: 12px 18px 20px; } .hoja-buzon[hidden] { display: none; }
+.hoja-buzon p { margin: 0 0 14px; }
+.hoja-buzon label { margin-bottom: 5px; font-weight: 700; }
+.hoja-buzon :is(textarea, input) { width: 100%; margin-bottom: 14px; padding: 10px 12px; border: 2px solid #5b6784; border-radius: 8px; background: var(--hoja); color: var(--tinta); font: 400 1rem/1.45 Lexend, sans-serif; }
+.hoja-buzon textarea { min-height: 130px; resize: vertical; }
+.hoja-buzon ::placeholder { color: var(--tinta-suave); opacity: 1; }
+.hoja-buzon .apodo { display: none; }
+.sobre-recurso { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 4px 4px 12px; border-radius: 8px; background: #ffe9a8; color: #1d2b4a; } .sobre-recurso[hidden] { display: none; }
+.sobre-recurso button { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; } .sobre-recurso button:hover { background: #1d2b4a22; }
+.sobre-recurso svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.nota-buzon { font-size: .88rem; } .nota-buzon a { color: inherit; }
+.aviso-buzon:not(:empty) { padding: 9px 12px; border-left: 5px solid #d93d2f; background: #fde3df; color: #5c130b; } .hoja-buzon .aviso-buzon:empty { margin: 0; }
+.enviar-buzon, .otro-buzon { align-self: flex-start; min-height: 48px; padding: 0 26px; border: 2px solid #1d2b4a; border-radius: 24px; background: #f3b73b; color: #1d2b4a; font: 700 1.05rem Lexend, sans-serif; cursor: pointer; }
+.enviar-buzon:hover, .otro-buzon:hover { background: #ffe08a; } .enviar-buzon[aria-disabled] { background: #d9dce6; cursor: progress; }
+.enviado h3 { margin: 4px 0 8px; font-size: 1.15rem; }

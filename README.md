@@ -8,7 +8,7 @@ una valla publicitaria va pasando las novedades y, al otro, un cartel lleva a «
 
 En castellano, català, galego, euskara e inglés: abre en el idioma del navegador y se cambia con el globo de la cabecera (o con `?lang=ca`, `gl`, `eu` o `en` en la dirección).
 
-No guarda nada, no pide datos y no se comunica con ningún otro servidor.
+No usa cookies. Cuenta las visitas sin datos de quien visita (ADR 13) y solo pide datos a quien escribe en el buzón (ADR 25).
 
 ## De dónde salen las aplicaciones
 

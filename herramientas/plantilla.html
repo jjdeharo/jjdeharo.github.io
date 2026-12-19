@@ -125,7 +125,8 @@
     <p>Esta página está hecha con IA, en el <a href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a> (cocreación), con Claude. El autor ha decidido la organización y el diseño, y ha probado la página para detectar errores y aspectos que mejorar. La accesibilidad y el funcionamiento se comprueban además con pruebas automáticas en cada cambio.</p>
     <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">Evaluación VCER de la versión 1.10.1: Recomendable (100 %), diciembre de 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Informe completo</a>.</p>
     <h3>Privacidad</h3>
-    <p>Esta página no pide datos ni usa cookies. Para saber cuántas visitas recibe, qué partes se leen y qué recursos se abren, el navegador guarda la hora de la última visita y envía a bilateria.org, el servidor del autor, solo qué página o qué recurso se ha abierto; no se guarda la dirección IP ni nada que identifique a quien la visita. Además, guarda en el propio navegador, sin enviarla a ningún sitio, la lista de los recursos que se abren y de los que sugiere el gato de las aulas, para que no repita ni sugiera los que ya se conocen. Lo guardado en el navegador se borra a los 13 meses; las cifras se guardan 25 meses, y después solo queda el total de cada año. Si la página se instala como aplicación, guarda además en el aparato una copia de lo que se ve, para abrirla sin conexión; se borra al borrar los datos del navegador. Los artículos del blog y las noticias del Diario se copian en la página. Solo el pódcast de algunos artículos se reproduce desde Internet Archive, y únicamente si se pulsa para escucharlo.</p>
+    <p>Esta página no usa cookies y solo pide datos a quien escribe en el buzón. Para saber cuántas visitas recibe, qué partes se leen y qué recursos se abren, el navegador guarda la hora de la última visita y envía a bilateria.org, el servidor del autor, solo qué página o qué recurso se ha abierto; no se guarda la dirección IP ni nada que identifique a quien la visita. Además, guarda en el propio navegador, sin enviarla a ningún sitio, la lista de los recursos que se abren y de los que sugiere el gato de las aulas, para que no repita ni sugiera los que ya se conocen. Lo guardado en el navegador se borra a los 13 meses; las cifras se guardan 25 meses, y después solo queda el total de cada año. Si la página se instala como aplicación, guarda además en el aparato una copia de lo que se ve, para abrirla sin conexión; se borra al borrar los datos del navegador. Los artículos del blog y las noticias del Diario se copian en la página. Solo el pódcast de algunos artículos se reproduce desde Internet Archive, y únicamente si se pulsa para escucharlo.</p>
+    <p>Lo que se escribe en el buzón (el mensaje, el recurso del que trata y, si se quiere, un contacto para la respuesta) pasa por bilateria.org y le llega al autor por Telegram. Solo se usa para leerlo y contestar. En bilateria.org se guarda únicamente si Telegram no responde, y se borra en cuanto se entrega. Para pedir que se borre un mensaje, basta con escribir otro en el mismo buzón.</p>
     <h3>Licencias</h3>
     <p>© 2026 <a href="https://bilateria.org">Juan José de Haro</a>. El <a href="https://github.com/jjdeharo/jjdeharo.github.io">código</a> se publica con la licencia <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, y los textos, los dibujos y las capturas, con <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>, salvo el material de otros:</p>
     <ul>
@@ -178,6 +179,30 @@
   </div>
   <div class="hoja-diario">
 {{PERIODICO}}
+  </div>
+</dialog>
+<dialog id="buzon" aria-labelledby="buzon-titulo">
+  <div class="cabecera-buzon">
+    {{BUZON}}
+    <h2 id="buzon-titulo" tabindex="-1" autofocus data-k="buzon_t">Deja un mensaje en el buzón</h2>
+    <button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar" data-ka="aria-label:cerrar;title:cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <form class="hoja-buzon">
+    <p data-k="buzon_que">Un fallo, una idea, una pregunta, un saludo… Le llega a Juan José de Haro y no se publica.</p>
+    <p class="sobre-recurso" hidden><span><span data-k="buzon_sobre">Sobre:</span> <b lang="es"></b></span> <button type="button" aria-label="Quitar el recurso" title="Quitar el recurso" data-ka="aria-label:buzon_quitar;title:buzon_quitar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></p>
+    <label for="buzon-mensaje" data-k="buzon_mensaje">Mensaje</label>
+    <textarea id="buzon-mensaje" name="m" rows="6" maxlength="3000" required></textarea>
+    <label for="buzon-contacto" data-k="buzon_contacto">Para responderte (opcional)</label>
+    <input id="buzon-contacto" name="c" maxlength="120" placeholder="Correo o usuario de Telegram" data-ka="placeholder:buzon_contacto_ph" autocomplete="email" autocapitalize="none" spellcheck="false">
+    <input class="apodo" name="apodo" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <p class="nota-buzon"><span data-k="buzon_nota">No escribas datos de otras personas ni del alumnado.</span> <a href="#creditos" data-k="privacidad">Privacidad</a></p>
+    <p class="aviso-buzon" role="alert"></p>
+    <button type="submit" class="enviar-buzon" data-k="enviar">Enviar</button>
+  </form>
+  <div class="hoja-buzon enviado" hidden>
+    <h3 tabindex="-1" data-k="buzon_hecho">Tu mensaje está en el buzón</h3>
+    <p></p>
+    <button type="button" class="otro-buzon" data-k="buzon_otro">Escribir otro</button>
   </div>
 </dialog>
 <div id="menu" popover role="dialog" aria-label="Compartir" data-ka="aria-label:compartir"></div>

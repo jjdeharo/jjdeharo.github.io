@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.46.0 · 2026-12-19
+
+- La escuela tiene un buzón para escribir a Juan José de Haro: un fallo, una idea, una pregunta o un saludo. Está junto al quiosco y, en tableta y móvil, junto a la puerta.
+- En la ficha ampliada, «Avisar de un fallo» abre el buzón con el nombre del recurso ya puesto.
+
 ## 1.45.0 · 2026-12-19
 
 - El gato se sienta y se levanta poco a poco, y afloja el paso al llegar, en lugar de cambiar de postura de golpe.

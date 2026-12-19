@@ -30,3 +30,4 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [22](0022-la-escuela-se-instala-solo-con-su-pagina.md) | La escuela se instala como aplicación, limitada a su página | aceptado |
 | [23](0023-lo-buscado-sale-en-la-conserjeria.md) | Lo buscado sale en la conserjería | aceptado |
 | [24](0024-todo-es-el-vestibulo.md) | «Todo» es el vestíbulo, con los recursos en grupos de letras | aceptado |
+| [25](0025-un-buzon-para-escribir-al-autor.md) | Un buzón para escribir al autor, que llega a Telegram | aceptado |

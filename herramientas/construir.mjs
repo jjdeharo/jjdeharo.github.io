@@ -8,6 +8,7 @@ import { despacho } from '../dibujos/autor.mjs';
 import { conserjeria } from '../dibujos/conserjeria.mjs';
 import { vestibulo } from '../dibujos/vestibulo.mjs';
 import { TIPOS, COMUN, libreta, charla } from '../dibujos/objetos.mjs';
+import { buzon } from '../dibujos/buzon.mjs';
 import { campana, antena, gato, arboles, sol, luna, quiosquero } from '../dibujos/exterior.mjs';
 
 const RAIZ = new URL('..', import.meta.url);
@@ -147,7 +148,9 @@ const A = temas.filter((t) => !ESTRECHAS.includes(t.id)).map(aula), [casa, asist
 // El cartel «Sobre el autor» cuelga de un brazo de hierro: en escritorio, de la pared derecha, sobre la prensa; en tableta y
 // móvil, del borde derecho de la fila de la puerta (web.js le dice a qué altura está)
 const cartelAutor = `<a class="cartel-autor" href="#autor"><span class="brazo" aria-hidden="true"></span><span class="cadenas" aria-hidden="true"></span><span class="tabla" data-k="autor_cartel">Sobre el autor</span></a>`;
-const plantas = [...A.slice(0, 2), casa, ...A.slice(2, 4), ...A.slice(4, 6), asistentes, ...A.slice(6, 8), ...A.slice(8, 10), puerta, cartelAutor, ...A.slice(10)].join('\n');
+// El buzón (ADR 25): en escritorio, de pie en el césped, entre la escuela y el quiosco; en tableta y móvil, junto a la puerta
+const buzonFachada = `<a class="buzon-fachada" href="#buzon">${buzon}<span data-k="buzon">Buzón</span></a>`;
+const plantas = [...A.slice(0, 2), casa, ...A.slice(2, 4), ...A.slice(4, 6), asistentes, ...A.slice(6, 8), ...A.slice(8, 10), puerta, cartelAutor, buzonFachada, ...A.slice(10)].join('\n');
 const defs = Object.entries({ ...AULAS, despacho, conserjeria, vestibulo }).map(([id, f]) => `<symbol id="d-${id}" viewBox="0 0 ${id === 'puerta' ? 150 : 400} 250">${f().replace(/(\d\.\d)0+(?=\D)/g, '$1')}</symbol>`).join('\n');
 
 // La valla publicitaria, donde antes estaba la casa: unos ojos tras unas gafas amarillas, como el cartel de El gran
@@ -252,6 +255,7 @@ const salida = leer('herramientas/plantilla.html')
   .replace('{{ESTILO_DIARIO}}', () => diario?.vineta ? `<style>\n${diario.vineta.css.replace(/<\//g, '')}\n</style>` : '')
   .replace('{{QUIOSCO}}', () => quiosco).replace('{{PERIODICO}}', () => periodico).replace('{{FECHA_DIARIO}}', () => esc(fechaDiario))
   .replace('{{VALLA}}', () => valla).replace('{{TEJADO}}', () => campana + antena + gato).replace('{{ASTROS}}', () => sol + luna).replace('{{GRUPOS}}', () => grupos)
+  .replaceAll('{{BUZON}}', () => buzon)
   .replace('{{IZQUIERDA}}', () => arboles('izquierda')).replace('{{DERECHA}}', () => arboles('derecha'))
   .replace('{{FICHAS}}', () => apps.map(ficha).join('\n'))
   .replace('{{IDIOMAS}}', () => JSON.stringify(idiomas).replace(/</g, '\\u003c'))

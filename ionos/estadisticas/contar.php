@@ -34,3 +34,9 @@ if ($ruta !== '' || $visita || $recurso !== '') {
     sumar($ruta, $visita, $titulo, $recurso, $nombre);
 }
 http_response_code(204);
+
+// El buzón (ADR 25): si quedó algún mensaje sin entregar porque Telegram no respondía, se vuelve a intentar
+if (is_file(__DIR__ . '/buzon/buzon.php')) {
+    require_once __DIR__ . '/buzon/buzon.php';
+    buzon_entregar_pendientes();
+}

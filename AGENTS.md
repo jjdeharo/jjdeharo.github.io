@@ -58,6 +58,9 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   mano a `app/ies-bilateria/` del hosting de IONOS (`ssh ionos-webspace`), sin tocar el `config.php` de allí, que tiene
   la contraseña. Panel: https://bilateria.org/app/ies-bilateria/. Si cambia lo que se cuenta, se cambia también el
   párrafo de privacidad de los créditos, en los cinco idiomas.
+- El buzón (ADR 25) le pasa a Juanjo por Telegram lo que se escribe en él. Su servidor, `ionos/buzon/`, se copia a mano a
+  `app/ies-bilateria/buzon/` del mismo hosting, sin tocar el `config.php` de allí, que tiene la clave del bot. `contar.php` lo usa
+  para entregar lo pendiente. Si cambia lo que se pide o se guarda, se cambia el párrafo de privacidad, en los cinco idiomas.
 - Los resultados del buscador salen en la conserjería (`dibujos/conserjeria.mjs`, ADR 23), que no está en la fachada ni es un aula. Mientras se
   escribe, `verBusqueda` solo cambia lo que cambia; la sala no se rehace.
 - «Todo» (`#todas`) es el vestíbulo (`dibujos/vestibulo.mjs`, ADR 24). Los grupos de letras se calculan solos: no hay que tocarlos al añadir recursos.

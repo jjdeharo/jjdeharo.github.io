@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // La portada, los temas y el buscador. La dirección dice qué se ve: #mates (un tema), #mates/funciones
 // (uno de sus apartados), #todas, #nuevas, #azar, #creditos,
+// #buzon (el buzón, para escribir al autor), #buzon/id (sobre ese recurso),
 // #blog (el tablón del blog), #blog/artículo (uno, para leerlo), #diario (el Diario de IA Educativa del día), #diario/noticia, #buscar=palabras (en las aplicaciones, la Biblioteca y el blog) o #apps=una,otra (las que alguien ha elegido para compartirlas).
 // El idioma lo elige la cabecera de la página (?lang= o el del navegador) y lo cambia el selector, sin recargar (ADR 9).
 'use strict';
@@ -525,6 +526,7 @@
     puerta: '<path d="M13 4h3a2 2 0 0 1 2 2v14M2 20h3M13 20h9M10 12v.01M13 4.56v16.157a.5.5 0 0 1-.68.47L5 18.5V5.28a1 1 0 0 1 .76-.97l6-1.5a1 1 0 0 1 1.24.97z"/>',
     abrir: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
     cerrar: '<path d="M18 6 6 18M6 6l12 12"/>',
+    correo: '<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/>',
     libro: '<path d="M10 2v8l3-3 3 3V2M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>',
   };
   const icono = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONO[n]}</svg>`;
@@ -649,13 +651,15 @@
       leer = el('a', { class: 'leer-pk', href: `https://pagekeeper.github.io/#libro=${encodeURIComponent(archivos[lengua])}&nombre=${encodeURIComponent(comoSeGuarda)}`, target: '_blank', rel: 'noopener', title: T('pk_t') });
       leer.innerHTML = icono('libro'); leer.append(el('span', {}, T('leer_pk')));
     }
+    // Avisar de un fallo abre el buzón encima, con el recurso ya puesto; al cerrarlo se vuelve a la ficha
+    const avisar = el('a', { class: 'avisar', href: '#buzon/' + f.dataset.id }); avisar.innerHTML = icono('correo'); avisar.append(el('span', {}, T('avisar_fallo')));
     const donde = f.querySelector('.donde').cloneNode(true);
     for (const i of donde.children) i.hidden = false;
     donde.hidden = !donde.children.length; donde.classList.remove('tambien'); donde.prepend(el('span', {}, T('esta_en')));
     ficha.replaceChildren(cerrar, el('div', { class: 'ficha-imagen' }, imagen), el('div', { class: 'ficha-texto' },
       el('h2', { id: 'ficha-titulo', lang: abrir.querySelector('strong').lang || null }, nombre), el('p', {}, f.querySelector(':scope > span').textContent),
       ...[...f.querySelectorAll(':scope > :is(.pago, .cuaderno, .relacion)')].map((x) => x.cloneNode(true)), donde,
-      el('div', { class: 'ficha-botones' }, ir, leer, compartir)));
+      el('div', { class: 'ficha-botones' }, ir, leer, compartir, avisar)));
     ficha.dataset.id = f.dataset.id;
     if (!ficha.open) ficha.showModal();
     ficha.scrollTop = 0; ficha.focus({ preventScroll: true }); // la ventana, sin marcar ningún botón al abrirla con el dedo
@@ -663,7 +667,8 @@
   ficha.addEventListener('click', (e) => { if (e.target === ficha) ficha.close(); });
   // Al seguir un enlace de dentro se cierra; si se había abierto con la dirección de la ficha, al cerrarla queda la del
   // aula (o del apartado), para que al recargar no se vuelva a abrir
-  addEventListener('hashchange', () => { if (ficha.open && !location.hash.endsWith('/' + ficha.dataset.id)) ficha.close(); });
+  let bajoElBuzon = null; // la dirección con la ficha abierta debajo del buzón: al volver de él a ella, no se cierra
+  addEventListener('hashchange', () => { const h = bajoElBuzon; bajoElBuzon = null; if (h === location.hash) return; if (ficha.open && !location.hash.endsWith('/' + ficha.dataset.id)) ficha.close(); });
   ficha.addEventListener('close', () => {
     const h = location.hash;
     if (ficha.dataset.id && h.endsWith('/' + ficha.dataset.id)) { const aula = h.slice(0, h.lastIndexOf('/')); history.replaceState(history.state, '', aula); antes = decodeURIComponent(aula.slice(1)); }
@@ -671,8 +676,8 @@
 
   // El letrero del blog abre el tablón de anuncios, y el quiosco, el diario del día; cada ventana crece desde lo que la
   // abre. Dentro se leen los artículos y las noticias enteros. La dirección dice qué se ve (#blog, #blog/artículo,
-  // #diario, #diario/noticia), para que el botón de volver atrás lleve a lo anterior y se pueda compartir
-  const ventanas = [['blog', $('#tablon'), $('#letrero')], ['diario', $('#diario'), $('#quiosco')]].filter(([, v, a]) => v && a);
+  // #diario, #diario/noticia, #buzon, #buzon/recurso), para que el botón de volver atrás lleve a lo anterior y se pueda compartir
+  const ventanas = [['blog', $('#tablon'), $('#letrero')], ['diario', $('#diario'), $('#quiosco')], ['buzon', $('#buzon'), $('.buzon-fachada')]].filter(([, v, a]) => v && a);
   const ventanaDe = (h) => ventanas.find(([id]) => id === h.split('/')[0]);
   // Cada paso dentro de una ventana se apunta en el historial con su profundidad, para salir de una vez al cerrarla
   const ir = (h) => { history.pushState({ hondo: (history.state?.hondo || 0) + 1 }, '', '#' + h); cambiar(); };
@@ -686,9 +691,9 @@
     cambiar();
   });
   document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href^="#blog"], a[href^="#diario"]');
+    const a = e.target.closest('a[href^="#blog"], a[href^="#diario"], a[href^="#buzon"]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button || !ventanaDe(a.getAttribute('href').slice(1)) || !HTMLDialogElement.prototype.showModal) return;
-    e.preventDefault(); ir(decodeURIComponent(a.getAttribute('href').slice(1)));
+    e.preventDefault(); bajoElBuzon = ficha.open ? location.hash : null; ir(decodeURIComponent(a.getAttribute('href').slice(1)));
   });
   for (const [id, ventana, abre] of ventanas) {
     // El letrero lleva al blog si no hay JavaScript; con él, abre el tablón
@@ -721,10 +726,46 @@
     if (!ventana.open) {
       ventana.showModal();
       const r = abre.getBoundingClientRect();
-      ventana.style.transformOrigin = `${r.left + r.width / 2 - ventana.offsetLeft}px ${r.top + r.height / 2 - ventana.offsetTop}px`;
+      if (r.width) ventana.style.transformOrigin = `${r.left + r.width / 2 - ventana.offsetLeft}px ${r.top + r.height / 2 - ventana.offsetTop}px`;
     }
-    (id === 'blog' ? verTablon : verDiario)(h.split('/').slice(1).join('/'));
+    ({ blog: verTablon, diario: verDiario, buzon: verBuzon })[id](h.split('/').slice(1).join('/'));
   }
+
+  // El buzón (ADR 25): lo escrito va a enviar.php, en el hosting de bilateria.org, que se lo pasa al autor por Telegram. Lo que
+  // no se ha enviado sigue en la hoja mientras la página está abierta, aunque se cierre; no se guarda en el navegador
+  const BUZON = 'https://bilateria.org/app/ies-bilateria/buzon/enviar.php';
+  const buzon = $('#buzon'), hojaBuzon = buzon.querySelector('form'), enviado = buzon.querySelector('.enviado'), avisoBuzon = buzon.querySelector('.aviso-buzon');
+  let sobreRecurso = null, enviando = false;
+  function ponerSobre(f) {
+    sobreRecurso = f || null;
+    hojaBuzon.querySelector('.sobre-recurso').hidden = !f;
+    hojaBuzon.querySelector('.sobre-recurso b').textContent = f ? f.querySelector('strong').textContent : '';
+  }
+  const escribirOtro = () => { enviado.hidden = true; hojaBuzon.hidden = false; buzon.classList.remove('echada'); };
+  function verBuzon(id) {
+    if (!enviando) { escribirOtro(); avisoBuzon.textContent = ''; ponerSobre(fichas.find((f) => f.dataset.id === id)); }
+    $('#buzon-titulo').focus({ preventScroll: true });
+  }
+  hojaBuzon.querySelector('.sobre-recurso button').onclick = () => { ponerSobre(null); hojaBuzon.m.focus(); };
+  buzon.querySelector('.otro-buzon').onclick = () => { escribirOtro(); ponerSobre(null); hojaBuzon.m.focus(); };
+  hojaBuzon.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (enviando) return;
+    if (!hojaBuzon.m.value.trim()) { hojaBuzon.m.value = ''; hojaBuzon.reportValidity(); return; }
+    const boton = hojaBuzon.querySelector('.enviar-buzon'), contacto = hojaBuzon.c.value.trim();
+    enviando = true; boton.setAttribute('aria-disabled', 'true'); boton.textContent = T('buzon_enviando'); avisoBuzon.textContent = '';
+    let estado = 0;
+    try {
+      estado = (await fetch(BUZON, { method: 'POST', signal: AbortSignal.timeout(25000), body: new URLSearchParams({ m: hojaBuzon.m.value, c: contacto, l: LANG, apodo: hojaBuzon.apodo.value,
+        ...(sobreRecurso && { r: sobreRecurso.dataset.id, tr: sobreRecurso.querySelector('strong').textContent }) }) })).status;
+    } catch { /* sin conexión o sin respuesta */ }
+    enviando = false; boton.removeAttribute('aria-disabled'); boton.textContent = T('enviar');
+    if (estado !== 200) { avisoBuzon.textContent = T(estado === 429 ? 'buzon_lleno' : 'buzon_error'); return; }
+    hojaBuzon.m.value = '';
+    hojaBuzon.hidden = true; enviado.hidden = false; buzon.classList.add('echada');
+    enviado.querySelector('p').textContent = contacto ? T('buzon_gracias', contacto) : T('buzon_sin');
+    enviado.querySelector('h3').focus({ preventScroll: true });
+  });
 
   // El diario: la portada con los titulares o una noticia
   // Al volver de una noticia o un artículo, la lista se ve donde se había dejado
@@ -1009,10 +1050,10 @@
     siguiente();
   }
 
-  // El cartel «Sobre el autor»: en tableta y móvil cuelga en la fila de la puerta, que cambia de altura con el ancho
+  // El cartel «Sobre el autor» y el buzón: en tableta y móvil están en la fila de la puerta, que cambia de altura con el ancho
   const cartel = $('.cartel-autor'), puertaHueco = $('.hueco.puerta');
   if (cartel && puertaHueco) {
-    const colocar = () => cartel.style.setProperty('--fila-puerta', puertaHueco.offsetTop + 'px');
+    const colocar = () => { for (const n of [cartel, $('.buzon-fachada')]) { n?.style.setProperty('--fila-puerta', puertaHueco.offsetTop + 'px'); n?.style.setProperty('--pie-puerta', puertaHueco.offsetTop + puertaHueco.offsetHeight + 'px'); } };
     new ResizeObserver(colocar).observe(puertaHueco.parentElement);
     colocar();
   }
@@ -1179,7 +1220,7 @@
 
   // El contador (ADR 13; la cuenta, en la plantilla): cada vista suma con una ruta que es su dirección sin el # y un
   // título en castellano. Las búsquedas suman todas juntas, sin las palabras, y las selecciones también
-  const VISTAS = { blog: 'Tablón del blog', diario: 'Diario de IA Educativa', todas: 'Toda la escuela', autor: 'Sobre el autor', nuevas: 'Últimos recursos', azar: 'Al azar', creditos: 'Créditos' };
+  const VISTAS = { blog: 'Tablón del blog', buzon: 'Buzón', diario: 'Diario de IA Educativa', todas: 'Toda la escuela', autor: 'Sobre el autor', nuevas: 'Últimos recursos', azar: 'Al azar', creditos: 'Créditos' };
   function contarVista() {
     const h = decodeURIComponent(location.hash.slice(1)), [id, resto] = h.split('/');
     if (!h) window.contarVisita('/', 'Portada');
