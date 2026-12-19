@@ -2,7 +2,7 @@
 
 ## 1.40.1 · 2026-12-19
 
-- Vuelve el Editor JSON, que sí se usa.
+- Vuelven el Editor JSON y el Selector de colores.
 
 ## 1.40.0 · 2026-12-18
 

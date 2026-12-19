@@ -162,6 +162,7 @@
   "comparativa-chatbots": "Ordena els xatbots segons la importància que es doni a cada funció.",
   "multiprompt": "Envia el mateix prompt a diversos xatbots alhora.",
   "editor-json": "Obre, edita i comprova fitxers JSON.",
+  "selector-colores": "Dona els codis de qualsevol color per fer-lo servir en un disseny.",
   "enlaces-drive": "Converteix l’enllaç d’un document públic en un enllaç de descàrrega directa.",
   "tempocero": "Compte enrere per a activitats amb temps limitat.",
   "gag": "Reparteix una llista de classe en grups de la mida triada.",
