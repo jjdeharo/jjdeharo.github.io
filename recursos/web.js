@@ -444,20 +444,9 @@
   }
   // Las fechas, en el idioma elegido: larga (con el año), corta (sin el año si es el actual) y la del Diario (con el día de la semana)
   const FORMATOS = { larga: { day: 'numeric', month: 'long', year: 'numeric' }, corta: { day: 'numeric', month: 'long' }, diario: { weekday: 'long', day: 'numeric', month: 'long' } };
-  // Chrome no trae los meses en gallego ni en euskera («2026 M12 19»): se escriben aquí
-  const MESES = { gl: 'xaneiro febreiro marzo abril maio xuño xullo agosto setembro outubro novembro decembro'.split(' '),
-    eu: 'urtarrilaren otsailaren martxoaren apirilaren maiatzaren ekainaren uztailaren abuztuaren irailaren urriaren azaroaren abenduaren'.split(' ') };
-  const DIAS = { gl: 'domingo luns martes mércores xoves venres sábado'.split(' '), eu: 'igandea astelehena asteartea asteazkena osteguna ostirala larunbata'.split(' ') };
-  const fechaAMano = (f, o) => {
-    const t = new Date(f + 'T12:00:00Z'), d = t.getUTCDate(), a = t.getUTCFullYear(), mes = MESES[LANG][t.getUTCMonth()], semana = o.weekday ? DIAS[LANG][t.getUTCDay()] + ', ' : '';
-    if (LANG === 'gl') return `${semana}${d} de ${mes}${o.year ? ` de ${a}` : ''}`;
-    // 2025eko, 2026ko; 19a, pero 11 y 31, que ya acaban en a
-    const eko = [1, 5].includes(a % 10) && a % 100 !== 11 || [10, 30, 50, 70, 90].includes(a % 100);
-    return `${semana}${o.year ? `${a}${eko ? 'eko' : 'ko'} ` : ''}${mes} ${d}${d % 20 === 11 ? '' : 'a'}`;
-  };
   const fechaEn = (f, forma = 'larga') => {
     const o = { ...FORMATOS[forma], timeZone: 'UTC', ...(forma === 'corta' && f.slice(0, 4) !== String(new Date().getFullYear()) && { year: 'numeric' }) };
-    const t = MESES[LANG] ? fechaAMano(f, o) : new Date(f + 'T12:00:00Z').toLocaleDateString(LANG, o);
+    const t = new Date(f + 'T12:00:00Z').toLocaleDateString(LANG, o);
     return forma === 'diario' ? t.replace(/^\p{Ll}/u, (l) => l.toUpperCase()) : t;
   };
   const fechaLarga = (f) => fechaEn(f);
@@ -719,7 +708,7 @@
       history.replaceState(null, '', location.pathname + location.search);
       if (ventanaDe(antes)) { antes = ''; pintar(); }
     });
-    for (const b of ventana.querySelectorAll('.cerrar')) b.onclick = () => ventana.close();
+    ventana.querySelector('.cerrar').onclick = () => ventana.close();
     // Pulsar fuera también la cierra
     ventana.addEventListener('click', (e) => {
       const r = ventana.getBoundingClientRect();
@@ -745,23 +734,15 @@
   // El buzón (ADR 25): lo escrito va a enviar.php, en el hosting de bilateria.org, que se lo pasa al autor por Telegram. Lo que
   // no se ha enviado sigue en la hoja mientras la página está abierta, aunque se cierre; no se guarda en el navegador
   const BUZON = 'https://bilateria.org/app/ies-bilateria/buzon/enviar.php';
-  const buzon = $('#buzon'), hojaBuzon = buzon.querySelector('form'), enviado = buzon.querySelector('.enviado'), ranura = buzon.querySelector('.ranura'), avisoBuzon = buzon.querySelector('.aviso-buzon');
+  const buzon = $('#buzon'), hojaBuzon = buzon.querySelector('form'), enviado = buzon.querySelector('.enviado'), avisoBuzon = buzon.querySelector('.aviso-buzon');
   let sobreRecurso = null, enviando = false;
   function ponerSobre(f) {
     sobreRecurso = f || null;
     hojaBuzon.querySelector('.sobre-recurso').hidden = !f;
     hojaBuzon.querySelector('.sobre-recurso b').textContent = f ? f.querySelector('strong').textContent : '';
   }
-  const escribirOtro = () => { enviado.hidden = true; hojaBuzon.hidden = false; };
-  // La hoja entra en el sobre: se va recortando por abajo hasta desaparecer
-  const meterEnElSobre = async () => {
-    if (quieto() || !buzon.open) return;
-    ranura.classList.add('entrando');
-    await ranura.animate([{ height: ranura.offsetHeight + 'px' }, { height: 0 }], { duration: 550, easing: 'cubic-bezier(.5, 0, .7, 1)' }).finished.catch(() => {});
-    ranura.classList.remove('entrando');
-  };
+  const escribirOtro = () => { enviado.hidden = true; hojaBuzon.hidden = false; buzon.classList.remove('echada'); };
   function verBuzon(id) {
-    hojaBuzon.querySelector('time').textContent = fechaLarga(new Date().toLocaleDateString('sv'));
     if (!enviando) { escribirOtro(); avisoBuzon.textContent = ''; ponerSobre(fichas.find((f) => f.dataset.id === id)); }
     $('#buzon-titulo').focus({ preventScroll: true });
   }
@@ -778,15 +759,11 @@
       estado = (await fetch(BUZON, { method: 'POST', signal: AbortSignal.timeout(25000), body: new URLSearchParams({ m: hojaBuzon.m.value, c: contacto, l: LANG, apodo: hojaBuzon.apodo.value,
         ...(sobreRecurso && { r: sobreRecurso.dataset.id, tr: sobreRecurso.querySelector('strong').textContent }) }) })).status;
     } catch { /* sin conexión o sin respuesta */ }
-    if (estado === 200) await meterEnElSobre();
     enviando = false; boton.removeAttribute('aria-disabled'); boton.textContent = T('enviar');
     if (estado !== 200) { avisoBuzon.textContent = T(estado === 429 ? 'buzon_lleno' : 'buzon_error'); return; }
     hojaBuzon.m.value = '';
-    hojaBuzon.hidden = true; enviado.hidden = false; buzon.scrollTop = 0;
-    const [anyo, mes, dia] = new Date().toLocaleDateString('sv').split('-');
-    enviado.querySelector('.dia').textContent = `${dia}·${mes}`; enviado.querySelector('.anyo').textContent = anyo;
-    enviado.querySelector('.remite').textContent = contacto;
-    enviado.querySelector('.gracias').textContent = contacto ? T('buzon_gracias', contacto) : T('buzon_sin');
+    hojaBuzon.hidden = true; enviado.hidden = false; buzon.classList.add('echada');
+    enviado.querySelector('p').textContent = contacto ? T('buzon_gracias', contacto) : T('buzon_sin');
     enviado.querySelector('h3').focus({ preventScroll: true });
   });
 
