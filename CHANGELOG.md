@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.44.0 · 2026-12-19
+
+- El gato parpadea de vez en cuando mientras está sentado, en el tejado y en las aulas.
+
 ## 1.43.0 · 2026-12-19
 
 - La puerta «Todo» lleva ahora al vestíbulo, una sala más de la escuela, con todos los recursos en grupos de letras y un botón para saltar a cada uno.

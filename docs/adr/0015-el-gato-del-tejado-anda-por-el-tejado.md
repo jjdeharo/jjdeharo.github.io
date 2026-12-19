@@ -31,9 +31,11 @@ solo por el tejado, y que de vez en cuando caminara también por su cuenta.
   oscuro que tenía, el gato no se distinguía. Si un cartel tapa uno de los lados, como a 1100 px, va al otro. Solo con la
   puerta: en tableta y móvil las aulas no la tienen, y al volver con la flecha el gato sigue donde estaba.
 - Con el ratón encima, mientras está sentado, mueve la cola.
+- Sentado, parpadea de vez en cuando (19-12-2026, pedido por Juanjo): cinco veces en 23 segundos, a intervalos desiguales de
+  4 a 7 segundos y una de ellas doble, para que no parezca un intermitente. Es solo CSS (`parpadeo`) y vale también para el de las aulas.
 - Se recuerda dónde se quedó (`localStorage`, `bilateria-gato`, solo en el navegador de quien visita; no sale de él). Si
   ese sitio no está libre en la pantalla de ahora, se sienta en el libre más cercano.
-- Si el equipo pide menos animaciones, aparece directamente en el sitio nuevo, sin andar ni mover la cola.
+- Si el equipo pide menos animaciones, aparece directamente en el sitio nuevo, sin andar, mover la cola ni parpadear.
 - No salta fuera del tejado (a la valla o al quiosco): la altura es demasiada para que resulte creíble.
 - Dentro de las aulas acompaña un gato igual, que entra por la puerta del aula y sugiere recursos ([ADR 18](0018-el-gato-acompana-dentro-de-las-aulas.md)).
 

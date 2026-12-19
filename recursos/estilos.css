@@ -138,7 +138,13 @@ main { flex: 1; display: flex; flex-direction: column; }
 /* con el ratón encima, mientras está sentado, mueve la cola sin parar */
 .gato:not(.anda):hover .cola { animation: cola .7s ease-in-out infinite; }
 @keyframes cola { 50% { transform: rotate(-20deg); } }
-@media (prefers-reduced-motion: reduce) { .tejado .gato { transition: none !important; } .gato .pata, .gato .cola { animation: none !important; } }
+/* sentado, parpadea de vez en cuando: cinco veces en 23 s, a intervalos desiguales y una de ellas doble */
+.gato .ojos { transform-box: fill-box; transform-origin: 50% 50%; animation: parpadeo 23s linear infinite; }
+@keyframes parpadeo {
+  0%, 17.4%, 18.6%, 39.4%, 40.6%, 41.8%, 43%, 70.4%, 71.6%, 92%, 93.2%, 100% { transform: none; }
+  17.8%, 18.2%, 39.8%, 40.2%, 42.2%, 42.6%, 70.8%, 71.2%, 92.4%, 92.8% { transform: scaleY(.1); }
+}
+@media (prefers-reduced-motion: reduce) { .tejado .gato { transition: none !important; } .gato .pata, .gato .cola, .gato .ojos { animation: none !important; } }
 /* El blog, en un letrero del tejado que de noche se enciende */
 .letrero { position: absolute; left: 5%; bottom: calc(100% + 9px); z-index: 1; padding: 5px 18px 6px; border: 3px solid #1d2b4a; border-radius: 6px; background: #fffdf4; color: #1d2b4a; text-align: center; text-decoration: none; line-height: 1.15; white-space: nowrap; }
 .letrero::before { content: ''; position: absolute; left: 18%; right: 18%; top: 100%; height: 13px; border: solid #1d2b4a; border-width: 0 5px; }
