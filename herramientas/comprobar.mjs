@@ -247,7 +247,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     estadoBuzon = 200; await p.locator('.enviar-buzon').click(); await p.waitForTimeout(200);
     const carta = cartas.at(-1);
     if (cartas.length !== 2 || carta.get('m') !== 'Prueba' || carta.get('c') !== 'ana@example.org' || carta.get('r') !== suFicha.id || carta.get('tr') !== suFicha.nombre || carta.get('apodo')) mal('el buzón no envía lo escrito');
-    if (!(await p.locator('#buzon .enviado p').innerText()).includes('ana@example.org')) mal('el buzón no confirma el envío');
+    if (!(await p.locator('#buzon .gracias').innerText()).includes('ana@example.org')) mal('el buzón no confirma el envío');
     await revisar('buzón enviado');
     await p.keyboard.press('Escape'); await p.waitForTimeout(150);
     if (!(await p.evaluate(() => document.querySelector('#ficha').open && !document.querySelector('#buzon').open))) mal('al cerrar el buzón no se vuelve a la ficha');

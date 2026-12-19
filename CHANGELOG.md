@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.47.0 · 2026-12-19
+
+- El buzón es ahora una carta: se escribe en una hoja pautada con el membrete de la escuela, que asoma de un sobre de correo aéreo con su sello. Al enviarla, la hoja entra en el sobre y recibe el matasellos del día.
+- Las fechas en gallego y en euskera salen bien también en Chrome, que no las trae.
+
 ## 1.46.0 · 2026-12-19
 
 - La escuela tiene un buzón para escribir a Juan José de Haro: un fallo, una idea, una pregunta o un saludo. Está junto al quiosco y, en tableta y móvil, junto a la puerta.

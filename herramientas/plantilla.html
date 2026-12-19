@@ -182,27 +182,39 @@
   </div>
 </dialog>
 <dialog id="buzon" aria-labelledby="buzon-titulo">
-  <div class="cabecera-buzon">
-    {{BUZON}}
-    <h2 id="buzon-titulo" tabindex="-1" autofocus data-k="buzon_t">Deja un mensaje en el buzón</h2>
-    <button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar" data-ka="aria-label:cerrar;title:cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-  </div>
   <form class="hoja-buzon">
-    <p data-k="buzon_que">Un fallo, una idea, una pregunta, un saludo… Le llega a Juan José de Haro y no se publica.</p>
-    <p class="sobre-recurso" hidden><span><span data-k="buzon_sobre">Sobre:</span> <b lang="es"></b></span> <button type="button" aria-label="Quitar el recurso" title="Quitar el recurso" data-ka="aria-label:buzon_quitar;title:buzon_quitar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></p>
-    <label for="buzon-mensaje" data-k="buzon_mensaje">Mensaje</label>
-    <textarea id="buzon-mensaje" name="m" rows="6" maxlength="3000" required></textarea>
-    <label for="buzon-contacto" data-k="buzon_contacto">Para responderte (opcional)</label>
-    <input id="buzon-contacto" name="c" maxlength="120" placeholder="Correo o usuario de Telegram" data-ka="placeholder:buzon_contacto_ph" autocomplete="email" autocapitalize="none" spellcheck="false">
+    <div class="ranura"><div class="papel-carta">
+      <div class="membrete"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 24 32 6l28 18z" fill="#d85a3f"/><path d="M8 24h48v36H8z" fill="#f3b73b"/><g><path d="M13 28h17v12H13z" fill="#4b3f83"/><path d="M34 28h17v12H34z" fill="#9fdcc0"/><path d="M13 45h17v12H13z" fill="#ff9d7e"/><path d="M34 45h17v12H34z" fill="#3f7fd0"/></g></svg><p><b>Escuela Bilateria</b> <time></time></p><button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar" data-ka="aria-label:cerrar;title:cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+      <h2 id="buzon-titulo" tabindex="-1" autofocus data-k="buzon_t">Deja un mensaje en el buzón</h2>
+      <p data-k="buzon_que">Un fallo, una idea, una pregunta, un saludo… Le llega a Juan José de Haro y no se publica.</p>
+      <p class="sobre-recurso" hidden><span><span data-k="buzon_sobre">Sobre:</span> <b lang="es"></b></span> <button type="button" aria-label="Quitar el recurso" title="Quitar el recurso" data-ka="aria-label:buzon_quitar;title:buzon_quitar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></p>
+      <label for="buzon-mensaje" data-k="buzon_mensaje">Mensaje</label>
+      <textarea id="buzon-mensaje" name="m" rows="6" maxlength="3000" required></textarea>
+      <p class="nota-buzon"><span data-k="buzon_nota">No escribas datos de otras personas ni del alumnado.</span> <a href="#creditos" data-k="privacidad">Privacidad</a></p>
+      <p class="aviso-buzon" role="alert"></p>
+    </div></div>
+    <div class="sobre-carta">
+      <div class="remite"><label for="buzon-contacto" data-k="buzon_contacto">Para responderte (opcional)</label>
+        <input id="buzon-contacto" name="c" maxlength="120" placeholder="Correo o usuario de Telegram" data-ka="placeholder:buzon_contacto_ph" autocomplete="email" autocapitalize="none" spellcheck="false"></div>
+      {{SELLO_CORREO}}
+      <p class="destino"><b>Juan José de Haro</b><br>Escuela Bilateria</p>
+      <button type="submit" class="enviar-buzon" data-k="enviar">Enviar</button>
+    </div>
     <input class="apodo" name="apodo" tabindex="-1" aria-hidden="true" autocomplete="off">
-    <p class="nota-buzon"><span data-k="buzon_nota">No escribas datos de otras personas ni del alumnado.</span> <a href="#creditos" data-k="privacidad">Privacidad</a></p>
-    <p class="aviso-buzon" role="alert"></p>
-    <button type="submit" class="enviar-buzon" data-k="enviar">Enviar</button>
   </form>
-  <div class="hoja-buzon enviado" hidden>
-    <h3 tabindex="-1" data-k="buzon_hecho">Tu mensaje está en el buzón</h3>
-    <p></p>
-    <button type="button" class="otro-buzon" data-k="buzon_otro">Escribir otro</button>
+  <div class="enviado" hidden>
+    <div class="sobre-carta">
+      <p class="remite"></p>
+      {{SELLO_CORREO}}{{MATASELLOS}}
+      <p class="destino"><b>Juan José de Haro</b><br>Escuela Bilateria</p>
+    </div>
+    <div class="acuse"><div>
+      {{BUZON}}
+      <div><h3 tabindex="-1" data-k="buzon_hecho">Tu mensaje está en el buzón</h3>
+      <p class="gracias"></p>
+      <button type="button" class="otro-buzon" data-k="buzon_otro">Escribir otro</button></div>
+      <button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar" data-ka="aria-label:cerrar;title:cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div></div>
   </div>
 </dialog>
 <div id="menu" popover role="dialog" aria-label="Compartir" data-ka="aria-label:compartir"></div>

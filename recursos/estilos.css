@@ -1003,7 +1003,6 @@ footer p { margin: 0; text-align: center; }
 .dibujo-buzon { display: block; width: 100%; height: auto; overflow: visible; }
 .dibujo-buzon .carta { transition: transform .35s ease-in; }
 .buzon-fachada:hover .carta, .buzon-fachada:focus-visible .carta { transform: translateY(5px); }
-.echada .dibujo-buzon .carta { transform: translateY(22px); transition-duration: .7s; }
 .buzon-fachada > span { position: absolute; left: 50%; top: calc(100% - 6px); transform: translateX(-50%); padding: 2px 8px 3px; border: 2px solid #1d2b4a; border-radius: 5px; background: #fffdf4; color: #1d2b4a; font: 700 .7rem/1.2 Lexend, sans-serif; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
 .buzon-fachada:is(:hover, :focus-visible) > span { background: #ffe08a; }
 .buzon-fachada:focus-visible { outline: none; } .buzon-fachada:focus-visible > span { outline: 3px solid var(--foco); outline-offset: 2px; }
@@ -1020,30 +1019,57 @@ footer p { margin: 0; text-align: center; }
 }
 @media (max-width: 370px) { .buzon-fachada > span { left: calc(100% + 2px); padding-inline: 4px; font-size: .58rem; } }
 
-/* La hoja para escribir, con el borde de los sobres de correo aéreo */
-#buzon { --raya: #fffdf4; width: min(560px, 100vw - 24px); max-width: none; max-height: calc(100svh - 24px); padding: 0; border: 0; border-radius: 8px; background: #fffdf4; color: #1d2b4a; overflow: auto; box-shadow: 0 22px 60px #000a;
+/* La carta: una hoja pautada con el membrete de la escuela, metida en un sobre de correo aéreo. En el sobre van el remite (el
+   contacto), el sello y las señas. Al enviarla, la hoja entra en el sobre (web.js), que recibe el matasellos del día */
+#buzon { --carta: #fffdf4; --pauta: #8ea3c9; --margen: #d93d2f; --sobre: #f6ecd2; --suave: #475573; --lado: 46px;
+  width: min(600px, 100vw - 20px); max-width: none; max-height: calc(100svh - 16px); padding: 0; border: 0; background: none; color: #1d2b4a; overflow: auto; overscroll-behavior: contain;
   opacity: 0; transform: scale(.12); transition: transform .34s cubic-bezier(.2, .75, .25, 1), opacity .2s, display .34s allow-discrete, overlay .34s allow-discrete; }
-[data-tema=oscuro] #buzon { --raya: #1c2133; background: #1c2133; color: #eef2ff; }
-#buzon::before { content: ''; display: block; height: 10px; background: repeating-linear-gradient(-45deg, #d93d2f 0 14px, var(--raya) 14px 24px, #3f7fd0 24px 38px, var(--raya) 38px 48px); }
+[data-tema=oscuro] #buzon { --carta: #1c2133; --pauta: #57658c; --margen: #b8564c; --sobre: #2d3552; --suave: #b8c3e4; color: #eef2ff; }
 #buzon[open] { opacity: 1; transform: none; }
 @starting-style { #buzon[open] { opacity: 0; transform: scale(.12); } }
 #buzon::backdrop { background: #0a1230b8; }
-.cabecera-buzon { display: flex; align-items: center; gap: 14px; padding: 14px 18px 0; }
-.cabecera-buzon .dibujo-buzon { flex: none; width: 40px; }
-.cabecera-buzon h2 { flex: 1; margin: 0; font-size: 1.35rem; line-height: 1.2; text-wrap: balance; } .cabecera-buzon h2:focus, .enviado h3:focus { outline: none; box-shadow: none; }
-.cabecera-buzon .cerrar { align-self: flex-start; }
-.hoja-buzon { display: flex; flex-direction: column; padding: 12px 18px 20px; } .hoja-buzon[hidden] { display: none; }
-.hoja-buzon p { margin: 0 0 14px; }
-.hoja-buzon label { margin-bottom: 5px; font-weight: 700; }
-.hoja-buzon :is(textarea, input) { width: 100%; margin-bottom: 14px; padding: 10px 12px; border: 2px solid #5b6784; border-radius: 8px; background: var(--hoja); color: var(--tinta); font: 400 1rem/1.45 Lexend, sans-serif; }
-.hoja-buzon textarea { min-height: 130px; resize: vertical; }
-.hoja-buzon ::placeholder { color: var(--tinta-suave); opacity: 1; }
+#buzon :is(h2, h3):focus { outline: none; box-shadow: none; }
+#buzon p { margin: 0; }
+#buzon label { font-weight: 700; }
+#buzon ::placeholder { color: var(--suave); opacity: 1; }
 .hoja-buzon .apodo { display: none; }
-.sobre-recurso { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 4px 4px 12px; border-radius: 8px; background: #ffe9a8; color: #1d2b4a; } .sobre-recurso[hidden] { display: none; }
+.ranura { margin: 0 14px; } .ranura.entrando { overflow: hidden; }
+.papel-carta { position: relative; display: flex; flex-direction: column; padding: 14px 18px 22px var(--lado); border-radius: 4px 4px 0 0; background: linear-gradient(90deg, #0000 calc(var(--lado) - 14px), var(--margen) 0 calc(var(--lado) - 12px), #0000 0) var(--carta); }
+.membrete { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--pauta); }
+.membrete svg { flex: none; width: 40px; } .membrete .cerrar svg { width: 24px; }
+.membrete p { flex: 1; line-height: 1.3; } .membrete :is(b, time) { display: block; } .membrete b { font-size: 1.05rem; } .membrete time { color: var(--suave); font-size: .9rem; }
+.papel-carta h2 { margin: 0 0 4px; font-size: 1.35rem; line-height: 1.2; text-wrap: balance; }
+.papel-carta label { margin-top: 12px; }
+/* Se escribe sobre la pauta, que va de lado a lado de la hoja y se desplaza con el texto */
+.papel-carta textarea { width: auto; min-height: 4rem; height: 12rem; margin: 0 -18px 12px calc(-1 * var(--lado)); padding: 0 18px 0 var(--lado); border: 0; border-radius: 0; resize: vertical; color: inherit; font: 400 1.05rem/2rem Lexend, sans-serif;
+  background: repeating-linear-gradient(#0000 0 calc(2rem - 1.5px), var(--pauta) calc(2rem - 1.5px) 2rem) local; }
+.papel-carta textarea:focus-visible { outline-offset: -3px; box-shadow: none; }
+.sobre-recurso { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px !important; padding: 4px 4px 4px 12px; border-radius: 8px; background: #ffe9a8; color: #1d2b4a; }
 .sobre-recurso button { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; } .sobre-recurso button:hover { background: #1d2b4a22; }
 .sobre-recurso svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 .nota-buzon { font-size: .88rem; } .nota-buzon a { color: inherit; }
-.aviso-buzon:not(:empty) { padding: 9px 12px; border-left: 5px solid #d93d2f; background: #fde3df; color: #5c130b; } .hoja-buzon .aviso-buzon:empty { margin: 0; }
-.enviar-buzon, .otro-buzon { align-self: flex-start; min-height: 48px; padding: 0 26px; border: 2px solid #1d2b4a; border-radius: 24px; background: #f3b73b; color: #1d2b4a; font: 700 1.05rem Lexend, sans-serif; cursor: pointer; }
+.aviso-buzon:not(:empty) { margin-top: 12px !important; padding: 9px 12px; border-left: 5px solid #d93d2f; background: #fde3df; color: #5c130b; }
+.sobre-carta { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; gap: 14px 18px; padding: 14px 16px 16px; border: 10px solid #0000; border-radius: 6px; box-shadow: 0 -5px 12px #0003;
+  background: linear-gradient(var(--sobre), var(--sobre)) padding-box, repeating-linear-gradient(-45deg, #d93d2f 0 14px, #fffdf4 14px 24px, #3f7fd0 24px 38px, #fffdf4 38px 48px) border-box; }
+.remite { min-width: 0; overflow-wrap: anywhere; } .remite label { display: block; margin-bottom: 4px; font-size: .92rem; }
+.remite input { width: 100%; height: 44px; padding: 0 4px; border: 0; border-bottom: 2px solid #5b6784; border-radius: 0; background: none; color: inherit; font: 400 1rem Lexend, sans-serif; } [data-tema=oscuro] .remite input { border-color: #93a1cc; }
+.sello { justify-self: end; width: 74px; height: auto; transform: rotate(2deg); }
+.destino { align-self: end; padding-left: 22%; line-height: 1.5; } .destino b { font-size: 1.15rem; }
+.enviar-buzon, .otro-buzon { min-height: 48px; padding: 0 26px; border: 2px solid #1d2b4a; border-radius: 24px; background: #f3b73b; color: #1d2b4a; font: 700 1.05rem Lexend, sans-serif; cursor: pointer; } .enviar-buzon { align-self: end; }
 .enviar-buzon:hover, .otro-buzon:hover { background: #ffe08a; } .enviar-buzon[aria-disabled] { background: #d9dce6; cursor: progress; }
-.enviado h3 { margin: 4px 0 8px; font-size: 1.15rem; }
+.enviado .sobre-carta { min-height: 210px; } .enviado .remite { max-width: calc(100% - 110px); }
+@media (max-height: 820px) { .papel-carta textarea { height: 10rem; } }
+.matasellos { position: absolute; top: 20px; right: 22px; width: 190px; color: #1d2b4a; opacity: .82; transform: rotate(-7deg); animation: matasellar .28s .25s cubic-bezier(.3, 0, .7, 1) backwards; } [data-tema=oscuro] .matasellos { color: #dfe6ff; }
+@keyframes matasellar { from { opacity: 0; transform: rotate(-16deg) scale(1.7); } }
+/* Debajo del sobre, el acuse: el buzón con la carta cayendo dentro */
+.acuse { display: grid; margin: 0 14px; animation: desplegar .4s .55s ease-out backwards; } @keyframes desplegar { from { grid-template-rows: 0fr; opacity: 0; } to { grid-template-rows: 1fr; } }
+.acuse > div { display: flex; align-items: flex-start; gap: 16px; min-height: 0; overflow: hidden; padding: 0 16px; border-radius: 0 0 4px 4px; background: var(--carta); } .acuse > div > * { margin-block: 18px; }
+.acuse .dibujo-buzon { flex: none; width: 54px; } .acuse .carta { transform: translateY(22px); animation: echar .7s 1s ease-in backwards; } @keyframes echar { from { transform: none; } }
+.acuse > div > div { flex: 1; min-width: 0; overflow-wrap: anywhere; } .acuse h3 { margin: 0 0 6px; font-size: 1.15rem; line-height: 1.25; } .acuse .otro-buzon { margin-top: 14px; }
+@media (max-width: 640px) {
+  #buzon { --lado: 32px; } .ranura, .acuse { margin-inline: 8px; } .papel-carta { padding: 10px 12px 16px var(--lado); } .papel-carta textarea { height: 10rem; margin-right: -12px; padding-right: 12px; }
+  .papel-carta { background: linear-gradient(90deg, #0000 20px, var(--margen) 0 22px, #0000 0) var(--carta); }
+  .membrete { margin-bottom: 10px; padding-bottom: 8px; } .papel-carta h2 { font-size: 1.2rem; }
+  .sobre-carta { gap: 12px; padding: 10px 12px 12px; border-width: 8px; } .sello { width: 60px; } .destino { padding-left: 0; } .destino b { font-size: 1.05rem; } .matasellos { top: 46px; right: 14px; width: 160px; } .enviado .remite { max-width: none; font-size: .92rem; }
+  .acuse > div { gap: 12px; padding: 0 12px; } .acuse .dibujo-buzon { width: 42px; }
+}

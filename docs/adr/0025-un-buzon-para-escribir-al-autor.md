@@ -16,6 +16,10 @@ si haría falta «un libro de visitas o buzón de sugerencias» y cómo llamarlo
   césped, por delante del borde de la escuela y del quiosco: es el único sitio a ras de suelo donde cabe sin tapar un
   aula ni el periódico, porque la pared de la puerta mide unos 90 px. En tableta está junto a la puerta, y en el móvil,
   en el hueco de al lado, bajo el cartel del autor.
+- **Tiene aspecto de carta** (desde la 1.47.0; Juanjo pidió «más el aspecto de carta», quizás con sobre o sello, y dejó la
+  forma al agente): una hoja pautada con el membrete de la escuela y la fecha, metida en un sobre de correo aéreo. El
+  contacto es el remite del sobre, que lleva un sello con la escuela y el gato. Al enviarla, la hoja entra en el sobre, que
+  recibe el matasellos del día, y debajo sale el acuse. Con menos animaciones, se pasa directamente al final.
 - **La hoja** (`#buzon`) es una ventana como el tablón y el Diario (ADR 8): el mensaje y, si se quiere, un contacto para la
   respuesta. Lo que no se ha enviado sigue ahí mientras la página está abierta; no se guarda en el navegador.
 - **«Avisar de un fallo»**, en la ficha ampliada, abre el buzón con el recurso ya puesto (`#buzon/id`), y al cerrarlo
