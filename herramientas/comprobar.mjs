@@ -259,6 +259,19 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.waitForTimeout(100);
     if ((await p.locator('#contenido .app').count()) !== 2) mal('el enlace de varias no las muestra');
     await revisar('selección');
+    // La puerta «Todo» lleva al vestíbulo (ADR 24), con todos los recursos en grupos de letras
+    await p.goto(base + '?lang=es'); await p.locator('.plantas > .puerta').click(); await p.waitForTimeout(700);
+    const todo = await p.evaluate(() => { const ids = [...document.querySelectorAll('#contenido .app')].map((f) => f.dataset.id);
+      return { sala: Boolean(document.querySelector('#contenido .escena.vestibulo .calle')), hay: ids.length, sinRepetir: new Set(ids).size, suma: [...document.querySelectorAll('#contenido .rotulo small')].reduce((s, n) => s + parseInt(n.textContent, 10), 0),
+        total: parseInt(document.querySelector('.aula-total b').textContent, 10), puerta: document.querySelector('.plano [aria-current]')?.getAttribute('href') }; });
+    if (!todo.sala || todo.puerta !== '#todas') mal('«Todo» no lleva al vestíbulo');
+    if (new Set([todo.hay, todo.sinRepetir, todo.suma, todo.total]).size > 1) mal('las cifras del vestíbulo no cuadran: ' + JSON.stringify(todo));
+    await revisar('vestíbulo');
+    await p.locator('.letras button').last().click(); await p.waitForTimeout(1500);
+    if (!(await p.evaluate(() => { const r = [...document.querySelectorAll('#contenido .rotulo')].at(-1).getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 2; }))) mal('la última letra del vestíbulo no lleva a su grupo');
+    await p.evaluate(() => scrollTo(0, 0)); await p.locator('.bocadillo a').click({ timeout: 8000 }).catch(() => mal('el gato no sugiere nada en el vestíbulo')); await p.waitForTimeout(400);
+    if (await p.evaluate(() => !location.hash.startsWith('#todas/') || !document.querySelector('#ficha').open)) mal('la sugerencia del gato en el vestíbulo no abre su ficha');
+    await p.keyboard.press('Escape'); await p.waitForTimeout(200);
     await p.fill('#q', 'estadística');
     await p.waitForTimeout(150);
     if (!(await p.locator('#contenido .app').count())) mal('el buscador no encuentra «estadística»');

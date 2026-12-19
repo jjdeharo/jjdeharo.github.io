@@ -17,7 +17,9 @@
   const el = (etiqueta, atributos = {}, ...hijos) => { const n = document.createElement(etiqueta); for (const k in atributos) n.setAttribute(k, atributos[k]); n.append(...hijos); return n; };
   const volver = () => { const a = el('a', { class: 'volver', href: '#' }); a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>'; a.append(T('todas_aulas')); return a; };
   const rejilla = (lista, clase = '') => el('div', { class: ('rejilla ' + clase).trim() }, ...lista);
-  const alfabetico = (a, b) => a.dataset.nombre.localeCompare(b.dataset.nombre, 'es');
+  // Por orden alfabético, sin contar los signos del principio: «¿Con tilde o sin tilde?», en la C
+  const sinSignos = (f) => f.dataset.nombre.replace(/^[^\p{L}\p{N}]+/u, '');
+  const alfabetico = (a, b) => sinSignos(a).localeCompare(sinSignos(b), 'es');
 
   for (const a of articulos) Object.assign(a, { t: llano(a.titulo), e: llano(a.etiquetas.join(' ')), r: llano(a.resumen) });
   const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -55,10 +57,12 @@
   const PUERTA_AULA = '<svg class="puerta-aula" viewBox="0 0 98 168" aria-hidden="true"><rect width="98" height="168" fill="#e2c597" rx="4"/><rect x="4" y="4" width="90" height="164" fill="#8c5a34" rx="3"/>' +
     '<rect x="12" y="12" width="74" height="156" fill="#2b2230"/><g class="hoja"><rect x="12" y="12" width="74" height="156" fill="#b98549"/><rect x="22" y="22" width="54" height="40" fill="#bfe4f6" stroke="#8c5a34" stroke-width="3"/><path d="M49 22v40M22 42h54" stroke="#8c5a34" stroke-width="2"/>' +
     '<rect x="22" y="76" width="54" height="34" fill="none" stroke="#8c5a34" stroke-width="2.5" rx="2"/><rect x="22" y="118" width="54" height="34" fill="none" stroke="#8c5a34" stroke-width="2.5" rx="2"/><rect x="68" y="90" width="10" height="5" fill="#f2b632" rx="2"/></g></svg>';
+  // La del vestíbulo es la de la calle, la verde de la fachada, vista desde dentro
+  const PUERTA_CALLE = '<svg class="puerta-aula calle" viewBox="0 0 120 168" aria-hidden="true"><path d="M2 168V58Q2 0 60 0T118 58V168z" fill="#8c5a34"/><path d="M10 168V60Q10 8 60 8T110 60V168z" fill="#2b2230"/><g class="hoja"><path d="M10 168V60Q10 8 60 8V168z" fill="#2f7f4f"/><path d="M16 74V61Q16 15 56 14V74z" fill="var(--cielo-aula, #bfe4f6)"/><path d="M18 50H56M37 20V74" fill="none" stroke="#24633d" stroke-width="3"/><rect x="16" y="84" width="34" height="32" rx="2" fill="#24633d"/><rect x="16" y="124" width="34" height="32" rx="2" fill="#24633d"/><circle cx="55" cy="104" r="3.500" fill="#f2b632"/></g><g class="hoja"><path d="M110 168V60Q110 8 60 8V168z" fill="#2f7f4f"/><path d="M104 74V61Q104 15 64 14V74z" fill="var(--cielo-aula, #bfe4f6)"/><path d="M102 50H64M83 20V74" fill="none" stroke="#24633d" stroke-width="3"/><rect x="70" y="84" width="34" height="32" rx="2" fill="#24633d"/><rect x="70" y="124" width="34" height="32" rx="2" fill="#24633d"/><circle cx="65" cy="104" r="3.500" fill="#f2b632"/></g></svg>';
   // Y en medio, un corcho con de qué trata el aula y cuántos recursos tiene
   function escena(t, n) {
     const salir = el('a', { class: 'salir-arriba', href: '#', title: T('todas_aulas') }, el('span', { class: 'oculto' }, T('todas_aulas')));
-    salir.insertAdjacentHTML('afterbegin', PUERTA_AULA);
+    salir.insertAdjacentHTML('afterbegin', t.dibujo === 'vestibulo' ? PUERTA_CALLE : PUERTA_AULA);
     // al pulsarla, se abre y después se sale a la escuela, donde el gato sale de dentro de la torre de la campana
     salir.addEventListener('click', (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
@@ -98,7 +102,7 @@
     const escena = contenido.querySelector('.escena'), modelo = $('.tejado .gato');
     if (!escena || !modelo || t.id === 'leer') return;
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const boton = el('button', { type: 'button', class: 'gato-aula', 'aria-label': T(t.dibujo ? 'gato_solo' : 'gato_t') });
+    const boton = el('button', { type: 'button', class: 'gato-aula', 'aria-label': T(t.id === 'todas' ? 'gato_t_escuela' : t.dibujo ? 'gato_solo' : 'gato_t') });
     const svg = modelo.cloneNode(true); svg.setAttribute('class', 'gato'); svg.removeAttribute('style');
     boton.append(svg);
     const bocadillo = el('p', { class: 'bocadillo', 'aria-live': 'polite' }); bocadillo.hidden = true;
@@ -124,10 +128,10 @@
       for (let i = 0; i < 20; i++) { const x = a + Math.random() * (b - a); if (Math.abs(x - aqui) >= 60) return x; }
       return a + Math.random() * (b - a);
     };
-    // encima del gato; en el móvil, a su lado, a ras de suelo, para no tapar la placa del aula
+    // encima del gato; en tableta y móvil, a su lado, a ras de suelo, para no tapar la placa del aula
     const decir = () => {
       bocadillo.hidden = false;
-      const e = escena.clientWidth, lado = e < 640;
+      const e = escena.clientWidth, lado = e <= 1000; // sin la puerta, la placa cuelga encima de él
       bocadillo.classList.toggle('al-lado', lado);
       const w = bocadillo.offsetWidth;
       if (lado) {
@@ -149,7 +153,7 @@
       if (!grupo.length) return;
       const sinDecir = grupo.filter((f) => !dichos[f.dataset.id]), nuevas = sinDecir.filter(esNueva).sort((a, b) => b.dataset.alta.localeCompare(a.dataset.alta));
       const f = nuevas[0] || sinDecir[Math.floor(Math.random() * sinDecir.length)] || grupo.reduce((a, b) => (dichos[b.dataset.id] < dichos[a.dataset.id] ? b : a));
-      const clave = !sinAbrir.length ? 'gato_todo' : esNueva(f) ? 'gato_nuevo' : 'gato_prueba';
+      const clave = (!sinAbrir.length ? 'gato_todo' : esNueva(f) ? 'gato_nuevo' : 'gato_prueba') + (t.id === 'todas' && (!sinAbrir.length || esNueva(f)) ? '_escuela' : '');
       dichos[f.dataset.id] = new Date().toISOString();
       try { localStorage.setItem(SUGERIDOS, JSON.stringify(dichos)); } catch { /* vale para esta visita */ }
       const ap = f.dataset.temas.split(' ').find((x) => x.split(':')[0] === t.id)?.split(':')[1];
@@ -191,9 +195,10 @@
   // Al final del aula, el plano de la escuela, con la que se está viendo encendida: cada aula lleva a ella
   // En la búsqueda no se está en ninguna: se encienden las que tienen resultados (con = cuántos hay en cada una)
   function plano(t, con) {
-    const titulo = T(con && Object.keys(con).length ? 'donde_hay' : con ? 'todas_aulas' : 'otra_aula');
+    const titulo = T(con && Object.keys(con).length ? 'donde_hay' : con || t.id === 'todas' ? 'ir_aula' : 'otra_aula');
     const plantas = el('div', { class: 'plantas-plano' });
     for (const a of enFachada()) {
+      if (t.id === 'todas' && !a.id) { a.id = 'todas'; a.nombre = T('todo_instituto'); } // en el vestíbulo, la puerta es donde se está
       const p = el('a', { href: '#' + a.id, title: con?.[a.id] ? `${a.nombre}: ${T('resultados', con[a.id])}` : a.nombre, style: `--pared:${a.pared}`, class: [a.estrecha && 'estrecha', con?.[a.id] && 'con'].filter(Boolean).join(' '), ...(a.id === t.id && { 'aria-current': 'page' }) });
       p.innerHTML = dibujoDe(a.dibujo, '', a.dibujo === 'puerta' ? '0 0 150 250' : '0 0 400 250', 'xMidYMid slice') + `<span class="oculto">${escA(a.nombre)}</span>` + (con?.[a.id] ? `<b>${con[a.id]}<span class="oculto">${escA(T('sr_resultados', con[a.id]))}</span></b>` : '');
       plantas.append(p);
@@ -238,6 +243,38 @@
     gatoEnElAula(t);
     medir(); marcar();
     document.title = `${t.nombre}. Escuela Bilateria`;
+  }
+
+  // «Todo» es el vestíbulo, adonde se entra por la puerta de la fachada (ADR 24): todos los recursos por orden alfabético,
+  // en grupos de letras seguidas de al menos 13 recursos, con sus botones, como los apartados de un aula
+  function porLetras() {
+    const grupos = [];
+    for (const f of [...fichas].sort(alfabetico)) {
+      const letra = llano(sinSignos(f))[0].toUpperCase(), g = grupos.at(-1);
+      if (g && (g.hasta === letra || g.lista.length < 13)) { g.hasta = letra; g.lista.push(f); } else grupos.push({ de: letra, hasta: letra, lista: [f] });
+    }
+    if (grupos.length > 1 && grupos.at(-1).lista.length < 13) { const g = grupos.pop(); grupos.at(-1).lista.push(...g.lista); }
+    grupos[0].de = 'A'; grupos.at(-1).hasta = 'Z';
+    return grupos.map((g) => [g.de === g.hasta ? g.de : `${g.de}-${g.hasta}`, g.lista]);
+  }
+  function verVestibulo() {
+    const t = { id: 'todas', dibujo: 'vestibulo', nombre: T('vestibulo'), frase: T('vestibulo_frase'), pared: '#27704a', texto: '#ffffff' };
+    vista.classList.remove('ancha');
+    vista.style.setProperty('--pared', t.pared); vista.style.setProperty('--letra', t.texto);
+    elegido = '';
+    etiquetas('');
+    const grupos = porLetras();
+    const letras = el('nav', { class: 'apartados letras', 'aria-label': T('apartados') }, ...grupos.map(([nombre]) => {
+      const b = el('button', { type: 'button', 'data-apartado': nombre }, nombre);
+      b.onclick = () => { elegido = nombre; marcar(); document.getElementById('apartado-' + nombre).scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth' }); };
+      return b;
+    }));
+    contenido.replaceChildren(escena(t, fichas.length), el('div', { class: 'cabeza' }, el('div', { class: 'franja' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, T('todo_instituto')),
+      botonAcciones(() => [compartirEsto(T('todo_instituto'), () => enlace('todas')), [elegirOpcion(), aOtraAula('ir_aula')]])), el('p', {}, T('por_orden', fichas.length))), letras),
+      el('div', { class: 'apps' }, ...grupos.flatMap(([nombre, lista]) => [el('div', { class: 'rotulo', id: 'apartado-' + nombre }, el('h3', {}, nombre), el('small', {}, String(lista.length), el('span', { class: 'oculto' }, T('sr_recursos')))), rejilla(lista)]), plano(t)));
+    gatoEnElAula(t);
+    medir(); marcar();
+    document.title = `${T('todo_instituto')}. Escuela Bilateria`;
   }
 
   // Cada aplicación dice en qué temas y apartados está. Dentro de un aula, solo los de las otras aulas (aula = su id)
@@ -397,7 +434,7 @@
       c.onchange = () => { buscarEn[id] = c.checked; verBusqueda(hecha.texto); };
       return el('label', {}, c, T(clave), el('small', { 'data-en': id }));
     }));
-    const acciones = botonAcciones(() => [compartirEsto(T('esta_busqueda'), () => enlace(location.hash.slice(1))), [...(hecha.vistas.length ? [elegirOpcion()] : []), aOtraAula(contenido.querySelector('.plano.buscado') ? 'donde_hay' : 'todas_aulas')]]);
+    const acciones = botonAcciones(() => [compartirEsto(T('esta_busqueda'), () => enlace(location.hash.slice(1))), [...(hecha.vistas.length ? [elegirOpcion()] : []), aOtraAula(contenido.querySelector('.plano.buscado') ? 'donde_hay' : 'ir_aula')]]);
     contenido.replaceChildren(escena(t, 0), el('div', { class: 'cabeza' }, el('div', { class: 'franja' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }), acciones)), casillas), el('div', { class: 'apps' }));
     contenido.dataset.lengua = LANG;
     medir();
@@ -759,11 +796,11 @@
     const t = temas.find((x) => x.id === h.split('/')[0]);
     const ids = h.startsWith('apps=') ? h.slice(5).split(',') : [];
     const texto = h.startsWith('buscar=') ? h.slice(7) : '';
-    const dentro = Boolean(t || texto || ids.length || ['todas', 'nuevas', 'azar', 'creditos', 'autor'].includes(h));
+    const dentro = Boolean(t || texto || ids.length || ['todas', 'nuevas', 'azar', 'creditos', 'autor'].includes(h) || h.startsWith('todas/'));
     portada.hidden = cesped.hidden = dentro; vista.hidden = !dentro; document.body.classList.toggle('dentro', dentro);
     if (document.activeElement !== q) q.value = texto;
     if (t) verTema(t);
-    else if (h === 'todas') verLista(T('todo_instituto'), [...fichas].sort(alfabetico), [T('por_orden', fichas.length)]);
+    else if (h.split('/')[0] === 'todas') verVestibulo();
     else if (h === 'nuevas') verNuevos();
     else if (h === 'azar') verAzar();
     else if (h === 'creditos') verCreditos();
@@ -789,7 +826,7 @@
     if (h === antes) return;
     if (ventanaDe(antes) && !h) { pintar(); return; }
     // Dentro de la misma aula (un apartado, una ficha, un relacionado), solo se va allí: el aula no se vuelve a pintar
-    if (temas.some((x) => x.id === h.split('/')[0]) && h.split('/')[0] === antes.split('/')[0] && contenido.querySelector('.escena')) { antes = h; irAlApartado(); return; }
+    if ((h.startsWith('todas/') || temas.some((x) => x.id === h.split('/')[0])) && h.split('/')[0] === antes.split('/')[0] && contenido.querySelector('.escena')) { antes = h; irAlApartado(); return; }
     // Mientras se escribe, la página no se mueve; una etiqueta que busca lleva arriba, a los resultados
     const buscando = h.startsWith('buscar=') && document.activeElement === q;
     const aula = document.getElementById('aula-' + h.split('/')[0]) || document.getElementById('aula-' + antes.split('/')[0]);

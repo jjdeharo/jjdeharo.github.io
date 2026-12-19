@@ -274,7 +274,8 @@ main { flex: 1; display: flex; flex-direction: column; }
 .bocadillo a { font-weight: 700; }
 @media (max-width: 1000px) {
   .salir-arriba { display: none; }
-  .placa { top: 50%; translate: 0 -62%; padding: 10px 22px 12px; font-size: clamp(1.45rem, 3.4vw, 2.2rem); }
+  .bocadillo.al-lado { max-width: min(320px, 55%); }
+  .placa { top: 44%; translate: 0 -62%; padding: 10px 22px 12px; font-size: clamp(1.45rem, 3.4vw, 2.2rem); }
   .placa::before { content: ''; position: absolute; left: 50%; bottom: 100%; width: 2px; height: 100vh; background: #1d2b4a; }
 }
 [data-tema=oscuro] .placa { background: #fff6d8; }
@@ -417,6 +418,12 @@ main { flex: 1; display: flex; flex-direction: column; }
 @media (min-width: 1201px) {
   .conserjeria ~ .cabeza h2, .conserjeria ~ .apps > .nota { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+/* El vestíbulo (ADR 24): la puerta de la calle, de dos hojas; la pared es clara aunque la franja sea verde */
+.salir-arriba .puerta-aula.calle { width: calc(var(--alto-escena) * .58 * 120 / 168); }
+.puerta-aula.calle .hoja + .hoja { transform-origin: 100% 50%; }
+.salir-arriba:hover .calle .hoja > path:first-child { fill: #3f9a63; }
+.apartados.letras button { min-width: 42px; padding-inline: 10px; }
+@media (min-width: 1201px) { .vestibulo ~ .cabeza .franja p { display: none; } }
 /* En el plano, encendidas y con su cifra las aulas que tienen resultados, y el letrero del blog */
 .plano.buscado a:not(.con) { filter: saturate(.35) brightness(.72); }
 .plano.buscado a:not(.con):hover { filter: none; }
@@ -687,6 +694,7 @@ footer p { margin: 0; text-align: center; }
   /* Se quedan fijos solo los botones, en una fila que se desliza */
   .apartados { position: sticky; top: 0; z-index: 4; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; background: var(--pared); color: var(--letra); padding: 10px clamp(16px, 3vw, 44px); }
   .apartados button { flex: none; min-height: 44px; }
+  .vestibulo ~ .cabeza .franja h2 { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
   .buscar-en { position: sticky; top: 0; z-index: 4; background: var(--pared); color: var(--letra); padding: 4px clamp(16px, 3vw, 44px) 10px; }
   .buscar-en label { min-height: 44px; }
   /* aquí no hay corcho: el título dice cuántos resultados hay */
@@ -834,6 +842,7 @@ footer p { margin: 0; text-align: center; }
   #vista { margin-top: 10px; }
   #vista:not(.ancha) .franja { padding: 10px 16px; gap: 8px; }
   .escena { --alto-escena: 190px; }
+  .bocadillo.al-lado { max-width: min(220px, 55%); }
   /* La conserjería, más baja que las aulas, para que los resultados se vean sin desplazarse */
   .escena.conserjeria { --alto-escena: 112px; } .escena.conserjeria .dibujo { right: 0; } .conserjeria .placa { top: 46%; padding: 5px 12px 7px; font-size: 1.2rem; }
   .conserjeria ~ .cabeza .franja { padding: 10px 16px 6px; } .conserjeria ~ .cabeza .linea { display: contents; } .conserjeria ~ .cabeza .franja h2 { order: 3; width: 100%; font-size: 1.1rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
@@ -960,6 +969,15 @@ footer p { margin: 0; text-align: center; }
 @media (max-width: 380px) { .tejado .gato { width: 30px; } }
 /* La antena, por delante del gato: si se sienta junto a ella, el mástil pasa por delante y no queda tapada */
 .tejado .antena { z-index: 1; pointer-events: none; }
+/* El vestíbulo en el móvil: el dibujo entero y la cabecera en dos filas */
+@media (max-width: 640px) {
+  .escena.vestibulo .dibujo { right: 0; }
+  .vestibulo ~ .cabeza .linea { display: contents; } .vestibulo ~ .cabeza .franja h2 { order: 3; font-size: 1.1rem; } .vestibulo ~ .cabeza .franja p { order: 4; flex: 1 1 0; white-space: nowrap; }
+}
+@media (max-width: 370px) {
+  .escena.vestibulo { --alto-escena: 160px; } .vestibulo .placa { top: 26%; padding: 5px 12px 7px; font-size: 1.15rem; }
+  .vestibulo ~ .cabeza .franja { gap: 6px 10px; } .vestibulo ~ .cabeza .franja :is(.volver, .acciones) { padding-inline: 7px 9px; font-size: .82rem; } .vestibulo ~ .cabeza .franja h2 { font-size: 1rem; } .vestibulo ~ .cabeza .franja p { font-size: .78rem; }
+}
 /* En los móviles, las casillas siguen en una fila, con la cifra debajo del nombre */
 @media (max-width: 430px) {
   .buscar-en { flex-wrap: nowrap; gap: 5px; } .buscar-en label { display: grid; grid-template-columns: auto auto; gap: 0 6px; padding: 3px 5px; font-size: .8rem; } .buscar-en input { grid-row: 1 / 3; width: 17px; height: 17px; } .buscar-en small { grid-column: 2; font-size: .76rem; line-height: 1.1; }

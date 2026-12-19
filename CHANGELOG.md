@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.43.0 · 2026-12-19
+
+- La puerta «Todo» lleva ahora al vestíbulo, una sala más de la escuela, con todos los recursos en grupos de letras y un botón para saltar a cada uno.
+- Los nombres que empiezan por un signo, como «¿Con tilde o sin tilde?», están en su letra.
+- En el vestíbulo, el gato sugiere un recurso de toda la escuela.
+- En tableta, lo que dice el gato ya no tapa la placa con el nombre del aula.
+
 ## 1.42.0 · 2026-12-19
 
 - Lo que se busca sale ahora en la conserjería, una sala más de la escuela, con lo buscado y el número de resultados en el corcho.

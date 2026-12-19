@@ -35,7 +35,7 @@ tres casillas amarillas, sin pared, puerta ni placa. Juanjo pidió que la búsqu
 ## Consecuencias
 
 - Los textos nuevos (`conserjeria`, `lo_buscado`, `donde_hay`) están en los cinco idiomas.
-- «Todo», los últimos recursos, los recursos al azar, las selecciones compartidas y los créditos siguen con el fondo neutro.
+- «Todo» tiene también su sala, el vestíbulo (ADR 24). Los últimos recursos, los recursos al azar, las selecciones compartidas y los créditos siguen con el fondo neutro.
 
 ## Evidencia
 
