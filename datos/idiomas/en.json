@@ -162,6 +162,7 @@
   "comparativa-chatbots": "Ranks chatbots by how much weight you give each feature.",
   "multiprompt": "Sends the same prompt to several chatbots at once.",
   "editor-json": "Opens, edits and validates JSON files.",
+  "calculadora-pan": "Quantities for a recipe, from the flour or the final weight.",
   "selector-colores": "Gives you the codes for any colour so you can use it in a design.",
   "enlaces-drive": "Turns a public document link into a direct download link.",
   "tempocero": "Countdown timer for time-limited activities.",
