@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url);
 const playwright = require(process.env.PLAYWRIGHT || 'playwright');
 const axe = fs.readFileSync(process.env.AXE || require.resolve('axe-core/axe.min.js'), 'utf8');
 const RAIZ = fileURLToPath(new URL('..', import.meta.url));
-const tipos = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const tipos = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const servidor = http.createServer((q, r) => {
   const f = path.join(RAIZ, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
   if (!f.startsWith(RAIZ) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
@@ -365,6 +365,35 @@ if (!fs.existsSync(path.join(RAIZ, `blog/${articulo.slug}/index.html`))) fallos.
     const ok = await p.waitForFunction((x) => location.pathname + location.search + location.hash === x, llega, { timeout: 5000 }).then(() => true, () => false);
     if (!ok) fallos.push(`${ir} no lleva a ${llega} (${await p.evaluate(() => location.pathname + location.search + location.hash)})`);
   }
+  await b.close();
+}
+// Instalada como aplicación (ADR 22): el navegador la acepta, abarca solo su página y, tras abrirla una vez, se abre sin conexión.
+// En el navegador, sin instalar, no se guarda ninguna copia
+for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
+  const b = await playwright[nav].launch(), mal = (x) => fallos.push(`${nav}, instalada: ${x}`);
+  const suelta = await b.newPage({ locale: 'es-ES' });
+  await suelta.goto(base); await suelta.waitForTimeout(800);
+  if (await suelta.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)) mal('guarda copia sin estar instalada');
+  if (nav === 'chromium') {
+    const c = await suelta.context().newCDPSession(suelta);
+    const { errors, manifest } = await c.send('Page.getAppManifest'), { installabilityErrors } = await c.send('Page.getInstallabilityErrors');
+    const pegas = [...errors.map((x) => x.message), ...installabilityErrors.map((x) => x.errorId).filter((x) => x !== 'in-incognito')];
+    if (pegas.length) mal('no se puede instalar: ' + pegas.join(', '));
+    if (manifest?.scope !== base + 'index.html') mal(`abarca ${manifest?.scope}`);
+  }
+  await suelta.close();
+  const ctx = await b.newContext({ locale: 'es-ES', reducedMotion: 'reduce' });
+  await ctx.addInitScript(() => { const de = window.matchMedia.bind(window); window.matchMedia = (q) => (q === '(display-mode: standalone)' ? Object.assign(new EventTarget(), { matches: true, media: q }) : de(q)); });
+  const p = await ctx.newPage();
+  p.on('pageerror', (e) => mal(e.message));
+  await p.goto(base + 'index.html');
+  await p.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 15000 }).catch(() => mal('no guarda la copia'));
+  const ambito = await p.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).map((r) => r.scope).join());
+  if (ambito !== base + 'index.html') mal(`la copia abarca ${ambito}`);
+  await ctx.setOffline(true);
+  await p.goto(base + 'index.html?lang=ca#mates').catch((e) => mal('sin conexión no se abre: ' + e.message.split('\n')[0]));
+  const bien = await p.waitForFunction(() => document.querySelector('#contenido .volver')?.textContent.trim() === 'Totes les aules' && getComputedStyle(document.querySelector('header')).display === 'flex', null, { timeout: 8000 }).then(() => true, () => false);
+  if (!bien) mal('sin conexión no se ve el aula');
   await b.close();
 }
 servidor.close();

@@ -1,7 +1,8 @@
 # Cambios
 
-## 1.40.1 · 2026-12-19
+## 1.41.0 · 2026-12-19
 
+- La escuela se puede instalar como aplicación en el ordenador, el móvil y la tableta, y así instalada se abre también sin conexión.
 - Vuelven el Editor JSON, el Selector de colores y la Calculadora de pan.
 
 ## 1.40.0 · 2026-12-18

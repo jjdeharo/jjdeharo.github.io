@@ -417,7 +417,7 @@
   };
   const icono = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONO[n]}</svg>`;
   // Sin el idioma: quien lo recibe ve la página en el suyo
-  const enlace = (h) => location.origin + location.pathname + '#' + h;
+  const enlace = (h) => location.origin + location.pathname.replace(/index\.html$/, '') + '#' + h; // la aplicación instalada se abre en /index.html (ADR 22)
   // Un aula, uno de sus apartados o un artículo se comparten con su página propia (aula/id/, aula/id/#apartado, blog/artículo/),
   // que lleva su imagen y su título para las redes y pasa enseguida a su sitio aquí (ADR 21)
   const pagina = (ruta) => new URL(ruta, location.href.replace(/[?#].*$/, '')).href;
@@ -827,7 +827,15 @@
     const rotulo = t === 'oscuro' ? T('ver_dia') : T('ver_noche');
     $('#tema').setAttribute('aria-label', rotulo); $('#tema').title = rotulo;
     $('#tema .nube > span').textContent = rotulo;
+    if (instalada) {
+      let m = $('meta[name=theme-color]'); // la barra de la ventana, del color del cielo
+      if (!m) { m = el('meta', { name: 'theme-color' }); document.head.append(m); }
+      m.content = t === 'oscuro' ? '#0a1230' : '#8fd0ef';
+    }
   };
+  // Instalada como aplicación (ADR 22), guarda una copia para abrirse sin conexión; en el navegador no se guarda nada
+  const instalada = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (instalada && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js', { scope: '/index.html' }).catch(() => {});
   ponTema(raiz.dataset.tema);
   $('#tema').addEventListener('click', () => ponTema(raiz.dataset.tema === 'oscuro' ? 'claro' : 'oscuro'));
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => ponTema(e.matches ? 'oscuro' : 'claro'));
