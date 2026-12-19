@@ -10,7 +10,7 @@ solo por el tejado, y que de vez en cuando caminara también por su cuenta.
 
 ## Decisión
 
-- El gato es una pieza aparte (`gato` en `dibujos/exterior.mjs`), un SVG con dos posturas: sentado, de frente y con la
+- El gato es una pieza aparte (`gato` en `dibujos/gato.mjs`), un SVG con dos posturas: sentado, de frente y con la
   cola aparte, y andando, de perfil, con las cuatro patas por separado. La antena se queda sin él.
 - Al pulsarlo, y por su cuenta cada 50 a 100 segundos si la pestaña está a la vista, anda a 70 px por segundo hasta otro
   sitio del tejado, al menos a 40 px del anterior (si el hueco libre es más estrecho, como a 820 px, a cualquier otro sitio
@@ -31,6 +31,13 @@ solo por el tejado, y que de vez en cuando caminara también por su cuenta.
   oscuro que tenía, el gato no se distinguía. Si un cartel tapa uno de los lados, como a 1100 px, va al otro. Solo con la
   puerta: en tableta y móvil las aulas no la tienen, y al volver con la flecha el gato sigue donde estaba.
 - Con el ratón encima, mientras está sentado, mueve la cola.
+- Se sienta y se levanta poco a poco (19-12-2026; a Juanjo el cambio le parecía muy brusco). Al llegar afloja el paso, baja la
+  parte de atrás de perfil y después se vuelve hacia quien mira, en unas ocho décimas; al levantarse, lo mismo al revés y más
+  deprisa, y si va hacia el otro lado, antes vuelve la cabeza y pasa la cola. Cada pieza del dibujo de perfil lleva en `data-p`
+  sus cuatro posturas, con los mismos puntos (`dibujos/gato.mjs`), y `web.js` calcula las intermedias (`cambiaPostura`). No se
+  hace con la propiedad `d` de CSS porque no está en todos los navegadores. La última postura es igual que el dibujo sentado,
+  que se refleja para mirar hacia donde iba, y así no se nota el cambio de uno a otro. Vale también para el de las aulas.
+- De perfil tiene hocico, cuello y nariz: antes la cabeza era un círculo y a Juanjo la cara le parecía muy chata.
 - Sentado, parpadea de vez en cuando (19-12-2026, pedido por Juanjo): cinco veces en 23 segundos, a intervalos desiguales de
   4 a 7 segundos y una de ellas doble, para que no parezca un intermitente. Es solo CSS (`parpadeo`) y vale también para el de las aulas.
 - Se recuerda dónde se quedó (`localStorage`, `bilateria-gato`, solo en el navegador de quien visita; no sale de él). Si

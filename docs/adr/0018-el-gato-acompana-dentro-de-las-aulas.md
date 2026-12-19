@@ -17,7 +17,7 @@ que, si se le daba alguna función, mejor.
   para no ponerse delante de los personajes ni de la puerta. Para que tenga sitio junto a la puerta, la puerta ya no
   lleva el letrero «Todas las aulas» a la vista: se entiende sin él, y lo conservan su texto para lectores de pantalla
   y su título al pasar el ratón. Al pulsarla, también se abre antes de salir a la escuela (si el equipo no pide menos
-  animaciones). Es el mismo dibujo que el del tejado (`gato` en `dibujos/exterior.mjs`),
+  animaciones). Es el mismo dibujo que el del tejado (`gato` en `dibujos/gato.mjs`),
   copiado de él, con las mismas posturas.
 - **Su función: sugiere un recurso.** En cuanto se sienta al entrar, un bocadillo sugiere un recurso del aula. Juanjo
   pidió algo más útil que el azar; sugiere, entre lo que no se ha abierto y por este orden:

@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.45.0 · 2026-12-19
+
+- El gato se sienta y se levanta poco a poco, y afloja el paso al llegar, en lugar de cambiar de postura de golpe.
+- Al andar, de perfil, tiene hocico, nariz y cuello.
+
 ## 1.44.0 · 2026-12-19
 
 - El gato parpadea de vez en cuando mientras está sentado, en el tejado y en las aulas.

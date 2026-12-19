@@ -16,16 +16,8 @@ export const campana = marco('torre') +
 // Antena (150 × 92); el gato, que antes estaba sentado a su lado, es ahora una pieza aparte que se mueve por el tejado
 export const antena = `<svg class="antena" viewBox="0 0 150 92" aria-hidden="true">` + l('M112 92V8M92 16H132M96 28H128M100 40H124', '#5e6b84', 3.500) + '</svg>';
 
-// El gato del tejado (80 × 62, los pies en y = 0 y en el centro): sentado, de frente y con la cola y los ojos aparte para moverlos, y
-// andando, de perfil hacia la derecha, con las cuatro patas por separado para que se muevan de dos en dos
-const GATO = '#3a3240', OJO = '#ffe08a';
-export const gato = `<svg class="gato" viewBox="-40 -62 80 62" aria-hidden="true">` +
-  `<g class="sentado">` + p('M-16 0C-18-20-8-30 0-32C10-30 16-18 16 0z', GATO) + c(-4, -38, 12, GATO) + p('M-15-42L-14-56L-5-48zM-2-49L8-55L8-41z', GATO) +
-  `<g class="cola">` + l('M15-4Q32-2 30-18Q29-26 34-28', GATO, 6) + '</g>' + `<g class="ojos">` + c(-8, -39, 1.800, OJO) + c(0, -39, 1.800, OJO) + '</g></g>' +
-  `<g class="andando">` + `<g class="pata pa">` + l('M-12-13V-1', GATO, 4.500) + '</g>' + `<g class="pata pb">` + l('M-6-13V-1', GATO, 4.500) + '</g>' +
-  `<g class="pata pb">` + l('M6-13V-1', GATO, 4.500) + '</g>' + `<g class="pata pa">` + l('M12-13V-1', GATO, 4.500) + '</g>' +
-  e(0, -18, 17, 8, GATO) + c(18, -28, 8.500, GATO) + p('M12-33L13-43L18-35zM19-35L24-43L25-33z', GATO) +
-  l('M-15-20Q-27-24-25-37Q-24-43-18-45', GATO, 5) + c(22, -29, 1.600, OJO) + '</g></svg>';
+// El gato del tejado, en su propio archivo
+export { gato } from './gato.mjs';
 
 const copa = (x, y, esc, a, b) => g(`translate(${x} ${y}) scale(${esc})`, r(-7, -60, 14, 60, '#7a5136', 3) + l('M0-50L-18-72M0-56L16-76', '#7a5136', 6) +
   c(-26, -84, 30, a) + c(26, -86, 32, a) + c(0, -112, 38, a) + c(-10, -78, 26, b) + c(18, -108, 20, b) + c(-18, -108, 12, b));

@@ -123,15 +123,17 @@ main { flex: 1; display: flex; flex-direction: column; }
 .delante { pointer-events: none; } .delante[class*=sale-] { z-index: 1; }
 .jamba { display: none; } .sale-izquierda .derecha, .sale-derecha .izquierda { display: inline; }
 /* El gato: se sienta en el borde del tejado y, al pulsarlo o de vez en cuando por su cuenta, anda hasta otro sitio */
-.tejado .gato { width: 47px; left: calc(33% + 26px); margin-bottom: -2px; transform: translateX(-50%); cursor: pointer; transition: left 0s linear; }
+.tejado .gato { width: 47px; left: calc(33% + 26px); margin-bottom: -2px; transform: translateX(-50%); cursor: pointer; transition: left 0s cubic-bezier(.2, .24, .75, .93); }
 .gato .andando, .gato.anda .sentado { display: none; }
 /* hasta que web.js lo pone donde se quedó, no se ve: así no salta de un sitio a otro al cargar */
 .con-js .tejado .gato:not(.colocado), .tejado .gato.sin-sitio { visibility: hidden; }
 .gato.anda .andando { display: inline; }
-.gato.izq .andando { transform: scaleX(-1); }
+.gato.izq .andando, .gato.der .sentado { transform: scaleX(-1); }
 .gato .pata { transform-box: fill-box; transform-origin: 50% 0; }
-.gato.anda .pata { animation: pata .32s ease-in-out infinite alternate; }
-.gato.anda .pb { animation-delay: -.32s; }
+.gato.anda .pata { animation: pata .32s ease-in-out -.16s infinite alternate; } /* empiezan a medio paso, con las patas rectas */
+.gato.anda .pb { animation-delay: -.48s; }
+/* mientras se sienta o se levanta, las patas las lleva web.js */
+.gato.anda.posa .pata { animation: none; }
 @keyframes pata { from { transform: rotate(24deg); } to { transform: rotate(-24deg); } }
 .gato .cola { transform-box: fill-box; transform-origin: 0 100%; }
 .gato.mueve .cola { animation: cola .7s ease-in-out 3; }
@@ -266,10 +268,10 @@ main { flex: 1; display: flex; flex-direction: column; }
 @media (max-width: 1200px) { .aula-corcho { display: none; } }
 /* El gato, dentro (ADR 18): anda por el suelo de la escena; un halo claro lo separa de las paredes y los suelos oscuros */
 .gato-aula { position: absolute; bottom: 4%; left: 0; z-index: 1; width: calc(var(--alto-escena) * .27); padding: 0; border: 0; background: none; cursor: pointer;
-  translate: -50% 0; transition: left 0s linear; visibility: hidden; }
+  translate: -50% 0; transition: left 0s cubic-bezier(.2, .24, .75, .93); visibility: hidden; }
 .gato-aula.dentro { visibility: visible; }
 .gato-aula svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 1.5px rgb(255 255 255 / .55)); }
-.gato-aula.izq .andando { transform: scaleX(-1); }
+.gato-aula.izq .andando, .gato-aula.der .sentado { transform: scaleX(-1); }
 .gato-aula:focus-visible { outline-offset: 2px; border-radius: 6px; }
 .bocadillo { position: absolute; z-index: 2; max-width: min(260px, 70%); margin: 0; padding: 8px 12px 9px; border: 2px solid #1d2b4a; border-radius: 10px; background: #fffdf4; color: #1d2b4a;
   font-size: .9rem; line-height: 1.25; box-shadow: 0 3px 0 rgb(0 0 0 / .15); }

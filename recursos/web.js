@@ -98,12 +98,53 @@
     try { localStorage.setItem(ABIERTOS, JSON.stringify(todos)); } catch { /* vale para esta visita */ }
   };
   document.addEventListener('click', apuntarAbierto); document.addEventListener('auxclick', apuntarAbierto);
+  // El gato se sienta y se levanta poco a poco (ADR 15). El dibujo de perfil pasa por las posturas que cada pieza lleva en
+  // data-p: 0, andando; 1, sentado de perfil; 2, sentado de frente; 3, de frente con la cabeza y la cola hacia el otro lado.
+  // donde es el elemento que lleva el sentido (izq o der) y svg, el gato, que son el mismo en el tejado
+  const NUMERO = /-?\d*\.?\d+/g, suave = (x) => x * x * (3 - 2 * x);
+  const mezcla = (a, b, x) => { const n = b.match(NUMERO); let i = 0; return a.replace(NUMERO, (v) => (+v + (n[i++] - v) * x).toFixed(2)); };
+  const ponPostura = (svg, en) => { const k = Math.min(Math.floor(en), 2); for (const n of svg.querySelectorAll('[data-p]')) { const f = n.dataset.p.split('|'); n.setAttribute('d', mezcla(f[k], f[k + 1], en - k)); } };
+  const haciaDonde = (donde, izq) => { donde.classList.toggle('izq', izq); donde.classList.toggle('der', !izq); };
+  // los pasos son [postura de salida, de llegada, ms]; si empieza otro movimiento, este se abandona
+  const enMarcha = new WeakMap();
+  const pararPostura = (svg) => { cancelAnimationFrame(enMarcha.get(svg)); svg.classList.remove('posa'); ponPostura(svg, 0); for (const n of svg.querySelectorAll('.pata')) n.style.transform = ''; };
+  function cambiaPostura(svg, pasos, despues, cadaVez) {
+    cancelAnimationFrame(enMarcha.get(svg));
+    let i = 0, desde;
+    const cuadro = (ahora) => {
+      desde ??= ahora;
+      const [a, b, ms] = pasos[i], x = Math.min((ahora - desde) / ms, 1);
+      ponPostura(svg, a + (b - a) * suave(x)); cadaVez?.(i, suave(x));
+      if (x === 1) { i++; desde = ahora; if (i === pasos.length) { despues(); return; } }
+      enMarcha.set(svg, requestAnimationFrame(cuadro));
+    };
+    enMarcha.set(svg, requestAnimationFrame(cuadro));
+  }
+  // al llegar: baja la parte de atrás, con las patas como le han quedado, y después se vuelve hacia quien mira
+  function seSienta(svg, despues) {
+    const patas = [...svg.querySelectorAll('.pata')].map((n) => { const m = new DOMMatrix(getComputedStyle(n).transform); return [n, Math.atan2(m.b, m.a) * 180 / Math.PI]; });
+    const endereza = (x) => { for (const [n, g] of patas) n.style.transform = `rotate(${(g * (1 - x)).toFixed(1)}deg)`; };
+    endereza(0); svg.classList.add('posa');
+    cambiaPostura(svg, [[0, 1, 460], [1, 1, 90], [1, 2, 280]], () => { pararPostura(svg); svg.classList.remove('anda'); svg.classList.add('mueve'); despues?.(); }, (i, x) => { if (!i) endereza(Math.min(1, x * 2)); });
+  }
+  // al echar a andar, lo mismo al revés y más deprisa; si va hacia el otro lado, antes vuelve la cabeza y pasa la cola
+  function seLevanta(donde, svg, izq, despues) {
+    const ibaIzq = !donde.classList.contains('der');
+    svg.classList.remove('mueve'); svg.classList.add('anda', 'posa');
+    haciaDonde(donde, ibaIzq); ponPostura(svg, 2);
+    const arriba = () => { haciaDonde(donde, izq); cambiaPostura(svg, [[2, 1, 180], [1, 0, 280]], () => { pararPostura(svg); despues(); }); };
+    if (ibaIzq === izq) arriba(); else cambiaPostura(svg, [[2, 3, 200]], arriba);
+  }
+  // anda hasta su sitio y afloja el paso al llegar
+  function frena(svg, segundos) {
+    setTimeout(() => { if (svg.classList.contains('anda') && !svg.classList.contains('posa')) for (const n of svg.querySelectorAll('.pata')) for (const a of n.getAnimations()) a.updatePlaybackRate(.6); }, Math.max(0, segundos * 1000 - 450));
+  }
   function gatoEnElAula(t) {
     const escena = contenido.querySelector('.escena'), modelo = $('.tejado .gato');
     if (!escena || !modelo || t.id === 'leer') return;
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const boton = el('button', { type: 'button', class: 'gato-aula', 'aria-label': T(t.id === 'todas' ? 'gato_t_escuela' : t.dibujo ? 'gato_solo' : 'gato_t') });
-    const svg = modelo.cloneNode(true); svg.setAttribute('class', 'gato'); svg.removeAttribute('style');
+    const svg = modelo.cloneNode(true); svg.setAttribute('class', 'gato'); svg.removeAttribute('style'); pararPostura(svg); // puede copiarse a medio sentarse
     boton.append(svg);
     const bocadillo = el('p', { class: 'bocadillo', 'aria-live': 'polite' }); bocadillo.hidden = true;
     escena.append(boton, bocadillo);
@@ -115,13 +156,18 @@
     };
     let aqui, anda = false;
     const ir = (x, despues, entrada) => {
-      boton.classList.toggle('izq', x < aqui);
-      const px = Math.abs(x - aqui); aqui = x;
-      if (quieto || px < 2) { boton.style.left = x + 'px'; despues?.(); return; }
-      anda = true; svg.classList.remove('mueve'); svg.classList.add('anda');
-      boton.style.transitionDuration = (entrada ? Math.min(Math.max(px / 70, 1.4), 2.2) : px / 90).toFixed(2) + 's'; // al entrar, despacio, para verlo salir
-      boton.style.left = x + 'px';
-      boton.addEventListener('transitionend', () => { anda = false; svg.classList.remove('anda'); svg.classList.add('mueve'); despues?.(); }, { once: true });
+      const izq = x < aqui, px = Math.abs(x - aqui); aqui = x;
+      if (quieto || px < 2) { haciaDonde(boton, izq); boton.style.left = x + 'px'; despues?.(); return; }
+      anda = true;
+      const echaAAndar = () => {
+        const s = entrada ? Math.min(Math.max(px / 70, 1.4), 2.2) : px / 90; // al entrar, despacio, para verlo salir
+        haciaDonde(boton, izq); svg.classList.add('anda');
+        boton.style.transitionDuration = s.toFixed(2) + 's';
+        boton.style.left = x + 'px';
+        frena(svg, s);
+        boton.addEventListener('transitionend', () => seSienta(svg, () => { anda = false; despues?.(); }), { once: true });
+      };
+      if (entrada) echaAAndar(); else seLevanta(boton, svg, izq, echaAAndar);
     };
     const otroSitio = () => {
       const [a, b] = tramo(); if (b - a < 10) return aqui;
@@ -1017,19 +1063,25 @@
       try { localStorage.setItem('bilateria-gato', a); } catch { /* vale para esta visita */ }
       camina(a);
     };
-    const sentarse = () => { anda = false; gato.classList.remove('anda'); gato.classList.add('mueve'); delante.classList.remove('sale-izquierda', 'sale-derecha'); };
-    gato.addEventListener('transitionend', sentarse);
-    gato.addEventListener('transitioncancel', sentarse); // se ha entrado en un aula mientras andaba
-    const camina = (a) => {
-      const px = Math.abs(a - aqui) / 100 * gato.parentElement.clientWidth;
-      gato.classList.toggle('izq', a < aqui);
+    const sentado = () => { anda = false; delante.classList.remove('sale-izquierda', 'sale-derecha'); };
+    const deGolpe = () => { pararPostura(gato); gato.classList.remove('anda'); gato.classList.add('mueve'); sentado(); };
+    gato.addEventListener('transitionend', () => seSienta(gato, sentado));
+    gato.addEventListener('transitioncancel', deGolpe); // se ha entrado en un aula mientras andaba
+    const camina = (a, deLaTorre) => {
+      const izq = a < aqui, px = Math.abs(a - aqui) / 100 * gato.parentElement.clientWidth;
       aqui = a;
-      if (quieto.matches || !px) { gato.style.left = a + '%'; sentarse(); return; }
+      if (quieto.matches || !px) { haciaDonde(gato, izq); gato.style.left = a + '%'; deGolpe(); return; }
       anda = true;
-      gato.classList.remove('mueve');
-      gato.classList.add('anda');
-      gato.style.transitionDuration = (px / 70).toFixed(2) + 's';
-      gato.style.left = a + '%';
+      const echaAAndar = () => {
+        if (!gato.getClientRects().length) { gato.style.left = a + '%'; deGolpe(); return; } // se ha entrado en un aula mientras se levantaba
+        haciaDonde(gato, izq);
+        gato.classList.remove('mueve');
+        gato.classList.add('anda');
+        gato.style.transitionDuration = (px / 70).toFixed(2) + 's';
+        gato.style.left = a + '%';
+        frena(gato, px / 70);
+      };
+      if (deLaTorre) { pararPostura(gato); echaAAndar(); } else seLevanta(gato, gato, izq, echaAAndar);
     };
     saleElGato = () => {
       const t = gato.parentElement.getBoundingClientRect(), c = torre.getBoundingClientRect(), L = libres();
@@ -1044,7 +1096,7 @@
       // empieza a andar dentro, desde el otro lado del hueco, cuando la fachada ya está en su sitio
       anda = true; aqui = centro - Math.sign(a - centro) * (c.width * .26 - gato.clientWidth * .34) / t.width * 100; delante.classList.add(a < centro ? 'sale-izquierda' : 'sale-derecha');
       gato.style.transitionDuration = '0s'; gato.style.left = aqui + '%'; gato.style.visibility = 'hidden'; gato.getBoundingClientRect();
-      setTimeout(() => { gato.style.visibility = ''; camina(a); }, 420);
+      setTimeout(() => { gato.style.visibility = ''; camina(a, true); }, 420);
     };
     gato.addEventListener('click', andar);
     const porSuCuenta = () => setTimeout(() => { if (!document.hidden) andar(); porSuCuenta(); }, 50000 + Math.random() * 50000);
