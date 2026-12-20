@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.49.2 · 2026-12-20
+
+- El cartel «Sobre el autor» no toca el rótulo de la prensa aunque el titular del día sea largo.
+
 ## 1.49.1 · 2026-12-20
 
 - El buzón tiene su propio sitio en el césped, entre la escuela y el quiosco de prensa, que se ha corrido a la derecha.

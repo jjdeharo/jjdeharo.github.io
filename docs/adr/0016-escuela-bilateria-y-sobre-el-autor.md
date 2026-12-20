@@ -43,4 +43,6 @@ primaria, de bachillerato, de universidad y para el profesorado.
   mensajes) siguen con el anterior hasta que se cambien.
 - La presentación vive en `recursos/textos.js` (`autor`), en los cinco idiomas; si cambia algo de él, se cambia allí.
 - Las pruebas comprueban que el cartel no tapa aulas, la puerta ni el quiosco en los tamaños de ventana de siempre,
-  que lleva a la vista y que la vista está traducida.
+  que lleva a la vista y que la vista está traducida. Lo miran con el titular más largo posible: el 20-12-2026, uno largo
+  hizo crecer la prensa hasta tocar el cartel en 1280×720, y la tarea diaria no publicó el número del día. Desde entonces
+  el cartel acaba antes del rótulo de la prensa, crezca lo que crezca.

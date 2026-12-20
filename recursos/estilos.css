@@ -940,8 +940,8 @@ footer p { margin: 0; text-align: center; }
 
 /* «Sobre el autor»: el cartel cuelga de un brazo de hierro. En escritorio sale de la pared derecha, a la altura de la
    primera planta, sobre la prensa (con la ventana baja el edificio se encoge y el rótulo de la prensa sube: el cartel
-   sube con él, sin pasar del alero); en tableta y móvil, del borde derecho de la fila de la puerta (--fila-puerta, de web.js) */
-.cartel-autor { position: absolute; z-index: 2; left: 100%; top: clamp(36px, calc(100% - 420px), 84px); width: min(150px, calc(var(--casa) + var(--aire) - 6px)); height: 70px; text-decoration: none; }
+   sube con él, sin pasar del alero, y acaba antes de ese rótulo, porque lo alta que es la prensa depende del titular del día); en tableta y móvil, del borde derecho de la fila de la puerta (--fila-puerta, de web.js) */
+.cartel-autor { position: absolute; z-index: 2; left: 100%; top: clamp(36px, calc(100% - 420px), 84px); width: min(150px, calc(var(--casa) + var(--aire) - 6px), calc(var(--aire) + var(--hueco) + var(--casa) / 2 - 62px)); height: 70px; text-decoration: none; }
 .cartel-autor .brazo { position: absolute; left: 0; top: 0; right: 0; height: 5px; border-radius: 2px; background: #2c3446; }
 .cartel-autor .brazo::before { content: ''; position: absolute; left: 0; top: 0; width: 5px; height: 18px; border-radius: 2px; background: #2c3446; }
 .cartel-autor .cadenas { position: absolute; left: 22%; right: 10%; top: 5px; height: 12px; border: dashed #2c3446; border-width: 0 2px; }
@@ -1027,7 +1027,8 @@ footer p { margin: 0; text-align: center; }
 [data-tema=oscuro] .buzon-fachada:is(:hover, :focus-visible) > span { background: #ffe08a; color: #1d2b4a; }
 @media (min-width: 1001px) { #portada { padding-bottom: 30px; margin-bottom: -30px; padding-right: var(--hueco); } }
 /* Con la ventana justa, la prensa es más baja, para no tocar el cartel del autor, y los rótulos de la columna estrecha no se parten */
-@media (min-width: 1001px) and (max-width: 1150px) { .periodico strong { -webkit-line-clamp: 3; line-clamp: 3; } .estrecha .losa { padding-inline: 0; font-size: .68rem; }
+@media (min-width: 1001px) and (max-width: 1250px) { .periodico strong { -webkit-line-clamp: 3; line-clamp: 3; } .cartel-autor { width: min(150px, calc(var(--casa) + var(--aire) - 6px)); } }
+@media (min-width: 1001px) and (max-width: 1150px) { .estrecha .losa { padding-inline: 0; font-size: .68rem; }
   .losa { padding-inline: 8px; }
   .puerta .losa { padding-inline: 2px; gap: 4px; font-size: .74rem; } .tejado .campana { width: 62px; left: 41%; } .tejado .antena { left: 28%; } .tejado .gato { left: calc(28% + 26px); } }
 @media (min-width: 1001px) and (max-width: 1500px) { [lang=eu] .buzon-fachada > span { padding-inline: 4px; font-size: .58rem; letter-spacing: 0; } }

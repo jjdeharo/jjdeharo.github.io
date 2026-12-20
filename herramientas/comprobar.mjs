@@ -37,8 +37,10 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.goto(base);
     await revisar('portada');
     // La valla y los letreros, enteros también en ventanas altas o estrechas
-    if (ancho === 1366) for (const [w, h] of [[1920, 1080], [1920, 950], [1880, 900], [1440, 900], [1280, 720], [1001, 800], [360, 740]]) {
+    if (ancho === 1366) for (const [w, h] of [[1920, 1080], [1920, 950], [1880, 900], [1440, 900], [1280, 720], [1250, 640], [1001, 700], [360, 740]]) {
       await p.setViewportSize({ width: w, height: h });
+      // con el titular más largo posible: la prensa crece con él, y la prueba no puede depender del número del día
+      await p.evaluate(() => { const t = document.querySelector('.periodico strong'); if (t) t.textContent = 'Un titular largo para llenar todas las líneas '.repeat(6); });
       const fuera = await p.evaluate(() => ['.valla', 'a.letrero', '.grupos', '.grupos > svg', '.quiosco'].filter((s) => document.querySelector(s)).filter((s) => { const x = document.querySelector(s).getBoundingClientRect(); return x.left < 0 || x.right > innerWidth || x.top < document.querySelector('#portada').getBoundingClientRect().top; }));
       if (fuera.length) mal(`a ${w}×${h} se corta ${fuera.join(', ')}`);
       // el cartel «Sobre el autor» se ve entero y no tapa aulas, la puerta, el quiosco ni el rótulo de la prensa
