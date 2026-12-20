@@ -306,7 +306,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await revisar('selección');
     // El viento (ADR 29) mueve el cartel, la bandera y, donde se ven, los árboles; con el movimiento reducido, nada
     await p.evaluate(() => { va(''); }); await p.waitForTimeout(150);
-    const sopla = () => p.evaluate(() => ['.cartel-autor .cuelga', '.bandera'].map((x) => getComputedStyle(document.querySelector(x)).animationName).join());
+    const sopla = () => p.evaluate(() => ['.cartel-autor .tabla', '.bandera'].map((x) => getComputedStyle(document.querySelector(x)).animationName).join());
     const quieta = await sopla(); await p.emulateMedia({ reducedMotion: 'no-preference' }); const mueve = await sopla(); await p.emulateMedia({ reducedMotion: 'reduce' });
     if (quieta !== 'none,none' || mueve !== 'viento-cartel,viento-bandera') mal(`el viento no va como debe (${quieta}; ${mueve})`);
     // La puerta «Todo» lleva al vestíbulo (ADR 24), con todos los recursos en grupos de letras

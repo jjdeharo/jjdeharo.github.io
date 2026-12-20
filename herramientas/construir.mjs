@@ -149,7 +149,7 @@ const puerta = `<a class="hueco puerta" href="#todas" title="Todo, por orden alf
 const A = temas.filter((t) => !ESTRECHAS.includes(t.id)).map(aula), [casa, asistentes] = ESTRECHAS.map((id) => aula(temas.find((t) => t.id === id)));
 // El cartel «Sobre el autor» cuelga de un brazo de hierro: en escritorio, de la pared derecha, sobre la prensa; en tableta y
 // móvil, del borde derecho de la fila de la puerta (web.js le dice a qué altura está)
-const cartelAutor = `<a class="cartel-autor" href="#autor"><span class="brazo" aria-hidden="true"></span><span class="cuelga"><span class="cadenas" aria-hidden="true"></span><span class="tabla" data-k="autor_cartel">Sobre el autor</span></span></a>`;
+const cartelAutor = `<a class="cartel-autor" href="#autor"><span class="brazo" aria-hidden="true"></span><span class="cadenas" aria-hidden="true"></span><span class="tabla" data-k="autor_cartel">Sobre el autor</span></a>`;
 // El buzón (ADR 25): en escritorio, de pie en el césped, entre la escuela y el quiosco; en tableta y móvil, junto a la puerta
 const buzonFachada = `<a class="buzon-fachada" href="#buzon">${buzon}${matas}<span data-k="buzon">Buzón</span></a>`;
 const plantas = [...A.slice(0, 2), casa, ...A.slice(2, 4), ...A.slice(4, 6), asistentes, ...A.slice(6, 8), ...A.slice(8, 10), puerta, cartelAutor, buzonFachada, ...A.slice(10)].join('\n');

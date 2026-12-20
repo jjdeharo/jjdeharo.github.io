@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.57.1 · 2026-12-20
+
+- El viento de la portada se ve mejor: el cartel «Sobre el autor» se balancea el triple y las rachas son más seguidas.
+
 ## 1.57.0 · 2026-12-20
 
 - Un viento suave, a rachas, balancea el cartel «Sobre el autor», la bandera de la torre y los árboles. Con el movimiento reducido no sopla.
