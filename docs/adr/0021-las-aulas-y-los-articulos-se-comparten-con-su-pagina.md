@@ -18,7 +18,9 @@ escuela. Juanjo pidió una imagen distinta para cada aula, la sala tal como se v
   redes siguen esa etiqueta y leerían la tarjeta general.
 - Las hace `construir.mjs` cada vez que monta la página, así que un artículo nuevo tiene la suya sin hacer nada; las que ya
   no corresponden a un aula o a un artículo se borran. Llevan `noindex`, para que los buscadores no las tomen por páginas: las suyas son otras (ADR 26).
-- El botón de compartir de un aula, de un apartado y de un artículo copia esa dirección. Lo demás (una ficha, varias
+- El botón de compartir de un aula, de un apartado y de un artículo copia esa dirección. Si la escuela está en otro idioma, el de
+  un aula o un apartado copia la suya en él (`/ca/mates/`, `/ca/mates/#funciones`; 1.53.0): la tarjeta sale en ese idioma, y
+  quien la abre ve la escuela en él. Lo demás (una ficha, varias
   elegidas, una búsqueda, una noticia del Diario) se comparte como antes.
 - La imagen de un aula es `recursos/aulas/ID.jpg` (1200 × 630): su dibujo de la portada, entero y enmarcado, y una franja
   con el nombre del aula y «Escuela Bilateria», sin el número de recursos, que cambia. La hace
@@ -39,9 +41,9 @@ escuela. Juanjo pidió una imagen distinta para cada aula, la sala tal como se v
   propia tarjeta. Serían unas 200 páginas que no cambiarían nada.
 - **Cambiar `#` por direcciones de verdad en toda la página**: GitHub Pages no sirve la misma página en todas las rutas, y
   habría que rehacer la navegación.
-- **Las páginas `aula/ID/` en otros idiomas**: multiplicaría las páginas por cinco. Las que copia el botón de compartir no llevan
-  idioma: la tarjeta va en castellano, y quien la abre ve la página en el suyo. Quien quiera la tarjeta en un idioma comparte la
-  dirección del aula en él (`/ca/mates/`).
+- **Las páginas `aula/ID/` en otros idiomas**: multiplicaría las páginas por cinco. Ya existen las
+  direcciones de cada aula en su idioma (ADR 26), que son las que se comparten entonces. Desde el castellano se comparte `aula/ID/`,
+  sin idioma: la tarjeta va en castellano, y quien la abre ve la página en el suyo.
 
 ## Consecuencias
 

@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.53.0 · 2026-12-20
+
+- Al compartir un aula o un apartado con la escuela en catalán, gallego, euskera o inglés, se copia su dirección en ese idioma, con la imagen y el título también en él. En castellano se comparte como antes.
+
 ## 1.52.0 · 2026-12-20
 
 - Al compartir la dirección de un aula en catalán, gallego, euskera o inglés (`/ca/mates/`), la imagen que sale en las redes lleva su nombre en ese idioma.

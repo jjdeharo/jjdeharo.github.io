@@ -406,6 +406,14 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     // Al cerrarse, el tablón vuelve atrás en el historial: hay que esperar a que acabe antes de ir a otra parte
     await p.keyboard.press('Escape'); await p.waitForFunction(() => !DONDE() && !document.querySelector('#tablon').open);
     await p.goto(base + '?lang=' + l + '#mates');
+    // En otro idioma, un aula y sus apartados se comparten con su dirección en él (ADR 21)
+    for (const [boton, que, x] of [['.linea .acciones', 'el aula', /^\/mates\/$/], ['#contenido .rotulo .compartir', 'un apartado', /^\/mates\/#[\w-]+$/]]) {
+      await p.evaluate(() => { window.copiado = ''; navigator.clipboard.writeText = async (t) => { window.copiado = t; }; });
+      await p.locator(boton).first().click(); await p.locator('#menu button', { has: p.locator(`span:text-is("${TEXTOS[l].copiar}")`) }).click(); await p.waitForTimeout(100);
+      const c = await p.evaluate(() => window.copiado.replace(location.origin, ''));
+      if (!c.startsWith('/' + l) || !x.test(c.slice(l.length + 1))) mal(`al compartir ${que} se copia ${c}`);
+      await p.keyboard.press('Escape');
+    }
     await p.selectOption('#idioma', 'es');
     const vuelve = await p.waitForFunction(() => document.querySelector('#contenido .volver')?.textContent.trim() === 'Todas las aulas' && location.pathname === '/es/mates/', null, { timeout: 5000 }).then(() => true, () => false);
     if (!vuelve) mal(`el selector no vuelve al castellano en la misma aula (${await p.evaluate(() => [location.pathname + location.search + location.hash, document.querySelector('#contenido .volver')?.textContent, document.documentElement.lang, document.querySelector('#idioma').value].join(' | '))})`);
