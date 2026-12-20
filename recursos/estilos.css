@@ -99,9 +99,9 @@ h1 a { display: inline-flex; align-items: center; gap: .35em; }
 
 /* El edificio. El ancho de un aula sale del alto y del ancho de la pantalla, para que quepa entero */
 main { flex: 1; display: flex; flex-direction: column; }
-#portada { --casa: clamp(112px, 15vw - 52px, 212px); --aire: clamp(16px, 2vw, 28px); --alto: 438px;
-  /* A cada lado del edificio cabe la casa con su alero */
-  --an: max(146px, min(calc((100svh - var(--alto)) / 3 * 1.6), calc((100vw - 2 * (var(--casa) + var(--aire) + 28px) - 48px) / 4.5)));
+#portada { --casa: clamp(112px, 15vw - 52px, 212px); --aire: clamp(16px, 2vw, 28px); --hueco: clamp(64px, 6vw, 92px); --alto: 438px;
+  /* A cada lado del edificio cabe la casa con su alero y, a la derecha, además, el hueco del buzón (ADR 25) */
+  --an: max(129px, min(max(146px, calc((100svh - var(--alto)) / 3 * 1.6)), calc((100vw - 2 * (var(--casa) + var(--aire) + 28px) - var(--hueco) - 48px) / 4.5)));
   flex: 1; display: flex; justify-content: center; align-items: flex-end; padding-top: 108px; position: relative; overflow: hidden; }
 .arboles { flex: 1 1 0; min-width: 0; max-width: 260px; height: 230px; overflow: hidden; }
 /* De noche, los árboles por colores: WebKit no aplica filtros dentro de un SVG */
@@ -111,7 +111,9 @@ main { flex: 1; display: flex; flex-direction: column; }
 [data-tema=oscuro] .arboles [fill="#3b7f59"] { fill: #254638; }
 [data-tema=oscuro] .arboles [fill="#7a5136"] { fill: #43302a; }
 [data-tema=oscuro] .arboles [stroke="#7a5136"] { stroke: #43302a; }
-.arboles.izquierda { margin-right: -6px; } .arboles.derecha { margin-left: -6px; }
+.arboles.izquierda { margin-right: -6px; }
+/* Los de la derecha se corren con la prensa: detrás del buzón queda solo el cielo */
+.arboles.derecha { margin-left: -6px; transform: translateX(calc(var(--hueco) + 36px)); }
 .edificio { flex: none; position: relative; }
 .tejado { position: relative; height: 34px; margin: 0 -18px; }
 .tejado::before { content: ''; position: absolute; inset: 0; clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 100%, 0 100%); background: #c4472f var(--tejas); }
@@ -754,7 +756,7 @@ footer p { margin: 0; text-align: center; }
 }
 /* El quiosco del Diario de IA Educativa, en el césped, al otro lado del instituto: en el escaparate, el periódico del día */
 .prado { display: contents; }
-.quiosco { --verde: #2f6b4a; --verde-oscuro: #22503a; position: absolute; left: calc(100% + var(--aire)); bottom: 0; z-index: 1; width: var(--casa); display: flex; flex-direction: column; padding: 0 8px 8px; background: var(--verde); color: #1d2b4a; text-decoration: none; }
+.quiosco { --verde: #2f6b4a; --verde-oscuro: #22503a; position: absolute; left: calc(100% + var(--aire) + var(--hueco)); bottom: 0; z-index: 1; width: var(--casa); display: flex; flex-direction: column; padding: 0 8px 8px; background: var(--verde); color: #1d2b4a; text-decoration: none; }
 [data-tema=oscuro] .quiosco { --verde: #1f4a35; --verde-oscuro: #163626; }
 .toldo { position: absolute; left: -12px; right: -12px; bottom: 100%; height: clamp(24px, 2.2vw, 36px);
   background: repeating-linear-gradient(90deg, #c4472f 0 14px, #fff4dc 14px 28px);
@@ -1006,23 +1008,33 @@ footer p { margin: 0; text-align: center; }
   .buscar-en label { gap: 0 4px; padding: 3px 4px; font-size: .74rem; } .buscar-en input { width: 15px; height: 15px; }
 }
 
-/* El buzón (ADR 25). En escritorio está de pie en el césped, por delante del borde de la escuela y del quiosco, sin tapar ni el
-   aula ni el periódico, con su rótulo plantado en la hierba: por eso la portada baja hasta cubrir el césped. En tableta está
-   junto a la puerta y en el móvil, en el hueco de al lado, bajo el cartel del autor (--fila-puerta, de web.js) */
-.buzon-fachada { position: absolute; z-index: 3; left: calc(100% - 8px); bottom: -6px; width: calc(var(--aire) + 16px); text-decoration: none; }
+/* El buzón (ADR 25). En escritorio está de pie en la hierba, en un hueco para él solo entre la escuela y la prensa (--hueco):
+   el poste se clava en mitad del césped, entre unas matas, y el rótulo va encima, como los de la valla y la prensa. La portada
+   baja hasta cubrir el césped, y el relleno de la derecha reparte el hueco a los dos lados para que el conjunto siga centrado.
+   En tableta está junto a la puerta y en el móvil, en el hueco de al lado, bajo el cartel del autor (--fila-puerta, de web.js) */
+.buzon-fachada { position: absolute; z-index: 3; left: calc(100% + (var(--aire) + var(--hueco)) / 2); bottom: -17px; width: clamp(42px, 3.4vw, 54px); transform: translateX(-50%); text-decoration: none; }
 .dibujo-buzon { display: block; width: 100%; height: auto; overflow: visible; }
 .dibujo-buzon .carta { transition: transform .35s ease-in; }
 .buzon-fachada:hover .carta, .buzon-fachada:focus-visible .carta { transform: translateY(5px); }
 .echada .dibujo-buzon .carta { transform: translateY(22px); transition-duration: .7s; }
-.buzon-fachada > span { position: absolute; left: 50%; top: calc(100% - 6px); transform: translateX(-50%); padding: 2px 8px 3px; border: 2px solid #1d2b4a; border-radius: 5px; background: #fffdf4; color: #1d2b4a; font: 700 .7rem/1.2 Lexend, sans-serif; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+/* Las matas al pie del poste, con su sombra: solo donde hay hierba */
+.matas { position: absolute; left: 50%; bottom: -5px; width: 130%; transform: translateX(-50%); overflow: visible; }
+.matas .sombra { fill: #1d2b4a; opacity: .22; } .matas .hierba { fill: color-mix(in srgb, var(--cesped), #123 22%); } .matas .clara { fill: color-mix(in srgb, var(--cesped), #fff 22%); }
+.buzon-fachada > span { position: absolute; left: 50%; bottom: calc(100% + 7px); transform: translateX(-50%); padding: 2px 8px 3px; border: 2px solid #1d2b4a; border-radius: 5px; background: #fffdf4; color: #1d2b4a; font: 700 .7rem/1.2 Lexend, sans-serif; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
 .buzon-fachada:is(:hover, :focus-visible) > span { background: #ffe08a; }
 .buzon-fachada:focus-visible { outline: none; } .buzon-fachada:focus-visible > span { outline: 3px solid var(--foco); outline-offset: 2px; }
 [data-tema=oscuro] .buzon-fachada > span { background: #141d3f; border-color: #55659c; color: #ffe08a; box-shadow: 0 0 14px #ffd24d55; }
 [data-tema=oscuro] .buzon-fachada:is(:hover, :focus-visible) > span { background: #ffe08a; color: #1d2b4a; }
-@media (min-width: 1001px) { #portada { padding-bottom: 30px; margin-bottom: -30px; } }
+@media (min-width: 1001px) { #portada { padding-bottom: 30px; margin-bottom: -30px; padding-right: var(--hueco); } }
+/* Con la ventana justa, la prensa es más baja, para no tocar el cartel del autor, y los rótulos de la columna estrecha no se parten */
+@media (min-width: 1001px) and (max-width: 1150px) { .periodico strong { -webkit-line-clamp: 3; line-clamp: 3; } .estrecha .losa { padding-inline: 0; font-size: .68rem; }
+  .losa { padding-inline: 8px; }
+  .puerta .losa { padding-inline: 2px; gap: 4px; font-size: .74rem; } .tejado .campana { width: 62px; left: 41%; } .tejado .antena { left: 28%; } .tejado .gato { left: calc(28% + 26px); } }
+@media (min-width: 1001px) and (max-width: 1500px) { [lang=eu] .buzon-fachada > span { padding-inline: 4px; font-size: .58rem; letter-spacing: 0; } }
 @media (max-width: 1000px) {
-  .buzon-fachada { left: 18%; bottom: auto; top: calc(var(--fila-puerta, 0px) + 33px); width: 38px; }
-  .buzon-fachada > span { top: auto; bottom: calc(100% + 4px); }
+  .matas { display: none; }
+  .buzon-fachada { left: 18%; bottom: auto; transform: none; top: calc(var(--fila-puerta, 0px) + 33px); width: 38px; }
+  .buzon-fachada > span { bottom: calc(100% + 4px); }
 }
 @media (max-width: 640px) {
   .buzon-fachada { left: calc(50% + 10px); top: calc(var(--pie-puerta, 0px) + 8px); width: min(44px, 11.5vw); transform: translateY(-100%); }

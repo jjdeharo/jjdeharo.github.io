@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.49.1 · 2026-12-20
+
+- El buzón tiene su propio sitio en el césped, entre la escuela y el quiosco de prensa, que se ha corrido a la derecha.
+
 ## 1.49.0 · 2026-12-20
 
 - Los artículos del blog conservan en el tablón los fondos de color: rosa en los avisos de que un artículo ya no sirve, amarillo en las aclaraciones y gris en los *prompts* para copiar, con tonos para el tema claro y el oscuro.

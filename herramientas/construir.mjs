@@ -8,7 +8,7 @@ import { despacho } from '../dibujos/autor.mjs';
 import { conserjeria } from '../dibujos/conserjeria.mjs';
 import { vestibulo } from '../dibujos/vestibulo.mjs';
 import { TIPOS, COMUN, libreta, charla } from '../dibujos/objetos.mjs';
-import { buzon } from '../dibujos/buzon.mjs';
+import { buzon, matas } from '../dibujos/buzon.mjs';
 import { paginas as paginasDeAulas } from './paginas.mjs';
 import { campana, antena, gato, arboles, sol, luna, quiosquero } from '../dibujos/exterior.mjs';
 
@@ -150,7 +150,7 @@ const A = temas.filter((t) => !ESTRECHAS.includes(t.id)).map(aula), [casa, asist
 // móvil, del borde derecho de la fila de la puerta (web.js le dice a qué altura está)
 const cartelAutor = `<a class="cartel-autor" href="#autor"><span class="brazo" aria-hidden="true"></span><span class="cadenas" aria-hidden="true"></span><span class="tabla" data-k="autor_cartel">Sobre el autor</span></a>`;
 // El buzón (ADR 25): en escritorio, de pie en el césped, entre la escuela y el quiosco; en tableta y móvil, junto a la puerta
-const buzonFachada = `<a class="buzon-fachada" href="#buzon">${buzon}<span data-k="buzon">Buzón</span></a>`;
+const buzonFachada = `<a class="buzon-fachada" href="#buzon">${buzon}${matas}<span data-k="buzon">Buzón</span></a>`;
 const plantas = [...A.slice(0, 2), casa, ...A.slice(2, 4), ...A.slice(4, 6), asistentes, ...A.slice(6, 8), ...A.slice(8, 10), puerta, cartelAutor, buzonFachada, ...A.slice(10)].join('\n');
 const defs = Object.entries({ ...AULAS, despacho, conserjeria, vestibulo }).map(([id, f]) => `<symbol id="d-${id}" viewBox="0 0 ${id === 'puerta' ? 150 : 400} 250">${f().replace(/(\d\.\d)0+(?=\D)/g, '$1')}</symbol>`).join('\n');
 

@@ -224,12 +224,16 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     if (await p.locator('.gato-aula').count()) mal('el gato entra en la Biblioteca, donde ya está dibujado');
     // El buzón (ADR 25): se ve entero, sin tapar aulas ni el quiosco; se escribe, se envía y, si falla, no se pierde lo escrito
     await p.goto(base + '#'); await p.waitForTimeout(150);
-    const tapaBuzon = await p.evaluate(() => { const piezas = [...document.querySelectorAll('.buzon-fachada svg, .buzon-fachada > span')].map((n) => n.getBoundingClientRect());
-      return piezas.some((c) => !c.width || c.left < 0 || c.right > innerWidth) ? 'no se ve entero' : [...document.querySelectorAll('.aula, .cartel-autor .tabla, .escaparate, .rotulo-quiosco')].filter((n) => { const r = n.getBoundingClientRect(); return piezas.some((c) => c.left < r.right - 3 && c.right > r.left + 3 && c.top < r.bottom - 3 && c.bottom > r.top + 3); }).map((n) => n.id || n.className).join(', '); });
+    const tapaBuzon = await p.evaluate(() => { const piezas = [...document.querySelectorAll('.buzon-fachada .dibujo-buzon, .buzon-fachada > span')].map((n) => n.getBoundingClientRect());
+      return piezas.some((c) => !c.width || c.left < 0 || c.right > innerWidth) ? 'no se ve entero' : [...document.querySelectorAll('.aula, .cartel-autor .tabla, .quiosco, .rotulo-quiosco')].filter((n) => { const r = n.getBoundingClientRect(); return piezas.some((c) => c.left < r.right - 3 && c.right > r.left + 3 && c.top < r.bottom - 3 && c.bottom > r.top + 3); }).map((n) => n.id || n.className).join(', '); });
     if (tapaBuzon) mal(`el buzón: ${tapaBuzon}`);
+    // y en escritorio tiene su hueco: ni pegado a la escuela ni a la prensa, con el pie dentro del césped
+    const hueco = await p.evaluate(() => { if (innerWidth <= 1000) return ''; const r = (s) => document.querySelector(s).getBoundingClientRect(), b = r('.buzon-fachada .dibujo-buzon'), c = r('#portada + .cesped');
+      return b.left - r('.plantas').right < 12 || r('.quiosco').left - b.right < 12 ? 'está apretado' : b.bottom < c.top + 8 || b.bottom > c.bottom ? 'no está en el césped' : ''; });
+    if (hueco) mal(`el buzón ${hueco}`);
     let estadoBuzon = 429, cartas = [];
     await p.route('**/buzon/enviar.php', (r) => { cartas.push(new URLSearchParams(r.request().postData())); return r.fulfill({ status: estadoBuzon, headers: { 'access-control-allow-origin': '*' }, body: '{}' }); });
-    await p.locator('.buzon-fachada svg').click();
+    await p.locator('.buzon-fachada .dibujo-buzon').click();
     await p.waitForTimeout(150);
     if (await p.evaluate(() => location.hash !== '#buzon' || !document.querySelector('#buzon').open || !document.querySelector('#buzon .sobre-recurso').hidden)) mal('el buzón de la fachada no abre su hoja');
     await revisar('buzón');
