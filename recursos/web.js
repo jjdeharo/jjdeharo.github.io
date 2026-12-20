@@ -699,11 +699,13 @@
     const imagen = f.querySelector('.objeto').cloneNode(true); imagen.querySelector('.captura').removeAttribute('loading');
     const cerrar = el('button', { type: 'button', class: 'cerrar', 'aria-label': T('cerrar') }); cerrar.innerHTML = icono('cerrar');
     cerrar.onclick = () => ficha.close();
-    const ir = el('a', { class: 'abrir-app', href: abrir.href, target: '_blank', rel: 'noopener' }); ir.innerHTML = icono('abrir'); ir.append(el('span', {}, T('abrir_app')));
+    // «Abrir», si lo que abre es el PDF, en el idioma de la página cuando lo hay
+    const archivos = JSON.parse(f.dataset.archivo || '{}'), lengua = archivos[LANG] ? LANG : 'es';
+    const destino = Object.values(archivos).includes(abrir.href) ? archivos[lengua] : abrir.href;
+    const ir = el('a', { class: 'abrir-app', href: destino, target: '_blank', rel: 'noopener' }); ir.innerHTML = icono('abrir'); ir.append(el('span', {}, T('abrir_app')));
     const compartir = botonCompartir(nombre, () => abrir.href, f); compartir.append(el('span', {}, T('compartir')));
     // Los documentos con PDF o EPUB, además, en PageKeeper, en el idioma de la página si lo hay. El nombre con que se guarda
     // lleva el idioma si hay varios: PageKeeper no vuelve a descargar un libro con el nombre de otro que ya tiene
-    const archivos = JSON.parse(f.dataset.archivo || '{}'), lengua = archivos[LANG] ? LANG : 'es';
     let leer = '';
     if (archivos[lengua]) {
       const comoSeGuarda = nombre + (Object.keys(archivos).length > 1 ? ` (${lengua})` : '');
