@@ -942,11 +942,7 @@
     tr.finished.finally(() => nombrar(false));
   }
   addEventListener('hashchange', cambiar);
-  // Los enlaces de dentro cambian de dirección sin recargar, y atrás y adelante, también
-  document.addEventListener('click', (e) => {
-    const a = !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.button && e.target.closest('a[href^="#"]:not([target=_blank])');
-    if (a) { e.preventDefault(); irA(a.getAttribute('href')); }
-  });
+  // Atrás y adelante, entre direcciones distintas, no siempre avisan con hashchange
   addEventListener('popstate', () => setTimeout(() => { if (HASH() !== visto) avisarCambio(); }));
 
   // #mates/funciones: el aula, en ese apartado. #mates/funciones/id (o #tema/id, si el aula no tiene apartados): además,
@@ -1278,4 +1274,9 @@
   };
   addEventListener('click', abrirRecurso);
   addEventListener('auxclick', abrirRecurso);
+  // Los enlaces de dentro cambian de dirección sin recargar. Va lo último: antes, lo que cada enlace tenga que hacer (ADR 26)
+  document.addEventListener('click', (e) => {
+    const a = !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.button && e.target.closest('a[href^="#"]:not([target=_blank])');
+    if (a) { e.preventDefault(); irA(a.getAttribute('href')); }
+  });
 })();

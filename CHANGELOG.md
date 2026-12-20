@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.51.1 · 2026-12-20
+
+- La etiqueta que dice en qué otra aula está un recurso vuelve a llevar a él sin ampliar su ficha.
+
 ## 1.51.0 · 2026-12-20
 
 - Cada aula tiene una sola dirección, también al entrar en ella desde la escuela: `/es/mates/` en lugar de `/#mates`. Los enlaces de antes siguen funcionando y pasan a la nueva.
