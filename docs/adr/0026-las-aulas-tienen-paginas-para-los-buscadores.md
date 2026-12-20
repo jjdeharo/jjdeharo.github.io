@@ -17,8 +17,11 @@ buscadores llevarían a una versión simplificada de la web. «Lo que se indexa 
 - **Una dirección por aula e idioma**, `LL/ID/` (`es/mates/`, `ca/mates/`…), que **abre la escuela en esa aula**, igual que
   `#mates`. Un guion de la cabecera trae `index.html` y pone sus piezas en lugar de las de la página, con el título, la descripción, la
   dirección oficial y los idiomas de esta, y con `<base href="/?lang=LL">`, para que todo lo demás se busque desde la portada.
-- **Al ir a otro sitio se pasa a la portada sin recargar** (`/?lang=es#ia`), y atrás vuelve a `/es/mates/`. En `web.js`,
-  `HASH()` dice qué se ve e `irA()` lleva a otra vista, se esté donde se esté. Las direcciones con `#` siguen como estaban.
+- **Cada aula tiene una sola dirección** (1.51.0): también al entrar en ella desde la escuela, la barra dice `/es/mates/`, y
+  `/es/mates/#funciones` en un apartado. Los enlaces de antes (`/#mates`) pasan solos a la nueva. Lo demás (la fachada, la búsqueda, el
+  blog, el buzón) sigue en la portada, con `#`. Se cambia sin recargar, y atrás y adelante funcionan.
+- **Por dentro, todo se nombra como antes, con `#`.** En `web.js`, `HASH()` dice qué se ve, `DIR()` da la dirección de una vista e
+  `irA()` lleva a ella. Los enlaces siguen siendo `#mates`. La aplicación instalada no cambia, porque no puede salir de `/index.html` (ADR 22).
 - **La página lleva además la lista de sus recursos en el HTML**, para los buscadores que no ejecutan el programa y por si la
   escuela no llega. Mientras se carga solo se ve el cielo. A los 3 segundos se enseña la lista, y si ya se ha empezado a usar, se queda.
 - **Las fichas de las otras aulas y las noticias del Diario**, que están en la portada sin verse, se apartan en estas páginas
@@ -42,8 +45,8 @@ buscadores llevarían a una versión simplificada de la web. «Lo que se indexa 
   es enseñarles otra cosa que a la gente, y lo penalizan.
 - Sustituir la página con `document.write`: en Firefox, 11 de 210 cargas seguidas dejaron la escuela pintada y sin su programa.
 - Copiar la escuela entera en cada página: 70 copias de más de 700 KB, rehechas varias veces al día.
-- Cambiar también las direcciones de dentro (`#mates` por `/es/mates/`): no hace falta para los buscadores, y la aplicación
-  instalada (ADR 22) no puede salir de `/index.html`.
+- Dejar `#mates` al moverse por dentro (1.50.0): cada aula tenía dos direcciones, y la que se veía en la barra no era la que se
+  indexa. Juanjo lo vio al pulsar un aula: «sigo sin ver las páginas».
 - 14 páginas que cambien de idioma con `?lang=`: el HTML iría en castellano y solo verían los otros idiomas los buscadores que
   ejecutan el programa.
 - Indexar también los artículos: los originales están en el blog, y la copia competiría con ellos.
@@ -52,7 +55,8 @@ buscadores llevarían a una versión simplificada de la web. «Lo que se indexa 
 ## Consecuencias
 
 - `robots.txt` vale para todo `jjdeharo.github.io`, también para las otras webs de esa dirección. Lo permite todo.
-- El contador de visitas (ADR 13) cuenta cada una de las 70 por separado (`/es/mates`), cuando se entra por ella.
+- El contador de visitas (ADR 13) cuenta cada aula con su dirección (`/es/mates`), en cada idioma por separado. Hasta la 1.49.2 eran `/mates`,
+  sin idioma; esas cifras siguen en el panel con ese nombre.
 - Pesan lo mismo que la portada, más la lista (unos 10 KB comprimida).
 - `es`, `ca`, `gl`, `eu` y `en` no pueden ser nombres de repositorios de la cuenta: GitHub Pages los serviría en la misma
   ruta (el 19-12-2026 no hay ninguno).

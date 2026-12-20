@@ -29,7 +29,7 @@ otro servidor. Se cambió ese párrafo, en los cinco idiomas; no hace falta avis
   abre: un clic en la ficha, no cuando se eligen varias. Un «Relacionado» lleva a la ficha del otro, dentro de la
   página, y cuenta como vista de esa aula (desde el 17-12-2026; antes abría el recurso y contaba como tal).
 - **Qué es una página**: su dirección sin el `#` (`/`, `/mates`, `/blog/artículo`), con un título en
-  castellano. Las de los buscadores (ADR 26), cada una la suya (`/es/mates`), cuando se entra por ella (desde el 20-12-2026). El tablón, el Diario, «Todo el instituto», los últimos, al azar y los créditos, cada uno la
+  castellano. Desde el 20-12-2026, las aulas llevan también el idioma (`/es/mates`), como su dirección (ADR 26). El tablón, el Diario, «Todo el instituto», los últimos, al azar y los créditos, cada uno la
   suya; el Diario, una sola, sin cada noticia. **Las búsquedas suman todas juntas, sin las palabras**,
   porque lo que se escribe podría ser personal; las selecciones (`#apps=`), igual.
 - **El servidor** es el hosting de IONOS, como el del Diario: `ionos/estadisticas/` se copia a mano a

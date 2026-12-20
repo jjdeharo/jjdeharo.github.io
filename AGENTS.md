@@ -33,7 +33,7 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   para redes con `node herramientas/imagen-aulas.mjs ID`; `construir.mjs` avisa si falta.
 - Las direcciones de las aulas para los buscadores (`es/`, `ca/`, `gl/`, `eu/`, `en/`) abren la escuela en esa aula. Esas páginas, `sitemap.xml` y `robots.txt` los hace
   `herramientas/paginas.mjs` desde `construir.mjs` y no se editan (ADR 26).
-  En `web.js`, lo que se ve se lee con `HASH()` y se cambia con `irA()`, nunca con `location.hash`, que en `/es/mates/` está vacío. Los enlaces de los créditos llevan a la de «Organizar y evaluar».
+  En `web.js`, lo que se ve se lee con `HASH()` y se cambia con `irA()`, nunca con `location.hash`, que en `/es/mates/` está vacío. Los enlaces de dentro siguen siendo `#mates`. Los enlaces de los créditos llevan a la de «Organizar y evaluar».
   `google0f64171555c8a8ac.html` es la verificación de Google Search Console: si se borra, se pierde el acceso a sus datos.
 - Los `id` de `datos/catalogo.json` y de los apartados no se cambian: están en los
   enlaces que la gente comparte (ADR 4).

@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.51.0 · 2026-12-20
+
+- Cada aula tiene una sola dirección, también al entrar en ella desde la escuela: `/es/mates/` en lugar de `/#mates`. Los enlaces de antes siguen funcionando y pasan a la nueva.
+
 ## 1.50.0 · 2026-12-20
 
 - Las direcciones de las aulas que dan los buscadores (`/es/mates/`, en cinco idiomas) abren la escuela en esa aula, en lugar de una lista aparte.

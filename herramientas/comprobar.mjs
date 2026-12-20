@@ -11,10 +11,17 @@ const playwright = require(process.env.PLAYWRIGHT || 'playwright');
 const axe = fs.readFileSync(process.env.AXE || require.resolve('axe-core/axe.min.js'), 'utf8');
 const fallos = [];
 const temas = JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos/temas.json')));
+// Por dentro, las vistas se nombran con #, aunque un aula tenga su dirección (/es/mates/, ADR 26): DONDE() dice cuál se ve y va() lleva a
+// otra como lo hace un enlace de la página
+const POR_DENTRO = () => {
+  window.DONDE = () => { const m = location.pathname.match(/^\/(?:es|ca|gl|eu|en)\/([\w-]+)\/$/); return m ? `#${m[1]}${location.hash.length > 1 ? '/' + location.hash.slice(1) : ''}` : location.hash; };
+  window.va = (h) => { const a = document.createElement('a'); a.href = '#' + h; document.body.append(a); a.click(); a.remove(); };
+};
 for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
   const b = await playwright[nav].launch();
   for (const [ancho, alto] of [[1366, 768], [820, 1180], [390, 844]]) for (const colorScheme of ['light', 'dark']) {
     const p = await b.newPage({ viewport: { width: ancho, height: alto }, colorScheme, reducedMotion: 'reduce', locale: 'es-ES' });
+    await p.addInitScript(POR_DENTRO);
     const donde = `${nav} ${ancho} ${colorScheme}`;
     const mal = (x) => fallos.push(`${donde}: ${x}`);
     p.on('pageerror', (e) => mal(e.message));
@@ -111,13 +118,13 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       await p.waitForFunction(() => !document.querySelector('#menu').matches(':popover-open'), null, { timeout: 4000 }).catch(() => mal(`${que}: el menú de compartir no se cierra`));
     };
     // con su página propia, que lleva su imagen para las redes (ADR 21)
-    await comparte(p.locator('#tablon .lectura .pasos .compartir'), 'artículo', await p.evaluate(() => location.origin + '/blog/' + location.hash.split('/')[1] + '/'));
-    const primero = await p.evaluate(() => location.hash);
+    await comparte(p.locator('#tablon .lectura .pasos .compartir'), 'artículo', await p.evaluate(() => location.origin + '/blog/' + DONDE().split('/')[1] + '/'));
+    const primero = await p.evaluate(() => DONDE());
     await p.keyboard.press('ArrowRight');
     await p.waitForTimeout(400);
-    if ((await p.evaluate(() => location.hash)) === primero) mal('la flecha no pasa al artículo siguiente');
+    if ((await p.evaluate(() => DONDE())) === primero) mal('la flecha no pasa al artículo siguiente');
     // «Ir al blog» lleva al artículo que se lee, también al pasar a otro, y a la portada del blog desde la lista
-    const alBlog = () => p.evaluate(() => [document.querySelector('#tablon .al-blog').href, document.querySelector('#tablon .en-el-blog a')?.href, decodeURIComponent(location.hash).split('/')[1]]);
+    const alBlog = () => p.evaluate(() => [document.querySelector('#tablon .al-blog').href, document.querySelector('#tablon .en-el-blog a')?.href, decodeURIComponent(DONDE()).split('/')[1]]);
     const [arriba, abajo, cual] = await alBlog();
     if (arriba !== abajo || !arriba.includes(cual)) mal('«Ir al blog» no lleva al artículo que se está leyendo');
     await p.locator('#tablon .lectura .pasos .a-portada').click();
@@ -126,7 +133,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     if ((await alBlog())[0] !== 'https://educacion.bilateria.org/') mal('desde la lista, «Ir al blog» no lleva a la portada del blog');
     await p.keyboard.press('Escape');
     await p.waitForTimeout(600);
-    if (await p.locator('#tablon').isVisible() || (await p.evaluate(() => location.hash))) mal('el tablón no se cierra');
+    if (await p.locator('#tablon').isVisible() || (await p.evaluate(() => DONDE()))) mal('el tablón no se cierra');
     // El quiosco abre el diario, y cada titular, su noticia
     if (await p.locator('#quiosco').count()) {
       await p.locator('#quiosco').click();
@@ -140,11 +147,11 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       await comparte(p.locator('#diario .noticia:not([hidden]) .pasos .compartir'), 'noticia', await p.locator('#diario .noticia:not([hidden]) .en-el-diario a').getAttribute('href'));
       await p.keyboard.press('Escape');
       await p.waitForTimeout(600);
-      if (await p.locator('#diario').isVisible() || (await p.evaluate(() => location.hash))) mal('el diario no se cierra');
+      if (await p.locator('#diario').isVisible() || (await p.evaluate(() => DONDE()))) mal('el diario no se cierra');
     }
     for (const t of temas) {
       const total = Number(await p.locator(`#aula-${t.id} small`).evaluate((x) => parseInt(x.textContent)));
-      await p.evaluate((h) => { location.hash = h; }, t.id);
+      await p.evaluate((h) => { va(h); }, t.id);
       await p.waitForTimeout(80);
       const vistas = await p.locator('#contenido .app').count();
       if (!total || vistas !== total) mal(`${t.id}: anuncia ${total} y muestra ${vistas}`);
@@ -155,7 +162,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       await revisar(t.id);
     }
     // El gato entra en el aula, sugiere un recurso de ella al sentarse y otro al pulsarlo, que lleva a su ficha señalada; en la Biblioteca no entra
-    await p.evaluate(() => { location.hash = 'mates'; scrollTo(0, 0); });
+    await p.evaluate(() => { va('mates'); scrollTo(0, 0); });
     await p.waitForFunction(() => { const g = document.querySelector('.gato-aula'); return g && g.classList.contains('dentro') && !g.querySelector('.anda'); }, null, { timeout: 20000 }).catch(() => mal('el gato no entra en el aula'));
     if (!(await p.locator('.bocadillo a').isVisible())) mal('el gato no sugiere nada al sentarse al entrar');
     // al salir y volver a entrar, sugiere otra cosa
@@ -169,8 +176,8 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       const lejos = await p.evaluate(() => { const g = document.querySelector('.tejado .gato').getBoundingClientRect(), c = document.querySelector('.tejado .campana').getBoundingClientRect(); return Math.max(g.left - c.right, c.left - g.right); });
       await p.emulateMedia({ reducedMotion: 'reduce' });
       if (lejos < 0 || lejos > 60) mal(`el gato no queda al lado de la torre (${Math.round(lejos)} px)`);
-    } else { await p.evaluate(() => { location.hash = ''; }); await p.waitForTimeout(300); }
-    await p.evaluate(() => { location.hash = 'mates'; scrollTo(0, 0); });
+    } else { await p.evaluate(() => { va(''); }); await p.waitForTimeout(300); }
+    await p.evaluate(() => { va('mates'); scrollTo(0, 0); });
     await p.locator('.bocadillo a').waitFor({ state: 'visible', timeout: 20000 }).catch(() => {});
     if (dijo === await p.locator('.bocadillo a').getAttribute('href').catch(() => '')) mal('el gato repite lo mismo al volver a entrar');
     await p.locator('.gato-aula').click();
@@ -179,40 +186,40 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     else {
       await p.locator('.bocadillo a').click();
       await p.waitForTimeout(300);
-      if (!(await p.evaluate(() => { const d = document.querySelector('#ficha'); return d.open && location.hash.endsWith('/' + d.dataset.id) && document.querySelectorAll('.gato-aula').length === 1; }))) mal('la sugerencia del gato no abre la ficha ampliada');
+      if (!(await p.evaluate(() => { const d = document.querySelector('#ficha'); return d.open && DONDE().endsWith('/' + d.dataset.id) && document.querySelectorAll('.gato-aula').length === 1; }))) mal('la sugerencia del gato no abre la ficha ampliada');
       // al cerrarla queda la dirección del aula, para que al recargar no se vuelva a abrir
       await p.keyboard.press('Escape');
       await p.waitForTimeout(200);
-      if (await p.evaluate(() => document.querySelector('#ficha').open || location.hash.split('/').length > 2 || location.hash.split('/').pop() === document.querySelector('#ficha').dataset.id)) mal('al cerrar la ficha ampliada no queda la dirección del aula');
+      if (await p.evaluate(() => document.querySelector('#ficha').open || DONDE().split('/').length > 2 || DONDE().split('/').pop() === document.querySelector('#ficha').dataset.id)) mal('al cerrar la ficha ampliada no queda la dirección del aula');
     }
     // En la ficha ampliada, las aulas de «Está en» la cierran y llevan al recurso en esa aula, también a la que ya se ve
     for (const cual of [0, 1]) {
       const ida = await p.evaluate(() => { const f = [...document.querySelectorAll('.app')].find((x) => x.dataset.temas.split(' ').length > 1 && x.dataset.temas.split(' ')[0].includes(':')); const [t, ap] = f.dataset.temas.split(' ')[0].split(':'); return `${t}/${ap}/${f.dataset.id}`; });
-      await p.evaluate(() => { location.hash = ''; }); await p.waitForTimeout(300);
-      await p.evaluate((h) => { location.hash = h; }, ida); await p.waitForTimeout(900);
+      await p.evaluate(() => { va(''); }); await p.waitForTimeout(300);
+      await p.evaluate((h) => { va(h); }, ida); await p.waitForTimeout(900);
       const enlaceAula = p.locator('#ficha .donde a').nth(cual), destino = await enlaceAula.getAttribute('href');
       await enlaceAula.click(); await p.waitForTimeout(900);
-      const va = await p.evaluate((d) => { const id = d.split('/').pop(), f = document.querySelector(`#contenido .app[data-id="${id}"]`), r = f?.getBoundingClientRect(); return !document.querySelector('#ficha').open && location.hash.split('/')[0] === d.split('/')[0] && document.querySelector('#contenido .escena') && r.top < innerHeight && r.bottom > 0; }, destino);
+      const va = await p.evaluate((d) => { const id = d.split('/').pop(), f = document.querySelector(`#contenido .app[data-id="${id}"]`), r = f?.getBoundingClientRect(); return !document.querySelector('#ficha').open && DONDE().split('/')[0] === d.split('/')[0] && document.querySelector('#contenido .escena') && r.top < innerHeight && r.bottom > 0; }, destino);
       if (!va) mal(`«Está en» no cierra la ficha y lleva a ${destino}`);
     }
     // Los documentos con PDF o EPUB se pueden leer en PageKeeper; los demás recursos no lo ofrecen
     for (const [h, si] of [['leer/guias/miae', true], ['leer/apuntes/biologia-1', false]]) {
-      await p.evaluate(() => { location.hash = ''; }); await p.waitForTimeout(300);
-      await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(900);
+      await p.evaluate(() => { va(''); }); await p.waitForTimeout(300);
+      await p.evaluate((x) => { va(x); }, h); await p.waitForTimeout(900);
       const va = await p.evaluate(() => document.querySelector('#ficha[open]') && (document.querySelector('#ficha .leer-pk')?.href || ''));
       if (va === null || (si ? !/^https:\/\/pagekeeper\.github\.io\/#libro=https%3A.+&nombre=MIAE/.test(va) : va)) mal(`el botón de PageKeeper en ${h}: ${va}`);
       await p.keyboard.press('Escape'); await p.waitForTimeout(200);
     }
     // Un enlace a una ficha abre su aula con la ficha ampliada encima
-    await p.evaluate(() => { location.hash = ''; });
+    await p.evaluate(() => { va(''); });
     await p.waitForTimeout(200);
     const aFicha = await p.evaluate(() => { const f = [...document.querySelectorAll('.app')].find((x) => x.dataset.temas.split(' ')[0].includes(':')); const [t, ap] = f.dataset.temas.split(' ')[0].split(':'); return [`${t}/${ap}/${f.dataset.id}`, f.dataset.id]; });
-    await p.evaluate((h) => { location.hash = h; }, aFicha[0]);
+    await p.evaluate((h) => { va(h); }, aFicha[0]);
     await p.waitForTimeout(900);
     if (!(await p.evaluate((id) => document.querySelector('#ficha').open && document.querySelector('#ficha').dataset.id === id, aFicha[1]))) mal('un enlace a una ficha no la abre ampliada');
     await p.keyboard.press('Escape');
     await p.waitForTimeout(200);
-    await p.evaluate(() => { location.hash = 'leer'; });
+    await p.evaluate(() => { va('leer'); });
     await p.waitForTimeout(300);
     if (await p.locator('.gato-aula').count()) mal('el gato entra en la Biblioteca, donde ya está dibujado');
     // El buzón (ADR 25): se ve entero, sin tapar aulas ni el quiosco; se escribe, se envía y, si falla, no se pierde lo escrito
@@ -228,12 +235,12 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.route('**/buzon/enviar.php', (r) => { cartas.push(new URLSearchParams(r.request().postData())); return r.fulfill({ status: estadoBuzon, headers: { 'access-control-allow-origin': '*' }, body: '{}' }); });
     await p.locator('.buzon-fachada .dibujo-buzon').click();
     await p.waitForTimeout(150);
-    if (await p.evaluate(() => location.hash !== '#buzon' || !document.querySelector('#buzon').open || !document.querySelector('#buzon .sobre-recurso').hidden)) mal('el buzón de la fachada no abre su hoja');
+    if (await p.evaluate(() => DONDE() !== '#buzon' || !document.querySelector('#buzon').open || !document.querySelector('#buzon .sobre-recurso').hidden)) mal('el buzón de la fachada no abre su hoja');
     await revisar('buzón');
     await p.locator('.enviar-buzon').click();
     if (cartas.length) mal('el buzón envía un mensaje vacío');
     await p.keyboard.press('Escape'); await p.waitForTimeout(150);
-    if (await p.evaluate(() => location.hash || document.querySelector('#buzon').open)) mal('el buzón no se cierra con Escape');
+    if (await p.evaluate(() => DONDE() || document.querySelector('#buzon').open)) mal('el buzón no se cierra con Escape');
     await p.goto(base + '#' + temas[0].id); await p.waitForTimeout(150);
     const suFicha = await p.evaluate(() => { const f = document.querySelector('#contenido .app'); f.querySelector('.abrir').click(); return { id: f.dataset.id, nombre: f.querySelector('strong').textContent }; });
     await p.locator('#ficha .avisar').click(); await p.waitForTimeout(150);
@@ -250,36 +257,36 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.keyboard.press('Escape'); await p.waitForTimeout(150);
     if (!(await p.evaluate(() => document.querySelector('#ficha').open && !document.querySelector('#buzon').open))) mal('al cerrar el buzón no se vuelve a la ficha');
     await p.locator('#ficha .avisar').click(); await p.locator('.nota-buzon a').click(); await p.waitForTimeout(200);
-    if (await p.evaluate(() => location.hash !== '#creditos' || document.querySelector('#buzon').open || document.querySelector('#ficha').open)) mal('«Privacidad» del buzón no lleva a los créditos');
+    if (await p.evaluate(() => DONDE() !== '#creditos' || document.querySelector('#buzon').open || document.querySelector('#ficha').open)) mal('«Privacidad» del buzón no lleva a los créditos');
     await p.unroute('**/buzon/enviar.php');
     await p.goto(base + '#'); await p.waitForTimeout(150);
     // El cartel lleva a «Sobre el autor», con su título y los enlaces de fuera en otra pestaña
-    await p.evaluate(() => { location.hash = ''; scrollTo(0, 0); });
+    await p.evaluate(() => { va(''); scrollTo(0, 0); });
     await p.waitForTimeout(100);
     await p.locator('.cartel-autor').click();
     await p.waitForTimeout(150);
-    if (await p.evaluate(() => location.hash !== '#autor' || !document.querySelector('#contenido .escena use[href="#d-despacho"]') || !document.querySelector('#contenido .salir-arriba') || !document.querySelector('#contenido .plano') || !document.querySelector('#contenido .perfiles a')
+    if (await p.evaluate(() => DONDE() !== '#autor' || !document.querySelector('#contenido .escena use[href="#d-despacho"]') || !document.querySelector('#contenido .salir-arriba') || !document.querySelector('#contenido .plano') || !document.querySelector('#contenido .perfiles a')
       || [...document.querySelectorAll('#contenido .autor a')].some((a) => !a.getAttribute('href').startsWith('#') && a.target !== '_blank'))) mal('el cartel no lleva a «Sobre el autor»');
     // un solo corcho a la vista, en la pared o abajo, y sin pisar la placa
     if (await p.evaluate(() => { const c = [...document.querySelectorAll('#contenido .perfiles')].filter((x) => x.checkVisibility()); if (c.length !== 1) return true;
       const a = c[0].getBoundingClientRect(), b = document.querySelector('#contenido .placa').getBoundingClientRect(); return a.left < b.right && a.top < b.bottom && b.top < a.bottom; })) mal('el corcho de los perfiles no se ve bien');
     await revisar('autor');
     for (const h of ['nuevas', 'azar', 'creditos']) {
-      await p.evaluate((x) => { location.hash = x; }, h);
+      await p.evaluate((x) => { va(x); }, h);
       await p.waitForTimeout(80);
       if (h !== 'creditos' && (await p.locator('#contenido .app').count()) < 3) mal(`${h} no muestra aplicaciones`);
       await revisar(h);
     }
     // Una etiqueta lleva a la ficha en su aula, a la vista y sin ampliarla, y las elegidas se comparten con un enlace que las muestra
-    await p.evaluate(() => { location.hash = 'ia'; });
+    await p.evaluate(() => { va('ia'); });
     await p.waitForTimeout(100);
     await p.locator('#contenido .donde a:visible').first().click();
     await p.waitForTimeout(150);
-    if (!(await p.evaluate(() => { const id = location.hash.split('/').pop(), f = document.querySelector(`#contenido .app[data-id="${CSS.escape(id)}"]`), r = f?.getBoundingClientRect();
+    if (!(await p.evaluate(() => { const id = DONDE().split('/').pop(), f = document.querySelector(`#contenido .app[data-id="${CSS.escape(id)}"]`), r = f?.getBoundingClientRect();
       return f && !document.querySelector('#ficha').open && r.top < innerHeight && r.bottom > 0; }))) mal('la etiqueta no lleva a la ficha en su aula');
     await revisar('ficha en su aula');
     // El aula en la que se está se comparte con su página propia (ADR 21)
-    await comparte(p.locator('.linea .acciones'), 'aula', await p.evaluate(() => location.origin + '/aula/' + location.hash.slice(1).split('/')[0] + '/'));
+    await comparte(p.locator('.linea .acciones'), 'aula', await p.evaluate(() => location.origin + '/aula/' + DONDE().slice(1).split('/')[0] + '/'));
     await p.locator('.linea .acciones').click();
     await p.getByText('Elegir varios recursos').click();
     for (const i of [0, 1]) await p.locator('#contenido .app .abrir').nth(i).click();
@@ -287,7 +294,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await revisar('eligiendo');
     const dos = await p.locator('#contenido .app').evaluateAll((x) => x.slice(0, 2).map((y) => y.dataset.id).join(','));
     await p.getByText('Salir', { exact: true }).click();
-    await p.evaluate((x) => { location.hash = 'apps=' + x; }, dos);
+    await p.evaluate((x) => { va('apps=' + x); }, dos);
     await p.waitForTimeout(100);
     if ((await p.locator('#contenido .app').count()) !== 2) mal('el enlace de varias no las muestra');
     await revisar('selección');
@@ -302,7 +309,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.locator('.letras button').last().click(); await p.waitForTimeout(1500);
     if (!(await p.evaluate(() => { const r = [...document.querySelectorAll('#contenido .rotulo')].at(-1).getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 2; }))) mal('la última letra del vestíbulo no lleva a su grupo');
     await p.evaluate(() => scrollTo(0, 0)); await p.locator('.bocadillo a').click({ timeout: 8000 }).catch(() => mal('el gato no sugiere nada en el vestíbulo')); await p.waitForTimeout(400);
-    if (await p.evaluate(() => !location.hash.startsWith('#todas/') || !document.querySelector('#ficha').open)) mal('la sugerencia del gato en el vestíbulo no abre su ficha');
+    if (await p.evaluate(() => !DONDE().startsWith('#todas/') || !document.querySelector('#ficha').open)) mal('la sugerencia del gato en el vestíbulo no abre su ficha');
     await p.keyboard.press('Escape'); await p.waitForTimeout(200);
     await p.fill('#q', 'estadística');
     await p.waitForTimeout(150);
@@ -323,7 +330,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.locator('.letrero-plano').click(); await p.waitForTimeout(400);
     if (await p.evaluate(() => !document.querySelector('#tablon').open || document.querySelector('#q-blog').value !== 'latex' || !document.querySelector('#tablon .encontrados').children.length)) mal('el letrero del plano no abre el tablón con lo buscado');
     await p.locator('#tablon .cerrar').click(); await p.waitForTimeout(400);
-    if (await p.evaluate(() => document.querySelector('#tablon').open || location.hash !== '#buscar=latex')) mal('al cerrar el tablón no se vuelve a la búsqueda');
+    if (await p.evaluate(() => document.querySelector('#tablon').open || DONDE() !== '#buscar=latex')) mal('al cerrar el tablón no se vuelve a la búsqueda');
     // Las fichas no llevan botón de compartir: pulsarlas abre la ficha ampliada, que se comparte y se cierra con Escape
     if (await p.locator('#contenido .app > .compartir').count()) mal('quedan fichas o artículos con botón de compartir');
     const primera = p.locator('#contenido .app:not(.articulo)').first();
@@ -369,6 +376,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
   for (const [ancho, alto] of [[1366, 768], [390, 844]]) for (const l of ['ca', 'gl', 'eu', 'en']) {
     const colorScheme = l === 'eu' || l === 'gl' ? 'dark' : 'light';
     const p = await b.newPage({ viewport: { width: ancho, height: alto }, colorScheme, reducedMotion: 'reduce', locale: 'es-ES' });
+    await p.addInitScript(POR_DENTRO);
     const donde = `${nav} ${ancho} ${colorScheme} ${l}`;
     const mal = (x) => fallos.push(`${donde}: ${x}`);
     p.on('pageerror', (e) => mal(e.message));
@@ -396,11 +404,11 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.goto(base + '?lang=' + l); await p.locator('#letrero').click(); await p.waitForTimeout(400);
     await revisar('tablón');
     // Al cerrarse, el tablón vuelve atrás en el historial: hay que esperar a que acabe antes de ir a otra parte
-    await p.keyboard.press('Escape'); await p.waitForFunction(() => !location.hash && !document.querySelector('#tablon').open);
+    await p.keyboard.press('Escape'); await p.waitForFunction(() => !DONDE() && !document.querySelector('#tablon').open);
     await p.goto(base + '?lang=' + l + '#mates');
     await p.selectOption('#idioma', 'es');
-    const vuelve = await p.waitForFunction(() => document.querySelector('#contenido .volver')?.textContent.trim() === 'Todas las aulas' && location.search + location.hash === '?lang=es#mates', null, { timeout: 5000 }).then(() => true, () => false);
-    if (!vuelve) mal(`el selector no vuelve al castellano en la misma aula (${await p.evaluate(() => [location.search + location.hash, document.querySelector('#contenido .volver')?.textContent, document.documentElement.lang, document.querySelector('#idioma').value].join(' | '))})`);
+    const vuelve = await p.waitForFunction(() => document.querySelector('#contenido .volver')?.textContent.trim() === 'Todas las aulas' && location.pathname === '/es/mates/', null, { timeout: 5000 }).then(() => true, () => false);
+    if (!vuelve) mal(`el selector no vuelve al castellano en la misma aula (${await p.evaluate(() => [location.pathname + location.search + location.hash, document.querySelector('#contenido .volver')?.textContent, document.documentElement.lang, document.querySelector('#idioma').value].join(' | '))})`);
     await p.close();
   }
   await b.close();
@@ -446,7 +454,7 @@ const articulo = JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos/blog.json')))
 if (!fs.existsSync(path.join(RAIZ, `blog/${articulo.slug}/index.html`))) fallos.push(`falta la página para compartir «${articulo.titulo}»`);
 {
   const b = await playwright.chromium.launch(), p = await b.newPage({ locale: 'es-ES' });
-  for (const [ir, llega] of [['aula/mates/', '/#mates'], ['aula/mates/?lang=ca#funciones', '/?lang=ca#mates/funciones'], [`blog/${articulo.slug}/`, `/#blog/${articulo.slug}`]]) {
+  for (const [ir, llega] of [['aula/mates/', '/es/mates/'], ['aula/mates/?lang=ca#funciones', '/ca/mates/#funciones'], ['#mates', '/es/mates/'], ['?lang=gl#mates/funciones', '/gl/mates/#funciones'], [`blog/${articulo.slug}/`, `/#blog/${articulo.slug}`]]) {
     await p.goto(base + ir);
     const ok = await p.waitForFunction((x) => location.pathname + location.search + location.hash === x, llega, { timeout: 5000 }).then(() => true, () => false);
     if (!ok) fallos.push(`${ir} no lleva a ${llega} (${await p.evaluate(() => location.pathname + location.search + location.hash)})`);
@@ -491,7 +499,7 @@ if (!fs.existsSync(path.join(RAIZ, `blog/${articulo.slug}/index.html`))) fallos.
         await p.locator('#tema').click();
       }
       await p.locator('.entrar').click();
-      const entra = await p.waitForFunction((x) => location.pathname + location.search + location.hash === x && document.querySelector('#rotulo'), `/?lang=${l}#${t.id}`, { timeout: 8000 }).then(() => true, () => false);
+      const entra = await p.waitForFunction((x) => location.pathname + location.search + location.hash === x && document.querySelector('#rotulo'), `/${l}/${t.id}/`, { timeout: 8000 }).then(() => true, () => false);
       if (!entra) mal('no entra en el aula de la escuela');
       else if ((await p.evaluate(() => document.querySelector('link[rel=canonical]').href)) !== `${SITIO}?lang=${l}`) mal('la portada no pone la dirección oficial de su idioma');
       // Y lo normal: en esa dirección se abre la escuela, en el aula, con los datos de la página en la cabecera
@@ -507,8 +515,8 @@ if (!fs.existsSync(path.join(RAIZ, `blog/${articulo.slug}/index.html`))) fallos.
         if (cab !== debe) mal(`su título o su dirección oficial no son los suyos: ${cab}`);
         if (await p.evaluate(() => document.querySelectorAll('#fichas, .hoja-diario').length)) mal('lleva lo que no se ve en el aula');
         const otro = temas[(i + 1) % temas.length].id;
-        await p.locator(`#contenido .plano a[href="#${otro}"]`).click(); await p.waitForFunction((x) => location.hash === '#' + x, otro, { timeout: 5000 });
-        if (!(await ahora()).startsWith(`/?lang=${l}#${otro} `)) mal(`el plano no lleva a otra aula: ${await ahora()}`);
+        await p.locator(`#contenido .plano a[href="#${otro}"]`).click(); await p.waitForFunction((x) => location.pathname === x, `/${l}/${otro}/`, { timeout: 5000 });
+        if (!(await ahora()).startsWith(`/${l}/${otro}/ `)) mal(`el plano no lleva a otra aula: ${await ahora()}`);
         if (!(await p.locator('#fichas').count())) mal('no devuelve lo apartado');
         await p.goBack(); await queda('atrás no vuelve al aula', `/${r} ${nombre}`);
         await p.locator('#contenido .volver').click(); await queda('no se sale a la fachada', `/?lang=${l}`);
@@ -516,6 +524,7 @@ if (!fs.existsSync(path.join(RAIZ, `blog/${articulo.slug}/index.html`))) fallos.
         await p.locator('#q').fill('latex'); await p.waitForFunction(() => location.hash === '#buscar=latex' && document.querySelector('#contenido .app'), null, { timeout: 5000 });
         await abre(r); await p.locator('#contenido .plano a[href="#blog"]').click(); await p.waitForFunction(() => document.querySelector('#tablon').open && location.hash === '#blog', null, { timeout: 5000 });
         await p.locator('#tablon .cerrar').click(); await queda('al cerrar el tablón', `/${r} ${nombre}`);
+        if (t.apartados?.length > 1) { const x = t.apartados[1][0]; await abre(`${r}#${x}`); if (!(await p.waitForFunction((y) => { const c = document.querySelector('#apartado-' + y)?.getBoundingClientRect().top; return c >= 0 && c < innerHeight * 0.7; }, x, { timeout: 4000 }).then(() => true, () => false))) mal(`no baja al apartado ${x}`); await p.evaluate(() => scrollTo(0, 0)); }
         const a = LENGUAS[(i + 1) % 5]; await p.locator('#idioma').selectOption(a); await p.waitForFunction((x) => location.pathname === x, `/${a}/${t.id}/`, { timeout: 5000 });
         if (await p.evaluate(() => document.documentElement.lang) !== a) mal('el selector no cambia el idioma');
       } catch (e) { mal(`la escuela desde su dirección: ${e.message.split('\n')[0]} (${await ahora().catch(() => '')})`); }
