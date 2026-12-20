@@ -284,7 +284,8 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       await revisar(h);
     }
     // Una etiqueta lleva a la ficha en su aula, a la vista y sin ampliarla, y las elegidas se comparten con un enlace que las muestra
-    await p.evaluate(() => { va('ia'); });
+    // (en el móvil, las etiquetas salen en lo buscado, no en las aulas; ADR 31)
+    await p.evaluate((x) => { va(x); }, ancho === 390 ? 'buscar=chatbots' : 'ia');
     await p.waitForTimeout(100);
     await p.locator('#contenido .donde a:visible').first().click();
     await p.waitForTimeout(150);
@@ -387,10 +388,27 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.fill('#q', 'zzzz');
     await p.waitForTimeout(150);
     if (!/Ningún/.test(await p.locator('#rotulo').innerText())) mal('el buscador no avisa cuando no hay resultados');
+    // Lo dicho de otra forma también se encuentra y, si no hay nada exacto, sale lo más parecido sin contarlo como resultado (ADR 30)
+    const busca = async (q) => { await p.evaluate((x) => va('buscar=' + encodeURIComponent(x)), q); await p.waitForFunction((x) => document.querySelector('#rotulo')?.textContent.includes(x), q, { timeout: 5000 });
+      return p.evaluate(() => ({ ids: [...document.querySelectorAll('#contenido .filas:not(.parecidas) .app')].map((f) => f.dataset.id), parecidas: document.querySelectorAll('#contenido .parecidas .app').length, apps: document.querySelector('[data-en=apps]').firstChild.textContent })); };
+    const dicho = await busca('sortear alumnos'); if (!dicho.ids.includes('selector-nombres')) mal('«sortear alumnos» no encuentra el selector de nombres');
+    const exacta = await busca('"sortear alumnos"'); if (exacta.ids.length || exacta.parecidas) mal('una frase entre comillas encuentra lo que no la lleva');
+    const cerca = await busca('calcular nota media de la evaluación'); if (!cerca.parecidas || cerca.apps !== '0') mal('sin nada exacto, no sale lo más parecido: ' + JSON.stringify(cerca));
+    // En el móvil, las fichas van una por fila, la Biblioteca en columnas y el buscador ocupa la fila al usarlo (ADR 31)
+    if (ancho === 390) {
+      const filas = async (id) => { await p.evaluate((x) => va(x), id); await p.waitForTimeout(250); return p.evaluate(() => { const f = [...document.querySelectorAll('#contenido .rejilla .app')]; return { una: f[0].offsetTop !== f[1].offsetTop, extras: f.some((e) => [...e.querySelectorAll(':scope > .relacion, :scope > .tambien')].some((x) => x.offsetHeight)) }; }); };
+      const mates = await filas('mates'), leer = await filas('leer');
+      if (!mates.una || mates.extras || leer.una) mal('las fichas del móvil no van como deben: ' + JSON.stringify({ mates, leer }));
+      await p.locator('#q').focus(); const ancha = await p.evaluate(() => document.querySelector('#q').offsetWidth); await p.locator('#q').blur();
+      if (ancha < 290) mal(`en el móvil, el buscador mide ${ancha} px al usarlo`);
+    }
     await p.close();
   }
   // Los otros idiomas: la página entera traducida, sin nada que se salga y sin fallos de accesibilidad, en un aula, en una
   // búsqueda y con el tablón abierto; y el selector cambia el idioma sin perder lo que se ve
+  // Las búsquedas de prueba (ADR 30): nueve de cada diez enseñan un recurso adecuado entre los cinco primeros
+  const { medir } = await import('./busquedas.mjs'), medida = medir(JSON.parse(fs.readFileSync(path.join(RAIZ, 'herramientas/busquedas.json'), 'utf8')));
+  if (medida.conParecidas < medida.casos * 0.9) mal(`el buscador solo acierta ${medida.conParecidas} de ${medida.casos} búsquedas de prueba: ` + medida.fallos.map((f) => f.q).join(' · '));
   const { TEXTOS } = await import('data:text/javascript,' + encodeURIComponent(fs.readFileSync(path.join(RAIZ, 'recursos/textos.js'), 'utf8').replace('const TEXTOS = window.TEXTOS', 'export const TEXTOS')));
   for (const [ancho, alto] of [[1366, 768], [390, 844]]) for (const l of ['ca', 'gl', 'eu', 'en']) {
     const colorScheme = l === 'eu' || l === 'gl' ? 'dark' : 'light';

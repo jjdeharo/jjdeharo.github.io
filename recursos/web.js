@@ -31,7 +31,8 @@
   const llano = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   const el = (etiqueta, atributos = {}, ...hijos) => { const n = document.createElement(etiqueta); for (const k in atributos) n.setAttribute(k, atributos[k]); n.append(...hijos); return n; };
   const volver = () => { const a = el('a', { class: 'volver', href: '#' }); a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>'; a.append(T('todas_aulas')); return a; };
-  const rejilla = (lista, clase = '') => el('div', { class: ('rejilla ' + clase).trim() }, ...lista);
+  // Las fichas de recursos, en el móvil, una por fila (.filas, ADR 31)
+  const rejilla = (lista, clase = 'filas') => el('div', { class: ('rejilla ' + clase).trim() }, ...lista);
   // Por orden alfabético, sin contar los signos del principio: «¿Con tilde o sin tilde?», en la C
   const sinSignos = (f) => f.dataset.nombre.replace(/^[^\p{L}\p{N}]+/u, '');
   const alfabetico = (a, b) => sinSignos(a).localeCompare(sinSignos(b), 'es');
@@ -323,7 +324,7 @@
     vista.classList.remove('ancha');
     vista.style.setProperty('--pared', t.pared); vista.style.setProperty('--letra', t.texto);
     const fichasDe = (t) => [true, false].flatMap((si) => fichas.filter((f) => f.dataset.temas.split(' ').some((x) => x.split(':')[0] === t.id) && (f.dataset.temas.split(/[ :]/)[0] === t.id) === si)); // primero, las que tienen este tema como principal
-    const apps = el('div', { class: 'apps' });
+    const apps = el('div', { class: 'apps' }), forma = t.id === 'leer' ? '' : 'filas'; // en el móvil, la Biblioteca va en columnas (ADR 31)
     const franja = el('div', { class: 'franja' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, t.nombre), botonAcciones(() => [compartirEsto(t.nombre, () => paginaAula(t.id)),
       [elegirOpcion(), aOtraAula()]])));
     const cabeza = el('div', { class: 'cabeza' }, franja);
@@ -339,8 +340,8 @@
         b.onclick = () => { elegido = id; marcar(); document.getElementById('apartado-' + id).scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth' }); };
         return b;
       })));
-      apps.append(...llenos.flatMap(([id, nombre, lista]) => [el('div', { class: 'rotulo', id: 'apartado-' + id }, el('h3', {}, nombre), el('small', {}, String(lista.length), el('span', { class: 'oculto' }, T('sr_recursos'))), botonCompartir(nombre, () => paginaAula(t.id, '#' + id), true)), rejilla(lista)]));
-    } else { franja.append(el('p', {}, t.frase)); apps.append(rejilla(fichasDe(t))); }
+      apps.append(...llenos.flatMap(([id, nombre, lista]) => [el('div', { class: 'rotulo', id: 'apartado-' + id }, el('h3', {}, nombre), el('small', {}, String(lista.length), el('span', { class: 'oculto' }, T('sr_recursos'))), botonCompartir(nombre, () => paginaAula(t.id, '#' + id), true)), rejilla(lista, forma)]));
+    } else { franja.append(el('p', {}, t.frase)); apps.append(rejilla(fichasDe(t), forma)); }
     etiquetas(t.id);
     apps.append(plano(t));
     contenido.replaceChildren(escena(t, fichasDe(t).length), cabeza, apps);
@@ -390,13 +391,13 @@
       d.hidden = !quedan; d.classList.toggle('tambien', Boolean(aula));
     }
   }
-  // Una fila de aplicaciones al azar, o dos si caben pocas en cada una, y un botón para cambiarlas
+  // Una fila de aplicaciones al azar, dos si caben pocas en cada una o seis si van de una en una, y un botón para cambiarlas
   function verAzar() {
     const lista = [...fichas];
     for (let i = lista.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [lista[i], lista[j]] = [lista[j], lista[i]]; }
     verLista(T('al_azar'), lista.splice(0, 12));
     const caja = contenido.querySelector('.rejilla'), porFila = getComputedStyle(caja).gridTemplateColumns.split(' ').length;
-    const vistas = [...caja.children].slice(0, porFila < 4 ? porFila * 2 : porFila);
+    const vistas = [...caja.children].slice(0, porFila === 1 ? 6 : porFila < 4 ? porFila * 2 : porFila);
     caja.replaceChildren(...vistas);
     const otras = el('button', { type: 'button', class: 'otras' }, T('otros'));
     otras.onclick = () => { verAzar(); contenido.querySelector('.otras').focus(); };
@@ -470,8 +471,13 @@
     const { frases, palabras } = consulta(texto), d = (f) => f.dataset;
     const puntos = (f) => palabras.reduce((s, p) => s + (d(f).nombre.startsWith(p) ? 5 : con(d(f).nombre, p) ? 4 : con(d(f).cerca, p) ? 3 : con(d(f).buscar, p) ? 1 : 0), 0) +
       frases.reduce((s, x) => s + (tiene(d(f).nombre, x) ? 5 : tiene(d(f).cerca, x) ? 3 : 1), 0);
-    return fichas.filter((f) => palabras.every((p) => d(f).buscar.includes(p)) && frases.every((x) => tiene(d(f).buscar, x)))
-      .map((f) => [puntos(f), f]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
+    const posibles = fichas.filter((f) => frases.every((x) => tiene(d(f).buscar, x)));
+    const todas = posibles.filter((f) => palabras.every((p) => (p.length > 2 ? d(f).buscar.includes(p) : con(d(f).buscar, p)))).map((f) => [puntos(f), f]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
+    if (!palabras.length) return { halladas: todas, parecidas: [] };
+    // Después, las que lo dicen de otra forma, y si no hay ninguna, las más parecidas (recursos/busqueda.js, ADR 30)
+    const { justas, parecidas } = BUSQUEDA.ordenar(posibles.map((f) => ({ f, nombre: d(f).nombre, cerca: d(f).cerca, buscar: d(f).buscar })), palabras, LANG);
+    const halladas = [...new Set([...todas, ...justas.map((x) => x.f)])];
+    return { halladas, parecidas: halladas.length ? [] : parecidas.map((x) => x.f) };
   }
   // En el blog, las palabras tienen que empezar como lo buscado (si no, «ia» saldría en casi todos los resúmenes):
   // primero las que lo llevan en el título, después en las categorías y etiquetas, luego en el resumen y al final solo en
@@ -544,13 +550,13 @@
     medir();
   }
   function verBusqueda(texto) {
-    const halladas = buscar(texto), hallados = buscarArticulos(texto);
+    const { halladas, parecidas } = buscar(texto), hallados = buscarArticulos(texto), cercanas = parecidas.filter((f) => buscarEn[lugar(f)]);
     const cuantos = { apps: 0, biblioteca: 0, blog: hallados.length };
     for (const f of halladas) cuantos[lugar(f)]++;
     const vistas = halladas.filter((f) => buscarEn[lugar(f)]), leidos = buscarEn.blog ? hallados : [];
     const n = vistas.length + leidos.length, ocultos = halladas.length + hallados.length - n;
     const rotulo = n ? T('con', resultados(n), texto) : T('ningun_resultado', texto);
-    const nota = n ? '' : !Object.values(buscarEn).some(Boolean) ? T('marca_donde') : ocultos ? T('hay_sin_marcar') : T('prueba_otra');
+    const nota = n ? '' : !Object.values(buscarEn).some(Boolean) ? T('marca_donde') : ocultos ? T('hay_sin_marcar') : cercanas.length ? T('nada_exacto') : T('prueba_otra');
     hecha = { texto, vistas };
     etiquetas('');
     if (!contenido.querySelector('.escena.conserjeria') || contenido.dataset.lengua !== LANG) salaBusqueda();
@@ -561,11 +567,12 @@
     for (const s of contenido.querySelectorAll('[data-en]')) s.replaceChildren(String(cuantos[s.dataset.en]), el('span', { class: 'oculto' }, T('sr_resultados', cuantos[s.dataset.en])));
     // Si salen las dos cosas, cada una con su rótulo
     const titular = (nombre, cuenta) => el('div', { class: 'rotulo' }, el('h3', {}, nombre), el('small', {}, String(cuenta), el('span', { class: 'oculto' }, T('sr_resultados', cuenta))));
-    const ambos = vistas.length && leidos.length;
+    const ambos = (vistas.length || cercanas.length) && leidos.length;
     const nombres = LUGARES.filter(([id]) => id !== 'blog' && vistas.some((f) => lugar(f) === id)).map((x) => T(x[1])).join(T('y'));
     const con = leidos.length ? { blog: leidos.length } : {};
     for (const f of vistas) for (const id of new Set(f.dataset.temas.split(' ').map((x) => x.split(':')[0]))) con[id] = (con[id] || 0) + 1;
     contenido.querySelector('.apps').replaceChildren(...(nota ? [el('p', { class: 'nota' }, nota)] : []),
+      ...(cercanas.length ? [titular(T('lo_parecido'), cercanas.length), rejilla(cercanas, 'filas parecidas')] : []),
       ...(vistas.length ? [...(ambos ? [titular(nombres, vistas.length)] : []), rejilla(vistas)] : []),
       ...(leidos.length ? [...(ambos ? [titular(T('articulos_blog'), leidos.length)] : []), rejilla(leidos.map(tarjeta), 'articulos')] : []), plano(CONSERJERIA, con));
     document.title = `${rotulo}. Escuela Bilateria`;
@@ -699,13 +706,11 @@
     const imagen = f.querySelector('.objeto').cloneNode(true); imagen.querySelector('.captura').removeAttribute('loading');
     const cerrar = el('button', { type: 'button', class: 'cerrar', 'aria-label': T('cerrar') }); cerrar.innerHTML = icono('cerrar');
     cerrar.onclick = () => ficha.close();
-    // «Abrir», si lo que abre es el PDF, en el idioma de la página cuando lo hay
-    const archivos = JSON.parse(f.dataset.archivo || '{}'), lengua = archivos[LANG] ? LANG : 'es';
-    const destino = Object.values(archivos).includes(abrir.href) ? archivos[lengua] : abrir.href;
-    const ir = el('a', { class: 'abrir-app', href: destino, target: '_blank', rel: 'noopener' }); ir.innerHTML = icono('abrir'); ir.append(el('span', {}, T('abrir_app')));
+    const ir = el('a', { class: 'abrir-app', href: abrir.href, target: '_blank', rel: 'noopener' }); ir.innerHTML = icono('abrir'); ir.append(el('span', {}, T('abrir_app')));
     const compartir = botonCompartir(nombre, () => abrir.href, f); compartir.append(el('span', {}, T('compartir')));
     // Los documentos con PDF o EPUB, además, en PageKeeper, en el idioma de la página si lo hay. El nombre con que se guarda
     // lleva el idioma si hay varios: PageKeeper no vuelve a descargar un libro con el nombre de otro que ya tiene
+    const archivos = JSON.parse(f.dataset.archivo || '{}'), lengua = archivos[LANG] ? LANG : 'es';
     let leer = '';
     if (archivos[lengua]) {
       const comoSeGuarda = nombre + (Object.keys(archivos).length > 1 ? ` (${lengua})` : '');
@@ -945,7 +950,7 @@
     const ids = h.startsWith('apps=') ? h.slice(5).split(',') : [];
     const texto = h.startsWith('buscar=') ? h.slice(7) : '';
     const dentro = Boolean(t || texto || ids.length || ['todas', 'nuevas', 'azar', 'creditos', 'autor'].includes(h) || h.startsWith('todas/'));
-    portada.hidden = cesped.hidden = dentro; vista.hidden = !dentro; document.body.classList.toggle('dentro', dentro);
+    portada.hidden = cesped.hidden = dentro; vista.hidden = !dentro; document.body.classList.toggle('dentro', dentro); $('header').classList.toggle('buscando', HASH().startsWith('#buscar='));
     if (document.activeElement !== q) q.value = texto;
     if (t) verTema(t);
     else if (h.split('/')[0] === 'todas') verVestibulo();

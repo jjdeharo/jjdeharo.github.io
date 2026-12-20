@@ -23,7 +23,6 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
 - Un documento con un PDF o EPUB libre lleva `archivo` en el catálogo, la dirección o una por idioma, y su ficha ofrece
   leerlo en PageKeeper (ADR 19, con las condiciones). Al sacar una versión nueva del documento (el MIAE lleva el número en
   el nombre del archivo; en Zenodo cambia el del registro), se cambia también ahí. `construir.mjs` avisa si uno ya no está.
-- Los capítulos de ODITE llevan en `url` y en `archivo` su copia de `recursos/documentos/`, no Zenodo, que obliga a descargar el PDF (ADR 19).
 - Si una colección reúne aplicaciones independientes (Conexión en Directo), cada una
   tiene su ficha, además de la de la colección.
 - `relacionados` solo une recursos relacionados directamente: uno hecho a partir del otro, otra versión de la misma
@@ -70,6 +69,7 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   escribe, `verBusqueda` solo cambia lo que cambia; la sala no se rehace.
 - «Todo» (`#todas`) es el vestíbulo (`dibujos/vestibulo.mjs`, ADR 24). Los grupos de letras se calculan solos: no hay que tocarlos al añadir recursos. El gato, Schrödinger, vive allí en una caja (`dibujos/caja.mjs`, ADR 28); su broma no se explica en ningún texto de la página.
 - Los dibujos van dentro de la página: las clases de sus piezas no pueden llamarse como las de la página (`.cabeza` es la barra fija de las aulas); llevan el nombre del dibujo delante (`dormido-cabeza`).
+- A cada recurso nuevo se le ponen en `buscar` (`datos/catalogo.json`) las palabras con que lo pediría un docente que no conoce su nombre («pasar lista», «hacer grupos»). Los sinónimos y las palabras de relleno están en `recursos/busqueda.js`; tras tocarlos, `node herramientas/busquedas.mjs --todo` (ADR 30).
 - La escuela se instala como aplicación (ADR 22). El ámbito, en `manifest.webmanifest` y al registrar `sw.js`, es `/index.html`, nunca `/`:
   con `/` abarcaría todas las webs de `jjdeharo.github.io`.
 - La valla (ADR 14) muestra los avisos de Juanjo de `datos/valla.json` alternados con las novedades, de modo que sus avisos ocupan la mitad del tiempo; sin avisos vigentes, solo las novedades. Cuando

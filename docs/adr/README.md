@@ -35,3 +35,5 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [27](0027-el-diario-se-publica-aunque-falle-un-detalle.md) | El Diario y el blog se publican aunque falle un detalle de aspecto, y se avisa | aceptado |
 | [28](0028-el-gato-vive-en-una-caja-en-el-vestibulo.md) | El gato, Schrödinger, vive en una caja en el vestíbulo | aceptado |
 | [29](0029-un-viento-suave-mueve-la-portada.md) | Un viento suave mueve el cartel, la bandera y los árboles | aceptado |
+| [30](0030-el-buscador-entiende-otras-palabras.md) | El buscador entiende lo dicho con otras palabras | aceptado |
+| [31](0031-en-el-movil-las-fichas-van-una-por-fila.md) | En el móvil, las fichas van una por fila | aceptado |

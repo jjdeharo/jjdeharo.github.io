@@ -74,7 +74,7 @@ mano. Con `npm install`, `npx playwright install chromium firefox` y
 
 En el catálogo, `tipo` dice en qué objeto se enseña el recurso; `vce` es la fecha con la que la aplicación figura en Vibe Coding
 Educativo, de donde se toma su dirección; `temas`, uno o más, el primero el
-principal (`"ciencias:genetica"` es el tema y su apartado); `buscar`, palabras que
+principal (`"ciencias:genetica"` es el tema y su apartado); `buscar`, palabras corrientes que
 no salen en la ficha y deben encontrarla; `recorte`, el trozo de dibujo que hace
 de imagen cuando no se puede hacer una captura; `orden`, un número para que una
 colección y sus aplicaciones salgan delante y seguidas; `coleccion`, en cada pieza de una colección, el `id` de

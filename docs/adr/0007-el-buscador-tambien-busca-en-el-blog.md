@@ -42,6 +42,7 @@ desmarcar dónde se busca, con todo marcado de entrada.
 - La tarjeta de un artículo lleva su miniatura a la izquierda, el título, la fecha, el resumen
   en tres líneas y sus categorías y etiquetas. Toda la tarjeta abre el artículo, que desde el 10-12-2026 se lee en el tablón (ADR 8); cada
   etiqueta busca los artículos que la llevan. Los que no tienen portada llevan una «B».
+- Desde el 20-12-2026, en las aplicaciones y la Biblioteca se encuentra también lo dicho con otras palabras ([ADR 30](0030-el-buscador-entiende-otras-palabras.md)).
 
 ## Alternativas descartadas
 

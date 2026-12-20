@@ -30,9 +30,6 @@ menú, y ampliar la ficha.
   hacen GitHub Pages y Zenodo, en Zenodo solo con la dirección de su API (`/api/records/N/files/X.pdf/content`, que
   PageKeeper admite desde la 1.8.3), y la carpeta `libros/` de bilateria.org, con su `.htaccess`. No lo llevan los libros
   de pago, los que son una página web ni «Ciudadanía e identidad digital», que está en la librería del ministerio.
-- Los capítulos de Juanjo en las publicaciones de ODITE se abren directamente en su PDF (20-12-2026, pedido por Juanjo), en el idioma
-  de la página si lo hay. Son copias en `recursos/documentos/`, porque Zenodo no deja ver el PDF en el navegador: lo descarga
-  (`Content-Disposition: attachment`). El registro de Zenodo, con su DOI, sigue siendo el de referencia para citarlos.
 - La aplicación se abre desde «Abrir», en la ficha ampliada, o directamente desde la ficha con Ctrl, Mayúsculas o la
   rueda del ratón (en otra pestaña), como cualquier enlace. Mientras se eligen varias, pulsar la ficha la marca.
 - Primero solo la imagen ampliaba la ficha, con una lupa que salía al pasar el ratón (y siempre en las pantallas

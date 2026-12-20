@@ -1,5 +1,13 @@
 # Cambios
 
+## 1.58.0 · 2026-12-20
+
+- El buscador entiende lo que se escribe con otras palabras («sortear alumnos», «formar equipos», «unir pdf»), en los cinco idiomas, no cuenta las de relleno y, si no hay nada exacto, enseña lo más parecido.
+- «ia» y otras búsquedas de una o dos letras ya no encuentran palabras que las llevan dentro, como «historia».
+- En el móvil, las fichas van una por fila, menos en la Biblioteca, y las aulas quedan bastante más cortas. Los relacionados y las otras aulas están en la ficha ampliada.
+- En el móvil, al buscar desde un aula, el buscador ocupa toda la fila.
+- El botón «Acciones» pulsado se lee bien en todas las aulas.
+
 ## 1.57.1 · 2026-12-20
 
 - El viento de la portada se ve mejor: el cartel «Sobre el autor» se balancea el triple y las rachas son más seguidas.

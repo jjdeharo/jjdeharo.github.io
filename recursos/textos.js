@@ -127,6 +127,8 @@ TEXTOS.es = {
   marca_donde: 'Marca dónde quieres buscar.',
   hay_sin_marcar: 'Hay resultados en lo que no está marcado.',
   prueba_otra: 'Prueba con otra palabra o entra en un aula.',
+  nada_exacto: 'No hay nada exacto. Abajo tienes lo más parecido.',
+  lo_parecido: 'Lo más parecido',
   esta_busqueda: 'esta búsqueda',
   // Compartir y elegir varios
   compartir: 'Compartir',
@@ -304,6 +306,8 @@ TEXTOS.ca = {
   marca_donde: 'Marca on vols cercar.',
   hay_sin_marcar: 'Hi ha resultats als llocs que no has marcat.',
   prueba_otra: 'Prova amb una altra paraula o entra en una aula.',
+  nada_exacto: 'No hi ha res exacte. A sota tens el que més s’hi assembla.',
+  lo_parecido: 'El que més s’hi assembla',
   esta_busqueda: 'aquesta cerca',
   // Compartir i triar-ne diversos
   compartir: 'Compartir',
@@ -481,6 +485,8 @@ TEXTOS.gl = {
   marca_donde: 'Marca onde queres buscar.',
   hay_sin_marcar: 'Hai resultados nas opcións que non marcaches.',
   prueba_otra: 'Proba con outra palabra ou entra nunha aula.',
+  nada_exacto: 'Non hai nada exacto. Abaixo tes o máis parecido.',
+  lo_parecido: 'O máis parecido',
   esta_busqueda: 'esta busca',
   // Compartir e escoller varios
   compartir: 'Compartir',
@@ -658,6 +664,8 @@ TEXTOS.eu = {
   marca_donde: 'Markatu non bilatu nahi duzun.',
   hay_sin_marcar: 'Markatu gabeko ataletan ere badaude emaitzak.',
   prueba_otra: 'Saiatu beste hitz batekin edo sartu ikasgela batean.',
+  nada_exacto: 'Ez dago zehatz-mehatz horrelakorik. Behean dituzu antzekoenak.',
+  lo_parecido: 'Antzekoenak',
   esta_busqueda: 'bilaketa hau',
   // Compartir y elegir varios
   compartir: 'Partekatu',
@@ -835,6 +843,8 @@ TEXTOS.en = {
   marca_donde: 'Choose where to search.',
   hay_sin_marcar: 'There are matches in the sections you left unchecked.',
   prueba_otra: 'Try another word or open a classroom.',
+  nada_exacto: 'Nothing matches exactly. The closest matches are below.',
+  lo_parecido: 'Closest matches',
   esta_busqueda: 'this search',
   // Sharing and selecting multiple resources
   compartir: 'Share',

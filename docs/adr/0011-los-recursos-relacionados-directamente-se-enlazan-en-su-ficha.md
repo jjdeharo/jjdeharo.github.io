@@ -25,6 +25,7 @@ dicen que un recurso está hecho a partir de otro, ni que dos son versiones de l
   que ya no está activo (la web METEC, fuente del cuaderno de María).
 - Si dos recursos relacionados se llaman igual, se cambia el nombre de uno: el asistente de los recursos
   adaptativos pasó a llamarse «Asistente de recursos adaptativos».
+- En el móvil, la línea sale solo en la ficha ampliada ([ADR 31](0031-en-el-movil-las-fichas-van-una-por-fila.md)).
 
 ## Alternativas descartadas
 

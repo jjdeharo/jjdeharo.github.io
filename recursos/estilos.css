@@ -488,7 +488,7 @@ main { flex: 1; display: flex; flex-direction: column; }
   color: inherit; font: 700 1rem Lexend, sans-serif; cursor: pointer; }
 .acciones svg, .abrir-app svg, .leer-pk svg, .avisar svg, #ficha .cerrar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .acciones svg { stroke-width: 3; }
-.acciones:hover, .acciones[aria-expanded=true] { background: color-mix(in srgb, currentColor, transparent 80%); }
+.acciones:hover, .acciones[aria-expanded=true] { background: color-mix(in srgb, currentColor, transparent 88%); box-shadow: inset 0 0 0 2px color-mix(in srgb, currentColor, transparent 50%); }
 #menu hr { margin: 6px 4px; border: 0; border-top: 1px solid color-mix(in srgb, var(--tinta), transparent 82%); }
 /* La ficha ampliada */
 #ficha { width: min(760px, 100vw - 24px); max-width: none; max-height: calc(100svh - 24px); padding: 0; border: 2px solid var(--borde); border-radius: 12px; background: var(--hoja); color: var(--tinta); overflow: auto; box-shadow: 0 22px 60px #000a; }
@@ -763,6 +763,20 @@ footer p { margin: 0; text-align: center; }
   .losa { height: 42px; padding: 0 12px; font-size: .86rem; }
   .rejilla { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
   .app strong { font-size: .93rem; padding: 0 9px; } .app > span { font-size: .82rem; padding: 0 9px; } .app .donde { padding: 8px 9px 0; }
+  /* Las fichas, una por fila, con el objeto a la izquierda (ADR 31); lo relacionado y en qué otras aulas está, en la ficha ampliada.
+     La Biblioteca sigue en dos columnas, por las portadas (sin .filas) */
+  .app > .relacion, .app > .donde.tambien { display: none; }
+  .filas { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .filas > .app { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-content: center; justify-items: start; min-height: 84px; padding: 9px 0; }
+  .filas > .app > .objeto { grid-row: 1 / span 5; width: 88px; margin: 0 8px; align-self: center; align-items: center; }
+  .filas > .app > :not(.objeto, .elegir) { grid-column: 2; }
+  .filas > .app > .abrir strong, .filas > .app > span, .filas > .app > .donde { padding-left: 2px; padding-right: 12px; }
+  .filas > .app > :is(.pago, .cuaderno) { margin-left: 2px; }
+  .eligiendo .filas > .app { padding-right: 44px; }
+  /* Al buscar desde dentro de la escuela, el buscador ocupa toda la fila: se esconden el nombre, el idioma y el sol */
+  .dentro header { min-height: 59px; }
+  .dentro header:is(:has(#q:focus), .buscando) :is(.idioma, #tema) { display: none; }
+  .dentro header:is(:has(#q:focus), .buscando) h1 { width: auto; font-size: 0; } .dentro header:is(:has(#q:focus), .buscando) .escudo { width: 34px; height: 34px; }
 }
 /* Donde no cabe en el tejado, el letrero de los grupos está plantado en el césped */
 @media (max-width: 800px) {
