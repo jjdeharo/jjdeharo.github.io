@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.58.1 · 2026-12-20
+
+- Los capítulos de ODITE vuelven a abrir su PDF, en el idioma de la página si lo hay (la 1.58.0 lo había deshecho por error).
+
 ## 1.58.0 · 2026-12-20
 
 - El buscador entiende lo que se escribe con otras palabras («sortear alumnos», «formar equipos», «unir pdf»), en los cinco idiomas, no cuenta las de relleno y, si no hay nada exacto, enseña lo más parecido.

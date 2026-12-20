@@ -23,6 +23,7 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
 - Un documento con un PDF o EPUB libre lleva `archivo` en el catálogo, la dirección o una por idioma, y su ficha ofrece
   leerlo en PageKeeper (ADR 19, con las condiciones). Al sacar una versión nueva del documento (el MIAE lleva el número en
   el nombre del archivo; en Zenodo cambia el del registro), se cambia también ahí. `construir.mjs` avisa si uno ya no está.
+- Los capítulos de ODITE llevan en `url` y en `archivo` su copia de `recursos/documentos/`, no Zenodo, que obliga a descargar el PDF (ADR 19).
 - Si una colección reúne aplicaciones independientes (Conexión en Directo), cada una
   tiene su ficha, además de la de la colección.
 - `relacionados` solo une recursos relacionados directamente: uno hecho a partir del otro, otra versión de la misma
@@ -84,3 +85,4 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   traducción) no lo necesita: basta con que `construir.mjs` acabe sin avisos.
 - Un formulario o una ventana en la que se escribe se prueba en el móvil con el teclado en pantalla abierto: la página se
   tiene que poder desplazar. La 1.47.0 se retiró el mismo día por esto, aunque se había probado en tamaño de móvil.
+- Si se trabaja en una copia de la carpeta, los cambios no se devuelven copiando los archivos encima: otra sesión puede haber publicado desde esta misma carpeta, y `git fetch` no lo avisa. Se mira que `HEAD` sea el de cuando se hizo la copia y, si no, se juntan con `git merge-file` (el 20-12-2026 se deshizo así un cambio ajeno).
