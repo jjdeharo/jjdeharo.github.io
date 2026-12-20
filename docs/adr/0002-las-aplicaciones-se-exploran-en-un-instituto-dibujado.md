@@ -29,6 +29,8 @@ clase», y ahora en su sitio hay una valla con las novedades ([ADR 14](0014-otro
 grupos de Telegram son letreros del tejado (en el móvil, el de los grupos está en el
 césped, porque arriba no caben los nombres). El nombre del autor no forma parte del
 título: va en la línea pequeña de debajo.
+- **La letra de los letreros secundarios es pequeña a propósito** (los nombres de los grupos de Telegram y la prensa, entre 8 y
+  11 px): así no compiten con las aulas. Lo confirmó Juanjo el 20-12-2026, cuando se le propuso agrandarla.
 
 El tema claro u oscuro es el del sistema al abrir la página. Lo cambian, solo para esa
 visita, el sol y la luna, que forman parte del paisaje: de día está el sol y de noche la
