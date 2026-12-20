@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Las páginas de las aulas para los buscadores (ADR 26): una por aula e idioma, en LL/ID/ (es/mates/, ca/mates/…), con sus
-// recursos escritos en el HTML. Además, el mapa del sitio y robots.txt. Lo llama construir.mjs: nada de esto se edita a mano.
+// Las páginas de las aulas para los buscadores (ADR 26): una por aula e idioma, en LL/ID/ (es/mates/, ca/mates/…), que abren la
+// escuela en esa aula. Llevan además sus recursos escritos en el HTML, para los buscadores que no ejecutan el programa y por si
+// la escuela no se puede cargar. Además, el mapa del sitio y robots.txt. Lo llama construir.mjs: nada de esto se edita a mano.
 import fs from 'node:fs';
 import { AULAS } from '../dibujos/aulas.mjs';
 import { COMUN } from '../dibujos/objetos.mjs';
@@ -10,6 +11,42 @@ const NOMBRES = { es: 'Castellano', ca: 'Català', gl: 'Galego', eu: 'Euskara', 
 const REGION = { es: 'es_ES', ca: 'ca_ES', gl: 'gl_ES', eu: 'eu_ES', en: 'en_GB' };
 const ENTRAR = { es: 'Entrar en la escuela', ca: 'Entra a l’escola', gl: 'Entrar na escola', eu: 'Sartu eskolan', en: 'Enter the school' };
 const ESCUDO = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 24 32 6l28 18z" fill="#d85a3f"/><path d="M8 24h48v36H8z" fill="#f3b73b"/><path d="M13 28h17v12H13z" fill="#4b3f83"/><path d="M34 28h17v12H34z" fill="#9fdcc0"/><path d="M13 45h17v12H13z" fill="#ff9d7e"/><path d="M34 45h17v12H34z" fill="#3f7fd0"/></svg>';
+// Trae la portada y la pone en lugar de la lista, con los datos de esta página en la cabecera; <base> hace que todo lo demás se
+// busque desde la portada. Mientras llega no se ve la lista (como mucho 3 s); si ya se ha empezado a usar, se deja. Pieza a pieza
+// y en el orden de siempre (estilos, página, programa), no con document.write, que en Firefox a veces deja el programa sin arrancar
+const ABRIR = `(() => {
+  const d = document, r = d.documentElement, l = r.lang;
+  let usada = false;
+  const ver = () => r.classList.remove('abriendo'), usar = () => { usada = !r.classList.contains('abriendo'); };
+  r.classList.add('abriendo'); setTimeout(ver, 3000);
+  const USOS = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
+  for (const e of USOS) addEventListener(e, usar, { passive: true });
+  const lista = new Promise((s) => { if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', s); else s(); });
+  const carga = (n) => new Promise((s) => { n.onload = n.onerror = s; d.head.append(n); });
+  const copia = (n) => { const x = d.createElement(n.localName); for (const a of n.attributes) x.setAttribute(a.name, a.value); x.textContent = n.textContent; return x; };
+  (async () => {
+    const x = await fetch('/index.html');
+    if (!x.ok) return ver();
+    const n = new DOMParser().parseFromString(await x.text(), 'text/html');
+    await lista;
+    if (usada) return;
+    const viejos = [...d.querySelectorAll('link[rel=stylesheet]')], base = d.createElement('base');
+    const nuevos = [...n.querySelectorAll('link[rel=stylesheet]')].map((e) => { const c = copia(e); c.href = new URL(e.getAttribute('href'), location.origin).href; c.media = 'print'; return c; });
+    await Promise.all(nuevos.map(carga)); // sin aplicarlos, para no descolocar la lista si aún se ve
+    if (usada) return;
+    for (const e of USOS) removeEventListener(e, usar);
+    r.classList.add('abriendo');
+    base.href = '/?lang=' + l; d.head.prepend(base);
+    for (const e of viejos) e.remove();
+    for (const e of nuevos) e.media = 'all';
+    for (const e of n.head.children) if (!e.matches('meta[charset], meta[name=viewport], meta[name=author], meta[name=description], meta[property^="og:"], meta[name^="twitter:"], title, link[rel=alternate], link[rel=stylesheet], link[rel=icon]')) d.head.append(copia(e));
+    const programas = [...n.body.querySelectorAll('script[src]')];
+    for (const e of programas) e.remove();
+    d.body.replaceWith(d.adoptNode(n.body));
+    for (const e of programas) await carga(copia(e));
+    ver();
+  })().catch(ver);
+})();`;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const corto = (n) => +n.toFixed(2);
 
@@ -63,7 +100,8 @@ ${alternar}
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="${REGION[l]}">
 <meta name="twitter:card" content="summary_large_image">
-<script>document.documentElement.dataset.tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';</script>
+<script>document.documentElement.dataset.tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+${ABRIR}</script>
 </head>
 <body style="--pared:${t.pared};--letra:${t.texto}">
 <svg class="defs" width="0" height="0" aria-hidden="true"><defs>

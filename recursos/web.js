@@ -3,6 +3,7 @@
 // (uno de sus apartados), #todas, #nuevas, #azar, #creditos,
 // #buzon (el buzón, para escribir al autor), #buzon/id (sobre ese recurso),
 // #blog (el tablón del blog), #blog/artículo (uno, para leerlo), #diario (el Diario de IA Educativa del día), #diario/noticia, #buscar=palabras (en las aplicaciones, la Biblioteca y el blog) o #apps=una,otra (las que alguien ha elegido para compartirlas).
+// Además, cada aula tiene su dirección en cada idioma, /es/mates/, que abre la escuela en ella (ADR 26): la que dan los buscadores.
 // El idioma lo elige la cabecera de la página (?lang= o el del navegador) y lo cambia el selector, sin recargar (ADR 9).
 'use strict';
 (() => {
@@ -12,6 +13,13 @@
   const T = (k, ...a) => { const v = (window.TEXTOS[LANG] || {})[k] ?? window.TEXTOS.es[k]; return typeof v === 'function' ? v(...a) : v; };
   const temas = JSON.parse($('#temas').textContent);
   const fichas = [...document.querySelectorAll('#fichas .app')];
+  // En /es/mates/ se está como en #mates. Su página (paginas.mjs) trae la escuela con <base> en la portada: al ir a otro sitio se
+  // pasa allí sin recargar. HASH() dice qué se ve, e irA() lleva a otra vista, se esté donde se esté
+  const aulaDe = () => { const m = location.pathname.match(/^\/(?:es|ca|gl|eu|en)\/([\w-]+)\/$/); return m && temas.some((t) => t.id === m[1]) ? m[1] : ''; };
+  const HASH = () => location.hash || (aulaDe() && '#' + aulaDe());
+  const avisarCambio = () => dispatchEvent(new HashChangeEvent('hashchange'));
+  const irA = (h) => { if (!aulaDe()) { location.hash = h; return; } history.pushState(null, '', document.baseURI + (h.length > 1 ? (h[0] === '#' ? h : '#' + h) : '')); avisarCambio(); };
+  const suya = aulaDe() && { id: aulaDe(), lang: LANG, titulo: document.title };
   const articulos = JSON.parse($('#blog').textContent);
   const q = $('#q'), portada = $('#portada'), cesped = $('.cesped'), vista = $('#vista'), contenido = $('#contenido');
   const llano = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
@@ -70,7 +78,7 @@
       porLaPuerta = true;
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       e.preventDefault(); salir.classList.add('abierta');
-      setTimeout(() => { location.hash = ''; }, 450);
+      setTimeout(() => irA(''), 450);
     });
     const e = el('div', { class: 'escena' }, el('p', { class: 'placa', 'aria-hidden': 'true' }, t.nombre), salir,
       ...(t.frase ? [el('div', { class: 'aula-corcho', 'aria-hidden': 'true' }, el('p', { class: 'aula-frase' }, t.frase), el('p', { class: 'aula-total' }, el('b', {}, String(n)), T('recursos', n).replace(String(n), '').trim()))] : []));
@@ -370,7 +378,7 @@
   function verLista(rotulo, lista, nota, clase) {
     vista.classList.add('ancha');
     etiquetas('');
-    contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), ...(lista.length ? [botonAcciones(() => [compartirEsto(rotulo, () => enlace(location.hash.slice(1))), [elegirOpcion()]])] : [])), el('p', { class: 'nota' }, ...(nota || [])), rejilla(lista, clase)));
+    contenido.replaceChildren(el('div', { class: 'apps' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, rotulo), ...(lista.length ? [botonAcciones(() => [compartirEsto(rotulo, () => enlace(HASH().slice(1))), [elegirOpcion()]])] : [])), el('p', { class: 'nota' }, ...(nota || [])), rejilla(lista, clase)));
     document.title = `${rotulo}. Escuela Bilateria`;
   }
 
@@ -427,7 +435,7 @@
     fetch('recursos/blog/textos.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
       if (!d) return;
       cuerpos = d;
-      if (location.hash.startsWith('#buscar=')) pintar();
+      if (HASH().startsWith('#buscar=')) pintar();
       if (qBlog.value.trim()) buscarEnElBlog();
     }).catch(() => {});
   }
@@ -481,7 +489,7 @@
       c.onchange = () => { buscarEn[id] = c.checked; verBusqueda(hecha.texto); };
       return el('label', {}, c, T(clave), el('small', { 'data-en': id }));
     }));
-    const acciones = botonAcciones(() => [compartirEsto(T('esta_busqueda'), () => enlace(location.hash.slice(1))), [...(hecha.vistas.length ? [elegirOpcion()] : []), aOtraAula(contenido.querySelector('.plano.buscado') ? 'donde_hay' : 'ir_aula')]]);
+    const acciones = botonAcciones(() => [compartirEsto(T('esta_busqueda'), () => enlace(HASH().slice(1))), [...(hecha.vistas.length ? [elegirOpcion()] : []), aOtraAula(contenido.querySelector('.plano.buscado') ? 'donde_hay' : 'ir_aula')]]);
     contenido.replaceChildren(escena(t, 0), el('div', { class: 'cabeza' }, el('div', { class: 'franja' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }), acciones)), casillas), el('div', { class: 'apps' }));
     contenido.dataset.lengua = LANG;
     medir();
@@ -531,10 +539,10 @@
   };
   const icono = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONO[n]}</svg>`;
   // Sin el idioma: quien lo recibe ve la página en el suyo
-  const enlace = (h) => location.origin + location.pathname.replace(/index\.html$/, '') + '#' + h; // la aplicación instalada se abre en /index.html (ADR 22)
+  const enlace = (h) => location.origin + '/#' + h; // también desde /es/mates/ (ADR 26) y /index.html, la aplicación instalada (ADR 22)
   // Un aula, uno de sus apartados o un artículo se comparten con su página propia (aula/id/, aula/id/#apartado, blog/artículo/),
   // que lleva su imagen y su título para las redes y pasa enseguida a su sitio aquí (ADR 21)
-  const pagina = (ruta) => new URL(ruta, location.href.replace(/[?#].*$/, '')).href;
+  const pagina = (ruta) => new URL('/' + ruta, location.origin).href;
   const menu = $('#menu'), barra = $('#barra');
   let abridor = null, desde = 0;
   // que: lo que se comparte; direccion: función que da su enlace; varias: si ofrece elegir más (o la ficha de la que se parte)
@@ -668,9 +676,9 @@
   // Al seguir un enlace de dentro se cierra; si se había abierto con la dirección de la ficha, al cerrarla queda la del
   // aula (o del apartado), para que al recargar no se vuelva a abrir
   let bajoElBuzon = null; // la dirección con la ficha abierta debajo del buzón: al volver de él a ella, no se cierra
-  addEventListener('hashchange', () => { const h = bajoElBuzon; bajoElBuzon = null; if (h === location.hash) return; if (ficha.open && !location.hash.endsWith('/' + ficha.dataset.id)) ficha.close(); });
+  addEventListener('hashchange', () => { const h = bajoElBuzon; bajoElBuzon = null; if (h === HASH()) return; if (ficha.open && !HASH().endsWith('/' + ficha.dataset.id)) ficha.close(); });
   ficha.addEventListener('close', () => {
-    const h = location.hash;
+    const h = HASH();
     if (ficha.dataset.id && h.endsWith('/' + ficha.dataset.id)) { const aula = h.slice(0, h.lastIndexOf('/')); history.replaceState(history.state, '', aula); antes = decodeURIComponent(aula.slice(1)); }
   });
 
@@ -687,13 +695,13 @@
   addEventListener('popstate', () => {
     if (!cerrando) return;
     cerrando = false;
-    if (ventanaDe(decodeURIComponent(location.hash.slice(1)))) history.replaceState(null, '', location.pathname + location.search);
+    if (ventanaDe(decodeURIComponent(HASH().slice(1)))) history.replaceState(null, '', location.pathname + location.search);
     cambiar();
   });
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#blog"], a[href^="#diario"], a[href^="#buzon"]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button || !ventanaDe(a.getAttribute('href').slice(1)) || !HTMLDialogElement.prototype.showModal) return;
-    e.preventDefault(); bajoElBuzon = ficha.open ? location.hash : null; ir(decodeURIComponent(a.getAttribute('href').slice(1)));
+    e.preventDefault(); bajoElBuzon = ficha.open ? HASH() : null; ir(decodeURIComponent(a.getAttribute('href').slice(1)));
   });
   for (const [id, ventana, abre] of ventanas) {
     // El letrero lleva al blog si no hay JavaScript; con él, abre el tablón
@@ -702,7 +710,7 @@
       e.preventDefault(); e.stopPropagation(); ir(id);
     });
     ventana.addEventListener('close', () => {
-      if (ventanaDe(decodeURIComponent(location.hash.slice(1)))?.[0] !== id) return;
+      if (ventanaDe(decodeURIComponent(HASH().slice(1)))?.[0] !== id) return;
       const hondo = history.state?.hondo || 0;
       if (hondo) { cerrando = true; history.go(-hondo); return; }
       history.replaceState(null, '', location.pathname + location.search);
@@ -877,9 +885,9 @@
     qBlog.value = a.dataset.buscar; buscarEnElBlog(); ir('blog');
   }, true);
 
-  let antes = '', porLaPuerta = false, saleElGato = () => {};
+  let antes = '', visto = HASH(), porLaPuerta = false, saleElGato = () => {};
   function pintar() {
-    const h = decodeURIComponent(location.hash.slice(1));
+    const h = decodeURIComponent(HASH().slice(1));
     const t = temas.find((x) => x.id === h.split('/')[0]);
     const ids = h.startsWith('apps=') ? h.slice(5).split(',') : [];
     const texto = h.startsWith('buscar=') ? h.slice(7) : '';
@@ -897,6 +905,7 @@
       verLista(r.length ? T('seleccion', cuantas(r.length)) : T('ya_no_estan'), r);
     } else if (texto) verBusqueda(texto);
     else document.title = T('titulo_pagina');
+    if (suya && aulaDe() === suya.id && LANG === suya.lang) document.title = suya.titulo;
     antes = h;
     if (ventanaDe(h)) abrirVentana(h);
     if (porLaPuerta && !dentro) saleElGato();
@@ -905,8 +914,9 @@
 
   // Al entrar en un aula o salir de ella, el dibujo crece o vuelve a su sitio
   function cambiar() {
+    visto = HASH();
     contarVista();
-    const h = decodeURIComponent(location.hash.slice(1));
+    const h = decodeURIComponent(HASH().slice(1));
     // El tablón y el diario se abren, cambian y se cierran sobre lo que se estaba viendo, sin más cambios
     for (const [id, ventana] of ventanas) if (ventana.open && ventanaDe(h)?.[0] !== id) ventana.close();
     if (ventanaDe(h)) { abrirVentana(h); return; }
@@ -923,9 +933,16 @@
     const nombrar = (si) => { if (dibujo) dibujo.style.viewTransitionName = si && !portada.hidden ? 'aula' : ''; };
     nombrar(true);
     const tr = document.startViewTransition(() => { nombrar(false); pintar(); despues(); nombrar(true); });
+    tr.ready.catch(() => {}); // si se va a otro sitio antes de que empiece, el navegador la salta: no es un fallo
     tr.finished.finally(() => nombrar(false));
   }
   addEventListener('hashchange', cambiar);
+  // Entre /es/mates/ y la portada: los enlaces de dentro pasan sin recargar, y atrás y adelante, también
+  document.addEventListener('click', (e) => {
+    const a = aulaDe() && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.button && e.target.closest('a[href^="#"]');
+    if (a) { e.preventDefault(); irA(a.getAttribute('href')); }
+  });
+  if (suya) addEventListener('popstate', () => setTimeout(() => { if (HASH() !== visto) avisarCambio(); }));
 
   // #mates/funciones: el aula, en ese apartado. #mates/funciones/id (o #tema/id, si el aula no tiene apartados): además,
   // la ficha de ese recurso, ampliada; al cerrarla se está en el aula, a su altura (ADR 12 y 19). Las etiquetas de aula
@@ -937,12 +954,12 @@
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     soloLlevar = a.getAttribute('href');
     if (!ficha.open) return;
-    if (soloLlevar === location.hash) { e.preventDefault(); irAlApartado(); } // ya se está en esa aula
+    if (soloLlevar === HASH()) { e.preventDefault(); irAlApartado(); } // ya se está en esa aula
     else ficha.dataset.id = ''; // al cerrarse no cambia la dirección: lo hace el enlace
     ficha.close();
   });
   function irAlApartado() {
-    const [tid, uno, dos] = decodeURIComponent(location.hash.slice(1)).split('/');
+    const [tid, uno, dos] = decodeURIComponent(HASH().slice(1)).split('/');
     const [id, ficha] = temas.find((x) => x.id === tid)?.apartados ? [uno, dos] : ['', uno];
     const r = id && !vista.hidden && document.getElementById('apartado-' + id);
     const f = ficha && !vista.hidden && ((r && r.nextElementSibling) || contenido).querySelector(`.app[data-id="${CSS.escape(ficha)}"]`);
@@ -955,7 +972,7 @@
     if (f) {
       f.scrollIntoView({ block: 'center', behavior: 'instant' });
       f.querySelector('.abrir')?.focus({ preventScroll: true });
-      const llevar = decodeURIComponent(soloLlevar.slice(1)) === decodeURIComponent(location.hash.slice(1));
+      const llevar = decodeURIComponent(soloLlevar.slice(1)) === decodeURIComponent(HASH().slice(1));
       soloLlevar = '';
       if (!llevar) verFicha(f);
     }
@@ -965,10 +982,10 @@
   let volverA = '';
   q.addEventListener('input', () => {
     const v = q.value.trim();
-    const h = location.hash;
+    const h = HASH();
     if (!h.startsWith('#buscar=')) volverA = h;
-    if (v.length >= 2) { const n = '#buscar=' + encodeURIComponent(v); if (h.startsWith('#buscar=')) { history.replaceState(null, '', n); pintar(); } else location.hash = n; }
-    else if (!v && h.startsWith('#buscar=')) location.hash = volverA || '#';
+    if (v.length >= 2) { const n = '#buscar=' + encodeURIComponent(v); if (h.startsWith('#buscar=')) { history.replaceState(null, '', n); pintar(); } else irA(n); }
+    else if (!v && h.startsWith('#buscar=')) irA(volverA || '#');
   });
   q.addEventListener('keydown', (e) => { if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); } });
   $('#buscador').addEventListener('submit', (e) => { e.preventDefault(); q.blur(); });
@@ -1199,33 +1216,45 @@
     bCompartir.textContent = T('compartir'); bSalir.textContent = T('salir'); contar();
     ponTema(raiz.dataset.tema);
     for (const a of document.querySelectorAll('footer a:not([href^="#"])')) { a.target = '_blank'; a.rel = 'noopener'; }
-    descripcion.content = LANG === 'es' ? descripcionEs : `${T('subtitulo')}. ${T('recursos', descripcionEs.match(/\d+/)[0])}.`;
+    if (!suya) descripcion.content = LANG === 'es' ? descripcionEs : `${T('subtitulo')}. ${T('recursos', descripcionEs.match(/\d+/)[0])}.`;
     $('#idioma').value = LANG; $('#idioma-codigo').textContent = LANG.toUpperCase();
   }
   $('#idioma').addEventListener('change', (e) => {
     LANG = e.target.value;
     // El elegido va en la dirección, para que se mantenga al recargar; no se guarda en el navegador
-    const u = new URL(location.href); u.searchParams.set('lang', LANG);
+    const u = new URL(location.href);
+    if (aulaDe()) u.pathname = `/${LANG}/${aulaDe()}/`; else u.searchParams.set('lang', LANG);
+    if (suya) $('base').href = '/?lang=' + LANG;
     history.replaceState(history.state, '', u);
     ponerIdioma();
     // La lista del blog y el artículo abierto se rehacen con los textos nuevos
     archivo.querySelectorAll('h4, ul').forEach((n) => n.remove()); leyendo = '';
     if (qBlog.value) buscarEnElBlog();
-    const h = decodeURIComponent(location.hash.slice(1));
+    const h = decodeURIComponent(HASH().slice(1));
     antes = '\u0000'; pintar();
     if (!ventanaDe(h) && !vista.hidden) irAlApartado();
   });
   ponerIdioma();
   document.documentElement.classList.remove('traduciendo');
   pintar();
-  if (location.hash.includes('/')) addEventListener('load', () => setTimeout(irAlApartado, 60));
+  if (HASH().includes('/')) addEventListener('load', () => setTimeout(irAlApartado, 60));
+  // En las páginas de las aulas, las fichas de las demás y las noticias del Diario, que no se ven, se apartan hasta que alguien usa
+  // la página: con ellas, las 70 llevarían casi el mismo texto y los buscadores podrían tomarlas por copias (ADR 26)
+  if (suya) {
+    const USOS = ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'focusin', 'wheel', 'change', 'hashchange', 'popstate'];
+    const apartados = ['#fichas', '.hoja-diario'].map($).filter(Boolean).map((n) => { const sitio = document.createComment(''); n.replaceWith(sitio); return [n, sitio]; });
+    const devolver = () => { for (const u of USOS) removeEventListener(u, devolver, true); for (const [n, sitio] of apartados) sitio.replaceWith(n); };
+    for (const u of USOS) addEventListener(u, devolver, true);
+  }
 
   // El contador (ADR 13; la cuenta, en la plantilla): cada vista suma con una ruta que es su dirección sin el # y un
   // título en castellano. Las búsquedas suman todas juntas, sin las palabras, y las selecciones también
   const VISTAS = { blog: 'Tablón del blog', buzon: 'Buzón', diario: 'Diario de IA Educativa', todas: 'Toda la escuela', autor: 'Sobre el autor', nuevas: 'Últimos recursos', azar: 'Al azar', creditos: 'Créditos' };
   function contarVista() {
-    const h = decodeURIComponent(location.hash.slice(1)), [id, resto] = h.split('/');
+    const h = decodeURIComponent(HASH().slice(1)), [id, resto] = h.split('/');
     if (!h) window.contarVisita('/', 'Portada');
+    // Las de los buscadores, cada una por su lado: /es/mates
+    else if (aulaDe() && !location.hash) window.contarVisita(`/${LANG}/${id}`, `${temasEs.get(id).nombre} (página en ${{ es: 'castellano', ca: 'catalán', gl: 'gallego', eu: 'euskera', en: 'inglés' }[LANG]})`);
     else if (temasEs.has(id)) window.contarVisita('/' + id, temasEs.get(id).nombre);
     else if (id === 'blog' && resto) window.contarVisita('/blog/' + resto, articulos.find((a) => a.slug === resto)?.titulo || resto);
     else if (VISTAS[id]) window.contarVisita('/' + id, VISTAS[id]);

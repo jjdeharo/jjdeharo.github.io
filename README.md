@@ -10,7 +10,7 @@ En castellano, català, galego, euskara e inglés: abre en el idioma del navegad
 
 No usa cookies. Cuenta las visitas sin datos de quien visita (ADR 13) y solo pide datos a quien escribe en el buzón (ADR 25).
 
-Cada aula tiene además una página sencilla en cada idioma, para los buscadores (`es/mates/`, `ca/mates/`…; ADR 26). Las hace
+Cada aula tiene además su dirección en cada idioma, para los buscadores (`es/mates/`, `ca/mates/`…; ADR 26), que abre la escuela en esa aula. Las hace
 `herramientas/paginas.mjs`, con `sitemap.xml` y `robots.txt`, al montar la página.
 
 ## De dónde salen las aplicaciones

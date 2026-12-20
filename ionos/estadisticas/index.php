@@ -213,7 +213,7 @@ if (isset($_GET['datos'])) {
     [$paginas, $titulos] = abiertos($desde, $hoy);
     arsort($paginas);
     $top = [];
-    foreach (array_slice($paginas, 0, 30, true) as $r => $c) {
+    foreach (array_slice($paginas, 0, 100, true) as $r => $c) {
         $top[] = ['ruta' => $r, 'titulo' => $titulos[$r] ?? '', 'n' => $c];
     }
     [$recursos, $nombres] = abiertos($desde, $hoy, 'r', 'n');
@@ -467,10 +467,10 @@ form.entrar button { margin-top:1rem; font:inherit; font-weight:600; padding:.55
     if(datos && datos.tipo!==d.tipo) elegida=null;
     datos=d;
     grafica();
-    // Cada página, con su enlace (la ruta es la dirección de IES Bilateria sin el #), menos las búsquedas y las selecciones
+    // Cada página, con su enlace (la ruta es la dirección de la escuela sin el #; las de los buscadores, /es/mates, la suya), menos las búsquedas y las selecciones
     var WEB='https://jjdeharo.github.io/';
     el('top').innerHTML = d.top.length ? d.top.map(function(p){
-      var t=texto(p.titulo||p.ruta), sin=p.ruta==='/buscar'||p.ruta==='/seleccion', url=WEB+(p.ruta==='/' ? '' : '#'+p.ruta.slice(1));
+      var t=texto(p.titulo||p.ruta), sin=p.ruta==='/buscar'||p.ruta==='/seleccion', url=WEB+(p.ruta==='/' ? '' : /^\/(es|ca|gl|eu|en)\//.test(p.ruta) ? p.ruta.slice(1)+'/' : '#'+p.ruta.slice(1));
       return '<tr><td>'+(sin ? t : '<a href="'+texto(url)+'" target="_blank" rel="noopener">'+t+'</a>')+'<small>'+texto(p.ruta)+'</small></td><td class="n">'+fmt.format(p.n)+'</td></tr>';
     }).join('') : '<tr><td>Todavía no hay visitas en este periodo.</td></tr>';
     // Cada recurso lleva a su ficha en IES Bilateria

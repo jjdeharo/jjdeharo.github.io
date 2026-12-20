@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="en" href="https://jjdeharo.github.io/en/directo/">
 <link rel="alternate" hreflang="x-default" href="https://jjdeharo.github.io/es/directo/">
 <link rel="icon" href="/recursos/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/recursos/paginas.css?v=5b375c37">
+<link rel="stylesheet" href="/recursos/paginas.css?v=cb401785">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Escuela Bilateria">
 <meta property="og:url" content="https://jjdeharo.github.io/es/directo/">
@@ -27,7 +27,40 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
-<script>document.documentElement.dataset.tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';</script>
+<script>document.documentElement.dataset.tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+(() => {
+  const d = document, r = d.documentElement, l = r.lang;
+  let usada = false;
+  const ver = () => r.classList.remove('abriendo'), usar = () => { usada = !r.classList.contains('abriendo'); };
+  r.classList.add('abriendo'); setTimeout(ver, 3000);
+  const USOS = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
+  for (const e of USOS) addEventListener(e, usar, { passive: true });
+  const lista = new Promise((s) => { if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', s); else s(); });
+  const carga = (n) => new Promise((s) => { n.onload = n.onerror = s; d.head.append(n); });
+  const copia = (n) => { const x = d.createElement(n.localName); for (const a of n.attributes) x.setAttribute(a.name, a.value); x.textContent = n.textContent; return x; };
+  (async () => {
+    const x = await fetch('/index.html');
+    if (!x.ok) return ver();
+    const n = new DOMParser().parseFromString(await x.text(), 'text/html');
+    await lista;
+    if (usada) return;
+    const viejos = [...d.querySelectorAll('link[rel=stylesheet]')], base = d.createElement('base');
+    const nuevos = [...n.querySelectorAll('link[rel=stylesheet]')].map((e) => { const c = copia(e); c.href = new URL(e.getAttribute('href'), location.origin).href; c.media = 'print'; return c; });
+    await Promise.all(nuevos.map(carga)); // sin aplicarlos, para no descolocar la lista si aún se ve
+    if (usada) return;
+    for (const e of USOS) removeEventListener(e, usar);
+    r.classList.add('abriendo');
+    base.href = '/?lang=' + l; d.head.prepend(base);
+    for (const e of viejos) e.remove();
+    for (const e of nuevos) e.media = 'all';
+    for (const e of n.head.children) if (!e.matches('meta[charset], meta[name=viewport], meta[name=author], meta[name=description], meta[property^="og:"], meta[name^="twitter:"], title, link[rel=alternate], link[rel=stylesheet], link[rel=icon]')) d.head.append(copia(e));
+    const programas = [...n.body.querySelectorAll('script[src]')];
+    for (const e of programas) e.remove();
+    d.body.replaceWith(d.adoptNode(n.body));
+    for (const e of programas) await carga(copia(e));
+    ver();
+  })().catch(ver);
+})();</script>
 </head>
 <body style="--pared:#4b3f83;--letra:#ffffff">
 <svg class="defs" width="0" height="0" aria-hidden="true"><defs>
@@ -62,7 +95,7 @@
 <nav class="aulas" aria-labelledby="aulas"><h2 id="aulas">Todas las aulas</h2>
 <ul><li><a href="/es/organizar/" style="--pared:#ffd27a;--letra:#1d2b4a">Organizar y evaluar</a></li><li><a href="/es/directo/" style="--pared:#4b3f83;--letra:#ffffff" aria-current="page">Participar en directo</a></li><li><a href="/es/grupos/" style="--pared:#9fdcc0;--letra:#1d2b4a">Grupos y juegos</a></li><li><a href="/es/crear/" style="--pared:#ff9d7e;--letra:#1d2b4a">Crear materiales</a></li><li><a href="/es/mates/" style="--pared:#a9cdf2;--letra:#1d2b4a">Matemáticas</a></li><li><a href="/es/ciencias/" style="--pared:#c5e3a1;--letra:#1d2b4a">Ciencias</a></li><li><a href="/es/estudiar/" style="--pared:#f6b7c4;--letra:#1d2b4a">Estudiar y practicar</a></li><li><a href="/es/ia/" style="--pared:#555bb5;--letra:#ffffff">Inteligencia artificial</a></li><li><a href="/es/asistentes/" style="--pared:#a8466f;--letra:#ffffff">Asistentes de IA</a></li><li><a href="/es/textos/" style="--pared:#c9bdf0;--letra:#1d2b4a">Textos y archivos</a></li><li><a href="/es/medios/" style="--pared:#2f6d7a;--letra:#ffffff">Audio, vídeo e imagen</a></li><li><a href="/es/exe/" style="--pared:#8fd3d8;--letra:#1d2b4a">eXeLearning</a></li><li><a href="/es/leer/" style="--pared:#8c5733;--letra:#ffffff">Biblioteca</a></li><li><a href="/es/casa/" style="--pared:#f3c9a5;--letra:#1d2b4a">Otros proyectos</a></li></ul></nav>
 </main>
-<footer><p>© 2026 Juan José de Haro. <a target="_blank" rel="noopener" href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versión 1.49.2</a>. <a target="_blank" rel="noopener" href="https://github.com/jjdeharo/jjdeharo.github.io">Código</a> <a target="_blank" rel="noopener" href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, contenidos <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. <a href="/?lang=es#creditos">Créditos y uso de IA</a>.</p></footer>
+<footer><p>© 2026 Juan José de Haro. <a target="_blank" rel="noopener" href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versión 1.50.0</a>. <a target="_blank" rel="noopener" href="https://github.com/jjdeharo/jjdeharo.github.io">Código</a> <a target="_blank" rel="noopener" href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, contenidos <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. <a href="/?lang=es#creditos">Créditos y uso de IA</a>.</p></footer>
 <script>
 (() => {
   const b = document.getElementById('tema'), r = document.documentElement, s = matchMedia('(prefers-color-scheme: dark)');

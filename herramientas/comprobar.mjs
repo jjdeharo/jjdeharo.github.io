@@ -478,7 +478,9 @@ if (!fs.existsSync(path.join(RAIZ, `blog/${articulo.slug}/index.html`))) fallos.
       const l = LENGUAS[i % 5], [width, height] = [[1366, 768], [390, 844], [320, 600], [820, 1180]][i % 4], colorScheme = i % 2 ? 'dark' : 'light', r = `${l}/${t.id}/`;
       const p = await b.newPage({ viewport: { width, height }, colorScheme, locale: 'es-ES' }), mal = (x) => fallos.push(`${nav} ${r} ${width}: ${x}`);
       p.on('pageerror', (e) => mal(e.message)); p.on('response', (x) => x.status() >= 400 && mal(`${x.status()} ${x.url()}`));
-      await p.goto(base + r);
+      // La lista, que es lo que queda si la escuela no se puede cargar
+      await p.route('**/index.html', (x) => x.abort());
+      await p.goto(base + r); await p.waitForFunction(() => !document.documentElement.classList.contains('abriendo'));
       await p.evaluate(async () => { const f = [...document.images]; for (const x of f) x.loading = 'eager'; await Promise.all(f.map((x) => x.decode().catch(() => {}))); });
       if (await p.evaluate(() => [...document.images].some((x) => !x.naturalWidth))) mal('falta una imagen');
       if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) mal('se sale de la pantalla');
@@ -492,6 +494,31 @@ if (!fs.existsSync(path.join(RAIZ, `blog/${articulo.slug}/index.html`))) fallos.
       const entra = await p.waitForFunction((x) => location.pathname + location.search + location.hash === x && document.querySelector('#rotulo'), `/?lang=${l}#${t.id}`, { timeout: 8000 }).then(() => true, () => false);
       if (!entra) mal('no entra en el aula de la escuela');
       else if ((await p.evaluate(() => document.querySelector('link[rel=canonical]').href)) !== `${SITIO}?lang=${l}`) mal('la portada no pone la dirección oficial de su idioma');
+      // Y lo normal: en esa dirección se abre la escuela, en el aula, con los datos de la página en la cabecera
+      await p.unroute('**/index.html');
+      const nombre = (await p.locator('#rotulo').textContent()), titulo = leida(r + 'index.html').match(/<title>([^<]*)/)[1];
+      const abre = async (x) => { await p.goto('about:blank'); await p.goto(base + x); await p.waitForFunction(() => document.querySelector('#contenido .escena') && !document.documentElement.classList.contains('traduciendo'), null, { timeout: 8000 }); };
+      const ahora = () => p.evaluate(() => `${location.pathname + location.search + location.hash} ${document.querySelector('#vista').hidden ? '' : document.querySelector('#rotulo').textContent}`.trim());
+      const queda = async (que, x) => { const ok = await p.waitForFunction((y) => `${location.pathname + location.search + location.hash} ${document.querySelector('#vista').hidden ? '' : document.querySelector('#rotulo')?.textContent}`.trim() === y, x, { timeout: 5000 }).then(() => true, () => false); if (!ok) mal(`${que}: ${await ahora()} y no ${x}`); };
+      try {
+        await abre(r);
+        await queda('no abre la escuela en su aula', `/${r} ${nombre}`);
+        const cab = await p.evaluate(() => [document.title, ...[...document.querySelectorAll('link[rel=canonical]')].map((x) => x.href)].join(' ')), debe = titulo.replace(/&amp;/g, '&') + ' ' + SITIO + r;
+        if (cab !== debe) mal(`su título o su dirección oficial no son los suyos: ${cab}`);
+        if (await p.evaluate(() => document.querySelectorAll('#fichas, .hoja-diario').length)) mal('lleva lo que no se ve en el aula');
+        const otro = temas[(i + 1) % temas.length].id;
+        await p.locator(`#contenido .plano a[href="#${otro}"]`).click(); await p.waitForFunction((x) => location.hash === '#' + x, otro, { timeout: 5000 });
+        if (!(await ahora()).startsWith(`/?lang=${l}#${otro} `)) mal(`el plano no lleva a otra aula: ${await ahora()}`);
+        if (!(await p.locator('#fichas').count())) mal('no devuelve lo apartado');
+        await p.goBack(); await queda('atrás no vuelve al aula', `/${r} ${nombre}`);
+        await p.locator('#contenido .volver').click(); await queda('no se sale a la fachada', `/?lang=${l}`);
+        await p.goBack(); await queda('atrás desde la fachada', `/${r} ${nombre}`);
+        await p.locator('#q').fill('latex'); await p.waitForFunction(() => location.hash === '#buscar=latex' && document.querySelector('#contenido .app'), null, { timeout: 5000 });
+        await abre(r); await p.locator('#contenido .plano a[href="#blog"]').click(); await p.waitForFunction(() => document.querySelector('#tablon').open && location.hash === '#blog', null, { timeout: 5000 });
+        await p.locator('#tablon .cerrar').click(); await queda('al cerrar el tablón', `/${r} ${nombre}`);
+        const a = LENGUAS[(i + 1) % 5]; await p.locator('#idioma').selectOption(a); await p.waitForFunction((x) => location.pathname === x, `/${a}/${t.id}/`, { timeout: 5000 });
+        if (await p.evaluate(() => document.documentElement.lang) !== a) mal('el selector no cambia el idioma');
+      } catch (e) { mal(`la escuela desde su dirección: ${e.message.split('\n')[0]} (${await ahora().catch(() => '')})`); }
       await p.close();
     }
     await b.close();

@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.50.0 · 2026-12-20
+
+- Las direcciones de las aulas que dan los buscadores (`/es/mates/`, en cinco idiomas) abren la escuela en esa aula, en lugar de una lista aparte.
+- El contador de visitas cuenta también esas 70 direcciones, cada una por separado.
+
 ## 1.49.2 · 2026-12-20
 
 - El cartel «Sobre el autor» no toca el rótulo de la prensa aunque el titular del día sea largo.

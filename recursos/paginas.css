@@ -6,6 +6,8 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; font: 400 1rem/1.5 Lexend, system-ui, sans-serif; color: var(--tinta); background: var(--fondo); }
+/* Mientras se abre la escuela en su lugar, solo el cielo */
+.abriendo { background: #8fd0ef; } .abriendo[data-tema=oscuro] { background: #0a1230; } .abriendo body { visibility: hidden; background: none; }
 svg text { font-family: Lexend, sans-serif; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
