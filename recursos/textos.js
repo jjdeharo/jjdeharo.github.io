@@ -77,6 +77,52 @@ TEXTOS.es = {
   abrir_app: 'Abrir',
   leer_pk: 'Leer en PageKeeper',
   pk_t: 'Lo abre en PageKeeper, un lector libre y gratuito que recuerda la página por la que vas',
+  // El lector de documentos, su ficha y lo que el buscador encuentra dentro de ellos
+  lec_leer: 'Leer',
+  lec_seguir: (p) => `Seguir en la página ${p}`,
+  lec_paginas_n: (n) => (n === 1 ? 'Una página' : `${n} páginas`),
+  citar: 'Cómo citarlo',
+  cita_copiar: 'Copiar la cita',
+  cita_copiada: 'Cita copiada',
+  lec_dentro: 'Dentro de los documentos',
+  lec_en_paginas: (n) => (n === 1 ? 'Página' : 'Páginas'),
+  lec_y_mas: (n) => `y ${n} más`,
+  lec_abriendo: 'Abriendo el documento…',
+  lec_no_abre: 'El documento no se ha podido abrir aquí.',
+  lec_fuera: 'Abrir el PDF',
+  lec_indice: 'Índice',
+  lec_indice_t: 'Índice y páginas en miniatura',
+  lec_indice_x: 'Cerrar el índice',
+  lec_paginas: 'Páginas',
+  lec_principio: 'Principio del documento',
+  lec_sin_indice: 'Este documento no trae índice. Para ir a una parte, mira sus páginas en miniatura o busca una palabra.',
+  lec_pagina: (n) => `Página ${n}`,
+  lec_salto: 'Ir a esa parte del documento',
+  lec_buscar: 'Buscar en el documento',
+  lec_acierto_ant: 'Página anterior donde aparece',
+  lec_acierto_sig: 'Página siguiente donde aparece',
+  lec_aciertos: (n) => `${n} ${n === 1 ? 'pág.' : 'págs.'}`,
+  lec_nada: 'no aparece',
+  lec_aspecto: 'Aspecto',
+  lec_aspecto_t: 'Página clara u oscura',
+  lec_clara: 'Clara',
+  lec_oscura: 'Oscura',
+  lec_imagenes: 'Imágenes en su color',
+  lec_imagenes_t: 'Si no, las fotos y los gráficos también se oscurecen y salen en negativo.',
+  lec_bajar: 'Descargar el PDF',
+  lec_ampliar: 'Ampliar la zona de lectura',
+  lec_reducir: 'Volver a ver las barras',
+  lec_ant: 'Página anterior',
+  lec_sig: 'Página siguiente',
+  lec_ir: 'Ir a la página',
+  lec_menos: 'Reducir el tamaño',
+  lec_mas: 'Aumentar el tamaño',
+  lec_cien: 'Volver al tamaño que cabe. Para ampliar, pellizca, pulsa dos veces o usa Ctrl y la rueda; para moverte, arrastra',
+  lec_modo: 'Forma de leer',
+  lec_libro: 'Libro',
+  lec_libro_t: 'Como un libro, pasando las páginas',
+  lec_seguida: 'Continua',
+  lec_seguida_t: 'Una página debajo de otra',
   esta_en: 'Está en',
   gato_t: 'Schrödinger, el gato de la escuela, te sugiere un recurso de esta aula',
   gato_solo: 'Schrödinger, el gato de la escuela',
@@ -166,7 +212,7 @@ TEXTOS.es = {
 <p>Esta página está hecha con IA, en el <a href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a> (cocreación), con Claude. El autor ha decidido la organización y el diseño, y ha probado la página para detectar errores y aspectos que mejorar. La accesibilidad y el funcionamiento se comprueban además con pruebas automáticas en cada cambio.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">Evaluación VCER de la versión 1.10.1: Recomendable (100 %), diciembre de 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Informe completo</a>.</p>
 <h3>Privacidad</h3>
-<p>Esta página no usa cookies y solo pide datos a quien escribe en el buzón. Para saber cuántas visitas recibe, qué partes se leen y qué recursos se abren, el navegador guarda la hora de la última visita y envía a bilateria.org, el servidor del autor, solo qué página o qué recurso se ha abierto; no se guarda la dirección IP ni nada que identifique a quien la visita. Además, guarda en el propio navegador, sin enviarla a ningún sitio, la lista de los recursos que se abren y de los que sugiere el gato de las aulas, para que no repita ni sugiera los que ya se conocen. Lo guardado en el navegador se borra a los 13 meses; las cifras se guardan 25 meses, y después solo queda el total de cada año. Si la página se instala como aplicación, guarda además en el aparato una copia de lo que se ve, para abrirla sin conexión; se borra al borrar los datos del navegador. Los artículos del blog y las noticias del Diario se copian en la página. Solo el pódcast de algunos artículos se reproduce desde Internet Archive, y únicamente si se pulsa para escucharlo.</p>
+<p>Esta página no usa cookies y solo pide datos a quien escribe en el buzón. Para saber cuántas visitas recibe, qué partes se leen y qué recursos se abren, el navegador guarda la hora de la última visita y envía a bilateria.org, el servidor del autor, solo qué página o qué recurso se ha abierto; no se guarda la dirección IP ni nada que identifique a quien la visita. Además, guarda en el propio navegador, sin enviarla a ningún sitio, la lista de los recursos que se abren y de los que sugiere el gato de las aulas, para que no repita ni sugiera los que ya se conocen, y la página por la que se va en cada documento que se lee aquí. Lo guardado en el navegador se borra a los 13 meses; las cifras se guardan 25 meses, y después solo queda el total de cada año. Si la página se instala como aplicación, guarda además en el aparato una copia de lo que se ve, para abrirla sin conexión; se borra al borrar los datos del navegador. Los artículos del blog y las noticias del Diario se copian en la página. Solo el pódcast de algunos artículos se reproduce desde Internet Archive, y únicamente si se pulsa para escucharlo.</p>
 <p>Lo que se escribe en el buzón (el mensaje, el recurso del que trata y, si se quiere, un contacto para la respuesta) pasa por bilateria.org y le llega al autor por Telegram. Solo se usa para leerlo y contestar. En bilateria.org se guarda únicamente si Telegram no responde, y se borra en cuanto se entrega. Para pedir que se borre un mensaje, basta con escribir otro en el mismo buzón.</p>
 <h3>La dirección de cada aula</h3>
 <p>Cada aula tiene su propia dirección en cada idioma, para que se encuentre desde los buscadores. Por ejemplo, <a href="/es/organizar/">Organizar y evaluar</a>.</p>
@@ -175,6 +221,7 @@ TEXTOS.es = {
 <ul>
   <li>Tipografía <a href="https://github.com/googlefonts/lexend">Lexend</a>, de The Lexend Project Authors (OFL 1.1).</li>
   <li>Iconos de los botones, de <a href="https://lucide.dev">Lucide</a> (ISC).</li>
+  <li>Los documentos se leen con <a href="https://mozilla.github.io/pdf.js/">PDF.js</a>, de Mozilla (Apache 2.0).</li>
   <li>Icono de Telegram, de <a href="https://simpleicons.org">Simple Icons</a> (CC0); la marca es de Telegram.</li>
   <li>Logotipo de <a href="https://github.com/exelearning/exelearning">eXeLearning</a>, del proyecto eXeLearning (AGPL v3).</li>
   <li>Imagen del grupo <a href="https://t.me/EduMediaIAG">EduMedia-IAG</a>, de Raül Torres, que lo creó.</li>
@@ -256,6 +303,51 @@ TEXTOS.ca = {
   abrir_app: 'Obrir',
   leer_pk: 'Llegir a PageKeeper',
   pk_t: 'L’obre a PageKeeper, un lector lliure i gratuït que recorda la pàgina per on vas',
+  lec_leer: 'Llegir',
+  lec_seguir: (p) => `Continuar a la pàgina ${p}`,
+  lec_paginas_n: (n) => (n === 1 ? 'Una pàgina' : `${n} pàgines`),
+  citar: 'Com citar-lo',
+  cita_copiar: 'Copiar la cita',
+  cita_copiada: 'Cita copiada',
+  lec_dentro: 'Dins dels documents',
+  lec_en_paginas: (n) => (n === 1 ? 'Pàgina' : 'Pàgines'),
+  lec_y_mas: (n) => `i ${n} més`,
+  lec_abriendo: 'S’està obrint el document…',
+  lec_no_abre: 'El document no s’ha pogut obrir aquí.',
+  lec_fuera: 'Obrir el PDF',
+  lec_indice: 'Índex',
+  lec_indice_t: 'Índex i pàgines en miniatura',
+  lec_indice_x: 'Tancar l’índex',
+  lec_paginas: 'Pàgines',
+  lec_principio: 'Principi del document',
+  lec_sin_indice: 'Aquest document no porta índex. Per anar a una part, mira les pàgines en miniatura o cerca una paraula.',
+  lec_pagina: (n) => `Pàgina ${n}`,
+  lec_salto: 'Anar a aquesta part del document',
+  lec_buscar: 'Cercar al document',
+  lec_acierto_ant: 'Pàgina anterior on apareix',
+  lec_acierto_sig: 'Pàgina següent on apareix',
+  lec_aciertos: (n) => `${n} ${n === 1 ? 'pàg.' : 'pàgs.'}`,
+  lec_nada: 'no hi apareix',
+  lec_aspecto: 'Aspecte',
+  lec_aspecto_t: 'Pàgina clara o fosca',
+  lec_clara: 'Clara',
+  lec_oscura: 'Fosca',
+  lec_imagenes: 'Imatges en el seu color',
+  lec_imagenes_t: 'Si no, les fotos i els gràfics també s’enfosqueixen i surten en negatiu.',
+  lec_bajar: 'Descarregar el PDF',
+  lec_ampliar: 'Ampliar la zona de lectura',
+  lec_reducir: 'Tornar a veure les barres',
+  lec_ant: 'Pàgina anterior',
+  lec_sig: 'Pàgina següent',
+  lec_ir: 'Anar a la pàgina',
+  lec_menos: 'Reduir la mida',
+  lec_mas: 'Augmentar la mida',
+  lec_cien: 'Tornar a la mida que hi cap. Per ampliar, pessiga, prem dues vegades o fes servir Ctrl i la roda; per moure’t, arrossega',
+  lec_modo: 'Manera de llegir',
+  lec_libro: 'Llibre',
+  lec_libro_t: 'Com un llibre, passant les pàgines',
+  lec_seguida: 'Contínua',
+  lec_seguida_t: 'Una pàgina sota l’altra',
   esta_en: 'És a',
   gato_t: 'Schrödinger, el gat de l’escola, et suggereix un recurs d’aquesta aula',
   gato_solo: 'Schrödinger, el gat de l’escola',
@@ -345,7 +437,7 @@ TEXTOS.ca = {
 <p>Aquesta pàgina s’ha fet amb IA, al <a href="https://jjdeharo.github.io/miae/?nivel=4">nivell 4 del MIAE</a> (cocreació), amb Claude. L’autor n’ha decidit l’organització i el disseny i ha provat la pàgina per detectar-hi errors i aspectes que cal millorar. A més, amb cada canvi es comproven l’accessibilitat i el funcionament amb proves automàtiques.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">Avaluació VCER de la versió 1.10.1: Recomanable (100 %), desembre de 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Informe complet</a>.</p>
 <h3>Privadesa</h3>
-<p>Aquesta pàgina no fa servir galetes i només demana dades a qui escriu a la bústia. Per saber quantes visites rep, quines parts es llegeixen i quins recursos s’obren, el navegador desa l’hora de l’última visita i envia a bilateria.org, el servidor de l’autor, només quina pàgina o quin recurs s’ha obert; no es desa l’adreça IP ni res que identifiqui qui la visita. A més, desa al mateix navegador, sense enviar-la enlloc, la llista dels recursos que s’obren i dels que suggereix el gat de les aules, perquè no repeteixi ni suggereixi els que ja es coneixen. El que es desa al navegador s’esborra als 13 mesos; les xifres es desen 25 mesos, i després només en queda el total de cada any. Si la pàgina s’instal·la com a aplicació, desa a més al dispositiu una còpia del que es veu, per obrir-la sense connexió; s’esborra en esborrar les dades del navegador. Els articles del blog i les notícies del diari es copien a la pàgina. Només el pòdcast d’alguns articles es reprodueix des d’Internet Archive, i només si prems per escoltar-lo.</p>
+<p>Aquesta pàgina no fa servir galetes i només demana dades a qui escriu a la bústia. Per saber quantes visites rep, quines parts es llegeixen i quins recursos s’obren, el navegador desa l’hora de l’última visita i envia a bilateria.org, el servidor de l’autor, només quina pàgina o quin recurs s’ha obert; no es desa l’adreça IP ni res que identifiqui qui la visita. A més, desa al mateix navegador, sense enviar-la enlloc, la llista dels recursos que s’obren i dels que suggereix el gat de les aules, perquè no repeteixi ni suggereixi els que ja es coneixen, i la pàgina per on es va en cada document que es llegeix aquí. El que es desa al navegador s’esborra als 13 mesos; les xifres es desen 25 mesos, i després només en queda el total de cada any. Si la pàgina s’instal·la com a aplicació, desa a més al dispositiu una còpia del que es veu, per obrir-la sense connexió; s’esborra en esborrar les dades del navegador. Els articles del blog i les notícies del diari es copien a la pàgina. Només el pòdcast d’alguns articles es reprodueix des d’Internet Archive, i només si prems per escoltar-lo.</p>
 <p>El que s’escriu a la bústia (el missatge, el recurs de què tracta i, si es vol, un contacte per a la resposta) passa per bilateria.org i arriba a l’autor per Telegram. Només s’utilitza per llegir-ho i contestar. A bilateria.org es desa únicament si Telegram no respon, i s’esborra tan bon punt es lliura. Per demanar que s’esborri un missatge, n’hi ha prou d’escriure’n un altre a la mateixa bústia.</p>
 <h3>L’adreça de cada aula</h3>
 <p>Cada aula té la seva pròpia adreça en cada idioma, perquè es trobi des dels cercadors. Per exemple, <a href="/ca/organizar/">Organitzar i avaluar</a>.</p>
@@ -354,6 +446,7 @@ TEXTOS.ca = {
 <ul>
   <li>Tipografia <a href="https://github.com/googlefonts/lexend">Lexend</a>, de The Lexend Project Authors (OFL 1.1).</li>
   <li>Icones dels botons, de <a href="https://lucide.dev">Lucide</a> (ISC).</li>
+  <li>Els documents es llegeixen amb <a href="https://mozilla.github.io/pdf.js/">PDF.js</a>, de Mozilla (Apache 2.0).</li>
   <li>Icona de Telegram, de <a href="https://simpleicons.org">Simple Icons</a> (CC0). La marca és de Telegram.</li>
   <li>Logotip d’<a href="https://github.com/exelearning/exelearning">eXeLearning</a>, del projecte eXeLearning (AGPL v3).</li>
   <li>Imatge del grup <a href="https://t.me/EduMediaIAG">EduMedia-IAG</a>, de Raül Torres, que va crear el grup.</li>
@@ -435,6 +528,51 @@ TEXTOS.gl = {
   abrir_app: 'Abrir',
   leer_pk: 'Ler en PageKeeper',
   pk_t: 'Ábreo en PageKeeper, un lector libre e gratuíto que lembra a páxina pola que vas',
+  lec_leer: 'Ler',
+  lec_seguir: (p) => `Seguir na páxina ${p}`,
+  lec_paginas_n: (n) => (n === 1 ? 'Unha páxina' : `${n} páxinas`),
+  citar: 'Como citalo',
+  cita_copiar: 'Copiar a cita',
+  cita_copiada: 'Cita copiada',
+  lec_dentro: 'Dentro dos documentos',
+  lec_en_paginas: (n) => (n === 1 ? 'Páxina' : 'Páxinas'),
+  lec_y_mas: (n) => `e ${n} máis`,
+  lec_abriendo: 'Abrindo o documento…',
+  lec_no_abre: 'O documento non se puido abrir aquí.',
+  lec_fuera: 'Abrir o PDF',
+  lec_indice: 'Índice',
+  lec_indice_t: 'Índice e páxinas en miniatura',
+  lec_indice_x: 'Pechar o índice',
+  lec_paginas: 'Páxinas',
+  lec_principio: 'Principio do documento',
+  lec_sin_indice: 'Este documento non trae índice. Para ir a unha parte, mira as súas páxinas en miniatura ou busca unha palabra.',
+  lec_pagina: (n) => `Páxina ${n}`,
+  lec_salto: 'Ir a esa parte do documento',
+  lec_buscar: 'Buscar no documento',
+  lec_acierto_ant: 'Páxina anterior onde aparece',
+  lec_acierto_sig: 'Páxina seguinte onde aparece',
+  lec_aciertos: (n) => `${n} ${n === 1 ? 'páx.' : 'páxs.'}`,
+  lec_nada: 'non aparece',
+  lec_aspecto: 'Aspecto',
+  lec_aspecto_t: 'Páxina clara ou escura',
+  lec_clara: 'Clara',
+  lec_oscura: 'Escura',
+  lec_imagenes: 'Imaxes na súa cor',
+  lec_imagenes_t: 'Se non, as fotos e os gráficos tamén se escurecen e saen en negativo.',
+  lec_bajar: 'Descargar o PDF',
+  lec_ampliar: 'Ampliar a zona de lectura',
+  lec_reducir: 'Volver ver as barras',
+  lec_ant: 'Páxina anterior',
+  lec_sig: 'Páxina seguinte',
+  lec_ir: 'Ir á páxina',
+  lec_menos: 'Reducir o tamaño',
+  lec_mas: 'Aumentar o tamaño',
+  lec_cien: 'Volver ao tamaño que cabe. Para ampliar, belisca cos dedos, preme dúas veces ou usa Ctrl e a roda; para moverte, arrastra',
+  lec_modo: 'Forma de ler',
+  lec_libro: 'Libro',
+  lec_libro_t: 'Como un libro, pasando as páxinas',
+  lec_seguida: 'Continua',
+  lec_seguida_t: 'Unha páxina debaixo doutra',
   esta_en: 'Está en',
   gato_t: 'Schrödinger, o gato da escola, suxíreche un recurso desta aula',
   gato_solo: 'Schrödinger, o gato da escola',
@@ -524,7 +662,7 @@ TEXTOS.gl = {
 <p>Esta páxina está feita con IA, no <a href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 do MIAE</a> (cocreación), con Claude. O autor decidiu a organización e o deseño, e probou a páxina para detectar erros e ver que se podía mellorar. A accesibilidade e o funcionamento compróbanse tamén con probas automáticas en cada cambio.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">Avaliación VCER da versión 1.10.1: Recomendable (100 %), decembro de 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Informe completo</a>.</p>
 <h3>Privacidade</h3>
-<p>Esta páxina non usa cookies e só lle pide datos a quen escribe na caixa do correo. Para saber cantas visitas recibe, que partes se len e que recursos se abren, o navegador garda a hora da última visita e envía a bilateria.org, o servidor do autor, só que páxina ou que recurso se abriu; non se garda o enderezo IP nin nada que identifique a quen a visita. Ademais, garda no propio navegador, sen enviala a ningures, a lista dos recursos que se abren e dos que suxire o gato das aulas, para que non repita nin suxira os que xa se coñecen. O que se garda no navegador bórrase aos 13 meses; as cifras gárdanse 25 meses, e despois só queda o total de cada ano. Se a páxina se instala como aplicación, garda ademais no dispositivo unha copia do que se ve, para abrila sen conexión; bórrase ao borrar os datos do navegador. Os artigos do blog e as novas do Diario cópianse na páxina. Só o pódcast dalgúns artigos se reproduce desde Internet Archive, e unicamente se premes para escoitalo.</p>
+<p>Esta páxina non usa cookies e só lle pide datos a quen escribe na caixa do correo. Para saber cantas visitas recibe, que partes se len e que recursos se abren, o navegador garda a hora da última visita e envía a bilateria.org, o servidor do autor, só que páxina ou que recurso se abriu; non se garda o enderezo IP nin nada que identifique a quen a visita. Ademais, garda no propio navegador, sen enviala a ningures, a lista dos recursos que se abren e dos que suxire o gato das aulas, para que non repita nin suxira os que xa se coñecen, e a páxina pola que se vai en cada documento que se le aquí. O que se garda no navegador bórrase aos 13 meses; as cifras gárdanse 25 meses, e despois só queda o total de cada ano. Se a páxina se instala como aplicación, garda ademais no dispositivo unha copia do que se ve, para abrila sen conexión; bórrase ao borrar os datos do navegador. Os artigos do blog e as novas do Diario cópianse na páxina. Só o pódcast dalgúns artigos se reproduce desde Internet Archive, e unicamente se premes para escoitalo.</p>
 <p>O que se escribe na caixa do correo (a mensaxe, o recurso do que trata e, se se quere, un contacto para a resposta) pasa por bilateria.org e chégalle ao autor por Telegram. Só se usa para lelo e contestar. En bilateria.org gárdase unicamente se Telegram non responde, e bórrase en canto se entrega. Para pedir que se borre unha mensaxe, abonda con escribir outra na mesma caixa.</p>
 <h3>O enderezo de cada aula</h3>
 <p>Cada aula ten o seu propio enderezo en cada idioma, para que se atope desde os buscadores. Por exemplo, <a href="/gl/organizar/">Organizar e avaliar</a>.</p>
@@ -533,6 +671,7 @@ TEXTOS.gl = {
 <ul>
   <li>Tipografía <a href="https://github.com/googlefonts/lexend">Lexend</a>, de The Lexend Project Authors (OFL 1.1).</li>
   <li>Iconas dos botóns, de <a href="https://lucide.dev">Lucide</a> (ISC).</li>
+  <li>Os documentos lense con <a href="https://mozilla.github.io/pdf.js/">PDF.js</a>, de Mozilla (Apache 2.0).</li>
   <li>Icona de Telegram, de <a href="https://simpleicons.org">Simple Icons</a> (CC0); a marca é de Telegram.</li>
   <li>Logotipo de <a href="https://github.com/exelearning/exelearning">eXeLearning</a>, do proxecto eXeLearning (AGPL v3).</li>
   <li>Imaxe do grupo <a href="https://t.me/EduMediaIAG">EduMedia-IAG</a>, de Raül Torres, que o creou.</li>
@@ -614,6 +753,51 @@ TEXTOS.eu = {
   abrir_app: 'Ireki',
   leer_pk: 'Irakurri PageKeeper-en',
   pk_t: 'PageKeeper irakurgailu libre eta doakoan irekitzen du: zein orrialdetan zauden gogoratzen du',
+  lec_leer: 'Irakurri',
+  lec_seguir: (p) => `Jarraitu ${p}. orrialdean`,
+  lec_paginas_n: (n) => (n === 1 ? 'Orrialde bat' : `${n} orrialde`),
+  citar: 'Nola aipatu',
+  cita_copiar: 'Kopiatu aipua',
+  cita_copiada: 'Aipua kopiatuta',
+  lec_dentro: 'Dokumentuen barruan',
+  lec_en_paginas: (n) => (n === 1 ? 'Orrialdea' : 'Orrialdeak'),
+  lec_y_mas: (n) => `eta beste ${n}`,
+  lec_abriendo: 'Dokumentua irekitzen…',
+  lec_no_abre: 'Ezin izan da dokumentua hemen ireki.',
+  lec_fuera: 'Ireki PDFa',
+  lec_indice: 'Aurkibidea',
+  lec_indice_t: 'Aurkibidea eta orrialdeen miniaturak',
+  lec_indice_x: 'Itxi aurkibidea',
+  lec_paginas: 'Orrialdeak',
+  lec_principio: 'Dokumentuaren hasiera',
+  lec_sin_indice: 'Dokumentu honek ez du aurkibiderik. Atal batera joateko, begiratu orrialdeen miniaturak edo bilatu hitz bat.',
+  lec_pagina: (n) => `${n}. orrialdea`,
+  lec_salto: 'Joan dokumentuaren atal horretara',
+  lec_buscar: 'Bilatu dokumentuan',
+  lec_acierto_ant: 'Agertzen den aurreko orrialdea',
+  lec_acierto_sig: 'Agertzen den hurrengo orrialdea',
+  lec_aciertos: (n) => `${n} or.`,
+  lec_nada: 'ez da agertzen',
+  lec_aspecto: 'Itxura',
+  lec_aspecto_t: 'Orrialde argia edo iluna',
+  lec_clara: 'Argia',
+  lec_oscura: 'Iluna',
+  lec_imagenes: 'Irudiak beren kolorean',
+  lec_imagenes_t: 'Bestela, argazkiak eta grafikoak ere ilundu egiten dira, eta negatiboan ageri dira.',
+  lec_bajar: 'Deskargatu PDFa',
+  lec_ampliar: 'Handitu irakurtzeko eremua',
+  lec_reducir: 'Ikusi barrak berriro',
+  lec_ant: 'Aurreko orrialdea',
+  lec_sig: 'Hurrengo orrialdea',
+  lec_ir: 'Joan orrialdera',
+  lec_menos: 'Txikitu tamaina',
+  lec_mas: 'Handitu tamaina',
+  lec_cien: 'Itzuli pantailan sartzen den tamainara. Handitzeko, egin atximurka, sakatu bi aldiz edo erabili Ktrl eta gurpila; mugitzeko, arrastatu',
+  lec_modo: 'Irakurtzeko modua',
+  lec_libro: 'Liburua',
+  lec_libro_t: 'Liburu batean bezala, orrialdeak pasatuz',
+  lec_seguida: 'Jarraitua',
+  lec_seguida_t: 'Orrialdeak bata bestearen azpian',
   esta_en: 'Hemen dago',
   gato_t: 'Schrödingerrek, eskolako katuak, gela honetako baliabide bat iradokitzen dizu',
   gato_solo: 'Schrödinger, eskolako katua',
@@ -703,7 +887,7 @@ TEXTOS.eu = {
 <p>Orri hau AArekin egin da, Clauderekin, <a href="https://jjdeharo.github.io/miae/?nivel=4">MIAEren 4. mailan</a> (baterako sorkuntza). Egileak antolaketa eta diseinua erabaki ditu, eta orria probatu du akatsak eta hobetu beharreko alderdiak aurkitzeko. Aldaketa bakoitzean, proba automatikoek irisgarritasuna eta funtzionamendua ere egiaztatzen dituzte.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">1.10.1 bertsioaren VCER ebaluazioa: gomendagarria (% 100), 2026ko abendua</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Txosten osoa</a>.</p>
 <h3>Pribatutasuna</h3>
-<p>Orri honek ez du cookierik erabiltzen, eta postontzian idazten duenari baino ez dizkio datuak eskatzen. Zenbat bisita jasotzen dituen, zein atal irakurtzen diren eta zein baliabide irekitzen diren jakiteko, nabigatzaileak azken bisitaren ordua gordetzen du, eta bilateria.org-era, egilearen zerbitzarira, zein orri edo baliabide ireki den bakarrik bidaltzen du; ez da IP helbidea gordetzen, ezta bisitaria identifikatzen duen ezer ere. Gainera, irekitako baliabideen eta ikasgeletako katuak iradokitakoen zerrenda nabigatzailean bertan gordetzen du, inora bidali gabe, katuak errepika ez dezan eta dagoeneko ezagutzen direnak iradoki ez ditzan. Nabigatzailean gordetakoa 13 hilabetera ezabatzen da; zifrak 25 hilabetez gordetzen dira, eta gero urte bakoitzeko guztizkoa baino ez da geratzen. Orria aplikazio gisa instalatzen bada, ikusten denaren kopia bat ere gordetzen du gailuan, konexiorik gabe irekitzeko; nabigatzaileko datuak ezabatzean ezabatzen da. Blogeko artikuluak eta egunkariko albisteak orrian bertan kopiatuta daude. Artikulu batzuen podcastak baino ez dira Internet Archive-tik erreproduzitzen, eta entzuteko botoia sakatzen baduzu bakarrik.</p>
+<p>Orri honek ez du cookierik erabiltzen, eta postontzian idazten duenari baino ez dizkio datuak eskatzen. Zenbat bisita jasotzen dituen, zein atal irakurtzen diren eta zein baliabide irekitzen diren jakiteko, nabigatzaileak azken bisitaren ordua gordetzen du, eta bilateria.org-era, egilearen zerbitzarira, zein orri edo baliabide ireki den bakarrik bidaltzen du; ez da IP helbidea gordetzen, ezta bisitaria identifikatzen duen ezer ere. Gainera, irekitako baliabideen eta ikasgeletako katuak iradokitakoen zerrenda nabigatzailean bertan gordetzen du, inora bidali gabe, katuak errepika ez dezan eta dagoeneko ezagutzen direnak iradoki ez ditzan. Hemen irakurtzen den dokumentu bakoitzean zein orrialdetan zauden ere bertan gordetzen da. Nabigatzailean gordetakoa 13 hilabetera ezabatzen da; zifrak 25 hilabetez gordetzen dira, eta gero urte bakoitzeko guztizkoa baino ez da geratzen. Orria aplikazio gisa instalatzen bada, ikusten denaren kopia bat ere gordetzen du gailuan, konexiorik gabe irekitzeko; nabigatzaileko datuak ezabatzean ezabatzen da. Blogeko artikuluak eta egunkariko albisteak orrian bertan kopiatuta daude. Artikulu batzuen podcastak baino ez dira Internet Archive-tik erreproduzitzen, eta entzuteko botoia sakatzen baduzu bakarrik.</p>
 <p>Postontzian idatzitakoa (mezua, zein baliabideri buruzkoa den eta, nahi izanez gero, erantzuna jasotzeko kontaktua) bilateria.org-etik pasatzen da, eta Telegram bidez iristen zaio egileari. Irakurtzeko eta erantzuteko baino ez da erabiltzen. Telegramek erantzuten ez badu bakarrik gordetzen da bilateria.org-en, eta entregatu bezain laster ezabatzen da. Mezu bat ezabatzeko eskatzeko, nahikoa da postontzi berean beste bat idaztea.</p>
 <h3>Ikasgela bakoitzaren helbidea</h3>
 <p>Ikasgela bakoitzak bere helbidea du hizkuntza bakoitzean, bilatzaileetatik aurki dadin. Adibidez, <a href="/eu/organizar/">Antolatu eta ebaluatu</a>.</p>
@@ -712,6 +896,7 @@ TEXTOS.eu = {
 <ul>
   <li><a href="https://github.com/googlefonts/lexend">Lexend</a> letra-tipoa, The Lexend Project Authors taldearena (OFL 1.1).</li>
   <li>Botoien ikonoak, <a href="https://lucide.dev">Lucide</a> proiektuarenak (ISC).</li>
+  <li>Dokumentuak <a href="https://mozilla.github.io/pdf.js/">PDF.js</a> programarekin irakurtzen dira, Mozillarena (Apache 2.0).</li>
   <li>Telegramen ikonoa, <a href="https://simpleicons.org">Simple Icons</a> proiektuarena (CC0). Marka Telegramena da.</li>
   <li><a href="https://github.com/exelearning/exelearning">eXeLearning</a> logotipoa, eXeLearning proiektuarena (AGPL v3).</li>
   <li><a href="https://t.me/EduMediaIAG">EduMedia-IAG</a> taldearen irudia, taldea sortu zuen Raül Torresena.</li>
@@ -793,6 +978,51 @@ TEXTOS.en = {
   abrir_app: 'Open',
   leer_pk: 'Read in PageKeeper',
   pk_t: 'Opens it in PageKeeper, a free and open reader that remembers the page you are on',
+  lec_leer: 'Read',
+  lec_seguir: (p) => `Continue on page ${p}`,
+  lec_paginas_n: (n) => (n === 1 ? 'One page' : `${n} pages`),
+  citar: 'How to cite it',
+  cita_copiar: 'Copy the citation',
+  cita_copiada: 'Citation copied',
+  lec_dentro: 'Inside the documents',
+  lec_en_paginas: (n) => (n === 1 ? 'Page' : 'Pages'),
+  lec_y_mas: (n) => `and ${n} more`,
+  lec_abriendo: 'Opening the document…',
+  lec_no_abre: 'The document could not be opened here.',
+  lec_fuera: 'Open the PDF',
+  lec_indice: 'Contents',
+  lec_indice_t: 'Contents and page thumbnails',
+  lec_indice_x: 'Close the contents',
+  lec_paginas: 'Pages',
+  lec_principio: 'Start of the document',
+  lec_sin_indice: 'This document has no table of contents. To get to a part of it, look at the page thumbnails or search for a word.',
+  lec_pagina: (n) => `Page ${n}`,
+  lec_salto: 'Go to that part of the document',
+  lec_buscar: 'Search the document',
+  lec_acierto_ant: 'Previous page where it appears',
+  lec_acierto_sig: 'Next page where it appears',
+  lec_aciertos: (n) => `${n} ${n === 1 ? 'p.' : 'pp.'}`,
+  lec_nada: 'not found',
+  lec_aspecto: 'Appearance',
+  lec_aspecto_t: 'Light or dark page',
+  lec_clara: 'Light',
+  lec_oscura: 'Dark',
+  lec_imagenes: 'Images in their own colours',
+  lec_imagenes_t: 'If not, photos and charts are darkened too and look like negatives.',
+  lec_bajar: 'Download the PDF',
+  lec_ampliar: 'Enlarge the reading area',
+  lec_reducir: 'Show the bars again',
+  lec_ant: 'Previous page',
+  lec_sig: 'Next page',
+  lec_ir: 'Go to page',
+  lec_menos: 'Zoom out',
+  lec_mas: 'Zoom in',
+  lec_cien: 'Back to the size that fits. To zoom in, pinch, double-tap or use Ctrl and the wheel; to move around, drag',
+  lec_modo: 'Reading mode',
+  lec_libro: 'Book',
+  lec_libro_t: 'Like a book, turning the pages',
+  lec_seguida: 'Continuous',
+  lec_seguida_t: 'One page below another',
   esta_en: 'Found in',
   gato_t: 'Schrödinger, the school cat, suggests a resource from this classroom',
   gato_solo: 'Schrödinger, the school cat',
@@ -882,7 +1112,7 @@ TEXTOS.en = {
 <p>This page was built with Claude at <a href="https://jjdeharo.github.io/miae/?nivel=4">MIAE level 4</a> (co-creation). The author chose the layout and design and tested the page to spot bugs and find ways to improve it. Automated tests also check accessibility and functionality after every change.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">VCER assessment of version 1.10.1: Recommended (100%), December 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Full report</a>.</p>
 <h3>Privacy</h3>
-<p>This page uses no cookies and only asks for data from people who write to the mailbox. To know how many visits it gets, which parts are read and which resources are opened, the browser stores the time of the last visit and sends bilateria.org, the author’s server, only which page or resource was opened; neither the IP address nor anything that identifies the visitor is stored. It also keeps, in the browser itself and without sending it anywhere, the list of resources opened and of those suggested by the cat in the classrooms, so that it does not repeat itself or suggest ones already known. What is stored in the browser is deleted after 13 months; the figures are kept for 25 months, after which only the total for each year remains. If the page is installed as an app, it also keeps on the device a copy of what is viewed, so that it opens offline; it is deleted when the browser data is cleared. The page includes copies of the blog articles and stories from Diario de IA Educativa. It only contacts another server when you choose to play a podcast from Internet Archive, available with some articles.</p>
+<p>This page uses no cookies and only asks for data from people who write to the mailbox. To know how many visits it gets, which parts are read and which resources are opened, the browser stores the time of the last visit and sends bilateria.org, the author’s server, only which page or resource was opened; neither the IP address nor anything that identifies the visitor is stored. It also keeps, in the browser itself and without sending it anywhere, the list of resources opened and of those suggested by the cat in the classrooms, so that it does not repeat itself or suggest ones already known, and the page reached in each document read here. What is stored in the browser is deleted after 13 months; the figures are kept for 25 months, after which only the total for each year remains. If the page is installed as an app, it also keeps on the device a copy of what is viewed, so that it opens offline; it is deleted when the browser data is cleared. The page includes copies of the blog articles and stories from Diario de IA Educativa. It only contacts another server when you choose to play a podcast from Internet Archive, available with some articles.</p>
 <p>What is written in the mailbox (the message, the resource it is about and, optionally, contact details for the reply) goes through bilateria.org and reaches the author via Telegram. It is only used to read it and reply. It is stored on bilateria.org only if Telegram does not respond, and deleted as soon as it is delivered. To ask for a message to be deleted, just write another one in the same mailbox.</p>
 <h3>The address of each classroom</h3>
 <p>Each classroom has its own address in each language, so that search engines can find it. For example, <a href="/en/organizar/">Organise and assess</a>.</p>
@@ -891,6 +1121,7 @@ TEXTOS.en = {
 <ul>
   <li><a href="https://github.com/googlefonts/lexend">Lexend</a> typeface by The Lexend Project Authors (OFL 1.1).</li>
   <li>Button icons by <a href="https://lucide.dev">Lucide</a> (ISC).</li>
+  <li>Documents are read with <a href="https://mozilla.github.io/pdf.js/">PDF.js</a>, by Mozilla (Apache 2.0).</li>
   <li>Telegram icon from <a href="https://simpleicons.org">Simple Icons</a> (CC0). The trademark belongs to Telegram.</li>
   <li><a href="https://github.com/exelearning/exelearning">eXeLearning</a> logo from the eXeLearning project (AGPL v3).</li>
   <li><a href="https://t.me/EduMediaIAG">EduMedia-IAG</a> group image by Raül Torres, who started the group.</li>

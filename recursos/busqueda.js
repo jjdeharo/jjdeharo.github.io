@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Lo que sabe el buscador de las palabras (ADR 30): las que no dicen qué se busca, las que dicen lo mismo y las que tienen la misma
-// raíz. Sin tildes y en minúsculas. Lo usan web.js y herramientas/busquedas.mjs, que mide si las búsquedas de prueba aciertan
+// raíz. Sin tildes y en minúsculas. Lo usan web.js, recursos/lector.js, herramientas/documentos.mjs y herramientas/busquedas.mjs, que mide
+// si las búsquedas de prueba aciertan
 (() => {
   const lista = (s) => s.trim().split(/\s+/);
   // Relleno: no cuentan si la búsqueda lleva algo más. Por idioma, porque lo que en uno es relleno en otro no lo es
@@ -198,5 +199,42 @@
     const justas = orden((v) => v.every(Boolean));
     return { justas, parecidas: justas.length ? [] : orden((v) => v.some(Boolean) && parte(v) >= 0.4).slice(0, cuantas) };
   }
-  window.BUSQUEDA = { ordenar, raiz, iguales, sinRelleno };
+  // Los documentos (ADR 32): una página de un PDF, como la compara el buscador, y de qué letra del original sale cada una, para
+  // resaltarla. Une las palabras partidas al final del renglón y repone «fi» y «fl» donde el PDF los lleva en una letra sin nombre
+  const LIGADA = /[\uE000-\uF8FF]/, MINUSCULA = /\p{Ll}/u;
+  const ligada = (s, i) => (LIGADA.test(s[i]) && MINUSCULA.test(s[i + 1] || '') ? (s[i - 1] === 'e' && s[i + 1] === 'e' ? 'fl' : 'fi') : '');
+  function plano(s) {
+    let t = ' '; const de = [0];
+    for (let i = 0; i < s.length; i++) {
+      if (s[i] === '\u00ad') continue;
+      if (s[i] === '-' && s[i + 1] === '\n' && MINUSCULA.test(s[i + 2] || '')) { i++; continue; }
+      for (const c of ligada(s, i) || s[i].normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()) {
+        const x = /[a-z0-9]/.test(c) ? c : ' ';
+        if (x !== ' ' || !t.endsWith(' ')) { t += x; de.push(i); }
+      }
+    }
+    if (!t.endsWith(' ')) { t += ' '; de.push(s.length); }
+    return { t, de };
+  }
+  // El texto de una página (los trozos que da pdf.js) de corrido, y dónde empieza cada trozo en él
+  function corrido(items) {
+    let s = '', y = null, fin = 0; const trozos = []; // «fin»: dónde acaba el trozo anterior, por si el siguiente salta de sitio en el mismo renglón
+    for (const i of items) {
+      if (i.str) { const suya = i.transform[5], alto = Math.hypot(i.transform[2], i.transform[3]) || 1; if (s && !/\s$/.test(s) && y !== null && (Math.abs(suya - y) > alto * .8 || i.transform[4] < fin - alto * 2 || i.transform[4] > fin + alto)) s += '\n'; trozos.push({ i, desde: s.length }); if (i.str.trim()) { y = suya; fin = i.transform[4] + i.width; } }
+      s += (i.str || '') + (i.hasEOL ? '\n' : '');
+    }
+    return { s, trozos };
+  }
+  // El mismo texto para leerlo: lo que se guarda de cada página
+  const legible = (s) => [...s].map((c, i, a) => ligada(a, i) || c).join('').replace(/\u00ad/g, '').replace(/-\n(?=\p{Ll})/gu, '').replace(/[\uE000-\uF8FF\uFFFD\x00-\x1f]+/g, ' ').replace(/\.{4,}/g, ' … ').replace(/\s+/g, ' ').trim();
+  // Dónde está lo buscado en una página: [desde, hasta] de cada vez. Tiene que estar todo: las palabras, al menos como principio
+  // de otra, y las frases, tal cual. Si falta algo, nada
+  const buscada = (p) => new RegExp('(?<= )' + p.replace(/[^a-z0-9]/g, '.'), 'g');
+  function donde(t, { frases, palabras }) {
+    const r = [];
+    for (const f of frases) { let i = t.indexOf(f), n = 0; for (; i >= 0; i = t.indexOf(f, i + 1)) { r.push([i + 1, i + f.length - 1]); n++; } if (!n) return []; }
+    for (const p of palabras) { let n = 0; for (const m of t.matchAll(buscada(p))) { r.push([m.index, m.index + m[0].length]); n++; } if (!n) return []; }
+    return r.sort((a, b) => a[0] - b[0]);
+  }
+  window.BUSQUEDA = { ordenar, raiz, iguales, sinRelleno, plano, corrido, legible, donde };
 })();

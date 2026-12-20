@@ -34,7 +34,7 @@ self.addEventListener('fetch', (e) => {
           const c = await caches.open(CACHE);
           await c.put(clave(r.url), copia);
           const ks = await c.keys();
-          for (const k of ks.filter((x) => !/\.(html|css|js|woff2)$/.test(x.url)).slice(0, Math.max(0, ks.length - MAX))) await c.delete(k);
+          for (const k of ks.filter((x) => !/\.(html|css|m?js|woff2)$/.test(x.url)).slice(0, Math.max(0, ks.length - MAX))) await c.delete(k);
         })().catch(() => {}));
       }
       return resp;

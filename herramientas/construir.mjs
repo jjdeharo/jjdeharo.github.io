@@ -136,7 +136,17 @@ const relacionados = (a) => {
 // El PDF o EPUB de un documento (`archivo`, uno o uno por idioma) se puede leer en PageKeeper desde la ficha ampliada (ADR 19).
 // Lo que es de pago (los libros de Amazon) lo dice en la ficha y no cuenta en el total de «recursos libres». Los asistentes
 // dicen que se abren en Gemini Notebook, que pide entrar con una cuenta de Google
-const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-alta="${a.alta}"` : ''} data-temas="${a.temas.join(' ')}"${a.archivo ? ` data-archivo="${esc(JSON.stringify(typeof a.archivo === 'string' ? { es: a.archivo } : a.archivo))}"` : ''} data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${objeto(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong lang="es">${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${relacionados(a)}${a.pago ? '<b class="pago" data-k="de_pago">De pago · Amazon</b>' : ''}${a.cuaderno ? '<b class="cuaderno" data-k="cuaderno_google">Gemini Notebook · cuenta de Google</b>' : ''}${donde(a)}</article>`;
+// Los que tienen PDF se leen en el lector de la escuela (ADR 32): sus páginas y su tamaño, de datos/documentos.json
+const documentos = json('datos/documentos.json');
+const archivosDe = (a) => (!a.archivo ? {} : typeof a.archivo === 'string' ? { es: a.archivo } : a.archivo);
+const docDe = (a) => {
+  const pdfs = Object.entries(archivosDe(a)).filter(([, u]) => /\.pdf$/i.test(u)); if (!pdfs.length) return '';
+  const d = documentos[a.id], faltan = pdfs.filter(([l]) => !d?.[l] || !hay(`recursos/documentos/datos/${a.id}-${l}.json`)).map(([l]) => l);
+  if (faltan.length || !a.doi || !a.licencia || !a.cita) { console.warn(`${a.id}: no se puede leer en el lector (${faltan.length ? `faltan sus datos en ${faltan}: node herramientas/documentos.mjs ${a.id}` : 'le falta doi, licencia o cita'})`); return ''; }
+  const de = (que) => Object.fromEntries(pdfs.map(([l]) => [l, d[l][que]]));
+  return ` data-doc="${esc(JSON.stringify({ paginas: de('paginas'), bytes: de('bytes'), doi: a.doi, licencia: a.licencia, cita: a.cita }))}"`;
+};
+const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-alta="${a.alta}"` : ''} data-temas="${a.temas.join(' ')}"${a.archivo ? ` data-archivo="${esc(JSON.stringify(typeof a.archivo === 'string' ? { es: a.archivo } : a.archivo))}"` : ''}${docDe(a)} data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${objeto(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong lang="es">${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${relacionados(a)}${a.pago ? '<b class="pago" data-k="de_pago">De pago · Amazon</b>' : ''}${a.cuaderno ? '<b class="cuaderno" data-k="cuaderno_google">Gemini Notebook · cuenta de Google</b>' : ''}${donde(a)}</article>`;
 
 // La de los asistentes está en el hueco estrecho de la escalera: su dibujo se recorta por los lados (lo principal va en el centro)
 const ESTRECHAS = ['casa', 'asistentes'];
@@ -252,7 +262,7 @@ const periodico = !diario ? '' : (() => {
 const salida = leer('herramientas/plantilla.html')
   .replaceAll('{{TOTAL}}', apps.filter((a) => !a.pago).length).replaceAll('{{VERSION}}', version)
   // El sello cambia con los estilos y el programa, para que el navegador no muestre los de antes
-  .replaceAll('{{SELLO}}', createHash('sha1').update(leer('recursos/estilos.css') + leer('recursos/web.js') + leer('recursos/textos.js') + leer('recursos/busqueda.js')).digest('hex').slice(0, 8))
+  .replaceAll('{{SELLO}}', createHash('sha1').update(leer('recursos/estilos.css') + leer('recursos/web.js') + leer('recursos/textos.js') + leer('recursos/busqueda.js') + leer('recursos/lector.js') + leer('recursos/lector.css')).digest('hex').slice(0, 8))
   .replace('{{PLANTAS}}', () => plantas).replace('{{DIBUJOS}}', () => defs + '\n' + COMUN)
   .replace('{{ARTICULOS}}', () => articulos).replace('{{LUMINOSO}}', () => luminoso)
   .replace('{{ESTILO_DIARIO}}', () => diario?.vineta ? `<style>\n${diario.vineta.css.replace(/<\//g, '')}\n</style>` : '')
@@ -341,11 +351,18 @@ for (const [l, d] of Object.entries(idiomas)) {
 }
 const sinCaptura = apps.filter((a) => !a.recorte && !DIBUJADOS[a.tipo] && !hay(`capturas/${a.id}.webp`)).map(({ id, url }) => ({ id, url }));
 fs.writeFileSync(new URL('datos/sin-captura.json', RAIZ), JSON.stringify(sinCaptura, null, 1) + '\n');
-// Los documentos que se leen en PageKeeper siguen en su sitio
+// Los documentos que se leen en el lector y en PageKeeper siguen en su sitio, y son los que se miraron al sacar su índice y su texto
 if (!process.argv.includes('--sin-red')) {
-  await Promise.all(apps.filter((a) => a.archivo).flatMap((a) => (typeof a.archivo === 'string' ? [a.archivo] : Object.values(a.archivo)).map(async (u) => {
-    const r = await fetch(u, { method: 'HEAD' }).catch(() => null);
-    if (r && [404, 410].includes(r.status)) console.warn(`El documento de ${a.id} ya no está: ${u}`);
+  await Promise.all(apps.flatMap((a) => Object.entries(archivosDe(a)).map(async ([l, u]) => {
+    const suya = u.startsWith('https://jjdeharo.github.io/recursos/') && u.slice('https://jjdeharo.github.io/'.length), sabido = documentos[a.id]?.[l]?.bytes;
+    let ahora = null;
+    if (suya) { if (hay(suya)) ahora = fs.statSync(new URL(suya, RAIZ)).size; else console.warn(`El documento de ${a.id} no está en ${suya}`); }
+    else {
+      const r = await fetch(u, { method: 'HEAD', headers: { 'accept-encoding': 'identity' } }).catch(() => null);
+      if (r && [404, 410].includes(r.status)) console.warn(`El documento de ${a.id} ya no está: ${u}`);
+      if (r?.ok) ahora = +r.headers.get('content-length');
+    }
+    if (ahora && sabido && ahora !== sabido) console.warn(`El documento de ${a.id} (${l}) ha cambiado: node herramientas/documentos.mjs ${a.id}`);
   })));
 }
 console.log(`${apps.length} recursos · ${sinCaptura.length} sin captura · ${cuantas} páginas de aulas · index.html ${(salida.length / 1024).toFixed(0)} KB`);

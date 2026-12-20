@@ -208,9 +208,45 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     for (const [h, si] of [['leer/guias/miae', true], ['leer/apuntes/biologia-1', false]]) {
       await p.evaluate(() => { va(''); }); await p.waitForTimeout(300);
       await p.evaluate((x) => { va(x); }, h); await p.waitForTimeout(900);
-      const va = await p.evaluate(() => document.querySelector('#ficha[open]') && (document.querySelector('#ficha .leer-pk')?.href || ''));
+      const va = await p.evaluate(() => document.querySelector('#ficha[open]') && (document.querySelector('#ficha a[href*=pagekeeper]')?.href || ''));
       if (va === null || (si ? !/^https:\/\/pagekeeper\.github\.io\/#libro=https%3A.+&nombre=MIAE/.test(va) : va)) mal(`el botón de PageKeeper en ${h}: ${va}`);
       await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+    }
+    // Los documentos se leen en el lector (ADR 32): se abre desde la ficha, pasa página, busca, recuerda por dónde se iba y al cerrarlo se vuelve a ella
+    await p.evaluate(() => { va(''); }); await p.waitForTimeout(300);
+    await p.evaluate(() => { va('leer/libros/ia-dua'); }); await p.waitForTimeout(900);
+    if (!(await p.evaluate(() => /9/.test(document.querySelector('#ficha .datos-doc')?.textContent) && document.querySelector('#ficha .cita a')?.href.startsWith('https://doi.org/')))) mal('la ficha de un documento no dice sus páginas o cómo citarlo');
+    await p.locator('#ficha .leer-aqui').click();
+    if (!(await p.waitForFunction(() => document.querySelector('.lec.lista .lec-cara canvas'), null, { timeout: 20000 }).catch(() => null))) mal('el lector no abre el documento');
+    else {
+      const hoja = () => p.locator('.lec-pie input').inputValue();
+      await p.waitForTimeout(400);
+      await revisar('lector');
+      await p.locator('.lec-sig').click(); await p.waitForTimeout(1100);
+      if (await hoja() !== '2') mal(`el lector no pasa de página: ${await hoja()}`);
+      await p.locator('.lec-a-indice').click(); await p.waitForTimeout(300); await revisar('índice del lector');
+      if ((await p.locator('#lec-entradas button').count()) < 9) mal('el lector no enseña el índice');
+      await p.locator('.lec-cerrar-indice').click();
+      if (await p.locator('.lec-a-buscar').isVisible()) await p.locator('.lec-a-buscar').click();
+      await p.locator('.lec-buscar input').fill('coevaluación'); await p.waitForTimeout(400); await p.keyboard.press('Enter');
+      if (!(await p.waitForFunction(() => document.querySelector('.lec-marca'), null, { timeout: 8000 }).catch(() => null))) mal('el lector no señala lo buscado');
+      const iba = await hoja();
+      await p.locator('.lec-cerrar').click(); await p.waitForTimeout(500);
+      const queda = await p.evaluate(() => [document.querySelector('#lector').open, document.querySelector('#ficha').open, document.querySelector('#ficha .leer-aqui')?.textContent, DONDE()].join(' '));
+      if (!queda.startsWith('false true') || !queda.includes(` ${iba} `) || !queda.endsWith('leer/libros/ia-dua')) mal(`al cerrar el lector no se vuelve a la ficha con la página apuntada: ${queda}`);
+      await p.evaluate(() => localStorage.removeItem('bilateria-lecturas'));
+    }
+    // El buscador encuentra lo que dicen por dentro y abre esa página, con lo buscado señalado
+    await p.evaluate(() => { va('buscar=coevaluación fiscalizada'); });
+    const dentro = p.locator('#contenido .hallado').first();
+    if (!(await dentro.waitFor({ timeout: 8000 }).then(() => 1, () => 0))) mal('el buscador no encuentra lo que dicen los documentos');
+    else {
+      await revisar('lo hallado en los documentos');
+      const suya = (await dentro.locator('.abrir').getAttribute('href')).split('/').pop();
+      await dentro.locator('.abrir').click();
+      if (!(await p.waitForFunction((n) => document.querySelector('.lec.lista .lec-marca') && document.querySelector('.lec-pie input').value === n, suya, { timeout: 20000 }).catch(() => null))) mal('lo hallado en un documento no se abre en su página');
+      await p.locator('.lec-cerrar').click(); await p.waitForTimeout(400);
+      await p.evaluate(() => localStorage.removeItem('bilateria-lecturas'));
     }
     // Un enlace a una ficha abre su aula con la ficha ampliada encima
     await p.evaluate(() => { va(''); });

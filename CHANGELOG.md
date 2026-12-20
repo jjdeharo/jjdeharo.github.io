@@ -1,5 +1,13 @@
 # Cambios
 
+## 1.59.0 · 2026-12-20
+
+- Los documentos de la Biblioteca se leen dentro de la escuela, en un lector con índice, páginas en miniatura, búsqueda, página oscura y lectura como un libro o continua. Recuerda la página por la que se va.
+- La ficha de cada documento dice cuántas páginas tiene, su licencia y cómo citarlo.
+- El buscador encuentra también lo que dicen los documentos por dentro y los abre en esa página.
+- «Redes sociales para la educación», «Diarios de aprendizaje» y los dos documentos en catalán de 2022 se abren aquí, no en Zenodo.
+- El contador vuelve a sumar los recursos que se abren desde la ficha ampliada (no lo hacía desde la 1.33.0).
+
 ## 1.58.1 · 2026-12-20
 
 - Los capítulos de ODITE vuelven a abrir su PDF, en el idioma de la página si lo hay (la 1.58.0 lo había deshecho por error).

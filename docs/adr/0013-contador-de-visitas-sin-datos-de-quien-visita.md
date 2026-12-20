@@ -26,7 +26,8 @@ otro servidor. Se cambió ese párrafo, en los cinco idiomas; no hace falta avis
   comparten la memoria del navegador). Solo cuenta en la escuela (la portada y las 70 direcciones de las aulas), ni robots ni
   navegadores automatizados (las pruebas no cuentan). `web.js` dice qué se ve (`contarVista()`, llamada
   desde `cambiar()`, porque el tablón y el Diario cambian la dirección sin `hashchange`) y qué recurso se
-  abre: un clic en la ficha, no cuando se eligen varias. Un «Relacionado» lleva a la ficha del otro, dentro de la
+  abre: un clic en «Abrir» de la ficha ampliada, en la ficha con Ctrl o la rueda, o al abrir un documento en el lector; no cuando se eligen
+  varias. Entre la 1.33.0 (18-12-2026) y la 1.58.1 lo abierto desde la ficha ampliada no se contó, por un error. Un «Relacionado» lleva a la ficha del otro, dentro de la
   página, y cuenta como vista de esa aula (desde el 17-12-2026; antes abría el recurso y contaba como tal).
 - **Qué es una página**: su dirección sin el `#` (`/`, `/mates`, `/blog/artículo`), con un título en
   castellano. Desde el 20-12-2026, las aulas llevan también el idioma (`/es/mates`), como su dirección (ADR 26). El tablón, el Diario, «Todo el instituto», los últimos, al azar y los créditos, cada uno la
@@ -68,3 +69,6 @@ otro servidor. Se cambió ese párrafo, en los cinco idiomas; no hace falta avis
 
 Desde la 1.32.0, el navegador guarda también la lista de recursos abiertos, solo para que el gato de las aulas no sugiera
 los ya conocidos ([ADR 18](0018-el-gato-acompana-dentro-de-las-aulas.md)): no se envía al contador ni a ningún otro sitio.
+
+Desde la 1.59.0 guarda además la página por la que se va en cada documento (`bilateria-lecturas`, [ADR 32](0032-los-documentos-se-leen-en-la-escuela.md)), también
+solo en el navegador y con la misma caducidad de 13 meses.

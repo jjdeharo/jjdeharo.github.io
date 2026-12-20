@@ -2,11 +2,13 @@
 // La portada, los temas y el buscador. La dirección dice qué se ve: #mates (un tema), #mates/funciones
 // (uno de sus apartados), #todas, #nuevas, #azar, #creditos,
 // #buzon (el buzón, para escribir al autor), #buzon/id (sobre ese recurso),
+// #documento/id (un documento, en el lector), #documento/id/12 (en esa página),
 // #blog (el tablón del blog), #blog/artículo (uno, para leerlo), #diario (el Diario de IA Educativa del día), #diario/noticia, #buscar=palabras (en las aplicaciones, la Biblioteca y el blog) o #apps=una,otra (las que alguien ha elegido para compartirlas).
 // Por fuera, cada aula tiene su dirección en cada idioma, /es/mates/, la que dan los buscadores (ADR 26).
 // El idioma lo elige la cabecera de la página (?lang= o el del navegador) y lo cambia el selector, sin recargar (ADR 9).
 'use strict';
 (() => {
+  const GUION = document.currentScript.src;
   const $ = (s) => document.querySelector(s);
   let LANG = document.documentElement.lang || 'es';
   // Los textos de las vistas, en recursos/textos.js; si falta uno en un idioma, el castellano
@@ -494,6 +496,50 @@
       if (qBlog.value.trim()) buscarEnElBlog();
     }).catch(() => {});
   }
+  // Los documentos que se leen aquí (ADR 32): las fichas con PDF. Cada uno, en el idioma de la página o en el que tenga
+  const deAqui = (u) => u.replace('https://jjdeharo.github.io/recursos/', '/recursos/'); // la copia de esta misma página
+  const documentos = new Map(fichas.filter((f) => f.dataset.doc).map((f) => [f.dataset.id, { f, ...JSON.parse(f.dataset.doc), archivos: JSON.parse(f.dataset.archivo) }]));
+  const lenguaDe = (d) => (d.paginas[LANG] ? LANG : d.paginas.es ? 'es' : Object.keys(d.paginas)[0]);
+  const datosDe = (id, l) => `/recursos/documentos/datos/${id}-${l}.json?v=${documentos.get(id).bytes[l]}`;
+  // Lo que dicen por dentro se pide, como el blog, la primera vez que se busca; las palabras de relleno no cuentan
+  const dentro = new Map();
+  let idiomaPedido = '';
+  function pedirDocumentos() {
+    if (idiomaPedido === LANG) return;
+    idiomaPedido = LANG;
+    Promise.all([...documentos].map(async ([id, d]) => {
+      const clave = `${id}-${lenguaDe(d)}`; if (dentro.has(clave)) return;
+      const r = await fetch(datosDe(id, lenguaDe(d))), x = r.ok && await r.json();
+      if (x) dentro.set(clave, x.textos.map((t) => ({ t, llano: BUSQUEDA.plano(t).t, sumario: t.split('…').length > 8 })));
+    })).catch(() => {}).then(() => { if (HASH().startsWith('#buscar=')) pintar(); });
+  }
+  const consultaDe = (texto) => { const { frases, palabras } = consulta(texto); return { frases, palabras: palabras.length ? BUSQUEDA.sinRelleno([...new Set(palabras.flatMap((p) => p.split(/[^a-z0-9]+/)).filter(Boolean))], LANG) : [] }; };
+  // Las páginas que lo llevan todo. Primero, el documento que más trata de ello: el que lo lleva en más parte de sus páginas
+  function buscarDentro(texto) {
+    pedirDocumentos();
+    const c = consultaDe(texto); if (!c.frases.length && !c.palabras.some((p) => p.length > 1)) return [];
+    return [...documentos].map(([id, d]) => {
+      const l = lenguaDe(d), hojas = dentro.get(`${id}-${l}`) || [], todas = hojas.flatMap((h, i) => (BUSQUEDA.donde(h.llano, c).length ? [i + 1] : [])), tratan = todas.filter((p) => !hojas[p - 1].sumario);
+      return { id, d, l, c, paginas: tratan.length ? tratan : todas, hojas }; // las páginas del sumario, solo si no hay otras
+    }).filter((x) => x.paginas.length).sort((a, b) => b.paginas.length / b.hojas.length - a.paginas.length / a.hojas.length);
+  }
+  // Un trozo de la página con lo buscado resaltado
+  function trozo(texto, c) {
+    const { t, de } = BUSQUEDA.plano(texto), veces = BUSQUEDA.donde(t, c).map(([a, b]) => [de[a], de[b - 1] + 1]), [a] = veces[0];
+    const desde = a < 70 ? 0 : texto.indexOf(' ', a - 60) + 1, hasta = desde + 190 >= texto.length ? texto.length : texto.lastIndexOf(' ', desde + 190);
+    const p = el('p', { class: 'trozo' }, desde ? '… ' : ''); let i = desde;
+    for (const [x, y] of veces) { if (x < i || y > hasta) continue; p.append(texto.slice(i, x), el('mark', {}, texto.slice(x, y))); i = y; }
+    p.append(texto.slice(i, hasta) + (hasta < texto.length ? ' …' : '')); return p;
+  }
+  const PAGINAS = 8;
+  function tarjetaDocumento({ id, d, l, c, paginas, hojas }) {
+    const a = (p, ...que) => el('a', { href: `#documento/${id}/${p}`, ...(que.length && { 'aria-label': T('lec_pagina', p) }) }, ...(que.length ? que : [String(p)]));
+    const titulo = el('a', { class: 'abrir', href: `#documento/${id}/${paginas[0]}` }, el('strong', {}, d.f.querySelector('strong').textContent));
+    const portada = d.f.querySelector('.captura')?.cloneNode(true); portada?.removeAttribute('loading');
+    const n = el('article', { class: 'app hallado' }, portada ? el('span', { class: 'cubierta', 'aria-hidden': 'true' }, portada) : '', titulo, trozo(hojas[paginas[0] - 1].t, c),
+      el('small', { class: 'paginas' }, el('span', {}, T('lec_en_paginas', paginas.length)), ...paginas.slice(0, PAGINAS).map((p) => a(p, String(p))), ...(paginas.length > PAGINAS ? [el('span', {}, T('lec_y_mas', paginas.length - PAGINAS))] : [])));
+    n.querySelector('.trozo').lang = l; return n;
+  }
   function buscarArticulos(texto) {
     pedirCuerpos();
     const { frases, palabras } = consulta(texto), w = (a) => cuerpos?.[a.slug] || '';
@@ -551,10 +597,12 @@
   }
   function verBusqueda(texto) {
     const { halladas, parecidas } = buscar(texto), hallados = buscarArticulos(texto), cercanas = parecidas.filter((f) => buscarEn[lugar(f)]);
+    const leidosDentro = buscarDentro(texto), soloDentro = leidosDentro.filter((x) => !halladas.includes(x.d.f)).length, abiertosDentro = buscarEn.biblioteca ? leidosDentro : [];
     const cuantos = { apps: 0, biblioteca: 0, blog: hallados.length };
     for (const f of halladas) cuantos[lugar(f)]++;
+    cuantos.biblioteca += soloDentro; // los documentos que solo lo llevan dentro
     const vistas = halladas.filter((f) => buscarEn[lugar(f)]), leidos = buscarEn.blog ? hallados : [];
-    const n = vistas.length + leidos.length, ocultos = halladas.length + hallados.length - n;
+    const n = vistas.length + leidos.length + (buscarEn.biblioteca ? soloDentro : 0), ocultos = halladas.length + hallados.length + soloDentro - n;
     const rotulo = n ? T('con', resultados(n), texto) : T('ningun_resultado', texto);
     const nota = n ? '' : !Object.values(buscarEn).some(Boolean) ? T('marca_donde') : ocultos ? T('hay_sin_marcar') : cercanas.length ? T('nada_exacto') : T('prueba_otra');
     hecha = { texto, vistas };
@@ -567,13 +615,15 @@
     for (const s of contenido.querySelectorAll('[data-en]')) s.replaceChildren(String(cuantos[s.dataset.en]), el('span', { class: 'oculto' }, T('sr_resultados', cuantos[s.dataset.en])));
     // Si salen las dos cosas, cada una con su rótulo
     const titular = (nombre, cuenta) => el('div', { class: 'rotulo' }, el('h3', {}, nombre), el('small', {}, String(cuenta), el('span', { class: 'oculto' }, T('sr_resultados', cuenta))));
-    const ambos = (vistas.length || cercanas.length) && leidos.length;
+    const ambos = (vistas.length || cercanas.length || abiertosDentro.length) && leidos.length || vistas.length && abiertosDentro.length;
     const nombres = LUGARES.filter(([id]) => id !== 'blog' && vistas.some((f) => lugar(f) === id)).map((x) => T(x[1])).join(T('y'));
     const con = leidos.length ? { blog: leidos.length } : {};
+    if (buscarEn.biblioteca && soloDentro) con.leer = soloDentro;
     for (const f of vistas) for (const id of new Set(f.dataset.temas.split(' ').map((x) => x.split(':')[0]))) con[id] = (con[id] || 0) + 1;
     contenido.querySelector('.apps').replaceChildren(...(nota ? [el('p', { class: 'nota' }, nota)] : []),
       ...(cercanas.length ? [titular(T('lo_parecido'), cercanas.length), rejilla(cercanas, 'filas parecidas')] : []),
       ...(vistas.length ? [...(ambos ? [titular(nombres, vistas.length)] : []), rejilla(vistas)] : []),
+      ...(abiertosDentro.length ? [titular(T('lec_dentro'), abiertosDentro.length), rejilla(abiertosDentro.map(tarjetaDocumento), 'hallados')] : []),
       ...(leidos.length ? [...(ambos ? [titular(T('articulos_blog'), leidos.length)] : []), rejilla(leidos.map(tarjeta), 'articulos')] : []), plano(CONSERJERIA, con));
     document.title = `${rotulo}. Escuela Bilateria`;
   }
@@ -585,12 +635,14 @@
     enviar: '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11zM21.854 2.147l-10.94 10.939"/>',
     copiar: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
     hecho: '<path d="M20 6 9 17l-5-5"/>',
+    duplicar: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/>',
     varias: '<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
     mas: '<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',
     puerta: '<path d="M13 4h3a2 2 0 0 1 2 2v14M2 20h3M13 20h9M10 12v.01M13 4.56v16.157a.5.5 0 0 1-.68.47L5 18.5V5.28a1 1 0 0 1 .76-.97l6-1.5a1 1 0 0 1 1.24.97z"/>',
     abrir: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
     cerrar: '<path d="M18 6 6 18M6 6l12 12"/>',
     correo: '<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/>',
+    leer: '<path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
     libro: '<path d="M10 2v8l3-3 3 3V2M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>',
   };
   const icono = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONO[n]}</svg>`;
@@ -661,7 +713,7 @@
   addEventListener('scroll', () => { if (abridor && Math.abs(abridor.getBoundingClientRect().top - desde) > 60 && menu.matches(':popover-open')) menu.hidePopover(); }, { passive: true, capture: true });
   async function copiar(texto) {
     try { await navigator.clipboard.writeText(texto); } catch {
-      const a = el('textarea', { style: 'position:fixed;opacity:0' }); a.value = texto; menu.append(a); a.select(); document.execCommand('copy'); a.remove();
+      const a = el('textarea', { style: 'position:fixed;opacity:0' }); a.value = texto; (document.querySelector('dialog[open]') || menu).append(a); a.select(); document.execCommand('copy'); a.remove();
     }
   }
 
@@ -707,8 +759,15 @@
     const cerrar = el('button', { type: 'button', class: 'cerrar', 'aria-label': T('cerrar') }); cerrar.innerHTML = icono('cerrar');
     cerrar.onclick = () => ficha.close();
     // «Abrir», si lo que abre es el PDF, en el idioma de la página cuando lo hay
-    const archivos = JSON.parse(f.dataset.archivo || '{}'), lengua = archivos[LANG] ? LANG : 'es';
+    const archivos = JSON.parse(f.dataset.archivo || '{}'), lengua = archivos[LANG] ? LANG : archivos.es ? 'es' : Object.keys(archivos)[0];
     const destino = Object.values(archivos).includes(abrir.href) ? archivos[lengua] : abrir.href;
+    // Un documento se lee aquí mismo, en el lector (ADR 32), que hace de «Abrir»; los que son además una web conservan los dos
+    const doc = documentos.get(f.dataset.id), esPdf = Object.values(archivos).includes(abrir.href);
+    let leerAqui = '', datosDoc = [];
+    if (doc) {
+      leerAqui = el('a', { class: esPdf ? 'abrir-app leer-aqui' : 'leer-pk leer-aqui', href: '#documento/' + f.dataset.id }); leerAqui.innerHTML = icono('leer'); leerAqui.append(el('span', {}, rotuloLeer(doc)));
+      datosDoc = fichaDeDocumento(doc);
+    }
     const ir = el('a', { class: 'abrir-app', href: destino, target: '_blank', rel: 'noopener' }); ir.innerHTML = icono('abrir'); ir.append(el('span', {}, T('abrir_app')));
     const compartir = botonCompartir(nombre, () => abrir.href, f); compartir.append(el('span', {}, T('compartir')));
     // Los documentos con PDF o EPUB, además, en PageKeeper, en el idioma de la página si lo hay. El nombre con que se guarda
@@ -726,11 +785,24 @@
     donde.hidden = !donde.children.length; donde.classList.remove('tambien'); donde.prepend(el('span', {}, T('esta_en')));
     ficha.replaceChildren(cerrar, el('div', { class: 'ficha-imagen' }, imagen), el('div', { class: 'ficha-texto' },
       el('h2', { id: 'ficha-titulo', lang: abrir.querySelector('strong').lang || null }, nombre), el('p', {}, f.querySelector(':scope > span').textContent),
-      ...[...f.querySelectorAll(':scope > :is(.pago, .cuaderno, .relacion)')].map((x) => x.cloneNode(true)), donde,
-      el('div', { class: 'ficha-botones' }, ir, leer, compartir, avisar)));
+      ...[...f.querySelectorAll(':scope > :is(.pago, .cuaderno, .relacion)')].map((x) => x.cloneNode(true)), ...datosDoc, donde,
+      el('div', { class: 'ficha-botones' }, ...(doc && esPdf ? [leerAqui] : [ir, leerAqui]), leer, compartir, avisar)));
     ficha.dataset.id = f.dataset.id;
     if (!ficha.open) ficha.showModal();
     ficha.scrollTop = 0; ficha.focus({ preventScroll: true }); // la ventana, sin marcar ningún botón al abrirla con el dedo
+  }
+  // De un documento: cuántas páginas tiene, su licencia y cómo citarlo
+  const LICENCIAS = { 'CC BY 4.0': 'by/4.0', 'CC BY-SA 4.0': 'by-sa/4.0' };
+  const rotuloLeer = (d) => { const p = lecturas()[`${d.f.dataset.id}-${lenguaDe(d)}`]?.p; return p > 1 ? T('lec_seguir', p) : T('lec_leer'); };
+  function fichaDeDocumento(d) {
+    const url = 'https://doi.org/' + d.doi, cita = el('p', { class: 'cita', lang: 'es' });
+    d.cita.split('*').forEach((x, i) => cita.append(i % 2 ? el('i', {}, x) : x));
+    cita.append(' ', el('a', { href: url, target: '_blank', rel: 'noopener' }, url));
+    const b = el('button', { type: 'button', class: 'copiar-cita' }), poner = (n, t) => { b.innerHTML = icono(n); b.append(el('span', { role: 'status' }, t)); };
+    poner('duplicar', T('cita_copiar'));
+    b.onclick = async () => { await copiar(`${d.cita.replaceAll('*', '')} ${url}`); poner('hecho', T('cita_copiada')); setTimeout(() => poner('duplicar', T('cita_copiar')), 1800); };
+    return [el('p', { class: 'datos-doc' }, T('lec_paginas_n', d.paginas[lenguaDe(d)]) + ' · PDF · ', el('a', { href: `https://creativecommons.org/licenses/${LICENCIAS[d.licencia]}/deed.${LANG}`, target: '_blank', rel: 'noopener license' }, d.licencia)),
+      el('details', { class: 'citar' }, el('summary', {}, T('citar')), cita, b)];
   }
   ficha.addEventListener('click', (e) => { if (e.target === ficha) ficha.close(); });
   // Al seguir un enlace de dentro se cierra; si se había abierto con la dirección de la ficha, al cerrarla queda la del
@@ -746,6 +818,8 @@
   // abre. Dentro se leen los artículos y las noticias enteros. La dirección dice qué se ve (#blog, #blog/artículo,
   // #diario, #diario/noticia, #buzon, #buzon/recurso), para que el botón de volver atrás lleve a lo anterior y se pueda compartir
   const ventanas = [['blog', $('#tablon'), $('#letrero')], ['diario', $('#diario'), $('#quiosco')], ['buzon', $('#buzon'), $('.buzon-fachada')]].filter(([, v, a]) => v && a);
+  // El lector de documentos (#documento/id) no tiene sitio en la fachada: se abre desde las fichas y la búsqueda
+  const lector = el('dialog', { id: 'lector', 'aria-labelledby': 'lector-titulo' }); document.body.append(lector); ventanas.push(['documento', lector]);
   const ventanaDe = (h) => ventanas.find(([id]) => id === h.split('/')[0]);
   // Cada paso dentro de una ventana se apunta en el historial con su profundidad, para salir de una vez al cerrarla
   const ir = (h) => { history.pushState({ hondo: (history.state?.hondo || 0) + 1 }, '', DIR(h)); cambiar(); };
@@ -759,13 +833,13 @@
     cambiar();
   });
   document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href^="#blog"], a[href^="#diario"], a[href^="#buzon"]');
+    const a = e.target.closest('a[href^="#blog"], a[href^="#diario"], a[href^="#buzon"], a[href^="#documento"]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button || !ventanaDe(a.getAttribute('href').slice(1)) || !HTMLDialogElement.prototype.showModal) return;
-    e.preventDefault(); bajoElBuzon = ficha.open ? HASH() : null; ir(decodeURIComponent(a.getAttribute('href').slice(1)));
+    e.preventDefault(); loBuscado = a.closest('.hallado') ? hecha.texto : ''; bajoElBuzon = ficha.open ? HASH() : null; ir(decodeURIComponent(a.getAttribute('href').slice(1)));
   });
   for (const [id, ventana, abre] of ventanas) {
     // El letrero lleva al blog si no hay JavaScript; con él, abre el tablón
-    abre.addEventListener('click', (e) => {
+    abre?.addEventListener('click', (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button || !ventana.showModal) return;
       e.preventDefault(); e.stopPropagation(); ir(id);
     });
@@ -776,6 +850,7 @@
       history.replaceState(null, '', location.pathname + location.search);
       if (ventanaDe(antes)) { antes = ''; pintar(); }
     });
+    if (ventana === lector) continue;
     ventana.querySelector('.cerrar').onclick = () => ventana.close();
     // Pulsar fuera también la cierra
     ventana.addEventListener('click', (e) => {
@@ -793,11 +868,50 @@
     const [id, ventana, abre] = ventanaDe(h);
     if (!ventana.open) {
       ventana.showModal();
-      const r = abre.getBoundingClientRect();
-      if (r.width) ventana.style.transformOrigin = `${r.left + r.width / 2 - ventana.offsetLeft}px ${r.top + r.height / 2 - ventana.offsetTop}px`;
+      const r = abre?.getBoundingClientRect();
+      if (r?.width) ventana.style.transformOrigin = `${r.left + r.width / 2 - ventana.offsetLeft}px ${r.top + r.height / 2 - ventana.offsetTop}px`;
     }
-    ({ blog: verTablon, diario: verDiario, buzon: verBuzon })[id](h.split('/').slice(1).join('/'));
+    ({ blog: verTablon, diario: verDiario, buzon: verBuzon, documento: verDocumento })[id](h.split('/').slice(1).join('/'));
   }
+
+  // El lector (recursos/lector.js y lector.css) se pide la primera vez que se abre un documento. Por dónde se va en cada uno se guarda
+  // solo en este navegador, y se olvida a los 13 meses
+  const LECTURAS = 'bilateria-lecturas';
+  const lecturas = () => {
+    let a = {}; try { a = JSON.parse(localStorage.getItem(LECTURAS)) || {}; } catch { /* sin nada guardado */ }
+    const limite = new Date(Date.now() - 395 * 864e5).toISOString().slice(0, 10);
+    for (const [k, v] of Object.entries(a)) if (!(v?.dia >= limite)) delete a[k];
+    return a;
+  };
+  let loBuscado = '', elLector = null, abierto = '';
+  const apuntarLectura = (clave, v) => {
+    const a = lecturas(); delete a[clave]; a[clave] = { ...v, dia: new Date().toISOString().slice(0, 10) }; // la última, al final
+    try { localStorage.setItem(LECTURAS, JSON.stringify(a)); } catch { /* vale para esta visita */ }
+  };
+  const traerLector = () => (elLector ??= Promise.all([import(GUION.replace('web.js', 'lector.js')), new Promise((ya, no) => {
+    const l = el('link', { rel: 'stylesheet', href: GUION.replace('web.js', 'lector.css') }); l.onload = ya; l.onerror = no; document.head.append(l);
+  })]).then(([m]) => m.default({ ventana: lector, T, consulta: consultaDe, apuntar: apuntarLectura, entera: instalada })));
+  async function verDocumento(resto) {
+    const [id, p] = resto.split('/'), d = documentos.get(id);
+    if (!d) { lector.close(); return; }
+    const l = lenguaDe(d), clave = `${id}-${l}`, nombre = d.f.querySelector('strong').textContent, pdf = deAqui(d.archivos[l]);
+    if (abierto === clave) { (await elLector)?.ir(+p); return; }
+    abierto = clave; window.contarRecurso(id, nombre);
+    const aviso = (...que) => { const b = el('button', { type: 'button', class: 'cerrar', 'aria-label': T('cerrar') }); b.innerHTML = icono('cerrar'); b.onclick = () => lector.close(); lector.replaceChildren(b, el('p', { role: 'status', id: 'lector-titulo' }, ...que)); };
+    aviso(T('lec_abriendo'));
+    const todas = lecturas(), antes = todas[clave];
+    try {
+      const x = await traerLector(); if (abierto !== clave) return;
+      await x.abrir({ clave, lengua: l, nombre, pdf, datos: datosDe(id, l), pagina: +p || antes?.p, modo: antes?.m || Object.values(todas).at(-1)?.m, buscado: loBuscado });
+    } catch {
+      elLector = null; if (abierto === clave) aviso(T('lec_no_abre') + ' ', el('a', { href: pdf, target: '_blank', rel: 'noopener' }, T('lec_fuera')));
+    }
+  }
+  lector.addEventListener('close', async () => {
+    abierto = ''; loBuscado = '';
+    (await elLector?.catch(() => null))?.cerrar();
+    const b = ficha.open && ficha.querySelector('.leer-aqui span'), d = documentos.get(ficha.dataset.id); if (b && d) b.textContent = rotuloLeer(d);
+  });
 
   // El buzón (ADR 25): lo escrito va a enviar.php, en el hosting de bilateria.org, que se lo pasa al autor por Telegram. Lo que
   // no se ha enviado sigue en la hoja mientras la página está abierta, aunque se cierre; no se guarda en el navegador
@@ -1329,11 +1443,12 @@
     else if (h.startsWith('apps=')) window.contarVisita('/seleccion', 'Selección de recursos');
   }
   contarVista(); // después, en cada cambio de vista (cambiar(), también al abrir el tablón y el Diario, que no cambian el hash)
-  // Un recurso se abre desde su ficha (los «Relacionado» llevan a la ficha del otro, dentro de la página); no cuando se
+  // Un recurso se abre desde su ficha ampliada o, con Ctrl o la rueda, desde la del aula; los documentos del lector los
+  // cuenta verDocumento (los «Relacionado» llevan a la ficha del otro, dentro de la página); no cuando se
   // están eligiendo varios (lo impide ese modo con preventDefault)
   const abrirRecurso = (e) => {
     if (e.defaultPrevented || (e.type === 'auxclick' && e.button !== 1)) return;
-    const a = e.target.closest?.('a'), f = a?.matches('.abrir') && a.closest('.app[data-id]');
+    const a = e.target.closest?.('a'), f = a?.matches('.abrir') ? a.closest('.app[data-id]') : a?.matches('#ficha .ficha-botones a[target=_blank]') && fichas.find((x) => x.dataset.id === ficha.dataset.id);
     if (f) window.contarRecurso(f.dataset.id, f.querySelector('strong')?.textContent || '');
   };
   addEventListener('click', abrirRecurso);

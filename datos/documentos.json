@@ -1,0 +1,110 @@
+{
+ "calidad-rea": {
+  "ca": {
+   "paginas": 8,
+   "bytes": 88727,
+   "forma": 1.414
+  }
+ },
+ "listas-dua": {
+  "ca": {
+   "paginas": 2,
+   "bytes": 33766,
+   "forma": 1.415
+  }
+ },
+ "diarios-aprendizaje": {
+  "es": {
+   "paginas": 5,
+   "bytes": 77770,
+   "forma": 1.413
+  }
+ },
+ "ia-personalizacion": {
+  "es": {
+   "paginas": 12,
+   "bytes": 691700,
+   "forma": 1.414
+  }
+ },
+ "ia-curriculo": {
+  "es": {
+   "paginas": 12,
+   "bytes": 3222951,
+   "forma": 1.413
+  },
+  "ca": {
+   "paginas": 12,
+   "bytes": 1517440,
+   "forma": 1.416
+  }
+ },
+ "ia-dua": {
+  "es": {
+   "paginas": 9,
+   "bytes": 433835,
+   "forma": 1.414
+  }
+ },
+ "redes-sociales": {
+  "es": {
+   "paginas": 420,
+   "bytes": 6537500,
+   "forma": 1.286
+  }
+ },
+ "miae": {
+  "es": {
+   "paginas": 12,
+   "bytes": 55619,
+   "forma": 1.414
+  },
+  "ca": {
+   "paginas": 12,
+   "bytes": 56166,
+   "forma": 1.414
+  },
+  "gl": {
+   "paginas": 12,
+   "bytes": 54840,
+   "forma": 1.414
+  },
+  "eu": {
+   "paginas": 12,
+   "bytes": 53158,
+   "forma": 1.414
+  },
+  "en": {
+   "paginas": 12,
+   "bytes": 54191,
+   "forma": 1.414
+  }
+ },
+ "vibe-responsable": {
+  "es": {
+   "paginas": 53,
+   "bytes": 607637,
+   "forma": 1.414
+  },
+  "ca": {
+   "paginas": 52,
+   "bytes": 625864,
+   "forma": 1.414
+  },
+  "gl": {
+   "paginas": 52,
+   "bytes": 595539,
+   "forma": 1.414
+  },
+  "eu": {
+   "paginas": 52,
+   "bytes": 591574,
+   "forma": 1.414
+  },
+  "en": {
+   "paginas": 51,
+   "bytes": 594665,
+   "forma": 1.414
+  }
+ }
+}

@@ -37,3 +37,4 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [29](0029-un-viento-suave-mueve-la-portada.md) | Un viento suave mueve el cartel, la bandera y los árboles | aceptado |
 | [30](0030-el-buscador-entiende-otras-palabras.md) | El buscador entiende lo dicho con otras palabras | aceptado |
 | [31](0031-en-el-movil-las-fichas-van-una-por-fila.md) | En el móvil, las fichas van una por fila | aceptado |
+| [32](0032-los-documentos-se-leen-en-la-escuela.md) | Los documentos se leen en la escuela, en un lector propio | aceptado |
