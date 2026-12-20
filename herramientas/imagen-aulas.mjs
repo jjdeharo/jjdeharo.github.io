@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Hace recursos/aulas/ID.jpg, la imagen que muestran las redes al compartir un aula (ADR 21): la sala tal como se ve en la
+// Hace recursos/aulas/ID.jpg y, en los otros idiomas, ID-ca.jpg, ID-gl.jpg, ID-eu.jpg e ID-en.jpg, las imágenes que muestran las redes
+// al compartir un aula (ADR 21): la sala tal como se ve en la
 // portada, con su nombre y el de la escuela en una franja. Se rehace cuando cambia el dibujo o el nombre de un aula; un aula
 // nueva la necesita (construir.mjs avisa si falta).
 // Uso: node herramientas/imagen-aulas.mjs [id…]   (sin identificadores, todas; PLAYWRIGHT: ruta de Playwright, si no está instalado aquí)
@@ -14,7 +15,8 @@ for (const id of ids) if (!temas.includes(id)) throw new Error(`No hay ningún a
 fs.mkdirSync(ruta('recursos/aulas'), { recursive: true });
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: 'light', locale: 'es-ES', reducedMotion: 'reduce' });
-await p.goto(`file://${ruta('index.html')}?lang=es`);
+for (const l of ['es', 'ca', 'gl', 'eu', 'en']) {
+await p.goto(`file://${ruta('index.html')}?lang=${l}`);
 await p.evaluate(() => document.fonts.ready);
 for (const id of ids) {
   // Encima de todo, la sala tal como está en la portada, a lo ancho, y debajo una franja como su losa, con el nombre del aula
@@ -33,14 +35,19 @@ for (const id of ids) {
     t.id = 'tarjeta';
     t.style.cssText = `position:fixed;inset:0;z-index:99999;background:${pared};font-family:inherit`;
     t.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:24px;height:96px;padding:0 44px;box-sizing:border-box;border-top:6px solid #0003;color:${letra}">
-      <b style="font-size:46px;letter-spacing:-.02em;white-space:nowrap">${aula.querySelector('.losa b').textContent}</b>
+      <b style="font-size:46px;letter-spacing:-.02em;white-space:nowrap;min-width:0">${aula.querySelector('.losa b').textContent}</b>
       <span class="marca" style="display:flex;align-items:center;gap:14px;font-size:32px;font-weight:700;white-space:nowrap">Escuela Bilateria</span></div>`;
     t.prepend(dibujo);
     t.querySelector('.marca').prepend(escudo);
     document.body.append(t);
+    // un nombre largo, con la letra más pequeña
+    const b = t.querySelector('b'); for (let n = 46; b.scrollWidth > b.clientWidth + 1 && n > 28; n--) b.style.fontSize = n + 'px';
+    if (b.scrollWidth > b.clientWidth + 1) throw new Error(`No cabe «${b.textContent}»`);
   }, id);
   await p.waitForTimeout(300);
-  await p.screenshot({ path: ruta(`recursos/aulas/${id}.jpg`), type: 'jpeg', quality: 85 });
-  console.log(`Imagen: ${id}`);
+  const f = `recursos/aulas/${id}${l === 'es' ? '' : '-' + l}.jpg`;
+  await p.screenshot({ path: ruta(f), type: 'jpeg', quality: 85 });
+  console.log(f);
+}
 }
 await b.close();

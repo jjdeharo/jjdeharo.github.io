@@ -86,7 +86,7 @@ El porqué de cada decisión está en [docs/adr](docs/adr/README.md).
 
 Las carpetas `aula/` y `blog/` tienen una página por aula y otra por artículo, que es lo que se comparte de ellos: llevan su
 imagen para las redes y pasan a su sitio en la escuela (ADR 21). Las hace `construir.mjs`; la imagen de cada aula,
-`recursos/aulas/ID.jpg`, la hace `node herramientas/imagen-aulas.mjs [ID…]`.
+`recursos/aulas/ID.jpg` (y `ID-ca.jpg`, `ID-gl.jpg`, `ID-eu.jpg` e `ID-en.jpg`), la hace `node herramientas/imagen-aulas.mjs [ID…]`.
 
 La carpeta `meteo-local` y `404.html` redirigen direcciones antiguas.
 

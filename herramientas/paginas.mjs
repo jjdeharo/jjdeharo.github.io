@@ -95,7 +95,8 @@ ${alternar}
 <meta property="og:url" content="${SITIO}${ruta(l, t.id)}">
 <meta property="og:title" content="${esc(`${nombre} · Escuela Bilateria`)}">
 <meta property="og:description" content="${esc(que)}">
-<meta property="og:image" content="${SITIO}recursos/${fs.existsSync(new URL(`recursos/aulas/${t.id}.jpg`, RAIZ)) ? `aulas/${t.id}.jpg` : 'og.png'}">
+<meta property="og:image" content="${SITIO}recursos/${[`aulas/${t.id}${l === 'es' ? '' : '-' + l}.jpg`, `aulas/${t.id}.jpg`].find((f) => fs.existsSync(new URL(`recursos/${f}`, RAIZ))) || 'og.png'}">
+<meta property="og:image:alt" content="${esc(`${nombre} · Escuela Bilateria`)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="${REGION[l]}">

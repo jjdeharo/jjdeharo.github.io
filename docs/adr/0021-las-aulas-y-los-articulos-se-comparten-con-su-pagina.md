@@ -24,6 +24,9 @@ escuela. Juanjo pidió una imagen distinta para cada aula, la sala tal como se v
   con el nombre del aula y «Escuela Bilateria», sin el número de recursos, que cambia. La hace
   `herramientas/imagen-aulas.mjs`, que se vuelve a ejecutar cuando cambia el dibujo o el nombre de un aula; `construir.mjs`
   avisa si falta la de alguna, que mientras tanto sale con la imagen general.
+- Las direcciones de cada aula en su idioma (`/ca/mates/`, ADR 26) llevan la imagen con el nombre en ese idioma: `ID-ca.jpg`,
+  `ID-gl.jpg`, `ID-eu.jpg` e `ID-en.jpg`, con el mismo dibujo (1.52.0). La de castellano conserva su nombre, `ID.jpg`, porque ya
+  está compartida.
 - La imagen de un artículo es su portada en el blog, en su tamaño original o en el de 1024 px si pasa de 2000; la apunta
   `blog.mjs` en `datos/blog.json` (`redes`). No se copia aquí: la piden las redes al preparar la tarjeta, no quien visita la
   página. Un artículo sin portada sale con la imagen general.
@@ -36,15 +39,16 @@ escuela. Juanjo pidió una imagen distinta para cada aula, la sala tal como se v
   propia tarjeta. Serían unas 200 páginas que no cambiarían nada.
 - **Cambiar `#` por direcciones de verdad en toda la página**: GitHub Pages no sirve la misma página en todas las rutas, y
   habría que rehacer la navegación.
-- **Las tarjetas en otros idiomas**: multiplicaría las páginas por cinco. La tarjeta va en castellano, y quien la abre ve la
-  página en su idioma.
+- **Las páginas `aula/ID/` en otros idiomas**: multiplicaría las páginas por cinco. Las que copia el botón de compartir no llevan
+  idioma: la tarjeta va en castellano, y quien la abre ve la página en el suyo. Quien quiera la tarjeta en un idioma comparte la
+  dirección del aula en él (`/ca/mates/`).
 
 ## Consecuencias
 
 - Las tarjetas de un aula o de un artículo enseñan lo que se comparte. Las direcciones antiguas (`/#mates`) siguen
   funcionando, con la tarjeta general.
-- Se añaden 14 imágenes (unos 850 KB) y unas 140 páginas de 1 KB, que se rehacen solas.
-- Un aula nueva o con otro nombre necesita su imagen (`node herramientas/imagen-aulas.mjs ID`).
+- Se añaden 70 imágenes, 14 por idioma (unos 4 MB en total; solo las piden las redes, no quien visita la página), y unas 140 páginas de 1 KB, que se rehacen solas.
+- Un aula nueva o con otro nombre necesita sus imágenes (`node herramientas/imagen-aulas.mjs ID` hace las cinco).
 
 ## Evidencia
 

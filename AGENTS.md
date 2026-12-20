@@ -29,8 +29,8 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   herramienta o una guía y sus ejemplos. Compartir tema o plataforma no basta, porque eso ya lo dicen el aula y el
   apartado; tampoco se enlaza lo que ya no está activo (ADR 11).
 - Un aula, un apartado o un artículo se comparten con su página propia (`aula/ID/`, `blog/SLUG/`), que hace
-  `construir.mjs` y no se edita (ADR 21). Si cambia el dibujo o el nombre de un aula, o hay una nueva, se rehace su imagen
-  para redes con `node herramientas/imagen-aulas.mjs ID`; `construir.mjs` avisa si falta.
+  `construir.mjs` y no se edita (ADR 21). Si cambia el dibujo o el nombre de un aula, o hay una nueva, se rehacen sus imágenes
+  para redes, una por idioma, con `node herramientas/imagen-aulas.mjs ID`; `construir.mjs` avisa si falta alguna.
 - Las direcciones de las aulas para los buscadores (`es/`, `ca/`, `gl/`, `eu/`, `en/`) abren la escuela en esa aula. Esas páginas, `sitemap.xml` y `robots.txt` los hace
   `herramientas/paginas.mjs` desde `construir.mjs` y no se editan (ADR 26).
   En `web.js`, lo que se ve se lee con `HASH()` y se cambia con `irA()`, nunca con `location.hash`, que en `/es/mates/` está vacío. Los enlaces de dentro siguen siendo `#mates`. Los enlaces de los créditos llevan a la de «Organizar y evaluar».

@@ -304,7 +304,7 @@ const OG = { url: SITIO + 'recursos/og.png', ancho: 1200, alto: 630 };
 const paginas = { aula: new Map(), blog: new Map() };
 for (const t of temas) {
   const foto = `recursos/aulas/${t.id}.jpg`;
-  if (!hay(foto)) console.warn(`Aula sin imagen para redes: ${t.id} (node herramientas/imagen-aulas.mjs ${t.id})`);
+  for (const l of ['', '-ca', '-gl', '-eu', '-en']) if (!hay(`recursos/aulas/${t.id}${l}.jpg`)) console.warn(`Aula sin imagen para redes: ${t.id}${l} (node herramientas/imagen-aulas.mjs ${t.id})`);
   paginas.aula.set(t.id, compartida({ ruta: `aula/${t.id}/`, titulo: `${t.nombre} · Escuela Bilateria`, descripcion: `${t.frase} ${cuenta(t.id)} recursos.`,
     imagen: hay(foto) ? { url: SITIO + foto, ancho: 1200, alto: 630 } : OG, alt: `El aula «${t.nombre}» de Escuela Bilateria, con sus recursos`, destino: t.id }));
 }

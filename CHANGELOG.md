@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.52.0 · 2026-12-20
+
+- Al compartir la dirección de un aula en catalán, gallego, euskera o inglés (`/ca/mates/`), la imagen que sale en las redes lleva su nombre en ese idioma.
+
 ## 1.51.1 · 2026-12-20
 
 - La etiqueta que dice en qué otra aula está un recurso vuelve a llevar a él sin ampliar su ficha.

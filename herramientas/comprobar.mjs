@@ -475,6 +475,8 @@ if (!fs.existsSync(path.join(RAIZ, `blog/${articulo.slug}/index.html`))) fallos.
       if (!h) { mal('falta la página'); continue; }
       if (/noindex/.test(h)) mal('lleva noindex');
       if (!h.includes(`<html lang="${l}">`) || !h.includes(`<link rel="canonical" href="${SITIO}${r}">`) || !mapa.includes(`<loc>${SITIO}${r}</loc>`)) mal('su idioma, su dirección oficial o el mapa no están bien');
+      const foto = `recursos/aulas/${t.id}${l === 'es' ? '' : '-' + l}.jpg`;
+      if (!h.includes(`property="og:image" content="${SITIO}${foto}"`) || !fs.existsSync(path.join(RAIZ, foto))) mal('no lleva su imagen para redes en su idioma');
       if (LENGUAS.some((x) => !h.includes(`hreflang="${x}" href="${SITIO}${x}/${t.id}/"`))) mal('no anuncia los otros idiomas');
       const suyos = deAula(t.id), faltan = suyos.filter((u) => !h.includes(`href="${u}"`));
       if (!suyos.length || faltan.length) mal(`le faltan recursos: ${faltan.join(', ')}`);
