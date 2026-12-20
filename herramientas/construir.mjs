@@ -11,6 +11,7 @@ import { TIPOS, COMUN, libreta, charla } from '../dibujos/objetos.mjs';
 import { buzon, matas } from '../dibujos/buzon.mjs';
 import { paginas as paginasDeAulas, ESCUDO } from './paginas.mjs';
 import { campana, antena, gato, arboles, sol, luna, quiosquero } from '../dibujos/exterior.mjs';
+import { cajaDetras, cajaDelante } from '../dibujos/caja.mjs';
 
 const RAIZ = new URL('..', import.meta.url);
 const leer = (f) => fs.readFileSync(new URL(f, RAIZ), 'utf8');
@@ -152,7 +153,8 @@ const cartelAutor = `<a class="cartel-autor" href="#autor"><span class="brazo" a
 // El buzón (ADR 25): en escritorio, de pie en el césped, entre la escuela y el quiosco; en tableta y móvil, junto a la puerta
 const buzonFachada = `<a class="buzon-fachada" href="#buzon">${buzon}${matas}<span data-k="buzon">Buzón</span></a>`;
 const plantas = [...A.slice(0, 2), casa, ...A.slice(2, 4), ...A.slice(4, 6), asistentes, ...A.slice(6, 8), ...A.slice(8, 10), puerta, cartelAutor, buzonFachada, ...A.slice(10)].join('\n');
-const defs = Object.entries({ ...AULAS, despacho, conserjeria, vestibulo }).map(([id, f]) => `<symbol id="d-${id}" viewBox="0 0 ${id === 'puerta' ? 150 : 400} 250">${f().replace(/(\d\.\d)0+(?=\D)/g, '$1')}</symbol>`).join('\n');
+const defs = Object.entries({ ...AULAS, despacho, conserjeria, vestibulo }).map(([id, f]) => `<symbol id="d-${id}" viewBox="0 0 ${id === 'puerta' ? 150 : 400} 250">${f().replace(/(\d\.\d)0+(?=\D)/g, '$1')}</symbol>`).join('\n') +
+  `\n<g id="caja-detras">${cajaDetras}</g><g id="caja-delante">${cajaDelante}</g>`;
 
 // La valla publicitaria, donde antes estaba la casa: unos ojos tras unas gafas amarillas, como el cartel de El gran
 // Gatsby, y debajo un aviso que cambia. Encima, dos focos que de noche lo iluminan. Los avisos de Juanjo están en datos/valla.json, con su texto en los cinco idiomas,

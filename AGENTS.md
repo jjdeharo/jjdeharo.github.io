@@ -67,7 +67,7 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   para entregar lo pendiente. Si cambia lo que se pide o se guarda, se cambia el párrafo de privacidad, en los cinco idiomas.
 - Los resultados del buscador salen en la conserjería (`dibujos/conserjeria.mjs`, ADR 23), que no está en la fachada ni es un aula. Mientras se
   escribe, `verBusqueda` solo cambia lo que cambia; la sala no se rehace.
-- «Todo» (`#todas`) es el vestíbulo (`dibujos/vestibulo.mjs`, ADR 24). Los grupos de letras se calculan solos: no hay que tocarlos al añadir recursos.
+- «Todo» (`#todas`) es el vestíbulo (`dibujos/vestibulo.mjs`, ADR 24). Los grupos de letras se calculan solos: no hay que tocarlos al añadir recursos. El gato, Schrödinger, vive allí en una caja (`dibujos/caja.mjs`, ADR 28); su broma no se explica en ningún texto de la página.
 - La escuela se instala como aplicación (ADR 22). El ámbito, en `manifest.webmanifest` y al registrar `sw.js`, es `/index.html`, nunca `/`:
   con `/` abarcaría todas las webs de `jjdeharo.github.io`.
 - La valla (ADR 14) muestra los avisos de Juanjo de `datos/valla.json` alternados con las novedades, de modo que sus avisos ocupan la mitad del tiempo; sin avisos vigentes, solo las novedades. Cuando

@@ -34,11 +34,14 @@ que, si se le daba alguna función, mejor.
   privacidad de los créditos, en los cinco idiomas. El enlace lleva a su ficha, señalada como las
   etiquetas de aula (ADR 12), sin volver a pintar el aula, y deja la dirección de la ficha para compartirla. El bocadillo
   se queda hasta que se pulsa el enlace o el gato; al pulsar el gato, cambia de sitio y sugiere otro.
+- Se llama **Schrödinger** (20-12-2026; el nombre es de Juanjo). Se presenta en el bocadillo la primera vez que habla en cada visita
+  («Soy Schrödinger. ¿Has probado esto?»), y no se guarda que ya lo ha hecho. En el tejado, con el ratón encima, un rótulo da su
+  nombre. La broma no se explica en ningún sitio.
 - El bocadillo sale encima del gato, hacia la derecha para no tapar la puerta; en tableta y móvil, a su lado y a ras de
-  suelo, porque encima tapaba la placa con el nombre del aula. En el vestíbulo sugiere entre todos los recursos (ADR 24).
+  suelo, porque encima tapaba la placa con el nombre del aula. En el vestíbulo sugiere entre todos los recursos (ADR 24), desde su caja (ADR 28).
 - Sentado no se mueve: solo se levanta si se pulsa (Juanjo, 18-12-2026). Al principio cambiaba de sitio por su cuenta cada
   40 a 80 segundos, como el del tejado.
-- Es un botón, con su nombre para los lectores de pantalla («El gato te sugiere un recurso de esta aula»), y el bocadillo
+- Es un botón, con su nombre para los lectores de pantalla («Schrödinger, el gato de la escuela, te sugiere un recurso de esta aula»), y el bocadillo
   se anuncia (`aria-live`).
 - Un halo claro lo separa de las paredes y los suelos oscuros (Participar en directo, de noche).
 - **En la Biblioteca no entra**: el dibujo ya tiene un gato durmiendo bajo la mesa.

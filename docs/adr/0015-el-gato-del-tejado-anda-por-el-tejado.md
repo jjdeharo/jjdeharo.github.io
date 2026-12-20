@@ -31,7 +31,8 @@ solo por el tejado, y que de vez en cuando caminara también por su cuenta.
   oscuro que tenía, el gato no se distinguía. Si un cartel tapa uno de los lados, como a 1100 px, va al otro. Vale
   para la puerta del aula, para «Todas las aulas» y para el nombre de la escuela en la cabecera (20-12-2026; antes, solo para la
   puerta, y a Juanjo le extrañó). Con el botón de atrás del navegador, el gato sigue donde estaba.
-- Con el ratón encima, mientras está sentado, mueve la cola.
+- Con el ratón encima, mientras está sentado, mueve la cola y un rótulo dice su nombre, Schrödinger (ADR 18). El rótulo queda por
+  encima de los carteles, para que se lea entero.
 - Se sienta y se levanta poco a poco (19-12-2026; a Juanjo el cambio le parecía muy brusco). Al llegar afloja el paso, baja la
   parte de atrás de perfil y después se vuelve hacia quien mira, en unas ocho décimas; al levantarse, lo mismo al revés y más
   deprisa, y si va hacia el otro lado, antes vuelve la cabeza y pasa la cola. Cada pieza del dibujo de perfil lleva en `data-p`

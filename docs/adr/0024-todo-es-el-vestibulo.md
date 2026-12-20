@@ -16,7 +16,7 @@ se podía hacer con ella, después de que la búsqueda pasara a la conserjería 
   fija, como los apartados de un aula. Los grupos los calcula la página (`porLetras`): junta letras seguidas hasta llegar a
   13 recursos, y el último, si se queda corto, se une al anterior. Con una letra por botón serían 22, algunos con 2 recursos.
 - **Los signos del principio no cuentan** al ordenar: «¿Con tilde o sin tilde?» está en la C. Antes salían los primeros.
-- **El gato entra** y sugiere un recurso de toda la escuela: quien abre «Todo» suele venir a ver qué hay. La dirección de la
+- **El gato está allí, en su caja** (ADR 28; hasta la 1.54.1 entraba por la puerta), y sugiere un recurso de toda la escuela: quien abre «Todo» suele venir a ver qué hay. La dirección de la
   sugerencia es `#todas/ID`, que abre su ficha sin salir del vestíbulo.
 - **En el plano del final, la puerta está encendida**, porque es donde se está; en las demás salas sigue llevando a la fachada.
 - En el móvil, el dibujo se ve entero y la cabecera va en dos filas.

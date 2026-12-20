@@ -310,7 +310,15 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await revisar('vestíbulo');
     await p.locator('.letras button').last().click(); await p.waitForTimeout(1500);
     if (!(await p.evaluate(() => { const r = [...document.querySelectorAll('#contenido .rotulo')].at(-1).getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 2; }))) mal('la última letra del vestíbulo no lleva a su grupo');
-    await p.evaluate(() => scrollTo(0, 0)); await p.locator('.bocadillo a').click({ timeout: 8000 }).catch(() => mal('el gato no sugiere nada en el vestíbulo')); await p.waitForTimeout(400);
+    // El gato está en su caja (ADR 28): se asoma y, al pulsarlo, se esconde y vuelve con otra cosa
+    await p.evaluate(() => scrollTo(0, 0)); await p.locator('.bocadillo a').waitFor({ state: 'visible', timeout: 8000 }).catch(() => {});
+    const desdeLaCaja = () => p.evaluate(() => document.querySelector('.en-caja.dentro.fuera .asoma') && document.querySelector('.bocadillo a')?.getAttribute('href'));
+    // se presenta solo la primera vez que habla desde que se abre la página
+    const dice = () => p.locator('.bocadillo small').textContent({ timeout: 5000 }).catch(() => '');
+    const sale = await desdeLaCaja(), saluda = await dice(); await p.locator('.gato-aula').click(); await p.waitForTimeout(500); const vuelveASalir = await desdeLaCaja();
+    if (!saluda.startsWith('Soy Schrödinger.') || /Schrödinger/.test(await dice())) mal(`el gato no se presenta, o se presenta dos veces (${saluda})`);
+    if (!sale || !vuelveASalir || sale === vuelveASalir) mal(`el gato no sugiere desde su caja (${sale}, ${vuelveASalir})`);
+    await p.locator('.bocadillo a').click({ timeout: 8000 }).catch(() => mal('el gato no sugiere nada en el vestíbulo')); await p.waitForTimeout(400);
     if (await p.evaluate(() => !DONDE().startsWith('#todas/') || !document.querySelector('#ficha').open)) mal('la sugerencia del gato en el vestíbulo no abre su ficha');
     await p.keyboard.press('Escape'); await p.waitForTimeout(200);
     await p.fill('#q', 'estadística');

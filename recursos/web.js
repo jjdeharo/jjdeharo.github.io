@@ -154,6 +154,8 @@
   function frena(svg, segundos) {
     setTimeout(() => { if (svg.classList.contains('anda') && !svg.classList.contains('posa')) for (const n of svg.querySelectorAll('.pata')) for (const a of n.getAnimations()) a.updatePlaybackRate(.6); }, Math.max(0, segundos * 1000 - 450));
   }
+  // Se presenta la primera vez que habla en cada visita (no se guarda: al recargar, otra vez)
+  let presentado = false;
   function gatoEnElAula(t) {
     const escena = contenido.querySelector('.escena'), modelo = $('.tejado .gato');
     if (!escena || !modelo || t.id === 'leer') return;
@@ -221,9 +223,23 @@
       const destino = `#${t.id}/${ap ? ap + '/' : ''}${f.dataset.id}`;
       const enlace = el('a', { href: destino }, f.querySelector('.abrir strong')?.textContent || f.dataset.id);
       enlace.onclick = () => { bocadillo.hidden = true; }; // lleva a la dirección de la ficha, que la abre ampliada
-      bocadillo.replaceChildren(el('small', {}, T(clave)), enlace);
+      bocadillo.replaceChildren(el('small', {}, (presentado ? '' : T('gato_soy') + ' ') + T(clave)), enlace);
+      presentado = true;
       decir();
     };
+    // En el vestíbulo no entra por la puerta: vive en una caja de cartón con su nombre. Se le ven las orejas, asoma la cabeza y
+    // sugiere; al pulsarlo, se esconde y vuelve a asomarse con otra cosa (ADR 28)
+    if (t.dibujo === 'vestibulo') {
+      boton.classList.add('en-caja');
+      svg.setAttribute('viewBox', '-60 -76 120 76');
+      svg.innerHTML = '<use href="#caja-detras"/><clipPath id="boca"><path d="M-60-90H60V-2H-60z"/></clipPath><g clip-path="url(#boca)"><g class="asoma">' + modelo.querySelector('.sentado').outerHTML + '</g></g><use href="#caja-delante"/>';
+      const coloca = () => { const [a] = tramo(), p = escena.querySelector('.salir-arriba'); aqui = p && getComputedStyle(p).display !== 'none' ? a + 8 : boton.offsetWidth / 2 + 6; boton.style.left = aqui + 'px'; };
+      const asoma = (ms) => { anda = true; setTimeout(() => { if (!boton.isConnected) return; boton.classList.add('fuera'); setTimeout(() => { anda = false; if (boton.isConnected) sugerir(); }, quieto ? 0 : 380); }, quieto ? 0 : ms); };
+      requestAnimationFrame(() => { coloca(); boton.classList.add('dentro'); asoma(1100); });
+      boton.onclick = () => { if (anda) return; bocadillo.hidden = true; boton.classList.remove('fuera'); asoma(900); };
+      new ResizeObserver(() => { coloca(); if (!bocadillo.hidden) decir(); }).observe(escena);
+      return;
+    }
     // entra: se abre la puerta, sale andando, se sienta a su lado y la puerta se cierra; en el móvil, sin puerta, entra por
     // la izquierda. Sentado, ya no se mueve si no se pulsa
     requestAnimationFrame(() => {
@@ -1121,6 +1137,7 @@
       const otros = lejos.length ? lejos : L;
       if (!otros.length) return;
       const a = otros[Math.floor(Math.random() * otros.length)];
+      sinNombre();
       try { localStorage.setItem('bilateria-gato', a); } catch { /* vale para esta visita */ }
       camina(a);
     };
@@ -1160,6 +1177,15 @@
       setTimeout(() => { gato.style.visibility = ''; camina(a, true); }, 420);
     };
     gato.addEventListener('click', andar);
+    // Con el ratón encima, su nombre en un rótulo, mientras está sentado
+    const nombre = el('span', { class: 'nombre-gato', 'aria-hidden': 'true' }, 'Schrödinger'), sinNombre = () => nombre.remove();
+    gato.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || anda) return;
+      const casa = $('.edificio'); casa.append(nombre);
+      const c = casa.getBoundingClientRect(), g = gato.getBoundingClientRect();
+      nombre.style.left = g.left + g.width / 2 - c.left + 'px'; nombre.style.top = g.top - c.top - 5 + 'px';
+    });
+    for (const x of ['pointerleave', 'click']) gato.addEventListener(x, sinNombre);
     const porSuCuenta = () => setTimeout(() => { if (!document.hidden) andar(); porSuCuenta(); }, 50000 + Math.random() * 50000);
     porSuCuenta();
   }

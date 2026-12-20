@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.55.0 · 2026-12-20
+
+- El gato se llama Schrödinger: se presenta la primera vez que habla en cada visita, y en el tejado, al poner el ratón encima, un rótulo dice su nombre.
+- En el vestíbulo vive en una caja de cartón con su nombre: se le ven las orejas, se asoma y sugiere un recurso; al pulsarlo, se esconde y sale con otro.
+
 ## 1.54.1 · 2026-12-20
 
 - El gato sale de la torre también al volver con «Todas las aulas» o con el nombre de la escuela, no solo por la puerta del aula. Ahora se ve también en el móvil.

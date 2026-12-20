@@ -142,6 +142,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 /* con el ratón encima, mientras está sentado, mueve la cola sin parar */
 .gato:not(.anda):hover .cola { animation: cola .7s ease-in-out infinite; }
 @keyframes cola { 50% { transform: rotate(-20deg); } }
+.nombre-gato { position: absolute; z-index: 5; transform: translate(-50%, -100%); padding: 2px 9px 3px; border: 2px solid #1d2b4a; border-radius: 7px; background: #fffdf4; color: #1d2b4a; font-size: .82rem; font-weight: 700; white-space: nowrap; pointer-events: none; }
 /* sentado, parpadea de vez en cuando: cinco veces en 23 s, a intervalos desiguales y una de ellas doble */
 .gato .ojos { transform-box: fill-box; transform-origin: 50% 50%; animation: parpadeo 23s linear infinite; }
 @keyframes parpadeo {
@@ -273,6 +274,11 @@ main { flex: 1; display: flex; flex-direction: column; }
   translate: -50% 0; transition: left 0s cubic-bezier(.2, .24, .75, .93); visibility: hidden; }
 .gato-aula.dentro { visibility: visible; }
 .gato-aula svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 1.5px rgb(255 255 255 / .55)); }
+/* En el vestíbulo, dentro de su caja (ADR 28): escondido solo se le ven las orejas */
+.gato-aula.en-caja { width: calc(var(--alto-escena) * .405); }
+.asoma { transform: translateY(-1px); transition: transform .34s cubic-bezier(.3, 1.5, .6, 1); }
+.fuera .asoma { transform: translateY(-18px); }
+@media (prefers-reduced-motion: reduce) { .asoma { transition: none; } }
 .gato-aula.izq .andando, .gato-aula.der .sentado { transform: scaleX(-1); }
 .gato-aula:focus-visible { outline-offset: 2px; border-radius: 6px; }
 .bocadillo { position: absolute; z-index: 2; max-width: min(260px, 70%); margin: 0; padding: 8px 12px 9px; border: 2px solid #1d2b4a; border-radius: 10px; background: #fffdf4; color: #1d2b4a;
