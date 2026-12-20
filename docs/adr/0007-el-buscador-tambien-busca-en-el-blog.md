@@ -14,7 +14,7 @@ desmarcar dónde se busca, con todo marcado de entrada.
 - `herramientas/blog.mjs` copia todos los artículos en `datos/blog.json`, con su título, su
   fecha, su resumen y sus categorías y etiquetas (sin «Uncategorized»), y la miniatura
   cuadrada de su portada en `recursos/blog/miniaturas/`. Lo hace la tarea de
-  `actualizar.yml`, cuatro veces al día, como con el tablón. `construir.mjs` mete la lista en
+  `actualizar.yml`, cinco veces al día, como con el tablón. `construir.mjs` mete la lista en
   la página y `web.js` hace las tarjetas al buscar.
 - En la franja de la conserjería, donde salen los resultados (ADR 23), hay tres casillas, Aplicaciones, Biblioteca (lo que tiene
   `leer` como tema principal) y Blog, cada una con cuántos resultados hay en ella. Al abrir la

@@ -2,22 +2,13 @@
 // Comprueba la página montada: que cada tema muestra sus aplicaciones, que el buscador funciona (también en el blog), que nada se sale
 // de la pantalla y que no hay fallos de accesibilidad (axe), en castellano y, más corto, en los otros cuatro idiomas. Termina con error si algo falla.
 import fs from 'node:fs';
-import http from 'node:http';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
 import { fondo, limpiar } from './limpiar.mjs';
+import { RAIZ, base, servidor } from './servidor.mjs';
 const require = createRequire(import.meta.url);
 const playwright = require(process.env.PLAYWRIGHT || 'playwright');
 const axe = fs.readFileSync(process.env.AXE || require.resolve('axe-core/axe.min.js'), 'utf8');
-const RAIZ = fileURLToPath(new URL('..', import.meta.url));
-const tipos = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
-const servidor = http.createServer((q, r) => {
-  const f = path.join(RAIZ, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
-  if (!f.startsWith(RAIZ) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
-  r.writeHead(200, { 'content-type': tipos[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
-}).listen(0);
-const base = `http://localhost:${servidor.address().port}/`;
 const fallos = [];
 const temas = JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos/temas.json')));
 for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {

@@ -6,7 +6,7 @@
  "license": "AGPL-3.0-or-later",
  "scripts": {
   "construir": "node herramientas/construir.mjs",
-  "comprobar": "node herramientas/comprobar.mjs"
+  "comprobar": "node herramientas/funciona.mjs && node herramientas/comprobar.mjs"
  },
  "devDependencies": {
   "axe-core": "^4.10.0",

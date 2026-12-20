@@ -74,6 +74,9 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   "hasta": "AAAA-MM-DD"}`, con las traducciones hechas por el agente, un enlace (una vista de la página, `#mates`, o una
   dirección de fuera) y, si no dice fecha, una semana desde el día en que lo pide. Caduca solo: no hay que volver a publicar.
   Los caducados se quitan del archivo la próxima vez que se toque. Texto corto: caben unas cuatro líneas.
+- La tarea diaria publica el Diario y el blog si la página funciona (`funciona.mjs`) y avisa a Juanjo por Telegram de lo que falle después
+  (ADR 27). Si cambia algo de lo que mira `funciona.mjs` (el quiosco, el tablón, las aulas, el buscador), se pone al día, o el número no saldrá;
+  `npm run comprobar` la pasa también.
 - Antes de dar un cambio por terminado, `npm run comprobar` (unos 12 minutos). Un cambio que es solo texto (una frase, una
   traducción) no lo necesita: basta con que `construir.mjs` acabe sin avisos.
 - Un formulario o una ventana en la que se escribe se prueba en el móvil con el teclado en pantalla abierto: la página se

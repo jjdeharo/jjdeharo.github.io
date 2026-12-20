@@ -16,4 +16,4 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium firefox
-      - run: node herramientas/comprobar.mjs
+      - run: npm run comprobar

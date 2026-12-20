@@ -10,7 +10,7 @@ creadas para una sola aplicación.
 
 ## Decisión
 
-Una tarea de GitHub, cuatro veces al día (`.github/workflows/actualizar.yml`):
+Una tarea de GitHub, cinco veces al día (`.github/workflows/actualizar.yml`), que antes copia el Diario y el blog (ADR 27):
 
 1. Toma de Vibe Coding Educativo las aplicaciones que firma Juanjo de Haro. La fecha
    de alta hace de identificador, porque la dirección y el título pueden cambiar.

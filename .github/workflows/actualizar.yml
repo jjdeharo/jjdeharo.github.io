@@ -1,10 +1,16 @@
-# Cinco veces al día mira si hay aplicaciones, artículos del blog o un número del Diario de IA Educativa nuevos, rehace la
-# página y la publica si ha cambiado algo. La de las 6:23 (UTC) recoge el Diario poco después de que salga, hacia las 7:00.
+# Cinco veces al día, en dos partes (ADR 27). Primero, el número del Diario de IA Educativa y los artículos del blog: si con ellos la
+# página funciona, se publican. Después, las aplicaciones nuevas, que solo se publican si pasa la comprobación entera. De lo que
+# falle se avisa a Juanjo por Telegram. La de las 6:23 (UTC) recoge el Diario poco después de que salga, hacia las 7:00.
 name: Actualizar
 on:
   schedule:
     - cron: '23 4,6,11,15,19 * * *'
   workflow_dispatch:
+    inputs:
+      probar_aviso:
+        description: Mandar un aviso de prueba
+        type: boolean
+        default: false
 permissions:
   contents: write
   actions: write
@@ -12,45 +18,95 @@ concurrency: actualizar
 jobs:
   actualizar:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     env:
       GH_TOKEN: ${{ github.token }}
+      AVISO: /tmp/aviso.txt
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - name: Aplicaciones nuevas en GitHub
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: node herramientas/descubrir.mjs || echo "::warning::No se ha podido mirar GitHub; se sigue con lo que hay"
-      - name: Piezas para reducir las imágenes y pintar las fórmulas
-        run: npm install --no-audit --no-fund
-      - name: Artículos del blog
-        run: node herramientas/blog.mjs || echo "::warning::No se ha podido leer el blog; se sigue con los artículos que hay"
-      - name: Diario de IA Educativa del día
-        run: node herramientas/diario.mjs || echo "::warning::No se ha podido leer el Diario; se sigue con el número que hay"
-      - name: Montar la página
-        run: node herramientas/construir.mjs
-      - name: ¿Ha cambiado algo?
-        id: cambios
-        run: |
-          if [ -n "$(git status --porcelain)" ]; then echo "hay=si" >> "$GITHUB_OUTPUT"; git status --short; fi
-      - name: Capturas que faltan y comprobación
-        if: steps.cambios.outputs.hay == 'si'
+      - name: Piezas para reducir las imágenes, pintar las fórmulas y comprobar
         run: |
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
-          node herramientas/capturar.mjs
-          node herramientas/construir.mjs --sin-red
-          NAVEGADORES=chromium node herramientas/comprobar.mjs
-      - name: Publicar
-        if: steps.cambios.outputs.hay == 'si'
+      - name: El Diario y el blog
+        id: contenido
+        run: bash herramientas/publicar-contenido.sh
+      - name: Aplicaciones nuevas
+        id: aplicaciones
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          node herramientas/descubrir.mjs || echo "::warning::No se ha podido mirar GitHub; se sigue con lo que hay"
+          node herramientas/construir.mjs
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "hay=si" >> "$GITHUB_OUTPUT"; git status --short
+            node herramientas/capturar.mjs
+            node herramientas/construir.mjs --sin-red
+          fi
+      - name: Comprobación entera
+        id: comprobar
+        if: steps.contenido.outputs.publicado == 'si' || steps.aplicaciones.outputs.hay == 'si'
+        run: |
+          set -o pipefail
+          NAVEGADORES=chromium node herramientas/comprobar.mjs 2>&1 | tee /tmp/comprobar.txt
+      - name: Publicar las aplicaciones nuevas
+        id: publicar
+        if: steps.aplicaciones.outputs.hay == 'si'
+        run: |
           git add -A
           git diff --cached --quiet && exit 0
           git commit -m 'Puesta al día del índice'
-          git push
+          git push || echo "::warning::Alguien ha publicado mientras tanto; las aplicaciones entran en la próxima pasada"
       - name: Que GitHub no desactive esta tarea a los 60 días sin cambios
         run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/actualizar.yml/enable"
+      - name: ¿Hay algo que contar?
+        id: aviso
+        if: always()
+        env:
+          FALLO: ${{ job.status == 'failure' && '1' || '' }}
+          CONTENIDO: ${{ steps.contenido.outcome }}
+          PUBLICADO: ${{ steps.contenido.outputs.publicado }}
+          APLICACIONES: ${{ steps.aplicaciones.outcome }}
+          HAY: ${{ steps.aplicaciones.outputs.hay }}
+          COMPROBAR: ${{ steps.comprobar.outcome }}
+          PRUEBA: ${{ inputs.probar_aviso && '1' || '' }}
+        run: |
+          touch "$AVISO"
+          if [ "$COMPROBAR" = failure ]; then
+            { [ -z "$PUBLICADO" ] || echo "El Diario y el blog están publicados y la página funciona, pero la comprobación entera encuentra algo que arreglar."
+              [ -z "$HAY" ] || echo "Hay aplicaciones nuevas que no se han publicado, porque la comprobación entera encuentra algo que arreglar."
+              echo; head -8 /tmp/comprobar.txt | cut -c1-400; } >> "$AVISO"
+          elif [ "$APLICACIONES" = failure ]; then
+            echo "El Diario y el blog están al día, pero no se han podido preparar las aplicaciones nuevas." >> "$AVISO"
+          elif [ -n "$FALLO" ] && [ ! -s "$AVISO" ]; then
+            echo "La tarea que pone al día la escuela ha fallado antes de acabar." >> "$AVISO"
+          fi
+          [ -z "$PRUEBA" ] || echo "Esto es una prueba del aviso: no ha fallado nada." >> "$AVISO"
+          [ -s "$AVISO" ] || exit 0
+          if [ "$CONTENIDO" = success ]; then echo "tipo=revisar" >> "$GITHUB_OUTPUT"; else echo "tipo=fallo" >> "$GITHUB_OUTPUT"; fi
+          echo "huella=$(sha256sum "$AVISO" | cut -c1-16)-$(TZ=Europe/Madrid date +%F)" >> "$GITHUB_OUTPUT"
+      - name: ¿Se ha avisado ya hoy de lo mismo?
+        id: dicho
+        if: always() && steps.aviso.outputs.huella
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/aviso.txt
+          key: aviso-${{ steps.aviso.outputs.huella }}
+          lookup-only: true
+      - name: Avisar por Telegram
+        if: always() && steps.aviso.outputs.huella && steps.dicho.outputs.cache-hit != 'true'
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}
+        run: |
+          printf '\n\nDetalle: %s\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /tmp/pie.txt
+          node herramientas/avisar.mjs "${{ steps.aviso.outputs.tipo }}" "$(cat "$AVISO" /tmp/pie.txt)"
+      - name: Apuntar el aviso, para no repetirlo hoy
+        if: always() && steps.aviso.outputs.huella && steps.dicho.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/aviso.txt
+          key: aviso-${{ steps.aviso.outputs.huella }}

@@ -63,7 +63,7 @@ La página no se conecta con ningún otro servidor (ADR 1).
   volver atrás del navegador o del móvil deshace el último; cerrar la ventana vuelve a donde se
   estaba antes de abrirla.
 - La tarea de `actualizar.yml` copia el Diario cada vez que se ejecuta, y añade una ejecución a
-  las 6:23 (UTC), poco después de que salga el número.
+  las 6:23 (UTC), poco después de que salga el número. Se publica aunque falle un detalle de aspecto (ADR 27).
 
 ## Alternativas
 

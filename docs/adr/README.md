@@ -32,3 +32,4 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [24](0024-todo-es-el-vestibulo.md) | «Todo» es el vestíbulo, con los recursos en grupos de letras | aceptado |
 | [25](0025-un-buzon-para-escribir-al-autor.md) | Un buzón para escribir al autor, que llega a Telegram | aceptado |
 | [26](0026-las-aulas-tienen-paginas-para-los-buscadores.md) | Las aulas tienen páginas para los buscadores, en cinco idiomas | aceptado |
+| [27](0027-el-diario-se-publica-aunque-falle-un-detalle.md) | El Diario y el blog se publican aunque falle un detalle de aspecto, y se avisa | aceptado |
