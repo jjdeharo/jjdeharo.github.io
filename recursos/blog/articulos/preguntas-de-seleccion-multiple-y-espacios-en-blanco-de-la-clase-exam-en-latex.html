@@ -37,7 +37,7 @@
 
 \end{document}</code></pre>
 
-<figure><img src="recursos/blog/imagenes/a9f02e420d7b.webp" alt="" width="547" height="187" loading="lazy" decoding="async"></figure>
+<figure><img src="recursos/blog/imagenes/a9f02e420d7b.webp" alt="Resultado: «1. Uno de estos objetos es diferente al resto. Marca el que no sea igual.», con las opciones en vertical: A. Tambor, B. Violín, C. Farola, D. Guitarra y E. Flauta" width="547" height="187" loading="lazy" decoding="async"></figure>
 
 <p>Podemos escribir las opciones en horizontal utilizando <code>\begin{oneparchoices}...\end{oneparchoices}</code></p>
 
@@ -74,7 +74,7 @@
 
 \end{questions}</code></pre>
 
-<figure><img src="recursos/blog/imagenes/48d6d340b80a.webp" alt="" width="553" height="77" loading="lazy" decoding="async"></figure>
+<figure><img src="recursos/blog/imagenes/48d6d340b80a.webp" alt="Resultado: la misma pregunta, con las opciones A a E en una sola línea" width="553" height="77" loading="lazy" decoding="async"></figure>
 
 <p>Podemos añadir una línea para escribir la respuesta, esto se hace con <code>\answerline</code></p>
 
@@ -103,7 +103,7 @@
 
 <p>Por ejemplo para obtener número romanos en mayúsculas, en lugar de letras, pondríamos en el preámbulo: <code>\renewcommand{\thechoice}{\Roman{choice}}</code> obteniendo:</p>
 
-<figure><img src="recursos/blog/imagenes/2514f9b10a5f.webp" alt="" width="718" height="118" loading="lazy" decoding="async"></figure>
+<figure><img src="recursos/blog/imagenes/2514f9b10a5f.webp" alt="Resultado: las opciones, en una sola línea, se numeran de I a V en romanos, y a la derecha hay una línea para escribir la respuesta" width="718" height="118" loading="lazy" decoding="async"></figure>
 
 <p>Solo tendremos que cambiar <code>\Roman</code> del ejemplo anterior por la instrucción que queramos de la tabla anterior.</p>
 
@@ -128,7 +128,7 @@
 
 <p>El resultado es:</p>
 
-<figure><img src="recursos/blog/imagenes/83761497f692.webp" alt="" width="555" height="185" loading="lazy" decoding="async"></figure>
+<figure><img src="recursos/blog/imagenes/83761497f692.webp" alt="Resultado: la misma pregunta, con las opciones en vertical y un círculo delante de cada una en lugar de la letra" width="555" height="185" loading="lazy" decoding="async"></figure>
 
 <p>Igual que antes podemos escribir las opciones en horizontal utilizando el entorno <code>\begin{oneparcheckboxes}...\end{oneparcheckboxes}</code>. Las opciones estarán en línea si no dejamos ninguna línea en blanco detrás de la pregunta y estarán en una línea aparte si dejamos una <strong>línea vacía</strong> en medio.</p>
 
@@ -222,19 +222,19 @@
 
 \end{document}</code></pre>
 
-<figure><img src="recursos/blog/imagenes/fdebd4e9f43c.webp" alt="" width="552" height="175" loading="lazy" decoding="async"></figure>
+<figure><img src="recursos/blog/imagenes/fdebd4e9f43c.webp" alt="Resultado: las opciones con letras, con la respuesta correcta, C. Farola, en negrita y en rojo" width="552" height="175" loading="lazy" decoding="async"></figure>
 
 <h4>Ejemplo con <code>checkboxes</code></h4>
 
 <p>En este caso al añadir <code>\printanswers</code> al preámbulo, obtenemos:</p>
 
-<figure><img src="recursos/blog/imagenes/0f3083d8ad9d.webp" alt="" width="552" height="175" loading="lazy" decoding="async"></figure>
+<figure><img src="recursos/blog/imagenes/0f3083d8ad9d.webp" alt="Resultado: las opciones con círculos, con la respuesta correcta, Farola, en negrita y con una marca de verificación en lugar del círculo" width="552" height="175" loading="lazy" decoding="async"></figure>
 
 <p>Igual que antes podemos utilizar <code>\CorrectChoiceEmphasis{formato}</code> para modificar el formato que actualmente es negrita.</p>
 
 <p>Podemos modificar el símbolo de la solución con <code>\checkedchar{}</code>, por ejemplo lo cambiamos por <span class="formula"><svg aria-label="\times" style="vertical-align: 0.02ex;" xmlns="http://www.w3.org/2000/svg" width="1.76ex" height="1.09ex" role="img" focusable="false" viewBox="0 -491 778 482"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo"><path data-c="D7" d="M630 29Q630 9 609 9Q604 9 587 25T493 118L389 222L284 117Q178 13 175 11Q171 9 168 9Q160 9 154 15T147 29Q147 36 161 51T255 146L359 250L255 354Q174 435 161 449T147 471Q147 480 153 485T168 490Q173 490 175 489Q178 487 284 383L389 278L493 382Q570 459 587 475T609 491Q630 491 630 471Q630 464 620 453T522 355L418 250L522 145Q606 61 618 48T630 29Z"></path></g></g></g></svg></span> poniendo <code>\checkedchar{$\times$}</code> en el preámbulo, el resultado será:</p>
 
-<figure><img src="recursos/blog/imagenes/56a6c1b380ac.webp" alt="" width="554" height="190" loading="lazy" decoding="async"></figure>
+<figure><img src="recursos/blog/imagenes/56a6c1b380ac.webp" alt="Resultado: las opciones con círculos, con la respuesta correcta, Farola, en negrita y con un aspa en lugar del círculo" width="554" height="190" loading="lazy" decoding="async"></figure>
 
 <h2>Preguntas de rellenar espacios en blanco</h2>
 
@@ -258,7 +258,7 @@
 
 <p>Obtendremos algo así:</p>
 
-<figure><img src="recursos/blog/imagenes/c46b14633bf0.webp" alt="" width="1000" height="54" loading="lazy" decoding="async"></figure>
+<figure><img src="recursos/blog/imagenes/c46b14633bf0.webp" alt="Resultado: «1. Durante el día el cielo es de color», una línea en blanco, «y durante la noche es» y otra línea en blanco" width="1000" height="54" loading="lazy" decoding="async"></figure>
 
 <p><code>\fillin</code> admite dos parámetros entre corchetes, el primero es la solución y el segundo es la longitud de la línea. Por ejemplo, si ponemos <code>\fillin[azul][2cm]</code>, la solución será azul y aparecerá cuando pongamos \printanswers en el preámbulo y la longitud de la línea para escribir será de 2cm. Si solo estamos interesados en la longitud y no queremos poner la solución entonces los primeros corchetes los dejaremos vacíos.</p>
 
@@ -282,7 +282,7 @@
 
 <p>El código anterior dará como resultado:</p>
 
-<figure><img src="recursos/blog/imagenes/cc34b1058412.webp" alt="" width="1000" height="54" loading="lazy" decoding="async"></figure>
+<figure><img src="recursos/blog/imagenes/cc34b1058412.webp" alt="Resultado: la misma frase con las respuestas, azul y negro, en negrita sobre las líneas" width="1000" height="54" loading="lazy" decoding="async"></figure>
 
 <p>Podremos configurar el aspecto de la solución, que actualmente está en negrita, con <code>\CorrectChoiceEmphasis{\bfseries}</code></p>
 
