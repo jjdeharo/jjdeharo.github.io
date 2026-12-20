@@ -24,12 +24,13 @@ solo por el tejado, y que de vez en cuando caminara también por su cuenta.
 - La primera vez, sin sitio guardado, se sienta a la izquierda de la antena, donde lo pone la hoja de estilos, y no se
   ve hasta que `web.js` lo coloca, para que no aparezca un momento en un sitio y salte a otro. En los móviles de menos de
   381 px es algo más pequeño, y por debajo de 360 px no cabe entre los carteles y no sale.
-- Al salir de un aula por su puerta, sale de dentro de la torre de la campana y se sienta a su lado, a la izquierda o a la
+- Al volver a la escuela desde dentro, sale de dentro de la torre de la campana y se sienta a su lado, a la izquierda o a la
   derecha al azar (18-12-2026, pedido por Juanjo, que descartó que saliera de detrás). Sale ya andando, por detrás de la
   campana y por delante de la pared. Para eso la torre son dos piezas, y entre ellas va el gato: detrás, la torre; delante,
   la campana y la jamba del lado contrario, que lo tapa mientras sale de dentro. El fondo del hueco es claro: sobre el azul
-  oscuro que tenía, el gato no se distinguía. Si un cartel tapa uno de los lados, como a 1100 px, va al otro. Solo con la
-  puerta: en tableta y móvil las aulas no la tienen, y al volver con la flecha el gato sigue donde estaba.
+  oscuro que tenía, el gato no se distinguía. Si un cartel tapa uno de los lados, como a 1100 px, va al otro. Vale
+  para la puerta del aula, para «Todas las aulas» y para el nombre de la escuela en la cabecera (20-12-2026; antes, solo para la
+  puerta, y a Juanjo le extrañó). Con el botón de atrás del navegador, el gato sigue donde estaba.
 - Con el ratón encima, mientras está sentado, mueve la cola.
 - Se sienta y se levanta poco a poco (19-12-2026; a Juanjo el cambio le parecía muy brusco). Al llegar afloja el paso, baja la
   parte de atrás de perfil y después se vuelve hacia quien mira, en unas ocho décimas; al levantarse, lo mismo al revés y más

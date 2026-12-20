@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.54.1 · 2026-12-20
+
+- El gato sale de la torre también al volver con «Todas las aulas» o con el nombre de la escuela, no solo por la puerta del aula. Ahora se ve también en el móvil.
+
 ## 1.54.0 · 2026-12-20
 
 - El icono de la aplicación, de la pestaña, de la cabecera y de las imágenes para redes se parece a la escuela de la portada: el tejado recto, la torre de la campana y las salas con sus colores.

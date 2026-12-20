@@ -167,16 +167,18 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     if (!(await p.locator('.bocadillo a').isVisible())) mal('el gato no sugiere nada al sentarse al entrar');
     // al salir y volver a entrar, sugiere otra cosa
     const dijo = await p.locator('.bocadillo a').getAttribute('href').catch(() => '');
-    // Se sale por la puerta, si la hay, y el gato del tejado sale de dentro de la torre y se sienta a su lado
-    if (await p.locator('.salir-arriba').isVisible()) {
+    // Se sale por la puerta, si la hay, por «Todas las aulas» y por el nombre de la escuela, y el gato del tejado sale de dentro de la torre y se sienta a su lado
+    for (const salida of ['.salir-arriba', '#contenido .volver', 'header h1 a']) {
+      await p.evaluate(() => { va('mates'); scrollTo(0, 0); }); await p.waitForTimeout(200);
+      if (!(await p.locator(salida).isVisible())) continue;
       await p.emulateMedia({ reducedMotion: 'no-preference' });
-      await p.locator('.salir-arriba').click();
-      await p.waitForFunction(() => document.querySelector('.tejado .gato').classList.contains('anda'), null, { timeout: 5000 }).catch(() => mal('el gato no sale de la torre'));
-      await p.waitForFunction(() => !document.querySelector('.tejado .gato').classList.contains('anda'), null, { timeout: 9000 }).catch(() => mal('el gato no se sienta al salir'));
+      await p.locator(salida).click();
+      await p.waitForFunction(() => document.querySelector('.tejado .gato').classList.contains('anda'), null, { timeout: 5000 }).catch(() => mal(`el gato no sale de la torre con ${salida}`));
+      await p.waitForFunction(() => !document.querySelector('.tejado .gato').classList.contains('anda'), null, { timeout: 9000 }).catch(() => mal(`el gato no se sienta al salir con ${salida}`));
       const lejos = await p.evaluate(() => { const g = document.querySelector('.tejado .gato').getBoundingClientRect(), c = document.querySelector('.tejado .campana').getBoundingClientRect(); return Math.max(g.left - c.right, c.left - g.right); });
       await p.emulateMedia({ reducedMotion: 'reduce' });
-      if (lejos < 0 || lejos > 60) mal(`el gato no queda al lado de la torre (${Math.round(lejos)} px)`);
-    } else { await p.evaluate(() => { va(''); }); await p.waitForTimeout(300); }
+      if (lejos < 0 || lejos > 60) mal(`el gato no queda al lado de la torre con ${salida} (${Math.round(lejos)} px)`);
+    }
     await p.evaluate(() => { va('mates'); scrollTo(0, 0); });
     await p.locator('.bocadillo a').waitFor({ state: 'visible', timeout: 20000 }).catch(() => {});
     if (dijo === await p.locator('.bocadillo a').getAttribute('href').catch(() => '')) mal('el gato repite lo mismo al volver a entrar');

@@ -1081,7 +1081,7 @@
   // El gato del tejado: al pulsarlo, y por su cuenta cada minuto o dos, anda hasta otro sitio del tejado (en % de su ancho)
   // y allí se sienta y mueve la cola. Solo se para donde no tiene encima un cartel ni el campanario, que se mira en cada
   // pantalla; al pasar por debajo de un cartel, queda detrás. Se recuerda dónde se quedó. Con menos animaciones, aparece allí
-  // Al salir de un aula por su puerta, sale de dentro de la torre de la campana: se le ve por el hueco, pasa por detrás de la campana y por delante de la pared, y se sienta a un lado, al azar
+  // Al volver a la escuela desde dentro, sale de dentro de la torre de la campana: se le ve por el hueco, pasa por detrás de la campana y por delante de la pared, y se sienta a un lado, al azar
   const gato = $('.tejado .gato'), torre = $('.tejado .torre'), delante = $('.tejado .delante');
   if (gato) {
     const SITIOS = Array.from({ length: 93 }, (_, i) => 4 + i), quieto = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1276,6 +1276,10 @@
   };
   addEventListener('click', abrirRecurso);
   addEventListener('auxclick', abrirRecurso);
+  // Al volver a la escuela con «Todas las aulas» o con su nombre, el gato sale de la torre, como por la puerta (ADR 15)
+  document.addEventListener('click', (e) => {
+    if (!e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.button && !$('#vista').hidden && e.target.closest('.volver, header h1 a')) porLaPuerta = true;
+  });
   // Los enlaces de dentro cambian de dirección sin recargar. Va lo último: antes, lo que cada enlace tenga que hacer (ADR 26)
   document.addEventListener('click', (e) => {
     const a = !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.button && e.target.closest('a[href^="#"]:not([target=_blank])');
