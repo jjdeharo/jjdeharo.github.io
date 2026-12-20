@@ -13,7 +13,6 @@ const linea = 'fill="none" stroke="#ffe9a8" stroke-width="5" stroke-linecap="rou
 const letra = (x, y, tam, s) => `<text x="${x}" y="${y}" font-size="${tam}" fill="#ffe9a8" text-anchor="middle" font-weight="600">${s}</text>`;
 const TELA = {
   'redes-sociales': ['#2f4a7d', 'Redes sociales para la educación', `<path ${linea} d="M50 50L20 24M50 50L82 30M50 50L26 80M50 50L78 78M20 24L26 80M82 30L78 78"/>` + [[50, 50, 12], [20, 24, 9], [82, 30, 9], [26, 80, 9], [78, 78, 9]].map(([x, y, n]) => `<circle cx="${x}" cy="${y}" r="${n}" fill="#ffe9a8"/>`).join('')],
-  'formulas-latex': ['#7a3b4e', 'Fórmulas matemáticas con LaTeX', `<path ${linea} d="M8 58L18 54L30 82L44 18H94"/>` + letra(70, 76, 44, 'x²')],
 };
 const estilo = `@font-face{font-family:Lexend;font-weight:100 900;src:url(data:font/woff2;base64,${datos('recursos/fuentes/lexend-latin.woff2')})}
 *{box-sizing:border-box}body{margin:0;width:390px;height:520px;display:grid;place-items:center;overflow:hidden;background:#f1ede2;font-family:Lexend}
