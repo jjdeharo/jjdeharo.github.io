@@ -65,6 +65,7 @@ Cada ficha enseña su recurso en un objeto según su `tipo` (ADR 20): `app`, una
 | Los temas y las frases en catalán, gallego, euskera e inglés | `datos/idiomas/` |
 | Los avisos de la valla (ADR 14) | `datos/valla.json` |
 | La instalación como aplicación (ADR 22) | `manifest.webmanifest`, `sw.js` y `recursos/iconos/` |
+| El icono | `recursos/favicon.svg` (la pestaña y la cabecera) y `recursos/iconos/icono.svg` (la aplicación; los tamaños, con `node herramientas/iconos.mjs`) |
 | El contador de visitas y su panel (ADR 13) | la cabecera de `herramientas/plantilla.html`, el final de `recursos/web.js` y `ionos/estadisticas/`, que se copia a mano al hosting |
 
 Después, `node herramientas/construir.mjs` rehace `index.html`, que no se edita a

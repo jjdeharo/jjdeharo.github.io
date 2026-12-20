@@ -29,7 +29,11 @@ instalables. Para el navegador todas son el mismo origen.
 ## Consecuencias
 
 - La copia ocupa espacio en el aparato; el párrafo de privacidad lo dice, en los cinco idiomas.
-- Los iconos (`recursos/iconos/`) salen del dibujo de `recursos/favicon.svg`: si cambia, se rehacen.
+- El icono es la fachada de la portada (1.54.0): el tejado recto, la torre de la campana y las quince salas con sus colores, en
+  `recursos/iconos/icono.svg`. El de la pestaña y la cabecera, `recursos/favicon.svg`, tiene la misma forma con menos salas, porque
+  se ve muy pequeño. Si cambia uno, se cambia el otro y se rehacen los tamaños (`node herramientas/iconos.mjs`) y las imágenes de
+  las aulas para redes, que lo llevan (ADR 21). Antes era una casa con el tejado en punta, que no se parecía a la escuela. La
+  torre es la mitad más grande que en la portada, para que se vea en el móvil; más grande, el edificio parece una iglesia.
 
 ## Riesgos y limitaciones
 

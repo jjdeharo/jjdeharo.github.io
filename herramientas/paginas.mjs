@@ -10,7 +10,8 @@ const SITIO = 'https://jjdeharo.github.io/';
 const NOMBRES = { es: 'Castellano', ca: 'Català', gl: 'Galego', eu: 'Euskara', en: 'English' };
 const REGION = { es: 'es_ES', ca: 'ca_ES', gl: 'gl_ES', eu: 'eu_ES', en: 'en_GB' };
 const ENTRAR = { es: 'Entrar en la escuela', ca: 'Entra a l’escola', gl: 'Entrar na escola', eu: 'Sartu eskolan', en: 'Enter the school' };
-const ESCUDO = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 24 32 6l28 18z" fill="#d85a3f"/><path d="M8 24h48v36H8z" fill="#f3b73b"/><path d="M13 28h17v12H13z" fill="#4b3f83"/><path d="M34 28h17v12H34z" fill="#9fdcc0"/><path d="M13 45h17v12H13z" fill="#ff9d7e"/><path d="M34 45h17v12H34z" fill="#3f7fd0"/></svg>';
+// El mismo dibujo que el icono de la pestaña
+export const ESCUDO = fs.readFileSync(new URL('../recursos/favicon.svg', import.meta.url), 'utf8').trim().replace('<svg xmlns="http://www.w3.org/2000/svg"', '<svg class="escudo" aria-hidden="true"');
 // Trae la portada y la pone en lugar de la lista, con los datos de esta página en la cabecera; <base> hace que todo lo demás se
 // busque desde la portada. Mientras llega no se ve la lista (como mucho 3 s); si ya se ha empezado a usar, se deja. Pieza a pieza
 // y en el orden de siempre (estilos, página, programa), no con document.write, que en Firefox a veces deja el programa sin arrancar

@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.54.0 · 2026-12-20
+
+- El icono de la aplicación, de la pestaña, de la cabecera y de las imágenes para redes se parece a la escuela de la portada: el tejado recto, la torre de la campana y las salas con sus colores.
+
 ## 1.53.0 · 2026-12-20
 
 - Al compartir un aula o un apartado con la escuela en catalán, gallego, euskera o inglés, se copia su dirección en ese idioma, con la imagen y el título también en él. En castellano se comparte como antes.
