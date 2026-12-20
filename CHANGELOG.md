@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.56.0 · 2026-12-20
+
+- En la Biblioteca, el gato sigue dormido bajo la mesa, pero respira y mueve el rabo; al poco de entrar abre un ojo y susurra una sugerencia, y al pulsarlo levanta la cabeza y da otra.
+
 ## 1.55.0 · 2026-12-20
 
 - El gato se llama Schrödinger: se presenta la primera vez que habla en cada visita, y en el tejado, al poner el ratón encima, un rótulo dice su nombre.

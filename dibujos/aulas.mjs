@@ -211,6 +211,12 @@ A.estudiar = () => sala('#f6b7c4', '#ec9caf', '#9d8577') + lampara(292, 4) + ven
   // Mochila
   g('translate(200 244)', l('M-8-38Q0-50 8-38', '#24508f', 4) + r(-18, -40, 36, 40, '#3f7fd0', 10) + r(-13, -20, 26, 18, '#2f63b0', 5) + l('M-13-13H13', '#ffe08a', 2));
 
+// El gato de la Biblioteca, en piezas para que respire y se despierte (ADR 18): la cabeza, con una oreja aparte, los ojos cerrados y
+// los abiertos, que solo se ven cuando mira
+export const DONDE_DUERME = 'translate(206 244) scale(.95)';
+export const gatoDormido = '<g class="dormido-cuerpo">' + e(0, -11, 28, 13, '#3a3240') + '</g><g class="dormido-rabo">' + l('M26-8Q36 2 14 1Q0 2-8 1', '#3a3240', 6) + '</g><g class="dormido-cabeza">' + c(-22, -15, 11, '#3a3240') +
+  p('M-31-20L-30-31L-23-25z', '#3a3240') + '<g class="dormido-oreja">' + p('M-21-26L-14-31L-13-20z', '#3a3240') + '</g><g class="dormido-cerrados">' + l('M-28-14q2 2 4 0', '#f4f1e8', 1.200) + l('M-21-14q2 2 4 0', '#f4f1e8', 1.200) +
+  '</g><g class="dormido-abiertos">' + c(-26, -14.500, 1.900, '#ffe08a') + c(-19, -14.500, 1.900, '#ffe08a') + '</g></g>';
 A.leer = () => r(0, 0, 400, 250, '#b4764a') + r(0, 226, 400, 24, '#6d4630') +
   // Estanterías de pared a pared
   [0, 1, 2, 3].map(f => r(0, 52 + f * 52, 400, 6, '#8c5733') + r(0, 6 + f * 52, 400, 46, '#9a6239')).join('') + [0, 132, 264, 394].map(x => r(x, 0, 6, 226, '#8c5733')).join('') +
@@ -231,8 +237,8 @@ A.leer = () => r(0, 0, 400, 250, '#b4764a') + r(0, 226, 400, 24, '#6d4630') +
   // Periódicos del día
   g('translate(82 176)', r(-24, -6, 48, 6, '#e7ebf2', 1) + r(-22, -12, 46, 6, '#fff', 1) + r(-25, -18, 48, 6, '#e7ebf2', 1) + p('M-22-18L-14-32H30L23-18z', '#fff') + p('M-11-30H26L25-27H-12.700z', TINTA) + l('M-14-24H4M-16-21H2M9-24H22M8-21H20', '#aeb8cc', 1.400)) +
   g('translate(356 176)', r(-18, -8, 34, 8, '#3f7fd0', 1) + r(-15, -15, 30, 7, '#f2b632', 1) + r(-18, -23, 32, 8, '#8a5cc2', 1)) +
-  // Un gato dormido en el suelo
-  g('translate(206 244) scale(.95)', e(0, -11, 28, 13, '#3a3240') + c(-22, -15, 11, '#3a3240') + p('M-31-20L-30-31L-23-25zM-21-26L-14-31L-13-20z', '#3a3240') + l('M26-8Q36 2 14 1Q0 2-8 1', '#3a3240', 6) + l('M-28-14q2 2 4 0M-21-14q2 2 4 0', '#f4f1e8', 1.200));
+  // El gato, dormido en el suelo. En el aula lo sustituye uno igual que se mueve (gatoDormido, en web.js)
+  `<g class="gato-dibujado">${g(DONDE_DUERME, gatoDormido)}</g>`;
 
 // Los asistentes, en el hueco estrecho del centro: lo principal (la asistente con su cuaderno y la conversación) va en el
 // centro, entre x = 110 y x = 290, porque en el edificio se ven solo unas 230 unidades del medio; en el aula se ve entero

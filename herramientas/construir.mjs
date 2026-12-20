@@ -3,7 +3,7 @@
 // Uso: node herramientas/construir.mjs [--sin-red]   (con --sin-red usa la última copia del repositorio)
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
-import { AULAS } from '../dibujos/aulas.mjs';
+import { AULAS, DONDE_DUERME, gatoDormido } from '../dibujos/aulas.mjs';
 import { despacho } from '../dibujos/autor.mjs';
 import { conserjeria } from '../dibujos/conserjeria.mjs';
 import { vestibulo } from '../dibujos/vestibulo.mjs';
@@ -154,7 +154,7 @@ const cartelAutor = `<a class="cartel-autor" href="#autor"><span class="brazo" a
 const buzonFachada = `<a class="buzon-fachada" href="#buzon">${buzon}${matas}<span data-k="buzon">Buzón</span></a>`;
 const plantas = [...A.slice(0, 2), casa, ...A.slice(2, 4), ...A.slice(4, 6), asistentes, ...A.slice(6, 8), ...A.slice(8, 10), puerta, cartelAutor, buzonFachada, ...A.slice(10)].join('\n');
 const defs = Object.entries({ ...AULAS, despacho, conserjeria, vestibulo }).map(([id, f]) => `<symbol id="d-${id}" viewBox="0 0 ${id === 'puerta' ? 150 : 400} 250">${f().replace(/(\d\.\d)0+(?=\D)/g, '$1')}</symbol>`).join('\n') +
-  `\n<g id="caja-detras">${cajaDetras}</g><g id="caja-delante">${cajaDelante}</g>`;
+  `\n<g id="gato-dormido"><g transform="${DONDE_DUERME}">${gatoDormido}</g></g><g id="caja-detras">${cajaDetras}</g><g id="caja-delante">${cajaDelante}</g>`;
 
 // La valla publicitaria, donde antes estaba la casa: unos ojos tras unas gafas amarillas, como el cartel de El gran
 // Gatsby, y debajo un aviso que cambia. Encima, dos focos que de noche lo iluminan. Los avisos de Juanjo están en datos/valla.json, con su texto en los cinco idiomas,

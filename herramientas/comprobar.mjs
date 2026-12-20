@@ -161,7 +161,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       if (sinObjeto.length) mal(`${t.id}: fichas sin objeto o que no cabe: ${sinObjeto.join(', ')}`);
       await revisar(t.id);
     }
-    // El gato entra en el aula, sugiere un recurso de ella al sentarse y otro al pulsarlo, que lleva a su ficha señalada; en la Biblioteca no entra
+    // El gato entra en el aula, sugiere un recurso de ella al sentarse y otro al pulsarlo, que lleva a su ficha señalada
     await p.evaluate(() => { va('mates'); scrollTo(0, 0); });
     await p.waitForFunction(() => { const g = document.querySelector('.gato-aula'); return g && g.classList.contains('dentro') && !g.querySelector('.anda'); }, null, { timeout: 20000 }).catch(() => mal('el gato no entra en el aula'));
     if (!(await p.locator('.bocadillo a').isVisible())) mal('el gato no sugiere nada al sentarse al entrar');
@@ -223,7 +223,11 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.waitForTimeout(200);
     await p.evaluate(() => { va('leer'); });
     await p.waitForTimeout(300);
-    if (await p.locator('.gato-aula').count()) mal('el gato entra en la Biblioteca, donde ya está dibujado');
+    // En la Biblioteca duerme bajo la mesa, en lugar del dibujado: susurra una sugerencia y, al pulsarlo, otra
+    await p.waitForTimeout(400);
+    const susurra = () => p.evaluate(() => [document.querySelectorAll('.gato-aula.dormilon.dentro').length === 1 && document.querySelector('.con-gato') && document.querySelector('.bocadillo small')?.textContent.startsWith('Chist…'), document.querySelector('.bocadillo a')?.getAttribute('href')]);
+    const s1 = await susurra(); await p.locator('.gato-aula').click(); await p.waitForTimeout(300); const s2 = await susurra();
+    if (!s1[0] || !s2[0] || !s1[1]?.startsWith('#leer/') || s1[1] === s2[1]) mal(`el gato de la Biblioteca no sugiere (${s1}; ${s2})`);
     // El buzón (ADR 25): se ve entero, sin tapar aulas ni el quiosco; se escribe, se envía y, si falla, no se pierde lo escrito
     await p.goto(base + '#'); await p.waitForTimeout(150);
     const tapaBuzon = await p.evaluate(() => { const piezas = [...document.querySelectorAll('.buzon-fachada .dibujo-buzon, .buzon-fachada > span')].map((n) => n.getBoundingClientRect());
@@ -544,7 +548,7 @@ if (!fs.existsSync(path.join(RAIZ, `blog/${articulo.slug}/index.html`))) fallos.
         await p.locator('#q').fill('latex'); await p.waitForFunction(() => location.hash === '#buscar=latex' && document.querySelector('#contenido .app'), null, { timeout: 5000 });
         await abre(r); await p.locator('#contenido .plano a[href="#blog"]').click(); await p.waitForFunction(() => document.querySelector('#tablon').open && location.hash === '#blog', null, { timeout: 5000 });
         await p.locator('#tablon .cerrar').click(); await queda('al cerrar el tablón', `/${r} ${nombre}`);
-        if (t.apartados?.length > 1) { const x = t.apartados[1][0]; await abre(`${r}#${x}`); if (!(await p.waitForFunction((y) => { const c = document.querySelector('#apartado-' + y)?.getBoundingClientRect().top; return c >= 0 && c < innerHeight * 0.7; }, x, { timeout: 4000 }).then(() => true, () => false))) mal(`no baja al apartado ${x}`); await p.evaluate(() => scrollTo(0, 0)); }
+        if (t.apartados?.length > 1) { const x = t.apartados[1][0]; await abre(`${r}#${x}`); if (!(await p.waitForFunction((y) => { const c = document.querySelector('#apartado-' + y)?.getBoundingClientRect().top; const b = document.querySelector('#contenido .cabeza').getBoundingClientRect(); return c >= (getComputedStyle(document.querySelector('#contenido .cabeza')).position === 'sticky' && b.top < 1 ? b.bottom : 0) && c < innerHeight * 0.7; }, x, { timeout: 4000 }).then(() => true, () => false))) mal(`no baja al apartado ${x}`); await p.evaluate(() => scrollTo(0, 0)); }
         const a = LENGUAS[(i + 1) % 5]; await p.locator('#idioma').selectOption(a); await p.waitForFunction((x) => location.pathname === x, `/${a}/${t.id}/`, { timeout: 5000 });
         if (await p.evaluate(() => document.documentElement.lang) !== a) mal('el selector no cambia el idioma');
       } catch (e) { mal(`la escuela desde su dirección: ${e.message.split('\n')[0]} (${await ahora().catch(() => '')})`); }

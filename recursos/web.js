@@ -158,10 +158,11 @@
   let presentado = false;
   function gatoEnElAula(t) {
     const escena = contenido.querySelector('.escena'), modelo = $('.tejado .gato');
-    if (!escena || !modelo || t.id === 'leer') return;
+    if (!escena || !modelo) return;
+    const duerme = t.id === 'leer';
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const boton = el('button', { type: 'button', class: 'gato-aula', 'aria-label': T(t.id === 'todas' ? 'gato_t_escuela' : t.dibujo ? 'gato_solo' : 'gato_t') });
-    const svg = modelo.cloneNode(true); svg.setAttribute('class', 'gato'); svg.removeAttribute('style'); pararPostura(svg); // puede copiarse a medio sentarse
+    const svg = modelo.cloneNode(true); svg.setAttribute('class', duerme ? 'dormido' : 'gato'); svg.removeAttribute('style'); pararPostura(svg); // puede copiarse a medio sentarse
     boton.append(svg);
     const bocadillo = el('p', { class: 'bocadillo', 'aria-live': 'polite' }); bocadillo.hidden = true;
     escena.append(boton, bocadillo);
@@ -194,6 +195,13 @@
     // encima del gato; en tableta y móvil, a su lado, a ras de suelo, para no tapar la placa del aula
     const decir = () => {
       bocadillo.hidden = false;
+      // en la Biblioteca, a su izquierda, por donde tiene la cabeza, para no tapar a quien lee en la mesa
+      if (duerme) {
+        const x = aqui - boton.offsetWidth / 2; bocadillo.classList.add('al-lado', 'antes');
+        bocadillo.style.maxWidth = Math.min(250, x - 18) + 'px';
+        bocadillo.style.left = Math.max(8, x - 10 - bocadillo.offsetWidth) + 'px'; bocadillo.style.bottom = '4%';
+        return;
+      }
       const e = escena.clientWidth, lado = e <= 1000; // sin la puerta, la placa cuelga encima de él
       bocadillo.classList.toggle('al-lado', lado);
       const w = bocadillo.offsetWidth;
@@ -216,17 +224,36 @@
       if (!grupo.length) return;
       const sinDecir = grupo.filter((f) => !dichos[f.dataset.id]), nuevas = sinDecir.filter(esNueva).sort((a, b) => b.dataset.alta.localeCompare(a.dataset.alta));
       const f = nuevas[0] || sinDecir[Math.floor(Math.random() * sinDecir.length)] || grupo.reduce((a, b) => (dichos[b.dataset.id] < dichos[a.dataset.id] ? b : a));
-      const clave = (!sinAbrir.length ? 'gato_todo' : esNueva(f) ? 'gato_nuevo' : 'gato_prueba') + (t.id === 'todas' && (!sinAbrir.length || esNueva(f)) ? '_escuela' : '');
+      const clave = (!sinAbrir.length ? 'gato_todo' : esNueva(f) ? 'gato_nuevo' : 'gato_prueba') + (duerme ? '_leer' : t.id === 'todas' && (!sinAbrir.length || esNueva(f)) ? '_escuela' : '');
       dichos[f.dataset.id] = new Date().toISOString();
       try { localStorage.setItem(SUGERIDOS, JSON.stringify(dichos)); } catch { /* vale para esta visita */ }
       const ap = f.dataset.temas.split(' ').find((x) => x.split(':')[0] === t.id)?.split(':')[1];
       const destino = `#${t.id}/${ap ? ap + '/' : ''}${f.dataset.id}`;
       const enlace = el('a', { href: destino }, f.querySelector('.abrir strong')?.textContent || f.dataset.id);
       enlace.onclick = () => { bocadillo.hidden = true; }; // lleva a la dirección de la ficha, que la abre ampliada
-      bocadillo.replaceChildren(el('small', {}, (presentado ? '' : T('gato_soy') + ' ') + T(clave)), enlace);
+      bocadillo.replaceChildren(el('small', {}, (duerme ? T('gato_chist') + ' ' : '') + (presentado ? '' : T('gato_soy') + ' ') + T(clave)), enlace);
       presentado = true;
       decir();
     };
+    // En la Biblioteca duerme bajo la mesa, en el sitio del dibujo: al poco de entrar abre un ojo, susurra una sugerencia y sigue
+    // durmiendo; al pulsarlo, levanta la cabeza y da otra
+    if (duerme) {
+      boton.classList.add('dormilon'); svg.setAttribute('viewBox', '168 205 78 45'); svg.innerHTML = $('#gato-dormido').innerHTML;
+      const coloca = () => { const e = escena.getBoundingClientRect(), d = escena.querySelector('.dibujo').getBoundingClientRect(); aqui = d.left - e.left + d.width * 207 / 400; boton.style.left = aqui + 'px'; boton.style.width = d.width * 78 / 400 + 'px'; };
+      let tDuerme;
+      const habla = (como, espera) => {
+        anda = true; clearTimeout(tDuerme);
+        setTimeout(() => {
+          if (!boton.isConnected) return;
+          boton.classList.remove('mira', 'despierto'); boton.classList.add(como);
+          setTimeout(() => { anda = false; if (!boton.isConnected) return; sugerir(); tDuerme = setTimeout(() => boton.classList.remove('mira', 'despierto'), 4000); }, quieto ? 0 : 450);
+        }, quieto ? 0 : espera);
+      };
+      requestAnimationFrame(() => { coloca(); escena.classList.add('con-gato'); boton.classList.add('dentro'); habla('mira', 2000); });
+      boton.onclick = () => { if (anda) return; bocadillo.hidden = true; habla('despierto', 0); };
+      new ResizeObserver(() => { coloca(); if (!bocadillo.hidden) decir(); }).observe(escena);
+      return;
+    }
     // En el vestíbulo no entra por la puerta: vive en una caja de cartón con su nombre. Se le ven las orejas, asoma la cabeza y
     // sugiere; al pulsarlo, se esconde y vuelve a asomarse con otra cosa (ADR 28)
     if (t.dibujo === 'vestibulo') {
