@@ -55,9 +55,35 @@ export async function formulas(html) {
   return { html: fuera.join(''), pintadas };
 }
 
+// El fondo que un bloque tiene en el blog, reducido a las tres clases que conserva la escuela con sus propios colores (ADR 8):
+// rosa (avisos), amarillo (aclaraciones) o gris (prompts y órdenes para copiar); '' si no tiene o es blanco. Los bloques de
+// código no lo necesitan: la escuela ya les pone el suyo
+const CON_FONDO = new Set(['p', 'div', 'section', 'aside', 'ul', 'ol', 'blockquote', 'h2', 'h3', 'h4', 'h5', 'h6']);
+export function fondo({ class: clases = '', style = '' }) {
+  const color = style.match(/background(?:-color)?\s*:\s*[^;]*?(#[\da-f]{3,8}\b|rgba?\([^)]*\))/i)?.[1];
+  if (!color) {
+    const nombre = clases.match(/\bhas-([\w-]+)-background-color\b/)?.[1];
+    if (!nombre || nombre === 'white') return '';
+    return /pink|red/.test(nombre) ? 'rosa' : /amber|orange|yellow/.test(nombre) ? 'amarillo' : 'gris';
+  }
+  let n;
+  if (color[0] === '#') {
+    const h = color.length < 6 ? [...color.slice(1)].map((c) => c + c) : color.slice(1).match(/../g);
+    n = h.map((c, i) => i === 3 ? parseInt(c, 16) / 255 : parseInt(c, 16));
+  } else n = color.match(/[\d.]+/g).map(Number);
+  // Como se ve sobre el papel blanco, si es transparente
+  const [r, g, b] = n.slice(0, 3).map((c) => 255 - (255 - c) * (n[3] ?? 1));
+  const alto = Math.max(r, g, b), vivo = alto - Math.min(r, g, b);
+  if (vivo < 6) return alto > 250 ? '' : 'gris';
+  if (alto !== r && alto !== g) return 'gris';
+  const tono = alto === r ? 60 * (g - b) / vivo : 60 * (2 + (b - r) / vivo);
+  return tono < 25 ? 'rosa' : tono < 80 ? 'amarillo' : 'gris';
+}
+
 // enlace(href) → { href, fuera } o null (el texto queda sin enlace); imagen(atributos) → { src, ancho, alto } o null;
-// marco(atributos) → el HTML que sustituye a un marco o un vídeo; quitar(clases) → true si el bloque sobra
-export function limpiar(html, { enlace = () => null, imagen = () => null, marco = () => '', quitar = () => false, pintadas = [] } = {}) {
+// marco(atributos) → el HTML que sustituye a un marco o un vídeo; quitar(clases) → true si el bloque sobra; fondos, si se
+// conservan los de color
+export function limpiar(html, { enlace = () => null, imagen = () => null, marco = () => '', quitar = () => false, pintadas = [], fondos = false } = {}) {
   const salida = [], pila = [];
   let salto = null; // { nombre, hondo }: se está saltando un bloque
   for (const m of html.matchAll(/<!--[\s\S]*?-->|<(\/?)([a-zA-Z][\w-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>|[^<]+|</g)) {
@@ -96,9 +122,10 @@ export function limpiar(html, { enlace = () => null, imagen = () => null, marco 
       else pila.push({ nombre, sale: '' });
       continue;
     }
-    const sale = nombre === 'h1' ? 'h2' : nombre;
-    if (PERMITIDAS[sale]) {
-      const extra = PERMITIDAS[sale].filter((k) => a[k]).map((k) => ` ${k}="${esc(a[k])}"`).join('');
+    const tinte = fondos && CON_FONDO.has(nombre) && fondo(a);
+    const sale = nombre === 'h1' ? 'h2' : tinte && !PERMITIDAS[nombre] ? 'div' : nombre;
+    if (PERMITIDAS[sale] || tinte) {
+      const extra = (PERMITIDAS[sale] || []).filter((k) => a[k]).map((k) => ` ${k}="${esc(a[k])}"`).join('') + (tinte ? ` class="fondo ${tinte}"` : '');
       salida.push(`<${sale}${extra}>`);
       if (!VACIOS.has(sale) && !autocierre) pila.push({ nombre, sale });
       continue;
@@ -110,6 +137,6 @@ export function limpiar(html, { enlace = () => null, imagen = () => null, marco 
   return salida.join('')
     .replace(/\u0000F(\d+)\u0000/g, (t, n) => pintadas[n] ?? '')
     // Fuera los párrafos y figuras que han quedado vacíos
-    .replace(/<(p|figure|figcaption|li|h\d)>(?:\s|&nbsp;|<br>)*<\/\1>/g, '')
+    .replace(/<(p|figure|figcaption|li|h\d)(?: class="fondo \w+")?>(?:\s|&nbsp;|<br>)*<\/\1>/g, '')
     .replace(/\n{3,}/g, '\n\n').trim();
 }

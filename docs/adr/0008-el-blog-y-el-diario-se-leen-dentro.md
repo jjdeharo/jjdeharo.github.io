@@ -49,6 +49,14 @@ La página no se conecta con ningún otro servidor (ADR 1).
 - `herramientas/limpiar.mjs`, común a los dos, deja del HTML solo lo que se lee (párrafos,
   títulos, listas, citas, tablas, código, imágenes y fórmulas) y quita botones, scripts, iconos y
   botones de compartir.
+- **Los fondos de color del blog se conservan, con los colores de la escuela** (desde el 20-12-2026). Al
+  limpiar se perdían, y el aviso de que un artículo ya no sirve parecía un párrafo más. `fondo()`, en
+  `limpiar.mjs`, los reduce a tres clases según su tono: rosa (avisos), amarillo (sustituciones y
+  aclaraciones) y gris (prompts y órdenes para copiar, y cualquier otro color). Se miran el color escrito en
+  el bloque y las clases de WordPress; el blanco no cuenta. Al inventariar los 129 artículos había 5 bloques
+  rosas, 22 amarillos, de más de diez tonos, y 91 grises. No se copia el color original porque los
+  claros del blog deslumbran en el tema oscuro. Los bloques de código siguen con su fondo
+  oscuro. Solo se aplica al blog, no al Diario, y un aviso nuevo no pide hacer nada en la escuela.
 - **Para moverse**: al leer, una barra fija arriba con la vuelta a la lista o la portada, el botón de compartir (ADR 4) y las
   flechas a la noticia o el artículo anterior y siguiente, que también van con las flechas del
   teclado; al final, los dos con su título. Cada paso queda en el historial, así que el botón de

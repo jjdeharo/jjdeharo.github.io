@@ -36,7 +36,7 @@
 
 <p><strong>PROMPT 1</strong>:</p>
 
-<p>Eres un profesor experto en estadística y quiero que me ayudes a dividir la clase en grupos según su rendimiento académico. Al ser un experto puedes tomar todas las decisiones necesarias para el análisis. Para ello te doy un archivo con sus notas y quiero que utilices k-means para formar los grupos. Cuando acabes, escribe la lista de TODOS los alumnos de cada grupo, así como la interpretación que le das en cuanto a rendimiento académico para cada uno de los grupos. Además, ten en cuenta lo siguiente:<br>a) Para los valores que faltan calcula la media de la misma columna.<br>b) Para realizar k-means utiliza el método del codo.<br>c) Cuando escribas la lista de nombres de cada grupo, debe ser exhaustiva, sin dejarte alumnos sin clasificar.</p>
+<p class="fondo gris">Eres un profesor experto en estadística y quiero que me ayudes a dividir la clase en grupos según su rendimiento académico. Al ser un experto puedes tomar todas las decisiones necesarias para el análisis. Para ello te doy un archivo con sus notas y quiero que utilices k-means para formar los grupos. Cuando acabes, escribe la lista de TODOS los alumnos de cada grupo, así como la interpretación que le das en cuanto a rendimiento académico para cada uno de los grupos. Además, ten en cuenta lo siguiente:<br>a) Para los valores que faltan calcula la media de la misma columna.<br>b) Para realizar k-means utiliza el método del codo.<br>c) Cuando escribas la lista de nombres de cada grupo, debe ser exhaustiva, sin dejarte alumnos sin clasificar.</p>
 
 <p>Cuando acabe nos dará los <strong>alumnos agrupados por rendimiento académico</strong>, que estarán al final de la respuesta (esta respuesta llevará numerosos comentarios, así como los problemas con los que ChatGPT se encuentra con nuestros datos).</p>
 
@@ -54,7 +54,7 @@
 
 <p><strong>PROMPT 2</strong>:</p>
 
-<p>Ahora quiero hacer grupos cooperativos heterogéneos con <strong>4</strong> alumnos en cada uno de los grupos. Ten en cuenta lo siguiente:<br>a) Cada grupo cooperativo debe tener obligatoriamente <strong>4 o 5</strong> alumnos.<br>b) Crea los grupos de forma que sean aleatorios y diversos en cuanto a su nivel académico, intentando que estén representados todos los grupos de k-means en cada grupo cooperativo (aunque debes tener en cuenta que no siempre es posible hacerlo) y escribe la lista de grupos que has creado.<br>c) En esta lista añade también a qué grupo, de los que has hecho con k-means, pertenece cada uno de los alumnos, con el formato: (G0, G1, etc.)<br>d) Antes de imprimir los resultados, comprueba que:<br>d.1) no hay alumnos repetidos<br>d.2) no falta ningún alumno por asignar a un grupo.<br>d.3) los grupos son todos de <strong>4 o 5</strong> alumnos.</p>
+<p class="fondo gris">Ahora quiero hacer grupos cooperativos heterogéneos con <strong>4</strong> alumnos en cada uno de los grupos. Ten en cuenta lo siguiente:<br>a) Cada grupo cooperativo debe tener obligatoriamente <strong>4 o 5</strong> alumnos.<br>b) Crea los grupos de forma que sean aleatorios y diversos en cuanto a su nivel académico, intentando que estén representados todos los grupos de k-means en cada grupo cooperativo (aunque debes tener en cuenta que no siempre es posible hacerlo) y escribe la lista de grupos que has creado.<br>c) En esta lista añade también a qué grupo, de los que has hecho con k-means, pertenece cada uno de los alumnos, con el formato: (G0, G1, etc.)<br>d) Antes de imprimir los resultados, comprueba que:<br>d.1) no hay alumnos repetidos<br>d.2) no falta ningún alumno por asignar a un grupo.<br>d.3) los grupos son todos de <strong>4 o 5</strong> alumnos.</p>
 
 <p>Si en vez de 4 alumnos, son grupos de 3 o de 5 alumnos habría que cambiar los números que están subrayados por los valores correctos, teniendo en cuenta que en el punto a) y d.3) hay que poner 3 o 4 si los grupos son de 3, o bien, 5 o 6, si los grupos son de 5.</p>
 
@@ -68,7 +68,7 @@
 
 <p><strong>PROMPT 2</strong>:</p>
 
-<p>Ahora quiero hacer grupos cooperativos homogéneos con <strong>4</strong> alumnos en cada uno de los grupos. Ten en cuenta lo siguiente:<br>a) Cada grupo cooperativo debe tener obligatoriamente <strong>4 o 5</strong> alumnos.<br>b) Crea los grupos de forma que sean aleatorios y homogéneos en cuanto a su nivel académico, intentando que los grupos sean del mismo nivel académico (aunque debes tener en cuenta que no siempre es posible hacerlo) y escribe la lista de grupos que has creado.<br>c) En esta lista añade también a qué grupo, de los que has hecho con k-means, pertenece cada uno de los alumnos, con el formato: (G0, G1, etc.)<br>d) Antes de imprimir los resultados, comprueba que:<br>d.1) no hay alumnos repetidos<br>d.2) no falta ningún alumno por asignar a un grupo.<br>d.3) los grupos son todos de <strong>4 o 5</strong> alumnos.</p>
+<p class="fondo gris">Ahora quiero hacer grupos cooperativos homogéneos con <strong>4</strong> alumnos en cada uno de los grupos. Ten en cuenta lo siguiente:<br>a) Cada grupo cooperativo debe tener obligatoriamente <strong>4 o 5</strong> alumnos.<br>b) Crea los grupos de forma que sean aleatorios y homogéneos en cuanto a su nivel académico, intentando que los grupos sean del mismo nivel académico (aunque debes tener en cuenta que no siempre es posible hacerlo) y escribe la lista de grupos que has creado.<br>c) En esta lista añade también a qué grupo, de los que has hecho con k-means, pertenece cada uno de los alumnos, con el formato: (G0, G1, etc.)<br>d) Antes de imprimir los resultados, comprueba que:<br>d.1) no hay alumnos repetidos<br>d.2) no falta ningún alumno por asignar a un grupo.<br>d.3) los grupos son todos de <strong>4 o 5</strong> alumnos.</p>
 
 <p>Si los grupos son diferentes de 4, seguiremos las indicaciones dadas para los grupos heterogéneos. </p>
 
@@ -78,7 +78,7 @@
 
 <p><strong>PROMPT 3</strong>:</p>
 
-<p>Por último, crea un archivo DOCX que pueda descargar con el informe completo de todo lo que has hecho desde el principio de nuestra conversación. Una vez creado, asegúrate que incluye:<br>a) los grupos iniciales de rendimiento académico con todos sus alumnos y la interpretación de lo que significa cada grupo.<br>b) los grupos cooperativos con todos sus alumnos.</p>
+<p class="fondo gris">Por último, crea un archivo DOCX que pueda descargar con el informe completo de todo lo que has hecho desde el principio de nuestra conversación. Una vez creado, asegúrate que incluye:<br>a) los grupos iniciales de rendimiento académico con todos sus alumnos y la interpretación de lo que significa cada grupo.<br>b) los grupos cooperativos con todos sus alumnos.</p>
 
 <h2>Ejemplo</h2>
 

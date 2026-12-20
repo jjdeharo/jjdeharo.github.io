@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.49.0 · 2026-12-20
+
+- Los artículos del blog conservan en el tablón los fondos de color: rosa en los avisos de que un artículo ya no sirve, amarillo en las aclaraciones y gris en los *prompts* para copiar, con tonos para el tema claro y el oscuro.
+
 ## 1.48.0 · 2026-12-19
 
 - Cada aula tiene una página sencilla en cada uno de los cinco idiomas, con todos sus recursos, para que Google y otros buscadores la encuentren. Se llega también desde los créditos.

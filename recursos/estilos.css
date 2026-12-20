@@ -597,6 +597,16 @@ main { flex: 1; display: flex; flex-direction: column; }
 .cuerpo-articulo figure { margin-inline: 0; }
 .cuerpo-articulo figcaption { margin-top: 6px; font-size: .86rem; color: var(--tinta-suave); text-align: center; }
 .cuerpo-articulo blockquote { margin-inline: 0; padding: 4px 0 4px 18px; border-left: 4px solid #f3b73b; color: var(--tinta-suave); }
+/* Los fondos del blog, con los colores de la escuela (limpiar.mjs): avisos, aclaraciones y prompts para copiar */
+.cuerpo-articulo .fondo { --tinte: #e9ecf2; --canto: #b3bccd; padding: 12px 16px; border: 1px solid var(--canto); border-radius: 6px; background: var(--tinte); color: var(--tinta); }
+.cuerpo-articulo .fondo.rosa { --tinte: #ffe2e2; --canto: #e79a9a; }
+.cuerpo-articulo .fondo.amarillo { --tinte: #fff6cc; --canto: #dfc257; }
+[data-tema=oscuro] .cuerpo-articulo .fondo { --tinte: #2d3b6b; --canto: #56689f; }
+[data-tema=oscuro] .cuerpo-articulo .fondo.rosa { --tinte: #5a2740; --canto: #b0607f; }
+[data-tema=oscuro] .cuerpo-articulo .fondo.amarillo { --tinte: #4d4320; --canto: #98853c; }
+.cuerpo-articulo div.fondo { margin: 0 0 1em; }
+.cuerpo-articulo :is(ul, ol).fondo { padding-left: 2.4em; }
+.cuerpo-articulo .fondo > :last-child { margin-bottom: 0; }
 .cuerpo-articulo pre { overflow-x: auto; padding: 12px 14px; border-radius: 6px; background: #1d2b4a; color: #eef2ff; font-size: .86rem; line-height: 1.45; }
 .cuerpo-articulo :not(pre) > code { padding: 1px 5px; border-radius: 4px; background: color-mix(in srgb, var(--tinta) 10%, transparent); font-size: .9em; }
 .cuerpo-articulo table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .92rem; }

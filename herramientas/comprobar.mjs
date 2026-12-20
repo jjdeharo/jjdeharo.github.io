@@ -6,6 +6,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { fondo, limpiar } from './limpiar.mjs';
 const require = createRequire(import.meta.url);
 const playwright = require(process.env.PLAYWRIGHT || 'playwright');
 const axe = fs.readFileSync(process.env.AXE || require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -406,6 +407,35 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.close();
   }
   await b.close();
+}
+// Los fondos de color del blog (ADR 8): cada color, en su clase, y cada clase, distinta del papel y legible en los dos temas
+for (const [a, clase] of [[{ style: 'background-color:#ffe2e2' }, 'rosa'], [{ style: 'background-color:#fff2b9' }, 'amarillo'], [{ style: 'background-color:#ffee0012' }, 'amarillo'],
+  [{ style: 'background:linear-gradient(135deg,rgb(255,254,194) 0%,rgb(255,254,194) 100%)' }, 'amarillo'], [{ style: 'background-color:#e6e6e6' }, 'gris'], [{ style: 'background:#eee' }, 'gris'],
+  [{ class: 'has-dark-gray-background-color has-background' }, 'gris'], [{ class: 'has-pale-pink-background-color' }, 'rosa'], [{ class: 'has-white-background-color' }, ''], [{ style: 'background:#fff' }, ''], [{ style: 'color:#f00' }, '']])
+  if (fondo(a) !== clase) fallos.push(`el fondo ${JSON.stringify(a)} sale «${fondo(a)}» y no «${clase}»`);
+if (limpiar('<div style="background-color:#e6e6e6"><p>a</p></div><p style="background-color:#ffe2e2"> </p>', { fondos: true }) !== '<div class="fondo gris"><p>a</p></div>') fallos.push('limpiar no conserva bien los fondos');
+{
+  const textos = path.join(RAIZ, 'recursos/blog/articulos'), con = (c) => fs.readdirSync(textos).find((f) => fs.readFileSync(path.join(textos, f), 'utf8').includes(`class="fondo ${c}"`))?.replace('.html', '');
+  for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
+    const b = await playwright[nav].launch();
+    for (const clase of ['rosa', 'amarillo', 'gris']) for (const [colorScheme, width] of [['light', 1366], ['dark', 390]]) {
+      const slug = con(clase), mal = (x) => fallos.push(`${nav} ${width} ${colorScheme}, fondo ${clase}: ${x}`);
+      if (!slug) { mal('ningún artículo lo lleva'); continue; }
+      const p = await b.newPage({ viewport: { width, height: 844 }, colorScheme, reducedMotion: 'reduce', locale: 'es-ES' });
+      await p.goto(`${base}#blog/${slug}`);
+      const bloque = p.locator(`#tablon .cuerpo-articulo .fondo.${clase}`).first();
+      if (!(await bloque.waitFor({ timeout: 8000 }).then(() => true, () => false))) mal('no se ve');
+      else {
+        await bloque.scrollIntoViewIfNeeded();
+        if (await bloque.evaluate((n) => { const c = (x) => getComputedStyle(x).backgroundColor; return c(n) === 'rgba(0, 0, 0, 0)' || c(n) === c(n.closest('.lectura')); })) mal('no se distingue del papel');
+        if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) mal('se sale de la pantalla');
+        await p.evaluate(axe);
+        for (const v of await p.evaluate(async () => (await window.axe.run('#tablon .cuerpo-articulo .fondo')).violations.map((x) => `${x.id}: ${x.nodes[0].html.slice(0, 120)}`))) mal(`accesibilidad: ${v}`);
+      }
+      await p.close();
+    }
+    await b.close();
+  }
 }
 // Las páginas para compartir (ADR 21): una por aula y una por artículo, con su imagen, y llevan a su sitio en la escuela, con el
 // apartado y el idioma si los traen

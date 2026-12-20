@@ -1,4 +1,4 @@
-<p><strong>Aviso importante</strong>: El programa utilizado aquí ha sido sustituido por uno más completo llamado <a href="https://edimarkdown.github.io/" target="_blank" rel="noopener">EdiMarkdown</a>, que permite exportar la conversación con la IA en los formatos DOCX, ODT, EPUB, HTML, LaTeX y PDF. En <a href="#blog/edimarkdown-escribir-en-markdown-y-convertir-a-cualquier-formato">este artículo</a> se explica cómo funciona. Te aconsejamos utilizarlo en lugar del método explicado en este artículo que ya ha quedado superado. El artículo se mantiene como registro histórico.</p>
+<p class="fondo rosa"><strong>Aviso importante</strong>: El programa utilizado aquí ha sido sustituido por uno más completo llamado <a href="https://edimarkdown.github.io/" target="_blank" rel="noopener">EdiMarkdown</a>, que permite exportar la conversación con la IA en los formatos DOCX, ODT, EPUB, HTML, LaTeX y PDF. En <a href="#blog/edimarkdown-escribir-en-markdown-y-convertir-a-cualquier-formato">este artículo</a> se explica cómo funciona. Te aconsejamos utilizarlo en lugar del método explicado en este artículo que ya ha quedado superado. El artículo se mantiene como registro histórico.</p>
 
 <p><strong>En este artículo veremos cómo pasar una conversación con ChatGPT (y otras IA) que incluya fórmulas matemáticas a formatos estándar de texto como el de LibreOffice (ODT), Word (DOCX) y los documentos de Google.</strong></p>
 
@@ -6,7 +6,7 @@
 
 <p>Si tienes prisa por convertir inmediatamente el texto y las fórmulas a un documento de texto, aquí tienes los pasos básicos. Si necesitas más información, abajo tienes un ejemplo completo, con imágenes.</p>
 
-<ol>
+<ol class="fondo amarillo">
 <li>Desde el chat de la IA, utiliza el <strong>botón de copiar</strong> para guardar el contenido de las fórmulas.</li>
 
 <li>Pega el contenido en el <strong>primer cuadro de texto</strong> del <a href="https://jjdeharo.github.io/utilidades/iaform/" target="_blank" rel="noopener">convertidor</a>. </li>
@@ -32,7 +32,7 @@
 
 <p>Los delimitadores utilizados por ChatGPT son <strong>diferentes</strong> a los usados por los programas que manipulan Markdown, lo que puede suponer un problema. Para solucionarlo <strong>hemos hecho un pequeño programa que los adapta</strong> copiando y pegando el contenido generado por la IA en un cuadro de texto. Una vez modificado, se puede copiar y pegar o bien guardar en un archivo de tipo Markdown (con extensión .md).</p>
 
-<p>El programa en cuestión lo tenéis en la página: <a href="https://jjdeharo.github.io/utilidades/iaform/" target="_blank" rel="noopener">Convertidor de fórmulas: Markdown IA a formato compatible</a>.</p>
+<p class="fondo amarillo">El programa en cuestión lo tenéis en la página: <a href="https://jjdeharo.github.io/utilidades/iaform/" target="_blank" rel="noopener">Convertidor de fórmulas: Markdown IA a formato compatible</a>.</p>
 
 <p><strong>Siempre deberemos convertir las fórmulas con esta página, usemos el método que usemos</strong>, excepto si las fórmulas provienen de <a href="https://claude.ai/chat" target="_blank" rel="noopener">Claude,</a> con el que nos podremos saltar este paso<strong>.</strong></p>
 
@@ -98,15 +98,15 @@
 
 <p>Para instalar Pandoc, si no lo tenemos, utilizaremos los siguientes comandos a través de la consola:</p>
 
-<p>sudo apt update<br>sudo apt install pandoc</p>
+<p class="fondo gris">sudo apt update<br>sudo apt install pandoc</p>
 
 <p>Para convertir a ODT (el formato de LibreOffice) abrimos una consola desde la carpeta donde tengamos el archivo resultado.md y escribiremos:</p>
 
-<p>pandoc resultado.md -o resultado.odt</p>
+<p class="fondo gris">pandoc resultado.md -o resultado.odt</p>
 
 <p>Para convertir a DOCX (el formato de Word) usaremos:</p>
 
-<p>pandoc resultado.md -o resultado.docx</p>
+<p class="fondo gris">pandoc resultado.md -o resultado.docx</p>
 
 <p>Donde <strong>resultado.md</strong> es el archivo que deseamos convertir y <strong>resultado.odt</strong> y <strong>resultado.docx</strong> son los archivos a los que se convertirá. Al ejecutar cualquiera de estas dos últimas instrucciones tendremos el archivo convertido en la misma carpeta.</p>
 

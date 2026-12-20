@@ -56,6 +56,7 @@
 
 <p>En este prompt ChatGPT analizará la estructura de los datos e intentará arreglar cualquier cosa que no esté bien. Aquí debemos subir el archivo CSV que contendrá exclusivamente los códigos de los alumnos en la primera columna y las notas en las siguientes.</p>
 
+<div class="fondo gris">
 <p>Actúa como un profesor experto en estadística que desea analizar las calificaciones de varios varias pruebas donde el aprobado está en 5. Me gustaría obtener un análisis completo de las calificaciones de los alumnos. Aquí están las calificaciones en un archivo CSV. Por favor, realiza lo siguiente:</p>
 
 <p>1. Carga los datos y realiza un análisis exploratorio inicial para entender la estructura de los datos.</p>
@@ -63,11 +64,13 @@
 <p>2. Limpia y preprocesa los datos si es necesario, por ejemplo, convirtiendo las calificaciones a formato numérico. Si falta algún valor, calcula la media de la columna.</p>
 
 <p>Realiza estas tareas y las que te diré más tarde sin interrupciones. Como eres un profesor experto en estadística, si hay que tomar alguna decisión lo harás tú en el momento.</p>
+</div>
 
 <h2>Prompt 2</h2>
 
 <p>En este prompt, hará grupos de alumnos basándose en las notas de los diferentes ejercicios. Estos grupos son naturales, es decir, se deducen a  partir de los datos que hemos introducido.</p>
 
+<div class="fondo gris">
 <p>1 . Utiliza el algoritmo de k-means para agrupar a los estudiantes en varios grupos de según su rendimiento (grupos de rendimiento). Utiliza el método Silhouette Score para crear los grupos.</p>
 
 <p>2. Analiza los datos de los grupos de rendimiento que acabas de hacer y asígnales un nombre diferente a cada uno de ellos con significado educativo que describa el rendimiento. Interpreta y explica el significado académico de cada grupo.</p>
@@ -77,17 +80,19 @@
 <p>4. Extrae conclusiones sobre los puntos anteriores relevantes para la práctica docente de un profesor.</p>
 
 <p>Justo antes de mostrar los resultados de los análisis que te he pedido, comprueba que el número de alumnos coincide exactamente con los que hay en el archivo de datos original.</p>
+</div>
 
 <h2>Prompt 3</h2>
 
 <p>Con este prompt, ChatGPT nos hará un árbol donde podremos ver los alumnos agrupados por similitudes.</p>
 
-<p>Utiliza el agrupamiento jerárquico aglomerativo con el método de Ward. Crea un dendrograma con los códigos de los alumnos en el eje VERTICAL para visualizar la agrupación jerárquica de los estudiantes según su rendimiento.</p>
+<p class="fondo gris">Utiliza el agrupamiento jerárquico aglomerativo con el método de Ward. Crea un dendrograma con los códigos de los alumnos en el eje VERTICAL para visualizar la agrupación jerárquica de los estudiantes según su rendimiento.</p>
 
 <h2>Prompt 4</h2>
 
 <p>Aquí se hace algo parecido a lo anterior, pero utilizando una gráfica en dos dimensiones, podremos ver similitudes entre alumnos, además los grupos que se hicieron antes quedarán bien visibles.</p>
 
+<div class="fondo gris">
 <p>1. Haz un análisis PCA de los alumnos.</p>
 
 <p>2. Haz un gráfico con las 2 primeras componentes y escribe los códigos de los alumnos en las etiquetas, utiliza símbolos y colores diferentes para los distintos grupos.</p>
@@ -97,11 +102,13 @@
 <p>4. Dame los porcentajes de varianza explicada y acumulada de todas las componentes en una tabla Markdown.</p>
 
 <p>5. Explica lo que significa el gráfico y los porcentajes de la tabla que has hecho, debajo de cada uno.</p>
+</div>
 
 <h2>Prompt 5</h2>
 
 <p>Escritura de conclusiones.</p>
 
+<div class="fondo gris">
 <p>Crea las conclusiones finales a todo el trabajo que has hecho. Estas conclusiones deben servir al profesor para MEJORAR SU PRÁCTICA DOCENTE Y RESOLVER PROBLEMAS. Este informe está dedicado a personas que no saben estadística, por lo tanto, usa un lenguaje sencillo y claro de entender, hazlo en forma de lista. Debe tener, al menos, los siguientes elementos:</p>
 
 <p>1. Grupos de rendimiento con su media total y alumnos en una tabla Markdown.</p>
@@ -113,12 +120,13 @@
 <p>4. Conclusiones generales para los alumnos y mención expresa de los códigos de los alumnos que necesitan ayuda con algunas recomendaciones.</p>
 
 <p>5. Añade cualquier otra cuestión que pueda servir a los alumnos o al profesor para mejorar su práctica docente</p>
+</div>
 
 <h2>Prompt 6</h2>
 
 <p>Creación de un documento de Word a partir de las mismas conclusiones anteriores.</p>
 
-<p>Haz un documento DOCX con lo que acabas de escribir, adaptando el formato del texto y tablas a este tipo de archivo, añade también las imágenes del dendrograma y PCA</p>
+<p class="fondo gris">Haz un documento DOCX con lo que acabas de escribir, adaptando el formato del texto y tablas a este tipo de archivo, añade también las imágenes del dendrograma y PCA</p>
 
 <h2>Ejemplo</h2>
 

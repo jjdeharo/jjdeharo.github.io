@@ -141,7 +141,7 @@ for (const x of entradas) {
     if (!a.src || !/^https?:/.test(new URL(a.src, x.link).protocol)) return '';
     return `<p class="marco"><a href="${new URL(a.src, x.link).href.replace(/"/g, '&quot;')}" target="_blank" rel="noopener">Abrir ${a.title ? `«${a.title.replace(/[<>&"]/g, '')}»` : 'el contenido insertado'} en una pestaña nueva</a></p>`;
   };
-  const limpio = limpiar(html, { pintadas, enlace, imagen, marco, quitar: (c) => QUITAR.test(c) });
+  const limpio = limpiar(html, { pintadas, fondos: true, enlace, imagen, marco, quitar: (c) => QUITAR.test(c) });
   if (limpio.replace(/<[^>]+>/g, '').trim().length < 200) { sinTexto.add(x.slug); continue; }
   const destino = new URL(x.slug + '.html', TEXTOS);
   if (!fs.existsSync(destino) || fs.readFileSync(destino, 'utf8') !== limpio + '\n') fs.writeFileSync(destino, limpio + '\n');

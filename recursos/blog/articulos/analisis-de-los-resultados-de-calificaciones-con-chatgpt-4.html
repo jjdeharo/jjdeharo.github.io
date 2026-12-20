@@ -60,24 +60,25 @@
 
 <p>Esto proporciona un contexto que ayudará a ChatGPT en su análisis.</p>
 
-<p>Actúa como un profesor experto en estadística que acaba de calificar un [examen] donde el aprobado está en <strong>5</strong>. Me gustaría obtener un análisis completo de las calificaciones de los alumnos. Aquí están las calificaciones en un archivo CSV. Por favor, realiza lo siguiente:<br><br>1. Carga los datos y realiza un análisis exploratorio inicial para entender la estructura de los datos.<br><br>2. Limpia y preprocesa los datos si es necesario, por ejemplo, convirtiendo las calificaciones a formato numérico. Si falta algún valor, elimina ese alumno.<br><br>3. Calcula estadísticas descriptivas de las calificaciones, incluyendo la media, mediana y desviación estándar. Haz una interpretación académica de los resultados.<br><br>4. Crea un histograma y un boxplot para visualizar la distribución de las calificaciones e interpreta académicamente los resultados.<br><br>Realiza estas tareas y las que te diré más tarde sin interrupciones. Como eres un profesor experto en estadística, si hay que tomar alguna decisión lo harás tú en el momento.</p>
+<p class="fondo gris">Actúa como un profesor experto en estadística que acaba de calificar un [examen] donde el aprobado está en <strong>5</strong>. Me gustaría obtener un análisis completo de las calificaciones de los alumnos. Aquí están las calificaciones en un archivo CSV. Por favor, realiza lo siguiente:<br><br>1. Carga los datos y realiza un análisis exploratorio inicial para entender la estructura de los datos.<br><br>2. Limpia y preprocesa los datos si es necesario, por ejemplo, convirtiendo las calificaciones a formato numérico. Si falta algún valor, elimina ese alumno.<br><br>3. Calcula estadísticas descriptivas de las calificaciones, incluyendo la media, mediana y desviación estándar. Haz una interpretación académica de los resultados.<br><br>4. Crea un histograma y un boxplot para visualizar la distribución de las calificaciones e interpreta académicamente los resultados.<br><br>Realiza estas tareas y las que te diré más tarde sin interrupciones. Como eres un profesor experto en estadística, si hay que tomar alguna decisión lo harás tú en el momento.</p>
 
 <h2>Prompt 2</h2>
 
 <p>Este prompt crea los grupos de rendimiento del alumnado.</p>
 
-<p>Ahora vas a analizar el rendimiento de los alumnos: <br><br>1. Utiliza el algoritmo de k-means para agrupar a los estudiantes en varios grupos según su rendimiento. Utiliza el método Silhouette Score para crear los grupos. Analiza los datos de los grupos de rendimiento que acabas de hacer y asígnales un nombre diferente a cada uno de ellos con significado educativo que describa el rendimiento. Interpreta y explica el significado académico de cada grupo. Asegúrate también que los nombres de los grupos son coherentes con sus medias, es decir, los de rendimiento bajo no pueden tener una media superior a los de rendimiento medio, etc. <br><br>2. Escribe los grupos de rendimiento, ordenados de mejor a peor, la media de las notas de cada grupo, así como la media total de cada grupo y la lista completa de alumnos que tiene cada grupo en forma de TABLA Markdown.<br><br>3. Utiliza el agrupamiento jerárquico aglomerativo con el método de Ward. Crea un dendrograma con los códigos de los alumnos en el eje VERTICAL para visualizar la agrupación jerárquica de los estudiantes según su rendimiento. <br><br>Antes de mostrar los resultados comprueba que el número de alumnos coincide exactamente con los que hay en el archivo de datos original. </p>
+<p class="fondo gris">Ahora vas a analizar el rendimiento de los alumnos: <br><br>1. Utiliza el algoritmo de k-means para agrupar a los estudiantes en varios grupos según su rendimiento. Utiliza el método Silhouette Score para crear los grupos. Analiza los datos de los grupos de rendimiento que acabas de hacer y asígnales un nombre diferente a cada uno de ellos con significado educativo que describa el rendimiento. Interpreta y explica el significado académico de cada grupo. Asegúrate también que los nombres de los grupos son coherentes con sus medias, es decir, los de rendimiento bajo no pueden tener una media superior a los de rendimiento medio, etc. <br><br>2. Escribe los grupos de rendimiento, ordenados de mejor a peor, la media de las notas de cada grupo, así como la media total de cada grupo y la lista completa de alumnos que tiene cada grupo en forma de TABLA Markdown.<br><br>3. Utiliza el agrupamiento jerárquico aglomerativo con el método de Ward. Crea un dendrograma con los códigos de los alumnos en el eje VERTICAL para visualizar la agrupación jerárquica de los estudiantes según su rendimiento. <br><br>Antes de mostrar los resultados comprueba que el número de alumnos coincide exactamente con los que hay en el archivo de datos original. </p>
 
 <h2>Prompt 3</h2>
 
 <p>Se extraen conclusiones sobre los resultados del examen.</p>
 
-<p>Extrae conclusiones sobre el rendimiento de los alumnos en general como clase en el examen basándote en los análisis anteriores y comenta los alumnos que necesiten algún comentario adicional (por rendimiento deficiente, excelente, etc.). Estas conclusiones deben servir al profesor para mejorar su práctica docente y detectar problemas</p>
+<p class="fondo gris">Extrae conclusiones sobre el rendimiento de los alumnos en general como clase en el examen basándote en los análisis anteriores y comenta los alumnos que necesiten algún comentario adicional (por rendimiento deficiente, excelente, etc.). Estas conclusiones deben servir al profesor para mejorar su práctica docente y detectar problemas</p>
 
 <h2>Prompt 4</h2>
 
 <p>Se realiza un informe, esta es la parte más importante.</p>
 
+<div class="fondo gris">
 <p>A continuación harás un informe con conclusiones. Estas conclusiones deben servir al profesor para MEJORAR SU PRÁCTICA DOCENTE Y RESOLVER PROBLEMAS. El informe está destinado a personas que no saben estadística, por lo tanto, usa un lenguaje sencillo y claro de entender, hazlo en forma de lista. Escribe un informe que contenga lo siguiente:</p>
 
 <p>1. Todos los resultados, explicaciones y conclusiones de tu estudio, incluyendo las medidas de centralización y dispersión con sus interpretaciones académicas. No olvides incluir los alumnos pertenecientes a cada grupo, así como una interpretación de lo que son estos grupos con la media que tiene cada uno.</p>
@@ -87,12 +88,13 @@
 <p>3. Escribe las conclusiones generales que has escrito antes destinadas a la mejora docente. Haz mención expresa de los códigos de los alumnos que necesitan más ayuda con algunas recomendaciones.</p>
 
 <p>Céntrate en las interpretaciones, resultados, rendimientos, conclusiones y consejos.</p>
+</div>
 
 <h2>Prompt opcional</h2>
 
 <p>Si deseamos un informe en formato Word usaremos este prompt adicional. Esta tarea a veces le lleva mucho trabajo, ya que comete errores con frecuencia y lo repite una y otra vez. Pulsar el botón <em>Regenerate</em> puede dar buenos resultados.</p>
 
-<p>Haz un documento DOCX con lo que acabas de escribir, adaptando el formato del texto y tablas a este tipo de archivo, añade también las imágenes del histograma, boxplot y dendrograma</p>
+<p class="fondo gris">Haz un documento DOCX con lo que acabas de escribir, adaptando el formato del texto y tablas a este tipo de archivo, añade también las imágenes del histograma, boxplot y dendrograma</p>
 
 <h2>Ejemplo</h2>
 
