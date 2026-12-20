@@ -33,6 +33,7 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   para redes con `node herramientas/imagen-aulas.mjs ID`; `construir.mjs` avisa si falta.
 - Las páginas de las aulas para los buscadores (`es/`, `ca/`, `gl/`, `eu/`, `en/`), `sitemap.xml` y `robots.txt` los hace
   `herramientas/paginas.mjs` desde `construir.mjs` y no se editan (ADR 26). Los enlaces de los créditos llevan a la de «Organizar y evaluar».
+  `google0f64171555c8a8ac.html` es la verificación de Google Search Console: si se borra, se pierde el acceso a sus datos.
 - Los `id` de `datos/catalogo.json` y de los apartados no se cambian: están en los
   enlaces que la gente comparte (ADR 4).
 - Al crear, mudar o retirar una aplicación, se pone al día su entrada en
@@ -75,3 +76,5 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   Los caducados se quitan del archivo la próxima vez que se toque. Texto corto: caben unas cuatro líneas.
 - Antes de dar un cambio por terminado, `npm run comprobar` (unos 12 minutos). Un cambio que es solo texto (una frase, una
   traducción) no lo necesita: basta con que `construir.mjs` acabe sin avisos.
+- Un formulario o una ventana en la que se escribe se prueba en el móvil con el teclado en pantalla abierto: la página se
+  tiene que poder desplazar. La 1.47.0 se retiró el mismo día por esto, aunque se había probado en tamaño de móvil.

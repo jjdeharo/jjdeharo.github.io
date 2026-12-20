@@ -33,8 +33,8 @@ instalables. Para el navegador todas son el mismo origen.
 
 ## Riesgos y limitaciones
 
-- El almacén de copias es común a todo el origen. Una web de la cuenta que borre las copias ajenas, como hace hoy el `sw.js`
-  de Eclipse sonoro, borra también la de la escuela, que se rehace al volver a ver las cosas con conexión.
+- El almacén de copias es común a todo el origen. Una web de la cuenta que borre las copias ajenas borra también
+  la de la escuela, que se rehace al volver a ver las cosas con conexión. Lo hacía el `sw.js` de Eclipse sonoro, corregido el 19-12-2026.
 - Firefox de escritorio en Linux no instala aplicaciones web.
 
 ## Validación

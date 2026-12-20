@@ -24,6 +24,8 @@ suele pedir las páginas en inglés. Juanjo pidió las páginas en los cinco idi
   lleva fechas, porque la del montaje no diría cuándo cambió cada una.
 - **Se llega desde los créditos**, con un enlace en cada idioma: un buscador puede tardar en leer el mapa, y sin un enlace
   no las encontraría.
+- **Alta en Google Search Console** (20-12-2026), con el archivo `google0f64171555c8a8ac.html` en la raíz, el mismo que usan
+  las otras webs de Juanjo. Bing la importa desde allí, sin archivos ni códigos suyos en la web.
 
 ## Alternativas descartadas
 
