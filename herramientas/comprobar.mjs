@@ -225,7 +225,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.waitForTimeout(300);
     // En la Biblioteca duerme bajo la mesa, en lugar del dibujado: susurra una sugerencia y, al pulsarlo, otra
     await p.waitForTimeout(400);
-    const susurra = () => p.evaluate(() => [document.querySelectorAll('.gato-aula.dormilon.dentro').length === 1 && document.querySelector('.con-gato') && document.querySelector('.bocadillo small')?.textContent.startsWith('Chist…'), document.querySelector('.bocadillo a')?.getAttribute('href')]);
+    const susurra = () => p.evaluate(() => [document.querySelectorAll('.gato-aula.dormilon.dentro').length === 1 && document.querySelector('.con-gato') && /Nuevo en la Biblioteca|leído|abierto todo/.test(document.querySelector('.bocadillo small')?.textContent), document.querySelector('.bocadillo a')?.getAttribute('href')]);
     const s1 = await susurra(); await p.locator('.gato-aula').click(); await p.waitForTimeout(300); const s2 = await susurra();
     if (!s1[0] || !s2[0] || !s1[1]?.startsWith('#leer/') || s1[1] === s2[1]) mal(`el gato de la Biblioteca no sugiere (${s1}; ${s2})`);
     // El buzón (ADR 25): se ve entero, sin tapar aulas ni el quiosco; se escribe, se envía y, si falla, no se pierde lo escrito
@@ -304,6 +304,11 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.waitForTimeout(100);
     if ((await p.locator('#contenido .app').count()) !== 2) mal('el enlace de varias no las muestra');
     await revisar('selección');
+    // El viento (ADR 29) mueve el cartel, la bandera y, donde se ven, los árboles; con el movimiento reducido, nada
+    await p.evaluate(() => { va(''); }); await p.waitForTimeout(150);
+    const sopla = () => p.evaluate(() => ['.cartel-autor .cuelga', '.bandera'].map((x) => getComputedStyle(document.querySelector(x)).animationName).join());
+    const quieta = await sopla(); await p.emulateMedia({ reducedMotion: 'no-preference' }); const mueve = await sopla(); await p.emulateMedia({ reducedMotion: 'reduce' });
+    if (quieta !== 'none,none' || mueve !== 'viento-cartel,viento-bandera') mal(`el viento no va como debe (${quieta}; ${mueve})`);
     // La puerta «Todo» lleva al vestíbulo (ADR 24), con todos los recursos en grupos de letras
     await p.goto(base + '?lang=es'); await p.locator('.plantas > .puerta').click(); await p.waitForTimeout(700);
     const todo = await p.evaluate(() => { const ids = [...document.querySelectorAll('#contenido .app')].map((f) => f.dataset.id);

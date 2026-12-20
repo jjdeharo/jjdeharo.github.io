@@ -231,7 +231,7 @@
       const destino = `#${t.id}/${ap ? ap + '/' : ''}${f.dataset.id}`;
       const enlace = el('a', { href: destino }, f.querySelector('.abrir strong')?.textContent || f.dataset.id);
       enlace.onclick = () => { bocadillo.hidden = true; }; // lleva a la dirección de la ficha, que la abre ampliada
-      bocadillo.replaceChildren(el('small', {}, (duerme ? T('gato_chist') + ' ' : '') + (presentado ? '' : T('gato_soy') + ' ') + T(clave)), enlace);
+      bocadillo.replaceChildren(el('small', {}, (presentado ? '' : T('gato_soy') + ' ') + T(clave)), enlace);
       presentado = true;
       decir();
     };

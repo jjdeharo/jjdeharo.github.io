@@ -46,7 +46,7 @@ que, si se le daba alguna función, mejor.
 - Un halo claro lo separa de las paredes y los suelos oscuros (Participar en directo, de noche).
 - **En la Biblioteca duerme bajo la mesa**, donde ya estaba dibujado (1.56.0). Hasta entonces era la única aula en que no hacía nada, y
   Juanjo lo echó en falta. Respira y de vez en cuando mueve el rabo o una oreja; al poco de entrar abre un ojo, susurra una
-  sugerencia («Chist… ¿Has leído esto?») y sigue durmiendo. Al pulsarlo levanta la cabeza y da otra. No anda: la mesa le deja poco
+  sugerencia («¿Has leído esto?»; el «Chist…» con que empezaba lo quitó Juanjo) y sigue durmiendo. Al pulsarlo levanta la cabeza y da otra. No anda: la mesa le deja poco
   sitio. El bocadillo va a su izquierda, para no tapar a quienes leen. En la fachada es solo el dibujo: en el aula, una variable de
   CSS (`--gato-dibujado`) lo quita mientras está el que se mueve.
 - Si el equipo pide menos animaciones, aparece ya sentado y cambia de sitio sin andar.

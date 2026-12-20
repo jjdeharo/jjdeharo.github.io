@@ -34,3 +34,4 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [26](0026-las-aulas-tienen-paginas-para-los-buscadores.md) | Cada aula tiene su dirección para los buscadores, en cinco idiomas, y abre la escuela | aceptado |
 | [27](0027-el-diario-se-publica-aunque-falle-un-detalle.md) | El Diario y el blog se publican aunque falle un detalle de aspecto, y se avisa | aceptado |
 | [28](0028-el-gato-vive-en-una-caja-en-el-vestibulo.md) | El gato, Schrödinger, vive en una caja en el vestíbulo | aceptado |
+| [29](0029-un-viento-suave-mueve-la-portada.md) | Un viento suave mueve el cartel, la bandera y los árboles | aceptado |

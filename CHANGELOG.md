@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.57.0 · 2026-12-20
+
+- Un viento suave, a rachas, balancea el cartel «Sobre el autor», la bandera de la torre y los árboles. Con el movimiento reducido no sopla.
+- El gato de la Biblioteca ya no dice «Chist…» antes de sugerir.
+
 ## 1.56.0 · 2026-12-20
 
 - En la Biblioteca, el gato sigue dormido bajo la mesa, pero respira y mueve el rabo; al poco de entrar abre un ojo y susurra una sugerencia, y al pulsarlo levanta la cabeza y da otra.
