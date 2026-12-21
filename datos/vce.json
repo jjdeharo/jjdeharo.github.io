@@ -1608,26 +1608,6 @@
   ]
  },
  {
-  "fecha": "2025-11-27T10:55:28.053Z",
-  "titulo": "Evaluador automático de calidad de Situaciones de Aprendizaje (REA) que están publicadas como página web",
-  "url": "https://ja.cat/evarea",
-  "descripcion": "Herramienta de inteligencia artificial conversacional desarrollada que permite evaluar situaciones de aprendizaje que han sido publicadas en Internet en formato de página web, basada en los criterios del CEDEC. Proporciona una descripción detallada de la evaluación y un chat para hacer preguntas sobre el REA",
-  "tipo": [
-   "Cuestionario / Test / Evaluación",
-   "Asistente / Tutor con IA"
-  ],
-  "areas": [
-   "Recursos para la docencia y la organización"
-  ],
-  "palabras_clave": [
-   "Inteligencia artificial",
-   "IA generativa",
-   "Asistente virtual",
-   "Situación de aprendizaje",
-   "Evaluación"
-  ]
- },
- {
   "fecha": "2025-12-11T08:35:56.165Z",
   "titulo": "Generador de texto realista",
   "url": "https://jjdeharo.github.io/generador_texto/",
