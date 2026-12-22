@@ -3,7 +3,6 @@
 // texto de cada página, en recursos/documentos/datos/ID-IDIOMA.json, y el resumen en datos/documentos.json. Se ejecuta a mano al
 // añadir un documento o cuando construir.mjs avisa de que uno ha cambiado: node herramientas/documentos.mjs [id…]
 import fs from 'node:fs';
-import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 globalThis.window = globalThis;
 await import('../recursos/busqueda.js');
 const { legible, corrido } = globalThis.BUSQUEDA;
@@ -12,6 +11,7 @@ const ruta = (r) => new URL(r, RAIZ);
 const apps = JSON.parse(fs.readFileSync(ruta('datos/catalogo.json')));
 const resumen = fs.existsSync(ruta('datos/documentos.json')) ? JSON.parse(fs.readFileSync(ruta('datos/documentos.json'))) : {};
 const pedidos = process.argv.slice(2);
+let pdfjs = null;
 const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 // El índice del PDF, si sus títulos están de verdad en las páginas a las que lleva; si no, los títulos del texto, por el tamaño de la
@@ -60,8 +60,11 @@ fs.mkdirSync(ruta('recursos/documentos/datos'), { recursive: true });
 for (const a of apps) {
   if (!a.archivo || (pedidos.length && !pedidos.includes(a.id))) continue;
   for (const [l, url] of Object.entries(typeof a.archivo === 'string' ? { es: a.archivo } : a.archivo)) {
-    if (!/\.pdf$/i.test(url)) continue;
+    if (!/\.(pdf|epub)$/i.test(url)) continue;
     const bytes = await leer(url), tamano = bytes.length;
+    // De un EPUB, el lector saca solo lo que necesita (ADR 33)
+    if (/\.epub$/i.test(url)) { (resumen[a.id] ??= {})[l] = { bytes: tamano }; console.log(`${a.id} (${l}): EPUB`); continue; }
+    pdfjs ??= await import('pdfjs-dist/legacy/build/pdf.mjs'); // npm install --no-save pdfjs-dist
     const doc = await pdfjs.getDocument({ data: new Uint8Array(bytes), verbosity: 0 }).promise, textos = [], textoPag = [], lineas = [];
     for (let p = 1; p <= doc.numPages; p++) {
       const { items } = await (await doc.getPage(p)).getTextContent(), suyas = [];

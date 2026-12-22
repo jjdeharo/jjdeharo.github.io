@@ -136,14 +136,15 @@ const relacionados = (a) => {
 // El PDF o EPUB de un documento (`archivo`, uno o uno por idioma) se puede leer en PageKeeper desde la ficha ampliada (ADR 19).
 // Lo que es de pago (los libros de Amazon) lo dice en la ficha y no cuenta en el total de «recursos libres». Los asistentes
 // dicen que se abren en Gemini Notebook, que pide entrar con una cuenta de Google
-// Los que tienen PDF se leen en el lector de la escuela (ADR 32): sus páginas y su tamaño, de datos/documentos.json
+// Los que tienen PDF o EPUB se leen en el lector de la escuela (ADR 32 y 33): sus páginas, si es un PDF, y su tamaño, de datos/documentos.json
 const documentos = json('datos/documentos.json');
 const archivosDe = (a) => (!a.archivo ? {} : typeof a.archivo === 'string' ? { es: a.archivo } : a.archivo);
 const docDe = (a) => {
-  const pdfs = Object.entries(archivosDe(a)).filter(([, u]) => /\.pdf$/i.test(u)); if (!pdfs.length) return '';
-  const d = documentos[a.id], faltan = pdfs.filter(([l]) => !d?.[l] || !hay(`recursos/documentos/datos/${a.id}-${l}.json`)).map(([l]) => l);
-  if (faltan.length || !a.doi || !a.licencia || !a.cita) { console.warn(`${a.id}: no se puede leer en el lector (${faltan.length ? `faltan sus datos en ${faltan}: node herramientas/documentos.mjs ${a.id}` : 'le falta doi, licencia o cita'})`); return ''; }
-  const de = (que) => Object.fromEntries(pdfs.map(([l]) => [l, d[l][que]]));
+  const suyos = Object.entries(archivosDe(a)).filter(([, u]) => /\.(pdf|epub)$/i.test(u)); if (!suyos.length) return '';
+  const esPdf = (u) => /\.pdf$/i.test(u), d = documentos[a.id], faltan = suyos.filter(([l, u]) => !d?.[l] || (esPdf(u) && !hay(`recursos/documentos/datos/${a.id}-${l}.json`))).map(([l]) => l);
+  // Un EPUB puede no tener DOI ni licencia: entonces la cita lleva a su página y la ficha no habla de licencia
+  if (faltan.length || !a.cita || (suyos.some(([, u]) => esPdf(u)) && (!a.doi || !a.licencia))) { console.warn(`${a.id}: no se puede leer en el lector (${faltan.length ? `faltan sus datos en ${faltan}: node herramientas/documentos.mjs ${a.id}` : 'le falta doi, licencia o cita'})`); return ''; }
+  const de = (que) => Object.fromEntries(suyos.filter(([l]) => d[l][que]).map(([l]) => [l, d[l][que]]));
   return ` data-doc="${esc(JSON.stringify({ paginas: de('paginas'), bytes: de('bytes'), doi: a.doi, licencia: a.licencia, cita: a.cita }))}"`;
 };
 const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-alta="${a.alta}"` : ''} data-temas="${a.temas.join(' ')}"${a.archivo ? ` data-archivo="${esc(JSON.stringify(typeof a.archivo === 'string' ? { es: a.archivo } : a.archivo))}"` : ''}${docDe(a)} data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${objeto(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong lang="es">${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${relacionados(a)}${a.pago ? '<b class="pago" data-k="de_pago">De pago · Amazon</b>' : ''}${a.cuaderno ? '<b class="cuaderno" data-k="cuaderno_google">Gemini Notebook · cuenta de Google</b>' : ''}${donde(a)}</article>`;
@@ -262,7 +263,7 @@ const periodico = !diario ? '' : (() => {
 const salida = leer('herramientas/plantilla.html')
   .replaceAll('{{TOTAL}}', apps.filter((a) => !a.pago).length).replaceAll('{{VERSION}}', version)
   // El sello cambia con los estilos y el programa, para que el navegador no muestre los de antes
-  .replaceAll('{{SELLO}}', createHash('sha1').update(leer('recursos/estilos.css') + leer('recursos/web.js') + leer('recursos/textos.js') + leer('recursos/busqueda.js') + leer('recursos/lector.js') + leer('recursos/lector.css')).digest('hex').slice(0, 8))
+  .replaceAll('{{SELLO}}', createHash('sha1').update(leer('recursos/estilos.css') + leer('recursos/web.js') + leer('recursos/textos.js') + leer('recursos/busqueda.js') + leer('recursos/lector/version.json')).digest('hex').slice(0, 8))
   .replace('{{PLANTAS}}', () => plantas).replace('{{DIBUJOS}}', () => defs + '\n' + COMUN)
   .replace('{{ARTICULOS}}', () => articulos).replace('{{LUMINOSO}}', () => luminoso)
   .replace('{{ESTILO_DIARIO}}', () => diario?.vineta ? `<style>\n${diario.vineta.css.replace(/<\//g, '')}\n</style>` : '')

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Lo que sabe el buscador de las palabras (ADR 30): las que no dicen qué se busca, las que dicen lo mismo y las que tienen la misma
-// raíz. Sin tildes y en minúsculas. Lo usan web.js, recursos/lector.js, herramientas/documentos.mjs y herramientas/busquedas.mjs, que mide
+// raíz. Sin tildes y en minúsculas. Lo usan web.js, herramientas/documentos.mjs y herramientas/busquedas.mjs, que mide
 // si las búsquedas de prueba aciertan
 (() => {
   const lista = (s) => s.trim().split(/\s+/);

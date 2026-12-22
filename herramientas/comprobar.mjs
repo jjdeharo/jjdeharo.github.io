@@ -236,6 +236,21 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       if (!queda.startsWith('false true') || !queda.includes(` ${iba} `) || !queda.endsWith('leer/libros/ia-dua')) mal(`al cerrar el lector no se vuelve a la ficha con la página apuntada: ${queda}`);
       await p.evaluate(() => localStorage.removeItem('bilateria-lecturas'));
     }
+    // La novela es un EPUB (ADR 33): se abre en el mismo lector, se pasa la página y la ficha dice por dónde se iba
+    await p.evaluate(() => { va(''); }); await p.waitForTimeout(300);
+    await p.evaluate(() => { va('leer/libros/profesor-no-existia'); }); await p.waitForTimeout(900);
+    if (!(await p.evaluate(() => document.querySelector('#ficha .datos-doc')?.textContent === 'EPUB'))) mal('la ficha de la novela no dice que es un EPUB');
+    await p.locator('#ficha .leer-aqui').click();
+    if (!(await p.waitForFunction(() => document.querySelector('.lec.lista .a-la-vista iframe'), null, { timeout: 30000 }).catch(() => null))) mal('el lector no abre la novela');
+    else {
+      await p.waitForTimeout(400); await revisar('novela');
+      await p.locator('.lec-pie input').fill('40'); await p.keyboard.press('Enter'); await p.waitForTimeout(900);
+      const va = await p.locator('.lec-pie input').inputValue();
+      await p.locator('.lec-cerrar').click(); await p.waitForTimeout(500);
+      const dice = await p.evaluate(() => document.querySelector('#ficha .leer-aqui')?.textContent || '');
+      if (Math.abs(va - 40) > 3 || !dice.includes(va + ' %')) mal(`la novela no recuerda por dónde se iba: ${va}, «${dice}»`);
+      await p.evaluate(() => localStorage.removeItem('bilateria-lecturas'));
+    }
     // El buscador encuentra lo que dicen por dentro y abre esa página, con lo buscado señalado
     await p.evaluate(() => { va('buscar=coevaluación fiscalizada'); });
     const dentro = p.locator('#contenido .hallado').first();

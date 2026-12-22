@@ -1,6 +1,6 @@
 # 32. Los documentos se leen en la escuela, en un lector propio
 
-Fecha: 2026-12-20 · Estado: aceptado
+Fecha: 2026-12-20 · Estado: aceptado; el lector ya no es propio, sino común, y abre también EPUB (ADR 33)
 
 ## Contexto
 

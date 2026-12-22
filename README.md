@@ -44,7 +44,7 @@ Se añaden a mano en el catálogo, con `"cuaderno": true`, y su imagen es un ret
 
 Los textos de la Biblioteca se añaden a mano en el catálogo. La imagen de los libros y los documentos la hace
 `herramientas/cubiertas.mjs`, con la cubierta de `dibujos/cubiertas/` o una dibujada.
-Los que están en PDF se leen en el lector de la escuela (`recursos/lector.js`, ADR 32); sus páginas, su índice y su texto, para
+Los que están en PDF o en EPUB se leen en el lector de la escuela (`recursos/lector/`, copia del proyecto `lector-documentos`, ADR 33); sus páginas, su índice y su texto, para
 buscar dentro, los saca `herramientas/documentos.mjs`.
 
 Cada ficha enseña su recurso en un objeto según su `tipo` (ADR 20): `app`, una tableta; `web`, una pantalla de ordenador;

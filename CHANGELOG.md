@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.60.0 · 2026-12-22
+
+- La novela «El profesor que no existía» se lee también dentro de la escuela: el lector abre libros EPUB, con índice, búsqueda, tamaño de letra y página oscura, y recuerda por dónde se va.
+- El lector es ahora un proyecto propio que comparten la escuela y la Sala de lectura. Recuerda además el tamaño y el punto exacto de la página.
+
 ## 1.59.0 · 2026-12-20
 
 - Los documentos de la Biblioteca se leen dentro de la escuela, en un lector con índice, páginas en miniatura, búsqueda, página oscura y lectura como un libro o continua. Recuerda la página por la que se va.

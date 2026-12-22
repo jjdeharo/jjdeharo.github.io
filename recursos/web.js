@@ -496,10 +496,12 @@
       if (qBlog.value.trim()) buscarEnElBlog();
     }).catch(() => {});
   }
-  // Los documentos que se leen aquí (ADR 32): las fichas con PDF. Cada uno, en el idioma de la página o en el que tenga
+  // Los documentos que se leen aquí (ADR 32 y 33): las fichas con PDF o EPUB. Cada uno, en el idioma de la página o en el que tenga
   const deAqui = (u) => u.replace('https://jjdeharo.github.io/recursos/', '/recursos/'); // la copia de esta misma página
   const documentos = new Map(fichas.filter((f) => f.dataset.doc).map((f) => [f.dataset.id, { f, ...JSON.parse(f.dataset.doc), archivos: JSON.parse(f.dataset.archivo) }]));
-  const lenguaDe = (d) => (d.paginas[LANG] ? LANG : d.paginas.es ? 'es' : Object.keys(d.paginas)[0]);
+  const lenguaDe = (d) => (d.bytes[LANG] ? LANG : d.bytes.es ? 'es' : Object.keys(d.bytes)[0]);
+  // El buscador mira dentro de los PDF; de un EPUB no hay páginas, y el que hay es una novela (ADR 33)
+  const conPaginas = [...documentos].filter(([, d]) => d.paginas[lenguaDe(d)]);
   const datosDe = (id, l) => `/recursos/documentos/datos/${id}-${l}.json?v=${documentos.get(id).bytes[l]}`;
   // Lo que dicen por dentro se pide, como el blog, la primera vez que se busca; las palabras de relleno no cuentan
   const dentro = new Map();
@@ -507,7 +509,7 @@
   function pedirDocumentos() {
     if (idiomaPedido === LANG) return;
     idiomaPedido = LANG;
-    Promise.all([...documentos].map(async ([id, d]) => {
+    Promise.all(conPaginas.map(async ([id, d]) => {
       const clave = `${id}-${lenguaDe(d)}`; if (dentro.has(clave)) return;
       const r = await fetch(datosDe(id, lenguaDe(d))), x = r.ok && await r.json();
       if (x) dentro.set(clave, x.textos.map((t) => ({ t, llano: BUSQUEDA.plano(t).t, sumario: t.split('…').length > 8 })));
@@ -518,7 +520,7 @@
   function buscarDentro(texto) {
     pedirDocumentos();
     const c = consultaDe(texto); if (!c.frases.length && !c.palabras.some((p) => p.length > 1)) return [];
-    return [...documentos].map(([id, d]) => {
+    return conPaginas.map(([id, d]) => {
       const l = lenguaDe(d), hojas = dentro.get(`${id}-${l}`) || [], todas = hojas.flatMap((h, i) => (BUSQUEDA.donde(h.llano, c).length ? [i + 1] : [])), tratan = todas.filter((p) => !hojas[p - 1].sumario);
       return { id, d, l, c, paginas: tratan.length ? tratan : todas, hojas }; // las páginas del sumario, solo si no hay otras
     }).filter((x) => x.paginas.length).sort((a, b) => b.paginas.length / b.hojas.length - a.paginas.length / a.hojas.length);
@@ -793,15 +795,15 @@
   }
   // De un documento: cuántas páginas tiene, su licencia y cómo citarlo
   const LICENCIAS = { 'CC BY 4.0': 'by/4.0', 'CC BY-SA 4.0': 'by-sa/4.0' };
-  const rotuloLeer = (d) => { const p = lecturas()[`${d.f.dataset.id}-${lenguaDe(d)}`]?.p; return p > 1 ? T('lec_seguir', p) : T('lec_leer'); };
+  const rotuloLeer = (d) => { const v = lecturas()[`${d.f.dataset.id}-${lenguaDe(d)}`]; return !d.paginas[lenguaDe(d)] ? (v?.pc ? T('lec_seguir_pc', v.pc) : T('lec_leer')) : v?.p > 1 ? T('lec_seguir', v.p) : T('lec_leer'); };
   function fichaDeDocumento(d) {
-    const url = 'https://doi.org/' + d.doi, cita = el('p', { class: 'cita', lang: 'es' });
+    const url = d.doi ? 'https://doi.org/' + d.doi : d.f.querySelector('.abrir').href, n = d.paginas[lenguaDe(d)], cita = el('p', { class: 'cita', lang: 'es' });
     d.cita.split('*').forEach((x, i) => cita.append(i % 2 ? el('i', {}, x) : x));
     cita.append(' ', el('a', { href: url, target: '_blank', rel: 'noopener' }, url));
     const b = el('button', { type: 'button', class: 'copiar-cita' }), poner = (n, t) => { b.innerHTML = icono(n); b.append(el('span', { role: 'status' }, t)); };
     poner('duplicar', T('cita_copiar'));
     b.onclick = async () => { await copiar(`${d.cita.replaceAll('*', '')} ${url}`); poner('hecho', T('cita_copiada')); setTimeout(() => poner('duplicar', T('cita_copiar')), 1800); };
-    return [el('p', { class: 'datos-doc' }, T('lec_paginas_n', d.paginas[lenguaDe(d)]) + ' · PDF · ', el('a', { href: `https://creativecommons.org/licenses/${LICENCIAS[d.licencia]}/deed.${LANG}`, target: '_blank', rel: 'noopener license' }, d.licencia)),
+    return [el('p', { class: 'datos-doc' }, (n ? T('lec_paginas_n', n) + ' · PDF' : 'EPUB') + (d.licencia ? ' · ' : ''), !d.licencia ? '' : el('a', { href: `https://creativecommons.org/licenses/${LICENCIAS[d.licencia]}/deed.${LANG}`, target: '_blank', rel: 'noopener license' }, d.licencia)),
       el('details', { class: 'citar' }, el('summary', {}, T('citar')), cita, b)];
   }
   ficha.addEventListener('click', (e) => { if (e.target === ficha) ficha.close(); });
@@ -874,7 +876,7 @@
     ({ blog: verTablon, diario: verDiario, buzon: verBuzon, documento: verDocumento })[id](h.split('/').slice(1).join('/'));
   }
 
-  // El lector (recursos/lector.js y lector.css) se pide la primera vez que se abre un documento. Por dónde se va en cada uno se guarda
+  // El lector (recursos/lector/, que es una copia: ADR 33) se pide la primera vez que se abre un documento. Por dónde se va en cada uno se guarda
   // solo en este navegador, y se olvida a los 13 meses
   const LECTURAS = 'bilateria-lecturas';
   const lecturas = () => {
@@ -888,13 +890,17 @@
     const a = lecturas(); delete a[clave]; a[clave] = { ...v, dia: new Date().toISOString().slice(0, 10) }; // la última, al final
     try { localStorage.setItem(LECTURAS, JSON.stringify(a)); } catch { /* vale para esta visita */ }
   };
-  const traerLector = () => (elLector ??= Promise.all([import(GUION.replace('web.js', 'lector.js')), new Promise((ya, no) => {
-    const l = el('link', { rel: 'stylesheet', href: GUION.replace('web.js', 'lector.css') }); l.onload = ya; l.onerror = no; document.head.append(l);
-  })]).then(([m]) => m.default({ ventana: lector, T, consulta: consultaDe, apuntar: apuntarLectura, entera: instalada })));
+  // Busca como el buscador de la escuela
+  const buscadorDelLector = (texto) => { const c = consultaDe(texto); return c.frases.length || c.palabras.length ? (t) => { const { t: llano, de } = BUSQUEDA.plano(t); return BUSQUEDA.donde(llano, c).map(([a, b]) => [de[a], de[b - 1] + 1]); } : null; };
+  const traerLector = () => (elLector ??= import(GUION.replace('web.js', 'lector/lector.js')).then((m) => m.crearLector({
+    ventana: lector, tema: () => (document.documentElement.dataset.tema === 'oscuro' ? 'oscuro' : 'claro'), buscador: buscadorDelLector, completo: instalada,
+    alCambiar: ({ id, estado, porcentaje }) => apuntarLectura(id, { ...estado, pc: porcentaje }),
+    alCerrar: () => { const b = ficha.open && ficha.querySelector('.leer-aqui span'), d = documentos.get(ficha.dataset.id); if (b && d) b.textContent = rotuloLeer(d); },
+  })));
   async function verDocumento(resto) {
     const [id, p] = resto.split('/'), d = documentos.get(id);
     if (!d) { lector.close(); return; }
-    const l = lenguaDe(d), clave = `${id}-${l}`, nombre = d.f.querySelector('strong').textContent, pdf = deAqui(d.archivos[l]);
+    const l = lenguaDe(d), clave = `${id}-${l}`, nombre = d.f.querySelector('strong').textContent, archivo = deAqui(d.archivos[l]);
     if (abierto === clave) { (await elLector)?.ir(+p); return; }
     abierto = clave; window.contarRecurso(id, nombre);
     const aviso = (...que) => { const b = el('button', { type: 'button', class: 'cerrar', 'aria-label': T('cerrar') }); b.innerHTML = icono('cerrar'); b.onclick = () => lector.close(); lector.replaceChildren(b, el('p', { role: 'status', id: 'lector-titulo' }, ...que)); };
@@ -902,16 +908,13 @@
     const todas = lecturas(), antes = todas[clave];
     try {
       const x = await traerLector(); if (abierto !== clave) return;
-      await x.abrir({ clave, lengua: l, nombre, pdf, datos: datosDe(id, l), pagina: +p || antes?.p, modo: antes?.m || Object.values(todas).at(-1)?.m, buscado: loBuscado });
+      x.ponerIdioma(LANG);
+      await x.abrir({ id: clave, archivo, titulo: nombre, lengua: l, datos: d.paginas[l] ? datosDe(id, l) : null, estado: antes || { m: Object.values(todas).at(-1)?.m }, destino: +p || null, buscar: loBuscado });
     } catch {
-      elLector = null; if (abierto === clave) aviso(T('lec_no_abre') + ' ', el('a', { href: pdf, target: '_blank', rel: 'noopener' }, T('lec_fuera')));
+      elLector = null; if (abierto === clave) aviso(T('lec_no_abre') + ' ', el('a', { href: archivo, target: '_blank', rel: 'noopener' }, T('lec_fuera')));
     }
   }
-  lector.addEventListener('close', async () => {
-    abierto = ''; loBuscado = '';
-    (await elLector?.catch(() => null))?.cerrar();
-    const b = ficha.open && ficha.querySelector('.leer-aqui span'), d = documentos.get(ficha.dataset.id); if (b && d) b.textContent = rotuloLeer(d);
-  });
+  lector.addEventListener('close', () => { abierto = ''; loBuscado = ''; });
 
   // El buzón (ADR 25): lo escrito va a enviar.php, en el hosting de bilateria.org, que se lo pasa al autor por Telegram. Lo que
   // no se ha enviado sigue en la hoja mientras la página está abierta, aunque se cierre; no se guarda en el navegador
