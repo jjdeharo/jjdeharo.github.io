@@ -498,7 +498,7 @@
   }
   // Los documentos que se leen aquí (ADR 32 y 33): las fichas con PDF o EPUB. Cada uno, en el idioma de la página o en el que tenga
   const deAqui = (u) => u.replace('https://jjdeharo.github.io/recursos/', '/recursos/'); // la copia de esta misma página
-  const documentos = new Map(fichas.filter((f) => f.dataset.doc).map((f) => [f.dataset.id, { f, ...JSON.parse(f.dataset.doc), archivos: JSON.parse(f.dataset.archivo) }]));
+  const documentos = new Map(fichas.filter((f) => f.dataset.doc).map((f) => [f.dataset.id, { f, ...JSON.parse(f.dataset.doc), archivos: JSON.parse(f.dataset.archivo), epub: JSON.parse(f.dataset.epub || '{}') }]));
   const lenguaDe = (d) => (d.bytes[LANG] ? LANG : d.bytes.es ? 'es' : Object.keys(d.bytes)[0]);
   // El buscador mira dentro de los PDF; de un EPUB no hay páginas, y el que hay es una novela (ADR 33)
   const conPaginas = [...documentos].filter(([, d]) => d.paginas[lenguaDe(d)]);
@@ -654,33 +654,38 @@
   // que lleva su imagen y su título para las redes y pasa enseguida a su sitio aquí (ADR 21)
   const pagina = (ruta) => new URL('/' + ruta, location.origin).href;
   // En otro idioma, un aula se comparte con su dirección en él, /ca/mates/, y así la imagen y el título van también en ese idioma
+  // Una ficha se ve en su aula: en la que se está o, si no es de ninguna, en la primera de las suyas
+  const sitioDe = (f) => { const suyos = [...f.querySelectorAll('.donde a')].map((a) => a.getAttribute('href')), aula = HASH().split('/')[0]; return suyos.find((h) => h.split('/')[0] === aula) || suyos[0]; };
+  const enlaceFicha = (f) => { const [aula, ...resto] = sitioDe(f).slice(1).split('/'); return paginaAula(aula, '#' + resto.join('/')); };
   const paginaAula = (id, apartado = '') => pagina(`${LANG === 'es' ? 'aula' : LANG}/${id}/${apartado}`);
   const menu = $('#menu'), barra = $('#barra');
   let abridor = null, desde = 0;
   // que: lo que se comparte; direccion: función que da su enlace; varias: si ofrece elegir más (o la ficha de la que se parte)
-  function botonCompartir(que, direccion, varias) {
+  function botonCompartir(que, direccion, varias, directo) {
     const b = el('button', { type: 'button', class: 'compartir', 'aria-label': T('compartir_que', que), title: T('compartir'), 'aria-expanded': 'false' });
     b.innerHTML = icono('compartir');
-    b.onclick = () => abrirMenu(b, que, direccion, varias);
+    b.onclick = () => abrirMenu(b, que, direccion, varias, directo);
     return b;
   }
   const compartirArticulo = (a) => botonCompartir(a.titulo, () => pagina(`blog/${a.slug}/`));
   const opcion = (n, texto, hacer) => { const o = el('button', { type: 'button' }); o.innerHTML = icono(n); o.append(el('span', {}, texto)); o.onclick = () => hacer(o); return o; };
   // Compartir algo: su nombre, enviarlo (si el sistema deja) y copiar el enlace
-  const compartirEsto = (que, direccion) => {
+  // directo: el enlace al recurso, sin pasar por la escuela
+  const compartirEsto = (que, direccion, directo) => {
     const url = direccion();
+    const copia = (texto, u) => opcion('copiar', texto, async (o) => {
+      await copiar(u);
+      o.innerHTML = icono('hecho'); o.append(el('span', { role: 'status' }, T('copiado')));
+      setTimeout(() => { if (o.isConnected && menu.matches(':popover-open')) menu.hidePopover(); }, 1300);
+    });
     return [el('p', {}, T('compartir') + ' ', el('b', {}, que)),
       ...(navigator.share ? [opcion('enviar', T('enviar'), () => { menu.hidePopover(); navigator.share({ url }).catch(() => {}); })] : []),
-      opcion('copiar', T('copiar'), async (o) => {
-        await copiar(url);
-        o.innerHTML = icono('hecho'); o.append(el('span', { role: 'status' }, T('copiado')));
-        setTimeout(() => { if (o.isConnected && menu.matches(':popover-open')) menu.hidePopover(); }, 1300);
-      })];
+      copia(T('copiar'), url), ...(directo ? [copia(T('copiar_directo'), directo())] : [])];
   };
   const elegirOpcion = (f) => opcion('varias', T('elegir_varios'), () => { menu.hidePopover(); elegirVarias(f || null); });
-  function abrirMenu(b, que, direccion, varias) {
+  function abrirMenu(b, que, direccion, varias, directo) {
     if (b === abridor) { menu.hidePopover(); return; }
-    menu.replaceChildren(...compartirEsto(que, direccion), ...(varias ? [elegirOpcion(varias === true ? null : varias)] : []));
+    menu.replaceChildren(...compartirEsto(que, direccion, directo), ...(varias ? [elegirOpcion(varias === true ? null : varias)] : []));
     mostrarMenu(b);
   }
   // El botón «Acciones» de cada vista (menos la portada): lo que se puede hacer allí, en grupos separados por una raya
@@ -734,7 +739,7 @@
   }
   // desde la ficha ampliada, se cierra para poder marcar las demás
   function elegirVarias(f) { if (ficha.open) ficha.close(); document.body.classList.add('eligiendo'); barra.hidden = false; if (f) casilla(f).checked = true; contar(); }
-  bCompartir.onclick = () => abrirMenu(bCompartir, cuantas(elegidas().length), () => { const e = elegidas(); return e.length === 1 ? e[0].querySelector('.abrir').href : enlace('apps=' + e.map((f) => f.dataset.id).join(',')); });
+  bCompartir.onclick = () => abrirMenu(bCompartir, cuantas(elegidas().length), () => { const e = elegidas(); return e.length === 1 ? enlaceFicha(e[0]) : enlace('apps=' + e.map((f) => f.dataset.id).join(',')); });
   bSalir.onclick = () => { document.body.classList.remove('eligiendo'); barra.hidden = true; for (const f of fichas) casilla(f).checked = false; };
   for (const f of fichas) {
     const nombre = f.querySelector('strong').textContent, abrir = f.querySelector('.abrir');
@@ -748,6 +753,8 @@
       if (document.body.classList.contains('eligiendo')) { e.preventDefault(); c.checked = !c.checked; contar(); return; }
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button || !ficha.showModal) return;
       e.preventDefault(); verFicha(f);
+      // La dirección pasa a ser la de la ficha, sin tocar lo que hay debajo; al cerrarla se vuelve atrás (ADR 34)
+      history.pushState({ ficha: f.dataset.id }, '', DIR(sitioDe(f))); visto = HASH();
     });
   }
 
@@ -765,13 +772,18 @@
     const destino = Object.values(archivos).includes(abrir.href) ? archivos[lengua] : abrir.href;
     // Un documento se lee aquí mismo, en el lector (ADR 32), que hace de «Abrir»; los que son además una web conservan los dos
     const doc = documentos.get(f.dataset.id), esPdf = Object.values(archivos).includes(abrir.href);
-    let leerAqui = '', datosDoc = [];
+    let leerAqui = '', leerEpub = '', datosDoc = [];
     if (doc) {
       leerAqui = el('a', { class: esPdf ? 'abrir-app leer-aqui' : 'leer-pk leer-aqui', href: '#documento/' + f.dataset.id }); leerAqui.innerHTML = icono('leer'); leerAqui.append(el('span', {}, rotuloLeer(doc)));
       datosDoc = fichaDeDocumento(doc);
+      // Con los dos formatos, un botón para cada uno
+      if (doc.epub[lenguaDe(doc)]) {
+        leerAqui.lastChild.append(' · PDF');
+        leerEpub = el('a', { class: 'leer-pk leer-epub', href: `#documento/${f.dataset.id}/epub` }); leerEpub.innerHTML = icono('leer'); leerEpub.append(el('span', {}, rotuloLeer(doc, true) + ' · EPUB'));
+      }
     }
     const ir = el('a', { class: 'abrir-app', href: destino, target: '_blank', rel: 'noopener' }); ir.innerHTML = icono('abrir'); ir.append(el('span', {}, T('abrir_app')));
-    const compartir = botonCompartir(nombre, () => abrir.href, f); compartir.append(el('span', {}, T('compartir')));
+    const compartir = botonCompartir(nombre, () => enlaceFicha(f), f, () => destino); compartir.append(el('span', {}, T('compartir')));
     // Los documentos con PDF o EPUB, además, en PageKeeper, en el idioma de la página si lo hay. El nombre con que se guarda
     // lleva el idioma si hay varios: PageKeeper no vuelve a descargar un libro con el nombre de otro que ya tiene
     let leer = '';
@@ -788,14 +800,14 @@
     ficha.replaceChildren(cerrar, el('div', { class: 'ficha-imagen' }, imagen), el('div', { class: 'ficha-texto' },
       el('h2', { id: 'ficha-titulo', lang: abrir.querySelector('strong').lang || null }, nombre), el('p', {}, f.querySelector(':scope > span').textContent),
       ...[...f.querySelectorAll(':scope > :is(.pago, .cuaderno, .relacion)')].map((x) => x.cloneNode(true)), ...datosDoc, donde,
-      el('div', { class: 'ficha-botones' }, ...(doc && esPdf ? [leerAqui] : [ir, leerAqui]), leer, compartir, avisar)));
+      el('div', { class: 'ficha-botones' }, ...(doc && esPdf ? [leerAqui] : [ir, leerAqui]), leerEpub, leer, compartir, avisar)));
     ficha.dataset.id = f.dataset.id;
     if (!ficha.open) ficha.showModal();
     ficha.scrollTop = 0; ficha.focus({ preventScroll: true }); // la ventana, sin marcar ningún botón al abrirla con el dedo
   }
   // De un documento: cuántas páginas tiene, su licencia y cómo citarlo
   const LICENCIAS = { 'CC BY 4.0': 'by/4.0', 'CC BY-SA 4.0': 'by-sa/4.0' };
-  const rotuloLeer = (d) => { const v = lecturas()[`${d.f.dataset.id}-${lenguaDe(d)}`]; return !d.paginas[lenguaDe(d)] ? (v?.pc ? T('lec_seguir_pc', v.pc) : T('lec_leer')) : v?.p > 1 ? T('lec_seguir', v.p) : T('lec_leer'); };
+  const rotuloLeer = (d, epub) => { const v = lecturas()[`${d.f.dataset.id}-${lenguaDe(d)}${epub ? '-epub' : ''}`]; return epub || !d.paginas[lenguaDe(d)] ? (v?.pc ? T('lec_seguir_pc', v.pc) : T('lec_leer')) : v?.p > 1 ? T('lec_seguir', v.p) : T('lec_leer'); };
   function fichaDeDocumento(d) {
     const url = d.doi ? 'https://doi.org/' + d.doi : d.f.querySelector('.abrir').href, n = d.paginas[lenguaDe(d)], cita = el('p', { class: 'cita', lang: 'es' });
     d.cita.split('*').forEach((x, i) => cita.append(i % 2 ? el('i', {}, x) : x));
@@ -803,7 +815,7 @@
     const b = el('button', { type: 'button', class: 'copiar-cita' }), poner = (n, t) => { b.innerHTML = icono(n); b.append(el('span', { role: 'status' }, t)); };
     poner('duplicar', T('cita_copiar'));
     b.onclick = async () => { await copiar(`${d.cita.replaceAll('*', '')} ${url}`); poner('hecho', T('cita_copiada')); setTimeout(() => poner('duplicar', T('cita_copiar')), 1800); };
-    return [el('p', { class: 'datos-doc' }, (n ? T('lec_paginas_n', n) + ' · PDF' : 'EPUB') + (d.licencia ? ' · ' : ''), !d.licencia ? '' : el('a', { href: `https://creativecommons.org/licenses/${LICENCIAS[d.licencia]}/deed.${LANG}`, target: '_blank', rel: 'noopener license' }, d.licencia)),
+    return [el('p', { class: 'datos-doc' }, (n ? T('lec_paginas_n', n) + ' · PDF' + (d.epub[lenguaDe(d)] ? ', EPUB' : '') : 'EPUB') + (d.licencia ? ' · ' : ''), !d.licencia ? '' : el('a', { href: `https://creativecommons.org/licenses/${LICENCIAS[d.licencia]}/deed.${LANG}`, target: '_blank', rel: 'noopener license' }, d.licencia)),
       el('details', { class: 'citar' }, el('summary', {}, T('citar')), cita, b)];
   }
   ficha.addEventListener('click', (e) => { if (e.target === ficha) ficha.close(); });
@@ -812,9 +824,23 @@
   let bajoElBuzon = null; // la dirección con la ficha abierta debajo del buzón: al volver de él a ella, no se cierra
   addEventListener('hashchange', () => { const h = bajoElBuzon; bajoElBuzon = null; if (h === HASH()) return; if (ficha.open && !HASH().endsWith('/' + ficha.dataset.id)) ficha.close(); });
   ficha.addEventListener('close', () => {
-    const h = HASH();
-    if (ficha.dataset.id && h.endsWith('/' + ficha.dataset.id)) { const aula = h.slice(0, h.lastIndexOf('/')); history.replaceState(history.state, '', DIR(aula)); antes = decodeURIComponent(aula.slice(1)); }
+    const h = HASH(), id = ficha.dataset.id;
+    if (ficha.open || !id || !h.endsWith('/' + id)) return;
+    if (history.state?.ficha === id) history.back(); // se había abierto pulsándola: debajo sigue lo que se estaba viendo
+    else { const aula = h.slice(0, h.lastIndexOf('/')); history.replaceState(history.state, '', DIR(aula)); antes = decodeURIComponent(aula.slice(1)); visto = HASH(); senalar(contenido.querySelector(`.app[data-id="${CSS.escape(id)}"]`)); }
   });
+  // Quien llega a un recurso por un enlace ve dónde está: su ficha late y lo demás se apaga un momento (ADR 34)
+  let finSenal = 0;
+  function senalar(f) {
+    if (!f) return;
+    apagarSenal();
+    f.scrollIntoView({ block: 'center', behavior: 'instant' }); f.classList.add('senalada'); document.body.classList.add('enfocando');
+    finSenal = setTimeout(apagarSenal, 3300);
+  }
+  function apagarSenal() {
+    clearTimeout(finSenal); document.body.classList.remove('enfocando');
+    for (const f of fichas) f.classList.remove('senalada');
+  }
 
   // El letrero del blog abre el tablón de anuncios, y el quiosco, el diario del día; cada ventana crece desde lo que la
   // abre. Dentro se leen los artículos y las noticias enteros. La dirección dice qué se ve (#blog, #blog/artículo,
@@ -849,6 +875,9 @@
       if (ventanaDe(decodeURIComponent(HASH().slice(1)))?.[0] !== id) return;
       const hondo = history.state?.hondo || 0;
       if (hondo) { cerrando = true; history.go(-hondo); return; }
+      // Un documento abierto desde un enlace deja en su ficha, con su aula detrás
+      const doc = id === 'documento' && documentos.get(decodeURIComponent(HASH()).split('/')[1]);
+      if (doc) { history.replaceState(null, '', DIR(sitioDe(doc.f))); antes = ''; avisarCambio(); return; }
       history.replaceState(null, '', location.pathname + location.search);
       if (ventanaDe(antes)) { antes = ''; pintar(); }
     });
@@ -895,12 +924,13 @@
   const traerLector = () => (elLector ??= import(GUION.replace('web.js', 'lector/lector.js')).then((m) => m.crearLector({
     ventana: lector, tema: () => (document.documentElement.dataset.tema === 'oscuro' ? 'oscuro' : 'claro'), buscador: buscadorDelLector, completo: instalada,
     alCambiar: ({ id, estado, porcentaje }) => apuntarLectura(id, { ...estado, pc: porcentaje }),
-    alCerrar: () => { const b = ficha.open && ficha.querySelector('.leer-aqui span'), d = documentos.get(ficha.dataset.id); if (b && d) b.textContent = rotuloLeer(d); },
+    alCerrar: () => { const b = ficha.open && ficha.querySelector('.leer-aqui span'), d = documentos.get(ficha.dataset.id); if (b && d) verFicha(d.f); },
   })));
   async function verDocumento(resto) {
     const [id, p] = resto.split('/'), d = documentos.get(id);
     if (!d) { lector.close(); return; }
-    const l = lenguaDe(d), clave = `${id}-${l}`, nombre = d.f.querySelector('strong').textContent, archivo = deAqui(d.archivos[l]);
+    const l = lenguaDe(d), epub = p === 'epub' && d.epub[l], clave = `${id}-${l}${epub ? '-epub' : ''}`, nombre = d.f.querySelector('strong').textContent, archivo = deAqui(epub || d.archivos[l]);
+    const [, autoria, fecha] = d.cita.replaceAll('*', '').match(/^(.+?) \((\d{4})/) || [];
     if (abierto === clave) { (await elLector)?.ir(+p); return; }
     abierto = clave; window.contarRecurso(id, nombre);
     const aviso = (...que) => { const b = el('button', { type: 'button', class: 'cerrar', 'aria-label': T('cerrar') }); b.innerHTML = icono('cerrar'); b.onclick = () => lector.close(); lector.replaceChildren(b, el('p', { role: 'status', id: 'lector-titulo' }, ...que)); };
@@ -909,7 +939,9 @@
     try {
       const x = await traerLector(); if (abierto !== clave) return;
       x.ponerIdioma(LANG);
-      await x.abrir({ id: clave, archivo, titulo: nombre, lengua: l, datos: d.paginas[l] ? datosDe(id, l) : null, estado: antes || { m: Object.values(todas).at(-1)?.m }, destino: +p || null, buscar: loBuscado });
+      await x.abrir({ id: clave, archivo, titulo: nombre, lengua: l, datos: d.paginas[l] && !epub ? datosDe(id, l) : null,
+        autoria, fecha, licencia: d.licencia && { texto: d.licencia, url: `https://creativecommons.org/licenses/${LICENCIAS[d.licencia]}/deed.${LANG}` }, enlace: enlace(`documento/${id}${epub ? '/epub' : ''}`),
+        estado: antes || { m: Object.values(todas).at(-1)?.m }, destino: +p || null, buscar: loBuscado });
     } catch {
       elLector = null; if (abierto === clave) aviso(T('lec_no_abre') + ' ', el('a', { href: archivo, target: '_blank', rel: 'noopener' }, T('lec_fuera')));
     }
@@ -1064,6 +1096,7 @@
 
   let antes = '', visto = HASH(), porLaPuerta = false, saleElGato = () => {};
   function pintar() {
+    apagarSenal(); // en otra vista ya no señala nada
     const h = decodeURIComponent(HASH().slice(1));
     const t = temas.find((x) => x.id === h.split('/')[0]);
     const ids = h.startsWith('apps=') ? h.slice(5).split(',') : [];
@@ -1096,7 +1129,7 @@
     // El tablón y el diario se abren, cambian y se cierran sobre lo que se estaba viendo, sin más cambios
     for (const [id, ventana] of ventanas) if (ventana.open && ventanaDe(h)?.[0] !== id) ventana.close();
     if (ventanaDe(h)) { abrirVentana(h); return; }
-    if (h === antes) return;
+    if (h === antes || (ficha.open && ficha.dataset.id && h.endsWith('/' + ficha.dataset.id))) return;
     if (ventanaDe(antes) && !h) { pintar(); return; }
     // Dentro de la misma aula (un apartado, una ficha, un relacionado), solo se va allí: el aula no se vuelve a pintar
     if ((h.startsWith('todas/') || temas.some((x) => x.id === h.split('/')[0])) && h.split('/')[0] === antes.split('/')[0] && contenido.querySelector('.escena')) { antes = h; irAlApartado(); return; }
@@ -1126,6 +1159,8 @@
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     soloLlevar = a.getAttribute('href');
     if (!ficha.open) return;
+    // Abierta pulsándola, la dirección ya es la de la ficha, pero debajo está lo que se veía antes
+    if (history.state?.ficha) { e.preventDefault(); ficha.dataset.id = ''; ficha.close(); history.replaceState(null, '', DIR(soloLlevar)); cambiar(); return; }
     if (soloLlevar === HASH()) { e.preventDefault(); irAlApartado(); } // ya se está en esa aula
     else ficha.dataset.id = ''; // al cerrarse no cambia la dirección: lo hace el enlace
     ficha.close();
@@ -1146,7 +1181,7 @@
       f.querySelector('.abrir')?.focus({ preventScroll: true });
       const llevar = decodeURIComponent(soloLlevar.slice(1)) === decodeURIComponent(HASH().slice(1));
       soloLlevar = '';
-      if (!llevar) verFicha(f);
+      if (llevar) senalar(f); else verFicha(f);
     }
     return true;
   }

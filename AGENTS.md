@@ -25,6 +25,7 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   el nombre del archivo; en Zenodo cambia el del registro), se cambia también ahí. `construir.mjs` avisa si uno ya no está.
 - El lector (`recursos/lector/`) es una copia del proyecto `lector-documentos` y aquí no se toca (ADR 33): se cambia allí y se trae con su
   `herramientas/actualizar.mjs`. Lo de la escuela (colores, buscador, lo que se recuerda) está en `web.js` y en las variables `--lector-*` de `estilos.css`.
+- Un documento en PDF y en EPUB lleva `formatos: { pdf, epub }` en vez de `archivo`, y es una sola ficha (ADR 34).
 - Un EPUB se lee también en él: `archivo` y `cita` en el catálogo (`doi` y `licencia`, si los tiene) y `node herramientas/documentos.mjs ID`. Su servidor tiene que dejar leerlo desde otra web (CORS).
 - Un PDF se lee además en el lector de la escuela (ADR 32). Para añadir uno: el archivo, en `recursos/documentos/`; en el catálogo, `archivo`, `doi`,
   `licencia` y `cita` (APA, con los títulos entre `*` y sin el DOI); después, `node herramientas/documentos.mjs ID` y `construir.mjs`. Si el PDF no trae

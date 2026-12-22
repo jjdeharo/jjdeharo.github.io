@@ -57,9 +57,10 @@ async function leer(url) {
   return Buffer.from(await r.arrayBuffer());
 }
 fs.mkdirSync(ruta('recursos/documentos/datos'), { recursive: true });
+const principal = (a) => a.archivo || a.formatos?.pdf || a.formatos?.epub; // de los dos formatos, el PDF es el que da páginas y texto (ADR 34)
 for (const a of apps) {
-  if (!a.archivo || (pedidos.length && !pedidos.includes(a.id))) continue;
-  for (const [l, url] of Object.entries(typeof a.archivo === 'string' ? { es: a.archivo } : a.archivo)) {
+  if (!principal(a) || (pedidos.length && !pedidos.includes(a.id))) continue;
+  for (const [l, url] of Object.entries(typeof principal(a) === 'string' ? { es: principal(a) } : principal(a))) {
     if (!/\.(pdf|epub)$/i.test(url)) continue;
     const bytes = await leer(url), tamano = bytes.length;
     // De un EPUB, el lector saca solo lo que necesita (ADR 33)
@@ -90,5 +91,5 @@ for (const a of apps) {
     if (process.env.VER) for (const e of indice) console.log('  '.repeat(e.n) + e.t + ' … ' + e.p);
   }
 }
-for (const id of Object.keys(resumen)) if (!apps.some((a) => a.id === id && a.archivo)) delete resumen[id];
+for (const id of Object.keys(resumen)) if (!apps.some((a) => a.id === id && principal(a))) delete resumen[id];
 fs.writeFileSync(ruta('datos/documentos.json'), JSON.stringify(resumen, null, 1) + '\n');

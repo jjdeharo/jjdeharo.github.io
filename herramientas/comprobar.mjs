@@ -17,9 +17,10 @@ const POR_DENTRO = () => {
   window.DONDE = () => { const m = location.pathname.match(/^\/(?:es|ca|gl|eu|en)\/([\w-]+)\/$/); return m ? `#${m[1]}${location.hash.length > 1 ? '/' + location.hash.slice(1) : ''}` : location.hash; };
   window.va = (h) => { const a = document.createElement('a'); a.href = '#' + h; document.body.append(a); a.click(); a.remove(); };
 };
+// Para ir más rápido se reparte en procesos a la vez: ANCHO=1366, 820 o 390 (y TEMA=light o dark) mira solo eso; ANCHO=0, todo lo demás
 for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
   const b = await playwright[nav].launch();
-  for (const [ancho, alto] of [[1366, 768], [820, 1180], [390, 844]]) for (const colorScheme of ['light', 'dark']) {
+  for (const [ancho, alto] of [[1366, 768], [820, 1180], [390, 844]].filter(([a]) => !process.env.ANCHO || a === +process.env.ANCHO)) for (const colorScheme of ['light', 'dark'].filter((t) => (process.env.TEMA || t) === t)) {
     const p = await b.newPage({ viewport: { width: ancho, height: alto }, colorScheme, reducedMotion: 'reduce', locale: 'es-ES' });
     await p.addInitScript(POR_DENTRO);
     const donde = `${nav} ${ancho} ${colorScheme}`;
@@ -27,6 +28,8 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     p.on('pageerror', (e) => mal(e.message));
     p.on('response', (r) => r.status() >= 400 && !r.url().endsWith('/buzon/enviar.php') && mal(`${r.status()} ${r.url()}`));
     const revisar = async (vista) => {
+      // El énfasis de una ficha apaga lo demás unos segundos (ADR 34): se mira cuando ha pasado
+      await p.waitForFunction(() => !document.body.classList.contains('enfocando') && [...document.querySelectorAll('#contenido .app')].every((f) => getComputedStyle(f).opacity === '1'), null, { timeout: 6000 }).catch(() => mal(`${vista}: el énfasis no se apaga`));
       await p.waitForTimeout(150);
       if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) mal(`${vista} se sale de la pantalla`);
       await p.evaluate(axe);
@@ -112,7 +115,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       const m = await p.locator('#menu').boundingBox();
       if (!m || m.x < 0 || m.y < 0 || m.x + m.width > ancho || m.y + m.height > alto) mal(`${que}: el menú de compartir no se ve entero`);
       await revisar(`${que}, menú de compartir`);
-      await p.locator('#menu').getByText('Copiar').click({ timeout: 3000 }).catch(() => mal(`${que}: el menú de compartir no responde`));
+      await p.locator('#menu').getByText('Copiar').first().click({ timeout: 3000 }).catch(() => mal(`${que}: el menú de compartir no responde`));
       const copiado = await p.evaluate(() => window.copiado);
       if (!copiado || copiado !== esperada) mal(`${que}: se comparte «${copiado}» y no «${esperada}»`);
       await p.waitForFunction(() => !document.querySelector('#menu').matches(':popover-open'), null, { timeout: 4000 }).catch(() => mal(`${que}: el menú de compartir no se cierra`));
@@ -413,10 +416,18 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       await revisar('ficha ampliada');
       if (!(await p.locator('#ficha .objeto .captura').count())) mal('la ficha ampliada no enseña el recurso en su objeto');
       if ((await p.locator('#ficha .abrir-app').getAttribute('href')) !== suEnlace) mal('«Abrir» de la ficha ampliada no lleva a la aplicación');
-      await comparte(p.locator('#ficha .ficha-botones .compartir'), 'ficha ampliada', suEnlace);
+      // La dirección y lo que se copia son los de la ficha; el del recurso, en «Copiar el enlace directo» (ADR 34)
+      const [suAula, ...suSitio] = (await primera.locator('.donde a').first().getAttribute('href')).slice(1).split('/');
+      if (await p.evaluate((s) => DONDE() !== s, `#${suAula}/${suSitio.join('/')}`)) mal('al pulsar una ficha, la dirección no pasa a ser la suya');
+      await comparte(p.locator('#ficha .ficha-botones .compartir'), 'ficha ampliada', await p.evaluate(([a, s]) => `${location.origin}/aula/${a}/#${s}`, [suAula, suSitio.join('/')]));
+      await p.locator('#ficha .ficha-botones .compartir').click();
+      await p.locator('#menu').getByText('directo').click(); await p.waitForTimeout(100);
+      if ((await p.evaluate(() => window.copiado)) !== suEnlace) mal('«Copiar el enlace directo» no copia el de la aplicación');
+      await p.waitForFunction(() => !document.querySelector('#menu').matches(':popover-open'), null, { timeout: 4000 }).catch(() => {});
       await p.keyboard.press('Escape');
       await p.waitForTimeout(200);
       if (await p.evaluate(() => document.querySelector('#ficha').open)) mal('la ficha ampliada no se cierra con Escape');
+      if (await p.evaluate(() => DONDE() !== '#buscar=latex')) mal('al cerrar una ficha pulsada no se vuelve a lo que se veía');
       // elegir varias desde ella la cierra, para poder marcar las demás
       await primera.locator('.abrir').click();
       await p.waitForTimeout(200);
@@ -461,7 +472,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
   const { medir } = await import('./busquedas.mjs'), medida = medir(JSON.parse(fs.readFileSync(path.join(RAIZ, 'herramientas/busquedas.json'), 'utf8')));
   if (medida.conParecidas < medida.casos * 0.9) mal(`el buscador solo acierta ${medida.conParecidas} de ${medida.casos} búsquedas de prueba: ` + medida.fallos.map((f) => f.q).join(' · '));
   const { TEXTOS } = await import('data:text/javascript,' + encodeURIComponent(fs.readFileSync(path.join(RAIZ, 'recursos/textos.js'), 'utf8').replace('const TEXTOS = window.TEXTOS', 'export const TEXTOS')));
-  for (const [ancho, alto] of [[1366, 768], [390, 844]]) for (const l of ['ca', 'gl', 'eu', 'en']) {
+  if (!+process.env.ANCHO) for (const [ancho, alto] of [[1366, 768], [390, 844]]) for (const l of ['ca', 'gl', 'eu', 'en']) {
     const colorScheme = l === 'eu' || l === 'gl' ? 'dark' : 'light';
     const p = await b.newPage({ viewport: { width: ancho, height: alto }, colorScheme, reducedMotion: 'reduce', locale: 'es-ES' });
     await p.addInitScript(POR_DENTRO);
@@ -509,6 +520,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
   }
   await b.close();
 }
+if (+process.env.ANCHO) { servidor.close(); if (fallos.length) console.error([...new Set(fallos)].join('\n')); else console.log('Todo correcto'); process.exit(fallos.length ? 1 : 0); }
 // Los fondos de color del blog (ADR 8): cada color, en su clase, y cada clase, distinta del papel y legible en los dos temas
 for (const [a, clase] of [[{ style: 'background-color:#ffe2e2' }, 'rosa'], [{ style: 'background-color:#fff2b9' }, 'amarillo'], [{ style: 'background-color:#ffee0012' }, 'amarillo'],
   [{ style: 'background:linear-gradient(135deg,rgb(255,254,194) 0%,rgb(255,254,194) 100%)' }, 'amarillo'], [{ style: 'background-color:#e6e6e6' }, 'gris'], [{ style: 'background:#eee' }, 'gris'],

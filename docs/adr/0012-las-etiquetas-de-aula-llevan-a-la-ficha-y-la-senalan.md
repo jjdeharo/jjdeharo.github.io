@@ -2,6 +2,8 @@
 
 Fecha: 2026-12-17 · Estado: aceptado
 
+> Qué dirección se comparte desde la ficha, qué pasa al cerrarla y el énfasis al llegar por un enlace: hoy, como dice el ADR 34.
+
 ## Contexto
 
 En los resultados del buscador, Juanjo pidió una opción para «ver en su aula» un recurso: que lleve a la clase donde

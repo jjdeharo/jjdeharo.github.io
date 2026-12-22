@@ -2,6 +2,8 @@
 
 Fecha: 2026-12-08 · Estado: aceptado
 
+> Qué dirección se comparte desde la ficha, qué pasa al cerrarla y el énfasis al llegar por un enlace: hoy, como dice el ADR 34.
+
 ## Contexto
 
 Quien usa el índice quiere pasar a otras personas un aula, un apartado, una

@@ -138,7 +138,9 @@ const relacionados = (a) => {
 // dicen que se abren en Gemini Notebook, que pide entrar con una cuenta de Google
 // Los que tienen PDF o EPUB se leen en el lector de la escuela (ADR 32 y 33): sus páginas, si es un PDF, y su tamaño, de datos/documentos.json
 const documentos = json('datos/documentos.json');
-const archivosDe = (a) => (!a.archivo ? {} : typeof a.archivo === 'string' ? { es: a.archivo } : a.archivo);
+// Uno que está en los dos formatos lleva `formatos`, con `pdf` y `epub`, en vez de `archivo`: el PDF hace de principal (ADR 34)
+const porLengua = (x) => (!x ? {} : typeof x === 'string' ? { es: x } : x);
+const archivosDe = (a) => porLengua(a.formatos ? a.formatos.pdf || a.formatos.epub : a.archivo), epubDe = (a) => (a.formatos?.pdf ? porLengua(a.formatos.epub) : {});
 const docDe = (a) => {
   const suyos = Object.entries(archivosDe(a)).filter(([, u]) => /\.(pdf|epub)$/i.test(u)); if (!suyos.length) return '';
   const esPdf = (u) => /\.pdf$/i.test(u), d = documentos[a.id], faltan = suyos.filter(([l, u]) => !d?.[l] || (esPdf(u) && !hay(`recursos/documentos/datos/${a.id}-${l}.json`))).map(([l]) => l);
@@ -147,7 +149,7 @@ const docDe = (a) => {
   const de = (que) => Object.fromEntries(suyos.filter(([l]) => d[l][que]).map(([l]) => [l, d[l][que]]));
   return ` data-doc="${esc(JSON.stringify({ paginas: de('paginas'), bytes: de('bytes'), doi: a.doi, licencia: a.licencia, cita: a.cita }))}"`;
 };
-const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-alta="${a.alta}"` : ''} data-temas="${a.temas.join(' ')}"${a.archivo ? ` data-archivo="${esc(JSON.stringify(typeof a.archivo === 'string' ? { es: a.archivo } : a.archivo))}"` : ''}${docDe(a)} data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${objeto(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong lang="es">${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${relacionados(a)}${a.pago ? '<b class="pago" data-k="de_pago">De pago · Amazon</b>' : ''}${a.cuaderno ? '<b class="cuaderno" data-k="cuaderno_google">Gemini Notebook · cuenta de Google</b>' : ''}${donde(a)}</article>`;
+const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-alta="${a.alta}"` : ''} data-temas="${a.temas.join(' ')}"${a.archivo || a.formatos ? ` data-archivo="${esc(JSON.stringify(archivosDe(a)))}"` : ''}${a.formatos?.pdf && a.formatos.epub ? ` data-epub="${esc(JSON.stringify(epubDe(a)))}"` : ''}${docDe(a)} data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${objeto(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong lang="es">${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${relacionados(a)}${a.pago ? '<b class="pago" data-k="de_pago">De pago · Amazon</b>' : ''}${a.cuaderno ? '<b class="cuaderno" data-k="cuaderno_google">Gemini Notebook · cuenta de Google</b>' : ''}${donde(a)}</article>`;
 
 // La de los asistentes está en el hueco estrecho de la escalera: su dibujo se recorta por los lados (lo principal va en el centro)
 const ESTRECHAS = ['casa', 'asistentes'];
@@ -354,7 +356,7 @@ const sinCaptura = apps.filter((a) => !a.recorte && !DIBUJADOS[a.tipo] && !hay(`
 fs.writeFileSync(new URL('datos/sin-captura.json', RAIZ), JSON.stringify(sinCaptura, null, 1) + '\n');
 // Los documentos que se leen en el lector y en PageKeeper siguen en su sitio, y son los que se miraron al sacar su índice y su texto
 if (!process.argv.includes('--sin-red')) {
-  await Promise.all(apps.flatMap((a) => Object.entries(archivosDe(a)).map(async ([l, u]) => {
+  await Promise.all(apps.flatMap((a) => [...Object.entries(archivosDe(a)), ...Object.values(epubDe(a)).map((u) => ['epub', u])].map(async ([l, u]) => {
     const suya = u.startsWith('https://jjdeharo.github.io/recursos/') && u.slice('https://jjdeharo.github.io/'.length), sabido = documentos[a.id]?.[l]?.bytes;
     let ahora = null;
     if (suya) { if (hay(suya)) ahora = fs.statSync(new URL(suya, RAIZ)).size; else console.warn(`El documento de ${a.id} no está en ${suya}`); }

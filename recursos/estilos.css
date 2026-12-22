@@ -698,6 +698,11 @@ a.flecha:hover { background: #f3b73b; border-color: #1d2b4a; color: #1d2b4a; }
 /* Al llegar por un enlace a un apartado, su rótulo se destaca un momento */
 @keyframes destacar { 0%, 60% { outline: 5px solid var(--fachada); outline-offset: 2px; } 100% { outline: 5px solid transparent; outline-offset: 2px; } }
 .rotulo.destacado { animation: destacar 1.8s ease-out; }
+/* La ficha a la que ha llevado un enlace: late cuatro veces, creciendo un poco, y lo demás se apaga mientras tanto (ADR 34) */
+.app.senalada { z-index: 3; border-color: var(--tinta); box-shadow: 0 0 0 3px var(--tinta), 0 0 0 10px var(--fachada); animation: senalar .8s ease-in-out 4; }
+@keyframes senalar { 50% { box-shadow: 0 0 0 3px var(--tinta), 0 0 0 18px var(--fachada); transform: scale(1.045); } }
+.enfocando .app:not(.senalada) { opacity: .28; filter: grayscale(.7); transition: opacity .3s, filter .3s; }
+@media (prefers-reduced-motion: reduce) { .app.senalada { animation: none; } }
 .app { scroll-margin-top: calc(var(--fijo, 0px) + 16px); transition: opacity .9s, filter .9s; }
 /* Créditos */
 #texto-creditos { max-width: 74ch; padding-bottom: 12px; }

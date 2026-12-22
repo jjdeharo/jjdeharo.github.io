@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.61.0 · 2026-12-22
+
+- El enlace que se copia abre lo que se tenía delante: el aula, la ficha o el libro abierto. La barra del navegador dice lo mismo. El del propio recurso sigue en «Copiar el enlace directo».
+- Quien llega por un enlace a una ficha o a un libro queda situado al cerrarlos: el libro deja en su ficha, y la ficha, en su aula, con el recurso destacado con un latido.
+- El lector tiene un botón de información: título entero, autoría, fecha, formato, páginas, tamaño, idioma y licencia. En el móvil, «Descargar» está ahí.
+- Un documento que esté en PDF y en EPUB tendrá una sola ficha, con un botón para leer cada uno.
+
 ## 1.60.0 · 2026-12-22
 
 - La novela «El profesor que no existía» se lee también dentro de la escuela: el lector abre libros EPUB, con índice, búsqueda, tamaño de letra y página oscura, y recuerda por dónde se va.

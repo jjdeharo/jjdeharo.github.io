@@ -2,6 +2,8 @@
 
 Fecha: 2026-12-18 · Estado: aceptado
 
+> Qué dirección se comparte desde la ficha, qué pasa al cerrarla y el énfasis al llegar por un enlace: hoy, como dice el ADR 34.
+
 ## Contexto
 
 Cada ficha llevaba su botón de compartir en la esquina de la imagen: más de doscientos iconos iguales que ensuciaban
