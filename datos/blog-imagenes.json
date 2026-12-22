@@ -829,11 +829,6 @@
   "ancho": 990,
   "alto": 734
  },
- "https://educacion.bilateria.org/wp-content/uploads/2025/09/creacion_herramientas-150x150.png": {
-  "archivo": "27821a42c433.webp",
-  "ancho": 150,
-  "alto": 150
- },
  "https://educacion.bilateria.org/wp-content/uploads/2025/10/imatge-12-150x150.png": {
   "archivo": "84cede6aca08.webp",
   "ancho": 150,
@@ -2224,6 +2219,11 @@
   "ancho": 1000,
   "alto": 1000
  },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-sorpresa-y-curiosidad-1024x1024.jpg": {
+  "archivo": "4bf9c28b6db6.webp",
+  "ancho": 1000,
+  "alto": 1000
+ },
  "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-vilamussol-1024x1024.jpg": {
   "archivo": "bf06e010a2f9.webp",
   "ancho": 1000,
@@ -2233,6 +2233,11 @@
   "archivo": "f29bdf41409f.webp",
   "ancho": 1000,
   "alto": 650
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/01-mapa-conceptual-1446x1536.png": {
+  "archivo": "5256c0afb0f7.webp",
+  "ancho": 1000,
+  "alto": 1062
  },
  "https://educacion.bilateria.org/wp-content/uploads/2026/12/01-pueblo-v2-1024x640.jpg": {
   "archivo": "a6dd386641fd.webp",

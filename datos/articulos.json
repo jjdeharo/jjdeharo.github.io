@@ -1,5 +1,15 @@
 [
  {
+  "titulo": "Sorpresa y curiosidad: una teoría matemática para la inteligencia natural y la artificial",
+  "slug": "sorpresa-y-curiosidad-una-teoria-matematica-para-la-inteligencia-natural-y-la-artificial",
+  "url": "https://educacion.bilateria.org/sorpresa-y-curiosidad-una-teoria-matematica-para-la-inteligencia-natural-y-la-artificial",
+  "fecha": "2026-12-22",
+  "resumen": "El principio de energía libre de Karl Friston explica con las mismas matemáticas la percepción, el aprendizaje, la acción y la curiosidad, en los seres vivos y en las máquinas. Un documento libre, en PDF y en EPUB, expone la teoría y su desarrollo matemático, su relación con los modelos de lenguaje y lo que supone para el aprendizaje.",
+  "imagen": "4826-4825.jpg",
+  "ancho": 768,
+  "alto": 768
+ },
+ {
   "titulo": "Vilamussol, un pueblo real de agentes de IA",
   "slug": "vilamussol-un-pueblo-real-de-agentes-de-ia",
   "url": "https://educacion.bilateria.org/vilamussol-un-pueblo-real-de-agentes-de-ia",
@@ -46,16 +56,6 @@
   "fecha": "2026-11-23",
   "resumen": "Las grandes empresas de IA ofrecen sus modelos de cuatro formas: el chat en la web, el agente en la nube, la aplicación de escritorio y la consola. Este artículo explica dónde trabaja cada una, a qué puede llegar, qué se puede usar en España y con qué plan, y por qué la consola es la que llega más lejos.",
   "imagen": "4236-4235.jpg",
-  "ancho": 768,
-  "alto": 403
- },
- {
-  "titulo": "Cómo publicar los recursos de eXeLearning",
-  "slug": "como-publicar-los-recursos-de-exelearning",
-  "url": "https://educacion.bilateria.org/como-publicar-los-recursos-de-exelearning",
-  "fecha": "2026-11-08",
-  "resumen": "Un recurso de eXeLearning se puede compartir hoy con un enlace, como un documento de Drive, sin servidor propio. Este artículo reúne todas las vías, la mayoría del propio equipo de eXeLearning: Google Drive, eXeViewer, Visor Web-ZIP, Nextcloud, eXeLearning Cloud, Moodle, WordPress, Omeka S, GitHub Pages y Procomún, con los pasos mínimos de cada una y sus límites.",
-  "imagen": "4180-4185.jpg",
   "ancho": 768,
   "alto": 403
  }

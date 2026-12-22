@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.62.0 · 2026-12-22
+
+- En la Biblioteca, «Sorpresa y curiosidad», una introducción al principio de energía libre, en PDF y en EPUB: es el primer documento que se lee en los dos formatos.
+- Una ficha puede llevar al artículo del blog que la presenta («Artículo del blog»), que se lee en el tablón de la escuela.
+
 ## 1.61.0 · 2026-12-22
 
 - El enlace que se copia abre lo que se tenía delante: el aula, la ficha o el libro abierto. La barra del navegador dice lo mismo. El del propio recurso sigue en «Copiar el enlace directo».

@@ -1,5 +1,32 @@
 [
  {
+  "titulo": "Sorpresa y curiosidad: una teoría matemática para la inteligencia natural y la artificial",
+  "slug": "sorpresa-y-curiosidad-una-teoria-matematica-para-la-inteligencia-natural-y-la-artificial",
+  "url": "https://educacion.bilateria.org/sorpresa-y-curiosidad-una-teoria-matematica-para-la-inteligencia-natural-y-la-artificial",
+  "fecha": "2026-12-22",
+  "resumen": "El principio de energía libre de Karl Friston explica con las mismas matemáticas la percepción, el aprendizaje, la acción y la curiosidad, en los seres vivos y en las máquinas. Un documento libre, en PDF y en EPUB, expone la teoría y su desarrollo matemático, su relación con los modelos de lenguaje y lo que supone para el aprendizaje.",
+  "etiquetas": [
+   "ciencia",
+   "Inteligencia Artificial",
+   "Inteligencia humana",
+   "curiosidad",
+   "DOI",
+   "entropía",
+   "Karl Friston",
+   "logaritmos",
+   "neurociencia",
+   "principio de energía libre",
+   "teoría de la información",
+   "Zenodo"
+  ],
+  "miniatura": "4826-4825.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-sorpresa-y-curiosidad.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
+ },
+ {
   "titulo": "Vilamussol, un pueblo real de agentes de IA",
   "slug": "vilamussol-un-pueblo-real-de-agentes-de-ia",
   "url": "https://educacion.bilateria.org/vilamussol-un-pueblo-real-de-agentes-de-ia",

@@ -127,9 +127,17 @@ for (const a of apps) for (const id of a.relacionados || []) {
 }
 // Cada relacionado lleva a su ficha dentro de Escuela Bilateria, en su aula y señalada (ADR 12), no al recurso directamente
 const enlace = (id) => `<a href="${enSuAula(porId.get(id))}" lang="es">${esc(porId.get(id).nombre)}</a>`;
+// El artículo del blog que presenta un recurso («articulo», su slug) se lee en el tablón de la escuela, como los demás
+const delBlog = new Map(json('datos/articulos.json').filter((x) => x.slug).map((x) => [x.slug, x]));
+const articuloDe = (a) => {
+  if (!a.articulo) return '';
+  const x = delBlog.get(a.articulo);
+  if (!x) { console.warn(`${a.id}: su artículo aún no está en datos/articulos.json (node herramientas/blog.mjs): ${a.articulo}`); return ''; }
+  return `<small class="relacion"><span data-k="articulo_blog">Artículo del blog:</span> <a href="#blog/${esc(x.slug)}" lang="es">${esc(x.titulo)}</a></small>`;
+};
 const relacionados = (a) => {
   const r = relacion.get(a.id) || [], c = a.coleccion && porId.get(a.coleccion);
-  return (c ? `<small class="relacion"><span data-k="forma_parte">Forma parte de:</span> ${enlace(a.coleccion)}</small>` : '') +
+  return articuloDe(a) + (c ? `<small class="relacion"><span data-k="forma_parte">Forma parte de:</span> ${enlace(a.coleccion)}</small>` : '') +
     (r.length ? `<small class="relacion"><span data-k="${r.length > 1 ? 'relacionados' : 'relacionado'}">${r.length > 1 ? 'Relacionados:' : 'Relacionado:'}</span> ${r.map(enlace).join(', ')}</small>` : '');
 };
 // Toda la ficha abre la aplicación (.abrir la cubre entera), menos las etiquetas, que llevan a su aula, y los relacionados.
