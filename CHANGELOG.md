@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.64.2 · 2026-12-22
+
+- «Sorpresa y curiosidad», versión 1.1 (PDF y EPUB), que explica en llano qué son la sorpresa y la curiosidad.
+
 ## 1.64.1 · 2026-12-22
 
 - En el lector, el tamaño de los PDF va de 10 en 10 %, como el de los EPUB (lector 1.3.1).
