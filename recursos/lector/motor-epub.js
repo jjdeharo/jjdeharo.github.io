@@ -11,7 +11,10 @@ const nuevo = (clase) => { const d = document.createElement('div'); d.className 
 const entre = (a, x, b) => Math.max(a, Math.min(b, x));
 const espera = (ms) => new Promise((ya) => setTimeout(ya, ms));
 
-export default function motorEpub(casa) {
+const EPUB = { tipo: 'epub', mime: 'application/epub+zip', abrir: abrirLibro };
+
+// «formato» deja leer con él otros textos que se amoldan a la pantalla (motor-md.js): dice cómo se abre el libro
+export default function motorEpub(casa, formato = EPUB) {
   const { mesa, marco, hoja, caja, T, quieto, alDia } = casa;
   let libro = null, bytes = null, vivo = true, modo = 'libro', z = 1, dos = false, turno = 0, recolocando = 0;
   let c = 0, pag = 0;                    // capítulo y página dentro de él
@@ -19,10 +22,10 @@ export default function motorEpub(casa) {
   let busca = null, aciertos = [];
   const N = () => libro.capitulos.length;
 
-  async function abrir({ archivo, paginas }) {
+  async function abrir({ archivo, paginas, lengua, direccion }) {
     if (paginas?.length > 1) hojas = paginas.map((x) => { const [k, o] = String(x).split('.').map(Number); return { c: k - 1, o: o || 0 }; });
     bytes = archivo;
-    libro = await abrirLibro(archivo);
+    libro = await formato.abrir(archivo, { lengua, direccion });
     if (!vivo) libro.cerrar();
   }
   // Un EPUB no tiene páginas. Si la web se las ha puesto (dónde empieza cada una, «capítulo.letra»), se cuenta por páginas, y si no, por porcentaje
@@ -87,7 +90,7 @@ export default function motorEpub(casa) {
     if (m.forma === forma) return false;
     m.forma = forma;
     const oscuro = k.oscura ? `html, body { background: ${k.papel} !important; } body, body :not(svg *) { color: ${k.tinta} !important; background-color: transparent !important; border-color: currentColor; text-shadow: none !important; }
-      a[href], a[href] :not(svg *) { color: ${k.enlace} !important; } ${k.enColor ? '' : 'img, svg, video { filter: invert(.93) hue-rotate(180deg); }'}` : `html { background: ${k.papel}; color: ${k.tinta}; }`;
+      a[href], a[href] :not(svg *) { color: ${k.enlace} !important; } ${k.enColor ? '' : 'img, svg, video { filter: invert(.93) hue-rotate(180deg); } .lec-formula svg { filter: none; }'}` : `html { background: ${k.papel}; color: ${k.tinta}; }`;
     if (m.vista) {
       m.estilo.textContent = `html, body { margin: 0 !important; overflow: hidden !important; width: ${m.vista.w}px; height: ${m.vista.h}px; }`;
       Object.assign(m.f.style, { width: m.vista.w + 'px', height: m.vista.h + 'px', transformOrigin: '0 0', transform: `scale(${w / m.vista.w})` });
@@ -382,7 +385,9 @@ export default function motorEpub(casa) {
     let f, principio, final;
     if (modo === 'seguida') {
       const d = hoja.children[c], t = mesa.getBoundingClientRect(), r = d?.getBoundingClientRect();
-      principio = mesa.scrollTop < 8; final = mesa.scrollTop + mesa.clientHeight >= mesa.scrollHeight - 8;
+      // Lo que aún no se ha cargado ocupa un alto calculado, que puede quedarse corto: llegar abajo del todo no basta para dar el
+      // libro por acabado (salía «Seguir por el 100 %» en el capítulo 4 de 18). Tiene que verse además el último capítulo
+      principio = !c && mesa.scrollTop < 8; final = c === N() - 1 && mesa.scrollTop + mesa.clientHeight >= mesa.scrollHeight - 8;
       f = r?.height ? entre(0, (t.top + 8 - r.top) / r.height, 1) : 0;
     } else { principio = !c && !pag; final = c === N() - 1 && pag >= paginas - 1; f = (pag + 1) / paginas; }
     const porcentaje = final ? 100 : principio ? 0 : Math.min(99, Math.round((k.antes + k.parte * f) * 100));
@@ -390,7 +395,7 @@ export default function motorEpub(casa) {
   }
 
   return {
-    tipo: 'epub', miniaturas: false,
+    tipo: formato.tipo, miniaturas: false,
     get dobleToque() { return !!libro?.fijo; },
     abrir, cerrar, ponerModo, zoom, buscar, acierto, acercar, desplazado, enlace,
     empezar(e, destino) {
@@ -436,7 +441,7 @@ export default function motorEpub(casa) {
     },
     estado: () => ({ p: `${punto.c + 1}.${punto.o}`, m: modo, z }),
     informe: async () => ({ autoria: libro.autor, lengua: libro.lengua, bytes: bytes.byteLength, ...(hojas ? { paginas: hojas.length } : { capitulos: libro.indice.length || N() }) }),
-    datos: async () => new Blob([bytes], { type: 'application/epub+zip' }),
+    datos: async () => new Blob([bytes], { type: formato.mime }),
     ladoIzquierdo: (x) => { const r = mesa.getBoundingClientRect(); return x < r.left + r.width * (dos ? .5 : 1 / 3); },
   };
   function yaPasada(x) {

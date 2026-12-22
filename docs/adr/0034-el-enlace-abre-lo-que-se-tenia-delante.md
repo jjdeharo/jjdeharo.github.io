@@ -22,10 +22,15 @@ esté en PDF y en EPUB, y pidió contar con ello.
 - **El énfasis vuelve** al cerrar una ficha abierta por enlace y al llegar por una etiqueta de aula: la ficha queda en el centro, late
   cuatro veces y lo demás se apaga unos tres segundos. No sale al cerrar una ficha que se había pulsado: ya se sabe dónde está. Con
   «reducir movimiento», se marca sin latir.
-- **«Copiar el enlace directo»**, en el menú de la ficha, da lo que se copiaba antes: la aplicación o el PDF.
+- **El enlace directo**, en el menú de la ficha, da lo que se copiaba antes: la aplicación o el PDF. Desde el 22-12-2026 cada enlace dice
+  qué abre, con una línea debajo: «Enlace a esta ficha» (abre la escuela con esta ficha delante) y «Enlace al PDF», «al EPUB» o «a la
+  aplicación» (lo abre solo, sin la escuela). Juanjo: «el problema con copiar es que no se sabe lo que hace cada uno».
 - **Un documento en los dos formatos es un solo recurso**: en el catálogo lleva `formatos: { pdf, epub }` (cada uno, una dirección o una
-  por idioma) en vez de `archivo`. El PDF hace de principal: da las páginas y lo que se busca. La ficha tiene un botón para leer cada uno,
-  y cada formato recuerda por dónde se va.
+  por idioma) en vez de `archivo`. El PDF hace de principal: da las páginas y lo que se busca. Cada formato recuerda por dónde se va.
+  La ficha tiene un solo «Leer» que ofrece los dos, cada uno con por dónde se va («PDF · Seguir en la página 8», «EPUB · Seguir por
+  el 22 %»), y «Leer en PageKeeper» ofrece también los dos; allí el EPUB se guarda con «(EPUB)» en el nombre, porque PageKeeper no
+  descarga dos libros que se llamen igual. Lo propuso Juanjo el 22-12-2026, al ver un botón para cada formato: «En lugar de poner
+  cada vez más botones quizás mejor un botón leer y al pulsarlo salen las dos opciones».
 
 ## Alternativas
 
@@ -36,7 +41,7 @@ esté en PDF y en EPUB, y pidió contar con ello.
 ## Consecuencias
 
 - Los enlaces ya compartidos funcionan igual, también los que llevan directamente al PDF.
-- Hoy ningún documento está en los dos formatos: se ha probado en una copia, con un EPUB de prueba.
+- El primero en los dos formatos es «Sorpresa y curiosidad» (22-12-2026).
 
 ## Comprobación
 

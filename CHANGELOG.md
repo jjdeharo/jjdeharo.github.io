@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.63.0 · 2026-12-22
+
+- Un documento en PDF y en EPUB tiene un solo botón «Leer», que ofrece los dos formatos con por dónde se va en cada uno; «Leer en PageKeeper» ofrece también los dos.
+- Al compartir una ficha, cada enlace dice qué abre: la escuela con la ficha delante, o solo el documento o la aplicación.
+- «Sorpresa y curiosidad» se ve como un libro, como los demás de su apartado.
+- En la lectura continua de un EPUB ya no sale «Seguir por el 100 %» a mitad del libro (lector 1.2.1).
+
 ## 1.62.0 · 2026-12-22
 
 - En la Biblioteca, «Sorpresa y curiosidad», una introducción al principio de energía libre, en PDF y en EPUB: es el primer documento que se lee en los dos formatos.

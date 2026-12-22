@@ -668,19 +668,30 @@
     return b;
   }
   const compartirArticulo = (a) => botonCompartir(a.titulo, () => pagina(`blog/${a.slug}/`));
-  const opcion = (n, texto, hacer) => { const o = el('button', { type: 'button' }); o.innerHTML = icono(n); o.append(el('span', {}, texto)); o.onclick = () => hacer(o); return o; };
+  const opcion = (n, texto, hacer, nota) => { const o = el('button', { type: 'button' }); o.innerHTML = icono(n); o.append(el('span', {}, texto, ...(nota ? [el('small', {}, nota)] : []))); o.onclick = () => hacer(o); return o; };
+  // Una opción que es un enlace (al lector de la escuela o a PageKeeper): lo sigue la escuela como cualquier otro, y el menú se cierra
+  const opcionEnlace = (n, texto, href, fuera) => { const a = el('a', { href, ...(fuera && { target: '_blank', rel: 'noopener' }) }); a.innerHTML = icono(n); a.append(el('span', {}, texto)); a.addEventListener('click', () => menu.hidePopover()); return a; };
+  // Un botón que abre un menú de opciones, como «Leer» en un documento con dos formatos
+  const botonOpciones = (clase, n, texto, opciones) => {
+    const b = el('button', { type: 'button', class: clase, 'aria-haspopup': 'true', 'aria-expanded': 'false' }); b.innerHTML = icono(n); b.append(el('span', {}, texto));
+    b.onclick = () => { if (b === abridor) { menu.hidePopover(); return; } menu.replaceChildren(...opciones()); mostrarMenu(b); };
+    return b;
+  };
   // Compartir algo: su nombre, enviarlo (si el sistema deja) y copiar el enlace
-  // directo: el enlace al recurso, sin pasar por la escuela
+  // directo: los enlaces al recurso, sin pasar por la escuela ([qué es, dirección]: 'pdf', 'epub', 'app' u otro). Con ellos, cada
+  // enlace dice qué abre: «Copiar el enlace» y «Copiar el enlace directo» no se distinguían
   const compartirEsto = (que, direccion, directo) => {
-    const url = direccion();
-    const copia = (texto, u) => opcion('copiar', texto, async (o) => {
+    const url = direccion(), directos = directo ? directo() : [];
+    const copia = (texto, u, nota) => opcion('copiar', texto, async (o) => {
       await copiar(u);
       o.innerHTML = icono('hecho'); o.append(el('span', { role: 'status' }, T('copiado')));
       setTimeout(() => { if (o.isConnected && menu.matches(':popover-open')) menu.hidePopover(); }, 1300);
-    });
+    }, nota);
+    const tipo = (q) => (['pdf', 'epub', 'app'].includes(q) ? q : 'recurso');
     return [el('p', {}, T('compartir') + ' ', el('b', {}, que)),
       ...(navigator.share ? [opcion('enviar', T('enviar'), () => { menu.hidePopover(); navigator.share({ url }).catch(() => {}); })] : []),
-      copia(T('copiar'), url), ...(directo ? [copia(T('copiar_directo'), directo())] : [])];
+      ...(directos.length ? [copia(T('copiar_ficha'), url, T('copiar_ficha_n')), ...directos.map(([q, u]) => copia(T('copiar_' + tipo(q)), u, T({ app: 'copiar_app_n', recurso: 'copiar_recurso_n' }[tipo(q)] || 'copiar_directo_n')))]
+        : [copia(T('copiar'), url)])];
   };
   const elegirOpcion = (f) => opcion('varias', T('elegir_varios'), () => { menu.hidePopover(); elegirVarias(f || null); });
   function abrirMenu(b, que, direccion, varias, directo) {
@@ -708,7 +719,7 @@
     const r = b.getBoundingClientRect(), m = menu.getBoundingClientRect();
     menu.style.left = Math.max(12, Math.min(r.right - m.width, innerWidth - m.width - 12)) + 'px';
     menu.style.top = (r.bottom + 6 + m.height < innerHeight - 8 ? r.bottom + 6 : Math.max(8, r.top - m.height - 6)) + 'px';
-    menu.querySelector('button').focus({ preventScroll: true });
+    menu.querySelector('button, a').focus({ preventScroll: true });
   }
   menu.addEventListener('toggle', (e) => {
     if (e.newState !== 'closed' || !abridor) return;
@@ -772,25 +783,33 @@
     const destino = Object.values(archivos).includes(abrir.href) ? archivos[lengua] : abrir.href;
     // Un documento se lee aquí mismo, en el lector (ADR 32), que hace de «Abrir»; los que son además una web conservan los dos
     const doc = documentos.get(f.dataset.id), esPdf = Object.values(archivos).includes(abrir.href);
-    let leerAqui = '', leerEpub = '', datosDoc = [];
+    let leerAqui = '', datosDoc = [];
     if (doc) {
       leerAqui = el('a', { class: esPdf ? 'abrir-app leer-aqui' : 'leer-pk leer-aqui', href: '#documento/' + f.dataset.id }); leerAqui.innerHTML = icono('leer'); leerAqui.append(el('span', {}, rotuloLeer(doc)));
       datosDoc = fichaDeDocumento(doc);
-      // Con los dos formatos, un botón para cada uno
+      // Con los dos formatos, un solo «Leer» que ofrece los dos, cada uno con por dónde se va
       if (doc.epub[lenguaDe(doc)]) {
-        leerAqui.lastChild.append(' · PDF');
-        leerEpub = el('a', { class: 'leer-pk leer-epub', href: `#documento/${f.dataset.id}/epub` }); leerEpub.innerHTML = icono('leer'); leerEpub.append(el('span', {}, rotuloLeer(doc, true) + ' · EPUB'));
+        const id = f.dataset.id;
+        leerAqui = botonOpciones('abrir-app leer-aqui', 'leer', T('lec_leer'), () => [opcionEnlace('leer', 'PDF · ' + rotuloLeer(doc), '#documento/' + id), opcionEnlace('leer', 'EPUB · ' + rotuloLeer(doc, true), `#documento/${id}/epub`)]);
       }
     }
     const ir = el('a', { class: 'abrir-app', href: destino, target: '_blank', rel: 'noopener' }); ir.innerHTML = icono('abrir'); ir.append(el('span', {}, T('abrir_app')));
-    const compartir = botonCompartir(nombre, () => enlaceFicha(f), f, () => destino); compartir.append(el('span', {}, T('compartir')));
+    const epub = doc?.epub[lenguaDe(doc)], formato = (u) => (/\.pdf$/i.test(u) ? 'pdf' : /\.epub$/i.test(u) ? 'epub' : f.querySelector('.o-app') ? 'app' : 'recurso');
+    const compartir = botonCompartir(nombre, () => enlaceFicha(f), f, () => [[formato(destino), destino], ...(epub ? [['epub', epub]] : [])]); compartir.append(el('span', {}, T('compartir')));
     // Los documentos con PDF o EPUB, además, en PageKeeper, en el idioma de la página si lo hay. El nombre con que se guarda
     // lleva el idioma si hay varios: PageKeeper no vuelve a descargar un libro con el nombre de otro que ya tiene
     let leer = '';
     if (archivos[lengua]) {
       const comoSeGuarda = nombre + (Object.keys(archivos).length > 1 ? ` (${lengua})` : '');
-      leer = el('a', { class: 'leer-pk', href: `https://pagekeeper.github.io/#libro=${encodeURIComponent(archivos[lengua])}&nombre=${encodeURIComponent(comoSeGuarda)}`, target: '_blank', rel: 'noopener', title: T('pk_t') });
-      leer.innerHTML = icono('libro'); leer.append(el('span', {}, T('leer_pk')));
+      const enPk = (u, como) => `https://pagekeeper.github.io/#libro=${encodeURIComponent(u)}&nombre=${encodeURIComponent(como)}`;
+      if (epub) {
+        // Los dos formatos, también aquí; el EPUB se guarda con otro nombre, porque PageKeeper no descarga dos libros que se llamen igual
+        leer = botonOpciones('leer-pk', 'libro', T('leer_pk'), () => [opcionEnlace('libro', 'PDF', enPk(archivos[lengua], comoSeGuarda), true), opcionEnlace('libro', 'EPUB', enPk(epub, comoSeGuarda + ' (EPUB)'), true)]);
+        leer.title = T('pk_t');
+      } else {
+        leer = el('a', { class: 'leer-pk', href: enPk(archivos[lengua], comoSeGuarda), target: '_blank', rel: 'noopener', title: T('pk_t') });
+        leer.innerHTML = icono('libro'); leer.append(el('span', {}, T('leer_pk')));
+      }
     }
     // Avisar de un fallo abre el buzón encima, con el recurso ya puesto; al cerrarlo se vuelve a la ficha
     const avisar = el('a', { class: 'avisar', href: '#buzon/' + f.dataset.id }); avisar.innerHTML = icono('correo'); avisar.append(el('span', {}, T('avisar_fallo')));
@@ -800,7 +819,7 @@
     ficha.replaceChildren(cerrar, el('div', { class: 'ficha-imagen' }, imagen), el('div', { class: 'ficha-texto' },
       el('h2', { id: 'ficha-titulo', lang: abrir.querySelector('strong').lang || null }, nombre), el('p', {}, f.querySelector(':scope > span').textContent),
       ...[...f.querySelectorAll(':scope > :is(.pago, .cuaderno, .relacion)')].map((x) => x.cloneNode(true)), ...datosDoc, donde,
-      el('div', { class: 'ficha-botones' }, ...(doc && esPdf ? [leerAqui] : [ir, leerAqui]), leerEpub, leer, compartir, avisar)));
+      el('div', { class: 'ficha-botones' }, ...(doc && esPdf ? [leerAqui] : [ir, leerAqui]), leer, compartir, avisar)));
     ficha.dataset.id = f.dataset.id;
     if (!ficha.open) ficha.showModal();
     ficha.scrollTop = 0; ficha.focus({ preventScroll: true }); // la ventana, sin marcar ningún botón al abrirla con el dedo
