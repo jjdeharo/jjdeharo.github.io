@@ -794,8 +794,10 @@
       }
     }
     const ir = el('a', { class: 'abrir-app', href: destino, target: '_blank', rel: 'noopener' }); ir.innerHTML = icono('abrir'); ir.append(el('span', {}, T('abrir_app')));
+    // Un documento que se lee en el lector se comparte desde él (su enlace abre la escuela con el documento abierto), y allí se
+    // descarga y se imprime: en la ficha, solo el enlace a la ficha. Lo demás ofrece también su enlace directo
     const epub = doc?.epub[lenguaDe(doc)], formato = (u) => (/\.pdf$/i.test(u) ? 'pdf' : /\.epub$/i.test(u) ? 'epub' : f.querySelector('.o-app') ? 'app' : 'recurso');
-    const compartir = botonCompartir(nombre, () => enlaceFicha(f), f, () => [[formato(destino), destino], ...(epub ? [['epub', epub]] : [])]); compartir.append(el('span', {}, T('compartir')));
+    const compartir = botonCompartir(nombre, () => enlaceFicha(f), f, doc ? null : () => [[formato(destino), destino]]); compartir.append(el('span', {}, T('compartir')));
     // Los documentos con PDF o EPUB, además, en PageKeeper, en el idioma de la página si lo hay. El nombre con que se guarda
     // lleva el idioma si hay varios: PageKeeper no vuelve a descargar un libro con el nombre de otro que ya tiene
     let leer = '';

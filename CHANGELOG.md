@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.64.0 · 2026-12-22
+
+- El lector de documentos imprime: un PDF con sus páginas tal cual, y un EPUB entero, cada capítulo en su página (lector 1.3.0).
+- Al compartir la ficha de un documento, solo se copia el enlace a la ficha: el documento se comparte, se descarga y se imprime desde el lector.
+
 ## 1.63.0 · 2026-12-22
 
 - Un documento en PDF y en EPUB tiene un solo botón «Leer», que ofrece los dos formatos con por dónde se va en cada uno; «Leer en PageKeeper» ofrece también los dos.

@@ -22,9 +22,13 @@ esté en PDF y en EPUB, y pidió contar con ello.
 - **El énfasis vuelve** al cerrar una ficha abierta por enlace y al llegar por una etiqueta de aula: la ficha queda en el centro, late
   cuatro veces y lo demás se apaga unos tres segundos. No sale al cerrar una ficha que se había pulsado: ya se sabe dónde está. Con
   «reducir movimiento», se marca sin latir.
-- **El enlace directo**, en el menú de la ficha, da lo que se copiaba antes: la aplicación o el PDF. Desde el 22-12-2026 cada enlace dice
-  qué abre, con una línea debajo: «Enlace a esta ficha» (abre la escuela con esta ficha delante) y «Enlace al PDF», «al EPUB» o «a la
-  aplicación» (lo abre solo, sin la escuela). Juanjo: «el problema con copiar es que no se sabe lo que hace cada uno».
+- **El enlace directo**, en el menú de la ficha, da lo que se copiaba antes: la aplicación o el recurso. Desde el 22-12-2026 cada
+  enlace dice qué abre, con una línea debajo: «Enlace a esta ficha» (abre la escuela con esta ficha delante) y «Enlace a la
+  aplicación» (la abre sola, sin la escuela). Juanjo: «el problema con copiar es que no se sabe lo que hace cada uno».
+- **Un documento que se lee en el lector no tiene enlace directo en la ficha**: su menú solo copia el enlace a la ficha. El documento
+  se comparte desde el lector («Copiar el enlace», que abre la escuela con el documento abierto), y allí se descarga y se imprime
+  (lector 1.3.0). Juanjo, el mismo día: «para compartir el documento se puede hacer desde el propio lector, asi solo hay un botón
+  compartir en la ficha. En el lector tambien se tiene que poder imprimir».
 - **Un documento en los dos formatos es un solo recurso**: en el catálogo lleva `formatos: { pdf, epub }` (cada uno, una dirección o una
   por idioma) en vez de `archivo`. El PDF hace de principal: da las páginas y lo que se busca. Cada formato recuerda por dónde se va.
   La ficha tiene un solo «Leer» que ofrece los dos, cada uno con por dónde se va («PDF · Seguir en la página 8», «EPUB · Seguir por
