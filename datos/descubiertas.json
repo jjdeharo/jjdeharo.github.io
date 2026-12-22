@@ -1,5 +1,12 @@
 [
  {
+  "repo": "jjdeharo/lector-documentos",
+  "alta": "2026-12-22",
+  "url": "https://jjdeharo.github.io/lector-documentos/",
+  "nombre": "Un lector de PDF, EPUB y Markdown para tu web",
+  "frase": "Lector de PDF y EPUB para poner en tu web: una carpeta que se copia, sin servidor ni recogida de datos."
+ },
+ {
   "repo": "jjdeharo/memoria-expandida",
   "alta": "2026-12-07",
   "url": "https://jjdeharo.github.io/memoria-expandida/",
