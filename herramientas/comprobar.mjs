@@ -115,7 +115,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       const m = await p.locator('#menu').boundingBox();
       if (!m || m.x < 0 || m.y < 0 || m.x + m.width > ancho || m.y + m.height > alto) mal(`${que}: el menú de compartir no se ve entero`);
       await revisar(`${que}, menú de compartir`);
-      await p.locator('#menu').getByText('Copiar').first().click({ timeout: 3000 }).catch(() => mal(`${que}: el menú de compartir no responde`));
+      await p.locator('#menu').getByText(/^(Copiar|Enlace a esta ficha)/).first().click({ timeout: 3000 }).catch(() => mal(`${que}: el menú de compartir no responde`));
       const copiado = await p.evaluate(() => window.copiado);
       if (!copiado || copiado !== esperada) mal(`${que}: se comparte «${copiado}» y no «${esperada}»`);
       await p.waitForFunction(() => !document.querySelector('#menu').matches(':popover-open'), null, { timeout: 4000 }).catch(() => mal(`${que}: el menú de compartir no se cierra`));
@@ -416,13 +416,13 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       await revisar('ficha ampliada');
       if (!(await p.locator('#ficha .objeto .captura').count())) mal('la ficha ampliada no enseña el recurso en su objeto');
       if ((await p.locator('#ficha .abrir-app').getAttribute('href')) !== suEnlace) mal('«Abrir» de la ficha ampliada no lleva a la aplicación');
-      // La dirección y lo que se copia son los de la ficha; el del recurso, en «Copiar el enlace directo» (ADR 34)
+      // La dirección y lo que se copia son los de la ficha; el del recurso, en «Enlace a la aplicación» o «al recurso» (ADR 34)
       const [suAula, ...suSitio] = (await primera.locator('.donde a').first().getAttribute('href')).slice(1).split('/');
       if (await p.evaluate((s) => DONDE() !== s, `#${suAula}/${suSitio.join('/')}`)) mal('al pulsar una ficha, la dirección no pasa a ser la suya');
       await comparte(p.locator('#ficha .ficha-botones .compartir'), 'ficha ampliada', await p.evaluate(([a, s]) => `${location.origin}/aula/${a}/#${s}`, [suAula, suSitio.join('/')]));
       await p.locator('#ficha .ficha-botones .compartir').click();
-      await p.locator('#menu').getByText('directo').click(); await p.waitForTimeout(100);
-      if ((await p.evaluate(() => window.copiado)) !== suEnlace) mal('«Copiar el enlace directo» no copia el de la aplicación');
+      await p.locator('#menu').getByText(/^Enlace (a la aplicación|al recurso)/).click(); await p.waitForTimeout(100);
+      if ((await p.evaluate(() => window.copiado)) !== suEnlace) mal('el enlace directo no copia el del recurso');
       await p.waitForFunction(() => !document.querySelector('#menu').matches(':popover-open'), null, { timeout: 4000 }).catch(() => {});
       await p.keyboard.press('Escape');
       await p.waitForTimeout(200);

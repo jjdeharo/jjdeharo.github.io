@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.64.1 · 2026-12-22
+
+- En el lector, el tamaño de los PDF va de 10 en 10 %, como el de los EPUB (lector 1.3.1).
+
 ## 1.64.0 · 2026-12-22
 
 - El lector de documentos imprime: un PDF con sus páginas tal cual, y un EPUB entero, cada capítulo en su página (lector 1.3.0).
