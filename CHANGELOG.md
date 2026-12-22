@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.64.3 · 2026-12-22
+
+- En el lector, al subir el tamaño de un EPUB se ensancha también la hoja, pasa a una sola página cuando dos quedarían estrechas y las palabras se parten con guion y en el móvil vuelven los botones de quitar y poner tamaño (lector 1.3.3).
+
 ## 1.64.2 · 2026-12-22
 
 - «Sorpresa y curiosidad», versión 1.1 (PDF y EPUB), que explica en llano qué son la sorpresa y la curiosidad.
