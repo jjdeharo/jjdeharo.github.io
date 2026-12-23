@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.64.4 · 2026-12-23
+
+- La ficha de eXeConvert dice todos los formatos: a cuáles convierte los proyectos de eXeLearning y desde cuáles los crea.
+
 ## 1.64.3 · 2026-12-22
 
 - En el lector, al subir el tamaño de un EPUB se ensancha también la hoja, pasa a una sola página cuando dos quedarían estrechas y las palabras se parten con guion y en el móvil vuelven los botones de quitar y poner tamaño (lector 1.3.3).

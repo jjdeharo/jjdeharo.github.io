@@ -205,7 +205,7 @@
   "texto-realista": "Cervantesen eta beste klasiko batzuen estiloko testu asmatuak, maketak betetzeko.",
   "galton": "Erortzen diren bolek Gaussen kanpaia eratzen dute.",
   "visor-webzip": "Drive-n edo beste hodei batean gordetako baliabide bat esteka bidez argitaratzen du.",
-  "execonvert": "eXeLearning proiektuak Word, PDF edo Markdown formatura bihurtzen ditu.",
+  "execonvert": "eXeLearning proiektuak Word, PDF eta Markdown formatura bihurtzen ditu, eta Word, PDF, Markdown, HTML, LaTeX eta LyX fitxategietatik proiektuak sortzen ditu.",
   "edex": "eXeLearning proiektuen itxura aldatzeko estilo-editorea.",
   "puntual": "Linuxen, Windowsen edo Macen instalatzen diren alarma eta atzerako kontaketa.",
   "elpx-translator": "eXeLearning proiektuak AArekin itzultzen ditu, webgunean edo ordenagailuan instalatuta.",

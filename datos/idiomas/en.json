@@ -205,7 +205,7 @@
   "texto-realista": "Placeholder text in the style of Cervantes and other classic writers, for filling out layouts.",
   "galton": "Falling balls form a bell curve.",
   "visor-webzip": "Publishes a resource stored in Drive or another cloud service via a link.",
-  "execonvert": "Converts eXeLearning projects to Word, PDF or Markdown.",
+  "execonvert": "Converts eXeLearning projects to Word, PDF and Markdown, and creates projects from Word, PDF, Markdown, HTML, LaTeX and LyX.",
   "edex": "Style editor for changing the look of eXeLearning projects.",
   "puntual": "An alarm and countdown timer you can install on Linux, Windows or Mac.",
   "elpx-translator": "Translates eXeLearning projects with AI, online or as a desktop app.",
