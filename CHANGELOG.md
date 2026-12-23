@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.66.0 · 2026-12-23
+
+- Los libros en EPUB se abren con el tamaño de texto elegido en el botón de accesibilidad. Si se cambia dentro del libro, se recuerda el del libro.
+
 ## 1.65.0 · 2026-12-23
 
 - Botón de accesibilidad en la cabecera, junto al del idioma: cuatro tamaños de texto, más espacio en el texto y la escuela sin movimiento. Está también en la barra de los artículos y de las noticias, y se recuerda en el navegador.

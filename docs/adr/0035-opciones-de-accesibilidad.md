@@ -35,7 +35,9 @@ El agente eligió añadir el espacio y el movimiento a lo pedido, y la figura en
 - Un `font-size` nuevo en `rem` va multiplicado por `var(--tam)` o `var(--tam-t)`; si no, no crece.
 - El programa mira `CALMA.matches`, que une lo del sistema y lo elegido aquí.
 - Los móviles de menos de 370 px muestran dentro de las aulas solo el dibujo de la escuela, sin el nombre, y la flecha de volver sin rótulo.
-- El lector de documentos (ADR 33) tiene su propio tamaño y no sigue este.
+- Un EPUB se abre en el lector (ADR 33) con el tamaño elegido aquí. Dentro se puede cambiar con sus botones, y ese es el que se recuerda para
+  ese libro mientras no se elija otro tamaño en la escuela: manda lo último que se eligió. Un PDF se abre siempre entero, porque ampliarlo obliga a
+  moverse por la página. Lo pidió Juanjo el mismo día, a propuesta del agente. Se hace desde `web.js`, con el `estado` que ya admite el lector.
 
 ## Comprobación
 

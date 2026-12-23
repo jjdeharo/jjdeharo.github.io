@@ -984,11 +984,17 @@
   };
   // Busca como el buscador de la escuela
   const buscadorDelLector = (texto) => { const c = consultaDe(texto); return c.frases.length || c.palabras.length ? (t) => { const { t: llano, de } = BUSQUEDA.plano(t); return BUSQUEDA.donde(llano, c).map(([a, b]) => [de[a], de[b - 1] + 1]); } : null; };
+  // El tamaño del texto elegido en «Accesibilidad» (ADR 35) es con el que se abre un EPUB. Con cada lectura se apunta cuál era: si no ha
+  // cambiado, vale el que se haya puesto dentro del libro; si ha cambiado después, manda el nuevo. Un PDF se abre siempre como estaba,
+  // porque ampliarlo obliga a moverse por la página
+  const tamTexto = () => +(document.documentElement.dataset.letra || 1);
+  const conSuTamano = (antes) => ((antes?.letra || 1) === tamTexto() ? {} : { z: [1, 1.15, 1.3, 1.5][tamTexto() - 1] });
   const traerLector = () => (elLector ??= import(GUION.replace('web.js', 'lector/lector.js')).then((m) => m.crearLector({
     ventana: lector, tema: () => (document.documentElement.dataset.tema === 'oscuro' ? 'oscuro' : 'claro'), buscador: buscadorDelLector, completo: instalada,
-    alCambiar: ({ id, estado, porcentaje }) => apuntarLectura(id, { ...estado, pc: porcentaje }),
+    alCambiar: ({ id, estado, porcentaje }) => apuntarLectura(id, { ...estado, pc: porcentaje, letra: tamTexto() }),
     alCerrar: () => { const b = ficha.open && ficha.querySelector('.leer-aqui span'), d = documentos.get(ficha.dataset.id); if (b && d) verFicha(d.f); },
   })));
+  const epubEs = (u) => /\.epub($|[?#])/i.test(u);
   async function verDocumento(resto) {
     const [id, p] = resto.split('/'), d = documentos.get(id);
     if (!d) { lector.close(); return; }
@@ -1004,7 +1010,7 @@
       x.ponerIdioma(LANG);
       await x.abrir({ id: clave, archivo, titulo: nombre, lengua: l, datos: d.paginas[l] && !epub ? datosDe(id, l) : null,
         autoria, fecha, licencia: d.licencia && { texto: d.licencia, url: `https://creativecommons.org/licenses/${LICENCIAS[d.licencia]}/deed.${LANG}` }, enlace: enlace(`documento/${id}${epub ? '/epub' : ''}`),
-        estado: antes || { m: Object.values(todas).at(-1)?.m }, destino: +p || null, buscar: loBuscado });
+        estado: { ...(antes || { m: Object.values(todas).at(-1)?.m }), ...(epubEs(archivo) && conSuTamano(antes)) }, destino: +p || null, buscar: loBuscado });
     } catch {
       elLector = null; if (abierto === clave) aviso(T('lec_no_abre') + ' ', el('a', { href: archivo, target: '_blank', rel: 'noopener' }, T('lec_fuera')));
     }

@@ -300,6 +300,23 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       if (Math.abs(va - 40) > 3 || !dice.includes(va + ' %')) mal(`la novela no recuerda por dónde se iba: ${va}, «${dice}»`);
       await p.evaluate(() => localStorage.removeItem('bilateria-lecturas'));
     }
+    // Un EPUB se abre con el tamaño elegido en «Accesibilidad»; dentro se puede cambiar, y al volver sigue el del libro (ADR 35)
+    const abrirNovela = async (letra) => {
+      await p.evaluate((n) => { const d = document.documentElement.dataset; if (n > 1) d.letra = n; else delete d.letra; }, letra); await p.waitForTimeout(200);
+      // en otro paso, como lo hace una persona: los dos a la vez, desde abajo, dejan a Firefox con la página desplazada
+      await p.evaluate(() => va('')); await p.waitForTimeout(200);
+      await p.evaluate(() => { va('documento/profesor-no-existia'); });
+      await p.waitForFunction(() => document.querySelector('.lec.lista .a-la-vista iframe'), null, { timeout: 30000 }).catch(() => mal('el lector no abre la novela con otro tamaño'));
+      await p.waitForTimeout(300);
+      return (await p.locator('.lec-cien').textContent()).trim();
+    };
+    const cierraNovela = async () => { await p.locator('.lec-cerrar').click(); await p.waitForTimeout(400); };
+    const tamanos = [await abrirNovela(4)];
+    await p.keyboard.press('-'); await p.waitForTimeout(400); await cierraNovela();
+    tamanos.push(await abrirNovela(4)); await cierraNovela();
+    tamanos.push(await abrirNovela(1)); await cierraNovela();
+    if (tamanos.join() !== '150 %,140 %,100 %') mal(`la novela no sigue el tamaño del texto: ${tamanos}`);
+    await p.evaluate(() => { localStorage.removeItem('bilateria-lecturas'); va(''); });
     // El buscador encuentra lo que dicen por dentro y abre esa página, con lo buscado señalado
     await p.evaluate(() => { va('buscar=coevaluación fiscalizada'); });
     const dentro = p.locator('#contenido .hallado').first();
