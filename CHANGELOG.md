@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.64.5 · 2026-12-23
+
+- «Lector de documentos», que había entrado sola en «Organizar y evaluar», está en «Textos y archivos», con su nombre corto y su frase en los cinco idiomas.
+
 ## 1.64.4 · 2026-12-23
 
 - La ficha de eXeConvert dice todos los formatos: a cuáles convierte los proyectos de eXeLearning y desde cuáles los crea.
