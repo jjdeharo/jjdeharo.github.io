@@ -40,3 +40,4 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [32](0032-los-documentos-se-leen-en-la-escuela.md) | Los documentos se leen en la escuela, en un lector propio | aceptado |
 | [33](0033-un-lector-comun-que-abre-epub.md) | Un lector común con la Sala de lectura, que abre también EPUB | aceptado |
 | [34](0034-el-enlace-abre-lo-que-se-tenia-delante.md) | El enlace abre lo que se tenía delante y, al cerrarlo, sitúa en la escuela | aceptado |
+| [35](0035-opciones-de-accesibilidad.md) | Opciones de accesibilidad: tamaño del texto, espacio y movimiento | aceptado |

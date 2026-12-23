@@ -10,6 +10,9 @@
 (() => {
   const GUION = document.currentScript.src;
   const $ = (s) => document.querySelector(s);
+  // Sin movimiento: porque lo pide el sistema o porque se ha elegido en «Accesibilidad» (ADR 35)
+  const menosMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
+  const CALMA = { get matches() { return menosMovimiento.matches || Boolean(document.documentElement.dataset.calma); } };
   let LANG = document.documentElement.lang || 'es';
   // Los textos de las vistas, en recursos/textos.js; si falta uno en un idioma, el castellano
   const T = (k, ...a) => { const v = (window.TEXTOS[LANG] || {})[k] ?? window.TEXTOS.es[k]; return typeof v === 'function' ? v(...a) : v; };
@@ -40,7 +43,7 @@
   const alfabetico = (a, b) => sinSignos(a).localeCompare(sinSignos(b), 'es');
 
   for (const a of articulos) Object.assign(a, { t: llano(a.titulo), e: llano(a.etiquetas.join(' ')), r: llano(a.resumen) });
-  const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const quieto = () => CALMA.matches;
 
   // La franja del tema se queda fija arriba: se mide para que los saltos no dejen nada debajo de ella
   const medir = () => {
@@ -85,7 +88,7 @@
     salir.addEventListener('click', (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       porLaPuerta = true;
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (CALMA.matches) return;
       e.preventDefault(); salir.classList.add('abierta');
       setTimeout(() => irA(''), 450);
     });
@@ -163,7 +166,7 @@
     const escena = contenido.querySelector('.escena'), modelo = $('.tejado .gato');
     if (!escena || !modelo) return;
     const duerme = t.id === 'leer';
-    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const quieto = CALMA.matches;
     const boton = el('button', { type: 'button', class: 'gato-aula', 'aria-label': T(t.id === 'todas' ? 'gato_t_escuela' : t.dibujo ? 'gato_solo' : 'gato_t') });
     const svg = modelo.cloneNode(true); svg.setAttribute('class', duerme ? 'dormido' : 'gato'); svg.removeAttribute('style'); pararPostura(svg); // puede copiarse a medio sentarse
     boton.append(svg);
@@ -639,6 +642,7 @@
     hecho: '<path d="M20 6 9 17l-5-5"/>',
     duplicar: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/>',
     varias: '<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
+    accesible: '<circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6M6 8l6 2 6-2M12 10v4"/>',
     mas: '<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',
     puerta: '<path d="M13 4h3a2 2 0 0 1 2 2v14M2 20h3M13 20h9M10 12v.01M13 4.56v16.157a.5.5 0 0 1-.68.47L5 18.5V5.28a1 1 0 0 1 .76-.97l6-1.5a1 1 0 0 1 1.24.97z"/>',
     abrir: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
@@ -710,16 +714,52 @@
     };
     return b;
   }
+  // Accesibilidad (ADR 35): el tamaño del texto, el espacio y el movimiento, en toda la escuela. Se elige sin que se cierre el menú, para
+  // ver el efecto, y se recuerda en el navegador solo lo que no es lo normal
+  const ACCESIBLE = 'bilateria-accesible';
+  function ajustar(k, v) {
+    const d = document.documentElement.dataset, a = {};
+    if (v) d[k] = v; else delete d[k];
+    for (const x of ['letra', 'espacio', 'calma']) if (d[x]) a[x] = d[x];
+    try { if (Object.keys(a).length) localStorage.setItem(ACCESIBLE, JSON.stringify(a)); else localStorage.removeItem(ACCESIBLE); } catch { /* vale para esta visita */ }
+    dispatchEvent(new Event('resize'));
+  }
+  function menuAccesible(b) {
+    if (b === abridor) { menu.hidePopover(); return; }
+    const d = document.documentElement.dataset, marcas = [];
+    const boton = (texto, puesto, hacer, estilo) => {
+      const o = el('button', { type: 'button', ...(estilo && { style: estilo }) });
+      o.innerHTML = '<svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'; o.append(el('span', {}, texto));
+      marcas.push(() => o.setAttribute('aria-pressed', String(puesto())));
+      o.onclick = () => { hacer(); for (const m of marcas) m(); situarMenu(b); };
+      return o;
+    };
+    const interruptor = (k, texto) => boton(texto, () => Boolean(d[k]), () => ajustar(k, d[k] ? '' : '1'));
+    const tamanos = el('div', { role: 'group', 'aria-labelledby': 'tam-texto' }, el('p', { id: 'tam-texto' }, T('tam_texto')),
+      ...T('tam_niveles').map((x, i) => boton(x, () => +(d.letra || 1) === i + 1, () => ajustar('letra', i ? String(i + 1) : ''), `font-size:${[1, 1.15, 1.3, 1.5][i]}rem`)));
+    menu.replaceChildren(tamanos, el('hr'), interruptor('espacio', T('mas_espacio')), ...(menosMovimiento.matches ? [] : [interruptor('calma', T('sin_movimiento'))]));
+    for (const m of marcas) m();
+    mostrarMenu(b);
+  }
+  $('#accesible').addEventListener('click', (e) => menuAccesible(e.currentTarget));
+  const botonAccesible = () => {
+    const b = el('button', { type: 'button', class: 'accesible', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-label': T('accesible_t'), title: T('accesible_t') });
+    b.innerHTML = icono('accesible'); b.onclick = () => menuAccesible(b); return b;
+  };
   function mostrarMenu(b) {
     // Con el tablón, el diario o la ficha abiertos solo responde lo que está dentro de ellos
     (b.closest('dialog') || document.body).append(menu);
     menu.showPopover();
     abridor = b; desde = b.getBoundingClientRect().top; b.setAttribute('aria-expanded', 'true');
-    // Junto al botón y siempre dentro de la pantalla
+    situarMenu(b);
+    menu.querySelector('button, a').focus({ preventScroll: true });
+  }
+  // Junto al botón y siempre dentro de la pantalla
+  function situarMenu(b) {
+    desde = b.getBoundingClientRect().top;
     const r = b.getBoundingClientRect(), m = menu.getBoundingClientRect();
     menu.style.left = Math.max(12, Math.min(r.right - m.width, innerWidth - m.width - 12)) + 'px';
     menu.style.top = (r.bottom + 6 + m.height < innerHeight - 8 ? r.bottom + 6 : Math.max(8, r.top - m.height - 6)) + 'px';
-    menu.querySelector('button, a').focus({ preventScroll: true });
   }
   menu.addEventListener('toggle', (e) => {
     if (e.newState !== 'closed' || !abridor) return;
@@ -913,7 +953,9 @@
   // En cada noticia del diario, el botón de compartir, en la barra de arriba
   for (const n of document.querySelectorAll('#diario .noticia')) {
     const nombre = n.querySelector('h3').textContent, b = botonCompartir(nombre, () => n.querySelector('.en-el-diario a').href);
-    b.dataset.nombre = nombre; n.querySelector('.flechas').before(b);
+    b.dataset.nombre = nombre;
+    const c = botonAccesible(); c.dataset.ka = 'aria-label:accesible_t;title:accesible_t'; c.title = window.TEXTOS.es.accesible_t; c.setAttribute('aria-label', c.title); // ponerIdioma lo traduce
+    n.querySelector('.flechas').before(c, b);
   }
   function abrirVentana(h) {
     if (menu.matches(':popover-open')) menu.hidePopover();
@@ -1090,7 +1132,7 @@
     const orden = enLista.includes(a) ? enLista : articulos, i = orden.indexOf(a), previo = orden[i - 1], proximo = orden[i + 1];
     const barra = el('div'), final = el('div');
     barra.innerHTML = pasosHtml('#blog', T('todos_articulos'), previo && ['#blog/' + previo.slug, previo.titulo], proximo && ['#blog/' + proximo.slug, proximo.titulo], 'articulo');
-    barra.querySelector('.flechas').before(compartirArticulo(a));
+    barra.querySelector('.flechas').before(botonAccesible(), compartirArticulo(a));
     final.innerHTML = siguientesHtml(previo && ['#blog/' + previo.slug, previo.titulo], proximo && ['#blog/' + proximo.slug, proximo.titulo], 'articulo');
     lectura.replaceChildren(...barra.childNodes, titulo,
       el('p', { class: 'datos' }, el('time', { datetime: a.fecha }, fechaLarga(a.fecha)), ...a.etiquetas.flatMap((e) => [' · ', el('a', { href: '#blog', 'data-buscar': e, title: `${T('buscar_blog')}: ${e}`, lang: 'es' }, e)])),
@@ -1250,7 +1292,7 @@
       : Array.from({ length: Math.max(suyos.length, otros.length) }, (_, i) => [suyos[i % suyos.length], otros[i % otros.length]]).flat();
     let n = 0, quieta = false;
     lista[0]?.classList.add('actual');
-    const calma = matchMedia('(prefers-reduced-motion: reduce)');
+    const calma = CALMA;
     for (const ev of ['mouseenter', 'focusin']) valla.addEventListener(ev, () => { quieta = true; });
     for (const ev of ['mouseleave', 'focusout']) valla.addEventListener(ev, () => { quieta = false; });
     // Los ojos parpadean al cambiar el aviso, que cambia mientras están cerrados. Entre cambio y cambio hay de 6 a 9 segundos, sin
@@ -1309,7 +1351,7 @@
   // Al volver a la escuela desde dentro, sale de dentro de la torre de la campana: se le ve por el hueco, pasa por detrás de la campana y por delante de la pared, y se sienta a un lado, al azar
   const gato = $('.tejado .gato'), torre = $('.tejado .torre'), delante = $('.tejado .delante');
   if (gato) {
-    const SITIOS = Array.from({ length: 93 }, (_, i) => 4 + i), quieto = matchMedia('(prefers-reduced-motion: reduce)');
+    const SITIOS = Array.from({ length: 93 }, (_, i) => 4 + i), quieto = CALMA;
     const libres = () => {
       const t = gato.parentElement.getBoundingClientRect(), { width: w, height: h } = gato.getBoundingClientRect();
       const tapan = [...document.querySelectorAll('.edificio > .letrero, .tejado .campana')].map((n) => n.getBoundingClientRect())

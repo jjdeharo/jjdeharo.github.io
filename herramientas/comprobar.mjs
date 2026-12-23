@@ -53,6 +53,8 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     }
     await p.setViewportSize({ width: ancho, height: alto });
     // El gato anda por el tejado hasta otro sitio al pulsarlo, se sienta al llegar y se recuerda dónde se quedó
+    // (tras cambiar el ancho, el gato se recoloca a los 150 ms: hay que esperarlo, o parece que no anda)
+    await p.waitForTimeout(400);
     const sitioGato = () => p.evaluate(() => document.querySelector('.tejado .gato').style.left);
     const gatoAntes = await sitioGato();
     await p.locator('.tejado .gato').click({ force: true });
@@ -72,6 +74,50 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       await p.locator('#tema').click();
       if ((await tema()) !== va) mal(`el sol y la luna no pasan al tema ${va}`);
     }
+    // Accesibilidad (ADR 35): el texto crece y se recuerda, la cabecera no cambia, nada se sale, el movimiento se para y se vuelve a lo normal
+    const cuerpo = (s) => p.evaluate((x) => parseFloat(getComputedStyle(document.querySelector(x)).fontSize), s);
+    const guardado = () => p.evaluate(() => localStorage.getItem('bilateria-accesible'));
+    const elegir = async (texto) => { if (!(await p.locator('#menu').isVisible())) await p.locator('#accesible').click(); await p.locator('#menu').getByRole('button', { name: texto, exact: true }).click(); };
+    await p.evaluate(() => va('exe'));
+    await p.waitForSelector('#contenido .app');
+    const fichaAntes = await cuerpo('#contenido .app > span'), cabeceraAntes = await cuerpo('h1');
+    await p.locator('#accesible').click();
+    await revisar('menú de accesibilidad');
+    await elegir('Muy grande');
+    await elegir('Más espacio en el texto');
+    if (Math.abs((await cuerpo('#contenido .app > span')) / fichaAntes - 1.5) > .02) mal('«Muy grande» no agranda el texto de las fichas');
+    if ((await cuerpo('h1')) !== cabeceraAntes) mal('el tamaño del texto cambia la cabecera');
+    if ((await p.locator('#menu [aria-pressed=true]').count()) !== 2) mal('el menú de accesibilidad no marca lo elegido');
+    await p.keyboard.press('Escape');
+    await p.goto(base + '#exe'); await p.reload();
+    await p.waitForSelector('#contenido .app');
+    if (Math.abs((await cuerpo('#contenido .app > span')) / fichaAntes - 1.5) > .02) mal('el tamaño del texto no se recuerda');
+    for (const width of ancho === 390 ? [ancho, 317] : [ancho]) {
+      await p.setViewportSize({ width, height: alto });
+      for (const v of ['', 'exe', 'leer', 'todas', 'autor', 'creditos']) {
+        await p.evaluate((x) => va(x), v);
+        await p.waitForTimeout(250);
+        if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) mal(`con el texto muy grande, «${v || 'portada'}» se sale a ${width} px`);
+      }
+    }
+    await p.setViewportSize({ width: ancho, height: alto });
+    await p.evaluate(() => va('exe'));
+    await p.waitForSelector('#contenido .app');
+    await revisar('aula con el texto muy grande');
+    await elegir('Normal');
+    await elegir('Más espacio en el texto');
+    if (await guardado()) mal('al volver a lo normal queda guardado lo de accesibilidad');
+    await p.keyboard.press('Escape');
+    await p.evaluate(() => va(''));
+    await p.emulateMedia({ reducedMotion: 'no-preference' });
+    const moviendo = () => p.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length);
+    if (!(await moviendo())) mal('la portada no se mueve');
+    await elegir('Sin movimiento');
+    await p.waitForTimeout(100);
+    if (await moviendo()) mal('«Sin movimiento» no para la portada');
+    await elegir('Sin movimiento');
+    await p.keyboard.press('Escape');
+    await p.emulateMedia({ reducedMotion: 'reduce' });
     // El letrero del blog abre el tablón, y Escape lo cierra
     await p.locator('#letrero').click();
     await p.waitForTimeout(500);

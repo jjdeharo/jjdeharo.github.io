@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.65.0 · 2026-12-23
+
+- Botón de accesibilidad en la cabecera, junto al del idioma: cuatro tamaños de texto, más espacio en el texto y la escuela sin movimiento. Está también en la barra de los artículos y de las noticias, y se recuerda en el navegador.
+- En los móviles más estrechos, la X para cerrar el diario ya no se sale de la pantalla.
+
 ## 1.64.5 · 2026-12-23
 
 - «Lector de documentos», que había entrado sola en «Organizar y evaluar», está en «Textos y archivos», con su nombre corto y su frase en los cinco idiomas.
