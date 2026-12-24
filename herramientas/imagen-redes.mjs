@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Rehace recursos/og.png, la imagen que muestran las redes al compartir la página.
+// Telegram guarda la imagen por su dirección y no la renueva si no cambia: por eso la plantilla la pide con ?v= y su huella.
+// Después, construir.mjs, publicar y mandar la dirección de la página a @WebpageBot.
 // Uso: node herramientas/imagen-redes.mjs   (PLAYWRIGHT: ruta de Playwright, si no está instalado aquí)
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || 'playwright');
@@ -29,3 +33,6 @@ await p.evaluate(() => document.fonts.ready);
 await p.waitForTimeout(400);
 await p.screenshot({ path: ruta('recursos/og.png') });
 await b.close();
+const v = createHash('sha256').update(fs.readFileSync(ruta('recursos/og.png'))).digest('hex').slice(0, 8);
+const plantilla = ruta('herramientas/plantilla.html');
+fs.writeFileSync(plantilla, fs.readFileSync(plantilla, 'utf8').replace(/recursos\/og\.png(\?v=[0-9a-f]+)?"/, `recursos/og.png?v=${v}"`));
