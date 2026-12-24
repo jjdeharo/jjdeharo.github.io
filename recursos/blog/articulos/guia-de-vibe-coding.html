@@ -1,0 +1,239 @@
+<p>El mayor problema de un curso sobre inteligencia artificial (IA) es
+que <strong>envejece muy deprisa</strong>. Una herramienta cambia de
+precio, un botón cambia de sitio o un servicio cierra, y el material
+deja de coincidir con la pantalla del alumnado. <a href="https://vibe-coding-educativo.github.io/vibe-en-marcha/" target="_blank" rel="noopener">Vibe
+coding en marcha</a> es una guía para docentes que intenta resolverlo de
+otra manera: <strong>la escriben y la actualizan agentes de IA</strong>,
+programas que llevan a cabo una tarea por su cuenta, bajo el criterio de
+una persona especialista.</p>
+
+<p>A continuación se explica qué contiene la guía, cómo se mantiene al día, qué ocurre cuando los agentes se equivocan y cómo aprenden de sus errores. Al final se plantea qué supone este sistema para los cursos tal como se hacen ahora.</p>
+
+<figure><audio controls preload="none" src="https://archive.org/download/bilateria/guia-de-vibe-coding.mp3"></audio><figcaption>Pódcast del artículo realizado por Gemini Notebook</figcaption></figure>
+
+<h2>Una guía para crear
+aplicaciones educativas</h2>
+
+<p>El <em>vibe coding</em> consiste en crear programas conversando con
+una IA, sin escribir el código. La guía enseña a hacerlo a docentes que
+no saben programar, y se ha creado para la comunidad <a href="https://vibe-coding-educativo.github.io/" target="_blank" rel="noopener">Vibe Coding
+Educativo</a>. Está en castellano, catalán, gallego, euskera e
+inglés.</p>
+
+<figure><img src="recursos/blog/imagenes/6ebe57525e07.webp" alt="Portada de la guía, con los cinco pasos: en el chat, en una web, en el ordenador, en la terminal y con agentes" width="1000" height="526" loading="lazy" decoding="async"><figcaption>La portada de la guía, con sus cinco pasos. En la parte superior
+se ve la versión y la fecha del último cambio.</figcaption></figure>
+
+<p>Se organiza en cinco pasos: en el chat, en una web, en el ordenador,
+en la terminal y con agentes. <strong>El primero sirve para empezar y
+los demás se eligen</strong> según las necesidades de cada docente, sin
+que haya que pasar por todos. Cada paso empieza creando una aplicación,
+porque la guía es práctica. La idea que la recorre es que el diálogo con
+la IA importa más que los prompts: el prompt abre la conversación, y la
+aplicación mejora al probarla, contar qué falla y pedir cambios.</p>
+
+<p>Además de los pasos, hay <a href="https://vibe-coding-educativo.github.io/vibe-en-marcha/es/ideas.html" target="_blank" rel="noopener">ideas
+con aplicaciones ya hechas</a>, una comparación de herramientas, ayuda
+para <a href="https://vibe-coding-educativo.github.io/vibe-en-marcha/es/si-algo-falla.html" target="_blank" rel="noopener">los
+fallos más habituales</a> e indicaciones para evaluar y publicar las
+aplicaciones. En la parte superior hay un buscador que lleva directamente al apartado que responde a cada duda. Puede utilizarse por cuenta propia, como material de una
+sesión de formación o como consulta cuando surge un problema
+concreto.</p>
+
+<h2>La vigilancia diaria de los
+datos</h2>
+
+<p>La guía contiene muchos datos que caducan, como precios, límites de
+uso, edades mínimas y órdenes de instalación. Cada uno se guarda junto a
+<strong>la frase exacta de la página oficial</strong> de la que procede.
+Un programa sin IA abre todos los días esas páginas y busca las frases,
+más de cien, y comprueba también los enlaces. Además, las instrucciones
+de instalación se prueban cada semana en ordenadores limpios.</p>
+
+<p>Si una frase desaparece dos días seguidos, el dato puede haber
+cambiado, y entonces empiezan a trabajar los agentes. Uno distingue si
+ha cambiado el dato o solo la redacción de la página, otro lo corrige en
+los cinco idiomas y un tercero comprueba la corrección sin haber
+participado en ella. Cuando no hay nada nuevo no interviene ninguna IA,
+de forma que <strong>el gasto se reduce a los días en que hace
+falta</strong>.</p>
+
+<h2>Los agentes y sus funciones</h2>
+
+<p>Vigilar los datos conocidos no basta, porque también aparecen
+herramientas y formas de trabajar que la guía no recoge. Por ello, cada
+sábado se pone en marcha un segundo grupo de agentes, con una función
+distinta cada uno:</p>
+
+<ul>
+<li><strong>Investigador.</strong> Busca novedades en las páginas
+oficiales, en Internet, en las conversaciones de los grupos de Telegram,
+sin los nombres de los participantes, y en el <a href="#blog/diario-de-ia-educativa-un-periodico-que-escriben-agentes-de-ia-a-partir-de-tres-comunidades-docentes">Diario
+de IA Educativa</a>.</li>
+<li><strong>Relector.</strong> Repasa una cuarta parte de la guía, frase
+por frase, y la contrasta con la documentación oficial. De este modo, se
+relee entera cada cuatro semanas.</li>
+<li><strong>Responsable de las novedades.</strong> Decide cada dos
+semanas qué métodos y herramientas nuevas entran, dos como máximo. La
+espera sirve para no incorporar modas pasajeras.</li>
+<li><strong>Redactor.</strong> Escribe el cambio más pequeño posible y
+lo traslada a los cinco idiomas.</li>
+<li><strong>Lector principiante.</strong> Lee la página ya cambiada como
+si fuera un docente que nunca ha creado una aplicación. No sabe qué se
+ha modificado, y explica qué haría y dónde se quedaría parado.</li>
+<li><strong>Examinador.</strong> Abre las fuentes por su cuenta e
+intenta demostrar que el cambio es falso, sobra o empeora la guía. Ante
+una duda seria, no se publica.</li>
+</ul>
+
+<p>Todos son modelos de Claude, de Anthropic, y <strong>se elige el
+modelo según la dificultad de la tarea</strong>: Haiku, el más ligero,
+para filtrar; Sonnet para buscar, leer y escribir, y Opus, el más capaz
+de los tres, para decidir, examinar y redactar los cambios de
+metodología.</p>
+
+<figure><img src="recursos/blog/imagenes/997b85e53fde.webp" alt="Esquema del recorrido de un cambio: buscar, decidir, escribir, comprobar, leer, examinar, publicar e informar, con una vuelta atrás si no vale y una persona especialista que fija el criterio" width="1000" height="894" loading="lazy" decoding="async"><figcaption>El recorrido de un cambio, desde las pistas hasta el informe. Las
+correcciones pasan directamente de la búsqueda a la escritura; la
+decisión previa es para los métodos y las herramientas nuevas.</figcaption></figure>
+
+<h2>El tratamiento de los
+errores</h2>
+
+<p>Un agente de IA puede equivocarse con la misma seguridad con la que
+acierta. El sistema parte de esa base y pone <strong>varias barreras
+entre un error y la página publicada</strong>:</p>
+
+<ul>
+<li><strong>Las pistas no son pruebas.</strong> Un comentario en un
+grupo sirve para investigar, pero cada dato necesita una cita literal de
+su fuente. Un cambio de metodología exige dos fuentes independientes o
+una prueba hecha.</li>
+<li><strong>Ningún agente aprueba su propio trabajo.</strong> El
+examinador no ha escrito el cambio y vuelve a las fuentes.</li>
+<li><strong>Unos programas sin IA comprueban todos los aspectos
+medibles.</strong> Rechazan un cambio demasiado grande, un enlace a un
+sitio desconocido, una página que supera su límite de palabras o que no
+se ve bien en el móvil.</li>
+<li><strong>Un cambio rechazado se rehace una sola vez.</strong> Si
+tampoco supera el examen, no se publica y la guía se queda como
+estaba.</li>
+<li><strong>Cada cambio se publica por separado y numerado</strong>, por
+lo que puede deshacerse sin afectar a los demás.</li>
+<li><strong>Los agentes no pueden publicar ni ejecutar
+programas.</strong> Leen textos de Internet que podrían esconder
+instrucciones engañosas, y esta limitación reduce el daño que podrían
+causar si las obedecieran.</li>
+</ul>
+
+<p>El examinador aplica así uno de los pilares de la ciencia, la <strong>falsación</strong>, que el filósofo Karl Popper situó en el centro del método científico. Consiste en buscar el dato que desmentiría una idea, en vez de acumular pruebas a su favor. Si la idea resiste, se acepta, aunque siempre de forma provisional. Del mismo modo, un cambio se publica cuando no se ha conseguido refutar, y vuelve a revisarse más adelante.</p>
+
+<p>Un ejemplo ayuda a entenderlo. En un ensayo con una copia de la guía,
+el redactor escribió que, en Gemini, cualquier persona con el enlace
+público de una aplicación puede ver y cambiar los datos que guarda. El
+examinador consultó otra página de Google y encontró que <strong>solo es
+cierto si la aplicación comparte datos entre sus usuarios</strong>.
+Rechazó el cambio, señaló además un error en la versión en euskera, y el
+texto se rehízo con la condición que faltaba. La segunda versión sí se
+aprobó.</p>
+
+<h2>Cómo aprenden los agentes de sus errores</h2>
+
+<p>Rechazar un cambio evita un error, pero no impide que se repita, porque un agente empieza cada trabajo sin recordar el anterior. Por ello, la guía cuenta con <strong>un sistema de lecciones</strong> que conserva la experiencia de una semana a otra:</p>
+
+<ol>
+<li><strong>Se apunta cada fallo.</strong> Quedan registrados los rechazos del examinador y de los programas, y también los cambios que deshace la persona responsable. Cada uno lleva su tipo: un dato falso, un texto que complica sin necesidad, una repetición, una mala traducción o una explicación que no se entiende, entre otros.</li>
+<li><strong>Se busca la causa.</strong> Cuando un tipo de fallo aparece por segunda vez, otro agente estudia los casos el domingo. Si la corrección procede de la persona responsable, basta con una.</li>
+<li><strong>Se escribe una lección.</strong> Es una indicación de 45 palabras como máximo, que dice qué hay que buscar y qué hay que hacer. Si el fallo puede detectarlo un programa, se propone esa comprobación, porque es más segura que una lección.</li>
+<li><strong>Se lee antes de trabajar.</strong> Cada agente recibe las lecciones de su función al principio y repasa una por una antes de entregar. Entre todas no pueden pasar de 300 palabras, para que no pierdan eficacia.</li>
+<li><strong>Se comprueba si ha servido.</strong> A los dos meses se comparan los fallos de ese tipo antes y después. La lección se mantiene, se redacta de otra manera o se retira.</li>
+</ol>
+
+<p>Los agentes que buscan, escriben y examinan <strong>no pueden modificar sus propias lecciones</strong>, ya que leen textos de Internet que podrían intentar manipularlas. Las lecciones nuevas aparecen en el informe semanal, y la persona responsable puede retirar cualquiera de ellas. El sistema se ha incorporado el 24 de diciembre de 2026 y todavía no contiene ninguna lección: las primeras saldrán de los errores que se produzcan a partir de ahora.</p>
+
+<h2>La persona especialista</h2>
+
+<p>La guía se actualiza sola, pero <strong>no se dirige sola</strong>.
+Detrás hace falta una persona que conozca la materia y a su público, y
+que tenga experiencia suficiente para distinguir una novedad útil de
+otra que solo es nueva. Los agentes comprueban si algo es cierto;
+decidir si merece la pena enseñarlo, y cómo, depende de un criterio que
+alguien ha tenido que fijar antes.</p>
+
+<p>En esta guía, ese criterio está escrito y todos los agentes que
+investigan, deciden, escriben o examinan lo reciben antes de empezar. Se
+resume en una pregunta: ¿esto le hace más fácil el vibe coding a un
+docente? Hay también <strong>ideas de fondo que los agentes no pueden
+cambiar</strong>, como que el diálogo está por delante de los prompts,
+que los pasos se eligen, que la IA no califica al alumnado y que no se
+le dan sus datos personales. Si encuentran un argumento serio en contra,
+lo comunican, pero no tocan la guía.</p>
+
+<p>La creación también dependió de esa dirección. La primera versión del
+paso dedicado a los agentes se rechazó, porque describía un proceso que
+no había ocurrido así, y se rehízo solo con hechos reales. Después, el
+trabajo de la persona es otro: recibe cada semana un informe que destaca
+los cambios más importantes, con el texto anterior, el nuevo y el
+motivo, y deshace los que no le convencen. <strong>La responsabilidad de
+lo publicado sigue siendo suya</strong>, y la guía indica en todas sus
+páginas que la escribe y la actualiza la IA.</p>
+
+<h2>El fin de los
+cursos tal como se hacen ahora</h2>
+
+<p>La mayoría de los cursos se crean por ediciones. Un equipo redacta
+los contenidos, los maqueta y los cierra; el curso se imparte, y el
+material permanece igual hasta que alguien encuentra tiempo o
+presupuesto para rehacerlo. Este modelo funciona cuando la materia
+cambia despacio. Con la IA, <strong>el contenido puede quedarse
+anticuado antes de que termine la primera edición</strong>.</p>
+
+<p>Este blog ofrece un ejemplo. El artículo sobre <a href="#blog/la-eleccion-de-herramientas-para-el-vibe-coding-educativo">la
+elección de herramientas para el vibe coding</a>, de diciembre de 2025,
+tuvo que ponerse al día el 27 de noviembre de 2026, porque dos
+herramientas habían dejado de estar disponibles, y otra vez el 9 de
+diciembre, porque ChatGPT había cambiado su forma de mostrar las
+aplicaciones. Un curso completo contiene decenas de páginas como esa, y
+revisarlas todas a mano cada pocas semanas no es viable.</p>
+
+<figure><img src="recursos/blog/imagenes/578c16ffa83f.webp" alt="Gráfico orientativo: el contenido de un curso envejece a escalones hasta la edición siguiente, mientras que una guía viva se mantiene al día con pequeñas correcciones continuas" width="1000" height="600" loading="lazy" decoding="async"><figcaption>Comparación orientativa entre un curso que se renueva por
+ediciones y una guía que se corrige de forma continua.</figcaption></figure>
+
+<p>Con agentes y un especialista que los dirija, el mantenimiento deja
+de ser una obra periódica y pasa a ser <strong>una tarea continua que
+exige muy poco esfuerzo a la persona</strong>. La calidad también puede
+ser mayor, ya que un equipo de personas difícilmente puede releer su
+curso entero cada mes, contrastar a diario un centenar de datos y probar
+cada semana las instalaciones. No tiene sentido, por tanto, seguir
+dedicando la mayor parte del trabajo a redactar unos contenidos que
+nacen con fecha de caducidad.</p>
+
+<p>Esto no supone el fin de la formación, sino el de una forma de
+producir sus materiales. Un curso ofrece también acompañamiento,
+práctica compartida, comentarios sobre el trabajo de cada participante
+y, a menudo, un certificado, y nada de ello lo sustituye una guía. Si el
+contenido se mantiene por su cuenta, <strong>el tiempo de las personas
+expertas puede dedicarse a acompañar</strong>. El curso se convierte así
+en una actividad alrededor de un material vivo, que sigue siendo útil
+para los participantes cuando el curso ha terminado.</p>
+
+<p>Cambia igualmente el trabajo de los especialistas. Su aportación
+principal pasa a ser la de definir qué merece la pena aprender, en qué
+orden y con qué límites, y la de corregir a los agentes cuando se
+desvían. Sin ese conocimiento, el sistema mantendría perfectamente
+actualizada una mala guía.</p>
+
+<h2>Para otras materias y otros
+cursos</h2>
+
+<p>El método puede aplicarse a cualquier material que envejezca, como un
+manual de un programa, una guía de normativa o los contenidos de un
+curso en línea. Conviene empezar por poco: <strong>guardar cada dato con
+su fuente</strong>, vigilarlo con un programa y añadir agentes cuando se
+vea qué falta. La propia guía explica <a href="https://vibe-coding-educativo.github.io/vibe-en-marcha/es/paso-5.html" target="_blank" rel="noopener">cómo
+crear un agente</a>, cómo formar un equipo y cómo mantenerlo en marcha,
+y las <a href="https://github.com/Vibe-Coding-Educativo/vibe-en-marcha/tree/main/docs/adr" target="_blank" rel="noopener">decisiones
+de su diseño</a> son públicas. Todo ello puede servir de punto de
+partida para que un centro, un departamento o un grupo de docentes
+mantenga vivos sus propios materiales.</p>
+
+<p><strong>Nota</strong>: Este artículo tiene nivel 4 en el <a href="https://jjdeharo.github.io/miae/?nivel=4" target="_blank" rel="noopener">Marco para la
+integración de la IA generativa</a>.</p>
