@@ -18,10 +18,11 @@ ejecuta cinco veces al día; si el blog no responde, se sigue con los que hay.
 Se muestran en un tablón de anuncios de corcho, con cada portada entera en una hoja
 clavada con una chincheta, que se abre sobre la portada y tiene su dirección, `#blog`.
 
-Desde el 10-12-2026, el letrero lleva debajo un cartel luminoso por el que pasan los títulos
-de los tres últimos, con letras ámbar sobre fondo oscuro. No ensancha el letrero; al pulsar
+Desde el 10-12-2026, el letrero lleva debajo un cartel luminoso con letras ámbar sobre fondo
+oscuro. Pasaban los títulos de los tres últimos; desde el 24-12-2026, solo el del último, por
+decisión de Juanjo: la vuelta es más corta y los demás están en el tablón. No ensancha el letrero; al pulsar
 se abre el tablón, como con el resto del letrero (un texto que se mueve es difícil de acertar,
-y cada título no lleva a su artículo). Se para al pasar el ratón o al llegar con el teclado, y
+y el título no lleva a su artículo). Se para al pasar el ratón o al llegar con el teclado, y
 queda quieto, con el último título, si el sistema pide menos animaciones (criterio 2.2.2 de
 las WCAG). Los lectores de pantalla no lo leen: repite lo que dice el tablón. En la imagen
 para redes, el cartel dice «Últimos artículos», para que no se quede atrasada.

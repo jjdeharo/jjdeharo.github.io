@@ -214,9 +214,10 @@ const grupos = `<div class="letrero grupos"><svg viewBox="0 0 24 24" aria-hidden
 // Los últimos artículos del blog, en el tablón de anuncios que abre el letrero del tejado. Cada hoja abre su artículo,
 // que se lee en el mismo tablón (#blog/artículo); debajo, la lista de todos (la hace web.js)
 const fecha = (f) => new Date(f + 'T12:00:00Z').toLocaleDateString('es', { day: 'numeric', month: 'long', timeZone: 'UTC', ...(f.slice(0, 4) !== String(new Date().getFullYear()) && { year: 'numeric' }) });
-// En el letrero, un cartel luminoso por el que pasan los títulos de los tres últimos. La cinta lleva los títulos dos
-// veces para que la vuelta no se note; su velocidad no depende de lo largos que sean (unos 6 caracteres por segundo)
-const titulares = json('datos/articulos.json').slice(0, 3).map((a) => esc(a.titulo));
+// En el letrero, un cartel luminoso por el que pasa el título del último. La cinta lleva dos mitades iguales para que
+// la vuelta no se note; si el título es corto, se repite en cada una hasta pasar del ancho del cartel. Unos 6 caracteres por segundo
+const ultimo = json('datos/articulos.json')[0]?.titulo;
+const titulares = ultimo ? Array(Math.ceil(50 / ultimo.length)).fill(esc(ultimo)) : [];
 const pasada = titulares.map((t) => `<span>${t}</span><i>•</i>`).join('');
 const luminoso = titulares.length ? `<span class="luminoso" aria-hidden="true" lang="es"><span class="cinta" style="--vuelta:${Math.round(titulares.join('   ').length / 6)}s">${pasada}${pasada}</span></span>` : '';
 const articulos = json('datos/articulos.json').map((a) => `<li><a class="hoja" href="${a.slug ? `#blog/${esc(a.slug)}` : `${esc(a.url)}" target="_blank" rel="noopener`}">` +

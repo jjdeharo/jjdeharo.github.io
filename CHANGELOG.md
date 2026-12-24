@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.66.1 · 2026-12-24
+
+- El cartel luminoso del letrero del blog enseña solo el título del último artículo.
+
 ## 1.66.0 · 2026-12-23
 
 - Los libros en EPUB se abren con el tamaño de texto elegido en el botón de accesibilidad. Si se cambia dentro del libro, se recuerda el del libro.

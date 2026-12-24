@@ -184,7 +184,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 .letrero b { display: block; font-size: calc(1.3rem * var(--tam)); letter-spacing: -.01em; }
 .letrero span { display: block; font-size: calc(.88rem * var(--tam)); }
 .letrero:hover { background: #ffe08a; }
-/* El cartel luminoso con los últimos artículos: ocupa el ancho del letrero sin ensancharlo; se para al pasar el
+/* El cartel luminoso con el último artículo: ocupa el ancho del letrero sin ensancharlo; se para al pasar el
    ratón o al llegar con el teclado, y queda quieto si se piden menos animaciones */
 .letrero .luminoso { position: relative; display: block; width: 0; min-width: 100%; margin: 5px 0 1px; padding: 3px 0 2px; overflow: hidden; border-radius: 3px; background: #1b1d29; box-shadow: inset 0 0 0 2px #2c3043; color: #ffb53d; font-size: calc(.72rem * var(--tam)); font-weight: 700; letter-spacing: .03em; text-align: left; text-shadow: 0 0 4px #ff9d0099; }
 .letrero .luminoso::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, transparent 55%, #1b1d2966 70%) 0 0 / 3px 3px; pointer-events: none; }

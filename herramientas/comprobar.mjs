@@ -140,7 +140,8 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     }
     await revisar('tablón');
     // El cartel luminoso del letrero: no lo leen los lectores de pantalla y no ensancha el letrero
-    if ((await p.locator('#letrero .luminoso[aria-hidden=true] .cinta span').count()) < 2) mal('el cartel luminoso del letrero no tiene los títulos');
+    const cinta = await p.locator('#letrero .luminoso[aria-hidden=true] .cinta span').allTextContents();
+    if (cinta.length < 2 || new Set(cinta).size !== 1) mal('el cartel luminoso del letrero no tiene solo el título del último artículo');
     // El buscador del tablón deja los resultados en el mismo tablón
     await p.locator('#q-blog').fill('latex');
     await p.waitForTimeout(200);
