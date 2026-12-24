@@ -82,6 +82,8 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
 - «Todo» (`#todas`) es el vestíbulo (`dibujos/vestibulo.mjs`, ADR 24). Los grupos de letras se calculan solos: no hay que tocarlos al añadir recursos. El gato, Schrödinger, vive allí en una caja (`dibujos/caja.mjs`, ADR 28); su broma no se explica en ningún texto de la página.
 - Los dibujos van dentro de la página: las clases de sus piezas no pueden llamarse como las de la página (`.cabeza` es la barra fija de las aulas); llevan el nombre del dibujo delante (`dormido-cabeza`).
 - A cada recurso nuevo se le ponen en `buscar` (`datos/catalogo.json`) las palabras con que lo pediría un docente que no conoce su nombre («pasar lista», «hacer grupos»). Los sinónimos y las palabras de relleno están en `recursos/busqueda.js`; tras tocarlos, `node herramientas/busquedas.mjs --todo` (ADR 30).
+- Las fiestas (ADR 36): nieve el 24 y el 25 de diciembre y fuegos artificiales en Fin de Año, en `recursos/fiestas.js`. Las fechas están al principio de
+  `web.js`. Para verlas otro día, `?fiesta=nieve` o `?fiesta=ano`. Si se añade a la portada algo en lo que se posaría la nieve, va en `colocar()`.
 - La escuela se instala como aplicación (ADR 22). El ámbito, en `manifest.webmanifest` y al registrar `sw.js`, es `/index.html`, nunca `/`:
   con `/` abarcaría todas las webs de `jjdeharo.github.io`.
 - La valla (ADR 14) muestra los avisos de Juanjo de `datos/valla.json` alternados con las novedades, de modo que sus avisos ocupan la mitad del tiempo; sin avisos vigentes, solo las novedades. Cuando

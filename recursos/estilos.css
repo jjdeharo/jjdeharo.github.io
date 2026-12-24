@@ -1189,3 +1189,15 @@ footer p { margin: 0; text-align: center; }
 .hallado .trozo { margin: 4px 0 8px; font-size: calc(.9rem * var(--tam)); line-height: 1.5; color: var(--tinta-suave); overflow-wrap: anywhere; } .trozo mark { padding: 0 1px; border-radius: 2px; background: #ffe08a; color: #1d2b4a; }
 .hallado .paginas { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: calc(.88rem * var(--tam)); } .hallado .paginas a { display: grid; place-items: center; min-width: 34px; height: 30px; padding: 0 8px; border-radius: 15px; background: color-mix(in srgb, var(--tinta) 10%, var(--hoja)); color: var(--tinta); font-weight: 600; text-decoration: none; } .hallado .paginas a:hover { background: #ffe08a; color: #1d2b4a; }
 @media (max-width: 640px) { .hallado .paginas a { min-width: 40px; height: 36px; } }
+/* Las fiestas (ADR 36; las dibuja recursos/fiestas.js solo en sus días). La nieve cae por delante de la portada y los fuegos, por detrás */
+.fiesta { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; } .fiesta.fuegos { z-index: -1; }
+.dentro .fiesta { display: none; }
+@media print { .fiesta { display: none; } }
+[data-fiesta=nieve] body:not(.dentro) header { z-index: 4; }
+/* Con nieve no sopla el viento: lo que está posado no puede quedarse en el aire */
+[data-fiesta=nieve] :is(.cartel-autor :is(.cadenas, .tabla), .mece-copa, .mece-cipres, .cipres-pared) { animation: none; }
+.feliz { margin: 10px 0 0; padding: 0 10px; color: #c81e3a; font-size: calc(clamp(2rem, 5vw, 4.4rem) * var(--tam-t)); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; text-align: center; pointer-events: none; text-shadow: 0 0 2px #fff, 0 0 5px #fff, 0 0 10px #fff, 0 0 18px #fff; }
+[data-tema=oscuro] .feliz { color: #ffd75e; text-shadow: 0 0 6px #0b1330, 0 0 18px #ff9d00; }
+[data-fiesta=ano] #portada { --alto: 516px; } .dentro .feliz { display: none; }
+/* El lema de los grupos, algo más arriba para que la nieve no lo toque */
+[data-fiesta=nieve] .grupos .lema { bottom: calc(100% + 6px); }

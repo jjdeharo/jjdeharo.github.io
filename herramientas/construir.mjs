@@ -214,9 +214,10 @@ const grupos = `<div class="letrero grupos"><svg viewBox="0 0 24 24" aria-hidden
 // Los últimos artículos del blog, en el tablón de anuncios que abre el letrero del tejado. Cada hoja abre su artículo,
 // que se lee en el mismo tablón (#blog/artículo); debajo, la lista de todos (la hace web.js)
 const fecha = (f) => new Date(f + 'T12:00:00Z').toLocaleDateString('es', { day: 'numeric', month: 'long', timeZone: 'UTC', ...(f.slice(0, 4) !== String(new Date().getFullYear()) && { year: 'numeric' }) });
-// En el letrero, un cartel luminoso por el que pasa el título del último. La cinta lleva dos mitades iguales para que
+// En el letrero, un cartel luminoso por el que pasa el título del último, con su subtítulo si lo lleva. La cinta lleva dos mitades iguales para que
 // la vuelta no se note; si el título es corto, se repite en cada una hasta pasar del ancho del cartel. Unos 6 caracteres por segundo
-const ultimo = json('datos/articulos.json')[0]?.titulo;
+const { titulo, subtitulo } = json('datos/articulos.json')[0] || {};
+const ultimo = titulo && subtitulo ? titulo + (/[.:?!…]$/.test(titulo) ? ' ' : ': ') + subtitulo : titulo;
 const titulares = ultimo ? Array(Math.ceil(50 / ultimo.length)).fill(esc(ultimo)) : [];
 const pasada = titulares.map((t) => `<span>${t}</span><i>•</i>`).join('');
 const luminoso = titulares.length ? `<span class="luminoso" aria-hidden="true" lang="es"><span class="cinta" style="--vuelta:${Math.round(titulares.join('   ').length / 6)}s">${pasada}${pasada}</span></span>` : '';
@@ -274,7 +275,7 @@ const periodico = !diario ? '' : (() => {
 const salida = leer('herramientas/plantilla.html')
   .replaceAll('{{TOTAL}}', apps.filter((a) => !a.pago).length).replaceAll('{{VERSION}}', version)
   // El sello cambia con los estilos y el programa, para que el navegador no muestre los de antes
-  .replaceAll('{{SELLO}}', createHash('sha1').update(leer('recursos/estilos.css') + leer('recursos/web.js') + leer('recursos/textos.js') + leer('recursos/busqueda.js') + leer('recursos/lector/version.json')).digest('hex').slice(0, 8))
+  .replaceAll('{{SELLO}}', createHash('sha1').update(leer('recursos/estilos.css') + leer('recursos/web.js') + leer('recursos/fiestas.js') + leer('recursos/textos.js') + leer('recursos/busqueda.js') + leer('recursos/lector/version.json')).digest('hex').slice(0, 8))
   .replace('{{PLANTAS}}', () => plantas).replace('{{DIBUJOS}}', () => defs + '\n' + COMUN)
   .replace('{{ARTICULOS}}', () => articulos).replace('{{LUMINOSO}}', () => luminoso)
   .replace('{{ESTILO_DIARIO}}', () => diario?.vineta ? `<style>\n${diario.vineta.css.replace(/<\//g, '')}\n</style>` : '')

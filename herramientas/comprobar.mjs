@@ -142,6 +142,8 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     // El cartel luminoso del letrero: no lo leen los lectores de pantalla y no ensancha el letrero
     const cinta = await p.locator('#letrero .luminoso[aria-hidden=true] .cinta span').allTextContents();
     if (cinta.length < 2 || new Set(cinta).size !== 1) mal('el cartel luminoso del letrero no tiene solo el título del último artículo');
+    const { titulo, subtitulo = '' } = JSON.parse(fs.readFileSync(new URL('../datos/articulos.json', import.meta.url)))[0];
+    if (!cinta[0]?.startsWith(titulo) || !cinta[0].endsWith(subtitulo)) mal('el cartel luminoso no enseña el título y el subtítulo del último artículo');
     // El buscador del tablón deja los resultados en el mismo tablón
     await p.locator('#q-blog').fill('latex');
     await p.waitForTimeout(200);
@@ -428,6 +430,16 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     const sopla = () => p.evaluate(() => ['.cartel-autor .tabla', '.bandera'].map((x) => getComputedStyle(document.querySelector(x)).animationName).join());
     const quieta = await sopla(); await p.emulateMedia({ reducedMotion: 'no-preference' }); const mueve = await sopla(); await p.emulateMedia({ reducedMotion: 'reduce' });
     if (quieta !== 'none,none' || mueve !== 'viento-cartel,viento-bandera') mal(`el viento no va como debe (${quieta}; ${mueve})`);
+    // Las fiestas (ADR 36): solo si se piden; no ensanchan la página, no tapan los enlaces y no salen dentro de un aula
+    if (await p.locator('.fiesta').count()) mal('la fiesta sale en las pruebas sin pedirla');
+    for (const [f, n] of [['nieve', 2], ['ano', 1]]) {
+      await p.goto(base + '?lang=es&fiesta=' + f); await p.waitForTimeout(900);
+      const x = await p.evaluate(() => { const r = document.querySelector('#letrero').getBoundingClientRect();
+        return { lienzos: document.querySelectorAll('.fiesta').length, ancha: document.documentElement.scrollWidth > innerWidth, libre: Boolean(document.elementFromPoint(r.x + r.width / 2, r.y + 12)?.closest('#letrero')) || r.top > innerHeight, feliz: document.querySelector('.feliz')?.textContent || '' }; });
+      if (x.lienzos !== n || x.ancha || !x.libre || (f === 'ano') !== /^Feliz 20\d\d$/.test(x.feliz)) mal(`la fiesta «${f}» no va como debe (${JSON.stringify(x)})`);
+      await p.evaluate(() => { va('mates'); }); await p.waitForTimeout(150);
+      if (await p.locator('.fiesta:visible, .feliz:visible').count()) mal(`la fiesta «${f}» sale dentro de un aula`);
+    }
     // La puerta «Todo» lleva al vestíbulo (ADR 24), con todos los recursos en grupos de letras
     await p.goto(base + '?lang=es'); await p.locator('.plantas > .puerta').click(); await p.waitForTimeout(700);
     const todo = await p.evaluate(() => { const ids = [...document.querySelectorAll('#contenido .app')].map((f) => f.dataset.id);

@@ -51,6 +51,8 @@ fs.mkdirSync(MINIATURAS, { recursive: true });
 const articulos = [], todos = [];
 for (const x of entradas.slice(0, CUANTOS)) {
   const a = { titulo: texto(x.title.rendered), slug: x.slug, url: x.link, fecha: x.date.slice(0, 10), resumen: texto(x.excerpt.rendered) };
+  const subtitulo = texto(x.meta?.bilateria_subtitulo || ''); // campo propio del blog: no todos lo llevan
+  if (subtitulo) a.subtitulo = subtitulo;
   const medio = x._embedded?.['wp:featuredmedia']?.[0], t = medio?.media_details?.sizes?.medium_large || medio?.media_details?.sizes?.full;
   if (TIPO[t?.mime_type]) {
     Object.assign(a, { imagen: `${x.id}-${medio.id}.${TIPO[t.mime_type]}`, ancho: t.width, alto: t.height });

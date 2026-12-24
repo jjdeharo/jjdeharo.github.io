@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.67.0 · 2026-12-24
+
+- El cartel luminoso del letrero del blog añade al título del último artículo su subtítulo, si lo lleva.
+- Un artículo nuevo sale en la escuela unos minutos después de publicarse en el blog, sin esperar a la siguiente puesta al día.
+- El 24 y el 25 de diciembre nieva sobre la escuela, y la nieve se acumula en el tejado, los carteles, los árboles y el suelo.
+- Desde la tarde de Fin de Año hasta la mañana de Año Nuevo hay fuegos artificiales y un «Feliz» con el año que empieza, en los cinco idiomas.
+
 ## 1.66.1 · 2026-12-24
 
 - El cartel luminoso del letrero del blog enseña solo el título del último artículo.

@@ -12,6 +12,18 @@
   const $ = (s) => document.querySelector(s);
   // Sin movimiento: porque lo pide el sistema o porque se ha elegido en «Accesibilidad» (ADR 35)
   const menosMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
+  // Las fiestas (ADR 36): nieve el 24 y el 25 de diciembre, y fuegos artificiales desde las 16:00 del 31 hasta las 14:00 de Año Nuevo,
+  // con el reloj de quien la visita. Con ?fiesta=nieve o ?fiesta=ano se ven cualquier día.
+  // Las pruebas automáticas no las ven si no lo piden así, para que comprueben la página de siempre
+  {
+    const h = new Date(), mes = h.getMonth(), dia = h.getDate(), hora = h.getHours(), prueba = new URLSearchParams(location.search).get('fiesta');
+    const tipo = ['nieve', 'ano'].includes(prueba) ? prueba : navigator.webdriver ? '' : mes === 11 && (dia === 24 || dia === 25) ? 'nieve' : (mes === 11 && dia === 31 && hora >= 16) || (mes === 0 && dia === 1 && hora < 14) ? 'ano' : '';
+    if (tipo) {
+      window.FIESTA = { tipo, ano: h.getFullYear() + (mes === 11 ? 1 : 0) };
+      const s = document.createElement('script'); s.src = document.currentScript.src.replace('web.js', 'fiestas.js');
+      addEventListener('load', () => document.head.append(s), { once: true });
+    }
+  }
   const CALMA = { get matches() { return menosMovimiento.matches || Boolean(document.documentElement.dataset.calma); } };
   let LANG = document.documentElement.lang || 'es';
   // Los textos de las vistas, en recursos/textos.js; si falta uno en un idioma, el castellano

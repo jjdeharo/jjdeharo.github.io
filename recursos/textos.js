@@ -5,6 +5,7 @@
 'use strict';
 const TEXTOS = window.TEXTOS = {};
 TEXTOS.es = {
+  feliz_ano: (n) => `Feliz ${n}`,
   titulo_pagina: 'Escuela Bilateria · recursos educativos',
   subtitulo: 'La web de Juan José de Haro: educación, IA y software libre',
   buscar_aria: 'Buscar un recurso',
@@ -211,6 +212,7 @@ TEXTOS.es = {
 };
 
 TEXTOS.ca = {
+  feliz_ano: (n) => `Feliç ${n}`,
   tambien_en: 'També a',
   titulo_pagina: 'Escuela Bilateria · recursos educatius',
   subtitulo: 'El web de Juan José de Haro: educació, IA i programari lliure',
@@ -413,6 +415,7 @@ TEXTOS.ca = {
 };
 
 TEXTOS.gl = {
+  feliz_ano: (n) => `Feliz ${n}`,
   tambien_en: 'Tamén en',
   titulo_pagina: 'Escuela Bilateria · recursos educativos',
   subtitulo: 'A web de Juan José de Haro: educación, IA e software libre',
@@ -615,6 +618,7 @@ TEXTOS.gl = {
 };
 
 TEXTOS.eu = {
+  feliz_ano: (n) => `Urte berri on ${n}`,
   tambien_en: 'Hemen ere',
   titulo_pagina: 'Escuela Bilateria · hezkuntza-baliabideak',
   subtitulo: 'Juan José de Haroren webgunea: hezkuntza, AA eta software librea',
@@ -817,6 +821,7 @@ TEXTOS.eu = {
 };
 
 TEXTOS.en = {
+  feliz_ano: (n) => `Happy ${n}`,
   tambien_en: 'Also in',
   titulo_pagina: 'Escuela Bilateria · educational resources',
   subtitulo: 'Juan José de Haro’s website: education, AI and free software',
