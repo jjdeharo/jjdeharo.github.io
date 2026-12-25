@@ -1279,6 +1279,14 @@ footer p { margin: 0; text-align: center; }
 .sala-actos.a-oscuras::before { opacity: .96; }
 .cabeza.de-salon, .sal-cartelera, .sal-programa, .publico, .tarima, .bambalina, .telones, .sala-actos + .apps, body:has(.sala-actos) footer { transition: filter 1.4s; }
 /* La barra de arriba no tiene fondo, se ve el cielo de la página: se le pone delante un velo, que llega hasta donde empieza la sala */
+/* El salón está en el sótano: arriba no hay cielo, sino el techo de la sala, y el sol pasa a ser un botón como los otros dos */
+body:has(.sala-actos) > header::before { content: ''; position: absolute; inset: 0 0 -18px; z-index: -1; background: #551226; }
+[data-tema=oscuro] body:has(.sala-actos) > header::before { background: #2b0a14; }
+body:has(.sala-actos) > header h1, body:has(.sala-actos) > header h1 a { color: #fff; }
+body:has(.sala-actos) #tema { width: 50px; height: 50px; box-sizing: border-box; justify-content: center; border: 2px solid var(--borde); border-radius: 10px; background: var(--papel); color: var(--tinta); }
+body:has(.sala-actos) .astros, body:has(.sala-actos) .nube::before, body:has(.sala-actos) .nube::after { display: none; }
+body:has(.sala-actos) .nube { margin: 0; padding: 0; background: none; } body:has(.sala-actos) .nube svg { width: 26px; height: 26px; stroke-width: 2; }
+@media (hover: hover) { body:has(.sala-actos) #tema:hover { background: var(--tinta); color: var(--papel); } }
 body:has(.sala-actos) > header::after { content: ''; position: absolute; inset: 0 0 -18px; z-index: 5; background: #050207; opacity: 0; pointer-events: none; transition: opacity 1.4s; }
 body:has(.a-oscuras) > header::after { opacity: .91; } body:has(.a-oscuras) > header:is(:hover, :focus-within)::after { opacity: 0; transition-duration: .3s; }
 #vista:has(.sala-actos) { transition: background-color 1.4s; } #vista:has(.a-oscuras) { background: #0a0509; } #vista:has(.a-oscuras) .plano h3 { color: #f3e3c3; }
@@ -1383,7 +1391,8 @@ body:has(.a-oscuras) > header::after { opacity: .91; } body:has(.a-oscuras) > he
   .sala-actos { --apagado: brightness(.33); } /* con el dedo no se pasa por encima: que se lea sin tocarlo */
 }
 @media (max-width: 640px) {
-  body:has(.sala-actos) > header::after { bottom: -10px; }
+  body:has(.sala-actos) > header::before, body:has(.sala-actos) > header::after { bottom: -10px; }
+  body:has(.sala-actos) #tema { width: 46px; height: 46px; }
   .sala-actos { --lado: min(100vw - 22px, 100svh - 190px); }
   .escenario { padding: 10px 8px 0; border-width: 0 3px; } .telones { inset: -10px -8px 0; } .telones i { --recogido: .04; }
   .bambalina { height: 18px; background-size: 32px 18px, 32px 18px, auto; }
