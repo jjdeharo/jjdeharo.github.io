@@ -1,0 +1,21 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Las páginas de cómo se hacen los vídeos (ADR 39); lo común está en paginas.css */
+.videos { overflow-wrap: break-word; line-height: 1.6; }
+.videos .de { margin: 14px 0 4px; }
+.videos h1 { margin: 14px 0 16px; font-size: clamp(1.6rem, 3.6vw, 2.4rem); } .videos .de + h1 { margin-top: 0; }
+.videos h2 { margin-top: 38px; } .videos h3 { margin: 24px 0 10px; font-size: 1.08rem; }
+.videos p { margin: 0 0 12px; }
+.videos p a, .citas a, .fichas a, footer a { text-decoration: underline; text-underline-offset: 3px; } .videos p a:hover, .citas a:hover, .fichas a:hover, footer a:hover { text-decoration-thickness: 2px; }
+.videos ol { margin: 0 0 12px; padding-left: 1.5em; } .videos ol li { margin-bottom: 8px; padding-left: 4px; }
+.puntos { padding-left: 1.2em; list-style: disc; } .puntos li { margin-bottom: 8px; }
+table { width: 100%; margin: 0 0 14px; border-collapse: collapse; }
+th, td { padding: 10px 12px; border-bottom: 1px solid color-mix(in srgb, var(--borde) 35%, transparent); text-align: left; vertical-align: top; }
+th { width: 45%; padding-left: 0; font-weight: 600; } td { padding-right: 0; }
+.citas li { margin: 0 0 11px; padding-left: 1.6em; text-indent: -1.6em; } .citas a { overflow-wrap: anywhere; }
+.leido { display: inline-block; padding: 0 7px; border: 1.5px solid currentColor; border-radius: 5px; color: var(--suave); font-size: .78rem; line-height: 1.5; text-indent: 0; white-space: nowrap; }
+.leido.texto { background: var(--tinta); border-color: var(--tinta); color: var(--fondo); } .leido.referencia { border-style: dashed; }
+.fichas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 22px 18px; }
+.fichas li { position: relative; line-height: 1.35; } .fichas img { display: block; width: 100%; height: auto; margin-bottom: 8px; border: 2px solid var(--borde); border-radius: 10px; }
+.fichas a { font-weight: 600; } .fichas a::after { content: ''; position: absolute; inset: 0; } .fichas span { display: block; margin-top: 3px; color: var(--suave); font-size: .9rem; }
+@media (max-width: 720px) { .fichas { grid-template-columns: repeat(auto-fill, minmax(min(145px, 100%), 1fr)); gap: 18px 12px; } }
+@media print { header nav, #tema, .entrar, .fichas { display: none; } }

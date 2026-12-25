@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- La hace herramientas/videos-paginas.mjs: no se edita -->
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Com es fan els vídeos · Escuela Bilateria</title>
+<meta name="description" content="Quins models d’IA intervenen en els vídeos de l’Escuela Bilateria, com es fan pas a pas i les fonts de cadascun.">
+<meta name="author" content="Juan José de Haro">
+<link rel="canonical" href="https://jjdeharo.github.io/videos/ca/">
+<link rel="alternate" hreflang="es" href="https://jjdeharo.github.io/videos/">
+<link rel="alternate" hreflang="ca" href="https://jjdeharo.github.io/videos/ca/">
+<link rel="icon" href="/recursos/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/recursos/paginas.css?v=9a3285fc">
+<link rel="stylesheet" href="/recursos/videos.css?v=9a3285fc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Escuela Bilateria">
+<meta property="og:url" content="https://jjdeharo.github.io/videos/ca/">
+<meta property="og:title" content="Com es fan els vídeos">
+<meta property="og:description" content="Quins models d’IA intervenen en els vídeos de l’Escuela Bilateria, com es fan pas a pas i les fonts de cadascun.">
+<meta property="og:image" content="https://jjdeharo.github.io/recursos/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.dataset.tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';</script>
+</head>
+<body>
+<header>
+<a class="escuela" href="/?lang=ca"><svg class="escudo" aria-hidden="true" viewBox="0 0 64 64"><g transform="translate(0 2.5)"><path d="M27.5 6.8L32 3.56L36.5 6.8z" fill="#c4472f"/><rect x="28.76" y="6.8" width="6.48" height="4" fill="#f3b73b"/><path d="M8 10h48l6 10H2z" fill="#d85a3f"/><rect x="5" y="20" width="54" height="35" fill="#f3b73b"/><rect x="8" y="23" width="17" height="13" fill="#4b3f83"/><rect x="28" y="23" width="8" height="13" fill="#ff9d7e"/><rect x="39" y="23" width="17" height="13" fill="#9fdcc0"/><rect x="8" y="39" width="17" height="13" fill="#a9cdf2"/><path d="M27 55V43a5 5 0 0 1 10 0v12z" fill="#2f7f4f"/><rect x="39" y="39" width="17" height="13" fill="#555bb5"/></g></svg>Escuela Bilateria</a>
+<nav aria-label="Idioma"><a href="/videos/" hreflang="es" lang="es">Castellano</a><a href="/videos/ca/" hreflang="ca" lang="ca" aria-current="page">Català</a></nav>
+<button type="button" id="tema" hidden data-noche="Veure de nit" data-dia="Veure de dia"><svg class="a-noche" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="a-dia" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span></span></button>
+</header>
+<main class="videos">
+<h1>Com es fan els vídeos</h1>
+<p>Els vídeos de biologia de l’Escuela Bilateria es fan amb intel·ligència artificial, però sense generadors de vídeo. La IA escriu un programa que dibuixa l’animació, i l’ordinador la converteix en vídeo. Per això es pot corregir qualsevol detall, des d’una molècula fins a un rètol.</p>
+<h2>Què fa cada model</h2>
+<p>Aquest és el repartiment en els vídeos més recents. A la pàgina de cadascun hi ha el seu.</p>
+<table><tbody>
+<tr><th scope="row">Coordinació, guió i música</th><td>Claude Opus 5.6</td></tr>
+<tr><th scope="row">Revisió del guió, dibuixos i animació</th><td>Claude Fable 5.2</td></tr>
+<tr><th scope="row">Revisió de les imatges</th><td>Claude Opus 5.6 i GPT-6.3 Astra</td></tr>
+<tr><th scope="row">Veu</th><td>Gemini</td></tr>
+<tr><th scope="row">Traducció al català</th><td>Claude Fable 5.2, revisada per Claude Sonnet 5.6</td></tr>
+</tbody></table>
+<p>On més es nota el model és en els dibuixos: amb Opus, els resultats eren mediocres. També importa que cap feina la revisi el mateix agent que l’ha fet.</p>
+<h2>Pas a pas</h2>
+<ol>
+<li><strong>Què s’explica.</strong> La IA busca el tema als currículums de Batxillerat i a les proves d’accés a la universitat de les comunitats autònomes.</li>
+<li><strong>El guió.</strong> Parteix d’un cas concret, com la punxada d’una espina o un sèrum que viatja en trineu, i sempre que es pot inclou l’evolució.</li>
+<li><strong>La revisió del guió.</strong> Un altre agent el comprova frase a frase amb fonts, i mira també si el que es dirà encaixa amb el que es dibuixarà.</li>
+<li><strong>La veu.</strong> Es genera amb el guió ja revisat. Un programa la compara amb el text i anota en quin moment sona cada paraula.</li>
+<li><strong>Els dibuixos.</strong> Cada escena es programa seguint la veu, de manera que les imatges canvien amb les paraules. La IA mira captures del que dibuixa i ho corregeix. Moltes molècules parteixen de la seva estructura real.</li>
+<li><strong>La revisió de les imatges.</strong> Altres agents recorren el vídeo captura a captura buscant errors científics, rètols tapats o escales equivocades.</li>
+<li><strong>La música.</strong> També és un programa. És diferent en cada vídeo i acompanya el que s’explica.</li>
+<li><strong>El català.</strong> Es tradueixen el guió i els rètols, i es genera una altra veu. Els dibuixos són els mateixos. La traducció és automàtica, sense revisió professional.</li>
+</ol>
+<p>Les revisions sempre troben errors. A la pàgina de cada vídeo se n’expliquen alguns.</p>
+<h2>Qui respon del resultat</h2>
+<p>Juan José de Haro, doctor en Biologia, tria els temes, decideix com han de ser els vídeos i els veu acabats abans de publicar-los. Els guions i les imatges els revisa la IA, no una persona experta, i hi pot quedar algun error. Si en trobes un, pots escriure’l a la <a href="/?lang=ca#buzon">bústia de l’escola</a>.</p>
+<h2>Les fonts</h2>
+<p>La pàgina de cada vídeo reuneix totes les fonts amb el seu enllaç: llibres de text en obert, bases de dades, organismes i articles científics. Dels 325 articles, la IA va consultar el text complet de 62 i només el resum de 207. Dels 56 restants només consta que en comprovés la referència. A cada article s’indica quin és el cas.</p>
+<h2>Equip i cost</h2>
+<p>L’ordinador és un portàtil normal, sense targeta gràfica dedicada. Cal una subscripció a Claude, en aquest cas Max 5x, perquè els dibuixos gasten molt. ChatGPT Team es fa servir per a una part de les revisions i no és imprescindible. La veu surt gratis amb l’API de Gemini, amb un límit diari, i la resta són programes lliures.</p>
+<h2>Els vídeos, un per un</h2>
+<ul class="fichas">
+<li><img src="/recursos/videos/vacunas-ca.webp" width="720" height="720" alt=""><a href="/videos/vacunas/ca/">Vacunes, sèrums i fallades de la immunitat: al·lèrgia, autoimmunitat, sida i trasplantaments</a><span>15 min</span></li>
+<li><img src="/recursos/videos/inmunidad-adquirida-ca.webp" width="720" height="720" alt=""><a href="/videos/inmunidad-adquirida/ca/">La immunitat adquirida: limfòcits, anticossos, selecció clonal i memòria</a><span>13 min</span></li>
+<li><img src="/recursos/videos/inmunidad-innata-ca.webp" width="720" height="720" alt=""><a href="/videos/inmunidad-innata/ca/">La immunitat innata: barreres, inflamació, fagòcits i fases de la infecció</a><span>15 min</span></li>
+<li><img src="/recursos/videos/enzimas-ca.webp" width="720" height="720" alt=""><a href="/videos/enzimas/ca/">Els enzims: centre actiu, cinètica, inhibició i regulació</a><span>12 min</span></li>
+<li><img src="/recursos/videos/adn-proteina-ca.webp" width="720" height="720" alt=""><a href="/videos/adn-proteina/ca/">Del DNA a la proteïna: transcripció, codi genètic i traducció</a><span>8 min</span></li>
+<li><img src="/recursos/videos/endosimbiosis-ca.webp" width="720" height="720" alt=""><a href="/videos/endosimbiosis/ca/">La teoria endosimbiòtica: l'origen dels mitocondris i els cloroplasts</a><span>4 min</span></li>
+<li><img src="/recursos/videos/metodo-cientifico-ca.webp" width="720" height="720" alt=""><a href="/videos/metodo-cientifico/ca/">El mètode científic, amb l'experiment de Meselson i Stahl</a><span>6 min</span></li>
+<li><img src="/recursos/videos/fermentacion-ca.webp" width="720" height="720" alt=""><a href="/videos/fermentacion/ca/">La fermentació, energia sense oxigen</a><span>5 min</span></li>
+<li><img src="/recursos/videos/respiracion-ca.webp" width="720" height="720" alt=""><a href="/videos/respiracion/ca/">La respiració cel·lular, de la glucosa a l'ATP</a><span>6 min</span></li>
+<li><img src="/recursos/videos/fotosintesis-ca.webp" width="720" height="720" alt=""><a href="/videos/fotosintesis/ca/">La fotosíntesi, del Sol a la glucosa</a><span>5 min</span></li>
+</ul>
+</main>
+<footer><p>© 2026 Juan José de Haro · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca" target="_blank" rel="noopener">Llicència CC BY-SA 4.0</a></p></footer>
+<script>
+(() => {
+  const b = document.getElementById('tema'), r = document.documentElement, s = matchMedia('(prefers-color-scheme: dark)');
+  const poner = (t) => { r.dataset.tema = t; b.lastChild.textContent = b.title = t === 'oscuro' ? b.dataset.dia : b.dataset.noche; };
+  b.onclick = () => poner(r.dataset.tema === 'oscuro' ? 'claro' : 'oscuro');
+  s.addEventListener('change', () => poner(s.matches ? 'oscuro' : 'claro'));
+  poner(r.dataset.tema); b.hidden = false;
+})();
+</script>
+</body>
+</html>

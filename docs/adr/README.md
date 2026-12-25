@@ -44,3 +44,4 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [36](0036-nieve-en-navidad-y-fuegos-en-fin-de-ano.md) | Nieve en Navidad y fuegos artificiales en Fin de Año | aceptado |
 | [37](0037-el-salon-de-actos.md) | El salón de actos, para ver los vídeos en la escuela | aceptado |
 | [38](0038-la-portada-sin-barra-arriba.md) | La portada, sin barra arriba en pantallas anchas | aceptado |
+| [39](0039-como-se-hacen-los-videos.md) | Cómo se hacen los vídeos, con una página para cada uno | aceptado |

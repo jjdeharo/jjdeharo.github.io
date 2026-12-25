@@ -11,6 +11,7 @@ import { vestibulo } from '../dibujos/vestibulo.mjs';
 import { TIPOS, COMUN, libreta, charla } from '../dibujos/objetos.mjs';
 import { buzon, matas } from '../dibujos/buzon.mjs';
 import { paginas as paginasDeAulas, ESCUDO } from './paginas.mjs';
+import { videosPaginas } from './videos-paginas.mjs';
 import { campana, antena, gato, arboles, sol, luna, quiosquero } from '../dibujos/exterior.mjs';
 import { hormiguero } from '../dibujos/hormiguero.mjs';
 import { cajaDetras, cajaDelante } from '../dibujos/caja.mjs';
@@ -361,6 +362,8 @@ for (const [carpeta, lista] of Object.entries(paginas)) {
 }
 // Las páginas de las aulas para los buscadores, en cinco idiomas, con el mapa del sitio (ADR 26)
 const cuantas = paginasDeAulas({ RAIZ, temas, idiomas, apps, imagen, version, sello: createHash('sha1').update(leer('recursos/paginas.css')).digest('hex').slice(0, 8) });
+// Cómo se hacen los vídeos y la página de cada uno, con sus fuentes (ADR 39)
+const deVideos = videosPaginas({ RAIZ, apps });
 // El texto de cada artículo, para que los buscadores los encuentren también por lo que dicen dentro, palabra a palabra o
 // por una frase exacta entre comillas. Se descarga solo cuando se busca (web.js); va como lo compara el buscador: sin
 // tildes, en minúsculas y con todo lo que no es letra o número cambiado por un espacio
@@ -390,4 +393,4 @@ if (!process.argv.includes('--sin-red')) {
     if (ahora && sabido && ahora !== sabido) console.warn(`El documento de ${a.id} (${l}) ha cambiado: node herramientas/documentos.mjs ${a.id}`);
   })));
 }
-console.log(`${apps.length} recursos · ${sinCaptura.length} sin captura · ${cuantas} páginas de aulas · index.html ${(salida.length / 1024).toFixed(0)} KB`);
+console.log(`${apps.length} recursos · ${sinCaptura.length} sin captura · ${cuantas} páginas de aulas · ${deVideos} de los vídeos · index.html ${(salida.length / 1024).toFixed(0)} KB`);

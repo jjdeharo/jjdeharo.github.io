@@ -1,0 +1,2950 @@
+{
+ "fotosintesis": {
+  "trabajo": [
+   [
+    {
+     "es": "Guion, dibujos, animación y música",
+     "ca": "Guió, dibuixos, animació i música"
+    },
+    "Claude Fable 5.2"
+   ],
+   [
+    {
+     "es": "Revisión científica",
+     "ca": "Revisió científica"
+    },
+    {
+     "es": "Agentes distintos del que hizo el vídeo",
+     "ca": "Agents diferents del que va fer el vídeo"
+    }
+   ],
+   [
+    {
+     "es": "Voz",
+     "ca": "Veu"
+    },
+    "Gemini"
+   ]
+  ],
+  "detalles": [
+   {
+    "es": "Fue el primero de la serie, y de él salió el método de los demás.",
+    "ca": "Va ser el primer de la sèrie, i d’ell va sortir el mètode dels altres."
+   },
+   {
+    "es": "Las cuentas del ciclo de Calvin que se ven en pantalla cuadran: por cada 3 CO<sub>2</sub> se gastan 9 ATP y 6 NADPH y sale una molécula de tres carbonos.",
+    "ca": "Els comptes del cicle de Calvin que es veuen en pantalla quadren: per cada 3 CO<sub>2</sub> es gasten 9 ATP i 6 NADPH i surt una molècula de tres carbonis."
+   },
+   {
+    "es": "Una revisión hecha después de publicarlo encontró errores, y hubo que corregirlo y montarlo otra vez. El final decía que la luz se convierte en materia, cuando la luz aporta la energía y la materia sale del CO<sub>2</sub> y del agua. Desde entonces se revisa antes de publicar.",
+    "ca": "Una revisió feta després de publicar-lo hi va trobar errors, i va caldre corregir-lo i muntar-lo una altra vegada. El final deia que la llum es converteix en matèria, quan la llum aporta l’energia i la matèria surt del CO<sub>2</sub> i de l’aigua. Des de llavors es revisa abans de publicar."
+   }
+  ],
+  "nota": {
+   "es": "Este vídeo no lleva las fuentes en los créditos. En su documentación solo consta esta.",
+   "ca": "Aquest vídeo no porta les fonts als crèdits. A la seva documentació només consta aquesta."
+  },
+  "secciones": [
+   {
+    "titulo": {
+     "es": "Libros de texto en abierto",
+     "ca": "Llibres de text en obert"
+    },
+    "citas": [
+     {
+      "es": "Clark, M. A., Douglas, M. y Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Sección <a href=\"https://openstax.org/books/biology-2e/pages/3-2-carbohydrates\">3.2</a>.",
+      "ca": "Clark, M. A., Douglas, M. i Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Secció <a href=\"https://openstax.org/books/biology-2e/pages/3-2-carbohydrates\">3.2</a>."
+     }
+    ]
+   }
+  ],
+  "articulos": []
+ },
+ "respiracion": {
+  "trabajo": [
+   [
+    {
+     "es": "Guion, dibujos, animación y música",
+     "ca": "Guió, dibuixos, animació i música"
+    },
+    "Claude Fable 5.2"
+   ],
+   [
+    {
+     "es": "Revisión científica",
+     "ca": "Revisió científica"
+    },
+    {
+     "es": "Agentes distintos del que hizo el vídeo",
+     "ca": "Agents diferents del que va fer el vídeo"
+    }
+   ],
+   [
+    {
+     "es": "Voz",
+     "ca": "Veu"
+    },
+    "Gemini"
+   ]
+  ],
+  "detalles": [
+   {
+    "es": "La glucosa y el ATP están dibujados con todos sus átomos.",
+    "ca": "La glucosa i l’ATP estan dibuixats amb tots els àtoms."
+   },
+   {
+    "es": "El rendimiento que da es el actual, de 30 a 32 ATP como máximo por glucosa, y explica de dónde sale la cifra clásica de los libros.",
+    "ca": "El rendiment que dona és l’actual, de 30 a 32 ATP com a màxim per glucosa, i explica d’on surt la xifra clàssica dels llibres."
+   },
+   {
+    "es": "El guion llamaba al ATP «molécula pequeña», y en pantalla salía mayor que la glucosa. Desde entonces, el guion se revisa también contra lo que se va a dibujar.",
+    "ca": "El guió anomenava l’ATP «molècula petita», i en pantalla sortia més gran que la glucosa. Des de llavors, el guió es revisa també comparant-lo amb el que es dibuixarà."
+   }
+  ],
+  "nota": {
+   "es": "Este vídeo no lleva las fuentes en los créditos. Estas son las que constan en su documentación.",
+   "ca": "Aquest vídeo no porta les fonts als crèdits. Aquestes són les que consten a la seva documentació."
+  },
+  "secciones": [
+   {
+    "titulo": {
+     "es": "Libros de texto en abierto",
+     "ca": "Llibres de text en obert"
+    },
+    "citas": [
+     {
+      "es": "Clark, M. A., Douglas, M. y Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Secciones: <a href=\"https://openstax.org/books/biology-2e/pages/7-2-glycolysis\">7.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle\">7.3</a>, <a href=\"https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation\">7.4</a>.",
+      "ca": "Clark, M. A., Douglas, M. i Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Seccions: <a href=\"https://openstax.org/books/biology-2e/pages/7-2-glycolysis\">7.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle\">7.3</a>, <a href=\"https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation\">7.4</a>."
+     },
+     "<a href=\"https://chem.libretexts.org/Courses/Brevard_College/CHE_301_Biochemistry/08%3A_Metabolism_of_carbohydrates/8.07%3A_Energy_yield_by_complete_oxidation_of_glucose\">Energy yield by complete oxidation of glucose</a>. Chemistry LibreTexts."
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Bases de datos y otras páginas",
+     "ca": "Bases de dades i altres pàgines"
+    },
+    "citas": [
+     "BioNumbers: <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=105606\">105606</a>, <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111975\">111975</a>."
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Planes de estudio",
+     "ca": "Plans d’estudi"
+    },
+    "citas": [
+     {
+      "es": "Criterios de corrección de Biología de las pruebas de acceso de Castilla y León: <a href=\"https://www.usal.es/files/acceso/cc_biologia-criterios_ebau_junio_2023.pdf\">junio de 2023</a> y <a href=\"https://usal.es/files/acceso/cc_biologia_ebau_julio_2024.pdf\">julio de 2024</a>.",
+      "ca": "Criteris de correcció de Biologia de les proves d’accés de Castella i Lleó: <a href=\"https://www.usal.es/files/acceso/cc_biologia-criterios_ebau_junio_2023.pdf\">juny de 2023</a> i <a href=\"https://usal.es/files/acceso/cc_biologia_ebau_julio_2024.pdf\">juliol de 2024</a>."
+     }
+    ]
+   }
+  ],
+  "articulos": []
+ },
+ "fermentacion": {
+  "trabajo": [
+   [
+    {
+     "es": "Guion, dibujos, animación y música",
+     "ca": "Guió, dibuixos, animació i música"
+    },
+    "Claude Fable 5.2"
+   ],
+   [
+    {
+     "es": "Revisión científica",
+     "ca": "Revisió científica"
+    },
+    {
+     "es": "Agentes distintos del que hizo el vídeo",
+     "ca": "Agents diferents del que va fer el vídeo"
+    }
+   ],
+   [
+    {
+     "es": "Voz",
+     "ca": "Veu"
+    },
+    "Gemini"
+   ]
+  ],
+  "detalles": [
+   {
+    "es": "Continúa el de la respiración y plantea el problema que resuelve la fermentación: recuperar el NAD⁺ cuando falta el oxígeno.",
+    "ca": "Continua el de la respiració i planteja el problema que resol la fermentació: recuperar el NAD⁺ quan falta l’oxigen."
+   },
+   {
+    "es": "La música también lo cuenta: las cuerdas pierden notas cuando falta el NAD⁺ y las recuperan con la fermentación.",
+    "ca": "La música també ho explica: les cordes perden notes quan falta el NAD⁺ i les recuperen amb la fermentació."
+   },
+   {
+    "es": "La revisión corrigió siete inexactitudes del guion y un error en las imágenes: el tronco pulmonar del corazón subía hacia el lado contrario.",
+    "ca": "La revisió va corregir set inexactituds del guió i un error a les imatges: el tronc pulmonar del cor pujava cap al costat contrari."
+   }
+  ],
+  "nota": {
+   "es": "Este vídeo no lleva las fuentes en los créditos. Estas son las que constan en su documentación.",
+   "ca": "Aquest vídeo no porta les fonts als crèdits. Aquestes són les que consten a la seva documentació."
+  },
+  "secciones": [
+   {
+    "titulo": {
+     "es": "Libros de texto en abierto",
+     "ca": "Llibres de text en obert"
+    },
+    "citas": [
+     {
+      "es": "Clark, M. A., Douglas, M. y Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Secciones: <a href=\"https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation\">7.4</a>, <a href=\"https://openstax.org/books/biology-2e/pages/7-5-metabolism-without-oxygen\">7.5</a>, <a href=\"https://openstax.org/books/biology-2e/pages/22-1-prokaryotic-diversity\">22.1</a>.",
+      "ca": "Clark, M. A., Douglas, M. i Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Seccions: <a href=\"https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation\">7.4</a>, <a href=\"https://openstax.org/books/biology-2e/pages/7-5-metabolism-without-oxygen\">7.5</a>, <a href=\"https://openstax.org/books/biology-2e/pages/22-1-prokaryotic-diversity\">22.1</a>."
+     },
+     {
+      "es": "Parker, N., Schneegurt, M., Tu, A.-H. T., Lister, P. y Forster, B. M. (2016). <i>Microbiology</i>. OpenStax. Secciones: <a href=\"https://openstax.org/books/microbiology/pages/8-3-cellular-respiration\">8.3</a>, <a href=\"https://openstax.org/books/microbiology/pages/8-4-fermentation\">8.4</a>.",
+      "ca": "Parker, N., Schneegurt, M., Tu, A.-H. T., Lister, P. i Forster, B. M. (2016). <i>Microbiology</i>. OpenStax. Seccions: <a href=\"https://openstax.org/books/microbiology/pages/8-3-cellular-respiration\">8.3</a>, <a href=\"https://openstax.org/books/microbiology/pages/8-4-fermentation\">8.4</a>."
+     },
+     "<a href=\"https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Boundless)/05%3A_Microbial_Metabolism/5.09%3A_Anaerobic_Respiration/5.9A%3A_Electron_Donors_and_Acceptors_in_Anaerobic_Respiration\">Electron Donors and Acceptors in Anaerobic Respiration</a>. Biology LibreTexts."
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Bases de datos y otras páginas",
+     "ca": "Bases de dades i altres pàgines"
+    },
+    "citas": [
+     "BioNumbers: <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=103896\">103896</a>.",
+     {
+      "es": "Real Decreto 271/2014, norma de calidad para el yogur. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2014-4515\">BOE-A-2014-4515</a>.",
+      "ca": "Reial decret 271/2014, norma de qualitat per al iogurt. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2014-4515\">BOE-A-2014-4515</a>."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Planes de estudio",
+     "ca": "Plans d’estudi"
+    },
+    "citas": [
+     {
+      "es": "Criterios de corrección de Biología de las pruebas de acceso de Castilla y León y de Andalucía.",
+      "ca": "Criteris de correcció de Biologia de les proves d’accés de Castella i Lleó i d’Andalusia."
+     }
+    ]
+   }
+  ],
+  "articulos": [
+   {
+    "doi": "10.1016/j.redox.2020.101454",
+    "cita": "Brooks, G. A. (2020). Lactate as a fulcrum of metabolism. <i>Redox Biology</i>, <i>35</i>, 101454.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/s42255-020-0251-4",
+    "cita": "Hargreaves, M. y Spriet, L. L. (2020). Skeletal muscle energy metabolism during exercise. <i>Nature Metabolism</i>, <i>2</i>(9), 817–828.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.5713/ajas.2010.r.05",
+    "cita": "Lee, W. J. y Lucey, J. A. (2010). Formation and Physical Properties of Yogurt. <i>Asian-Australasian Journal of Animal Sciences</i>, <i>23</i>(9), 1127–1136.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.3389/fmolb.2014.00017",
+    "cita": "Pfeiffer, T. y Morley, A. (2014). An evolutionary perspective on the Crabtree effect. <i>Frontiers in Molecular Biosciences</i>, <i>1</i>, 17.",
+    "leido": "texto"
+   }
+  ]
+ },
+ "metodo-cientifico": {
+  "trabajo": [
+   [
+    {
+     "es": "Guion, dibujos, animación y música",
+     "ca": "Guió, dibuixos, animació i música"
+    },
+    "Claude Fable 5.2"
+   ],
+   [
+    {
+     "es": "Revisión científica",
+     "ca": "Revisió científica"
+    },
+    {
+     "es": "Agentes distintos del que hizo el vídeo",
+     "ca": "Agents diferents del que va fer el vídeo"
+    }
+   ],
+   [
+    {
+     "es": "Voz",
+     "ca": "Veu"
+    },
+    "Gemini"
+   ]
+  ],
+  "detalles": [
+   {
+    "es": "Sigue un experimento real, el de Meselson y Stahl (1958), contrastado con el artículo original.",
+    "ca": "Segueix un experiment real, el de Meselson i Stahl (1958), contrastat amb l’article original."
+   },
+   {
+    "es": "Tres hipótesis predicen resultados distintos y el experimento descarta dos: así se ve qué es la falsación.",
+    "ca": "Tres hipòtesis prediuen resultats diferents i l’experiment en descarta dues: així es veu què és la falsació."
+   },
+   {
+    "es": "La centrífuga es la de los libros de texto, no la del experimento. Las bandas reales no se veían a simple vista: se fotografiaban con luz ultravioleta.",
+    "ca": "La centrífuga és la dels llibres de text, no la de l’experiment. Les bandes reals no es veien a ull nu: es fotografiaven amb llum ultraviolada."
+   },
+   {
+    "es": "La revisión de las imágenes encontró dos errores, uno de ellos un cromosoma enrollado hacia el lado contrario.",
+    "ca": "La revisió de les imatges va trobar dos errors, un dels quals era un cromosoma enrotllat cap al costat contrari."
+   }
+  ],
+  "nota": {
+   "es": "Este vídeo no lleva las fuentes en los créditos. Estas son las que constan en su documentación.",
+   "ca": "Aquest vídeo no porta les fonts als crèdits. Aquestes són les que consten a la seva documentació."
+  },
+  "secciones": [
+   {
+    "titulo": {
+     "es": "Libros de texto en abierto",
+     "ca": "Llibres de text en obert"
+    },
+    "citas": [
+     {
+      "es": "Clark, M. A., Douglas, M. y Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Sección <a href=\"https://openstax.org/books/biology-2e/pages/14-3-basics-of-dna-replication\">14.3</a>.",
+      "ca": "Clark, M. A., Douglas, M. i Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Secció <a href=\"https://openstax.org/books/biology-2e/pages/14-3-basics-of-dna-replication\">14.3</a>."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Bases de datos y otras páginas",
+     "ca": "Bases de dades i altres pàgines"
+    },
+    "citas": [
+     "<a href=\"https://plato.stanford.edu/entries/popper/\">Karl Popper</a>. <i>Stanford Encyclopedia of Philosophy</i>."
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Planes de estudio",
+     "ca": "Plans d’estudi"
+    },
+    "citas": [
+     {
+      "es": "Real Decreto 243/2022, de 5 de abril, por el que se establecen la ordenación y las enseñanzas mínimas del Bachillerato. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>.",
+      "ca": "Reial decret 243/2022, de 5 d’abril, pel qual s’estableixen l’ordenació i els ensenyaments mínims del Batxillerat. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>."
+     }
+    ]
+   }
+  ],
+  "articulos": [
+   {
+    "doi": "10.1073/pnas.44.7.671",
+    "cita": "Meselson, M. y Stahl, F. W. (1958). The replication of DNA in <i>Escherichia coli</i>. <i>Proceedings of the National Academy of Sciences</i>, <i>44</i>(7), 671–682.",
+    "leido": "texto"
+   }
+  ]
+ },
+ "endosimbiosis": {
+  "trabajo": [
+   [
+    {
+     "es": "Guion, dibujos y animación",
+     "ca": "Guió, dibuixos i animació"
+    },
+    "Claude Fable 5.2"
+   ],
+   [
+    {
+     "es": "Revisión científica",
+     "ca": "Revisió científica"
+    },
+    {
+     "es": "Claude Fable 5.2, en agentes independientes",
+     "ca": "Claude Fable 5.2, en agents independents"
+    }
+   ],
+   [
+    {
+     "es": "Música, compuesta por programa",
+     "ca": "Música, composta per programa"
+    },
+    "Claude Opus 5.5"
+   ],
+   [
+    {
+     "es": "Voz",
+     "ca": "Veu"
+    },
+    "Gemini"
+   ],
+   [
+    {
+     "es": "Traducción al catalán, automática y sin revisión profesional",
+     "ca": "Traducció al català, automàtica i sense revisió professional"
+    },
+    {
+     "es": "Claude Fable 5.2 y Claude Sonnet 5.5",
+     "ca": "Claude Fable 5.2 i Claude Sonnet 5.5"
+    }
+   ]
+  ],
+  "detalles": [
+   {
+    "es": "Está planteado como un caso con pruebas: una hipótesis, lo que predice y lo que se encontró.",
+    "ca": "Està plantejat com un cas amb proves: una hipòtesi, el que prediu i el que es va trobar."
+   },
+   {
+    "es": "En la música, la bacteria es un arpa y la célula que la aloja, una trompa. Se turnan hasta que una entra en la otra, y ya no se separan.",
+    "ca": "En la música, el bacteri és una arpa i la cèl·lula que l’allotja, una trompa. S’alternen fins que l’un entra dins l’altra, i ja no se separen."
+   },
+   {
+    "es": "La revisión corrigió la frase final, que decía «cada una de tus células»: los glóbulos rojos maduros no tienen mitocondrias.",
+    "ca": "La revisió va corregir la frase final, que deia «cadascuna de les teves cèl·lules»: els glòbuls vermells madurs no tenen mitocondris."
+   }
+  ],
+  "secciones": [
+   {
+    "titulo": {
+     "es": "Referencias y bases de datos",
+     "ca": "Referències i bases de dades"
+    },
+    "citas": [
+     {
+      "es": "OpenStax, Biology 2e, 4.3 (células eucariotas): <a href=\"https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells\">openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells</a>",
+      "ca": "OpenStax, Biology 2e, 4.3 (cèl·lules eucariotes): <a href=\"https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells\">openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells</a>"
+     },
+     {
+      "es": "OpenStax, Biology 2e, 23.1 (origen de los eucariotas): <a href=\"https://openstax.org/books/biology-2e/pages/23-1-eukaryotic-origins\">openstax.org/books/biology-2e/pages/23-1-eukaryotic-origins</a>",
+      "ca": "OpenStax, Biology 2e, 23.1 (origen dels eucariotes): <a href=\"https://openstax.org/books/biology-2e/pages/23-1-eukaryotic-origins\">openstax.org/books/biology-2e/pages/23-1-eukaryotic-origins</a>"
+     },
+     {
+      "es": "OpenStax, Biology 2e, 45.6 (simbiosis): <a href=\"https://openstax.org/books/biology-2e/pages/45-6-community-ecology\">openstax.org/books/biology-2e/pages/45-6-community-ecology</a>",
+      "ca": "OpenStax, Biology 2e, 45.6 (simbiosi): <a href=\"https://openstax.org/books/biology-2e/pages/45-6-community-ecology\">openstax.org/books/biology-2e/pages/45-6-community-ecology</a>"
+     },
+     {
+      "es": "OpenStax, Anatomy and Physiology 2e, 18.3 (glóbulos rojos): <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes\">openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes</a>",
+      "ca": "OpenStax, Anatomy and Physiology 2e, 18.3 (glòbuls vermells): <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes\">openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes</a>"
+     },
+     {
+      "es": "BioNumbers, ADN mitocondrial humano: <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=105470\">bionumbers.hms.harvard.edu/bionumber.aspx?id=105470</a>",
+      "ca": "BioNumbers, DNA mitocondrial humà: <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=105470\">bionumbers.hms.harvard.edu/bionumber.aspx?id=105470</a>"
+     },
+     {
+      "es": "Britannica, Lynn Margulis: <a href=\"https://www.britannica.com/biography/Lynn-Margulis\">britannica.com/biography/Lynn-Margulis</a>",
+      "ca": "Britannica, Lynn Margulis: <a href=\"https://www.britannica.com/biography/Lynn-Margulis\">britannica.com/biography/Lynn-Margulis</a>"
+     },
+     {
+      "es": "Margulis, entrevista en Brockman (1995): <a href=\"https://www.edge.org/conversation/lynn_margulis-chapter-7-gaia-is-a-tough-bitch\">edge.org/conversation/lynn_margulis-chapter-7-gaia-is-a-tough-bitch</a>",
+      "ca": "Margulis, entrevista a Brockman (1995): <a href=\"https://www.edge.org/conversation/lynn_margulis-chapter-7-gaia-is-a-tough-bitch\">edge.org/conversation/lynn_margulis-chapter-7-gaia-is-a-tough-bitch</a>"
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Planes de estudio",
+     "ca": "Plans d'estudis"
+    },
+    "citas": [
+     {
+      "es": "Currículos de Bachillerato y orientaciones de las PAU de las 17 comunidades autónomas; entre ellos:",
+      "ca": "Currículums de Batxillerat i orientacions de les PAU de les 17 comunitats autònomes; entre ells:"
+     },
+     {
+      "es": "Orientaciones de Biología de la PAU de Andalucía, 2026-27: <a href=\"https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_biologia.pdf\">juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_biologia.pdf</a>",
+      "ca": "Orientacions de Biologia de la PAU d'Andalusia, 2026-27: <a href=\"https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_biologia.pdf\">juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_biologia.pdf</a>"
+     },
+     {
+      "es": "Modelo de examen de Biología de la PAU de Extremadura, 2025-26: <a href=\"https://vrestudiantes.unex.es/wp-content/uploads/sites/23/2026/02/2025_26_Biologia_ModeloExamen1.pdf\">vrestudiantes.unex.es/wp-content/uploads/sites/23/2026/02/2025_26_Biologia_ModeloExamen1.pdf</a>",
+      "ca": "Model d'examen de Biologia de la PAU d'Extremadura, 2025-26: <a href=\"https://vrestudiantes.unex.es/wp-content/uploads/sites/23/2026/02/2025_26_Biologia_ModeloExamen1.pdf\">vrestudiantes.unex.es/wp-content/uploads/sites/23/2026/02/2025_26_Biologia_ModeloExamen1.pdf</a>"
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Lengua",
+     "ca": "Llengua"
+    },
+    "citas": [
+     {
+      "es": "Diccionario panhispánico de dudas, «huésped»: <a href=\"https://www.rae.es/dpd/hu%C3%A9sped\">rae.es/dpd/hu%C3%A9sped</a>",
+      "ca": "Diccionario panhispánico de dudas, «huésped»: <a href=\"https://www.rae.es/dpd/hu%C3%A9sped\">rae.es/dpd/hu%C3%A9sped</a>"
+     },
+     {
+      "ca": "Viquipèdia: <a href=\"https://ca.wikipedia.org/wiki/Teoria_endosimbi%C3%B2tica\">ca.wikipedia.org/wiki/Teoria_endosimbi%C3%B2tica</a>, <a href=\"https://ca.wikipedia.org/wiki/Mitocondri\">ca.wikipedia.org/wiki/Mitocondri</a>, <a href=\"https://ca.wikipedia.org/wiki/Arqueus\">ca.wikipedia.org/wiki/Arqueus</a>, <a href=\"https://ca.wikipedia.org/wiki/Fissi%C3%B3_bin%C3%A0ria\">ca.wikipedia.org/wiki/Fissi%C3%B3_bin%C3%A0ria</a>"
+     },
+     {
+      "ca": "DECat (IEC), «llogater»: <a href=\"https://decat.iec.cat/documents/V/243.pdf\">decat.iec.cat/documents/V/243.pdf</a>"
+     },
+     {
+      "ca": "Softcatalà, «llogater»: <a href=\"https://www.softcatala.org/diccionari-angles-catala/paraula/llogater\">softcatala.org/diccionari-angles-catala/paraula/llogater</a>"
+     }
+    ]
+   }
+  ],
+  "articulos": [
+   {
+    "doi": "10.1126/science.aaa1193",
+    "cita": "Amunts, A., Brown, A., Toots, J., Scheres, S. H. W. y Ramakrishnan, V. (2015). The structure of the human mitochondrial ribosome. <i>Science</i>, <i>348</i>(6230), 95–98.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.3390/biology10070600",
+    "cita": "Anand, R., Reichert, A. S. y Kondadi, A. K. (2021). Emerging Roles of the MICOS Complex in Cristae Dynamics and Biogenesis. <i>Biology</i>, <i>10</i>(7), 600.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/j.cub.2015.07.055",
+    "cita": "Archibald, J. M. (2015). Endosymbiosis and Eukaryotic Cell Evolution. <i>Current Biology</i>, <i>25</i>(19), R911–R921.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/s0168-9525(02)02777-4",
+    "cita": "Archibald, J. M. y Keeling, P. J. (2002). Recycled plastids: a ‘green movement’ in eukaryotic evolution. <i>Trends in Genetics</i>, <i>18</i>(11), 577–584.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1105/tpc.160771",
+    "cita": "Bendich, A. J. (2004). Circular Chloroplast Chromosomes: The Grand Illusion. <i>The Plant Cell</i>, <i>16</i>(7), 1661–1666.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/s41559-018-0644-x",
+    "cita": "Betts, H. C., Puttick, M. N., Clark, J. W., Williams, T. A., Donoghue, P. C. J. y Pisani, D. (2018). Integrated genomic and fossil evidence illuminates life’s early evolution and eukaryote origin. <i>Nature Ecology &amp; Evolution</i>, <i>2</i>(10), 1556–1562.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.15252/embj.201695959",
+    "cita": "Bieri, P., Leibundgut, M., Saurer, M., Boehringer, D. y Ban, N. (2017). The complete structure of the chloroplast 70S ribosome in complex with translation factor pY. <i>The EMBO Journal</i>, <i>36</i>(4), 475–486.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1073/pnas.0400975101",
+    "cita": "Boussau, B., Karlberg, E. O., Frank, A. C., Legault, B.-A. y Andersson, S. G. E. (2004). Computational inference of scenarios for α-proteobacterial genome evolution. <i>Proceedings of the National Academy of Sciences</i>, <i>101</i>(26), 9722–9727.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1126/science.abe0511",
+    "cita": "Coleman, G. A., Davín, A. A., Mahendrarajah, T. A., Szánthó, L. L., Spang, A., Hugenholtz, P., Szöllősi, G. J. y Williams, T. A. (2021). A rooted phylogeny resolves early bacterial evolution. <i>Science</i>, <i>372</i>(6542), eabe0511.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/s41586-023-06186-2",
+    "cita": "Eme, L., Tamarit, D., Caceres, E. F., Stairs, C. W., De Anda, V., Schön, M. E., Seitz, K. W., Dombrowski, N., Lewis, W. H., Homa, F., Saw, J. H., Lombard, J., Nunoura, T., Li, W.-J., Hua, Z.-S., Chen, L.-X., Banfield, J. F., John, E. S., Reysenbach, A.-L., … Ettema, T. J. G. (2023). Inference and reconstruction of the heimdallarchaeial ancestry of eukaryotes. <i>Nature</i>, <i>618</i>(7967), 992–999.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1091/mbc.e16-07-0509",
+    "cita": "Gray, M. W. (2017). Lynn Margulis and the endosymbiont hypothesis: 50 years later. <i>Molecular Biology of the Cell</i>, <i>28</i>(10), 1285–1287.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/s41586-019-1916-6",
+    "cita": "Imachi, H., Nobu, M. K., Nakahara, N., Morono, Y., Ogawara, M., Takaki, Y., Takano, Y., Uematsu, K., Ikuta, T., Ito, M., Matsui, Y., Miyazaki, M., Murata, K., Saito, Y., Sakai, S., Song, C., Tasumi, E., Yamanaka, Y., Yamaguchi, T., … Takai, K. (2020). Isolation of an archaeon at the prokaryote–eukaryote interface. <i>Nature</i>, <i>577</i>(7791), 519–525.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41586-025-09808-z",
+    "cita": "Kay, C. J., Spang, A., Szöllősi, G. J., Pisani, D., Williams, T. A. y Donoghue, P. C. J. (2026). Dated gene duplications elucidate the evolutionary assembly of eukaryotes. <i>Nature</i>, <i>650</i>(8100), 129–140.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.7554/elife.103699",
+    "cita": "Marks, J., Young, E. y Hafner, M. (2026). Determining the off-target activity of antibiotics and novel translation initiation sites in mitochondria. <i>eLife</i>.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/s41586-018-0059-5",
+    "cita": "Martijn, J., Vosseberg, J., Guy, L., Offre, P. y Ettema, T. J. G. (2018). Deep mitochondrial origin outside the sampled alphaproteobacteria. <i>Nature</i>, <i>557</i>(7703), 101–105.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1080/09670269910001736342",
+    "cita": "Martin, W. y Kowallik, K. (1999). Annotated English translation of Mereschkowsky's 1905 paper ‘Über Natur und Ursprung der Chromatophoren im Pflanzenreiche’. <i>European Journal of Phycology</i>, <i>34</i>(3), 287–295.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/s41559-021-01638-2",
+    "cita": "Muñoz-Gómez, S. A., Susko, E., Williamson, K., Eme, L., Slamovits, C. H., Moreira, D., López-García, P. y Roger, A. J. (2022). Site-and-branch-heterogeneous analyses of an expanded dataset favour mitochondria as sister to known Alphaproteobacteria. <i>Nature Ecology &amp; Evolution</i>, <i>6</i>(3), 253–262.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1016/j.cub.2016.11.056",
+    "cita": "Ponce-Toledo, R. I., Deschamps, P., López-García, P., Zivanovic, Y., Benzerara, K. y Moreira, D. (2017). An Early-Branching Freshwater Cyanobacterium at the Origin of Plastids. <i>Current Biology</i>, <i>27</i>(3), 386–391.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1016/j.cub.2017.09.015",
+    "cita": "Roger, A. J., Muñoz-Gómez, S. A. y Kamikawa, R. (2017). The Origin and Diversification of Mitochondria. <i>Current Biology</i>, <i>27</i>(21), R1177–R1192.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/0022-5193(67)90079-3",
+    "cita": "Sagan, L. (1967). On the origin of mitosing cells. <i>Journal of Theoretical Biology</i>, <i>14</i>(3), 225–274.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/nature14447",
+    "cita": "Spang, A., Saw, J. H., Jørgensen, S. L., Zaremba-Niedzwiedzka, K., Martijn, J., Lind, A. E., van Eijk, R., Schleper, C., Guy, L. y Ettema, T. J. G. (2015). Complex archaea that bridge the gap between prokaryotes and eukaryotes. <i>Nature</i>, <i>521</i>(7551), 173–179.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/s41467-021-22044-z",
+    "cita": "Strassert, J. F. H., Irisarri, I., Williams, T. A. y Burki, F. (2021). A molecular timescale for eukaryote evolution with implications for the origin of red algal-derived plastids. <i>Nature Communications</i>, <i>12</i>(1), 1879.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1073/pnas.82.13.4443",
+    "cita": "Yang, D., Oyaizu, Y., Oyaizu, H., Olsen, G. J. y Woese, C. R. (1985). Mitochondrial origins. <i>Proceedings of the National Academy of Sciences</i>, <i>82</i>(13), 4443–4447.",
+    "leido": "referencia"
+   }
+  ]
+ },
+ "adn-proteina": {
+  "trabajo": [
+   [
+    {
+     "es": "Guion, dibujos y animación",
+     "ca": "Guió, dibuixos i animació"
+    },
+    "Claude Fable 5.2"
+   ],
+   [
+    {
+     "es": "Revisión científica",
+     "ca": "Revisió científica"
+    },
+    {
+     "es": "Claude Fable 5.2, en agentes independientes",
+     "ca": "Claude Fable 5.2, en agents independents"
+    }
+   ],
+   [
+    {
+     "es": "Música, compuesta por programa",
+     "ca": "Música, composta per programa"
+    },
+    "Claude Opus 5.5"
+   ],
+   [
+    {
+     "es": "Voz",
+     "ca": "Veu"
+    },
+    "Gemini"
+   ],
+   [
+    {
+     "es": "Traducción al catalán, automática y sin revisión profesional",
+     "ca": "Traducció al català, automàtica i sense revisió professional"
+    },
+    {
+     "es": "Claude Fable 5.2 y Claude Sonnet 5.5",
+     "ca": "Claude Fable 5.2 i Claude Sonnet 5.5"
+    }
+   ]
+  ],
+  "detalles": [
+   {
+    "es": "Sigue un gen real, el de la beta-globina. Las secuencias que se ven son las de las bases de datos, cotejadas base a base.",
+    "ca": "Segueix un gen real, el de la beta-globina. Les seqüències que es veuen són les de les bases de dades, comparades base a base."
+   },
+   {
+    "es": "En la música, cada base es una nota y cada pulso, un codón. El tema principal son los nueve primeros codones del gen.",
+    "ca": "En la música, cada base és una nota i cada pulsació, un codó. El tema principal són els nou primers codons del gen."
+   },
+   {
+    "es": "La revisión corrigió dos errores del guion. Uno decía que una bacteria recibe el gen humano de la insulina, y lo que recibe es una copia sin intrones.",
+    "ca": "La revisió va corregir dos errors del guió. L’un deia que un bacteri rep el gen humà de la insulina, i el que rep és una còpia sense introns."
+   }
+  ],
+  "secciones": [
+   {
+    "titulo": {
+     "es": "Referencias y bases de datos",
+     "ca": "Referències i bases de dades"
+    },
+    "citas": [
+     {
+      "es": "OpenStax, Biology 2e, capítulo 15 (el código genético, la transcripción, la maduración y la traducción): <a href=\"https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code\">openstax.org/books/biology-2e/pages/15-1-the-genetic-code</a>",
+      "ca": "OpenStax, Biology 2e, capítol 15 (el codi genètic, la transcripció, la maduració i la traducció): <a href=\"https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code\">openstax.org/books/biology-2e/pages/15-1-the-genetic-code</a>"
+     },
+     {
+      "es": "OpenStax, Anatomy and Physiology 2e, 18.3 (los glóbulos rojos): <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes\">openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes</a>",
+      "ca": "OpenStax, Anatomy and Physiology 2e, 18.3 (els glòbuls vermells): <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes\">openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes</a>"
+     },
+     {
+      "es": "NCBI, ARN mensajero de la beta-globina (NM_000518.5): <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000518.5\">ncbi.nlm.nih.gov/nuccore/NM_000518.5</a>",
+      "ca": "NCBI, RNA missatger de la beta-globina (NM_000518.5): <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000518.5\">ncbi.nlm.nih.gov/nuccore/NM_000518.5</a>"
+     },
+     {
+      "es": "NCBI, gen de la beta-globina (NG_059281.1): <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NG_059281.1\">ncbi.nlm.nih.gov/nuccore/NG_059281.1</a>",
+      "ca": "NCBI, gen de la beta-globina (NG_059281.1): <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NG_059281.1\">ncbi.nlm.nih.gov/nuccore/NG_059281.1</a>"
+     },
+     {
+      "es": "NCBI, ARN mensajero de la insulina (NM_000207.3): <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000207.3\">ncbi.nlm.nih.gov/nuccore/NM_000207.3</a>",
+      "ca": "NCBI, RNA missatger de la insulina (NM_000207.3): <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000207.3\">ncbi.nlm.nih.gov/nuccore/NM_000207.3</a>"
+     },
+     {
+      "es": "NCBI, el código genético estándar: <a href=\"https://ftp.ncbi.nih.gov/entrez/misc/data/gc.prt\">ftp.ncbi.nih.gov/entrez/misc/data/gc.prt</a>",
+      "ca": "NCBI, el codi genètic estàndard: <a href=\"https://ftp.ncbi.nih.gov/entrez/misc/data/gc.prt\">ftp.ncbi.nih.gov/entrez/misc/data/gc.prt</a>"
+     },
+     {
+      "es": "ClinVar, la mutación de la anemia falciforme: <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/15333/\">ncbi.nlm.nih.gov/clinvar/variation/15333/</a>",
+      "ca": "ClinVar, la mutació de l'anèmia falciforme: <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/15333/\">ncbi.nlm.nih.gov/clinvar/variation/15333/</a>"
+     },
+     {
+      "es": "ClinVar, la letra perdida (beta-talasemia): <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/15418/\">ncbi.nlm.nih.gov/clinvar/variation/15418/</a>",
+      "ca": "ClinVar, la lletra perduda (beta-talassèmia): <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/15418/\">ncbi.nlm.nih.gov/clinvar/variation/15418/</a>"
+     },
+     {
+      "es": "Ensembl, ENST00000335295: <a href=\"https://www.ensembl.org/Homo_sapiens/Transcript/Summary?t=ENST00000335295\">ensembl.org/Homo_sapiens/Transcript/Summary?t=ENST00000335295</a>",
+      "ca": "Ensembl, ENST00000335295: <a href=\"https://www.ensembl.org/Homo_sapiens/Transcript/Summary?t=ENST00000335295\">ensembl.org/Homo_sapiens/Transcript/Summary?t=ENST00000335295</a>"
+     },
+     {
+      "es": "UniProt, beta-globina (P68871): <a href=\"https://www.uniprot.org/uniprotkb/P68871/entry\">uniprot.org/uniprotkb/P68871/entry</a>",
+      "ca": "UniProt, beta-globina (P68871): <a href=\"https://www.uniprot.org/uniprotkb/P68871/entry\">uniprot.org/uniprotkb/P68871/entry</a>"
+     },
+     {
+      "es": "UniProt, alfa-globina (P69905): <a href=\"https://www.uniprot.org/uniprotkb/P69905/entry\">uniprot.org/uniprotkb/P69905/entry</a>",
+      "ca": "UniProt, alfa-globina (P69905): <a href=\"https://www.uniprot.org/uniprotkb/P69905/entry\">uniprot.org/uniprotkb/P69905/entry</a>"
+     },
+     {
+      "es": "GtRNAdb, genes humanos de ARN de transferencia: <a href=\"https://gtrnadb.ucsc.edu/genomes/eukaryota/Hsapi38/Hsapi38-summary.html\">gtrnadb.ucsc.edu/genomes/eukaryota/Hsapi38/Hsapi38-summary.html</a>",
+      "ca": "GtRNAdb, gens humans d'RNA de transferència: <a href=\"https://gtrnadb.ucsc.edu/genomes/eukaryota/Hsapi38/Hsapi38-summary.html\">gtrnadb.ucsc.edu/genomes/eukaryota/Hsapi38/Hsapi38-summary.html</a>"
+     },
+     {
+      "es": "UCSC Genome Browser, bandas de los cromosomas (GRCh38): <a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/cytoBand.txt.gz\">hgdownload.soe.ucsc.edu/goldenPath/hg38/database/cytoBand.txt.gz</a>",
+      "ca": "UCSC Genome Browser, bandes dels cromosomes (GRCh38): <a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/cytoBand.txt.gz\">hgdownload.soe.ucsc.edu/goldenPath/hg38/database/cytoBand.txt.gz</a>"
+     },
+     {
+      "es": "BioNumbers, ribosomas por célula: <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=107347\">bionumbers.hms.harvard.edu/bionumber.aspx?id=107347</a>, <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=107552\">bionumbers.hms.harvard.edu/bionumber.aspx?id=107552</a>",
+      "ca": "BioNumbers, ribosomes per cèl·lula: <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=107347\">bionumbers.hms.harvard.edu/bionumber.aspx?id=107347</a>, <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=107552\">bionumbers.hms.harvard.edu/bionumber.aspx?id=107552</a>"
+     },
+     {
+      "es": "BioNumbers, velocidad de la traducción: <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112744\">bionumbers.hms.harvard.edu/bionumber.aspx?id=112744</a>, <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=107785\">bionumbers.hms.harvard.edu/bionumber.aspx?id=107785</a>, <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=107783\">bionumbers.hms.harvard.edu/bionumber.aspx?id=107783</a>",
+      "ca": "BioNumbers, velocitat de la traducció: <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112744\">bionumbers.hms.harvard.edu/bionumber.aspx?id=112744</a>, <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=107785\">bionumbers.hms.harvard.edu/bionumber.aspx?id=107785</a>, <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=107783\">bionumbers.hms.harvard.edu/bionumber.aspx?id=107783</a>"
+     },
+     {
+      "es": "MedlinePlus Genetics, anemia falciforme: <a href=\"https://medlineplus.gov/genetics/condition/sickle-cell-disease/\">medlineplus.gov/genetics/condition/sickle-cell-disease/</a>",
+      "ca": "MedlinePlus Genetics, anèmia falciforme: <a href=\"https://medlineplus.gov/genetics/condition/sickle-cell-disease/\">medlineplus.gov/genetics/condition/sickle-cell-disease/</a>"
+     },
+     {
+      "es": "MedlinePlus, hemoglobina corpuscular media: <a href=\"https://medlineplus.gov/ency/article/003648.htm\">medlineplus.gov/ency/article/003648.htm</a>",
+      "ca": "MedlinePlus, hemoglobina corpuscular mitjana: <a href=\"https://medlineplus.gov/ency/article/003648.htm\">medlineplus.gov/ency/article/003648.htm</a>"
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Planes de estudio",
+     "ca": "Plans d'estudis"
+    },
+    "citas": [
+     {
+      "es": "Currículos de Bachillerato y orientaciones de las PAU de las 17 comunidades autónomas; entre ellos:",
+      "ca": "Currículums de Batxillerat i orientacions de les PAU de les 17 comunitats autònomes; entre ells:"
+     },
+     {
+      "es": "Real Decreto 243/2022, enseñanzas mínimas del Bachillerato: <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">boe.es/buscar/act.php?id=BOE-A-2022-5521</a>",
+      "ca": "Reial decret 243/2022, ensenyaments mínims del Batxillerat: <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">boe.es/buscar/act.php?id=BOE-A-2022-5521</a>"
+     },
+     {
+      "es": "Orientaciones de Biología de la PAU de Andalucía, 2026-27: <a href=\"https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_biologia.pdf\">juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_biologia.pdf</a>",
+      "ca": "Orientacions de Biologia de la PAU d'Andalusia, 2026-27: <a href=\"https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_biologia.pdf\">juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2026-2027-Orientaciones_biologia.pdf</a>"
+     },
+     {
+      "es": "Exámenes de Biología de la PAU de Andalucía, 2025: <a href=\"https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2025_biologia.zip\">juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2025_biologia.zip</a>",
+      "ca": "Exàmens de Biologia de la PAU d'Andalusia, 2025: <a href=\"https://www.juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2025_biologia.zip\">juntadeandalucia.es/economiaconocimientoempresasyuniversidad/sguit/examanes_anios_anteriores/selectividad/sel_2025_biologia.zip</a>"
+     },
+     {
+      "es": "Modelo de examen y orientaciones de Biología de la PAU de la Comunidad de Madrid, 2026-27: <a href=\"https://www.ucm.es/file/modelo-biologia-con-orientaciones-2026-27-def2\">ucm.es/file/modelo-biologia-con-orientaciones-2026-27-def2</a>",
+      "ca": "Model d'examen i orientacions de Biologia de la PAU de la Comunitat de Madrid, 2026-27: <a href=\"https://www.ucm.es/file/modelo-biologia-con-orientaciones-2026-27-def2\">ucm.es/file/modelo-biologia-con-orientaciones-2026-27-def2</a>"
+     }
+    ]
+   }
+  ],
+  "articulos": [
+   {
+    "doi": "10.1186/s12934-014-0141-0",
+    "cita": "Baeshen, N. A., Baeshen, M. N., Sheikh, A., Bora, R. S., Ahmed, M. M. M., Ramadan, H. A. I., Saini, K. S. y Redwan, E. M. (2014). Cell factories for insulin production. <i>Microbial Cell Factories</i>, <i>13</i>(1), 141.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/nrg3662",
+    "cita": "Bentley, D. L. (2014). Coupling mRNA processing with transcription in time and space. <i>Nature Reviews Genetics</i>, <i>15</i>(3), 163–175.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.76.1.106",
+    "cita": "Goeddel, D. V., Kleid, D. G., Bolivar, F., Heyneker, H. L., Yansura, D. G., Crea, R., Hirose, T., Kraszewski, A., Itakura, K. y Riggs, A. D. (1979). Expression in Escherichia coli of chemically synthesized genes for human insulin. <i>Proceedings of the National Academy of Sciences</i>, <i>76</i>(1), 106–110.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.80.8.2318",
+    "cita": "Goldsmith, M. E., Humphries, R. K., Ley, T., Cline, A., Kantor, J. A. y Nienhuis, A. W. (1983). \"Silent\" nucleotide substitution in a beta+-thalassemia globin gene activates splice site in coding sequence RNA. <i>Proceedings of the National Academy of Sciences</i>, <i>80</i>(8), 2318–2322.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1101/cshperspect.a011544",
+    "cita": "Hinnebusch, A. G. y Lorsch, J. R. (2012). The Mechanism of Eukaryotic Translation Initiation: New Insights and Challenges. <i>Cold Spring Harbor Perspectives in Biology</i>, <i>4</i>(10), a011544–a011544.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.cell.2011.10.002",
+    "cita": "Ingolia, N. T., Lareau, L. F. y Weissman, J. S. (2011). Ribosome Profiling of Mouse Embryonic Stem Cells Reveals the Complexity and Dynamics of Mammalian Proteomes. <i>Cell</i>, <i>147</i>(4), 789–802.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1080/19491034.2026.2675754",
+    "cita": "Kechagia, Z. y Medalia, O. (2026). High-resolution nuclear cell biology by cryo-electron tomography. <i>Nucleus</i>, <i>17</i>(1), 2675754.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.1083516",
+    "cita": "Kryukov, G. V., Castellano, S., Novoselov, S. V., Lobanov, A. V., Zehtab, O., Guigó, R. y Gladyshev, V. N. (2003). Characterization of Mammalian Selenoproteomes. <i>Science</i>, <i>300</i>(5624), 1439–1443.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1007/978-3-030-41769-7_12",
+    "cita": "Mandal, A. K., Mitra, A. y Das, R. (2020). Sickle Cell Hemoglobin. En <i>Vertebrate and Invertebrate Respiratory Proteins, Lipoproteins and other Body Fluid Proteins</i>, 297–322.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1042/bst20253022",
+    "cita": "Marintchev, A. (2025). Exploring the interaction dynamics of eukaryotic translation initiation factor 2. <i>Biochemical Society Transactions</i>, <i>53</i>(03), 593–602.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.abj6987",
+    "cita": "Nurk, S., Koren, S., Rhie, A., Rautiainen, M., Bzikadze, A. V., Mikheenko, A., Vollger, M. R., Altemose, N., Uralsky, L., Gershman, A., Aganezov, S., Hoyt, S. J., Diekhans, M., Logsdon, G. A., Alonge, M., Antonarakis, S. E., Borchers, M., Bouffard, G. G., Brooks, S. Y., … Phillippy, A. M. (2022). The complete sequence of a human genome. <i>Science</i>, <i>376</i>(6588), 44–53.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.aad9926",
+    "cita": "Proudfoot, N. J. (2016). Transcriptional termination in mammals: Stopping the RNA polymerase II juggernaut. <i>Science</i>, <i>352</i>(6291), aad9926.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/nar/gkw551",
+    "cita": "Ramanathan, A., Robb, G. B. y Chan, S.-H. (2016). mRNA capping: biological functions and applications. <i>Nucleic Acids Research</i>, <i>44</i>(16), 7511–7526.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1371/journal.pbio.1002533",
+    "cita": "Sender, R., Fuchs, S. y Milo, R. (2016). Revised Estimates for the Number of Human and Bacteria Cells in the Body. <i>PLOS Biology</i>, <i>14</i>(8), e1002533.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1073/pnas.49.1.122",
+    "cita": "Warner, J. R., Knopf, P. M. y Rich, A. (1963). A multiple ribosomal structure in protein synthesis. <i>Proceedings of the National Academy of Sciences</i>, <i>49</i>(1), 122–129.",
+    "leido": "referencia"
+   }
+  ]
+ },
+ "enzimas": {
+  "trabajo": [
+   [
+    {
+     "es": "Guion, dibujos y animación",
+     "ca": "Guió, dibuixos i animació"
+    },
+    {
+     "es": "Claude Fable 5.2 y Claude Opus 5.5",
+     "ca": "Claude Fable 5.2 i Claude Opus 5.5"
+    }
+   ],
+   [
+    {
+     "es": "Revisión científica",
+     "ca": "Revisió científica"
+    },
+    "Claude Fable 5.2"
+   ],
+   [
+    {
+     "es": "Música, compuesta por programa",
+     "ca": "Música, composta per programa"
+    },
+    "Claude Opus 5.5"
+   ],
+   [
+    {
+     "es": "Voz",
+     "ca": "Veu"
+    },
+    "Gemini 3.8 Flash TTS"
+   ],
+   [
+    {
+     "es": "Traducción al catalán, automática y sin revisión profesional",
+     "ca": "Traducció al català, automàtica i sense revisió professional"
+    },
+    {
+     "es": "Claude Fable 5.2 y Claude Sonnet 5.5",
+     "ca": "Claude Fable 5.2 i Claude Sonnet 5.5"
+    }
+   ]
+  ],
+  "detalles": [
+   {
+    "es": "El hilo es la catalasa humana, dibujada a partir de su estructura real, igual que la hexoquinasa, la hemoglobina y el ribosoma.",
+    "ca": "El fil és la catalasa humana, dibuixada a partir de la seva estructura real, igual que l’hexocinasa, l’hemoglobina i el ribosoma."
+   },
+   {
+    "es": "La enzima suena como un <i>handpan</i>, con un motivo de siete notas en compás de siete por ocho.",
+    "ca": "L’enzim sona com un <i>handpan</i>, amb un motiu de set notes en compàs de set per vuit."
+   },
+   {
+    "es": "La revisión del guion evitó un dibujo imposible: la catalasa no descompone un peróxido cada vez, sino dos seguidos. Con uno solo, los átomos no cuadraban.",
+    "ca": "La revisió del guió va evitar un dibuix impossible: la catalasa no descompon un peròxid cada vegada, sinó dos de seguits. Amb un de sol, els àtoms no quadraven."
+   }
+  ],
+  "secciones": [
+   {
+    "titulo": {
+     "es": "Libros de texto en abierto",
+     "ca": "Llibres de text en obert"
+    },
+    "citas": [
+     {
+      "es": "Clark, M. A., Douglas, M. y Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Secciones: <a href=\"https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells\">4.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/6-5-enzymes\">6.5</a>, <a href=\"https://openstax.org/books/biology-2e/pages/7-2-glycolysis\">7.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle\">7.3</a>, <a href=\"https://openstax.org/books/biology-2e/pages/7-7-regulation-of-cellular-respiration\">7.7</a>.",
+      "ca": "Clark, M. A., Douglas, M. i Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Seccions: <a href=\"https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells\">4.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/6-5-enzymes\">6.5</a>, <a href=\"https://openstax.org/books/biology-2e/pages/7-2-glycolysis\">7.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle\">7.3</a>, <a href=\"https://openstax.org/books/biology-2e/pages/7-7-regulation-of-cellular-respiration\">7.7</a>."
+     },
+     {
+      "es": "Flowers, P., Theopold, K., Langley, R. y Robinson, W. R. (2019). <i>Chemistry 2e</i>. OpenStax. Secciones: <a href=\"https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory\">12.5</a>, <a href=\"https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh\">14.2</a>.",
+      "ca": "Flowers, P., Theopold, K., Langley, R. i Robinson, W. R. (2019). <i>Chemistry 2e</i>. OpenStax. Seccions: <a href=\"https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory\">12.5</a>, <a href=\"https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh\">14.2</a>."
+     },
+     {
+      "es": "Parker, N., Schneegurt, M., Tu, A.-H. T., Lister, P. y Forster, B. M. (2016). <i>Microbiology</i>. OpenStax. Sección <a href=\"https://openstax.org/books/microbiology/pages/14-3-mechanisms-of-antibacterial-drugs\">14.3</a>.",
+      "ca": "Parker, N., Schneegurt, M., Tu, A.-H. T., Lister, P. i Forster, B. M. (2016). <i>Microbiology</i>. OpenStax. Secció <a href=\"https://openstax.org/books/microbiology/pages/14-3-mechanisms-of-antibacterial-drugs\">14.3</a>."
+     },
+     {
+      "es": "Betts, J. G. y otros (2022). <i>Anatomy and Physiology 2e</i>. OpenStax. Secciones: <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/23-4-the-stomach\">23.4</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/24-7-nutrition-and-diet\">24.7</a>.",
+      "ca": "Betts, J. G. i altres (2022). <i>Anatomy and Physiology 2e</i>. OpenStax. Seccions: <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/23-4-the-stomach\">23.4</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/24-7-nutrition-and-diet\">24.7</a>."
+     },
+     {
+      "es": "Jakubowski, H. y Flatt, P. <i>Fundamentals of Biochemistry</i>. LibreTexts. <a href=\"https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/06%3A_Enzyme_Activity\">Capítulo 6, Enzyme Activity</a>.",
+      "ca": "Jakubowski, H. i Flatt, P. <i>Fundamentals of Biochemistry</i>. LibreTexts. <a href=\"https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/06%3A_Enzyme_Activity\">Capítol 6, Enzyme Activity</a>."
+     },
+     "Bodner, G. <a href=\"https://chem.libretexts.org/Courses/BethuneCookman_University/B-CU%3A_CH-345_Quantitative_Analysis/CH345_Labs/Demonstrations_and_Techniques/Lecture_Demonstrations/Additional_Demos/The_Catalytic_Decomposition_of_Hydrogen_Peroxide\">The Catalytic Decomposition of Hydrogen Peroxide</a>. Chemistry LibreTexts."
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Bases de datos y organismos",
+     "ca": "Bases de dades i organismes"
+    },
+    "citas": [
+     {
+      "es": "UniProt: <a href=\"https://www.uniprot.org/uniprotkb/P04040/entry\">P04040</a> (catalasa humana), <a href=\"https://www.uniprot.org/uniprotkb/P19367/entry\">P19367</a> (hexoquinasa 1), <a href=\"https://www.uniprot.org/uniprotkb/P35557/entry\">P35557</a> (glucoquinasa), <a href=\"https://www.uniprot.org/uniprotkb/P60174/entry\">P60174</a> (triosa-fosfato isomerasa humana), <a href=\"https://www.uniprot.org/uniprotkb/P00942/entry\">P00942</a> (la de levadura), <a href=\"https://www.uniprot.org/uniprotkb/P0A858/entry\">P0A858</a> (la de <i>Escherichia coli</i>), <a href=\"https://www.uniprot.org/uniprotkb/P08237/entry\">P08237</a> (fosfofructoquinasa), <a href=\"https://www.uniprot.org/uniprotkb/P07477/entry\">P07477</a> (tripsina 1), <a href=\"https://www.uniprot.org/uniprotkb/P17538/entry\">P17538</a> (quimotripsinógeno B).",
+      "ca": "UniProt: <a href=\"https://www.uniprot.org/uniprotkb/P04040/entry\">P04040</a> (catalasa humana), <a href=\"https://www.uniprot.org/uniprotkb/P19367/entry\">P19367</a> (hexocinasa 1), <a href=\"https://www.uniprot.org/uniprotkb/P35557/entry\">P35557</a> (glucocinasa), <a href=\"https://www.uniprot.org/uniprotkb/P60174/entry\">P60174</a> (triosa-fosfat isomerasa humana), <a href=\"https://www.uniprot.org/uniprotkb/P00942/entry\">P00942</a> (la de llevat), <a href=\"https://www.uniprot.org/uniprotkb/P0A858/entry\">P0A858</a> (la d’<i>Escherichia coli</i>), <a href=\"https://www.uniprot.org/uniprotkb/P08237/entry\">P08237</a> (fosfofructocinasa), <a href=\"https://www.uniprot.org/uniprotkb/P07477/entry\">P07477</a> (tripsina 1), <a href=\"https://www.uniprot.org/uniprotkb/P17538/entry\">P17538</a> (quimotripsinogen B)."
+     },
+     "Goodsell, D. (2004). <a href=\"https://pdb101.rcsb.org/motm/57\">Catalase</a>. Molecule of the Month, PDB-101.",
+     "McDonald, A., Boyce, S. y Tipton, K. <a href=\"https://www.enzyme-database.org/\">ExplorEnz, The Enzyme Database</a>. IUBMB.",
+     "IUBMB. <a href=\"https://iubmb.qmul.ac.uk/enzyme/rules.html\">Enzyme Nomenclature: Classification and Nomenclature of Enzymes by the Reactions they Catalyse</a>.",
+     "NCBI. <a href=\"https://pubchem.ncbi.nlm.nih.gov/\">PubChem</a>.",
+     {
+      "es": "AEMPS, CIMA. <a href=\"https://cima.aemps.es/cima/dochtml/ft/40859/FT_40859.html\">Ficha técnica de Agua oxigenada Foret 3 %</a>.",
+      "ca": "AEMPS, CIMA. <a href=\"https://cima.aemps.es/cima/dochtml/ft/40859/FT_40859.html\">Fitxa tècnica d’Agua oxigenada Foret 3 %</a>."
+     },
+     "NASA. <a href=\"https://science.nasa.gov/universe/overview/\">Universe overview</a>."
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Estructuras dibujadas, del Protein Data Bank",
+     "ca": "Estructures dibuixades, del Protein Data Bank"
+    },
+    "citas": [
+     {
+      "es": "<a href=\"https://www.rcsb.org/structure/1DGF\">1DGF</a> (catalasa); <a href=\"https://www.rcsb.org/structure/3O08\">3O08</a> y <a href=\"https://www.rcsb.org/structure/3O8M\">3O8M</a> (hexoquinasa); <a href=\"https://www.rcsb.org/structure/2HHB\">2HHB</a> (hemoglobina); <a href=\"https://www.rcsb.org/structure/2DFD\">2DFD</a> (malato deshidrogenasa); <a href=\"https://www.rcsb.org/structure/1JJ2\">1JJ2</a> (ribosoma); <a href=\"https://www.rcsb.org/structure/2JK2\">2JK2</a>, <a href=\"https://www.rcsb.org/structure/1YPI\">1YPI</a> y <a href=\"https://www.rcsb.org/structure/1TRE\">1TRE</a> (triosa-fosfato isomerasa).",
+      "ca": "<a href=\"https://www.rcsb.org/structure/1DGF\">1DGF</a> (catalasa); <a href=\"https://www.rcsb.org/structure/3O08\">3O08</a> i <a href=\"https://www.rcsb.org/structure/3O8M\">3O8M</a> (hexocinasa); <a href=\"https://www.rcsb.org/structure/2HHB\">2HHB</a> (hemoglobina); <a href=\"https://www.rcsb.org/structure/2DFD\">2DFD</a> (malat deshidrogenasa); <a href=\"https://www.rcsb.org/structure/1JJ2\">1JJ2</a> (ribosoma); <a href=\"https://www.rcsb.org/structure/2JK2\">2JK2</a>, <a href=\"https://www.rcsb.org/structure/1YPI\">1YPI</a> i <a href=\"https://www.rcsb.org/structure/1TRE\">1TRE</a> (triosa-fosfat isomerasa)."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Planes de estudio",
+     "ca": "Plans d’estudi"
+    },
+    "citas": [
+     {
+      "es": "Real Decreto 243/2022, de 5 de abril, por el que se establecen la ordenación y las enseñanzas mínimas del Bachillerato. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>.",
+      "ca": "Reial decret 243/2022, de 5 d’abril, pel qual s’estableixen l’ordenació i els ensenyaments mínims del Batxillerat. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>."
+     },
+     {
+      "es": "Orientaciones y exámenes de Biología de las PAU de once comunidades autónomas.",
+      "ca": "Orientacions i exàmens de Biologia de les PAU d’onze comunitats autònomes."
+     }
+    ]
+   }
+  ],
+  "articulos": [
+   {
+    "doi": "10.1021/ja9018572",
+    "cita": "Alfonso-Prieto, M., Biarnés, X., Vidossich, P. y Rovira, C. (2009). The Molecular Mechanism of the Catalase Reaction. <i>Journal of the American Chemical Society</i>, <i>131</i>(33), 11751–11761.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1021/bi301491r",
+    "cita": "Amyes, T. L. y Richard, J. P. (2013). Specificity in Transition State Binding: The Pauling Model Revisited. <i>Biochemistry</i>, <i>52</i>(12), 2021–2035.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.90.24.11558",
+    "cita": "Baldauf, S. L. y Palmer, J. D. (1993). Animals and fungi are each other's closest relatives: congruent evidence from multiple proteins. <i>Proceedings of the National Academy of Sciences</i>, <i>90</i>(24), 11558–11562.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.7690155",
+    "cita": "Bartel, D. P. y Szostak, J. W. (1993). Isolation of New Ribozymes from a Large Pool of Random Sequences. <i>Science</i>, <i>261</i>(5127), 1411–1418.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1007/bf01477552",
+    "cita": "Becker, T. y Rapp, W. (1979). Characterization of human pepsin I obtained from purified gastric pepsinogen I. <i>Klinische Wochenschrift</i>, <i>57</i>(14), 711–718.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.75.10.4848",
+    "cita": "Bennett, W. S., Jr y Steitz, T. A. (1978). Glucose-induced conformational change in yeast hexokinase. <i>Proceedings of the National Academy of Sciences</i>, <i>75</i>(10), 4848–4852.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1042/bj1280617",
+    "cita": "Boveris, A., Oshino, N. y Chance, B. (1972). The cellular production of hydrogen peroxide. <i>Biochemical Journal</i>, <i>128</i>(3), 617–630.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1128/jb.98.1.289-297.1969",
+    "cita": "Brock, T. D. y Freeze, H. (1969). <i>Thermus aquaticus</i> gen. n. and sp. n., a Nonsporulating Extreme Thermophile. <i>Journal of Bacteriology</i>, <i>98</i>(1), 289–297.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1021/acs.jproteome.7b00025",
+    "cita": "Bryk, A. H. y Wiśniewski, J. R. (2017). Quantitative Analysis of Human Red Blood Cell Proteome. <i>Journal of Proteome Research</i>, <i>16</i>(8), 2752–2761.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.289.5481.878",
+    "cita": "Cech, T. R. (2000). The Ribosome Is a Ribozyme. <i>Science</i>, <i>289</i>(5481), 878–879.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nrm3695",
+    "cita": "Changeux, J.-P. (2013). 50 years of allosteric interactions: the twists and turns of the models. <i>Nature Reviews Molecular Cell Biology</i>, <i>14</i>(12), 819–829.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1128/jb.127.3.1550-1557.1976",
+    "cita": "Chien, A., Edgar, D. B. y Trela, J. M. (1976). Deoxyribonucleic acid polymerase from the extreme thermophile Thermus aquaticus. <i>Journal of Bacteriology</i>, <i>127</i>(3), 1550–1557.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1042/bj20091541",
+    "cita": "Cox, A. G., Winterbourn, C. C. y Hampton, M. B. (2010). Mitochondrial peroxiredoxin involvement in antioxidant defence and redox signalling. <i>Biochemical Journal</i>, <i>425</i>(2), 313–325.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nature12426",
+    "cita": "Crowe, S. A., Døssing, L. N., Beukes, N. J., Bau, M., Kruger, S. J., Frei, R. y Canfield, D. E. (2013). Atmospheric oxygenation three billion years ago. <i>Nature</i>, <i>501</i>(7468), 535–538.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.tibs.2010.05.001",
+    "cita": "Daniel, R. M. y Danson, M. J. (2010). A new understanding of how temperature affects the catalytic activity of enzymes. <i>Trends in Biochemical Sciences</i>, <i>35</i>(10), 584–591.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1111/febs.12598",
+    "cita": "Deichmann, U., Schuster, S., Mazat, J. y Cornish‐Bowden, A. (2014). Commemorating the 1913 Michaelis–Menten paper <i>Die Kinetik der Invertinwirkung</i>: three perspectives. <i>The FEBS Journal</i>, <i>281</i>(2), 435–463.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1006/jmbi.1995.0667",
+    "cita": "Egloff, M.-P., Cohen, P. T. W., Reinemer, P. y Barford, D. (1995). Crystal Structure of the Catalytic Subunit of Human Protein Phosphatase 1 and its Complex with Tungstate. <i>Journal of Molecular Biology</i>, <i>254</i>(5), 942–959.",
+    "leido": "resumen"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10421978/",
+    "cita": "Fallingborg, J. (1999). Intraluminal pH of the human gastrointestinal tract. <i>Danish Medical Bulletin</i>, <i>46</i>, 183–196.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1155/2013/512840",
+    "cita": "Feller, G. (2013). Psychrophilic Enzymes: From Folding to Function and Biotechnology. <i>Scientifica</i>, <i>2013</i>, 1–28.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/0022-2836(84)90472-8",
+    "cita": "Fermi, G., Perutz, M. F., Shaanan, B. y Fourme, R. (1984). The crystal structure of human deoxyhaemoglobin at 1.74 Å resolution. <i>Journal of Molecular Biology</i>, <i>175</i>(2), 159–174.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1073/pnas.95.19.11476",
+    "cita": "Fields, P. A. y Somero, G. N. (1998). Hot spots in cold adaptation: Localized increases in conformational flexibility in lactate dehydrogenase A <sub>4</sub> orthologs of Antarctic notothenioid fishes. <i>Proceedings of the National Academy of Sciences</i>, <i>95</i>(19), 11476–11481.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/0022-2836(85)90180-9",
+    "cita": "Fita, I. y Rossmann, M. G. (1985). The active center of catalase. <i>Journal of Molecular Biology</i>, <i>185</i>(1), 21–37.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1074/jbc.m111.287201",
+    "cita": "Freitas, M. O., Francisco, T., Rodrigues, T. A., Alencastre, I. S., Pinto, M. P., Grou, C. P., Carvalho, A. F., Fransen, M., Sá-Miranda, C. y Azevedo, J. E. (2011). PEX5 Protein Binds Monomeric Catalase Blocking Its Tetramerization and Releases It upon Binding the N-terminal Domain of PEX14. <i>Journal of Biological Chemistry</i>, <i>286</i>(47), 40509–40519.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.1608824114",
+    "cita": "Gumsley, A. P., Chamberlain, K. R., Bleeker, W., Söderlund, U., de Kock, M. O., Larsson, E. R. y Bekker, A. (2017). Timing and tempo of the Great Oxidation Event. <i>Proceedings of the National Academy of Sciences</i>, <i>114</i>(8), 1811–1816.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.0907195106",
+    "cita": "Hammes, G. G., Chang, Y.-C. y Oas, T. G. (2009). Conformational selection or induced fit: A flux description of reaction mechanism. <i>Proceedings of the National Academy of Sciences</i>, <i>106</i>(33), 13737–13741.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.1059344",
+    "cita": "Istvan, E. S. y Deisenhofer, J. (2001). Structural Mechanism for Statin Inhibition of HMG-CoA Reductase. <i>Science</i>, <i>292</i>(5519), 1160–1164.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1021/bi201284u",
+    "cita": "Johnson, K. A. y Goody, R. S. (2011). The Original Michaelis Constant: Translation of the 1913 Michaelis–Menten Paper. <i>Biochemistry</i>, <i>50</i>(39), 8264–8269.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/j.str.2004.02.005",
+    "cita": "Kamata, K., Mitsuya, M., Nishimura, T., Eiki, J.-I. y Nagata, Y. (2004). Structural Basis for Allosteric Regulation of the Monomeric Allosteric Enzyme Human Glucokinase. <i>Structure</i>, <i>12</i>(3), 429–438.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1146/annurev-biochem-030409-143718",
+    "cita": "Khersonsky, O. y Tawfik, D. S. (2010). Enzyme Promiscuity: A Mechanistic and Evolutionary Perspective. <i>Annual Review of Biochemistry</i>, <i>79</i>(1), 471–505.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/0092-8674(82)90414-7",
+    "cita": "Kruger, K., Grabowski, P. J., Zaug, A. J., Sands, J., Gottschling, D. E. y Cech, T. R. (1982). Self-splicing RNA: Autoexcision and autocyclization of the ribosomal RNA intervening sequence of tetrahymena. <i>Cell</i>, <i>31</i>(1), 147–157.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1074/jbc.m110.185850",
+    "cita": "Kuettner, E. B., Kettner, K., Keim, A., Svergun, D. I., Volke, D., Singer, D., Hoffmann, R., Müller, E.-C., Otto, A., Kriegel, T. M. y Sträter, N. (2010). Crystal Structure of Hexokinase KlHxk1 of <i>Kluyveromyces lactis</i>: A Molecular Basis for Understanding the Control of Yeast Hexokinase Functions via Covalent Modification and Oligomerization. <i>Journal of Biological Chemistry</i>, <i>285</i>(52), 41019–41033.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1002/prot.21956",
+    "cita": "Kuser, P., Cupri, F., Bleicher, L. y Polikarpov, I. (2008). Crystal structure of yeast hexokinase PI in complex with glucose: A classical “induced fit” example revised. <i>Proteins: Structure, Function, and Bioinformatics</i>, <i>72</i>(2), 731–740.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.0631607100",
+    "cita": "Lad, C., Williams, N. H. y Wolfenden, R. (2003). The rate of hydrolysis of phosphomonoester dianions and the exceptional catalytic proficiencies of protein and inositol phosphatases. <i>Proceedings of the National Academy of Sciences</i>, <i>100</i>(10), 5607–5610.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1101/gr.2.4.275",
+    "cita": "Lawyer, F. C., Stoffel, S., Saiki, R. K., Chang, S. Y., Landre, P. A., Abramson, R. D. y Gelfand, D. H. (1993). High-level expression, purification, and enzymatic characterization of full-length Thermus aquaticus DNA polymerase and a truncated form deficient in 5' to 3' exonuclease activity. <i>Genome Research</i>, <i>2</i>(4), 275–287.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.0809838105",
+    "cita": "Lewis, C. A., Jr. y Wolfenden, R. (2008). Uroporphyrinogen decarboxylation as a benchmark for the catalytic proficiency of enzymes. <i>Proceedings of the National Academy of Sciences</i>, <i>105</i>(45), 17328–17333.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1002/anie.199423641",
+    "cita": "Lichtenthaler, F. W. (1995). 100 Years “Schlüssel‐Schloss‐Prinzip”: What Made Emil Fischer Use this Analogy? <i>Angewandte Chemie International Edition in English</i>, <i>33</i>(23-24), 2364–2374.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/nature13068",
+    "cita": "Lyons, T. W., Reinhard, C. T. y Planavsky, N. J. (2014). The rise of oxygen in Earth’s early ocean and atmosphere. <i>Nature</i>, <i>506</i>(7488), 307–315.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/0968-0004(92)90247-7",
+    "cita": "Marsh, J. J. y Lebherz, H. G. (1992). Fructose-bisphosphate aldolases: an evolutionary history. <i>Trends in Biochemical Sciences</i>, <i>17</i>(3), 110–113.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1002/prot.1092",
+    "cita": "Melik‐Adamyan, W., Bravo, J., Carpena, X., Switala, J., Maté, M. J., Fita, I. y Loewen, P. C. (2001). Substrate flow in catalases deduced from the crystal structures of active site variants of HPII from <i>Escherichia coli</i>. <i>Proteins: Structure, Function, and Bioinformatics</i>, <i>44</i>(3), 270–281.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.030409797",
+    "cita": "Miller, B. G., Hassell, A. M., Wolfenden, R., Milburn, M. V. y Short, S. A. (2000). Anatomy of a proficient enzyme: The structure of orotidine 5′-monophosphate decarboxylase in the presence and absence of a potential transition state analog. <i>Proceedings of the National Academy of Sciences</i>, <i>97</i>(5), 2011–2016.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1007/bf01003444",
+    "cita": "Nakae, Y. y Shono, M. (1984). Kinetic behaviour of succinate dehydrogenase of three fibre types in skeletal muscle. I. Effects of temperature and a competitive inhibitor. <i>The Histochemical Journal</i>, <i>16</i>(11), 1207–1217.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1155/2019/9613090",
+    "cita": "Nandi, A., Yan, L.-J., Jana, C. K. y Das, N. (2019). Role of Catalase in Oxidative Stress- and Age-Associated Degenerative Diseases. <i>Oxidative Medicine and Cellular Longevity</i>, <i>2019</i>, 1–19.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.289.5481.920",
+    "cita": "Nissen, P., Hansen, J., Ban, N., Moore, P. B. y Steitz, T. A. (2000). The Structural Basis of Ribosome Activity in Peptide Bond Synthesis. <i>Science</i>, <i>289</i>(5481), 920–930.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.jsb.2014.11.005",
+    "cita": "Orlando, B. J., Lucido, M. J. y Malkowski, M. G. (2015). The structure of ibuprofen bound to cyclooxygenase-2. <i>Journal of Structural Biology</i>, <i>189</i>(1), 62–66.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1089/153110702753621321",
+    "cita": "Pavlov, A. A. y Kasting, J. F. (2002). Mass-Independent Fractionation of Sulfur Isotopes in Archean Sediments: Strong Evidence for an Anoxic Archean Atmosphere. <i>Astrobiology</i>, <i>2</i>(1), 27–41.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.1258410",
+    "cita": "Planavsky, N. J., Reinhard, C. T., Wang, X., Thomson, D., McGoldrick, P., Rainbird, R. H., Johnson, T., Fischer, W. W. y Lyons, T. W. (2014). Low Mid-Proterozoic atmospheric oxygen levels and the delayed rise of animals. <i>Science</i>, <i>346</i>(6209), 635–638.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41586-021-03393-7",
+    "cita": "Poulton, S. W., Bekker, A., Cumming, V. M., Zerkle, A. L., Canfield, D. E. y Johnston, D. T. (2021). A 200-million-year delay in permanent atmospheric oxygenation. <i>Nature</i>, <i>592</i>(7853), 232–236.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1161/circresaha.121.320717",
+    "cita": "Prag, H. A., Aksentijevic, D., Dannhorn, A., Giles, A. V., Mulvey, J. F., Sauchanka, O., Du, L., Bates, G., Reinhold, J., Kula-Alwar, D., Xu, Z., Pellerin, L., Goodwin, R. J. A., Murphy, M. P. y Krieg, T. (2022). Ischemia-Selective Cardioprotection by Malonate for Ischemia/Reperfusion Injury. <i>Circulation Research</i>, <i>131</i>(6), 528–541.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1006/jmbi.1999.3458",
+    "cita": "Putnam, C. D., Arvai, A. S., Bourne, Y. y Tainer, J. A. (2000). Active and inhibited human catalase structures: ligand and NADPH binding and catalytic mechanism 1 1Edited by R. Huber. <i>Journal of Molecular Biology</i>, <i>296</i>(1), 295–309.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.7809611",
+    "cita": "Radzicka, A. y Wolfenden, R. (1995). A Proficient Enzyme. <i>Science</i>, <i>267</i>(5194), 90–93.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.72.8.3073",
+    "cita": "Roth, G. J., Stanford, N. y Majerus, P. W. (1975). Acetylation of prostaglandin synthase by aspirin. <i>Proceedings of the National Academy of Sciences</i>, <i>72</i>(8), 3073–3076.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/protein/7.1.57",
+    "cita": "Rypniewski, W. R., Perrakis, A., Vorgias, C. E. y Wilson, K. S. (1994). Evolutionary divergence and conservation of trypsin. <i>\"Protein Engineering, Design and Selection\"</i>, <i>7</i>(1), 57–64.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.2448875",
+    "cita": "Saiki, R. K., Gelfand, D. H., Stoffel, S., Scharf, S. J., Higuchi, R., Horn, G. T., Mullis, K. B. y Erlich, H. A. (1988). Primer-Directed Enzymatic Amplification of DNA with a Thermostable DNA Polymerase. <i>Science</i>, <i>239</i>(4839), 487–491.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.7532321",
+    "cita": "Spence, R. A., Kati, W. M., Anderson, K. S. y Johnson, K. A. (1995). Mechanism of Inhibition of HIV-1 Reverse Transcriptase by Nonnucleoside Inhibitors. <i>Science</i>, <i>267</i>(5200), 988–993.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/s0003-9861(02)00049-8",
+    "cita": "Switala, J. y Loewen, P. C. (2002). Diversity of properties among catalases. <i>Archives of Biochemistry and Biophysics</i>, <i>401</i>(2), 145–154.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.54.4.1133",
+    "cita": "Tipper, D. J. y Strominger, J. L. (1965). Mechanism of action of penicillins: a proposal based on their structural similarity to acyl-D-alanyl-D-alanine. <i>Proceedings of the National Academy of Sciences</i>, <i>54</i>(4), 1133–1141.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1016/j.febslet.2006.12.037",
+    "cita": "Vlasits, J., Jakopitsch, C., Schwanninger, M., Holubar, P. y Obinger, C. (2007). Hydrogen peroxide oxidation by catalase‐peroxidase follows a non‐scrambling mechanism. <i>FEBS Letters</i>, <i>581</i>(2), 320–324.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nature14405",
+    "cita": "Webb, B. A., Forouhar, F., Szu, F.-E., Seetharaman, J., Tong, L. y Barber, D. L. (2015). Structures of human phosphofructokinase-1 and atomic basis of cancer-associated mutations. <i>Nature</i>, <i>523</i>(7558), 111–114.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1007/bf01732468",
+    "cita": "White, H. B., III. (1976). Coenzymes as fossils of an earlier metabolic state. <i>Journal of Molecular Evolution</i>, <i>7</i>(2), 101–104.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1021/bi00018a011",
+    "cita": "Xu, L. Z., Weber, I. T., Harrison, R. W., Gidh-Jain, M. y Pilkis, S. J. (1995). Sugar Specificity of Human .beta.-Cell Glucokinase: Correlation of Molecular Models with Kinetic Measurements. <i>Biochemistry</i>, <i>34</i>(18), 6083–6092.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1089/ars.2008.2046",
+    "cita": "Zamocky, M., Furtmüller, P. G. y Obinger, C. (2008). Evolution of Catalases from Bacteria to Humans. <i>Antioxidants &amp; Redox Signaling</i>, <i>10</i>(9), 1527–1548.",
+    "leido": "resumen"
+   }
+  ]
+ },
+ "inmunidad-innata": {
+  "trabajo": [
+   [
+    {
+     "es": "Guion, dibujos y animación",
+     "ca": "Guió, dibuixos i animació"
+    },
+    {
+     "es": "Claude Fable 5.2, Claude Opus 5.5 y Claude Opus 5.6",
+     "ca": "Claude Fable 5.2, Claude Opus 5.5 i Claude Opus 5.6"
+    }
+   ],
+   [
+    {
+     "es": "Revisión científica",
+     "ca": "Revisió científica"
+    },
+    "Claude Fable 5.2"
+   ],
+   [
+    {
+     "es": "Música, compuesta por programa",
+     "ca": "Música, composta per programa"
+    },
+    "Claude Opus 5.6"
+   ],
+   [
+    {
+     "es": "Voz",
+     "ca": "Veu"
+    },
+    "Gemini 3.8 Flash TTS"
+   ],
+   [
+    {
+     "es": "Traducción al catalán, automática y sin revisión profesional",
+     "ca": "Traducció al català, automàtica i sense revisió professional"
+    },
+    {
+     "es": "Claude Fable 5.2 y Claude Sonnet 5.5",
+     "ca": "Claude Fable 5.2 i Claude Sonnet 5.5"
+    }
+   ]
+  ],
+  "detalles": [
+   {
+    "es": "Todo el vídeo sigue un pinchazo con la espina de un rosal, que mete un estafilococo bajo la piel. El caso se parece al de un modelo de examen de Extremadura.",
+    "ca": "Tot el vídeo segueix una punxada amb l’espina d’un roser, que fica un estafilococ sota la pell. El cas s’assembla al d’un model d’examen d’Extremadura."
+   },
+   {
+    "es": "El final vuelve a la espina: en 1882, Méchnikov clavó espinas de rosal a larvas de estrella de mar y vio cómo las rodeaban las células.",
+    "ca": "El final torna a l’espina: el 1882, Métxnikov va clavar espines de roser a larves d’estrella de mar i va veure com les envoltaven les cèl·lules."
+   },
+   {
+    "es": "La revisión encontró cinco errores en el guion, como situar la inflamación en los capilares, cuando el plasma y los leucocitos salen por las vénulas.",
+    "ca": "La revisió va trobar cinc errors al guió, com ara situar la inflamació als capil·lars, quan el plasma i els leucòcits surten per les vènules."
+   }
+  ],
+  "secciones": [
+   {
+    "titulo": {
+     "es": "Libros de texto en abierto",
+     "ca": "Llibres de text en obert"
+    },
+    "citas": [
+     {
+      "es": "Parker, N., Schneegurt, M., Tu, A.-H. T., Lister, P. y Forster, B. M. (2016). <i>Microbiology</i>. OpenStax. Secciones: <a href=\"https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells\">3.3</a>, <a href=\"https://openstax.org/books/microbiology/pages/15-1-characteristics-of-infectious-disease\">15.1</a>, <a href=\"https://openstax.org/books/microbiology/pages/15-2-how-pathogens-cause-disease\">15.2</a>, <a href=\"https://openstax.org/books/microbiology/pages/17-1-physical-defenses\">17.1</a>, <a href=\"https://openstax.org/books/microbiology/pages/17-2-chemical-defenses\">17.2</a>, <a href=\"https://openstax.org/books/microbiology/pages/17-3-cellular-defenses\">17.3</a>, <a href=\"https://openstax.org/books/microbiology/pages/17-4-pathogen-recognition-and-phagocytosis\">17.4</a>, <a href=\"https://openstax.org/books/microbiology/pages/17-5-inflammation-and-fever\">17.5</a>, <a href=\"https://openstax.org/books/microbiology/pages/21-2-bacterial-infections-of-the-skin-and-eyes\">21.2</a>.",
+      "ca": "Parker, N., Schneegurt, M., Tu, A.-H. T., Lister, P. i Forster, B. M. (2016). <i>Microbiology</i>. OpenStax. Seccions: <a href=\"https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells\">3.3</a>, <a href=\"https://openstax.org/books/microbiology/pages/15-1-characteristics-of-infectious-disease\">15.1</a>, <a href=\"https://openstax.org/books/microbiology/pages/15-2-how-pathogens-cause-disease\">15.2</a>, <a href=\"https://openstax.org/books/microbiology/pages/17-1-physical-defenses\">17.1</a>, <a href=\"https://openstax.org/books/microbiology/pages/17-2-chemical-defenses\">17.2</a>, <a href=\"https://openstax.org/books/microbiology/pages/17-3-cellular-defenses\">17.3</a>, <a href=\"https://openstax.org/books/microbiology/pages/17-4-pathogen-recognition-and-phagocytosis\">17.4</a>, <a href=\"https://openstax.org/books/microbiology/pages/17-5-inflammation-and-fever\">17.5</a>, <a href=\"https://openstax.org/books/microbiology/pages/21-2-bacterial-infections-of-the-skin-and-eyes\">21.2</a>."
+     },
+     {
+      "es": "Clark, M. A., Douglas, M. y Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Secciones: <a href=\"https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells\">4.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/42-1-innate-immune-response\">42.1</a>, <a href=\"https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response\">42.2</a>.",
+      "ca": "Clark, M. A., Douglas, M. i Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Seccions: <a href=\"https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells\">4.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/42-1-innate-immune-response\">42.1</a>, <a href=\"https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response\">42.2</a>."
+     },
+     {
+      "es": "Betts, J. G. y otros (2022). <i>Anatomy and Physiology 2e</i>. OpenStax. Secciones: <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin\">5.1</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/5-2-accessory-structures-of-the-skin\">5.2</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system\">13.2</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/18-2-production-of-the-formed-elements\">18.2</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/18-4-leukocytes-and-platelets\">18.4</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels\">20.1</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems\">21.1</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/21-2-barrier-defenses-and-the-innate-immune-response\">21.2</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system\">22.1</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/23-3-the-mouth-pharynx-and-esophagus\">23.3</a>.",
+      "ca": "Betts, J. G. i altres (2022). <i>Anatomy and Physiology 2e</i>. OpenStax. Seccions: <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin\">5.1</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/5-2-accessory-structures-of-the-skin\">5.2</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system\">13.2</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/18-2-production-of-the-formed-elements\">18.2</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/18-4-leukocytes-and-platelets\">18.4</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels\">20.1</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems\">21.1</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/21-2-barrier-defenses-and-the-innate-immune-response\">21.2</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system\">22.1</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/23-3-the-mouth-pharynx-and-esophagus\">23.3</a>."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Textos de los autores y de la Fundación Nobel",
+     "ca": "Textos dels autors i de la Fundació Nobel"
+    },
+    "citas": [
+     {
+      "es": "Celso, A. C. <i>De medicina</i>, <a href=\"https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Celsus/3*.html\">libro III</a> (trad. W. G. Spencer, 1935). Loeb Classical Library.",
+      "ca": "Cels, A. C. <i>De medicina</i>, <a href=\"https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Celsus/3*.html\">llibre III</a> (trad. W. G. Spencer, 1935). Loeb Classical Library."
+     },
+     {
+      "es": "Méchnikov, I. (1908). <a href=\"https://www.nobelprize.org/prizes/medicine/1908/mechnikov/lecture/\">On the Present State of the Question of Immunity in Infectious Diseases</a>. Conferencia Nobel.",
+      "ca": "Métxnikov, I. (1908). <a href=\"https://www.nobelprize.org/prizes/medicine/1908/mechnikov/lecture/\">On the Present State of the Question of Immunity in Infectious Diseases</a>. Conferència Nobel."
+     },
+     "Metchnikoff, O. (1921). <i><a href=\"https://archive.org/details/lifeofeliemetchn00mechiala\">Life of Elie Metchnikoff, 1845–1916</a></i>. Constable.",
+     {
+      "es": "Nobel Prize Outreach. <a href=\"https://www.nobelprize.org/prizes/medicine/1919/speedread/\">Speed read: Complementary forces</a> (premio de 1919).",
+      "ca": "Nobel Prize Outreach. <a href=\"https://www.nobelprize.org/prizes/medicine/1919/speedread/\">Speed read: Complementary forces</a> (premi de 1919)."
+     },
+     {
+      "es": "Asamblea Nobel del Instituto Karolinska (2011). <a href=\"https://www.nobelprize.org/prizes/medicine/2011/press-release/\">Nota de prensa</a> e <a href=\"https://www.nobelprize.org/prizes/medicine/2011/advanced-information/\">información avanzada</a> del premio Nobel de Fisiología o Medicina.",
+      "ca": "Assemblea Nobel de l’Institut Karolinska (2011). <a href=\"https://www.nobelprize.org/prizes/medicine/2011/press-release/\">Nota de premsa</a> i <a href=\"https://www.nobelprize.org/prizes/medicine/2011/advanced-information/\">informació avançada</a> del premi Nobel de Fisiologia o Medicina."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Bases de datos y organismos",
+     "ca": "Bases de dades i organismes"
+    },
+    "citas": [
+     "CDC. <a href=\"https://www.cdc.gov/staphylococcus-aureus/about/index.html\">About <i>Staphylococcus aureus</i></a>.",
+     "CDC. <a href=\"https://www.cdc.gov/sporotrichosis/about/index.html\">About Sporotrichosis</a>.",
+     "CDC, DPDx. <a href=\"https://www.cdc.gov/dpdx/strongyloidiasis/index.html\">Strongyloidiasis</a>; <a href=\"https://www.cdc.gov/dpdx/trypanosomiasisafrican/index.html\">African Trypanosomiasis</a>.",
+     "NIST, Computational Chemistry Comparison and Benchmark Database: <a href=\"https://cccbdb.nist.gov/exp2x.asp?casno=7790923\">HOCl</a>, <a href=\"https://cccbdb.nist.gov/exp2x.asp?casno=7722841\">H<sub>2</sub>O<sub>2</sub></a>.",
+     {
+      "es": "UniProt: <a href=\"https://www.uniprot.org/uniprotkb/P61626/entry\">P61626</a> (lisozima C humana), <a href=\"https://www.uniprot.org/uniprotkb/P08953/entry\">P08953</a> (Toll), <a href=\"https://www.uniprot.org/uniprotkb/Q9FL28/entry\">Q9FL28</a> (FLS2), <a href=\"https://www.uniprot.org/uniprotkb/Q94F62/entry\">Q94F62</a> (BAK1).",
+      "ca": "UniProt: <a href=\"https://www.uniprot.org/uniprotkb/P61626/entry\">P61626</a> (lisozim C humà), <a href=\"https://www.uniprot.org/uniprotkb/P08953/entry\">P08953</a> (Toll), <a href=\"https://www.uniprot.org/uniprotkb/Q9FL28/entry\">Q9FL28</a> (FLS2), <a href=\"https://www.uniprot.org/uniprotkb/Q94F62/entry\">Q94F62</a> (BAK1)."
+     },
+     "<a href=\"https://timetree.org/\">TimeTree</a>.",
+     "SIB, ViralZone. <a href=\"https://viralzone.expasy.org/223\"><i>Orthomyxoviridae</i></a>.",
+     "VetBact. <a href=\"https://www.vetbact.org/?artid=286\"><i>Neisseria meningitidis</i></a>."
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Estructuras dibujadas, del Protein Data Bank",
+     "ca": "Estructures dibuixades, del Protein Data Bank"
+    },
+    "citas": [
+     {
+      "es": "<a href=\"https://www.rcsb.org/structure/1LZ1\">1LZ1</a> (lisozima); <a href=\"https://www.rcsb.org/structure/2Z7X\">2Z7X</a> (TLR2 con TLR1); <a href=\"https://www.rcsb.org/structure/6H04\">6H04</a> (poro del complemento); <a href=\"https://www.rcsb.org/structure/8GZ3\">8GZ3</a> (NADPH oxidasa); <a href=\"https://www.rcsb.org/structure/1CXP\">1CXP</a> (mieloperoxidasa); <a href=\"https://www.rcsb.org/structure/1DGF\">1DGF</a> (catalasa); <a href=\"https://www.rcsb.org/structure/1RUZ\">1RUZ</a> (hemaglutinina); <a href=\"https://www.rcsb.org/structure/4LXR\">4LXR</a> (Toll con Spätzle); <a href=\"https://www.rcsb.org/structure/4MN8\">4MN8</a> (FLS2); <a href=\"https://www.rcsb.org/structure/5F9H\">5F9H</a> (RIG-I).",
+      "ca": "<a href=\"https://www.rcsb.org/structure/1LZ1\">1LZ1</a> (lisozim); <a href=\"https://www.rcsb.org/structure/2Z7X\">2Z7X</a> (TLR2 amb TLR1); <a href=\"https://www.rcsb.org/structure/6H04\">6H04</a> (porus del complement); <a href=\"https://www.rcsb.org/structure/8GZ3\">8GZ3</a> (NADPH oxidasa); <a href=\"https://www.rcsb.org/structure/1CXP\">1CXP</a> (mieloperoxidasa); <a href=\"https://www.rcsb.org/structure/1DGF\">1DGF</a> (catalasa); <a href=\"https://www.rcsb.org/structure/1RUZ\">1RUZ</a> (hemaglutinina); <a href=\"https://www.rcsb.org/structure/4LXR\">4LXR</a> (Toll amb Spätzle); <a href=\"https://www.rcsb.org/structure/4MN8\">4MN8</a> (FLS2); <a href=\"https://www.rcsb.org/structure/5F9H\">5F9H</a> (RIG-I)."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Planes de estudio",
+     "ca": "Plans d’estudi"
+    },
+    "citas": [
+     {
+      "es": "Real Decreto 243/2022, de 5 de abril, por el que se establecen la ordenación y las enseñanzas mínimas del Bachillerato. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>.",
+      "ca": "Reial decret 243/2022, de 5 d’abril, pel qual s’estableixen l’ordenació i els ensenyaments mínims del Batxillerat. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>."
+     },
+     {
+      "es": "Criterios, orientaciones y modelos de Biología de las PAU de Andalucía, Extremadura, Madrid y Murcia.",
+      "ca": "Criteris, orientacions i models de Biologia de les PAU d’Andalusia, Catalunya, Extremadura, Madrid i Múrcia."
+     }
+    ]
+   }
+  ],
+  "articulos": [
+   {
+    "doi": "10.1016/0092-8674(85)90274-0",
+    "cita": "Anderson, K. V., Jürgens, G. y Nüsslein-Volhard, C. (1985). Establishment of dorsal-ventral polarity in the Drosophila embryo: Genetic studies on the role of the Toll gene product. <i>Cell</i>, <i>42</i>(3), 779–789.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/ni1253",
+    "cita": "Ausubel, F. M. (2005). Are innate immune signaling pathways in plants and animals conserved? <i>Nature Immunology</i>, <i>6</i>(10), 973–979.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1111/j.1365-2958.2004.04446.x",
+    "cita": "Bera, A., Herbert, S., Jakob, A., Vollmer, W. y Götz, F. (2005). Why are pathogenic staphylococci so lysozyme resistant? The peptidoglycan <i>O</i> ‐acetyltransferase OatA is the major determinant for lysozyme resistance of <i>Staphylococcus aureus</i>. <i>Molecular Microbiology</i>, <i>55</i>(3), 778–787.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1111/cmi.12170",
+    "cita": "Berends, E. T. M., Dekkers, J. F., Nijland, R., Kuipers, A., Soppe, J. A., van Strijp, J. A. G. y Rooijakkers, S. H. M. (2013). Distinct localization of the complement C5b-9 complex on Gram-positive bacteria. <i>Cellular Microbiology</i>, <i>15</i>(12), 1955–1968.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/molbev/msy050",
+    "cita": "Brennan, J. J. y Gilmore, T. D. (2018). Evolutionary Origins of Toll-like Receptor Signaling. <i>Molecular Biology and Evolution</i>, <i>35</i>(7), 1576–1587.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.1092385",
+    "cita": "Brinkmann, V., Reichard, U., Goosmann, C., Fauler, B., Uhlemann, Y., Weiss, D. S., Weinrauch, Y. y Zychlinsky, A. (2004). Neutrophil Extracellular Traps Kill Bacteria. <i>Science</i>, <i>303</i>(5663), 1532–1535.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nrmicro1098",
+    "cita": "Brogden, K. A. (2005). Antimicrobial peptides: pore formers or metabolic inhibitors in bacteria? <i>Nature Reviews Microbiology</i>, <i>3</i>(3), 238–250.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.1143991",
+    "cita": "Chen, G., Zhuchenko, O. y Kuspa, A. (2007). Immune-like Phagocyte Activity in the Social Amoeba. <i>Science</i>, <i>317</i>(5838), 678–681.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.3109/03009734.2015.1064501",
+    "cita": "Claesson-Welsh, L. (2015). Vascular permeability—the essentials. <i>Upsala Journal of Medical Sciences</i>, <i>120</i>(3), 135–143.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1128/jb.01524-06",
+    "cita": "Cosgrove, K., Coutts, G., Jonsson, I.-M., Tarkowski, A., Kokai-Kun, J. F., Mond, J. J. y Foster, S. J. (2007). Catalase (KatA) and Alkyl Hydroperoxide Reductase (AhpC) Have Compensatory Roles in Peroxide Stress Resistance and Are Required for Survival, Persistence, and Nasal Colonization in <i>Staphylococcus aureus</i>. <i>Journal of Bacteriology</i>, <i>189</i>(3), 1025–1035.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1172/jci108517",
+    "cita": "Dancey, J. T., Deubelbeiss, K. A., Harker, L. A. y Finch, C. A. (1976). Neutrophil kinetics in man. <i>Journal of Clinical Investigation</i>, <i>58</i>(3), 705–715.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.1248943",
+    "cita": "Diebolder, C. A., Beurskens, F. J., de Jong, R. N., Koning, R. I., Strumane, K., Lindorfer, M. A., Voorhorst, M., Ugurlar, D., Rosati, S., Heck, A. J. R., van de Winkel, J. G. J., Wilson, I. A., Koster, A. J., Taylor, R. P., Ollmann Saphire, E., Burton, D. R., Schuurman, J., Gros, P. y Parren, P. W. H. I. (2014). Complement Is Activated by IgG Hexamers Assembled at the Cell Surface. <i>Science</i>, <i>343</i>(6176), 1260–1263.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.cub.2015.09.066",
+    "cita": "dos Reis, M., Thawornwattana, Y., Angelis, K., Telford, M. J., Donoghue, P. C. J. y Yang, Z. (2015). Uncertainty in the Timing of Origin of Animals and the Limits of Precision in Molecular Timescales. <i>Current Biology</i>, <i>25</i>(22), 2939–2950.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1128/cdli.12.3.387-398.2005",
+    "cita": "Dryla, A., Prustomersky, S., Gelbmann, D., Hanner, M., Bettinger, E., Kocsis, B., Kustos, T., Henics, T., Meinke, A. y Nagy, E. (2005). Comparison of Antibody Repertoires against <i>Staphylococcus aureus</i> in Healthy Individuals and in Acutely Infected Patients. <i>Clinical and Vaccine Immunology</i>, <i>12</i>(3), 387–398.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nri3843",
+    "cita": "Evans, S. S., Repasky, E. A. y Fisher, D. T. (2015). Fever and the thermal regulation of immunity: the immune system feels the heat. <i>Nature Reviews Immunology</i>, <i>15</i>(6), 335–349.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/nrg2703",
+    "cita": "Flajnik, M. F. y Kasahara, M. (2010). Origin and evolution of the adaptive immune system: genetic events and selective pressures. <i>Nature Reviews Genetics</i>, <i>11</i>(1), 47–59.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1098/rspb.1922.0023",
+    "cita": "Fleming, A. (1922). On a remarkable bacteriolytic element found in tissues and secretions. <i>Proceedings of the Royal Society of London. Series B, Containing Papers of a Biological Character</i>, <i>93</i>(653), 306–317.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1016/j.dci.2008.08.011",
+    "cita": "Furukawa, R., Takahashi, Y., Nakajima, Y., Dan-Sohkawa, M. y Kaneko, H. (2009). Defense system by mesenchyme cells in bipinnaria larvae of the starfish, Asterina pectinifera. <i>Developmental &amp; Comparative Immunology</i>, <i>33</i>(2), 205–215.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/s1097-2765(00)80265-8",
+    "cita": "Gómez-Gómez, L. y Boller, T. (2000). FLS2: An LRR Receptor-like Kinase Involved in the Perception of the Bacterial Elicitor Flagellin in <i>Arabidopsis</i>. <i>Molecular Cell</i>, <i>5</i>(6), 1003–1011.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.0607614103",
+    "cita": "Harris, A., Cardone, G., Winkler, D. C., Heymann, J. B., Brecher, M., White, J. M. y Steven, A. C. (2006). Influenza virus pleiomorphy characterized by cryoelectron tomography. <i>Proceedings of the National Academy of Sciences</i>, <i>103</i>(50), 19123–19127.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1021/bi962514+",
+    "cita": "Harris, L. J., Larson, S. B., Hasel, K. W. y McPherson, A. (1997). Refined Structure of an Intact IgG2a Monoclonal Antibody. <i>Biochemistry</i>, <i>36</i>(7), 1581–1597.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/intimm/dxh374",
+    "cita": "Hashimoto, M., Tawaratsumida, K., Kariya, H., Aoyama, K., Tamura, T. y Suda, Y. (2006). Lipoprotein is a predominant Toll-like receptor 2 ligand in Staphylococcus aureus cell wall components. <i>International Immunology</i>, <i>18</i>(2), 355–362.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.15252/embj.201899852",
+    "cita": "Heesterbeek, D. A., Bardoel, B. W., Parsons, E. S., Bennett, I., Ruyken, M., Doorduijn, D. J., Gorham, R. D., Jr, Berends, E. T., Pyne, A. L., Hoogenboom, B. W. y Rooijakkers, S. H. (2019). Bacterial killing by complement requires membrane attack complex formation via surface‐bound C5 convertases. <i>The EMBO Journal</i>, <i>38</i>(4), EMBJ201899852.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1098/rspb.1957.0048",
+    "cita": "Isaacs, A. y Lindenmann, J. (1957). Virus interference. I. The interferon. <i>Proceedings of the Royal Society of London. Series B - Biological Sciences</i>, <i>147</i>(927), 258–267.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/nri3665",
+    "cita": "Iwasaki, A. y Pillai, P. S. (2014). Innate immunity to influenza virus infection. <i>Nature Reviews Immunology</i>, <i>14</i>(5), 315–328.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/j.cell.2007.09.008",
+    "cita": "Jin, M. S., Kim, S. E., Heo, J. Y., Lee, M. E., Kim, H. M., Paik, S.-G., Lee, H. y Lee, J.-O. (2007). Crystal Structure of the TLR1-TLR2 Heterodimer Induced by Binding of a Tri-Acylated Lipopeptide. <i>Cell</i>, <i>130</i>(6), 1071–1082.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1371/journal.pone.0088288",
+    "cita": "Katz, G., Benkarroum, Y., Wei, H., Rice, W. J., Bucher, D., Alimova, A., Katz, A., Klukowska, J., Herman, G. T. y Gottlieb, P. (2014). Morphology of Influenza B/Lee/40 Determined by Cryo-Electron Microscopy. <i>PLoS ONE</i>, <i>9</i>(2), e88288.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.3389/fimmu.2014.00461",
+    "cita": "Kawasaki, T. y Kawai, T. (2014). Toll-Like Receptor Signaling Pathways. <i>Frontiers in Immunology</i>, <i>5</i>, 461.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/319675a0",
+    "cita": "Kärre, K., Ljunggren, H. G., Piontek, G. y Kiessling, R. (1986). Selective rejection of H–2-deficient lymphoma variants suggests alternative immune defence strategy. <i>Nature</i>, <i>319</i>(6055), 675–678.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1002/eji.1830050208",
+    "cita": "Kiessling, R., Klein, E. y Wigzell, H. (1975). „Natural”︁ killer cells in the mouse. I. Cytotoxic cells with specificity for mouse Moloney leukemia cells. Specificity and distribution according to genotype. <i>European Journal of Immunology</i>, <i>5</i>(2), 112–117.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.imbio.2009.01.003",
+    "cita": "Kimura, A., Sakaguchi, E. y Nonaka, M. (2009). Multi-component complement system of Cnidaria: C3, Bf, and MASP genes expressed in the endodermal tissues of a sea anemone, Nematostella vectensis. <i>Immunobiology</i>, <i>214</i>(3), 165–178.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1128/iai.72.4.1939-1945.2004",
+    "cita": "Kirov, S. M., Castrisios, M. y Shaw, J. G. (2004). <i>Aeromonas</i> Flagella (Polar and Lateral) Are Enterocyte Adhesins That Contribute to Biofilm Formation on Surfaces. <i>Infection and Immunity</i>, <i>72</i>(4), 1939–1945.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1189/jlb.1204697",
+    "cita": "Klebanoff, S. J. (2005). Myeloperoxidase: friend and foe. <i>Journal of Leukocyte Biology</i>, <i>77</i>(5), 598–625.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.760197",
+    "cita": "Kluger, M. J. y Rothenburg, B. A. (1979). Fever and Reduced Iron: Their Interaction as a Host Defense Response to Bacterial Infection. <i>Science</i>, <i>203</i>(4378), 374–376.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.188.4184.166",
+    "cita": "Kluger, M. J., Ringler, D. H. y Anver, M. R. (1975). Fever and Survival. <i>Science</i>, <i>188</i>(4184), 166–168.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1128/cmr.10.3.505",
+    "cita": "Kluytmans, J., van Belkum, A. y Verbrugh, H. (1997). Nasal carriage of Staphylococcus aureus: epidemiology, underlying mechanisms, and associated risks. <i>Clinical Microbiology Reviews</i>, <i>10</i>(3), 505–520.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.3389/fimmu.2019.01158",
+    "cita": "Koutsakos, M., McWilliam, H. E. G., Aktepe, T. E., Fritzlar, S., Illing, P. T., Mifsud, N. A., Purcell, A. W., Rockman, S., Reading, P. C., Vivian, J. P., Rossjohn, J., Brooks, A. G., Mackenzie, J. M., Mintern, J. D., Villadangos, J. A., Nguyen, T. H. O. y Kedzierska, K. (2019). Downregulation of MHC Class I Expression by Influenza A and B Viruses. <i>Frontiers in Immunology</i>, <i>10</i>, 1158.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.cell.2011.09.039",
+    "cita": "Kowalinski, E., Lunardi, T., McCarthy, A. A., Louber, J., Brunel, J., Grigorov, B., Gerlier, D. y Cusack, S. (2011). Structural Basis for the Activation of Innate Immune Pattern-Recognition Receptor RIG-I by Viral RNA. <i>Cell</i>, <i>147</i>(2), 423–435.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1289/ehp.97105s51261",
+    "cita": "Krombach, F., Münzing, S., Allmeling, A. M., Gerlach, J. T., Behr, J. y Dörger, M. (1997). Cell size of alveolar macrophages: an interspecies comparison. <i>Environmental Health Perspectives</i>, <i>105</i>(suppl 5), 1261–1263.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1182/blood-2016-03-700336",
+    "cita": "Lahoz-Beneytez, J., Elemans, M., Zhang, Y., Ahmed, R., Salam, A., Block, M., Niederalt, C., Asquith, B. y Macallan, D. (2016). Human neutrophil kinetics: modeling of stable isotope labeling data supports short blood neutrophil half-lives. <i>Blood</i>, <i>127</i>(26), 3431–3438.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1111/j.1467-2494.2006.00344.x",
+    "cita": "Lambers, H., Piessens, S., Bloem, A., Pronk, H. y Finkel, P. (2006). Natural skin surface pH is on average below 5, which is beneficial for its resident flora. <i>International Journal of Cosmetic Science</i>, <i>28</i>(5), 359–370.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.4049/jimmunol.178.6.3368",
+    "cita": "Le Goffic, R., Pothlichet, J., Vitour, D., Fujita, T., Meurs, E., Chignard, M. y Si-Tahar, M. (2007). Cutting Edge: Influenza A Virus Activates TLR3-Dependent Inflammatory and RIG-I-Dependent Antiviral Responses in Human Lung Epithelial Cells. <i>The Journal of Immunology</i>, <i>178</i>(6), 3368–3372.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/s0092-8674(00)80172-5",
+    "cita": "Lemaitre, B., Nicolas, E., Michaut, L., Reichhart, J.-M. y Hoffmann, J. A. (1996). The Dorsoventral Regulatory Gene Cassette spätzle/Toll/cactus Controls the Potent Antifungal Response in Drosophila Adults. <i>Cell</i>, <i>86</i>(6), 973–983.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nrg2303",
+    "cita": "Leulier, F. y Lemaitre, B. (2008). Toll-like receptors — taking an evolutionary approach. <i>Nature Reviews Genetics</i>, <i>9</i>(3), 165–178.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.4161/viru.26515",
+    "cita": "Lewis, L. A. y Ram, S. (2014). Meningococcal disease and the complement system. <i>Virulence</i>, <i>5</i>(1), 98–126.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1084/jem.20050846",
+    "cita": "Liu, G. Y., Essex, A., Buchanan, J. T., Datta, V., Hoffman, H. M., Bastian, J. F., Fierer, J. y Nizet, V. (2005). <i>Staphylococcus aureus</i> golden pigment impairs neutrophil killing and promotes virulence through its antioxidant activity. <i>The Journal of Experimental Medicine</i>, <i>202</i>(2), 209–215.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/0167-5699(90)90097-s",
+    "cita": "Ljunggren, H.-G. y Kärre, K. (1990). In search of the ‘missing self’: MHC molecules and NK cell recognition. <i>Immunology Today</i>, <i>11</i>, 237–244.",
+    "leido": "resumen"
+   },
+   {
+    "url": "https://www.ojp.gov/pdffiles1/nij/225322.pdf",
+    "cita": "Maceo, A. V. (2011). Anatomy and Physiology of Adult Friction Ridge Skin. En <i>The Fingerprint Sourcebook</i>. National Institute of Justice, NCJ 225322.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1083/jcb.11.3.607",
+    "cita": "Majno, G., Palade, G. E. y Schoefl, G. I. (1961). Studies on inflammation. II. The site of action of histamine and serotonin along the vascular tree: a topographic study. <i>The Journal of Cell Biology</i>, <i>11</i>(3), 607–626.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/35059110",
+    "cita": "Mandelboim, O., Lieberman, N., Lev, M., Paul, L., Arnon, T. I., Bushkin, Y., Davis, D. M., Strominger, J. L., Yewdell, J. W. y Porgador, A. (2001). Recognition of haemagglutinins on virus-infected cells by NKp46 activates lysis by human NK cells. <i>Nature</i>, <i>409</i>(6823), 1055–1060.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1172/jci107963",
+    "cita": "Mandell, G. L. (1975). Catalase, superoxide dismutase, and virulence of Staphylococcus aureus. In vitro and in vivo studies with emphasis on staphylococcal--leukocyte interaction. <i>Journal of Clinical Investigation</i>, <i>55</i>(3), 561–566.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/41131",
+    "cita": "Medzhitov, R., Preston-Hurlburt, P. y Janeway, C. A., Jr. (1997). A human homologue of the Drosophila Toll protein signals activation of adaptive immunity. <i>Nature</i>, <i>388</i>(6640), 394–397.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41467-018-07653-5",
+    "cita": "Menny, A., Serna, M., Boyd, C. M., Gardner, S., Joseph, A. P., Morgan, B. P., Topf, M., Brooks, N. J. y Bubeck, D. (2018). CryoEM reveals how the complement membrane attack complex ruptures lipid bilayers. <i>Nature Communications</i>, <i>9</i>(1), 5316.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/s0014-5793(02)02658-3",
+    "cita": "Messina, C. G. M., Reeves, E. P., Roes, J. y Segal, A. W. (2002). Catalase negative <i>Staphylococcus aureus</i> retain virulence in mouse model of chronic granulomatous disease. <i>FEBS Letters</i>, <i>518</i>(1-3), 107–110.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1002/9780471729259.mc09c01s28",
+    "cita": "Missiakas, D. M. y Schneewind, O. (2013). Growth and Laboratory Maintenance of <i>Staphylococcus aureus</i>. <i>Current Protocols in Microbiology</i>, <i>28</i>(1).",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1177/0300985812469883",
+    "cita": "Muller, W. A. (2013). Getting Leukocytes to the Site of Inflammation. <i>Veterinary Pathology</i>, <i>50</i>(1), 7–22.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/nature12655",
+    "cita": "Nakamura, Y., Oscherwitz, J., Cease, K. B., Chan, S. M., Muñoz-Planillo, R., Hasegawa, M., Villaruz, A. E., Cheung, G. Y. C., McGavin, M. J., Travers, J. B., Otto, M., Inohara, N. y Núñez, G. (2013). Staphylococcus δ-toxin induces allergic skin disease by activating mast cells. <i>Nature</i>, <i>503</i>(7476), 397–401.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.aaf1098",
+    "cita": "Netea, M. G., Joosten, L. A. B., Latz, E., Mills, K. H. G., Natoli, G., Stunnenberg, H. G., O’Neill, L. A. J. y Xavier, R. J. (2016). Trained immunity: A program of innate immune memory in health and disease. <i>Science</i>, <i>352</i>(6284), aaf1098.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nature04378",
+    "cita": "Noda, T., Sagara, H., Yen, A., Takada, A., Kida, H., Cheng, R. H. y Kawaoka, Y. (2006). Architecture of ribonucleoprotein complexes in influenza A virus particles. <i>Nature</i>, <i>439</i>(7075), 490–492.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1007/s00251-006-0142-1",
+    "cita": "Nonaka, M. y Kimura, A. (2006). Genomic view of the evolution of the complement system. <i>Immunogenetics</i>, <i>58</i>(9), 701–713.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.1320678111",
+    "cita": "Parthier, C., Stelter, M., Ursel, C., Fandrich, U., Lilie, H., Breithaupt, C. y Stubbs, M. T. (2014). Structure of the Toll-Spätzle complex, a molecular hub in <i>Drosophila</i> development and innate immunity. <i>Proceedings of the National Academy of Sciences</i>, <i>111</i>(17), 6281–6286.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1084/jem.20091739",
+    "cita": "Pflicke, H. y Sixt, M. (2009). Preformed portals facilitate dendritic cell entry into afferent lymphatic vessels. <i>Journal of Experimental Medicine</i>, <i>206</i>(13), 2925–2935.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.282.5396.2085",
+    "cita": "Poltorak, A., He, X., Smirnova, I., Liu, M.-Y., Huffel, C. V., Du, X., Birdwell, D., Alejos, E., Silva, M., Galanos, C., Freudenberg, M., Ricciardi-Castagnoli, P., Layton, B. y Beutler, B. (1998). Defective LPS Signaling in C3H/HeJ and C57BL/10ScCr Mice: Mutations in <i>Tlr4</i> Gene. <i>Science</i>, <i>282</i>(5396), 2085–2088.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.1134301",
+    "cita": "Rast, J. P., Smith, L. C., Loza-Coll, M., Hibino, T. y Litman, G. W. (2006). Genomic Insights into the Immune System of the Sea Urchin. <i>Science</i>, <i>314</i>(5801), 952–956.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.cell.2010.01.020",
+    "cita": "Rehwinkel, J., Tan, C. P., Goubau, D., Schulz, O., Pichlmair, A., Bier, K., Robb, N., Vreede, F., Barclay, W., Fodor, E. y Reis e Sousa, C. (2010). RIG-I Detects Viral Genomic RNA during Negative-Strand RNA Virus Infection. <i>Cell</i>, <i>140</i>(3), 397–408.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.75.10.5071",
+    "cita": "Rodriguez-Boulan, E. y Sabatini, D. D. (1978). Asymmetric budding of viruses in epithelial monolayers: a model system for study of epithelial polarity. <i>Proceedings of the National Academy of Sciences</i>, <i>75</i>(10), 5071–5075.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.3389/fmicb.2018.02419",
+    "cita": "Sakr, A., Brégeon, F., Mège, J.-L., Rolain, J.-M. y Blin, O. (2018). Staphylococcus aureus Nasal Colonization: An Update on Mechanisms, Epidemiology, Risk Factors, and Subsequent Infections. <i>Frontiers in Microbiology</i>, <i>9</i>, 2419.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1371/journal.pbio.1002533",
+    "cita": "Sender, R., Fuchs, S. y Milo, R. (2016). Revised Estimates for the Number of Human and Bacteria Cells in the Body. <i>PLOS Biology</i>, <i>14</i>(8), e1002533.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/ncomms10587",
+    "cita": "Serna, M., Giles, J. L., Morgan, B. P. y Bubeck, D. (2016). Structural basis of complement membrane attack complex formation. <i>Nature Communications</i>, <i>7</i>(1), 10587.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1128/iai.52.2.484-487.1986",
+    "cita": "Small, P. M., Täuber, M. G., Hackbarth, C. J. y Sande, M. A. (1986). Influence of body temperature on bacterial growth rates in experimental pneumococcal meningitis in rabbits. <i>Infection and Immunity</i>, <i>52</i>(2), 484–487.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/292246a0",
+    "cita": "Steiner, H., Hultmark, D., Engström, Å., Bennich, H. y Boman, H. G. (1981). Sequence and specificity of two antibacterial proteins involved in insect immunity. <i>Nature</i>, <i>292</i>(5820), 246–248.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1016/j.it.2010.05.006",
+    "cita": "Summers, C., Rankin, S. M., Condliffe, A. M., Singh, N., Peters, A. M. y Chilvers, E. R. (2010). Neutrophil kinetics in health and disease. <i>Trends in Immunology</i>, <i>31</i>(8), 318–324.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.1243825",
+    "cita": "Sun, Y., Li, L., Macho, A. P., Han, Z., Hu, Z., Zipfel, C., Zhou, J.-M. y Chai, J. (2013). Structural Basis for flg22-Induced Activation of the <i>Arabidopsis</i> FLS2-BAK1 Immune Complex. <i>Science</i>, <i>342</i>(6158), 624–628.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1172/jci14704",
+    "cita": "Supajatura, V., Ushio, H., Nakao, A., Akira, S., Okumura, K., Ra, C. y Ogawa, H. (2002). Differential responses of mast cell Toll-like receptors 2 and 4 in allergy and innate immunity. <i>Journal of Clinical Investigation</i>, <i>109</i>(10), 1351–1359.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1146/annurev-physiol-021014-071931",
+    "cita": "Tilley, A. E., Walters, M. S., Shaykhiev, R. y Crystal, R. G. (2015). Cilia Dysfunction in Lung Disease. <i>Annual Review of Physiology</i>, <i>77</i>(1), 379–406.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1128/cmr.00134-14",
+    "cita": "Tong, S. Y. C., Davis, J. S., Eichenberger, E., Holland, T. L. y Fowler, V. G., Jr. (2015). Staphylococcus aureus Infections: Epidemiology, Pathophysiology, Clinical Manifestations, and Management. <i>Clinical Microbiology Reviews</i>, <i>28</i>(3), 603–661.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/sj.embor.7400248",
+    "cita": "Travassos, L. H., Girardin, S. E., Philpott, D. J., Blanot, D., Nahori, M., Werts, C. y Boneca, I. G. (2004). Toll‐like receptor 2‐dependent bacterial sensing does not occur via peptidoglycan recognition. <i>The EMBO Reports</i>, <i>5</i>(10), 1000–1006.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/252473a0",
+    "cita": "Vaughn, L. K., Bernheim, H. A. y Kluger, M. J. (1974). Fever in the lizard Dipsosaurus dorsalis. <i>Nature</i>, <i>252</i>(5483), 473–474.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1086/596743",
+    "cita": "Verkaik, N. J., de Vogel, C. P., Boelens, H. A., Grumann, D., Hoogenboezem, T., Vink, C., Hooijkaas, H., Foster, T. J., Verbrugh, H. A., van Belkum, A. y van Wamel, W. J. B. (2009). Anti-Staphylococcal Humoral Immune Response in Persistent Nasal Carriers and Noncarriers of <i>Staphylococcus aureus</i>. <i>Journal of Infectious Diseases</i>, <i>199</i>(5), 625–632.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1074/jbc.m605898200",
+    "cita": "Winterbourn, C. C., Hampton, M. B., Livesey, J. H. y Kettle, A. J. (2006). Modeling the Reactions of Superoxide and Myeloperoxidase in the Neutrophil Phagosome: Implications for Microbial Killing. <i>Journal of Biological Chemistry</i>, <i>281</i>(52), 39860–39869.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1186/1745-6150-4-9",
+    "cita": "Yutin, N., Wolf, M. Y., Wolf, Y. I. y Koonin, E. V. (2009). The origins of phagocytosis and eukaryogenesis. <i>Biology Direct</i>, <i>4</i>(1), 9.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1007/978-981-13-3588-4_1",
+    "cita": "Zasloff, M. (2019). Antimicrobial Peptides of Multicellular Organisms: My Perspective. En <i>Antimicrobial Peptides</i>, 3–6.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nature18634",
+    "cita": "Zipperer, A., Konnerth, M. C., Laux, C., Berscheid, A., Janek, D., Weidenmaier, C., Burian, M., Schilling, N. A., Slavetinsky, C., Marschal, M., Willmann, M., Kalbacher, H., Schittek, B., Brötz-Oesterhelt, H., Grond, S., Peschel, A. y Krismer, B. (2016). Human commensals producing a novel antibiotic impair pathogen colonization. <i>Nature</i>, <i>535</i>(7613), 511–516.",
+    "leido": "resumen"
+   }
+  ]
+ },
+ "inmunidad-adquirida": {
+  "trabajo": [
+   [
+    {
+     "es": "Guion",
+     "ca": "Guió"
+    },
+    {
+     "es": "Claude Opus 5.6, revisado por Claude Fable 5.2",
+     "ca": "Claude Opus 5.6, revisat per Claude Fable 5.2"
+    }
+   ],
+   [
+    {
+     "es": "Dibujos y animación",
+     "ca": "Dibuixos i animació"
+    },
+    {
+     "es": "Claude Fable 5.2 y GPT-6.3 Astra",
+     "ca": "Claude Fable 5.2 i GPT-6.3 Astra"
+    }
+   ],
+   [
+    {
+     "es": "Revisión científica",
+     "ca": "Revisió científica"
+    },
+    {
+     "es": "Claude Fable 5.2, Claude Opus 5.6 y GPT-6.3 Astra",
+     "ca": "Claude Fable 5.2, Claude Opus 5.6 i GPT-6.3 Astra"
+    }
+   ],
+   [
+    {
+     "es": "Música, compuesta por programa",
+     "ca": "Música, composta per programa"
+    },
+    "Claude Opus 5.6"
+   ],
+   [
+    {
+     "es": "Voz",
+     "ca": "Veu"
+    },
+    "Gemini 3.8 Flash TTS"
+   ],
+   [
+    {
+     "es": "Traducción al catalán, automática y sin revisión profesional",
+     "ca": "Traducció al català, automàtica i sense revisió professional"
+    },
+    {
+     "es": "Claude Fable 5.2 y Claude Sonnet 5.6",
+     "ca": "Claude Fable 5.2 i Claude Sonnet 5.6"
+    }
+   ]
+  ],
+  "detalles": [
+   {
+    "es": "El hilo es real: noventa años después de la gripe de 1918, los supervivientes conservaban anticuerpos contra aquel virus.",
+    "ca": "El fil és real: noranta anys després de la grip de 1918, els supervivents conservaven anticossos contra aquell virus."
+   },
+   {
+    "es": "La hemaglutinina de aquel virus se ve en tres dimensiones, a partir de su estructura real, con el anticuerpo de uno de los supervivientes.",
+    "ca": "L’hemaglutinina d’aquell virus es veu en tres dimensions, a partir de la seva estructura real, amb l’anticòs d’un dels supervivents."
+   },
+   {
+    "es": "En la música, los linfocitos prueban motivos al azar hasta que uno coincide, nota a nota, con el del antígeno.",
+    "ca": "En la música, els limfòcits proven motius a l’atzar fins que un coincideix, nota a nota, amb el de l’antigen."
+   },
+   {
+    "es": "Se corrigieron tres errores del guion y tres de las imágenes. Queda uno, que se descubrió después de publicarlo: las proteínas en tres dimensiones salen reflejadas, como en un espejo.",
+    "ca": "Es van corregir tres errors del guió i tres de les imatges. En queda un, que es va descobrir després de publicar-lo: les proteïnes en tres dimensions surten reflectides, com en un mirall."
+   }
+  ],
+  "secciones": [
+   {
+    "titulo": {
+     "es": "Libros de texto en abierto",
+     "ca": "Llibres de text en obert"
+    },
+    "citas": [
+     {
+      "es": "Parker, N., Schneegurt, M., Tu, A.-H. T., Lister, P. y Forster, B. M. (2016). <i>Microbiology</i>. OpenStax. Secciones: <a href=\"https://openstax.org/books/microbiology/pages/18-1-overview-of-specific-adaptive-immunity\">18.1</a>, <a href=\"https://openstax.org/books/microbiology/pages/18-2-major-histocompatibility-complexes-and-antigen-presenting-cells\">18.2</a>, <a href=\"https://openstax.org/books/microbiology/pages/18-3-t-lymphocytes-and-cellular-immunity\">18.3</a>, <a href=\"https://openstax.org/books/microbiology/pages/18-4-b-lymphocytes-and-humoral-immunity\">18.4</a>.",
+      "ca": "Parker, N., Schneegurt, M., Tu, A.-H. T., Lister, P. i Forster, B. M. (2016). <i>Microbiology</i>. OpenStax. Seccions: <a href=\"https://openstax.org/books/microbiology/pages/18-1-overview-of-specific-adaptive-immunity\">18.1</a>, <a href=\"https://openstax.org/books/microbiology/pages/18-2-major-histocompatibility-complexes-and-antigen-presenting-cells\">18.2</a>, <a href=\"https://openstax.org/books/microbiology/pages/18-3-t-lymphocytes-and-cellular-immunity\">18.3</a>, <a href=\"https://openstax.org/books/microbiology/pages/18-4-b-lymphocytes-and-humoral-immunity\">18.4</a>."
+     },
+     {
+      "es": "Clark, M. A., Douglas, M. y Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Sección <a href=\"https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response\">42.2</a>.",
+      "ca": "Clark, M. A., Douglas, M. i Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Secció <a href=\"https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response\">42.2</a>."
+     },
+     {
+      "es": "Betts, J. G. y otros (2022). <i>Anatomy and Physiology 2e</i>. OpenStax. Secciones: <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/7-4-the-thoracic-cage\">7.4</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/18-4-leukocytes-and-platelets\">18.4</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems\">21.1</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/21-3-the-adaptive-immune-response-t-lymphocytes-and-their-functional-types\">21.3</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/21-4-the-adaptive-immune-response-b-lymphocytes-and-antibodies\">21.4</a>.",
+      "ca": "Betts, J. G. i altres (2022). <i>Anatomy and Physiology 2e</i>. OpenStax. Seccions: <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/7-4-the-thoracic-cage\">7.4</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/18-4-leukocytes-and-platelets\">18.4</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems\">21.1</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/21-3-the-adaptive-immune-response-t-lymphocytes-and-their-functional-types\">21.3</a>, <a href=\"https://openstax.org/books/anatomy-and-physiology-2e/pages/21-4-the-adaptive-immune-response-b-lymphocytes-and-antibodies\">21.4</a>."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Textos de los autores y de la Fundación Nobel",
+     "ca": "Textos dels autors i de la Fundació Nobel"
+    },
+    "citas": [
+     {
+      "es": "Burnet, F. M. (1960). <a href=\"https://www.nobelprize.org/prizes/medicine/1960/burnet/lecture/\">Immunological Recognition of Self</a>. Conferencia Nobel.",
+      "ca": "Burnet, F. M. (1960). <a href=\"https://www.nobelprize.org/prizes/medicine/1960/burnet/lecture/\">Immunological Recognition of Self</a>. Conferència Nobel."
+     },
+     {
+      "es": "Fundación Nobel. <a href=\"https://www.nobelprize.org/prizes/medicine/1960/burnet/biographical/\">Biografía de F. M. Burnet</a> y <a href=\"https://www.nobelprize.org/prizes/medicine/1984/jerne/facts/\">datos de N. K. Jerne</a>.",
+      "ca": "Fundació Nobel. <a href=\"https://www.nobelprize.org/prizes/medicine/1960/burnet/biographical/\">Biografia de F. M. Burnet</a> i <a href=\"https://www.nobelprize.org/prizes/medicine/1984/jerne/facts/\">dades de N. K. Jerne</a>."
+     },
+     "Walter and Eliza Hall Institute. <a href=\"https://www.wehi.edu.au/about/history/clonal-selection-theory/\">Clonal selection theory</a>.",
+     "Forsdyke, D. R. <a href=\"https://www.queensu.ca/academia/forsdyke/theorimm0.htm\">The origins of the clonal selection theory of immunity</a>."
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Bases de datos",
+     "ca": "Bases de dades"
+    },
+    "citas": [
+     "<a href=\"https://www.rcsb.org/\">RCSB Protein Data Bank</a>.",
+     {
+      "es": "IMGT. <a href=\"https://www.imgt.org/IMGTrepertoire/LocusGenes/genetable/human/geneNumber.html\">Número de genes de inmunoglobulinas y receptores T en las personas</a>.",
+      "ca": "IMGT. <a href=\"https://www.imgt.org/IMGTrepertoire/LocusGenes/genetable/human/geneNumber.html\">Nombre de gens d’immunoglobulines i receptors T en les persones</a>."
+     },
+     "<a href=\"https://timetree.org/\">TimeTree 5</a>.",
+     {
+      "es": "<a href=\"https://www.naturalearthdata.com/\">Natural Earth</a> (las costas de los mapas).",
+      "ca": "<a href=\"https://www.naturalearthdata.com/\">Natural Earth</a> (les costes dels mapes)."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Estructuras dibujadas, del Protein Data Bank",
+     "ca": "Estructures dibuixades, del Protein Data Bank"
+    },
+    "citas": [
+     {
+      "es": "<a href=\"https://www.rcsb.org/structure/4GXU\">4GXU</a>, <a href=\"https://www.rcsb.org/structure/3LZF\">3LZF</a> y <a href=\"https://www.rcsb.org/structure/3GBN\">3GBN</a> (hemaglutinina con los anticuerpos 1F1, 2D1 y CR6261); <a href=\"https://www.rcsb.org/structure/1IGT\">1IGT</a> (una IgG entera); <a href=\"https://www.rcsb.org/structure/1OGA\">1OGA</a> (MHC de clase I, con su fragmento y el receptor T); <a href=\"https://www.rcsb.org/structure/1FYT\">1FYT</a> (MHC de clase II, con su fragmento y el receptor T); <a href=\"https://www.rcsb.org/structure/3T0E\">3T0E</a> (CD4).",
+      "ca": "<a href=\"https://www.rcsb.org/structure/4GXU\">4GXU</a>, <a href=\"https://www.rcsb.org/structure/3LZF\">3LZF</a> i <a href=\"https://www.rcsb.org/structure/3GBN\">3GBN</a> (hemaglutinina amb els anticossos 1F1, 2D1 i CR6261); <a href=\"https://www.rcsb.org/structure/1IGT\">1IGT</a> (una IgG sencera); <a href=\"https://www.rcsb.org/structure/1OGA\">1OGA</a> (MHC de classe I, amb el seu fragment i el receptor T); <a href=\"https://www.rcsb.org/structure/1FYT\">1FYT</a> (MHC de classe II, amb el seu fragment i el receptor T); <a href=\"https://www.rcsb.org/structure/3T0E\">3T0E</a> (CD4)."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Planes de estudio",
+     "ca": "Plans d’estudi"
+    },
+    "citas": [
+     {
+      "es": "Real Decreto 243/2022, de 5 de abril, por el que se establecen la ordenación y las enseñanzas mínimas del Bachillerato. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>.",
+      "ca": "Reial decret 243/2022, de 5 d’abril, pel qual s’estableixen l’ordenació i els ensenyaments mínims del Batxillerat. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>."
+     },
+     {
+      "es": "Currículos de Bachillerato y pruebas de acceso a la universidad (PAU) de Biología: 154 documentos.",
+      "ca": "Currículums de Batxillerat i proves d’accés a la universitat (PAU) de Biologia: 154 documents."
+     }
+    ]
+   }
+  ],
+  "articulos": [
+   {
+    "doi": "10.1056/nejmoa066092",
+    "cita": "Amanna, I. J., Carlson, N. E. y Slifka, M. K. (2007). Duration of Humoral Immunity to Common Viral and Vaccine Antigens. <i>New England Journal of Medicine</i>, <i>357</i>(19), 1903–1915.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.jbc.2021.101033",
+    "cita": "Anikeeva, N., Panteleev, S., Mazzanti, N. W., Terai, M., Sato, T. y Sykulev, Y. (2021). Efficient killing of tumor cells by CAR-T cells requires greater number of engaged CARs than TCRs. <i>Journal of Biological Chemistry</i>, <i>297</i>(3), 101033.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.286.5441.958",
+    "cita": "Arstila, T. P., Casrouge, A., Baron, V., Even, J., Kanellopoulos, J. y Kourilsky, P. (1999). A Direct Estimate of the Human αβ T Cell Receptor Diversity. <i>Science</i>, <i>286</i>(5441), 958–961.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1097/hs9.0000000000000582",
+    "cita": "Basso, K. (2021). Biology of Germinal Center B Cells Relating to Lymphomagenesis. <i>HemaSphere</i>, <i>5</i>(6), e582.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1084/jem.20001021",
+    "cita": "Blattman, J. N., Antia, R., Sourdive, D. J. D., Wang, X., Kaech, S. M., Murali-Krishna, K., Altman, J. D. y Ahmed, R. (2002). Estimating the Precursor Frequency of Naive Antigen-specific CD8 T Cells. <i>The Journal of Experimental Medicine</i>, <i>195</i>(5), 657–664.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1146/annurev-immunol-042617-053028",
+    "cita": "Boehm, T., Hirano, M., Holland, S. J., Das, S., Schorpp, M. y Cooper, M. D. (2018). Evolution of Alternative Adaptive Immune Systems in Vertebrates. <i>Annual Review of Immunology</i>, <i>36</i>(1), 19–42.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/ni928",
+    "cita": "Bousso, P. y Robey, E. (2003). Dynamics of CD8+ T cell priming by dendritic cells in intact lymph nodes. <i>Nature Immunology</i>, <i>4</i>(6), 579–585.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.0730835100",
+    "cita": "Bransteitter, R., Pham, P., Scharff, M. D. y Goodman, M. F. (2003). Activation-induced cytidine deaminase deaminates deoxycytidine on single-stranded DNA but requires the action of RNase. <i>Proceedings of the National Academy of Sciences</i>, <i>100</i>(7), 4102–4107.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nature14438",
+    "cita": "Brazeau, M. D. y Friedman, M. (2015). The origin and early phylogenetic history of jawed vertebrates. <i>Nature</i>, <i>520</i>(7548), 490–497.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41586-019-0879-y",
+    "cita": "Briney, B., Inderbitzin, A., Joyce, C. y Burton, D. R. (2019). Commonality despite exceptional diversity in the baseline human antibody repertoire. <i>Nature</i>, <i>566</i>(7744), 393–397.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.3322/canjclin.26.2.119",
+    "cita": "Burnet, F. M. (1976). A Modification of Jerne's Theory of Antibody Production using the Concept of Clonal Selection. <i>CA: A Cancer Journal for Clinicians</i>, <i>26</i>(2), 119–121. (<i>The Australian Journal of Science</i>, <i>20</i>, 67–69, 1957.)",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/203451a0",
+    "cita": "Burnet, M. (1964). A Darwinian Approach to Immunity. <i>Nature</i>, <i>203</i>(4944), 451–454.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1016/0092-8674(82)90135-0",
+    "cita": "Caton, A. J., Brownlee, G. G., Yewdell, J. W. y Gerhard, W. (1982). The antigenic structure of the influenza virus A/PR/8/34 hemagglutinin (H1 subtype). <i>Cell</i>, <i>31</i>(2), 417–427.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41467-022-34090-2",
+    "cita": "Chen, Q., Menon, R., Calder, L. J., Tolar, P. y Rosenthal, P. B. (2022). Cryomicroscopy reveals the structural basis for a flexible hinge motion in the immunoglobulin M pentamer. <i>Nature Communications</i>, <i>13</i>(1), 6314.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.3389/fcell.2022.886718",
+    "cita": "Christie, S. M., Fijen, C. y Rothenberg, E. (2022). V(D)J Recombination: Recent Insights in Formation of the Recombinase Complex and Recruitment of DNA Repair Machinery. <i>Frontiers in Cell and Developmental Biology</i>, <i>10</i>, 886718.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/j.cell.2006.02.001",
+    "cita": "Cooper, M. D. y Alder, M. N. (2006). The Evolution of Adaptive Immune Systems. <i>Cell</i>, <i>124</i>(4), 815–822.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/205143a0",
+    "cita": "Cooper, M. D., Peterson, R. D. A. y Good, R. A. (1965). Delineation of the Thymic and Bursal Lymphoid Systems in the Chicken. <i>Nature</i>, <i>205</i>(4967), 143–146.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.3389/fimmu.2013.00185",
+    "cita": "Corthésy, B. (2013). Multi-Faceted Functions of Secretory IgA at Mucosal Surfaces. <i>Frontiers in Immunology</i>, <i>4</i>, 185.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.1248943",
+    "cita": "Diebolder, C. A., Beurskens, F. J., de Jong, R. N., Koning, R. I., Strumane, K., Lindorfer, M. A., Voorhorst, M., Ugurlar, D., Rosati, S., Heck, A. J. R., van de Winkel, J. G. J., Wilson, I. A., Koster, A. J., Taylor, R. P., Ollmann Saphire, E., Burton, D. R., Schuurman, J., Gros, P. y Parren, P. W. H. I. (2014). Complement Is Activated by IgG Hexamers Assembled at the Cell Surface. <i>Science</i>, <i>343</i>(6176), 1260–1263.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41586-019-1537-0",
+    "cita": "Dong, D., Zheng, L., Lin, J., Zhang, B., Zhu, Y., Li, N., Xie, S., Wang, Y., Gao, N. y Huang, Z. (2019). Structural basis of assembly of the human T cell receptor–CD3 complex. <i>Nature</i>, <i>573</i>(7775), 546–552.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1021/bi00895a027",
+    "cita": "Eisen, H. N. y Siskind, G. W. (1964). Variations in Affinities of Antibodies during the Immune Response <sup>*</sup>. <i>Biochemistry</i>, <i>3</i>(7), 996–1008.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1126/science.1171491",
+    "cita": "Ekiert, D. C., Bhabha, G., Elsliger, M.-A., Friesen, R. H. E., Jongeneelen, M., Throsby, M., Goudsmit, J. y Wilson, I. A. (2009). Antibody Recognition of a Highly Conserved Influenza Virus Epitope. <i>Science</i>, <i>324</i>(5924), 246–251.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/nrg2703",
+    "cita": "Flajnik, M. F. y Kasahara, M. (2010). Origin and evolution of the adaptive immune system: genetic events and selective pressures. <i>Nature Reviews Genetics</i>, <i>11</i>(1), 47–59.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1096/fasebj.9.2.7781918",
+    "cita": "Forsdyke, D. R. (1995). The origins of the clonal selection theory of immunity as a case study for evaluation in science. <i>The FASEB Journal</i>, <i>9</i>(2), 164–166.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1126/science.1093155",
+    "cita": "Gamblin, S. J., Haire, L. F., Russell, R. J., Stevens, D. J., Xiao, B., Ha, Y., Vasisht, N., Steinhauer, D. A., Daniels, R. S., Elliot, A., Wiley, D. C. y Skehel, J. J. (2004). The Structure and Receptor Binding Properties of the 1918 Influenza Hemagglutinin. <i>Science</i>, <i>303</i>(5665), 1838–1842.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/384134a0",
+    "cita": "Garboczi, D. N., Ghosh, P., Utz, U., Fan, Q. R., Biddison, W. E. y Wiley, D. C. (1996). Structure of the complex between human T-cell receptor, viral peptide and HLA-A2. <i>Nature</i>, <i>384</i>(6605), 134–141.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1016/j.cell.2023.02.004",
+    "cita": "Grootveld, A. K., Kyaw, W., Panova, V., Lau, A. W. Y., Ashwin, E., Seuzaret, G., Dhenni, R., Bhattacharyya, N. D., Khoo, W. H., Biro, M., Mitra, T., Meyer-Hermann, M., Bertolino, P., Tanaka, M., Hume, D. A., Croucher, P. I., Brink, R., Nguyen, A., Bannard, O. y Phan, T. G. (2023). Apoptotic cell fragments locally activate tingible body macrophages in the germinal center. <i>Cell</i>, <i>186</i>(6), 1144–1161.e18.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nature08068",
+    "cita": "Guo, P., Hirano, M., Herrin, B. R., Li, J., Yu, C., Sadlonova, A. y Cooper, M. D. (2009). Dual nature of the adaptive immune system in lampreys. <i>Nature</i>, <i>459</i>(7248), 796–801.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.3389/fmolb.2022.900533",
+    "cita": "Guryanova, S. V., Finkina, E. I., Melnikova, D. N., Bogdanov, I. V., Bohle, B. y Ovchinnikova, T. V. (2022). How Do Pollen Allergens Sensitize? <i>Frontiers in Molecular Biosciences</i>, <i>9</i>, 900533.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/nm917",
+    "cita": "Hammarlund, E., Lewis, M. W., Hansen, S. G., Strelow, L. I., Nelson, J. A., Sexton, G. J., Hanifin, J. M. y Slifka, M. K. (2003). Duration of antiviral immunity after smallpox vaccination. <i>Nature Medicine</i>, <i>9</i>(9), 1131–1137.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.1162484",
+    "cita": "Han, B. W., Herrin, B. R., Cooper, M. D. y Wilson, I. A. (2008). Antigen Recognition by Variable Lymphocyte Receptors. <i>Science</i>, <i>321</i>(5897), 1834–1837.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1056/nejmoa0906453",
+    "cita": "Hancock, K., Veguilla, V., Lu, X., Zhong, W., Butler, E. N., Sun, H., Liu, F., Dong, L., DeVos, J. R., Gargiullo, P. M., Brammer, T. L., Cox, N. J., Tumpey, T. M. y Katz, J. M. (2009). Cross-Reactive Antibody Responses to the 2009 Pandemic H1N1 Influenza Virus. <i>New England Journal of Medicine</i>, <i>361</i>(20), 1945–1952.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.0607614103",
+    "cita": "Harris, A., Cardone, G., Winkler, D. C., Heymann, J. B., Brecher, M., White, J. M. y Steven, A. C. (2006). Influenza virus pleiomorphy characterized by cryoelectron tomography. <i>Proceedings of the National Academy of Sciences</i>, <i>103</i>(50), 19123–19127.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1021/bi962514+",
+    "cita": "Harris, L. J., Larson, S. B., Hasel, K. W. y McPherson, A. (1997). Refined Structure of an Intact IgG2a Monoclonal Antibody. <i>Biochemistry</i>, <i>36</i>(7), 1581–1597.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.immuni.2013.02.023",
+    "cita": "Heesters, B. A., Chatterjee, P., Kim, Y.-A., Gonzalez, S. F., Kuligowski, M. P., Kirchhausen, T. y Carroll, M. C. (2013). Endocytosis and Recycling of Immune Complexes by Follicular Dendritic Cells Enhances B Cell Antigen Binding and Activation. <i>Immunity</i>, <i>38</i>(6), 1164–1175.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/emboj/19.21.5611",
+    "cita": "Hennecke, J., Carfi, A. y Wiley, D. C. (2000). Structure of a covalently stabilized complex of a human αβ T‐cell receptor, influenza HA peptide and MHC class II molecule, HLA‐DR1. <i>The EMBO Journal</i>, <i>19</i>(21), 5611–5624.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1002/eji.1830160206",
+    "cita": "Hibi, T. y Dosch, H. (1986). Limiting dilution analysis of the B cell compartment in human bone marrow. <i>European Journal of Immunology</i>, <i>16</i>(2), 139–145.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/ni1007-1019",
+    "cita": "Hodgkin, P. D., Heath, W. R. y Baxter, A. G. (2007). The clonal selection theory: 50 years since the revolution. <i>Nature Immunology</i>, <i>8</i>(10), 1019–1026.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/nsmb.2044",
+    "cita": "Holdom, M. D., Davies, A. M., Nettleship, J. E., Bagby, S. C., Dhaliwal, B., Girardi, E., Hunt, J., Gould, H. J., Beavil, A. J., McDonnell, J. M., Owens, R. J. y Sutton, B. J. (2011). Conformational changes in IgE contribute to its uniquely slow dissociation rate from receptor FcɛRI. <i>Nature Structural &amp; Molecular Biology</i>, <i>18</i>(5), 571–576.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.3389/fimmu.2018.00128",
+    "cita": "Hong, B., Wu, Y., Li, W., Wang, X., Wen, Y., Jiang, S., Dimitrov, D. S. y Ying, T. (2018). In-Depth Analysis of Human Neonatal and Adult IgM Antibody Repertoires. <i>Frontiers in Immunology</i>, <i>9</i>, 128.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1073/pnas.73.10.3628",
+    "cita": "Hozumi, N. y Tonegawa, S. (1976). Evidence for somatic rearrangement of immunoglobulin genes coding for variable and constant regions. <i>Proceedings of the National Academy of Sciences</i>, <i>73</i>(10), 3628–3632.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.cell.2016.05.032",
+    "cita": "Huang, S., Tao, X., Yuan, S., Zhang, Y., Li, P., Beilinson, H. A., Zhang, Y., Yu, W., Pontarotti, P., Escriva, H., Le Petillon, Y., Liu, X., Chen, S., Schatz, D. G. y Xu, A. (2016). Discovery of an Active RAG Transposon Illuminates the Origins of V(D)J Recombination. <i>Cell</i>, <i>166</i>(1), 102–114.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1530/raf-25-0016",
+    "cita": "Ilic, J., Issa, J., Varinot, J., Bouaziz, J., Massin, N., Haddad, B., Touboul, C., Mitri-Frangieh, R., Daraï, E. y Dabi, Y. (2025). Chronic endometritis diagnosis and fertility outcomes: an old unresolved question. <i>Reproduction and Fertility</i>, <i>6</i>(4), e250016.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/sciadv.abk3147",
+    "cita": "Ivanova, M. E., Lukoyanova, N., Malhotra, S., Topf, M., Trapani, J. A., Voskoboinik, I. y Saibil, H. R. (2022). The pore conformation of lymphocyte perforin. <i>Science Advances</i>, <i>8</i>(6), eabk3147.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.4049/jimmunol.1102661",
+    "cita": "Jenkins, M. K. y Moon, J. J. (2012). The Role of Naive T Cell Precursor Frequency and Recruitment in Dictating Immune Response Magnitude. <i>The Journal of Immunology</i>, <i>188</i>(9), 4135–4140.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.41.11.849",
+    "cita": "Jerne, N. K. (1955). The natural-selection theory of antibody formation. <i>Proceedings of the National Academy of Sciences</i>, <i>41</i>(11), 849–857.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1353/bhm.2002.0022",
+    "cita": "Johnson, N. P. A. S. y Mueller, J. (2002). Updating the Accounts: Global Mortality of the 1918-1920 \"Spanish\" Influenza Pandemic. <i>Bulletin of the History of Medicine</i>, <i>76</i>(1), 105–115.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1371/journal.pbio.0030181",
+    "cita": "Kapitonov, V. V. y Jurka, J. (2005). RAG1 Core and V(D)J Recombination Signal Sequences Were Derived from Transib Transposons. <i>PLoS Biology</i>, <i>3</i>(6), e181.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.3389/fimmu.2019.00721",
+    "cita": "Khodadadi, L., Cheng, Q., Radbruch, A. y Hiepe, F. (2019). The Maintenance of Memory Plasma Cells. <i>Frontiers in Immunology</i>, <i>10</i>, 721.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1128/jvi.02184-09",
+    "cita": "Krause, J. C., Tumpey, T. M., Huffman, C. J., McGraw, P. A., Pearce, M. B., Tsibane, T., Hai, R., Basler, C. F. y Crowe, J. E., Jr. (2010). Naturally Occurring Human Monoclonal Antibodies Neutralize both 1918 and 2009 Pandemic Influenza A (H1N1) Viruses. <i>Journal of Virology</i>, <i>84</i>(6), 3127–3130.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.aaz5807",
+    "cita": "Kumar, N., Arthur, C. P., Ciferri, C. y Matsumoto, M. L. (2020). Structure of the secretory immunoglobulin A core. <i>Science</i>, <i>367</i>(6481), 1008–1014.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/molbev/msac174",
+    "cita": "Kumar, S., Suleski, M., Craig, J. M., Kasprowicz, A. E., Sanderford, M., Li, M., Stecher, G. y Hedges, S. B. (2022). TimeTree 5: An Expanded Resource for Species Divergence Times. <i>Molecular Biology and Evolution</i>, <i>39</i>(8), msac174.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.4049/jimmunol.180.9.6222",
+    "cita": "LaRocca, T. J., Katona, L. I., Thanassi, D. G. y Benach, J. L. (2008). Bactericidal Action of a Complement-Independent Antibody against Relapsing Fever <i>Borrelia</i> Resides in Its Variable Region. <i>The Journal of Immunology</i>, <i>180</i>(9), 6222–6228.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nature09518",
+    "cita": "Law, R. H. P., Lukoyanova, N., Voskoboinik, I., Caradoc-Davies, T. T., Baran, K., Dunstone, M. A., D’Angelo, M. E., Orlova, E. V., Coulibaly, F., Verschoor, S., Browne, K. A., Ciccone, A., Kuiper, M. J., Bird, P. I., Trapani, J. A., Saibil, H. R. y Whisstock, J. C. (2010). The structural basis for membrane binding and pore formation by lymphocyte perforin. <i>Nature</i>, <i>468</i>(7322), 447–451.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.129.3364.1649",
+    "cita": "Lederberg, J. (1959). Genes and Antibodies: Do antigens bear instructions for antibody specificity or do they select cell lines that arise by mutation? <i>Science</i>, <i>129</i>(3364), 1649–1653.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1073/pnas.1314540110",
+    "cita": "Li, J., Das, S., Herrin, B. R., Hirano, M. y Cooper, M. D. (2013). Definition of a third <i>VLR</i> gene in hagfish. <i>Proceedings of the National Academy of Sciences</i>, <i>110</i>(37), 15013–15018.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.aaz5425",
+    "cita": "Li, Y., Wang, G., Li, N., Wang, Y., Zhu, Q., Chu, H., Wu, W., Tan, Y., Yu, F., Su, X.-D., Gao, N. y Xiao, J. (2020). Structural insights into immunoglobulin M. <i>Science</i>, <i>367</i>(6481), 1014–1017.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1182/blood-2012-07-446146",
+    "cita": "Lopez, J. A., Susanto, O., Jenkins, M. R., Lukoyanova, N., Sutton, V. R., Law, R. H. P., Johnston, A., Bird, C. H., Bird, P. I., Whisstock, J. C., Trapani, J. A., Saibil, H. R. y Voskoboinik, I. (2013). Perforin forms transient pores on the target cell plasma membrane to facilitate rapid access of granzymes during killer cell attack. <i>Blood</i>, <i>121</i>(14), 2659–2668.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/40540",
+    "cita": "Manz, R. A., Thiel, A. y Radbruch, A. (1997). Lifetime of plasma cells in the bone marrow. <i>Nature</i>, <i>388</i>(6638), 133–134.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/nature02238",
+    "cita": "Mempel, T. R., Henrickson, S. E. y von Andrian, U. H. (2004). T-cell priming by dendritic cells in lymph nodes occurs in three distinct phases. <i>Nature</i>, <i>427</i>(6970), 154–159.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41467-018-07653-5",
+    "cita": "Menny, A., Serna, M., Boyd, C. M., Gardner, S., Joseph, A. P., Morgan, B. P., Topf, M., Brooks, N. J. y Bubeck, D. (2018). CryoEM reveals how the complement membrane attack complex ruptures lipid bilayers. <i>Nature Communications</i>, <i>9</i>(1), 5316.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1073/pnas.0306407101",
+    "cita": "Miller, M. J., Hejazi, A. S., Wei, S. H., Cahalan, M. D. y Parker, I. (2004). T cell repertoire scanning is promoted by dynamic dendritic cell behavior and random T cell motility in the lymph node. <i>Proceedings of the National Academy of Sciences</i>, <i>101</i>(4), 998–1003.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1371/journal.pone.0135994",
+    "cita": "Ming, M., Schirra, C., Becherer, U., Stevens, D. R. y Rettig, J. (2015). Behavior and Properties of Mature Lytic Granules at the Immunological Synapse of Human Cytotoxic T Lymphocytes. <i>PLOS ONE</i>, <i>10</i>(8), e0135994.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/j.immuni.2007.07.007",
+    "cita": "Moon, J. J., Chu, H. H., Pepper, M., McSorley, S. J., Jameson, S. C., Kedl, R. M. y Jenkins, M. K. (2007). Naive CD4+ T Cell Frequency Varies for Different Epitopes and Predicts Repertoire Diversity and Response Magnitude. <i>Immunity</i>, <i>27</i>(2), 203–213.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/s1074-7613(00)80470-7",
+    "cita": "Murali-Krishna, K., Altman, J. D., Suresh, M., Sourdive, D. J. D., Zajac, A. J., Miller, J. D., Slansky, J. y Ahmed, R. (1998). Counting Antigen-Specific CD8 T Cells: A Reevaluation of Bystander Activation during Viral Infection. <i>Immunity</i>, <i>8</i>(2), 177–187.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/ni1007-1009",
+    "cita": "Nature Immunology (2007). Sir Frank Macfarlane Burnet 1899–1985. <i>Nature Immunology</i>, <i>8</i>(10), 1009–1009.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/1811419a0",
+    "cita": "Nossal, G. J. V. y Lederberg, J. (1958). Antibody Production by Single Cells. <i>Nature</i>, <i>181</i>(4620), 1419–1420.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/nature02740",
+    "cita": "Pancer, Z., Amemiya, C. T., Ehrhardt, G. R. A., Ceitlin, J., Larry Gartland, G. y Cooper, M. D. (2004). Somatic diversification of variable lymphocyte receptors in the agnathan sea lamprey. <i>Nature</i>, <i>430</i>(6996), 174–180.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.3389/fimmu.2019.00438",
+    "cita": "Pilzecker, B. y Jacobs, H. (2019). Mutating for Good: DNA Damage Responses During Somatic Hypermutation. <i>Frontiers in Immunology</i>, <i>10</i>, 438.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1073/pnas.1409155111",
+    "cita": "Qi, Q., Liu, Y., Cheng, Y., Glanville, J., Zhang, D., Lee, J.-Y., Olshen, R. A., Weyand, C. M., Boyd, S. D. y Goronzy, J. J. (2014). Diversity and clonal selection in the human T-cell repertoire. <i>Proceedings of the National Academy of Sciences</i>, <i>111</i>(36), 13139–13144.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/nar/29.7.1399",
+    "cita": "Sadofsky, M. J. (2001). The RAG proteins in V(D)J recombination: more than just a nuclease. <i>Nucleic Acids Research</i>, <i>29</i>(7), 1399–1409.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1172/jci106327",
+    "cita": "Salmon, S. E. y Smith, B. A. (1970). Immunoglobulin synthesis and total body tumor cell number in IgG multiple myeloma. <i>Journal of Clinical Investigation</i>, <i>49</i>(6), 1114–1121.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.1061692",
+    "cita": "Saphire, E. O., Parren, P. W. H. I., Pantophlet, R., Zwick, M. B., Morris, G. M., Rudd, P. M., Dwek, R. A., Stanfield, R. L., Burton, D. R. y Wilson, I. A. (2001). Crystal Structure of a Neutralizing Human IgG Against HIV-1: A Template for Vaccine Design. <i>Science</i>, <i>293</i>(5532), 1155–1159.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1371/journal.pbio.1002533",
+    "cita": "Sender, R., Fuchs, S. y Milo, R. (2016). Revised Estimates for the Number of Human and Bacteria Cells in the Body. <i>PLOS Biology</i>, <i>14</i>(8), e1002533.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1073/pnas.2308511120",
+    "cita": "Sender, R., Weiss, Y., Navon, Y., Milo, I., Azulay, N., Keren, L., Fuchs, S., Ben-Zvi, D., Noor, E. y Milo, R. (2023). The total mass, number, and distribution of immune cells in the human body. <i>Proceedings of the National Academy of Sciences</i>, <i>120</i>(44), e2308511120.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/ncomms10587",
+    "cita": "Serna, M., Giles, J. L., Morgan, B. P. y Bubeck, D. (2016). Structural basis of complement membrane attack complex formation. <i>Nature Communications</i>, <i>7</i>(1), 10587.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/s1074-7613(00)80541-5",
+    "cita": "Slifka, M. K., Antia, R., Whitmire, J. K. y Ahmed, R. (1998). Humoral Immunity Due to Long-Lived Plasma Cells. <i>Immunity</i>, <i>8</i>(3), 363–372.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1073/pnas.0506190102",
+    "cita": "Soderberg, K. A., Payne, G. W., Sato, A., Medzhitov, R., Segal, S. S. y Iwasaki, A. (2005). Innate control of adaptive immunity via remodeling of lymph node feed arteriole. <i>Proceedings of the National Academy of Sciences</i>, <i>102</i>(45), 16315–16320.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/aje/kwy191",
+    "cita": "Spreeuwenberg, P., Kroneman, M. y Paget, J. (2018). Reassessing the Global Mortality Burden of the 1918 Influenza Pandemic. <i>American Journal of Epidemiology</i>, <i>187</i>(12), 2561–2567.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/368215a0",
+    "cita": "Stern, L. J., Brown, J. H., Jardetzky, T. S., Gorga, J. C., Urban, R. G., Strominger, J. L. y Wiley, D. C. (1994). Crystal structure of the human class II MHC protein HLA-DR1 complexed with an influenza virus peptide. <i>Nature</i>, <i>368</i>(6468), 215–221.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/ni942",
+    "cita": "Stewart-Jones, G. B. E., McMichael, A. J., Bell, J. I., Stuart, D. I. y Jones, E. Y. (2003). A structural basis for immunodominant human T cell receptor recognition. <i>Nature Immunology</i>, <i>4</i>(7), 657–663.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.1217532110",
+    "cita": "Stritesky, G. L., Xing, Y., Erickson, J. R., Kalekar, L. A., Wang, X., Mueller, D. L., Jameson, S. C. y Hogquist, K. A. (2013). Murine thymic selection quantified using a unique method to capture deleted T cells. <i>Proceedings of the National Academy of Sciences</i>, <i>110</i>(12), 4679–4684.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.abo3923",
+    "cita": "Su, Q., Chen, M., Shi, Y., Zhang, X., Huang, G., Huang, B., Liu, D., Liu, Z. y Shi, Y. (2022). Cryo-EM structure of the human IgM B cell receptor. <i>Science</i>, <i>377</i>(6608), 875–880.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.jmb.2005.07.072",
+    "cita": "Sun, Z., Almogren, A., Furtado, P. B., Chowdhury, B., Kerr, M. A. y Perkins, S. J. (2005). Semi-extended Solution Structure of Human Myeloma Immunoglobulin D Determined by Constrained X-ray Scattering. <i>Journal of Molecular Biology</i>, <i>353</i>(1), 155–173.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1084/jem.20090209",
+    "cita": "Suzuki, K., Grigorova, I., Phan, T. G., Kelly, L. M. y Cyster, J. G. (2009). Visualizing B cell capture of cognate antigen from follicular dendritic cells. <i>Journal of Experimental Medicine</i>, <i>206</i>(7), 1485–1493.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.aaz9445",
+    "cita": "Swann, J. B., Holland, S. J., Petersen, M., Pietsch, T. W. y Boehm, T. (2020). The immunogenetics of sexual parasitism. <i>Science</i>, <i>369</i>(6511), 1608–1615.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1146/annurev.me.08.020157.001323",
+    "cita": "Talmage, D. W. (1957). Allergy and Immunology. <i>Annual Review of Medicine</i>, <i>8</i>(1), 239–256.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/302575a0",
+    "cita": "Tonegawa, S. (1983). Somatic generation of antibody diversity. <i>Nature</i>, <i>302</i>(5909), 575–581.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1371/journal.ppat.1003067",
+    "cita": "Tsibane, T., Ekiert, D. C., Krause, J. C., Martinez, O., Crowe, J. E., Wilson, I. A. y Basler, C. F. (2012). Influenza Human Monoclonal Antibody 1F1 Interacts with Three Major Antigenic Sites and Residues Mediating Human Receptor Specificity in H1N1 Viruses. <i>PLoS Pathogens</i>, <i>8</i>(12), e1003067.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.3389/fimmu.2011.00012",
+    "cita": "van Zelm, M. C., van der Burg, M., Langerak, A. W. y van Dongen, J. J. M. (2011). PID Comes Full Circle: Applications of V(D)J Recombination Excision Circles in Research, Diagnostics and Newborn Screening of Primary Immunodeficiency Disorders. <i>Frontiers in Immunology</i>, <i>2</i>, 12.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/nsmb.1619",
+    "cita": "Velikovsky, C. A., Deng, L., Tasumi, S., Iyer, L. M., Kerzic, M. C., Aravind, L., Pancer, Z. y Mariuzza, R. A. (2009). Structure of a lamprey variable lymphocyte receptor in complex with a protein antigen. <i>Nature Structural &amp; Molecular Biology</i>, <i>16</i>(7), 725–730.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.3389/fimmu.2014.00520",
+    "cita": "Vidarsson, G., Dekkers, G. y Rispens, T. (2014). IgG Subclasses and Allotypes: From Structure to Effector Functions. <i>Frontiers in Immunology</i>, <i>5</i>, 520.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.1086907",
+    "cita": "Wardemann, H., Yurasov, S., Schaefer, A., Young, J. W., Meffre, E. y Nussenzweig, M. C. (2003). Predominant Autoantibody Production by Early Human B Cell Precursors. <i>Science</i>, <i>301</i>(5638), 1374–1377.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.3389/fimmu.2017.00292",
+    "cita": "Wieczorek, M., Abualrous, E. T., Sticht, J., Álvaro-Benito, M., Stolzenberg, S., Noé, F. y Freund, C. (2017). Major Histocompatibility Complex (MHC) Class I and MHC Class II Proteins: Conformational Plasticity in Antigen Presentation. <i>Frontiers in Immunology</i>, <i>8</i>, 292.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/289366a0",
+    "cita": "Wilson, I. A., Skehel, J. J. y Wiley, D. C. (1981). Structure of the haemagglutinin membrane glycoprotein of influenza virus at 3 Å resolution. <i>Nature</i>, <i>289</i>(5796), 366–373.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.1186430",
+    "cita": "Xu, R., Ekiert, D. C., Krause, J. C., Hai, R., Crowe, J. E., Jr. y Wilson, I. A. (2010). Structural Basis of Preexisting Immunity to the 2009 H1N1 Pandemic Influenza Virus. <i>Science</i>, <i>328</i>(5976), 357–360.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1073/pnas.1118801109",
+    "cita": "Yin, Y., Wang, X. X. y Mariuzza, R. A. (2012). Crystal structure of a complete ternary complex of T-cell receptor, peptide–MHC, and CD4. <i>Proceedings of the National Academy of Sciences</i>, <i>109</i>(14), 5405–5410.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nature07231",
+    "cita": "Yu, X., Tsibane, T., McGraw, P. A., House, F. S., Keefer, C. J., Hicar, M. D., Tumpey, T. M., Pappas, C., Perrone, L. A., Martinez, O., Stevens, J., Wilson, I. A., Aguilar, P. V., Altschuler, E. L., Basler, C. F. y Jr, J. E. C. (2008). Neutralizing antibodies derived from the B cells of 1918 influenza pandemic survivors. <i>Nature</i>, <i>455</i>(7212), 532–536.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/s41586-019-1093-7",
+    "cita": "Zhang, Y., Cheng, T. C., Huang, G., Lu, Q., Surleac, M. D., Mandell, J. D., Pontarotti, P., Petrescu, A. J., Xu, A., Xiong, Y. y Schatz, D. G. (2019). Transposon molecular domestication and the evolution of the RAG recombinase. <i>Nature</i>, <i>569</i>(7754), 79–84.",
+    "leido": "resumen"
+   }
+  ]
+ },
+ "vacunas": {
+  "trabajo": [
+   [
+    {
+     "es": "Guion",
+     "ca": "Guió"
+    },
+    {
+     "es": "Claude Opus 5.6, revisado por Claude Fable 5.2",
+     "ca": "Claude Opus 5.6, revisat per Claude Fable 5.2"
+    }
+   ],
+   [
+    {
+     "es": "Dibujos y animación",
+     "ca": "Dibuixos i animació"
+    },
+    "Claude Fable 5.2"
+   ],
+   [
+    {
+     "es": "Revisión científica",
+     "ca": "Revisió científica"
+    },
+    {
+     "es": "Claude Fable 5.2, Claude Opus 5.6 y GPT-6.3 Astra",
+     "ca": "Claude Fable 5.2, Claude Opus 5.6 i GPT-6.3 Astra"
+    }
+   ],
+   [
+    {
+     "es": "Música, compuesta por programa",
+     "ca": "Música, composta per programa"
+    },
+    "Claude Opus 5.6"
+   ],
+   [
+    {
+     "es": "Voz",
+     "ca": "Veu"
+    },
+    "Gemini 3.8 Flash TTS"
+   ],
+   [
+    {
+     "es": "Traducción al catalán, automática y sin revisión profesional",
+     "ca": "Traducció al català, automàtica i sense revisió professional"
+    },
+    {
+     "es": "Claude Fable 5.2 y Claude Sonnet 5.6",
+     "ca": "Claude Fable 5.2 i Claude Sonnet 5.6"
+    }
+   ]
+  ],
+  "detalles": [
+   {
+    "es": "Empieza y acaba en Nome (Alaska), adonde llegó en trineo el suero contra la difteria en 1925. El caso plantea una pregunta típica de examen: por qué un suero y no una vacuna.",
+    "ca": "Comença i acaba a Nome (Alaska), on va arribar en trineu el sèrum contra la diftèria el 1925. El cas planteja una pregunta típica d’examen: per què un sèrum i no una vacuna."
+   },
+   {
+    "es": "La música cierra la de los tres vídeos de inmunidad: el último acorde resuelve la disonancia con la que empezaba el primero.",
+    "ca": "La música tanca la dels tres vídeos d’immunitat: l’últim acord resol la dissonància amb què començava el primer."
+   },
+   {
+    "es": "La revisión de las imágenes encontró siete errores científicos, corregidos antes de publicarlo.",
+    "ca": "La revisió de les imatges va trobar set errors científics, corregits abans de publicar-lo."
+   }
+  ],
+  "secciones": [
+   {
+    "titulo": {
+     "es": "Libros de texto en abierto",
+     "ca": "Llibres de text en obert"
+    },
+    "citas": [
+     {
+      "es": "Parker, N., Schneegurt, M., Tu, A.-H. T., Lister, P. y Forster, B. M. (2016). <i>Microbiology</i>. OpenStax. Secciones: <a href=\"https://openstax.org/books/microbiology/pages/6-2-the-viral-life-cycle\">6.2</a>, <a href=\"https://openstax.org/books/microbiology/pages/9-1-how-microbes-grow\">9.1</a>, <a href=\"https://openstax.org/books/microbiology/pages/15-3-virulence-factors-of-bacterial-and-viral-pathogens\">15.3</a>, <a href=\"https://openstax.org/books/microbiology/pages/18-4-b-lymphocytes-and-humoral-immunity\">18.4</a>, <a href=\"https://openstax.org/books/microbiology/pages/18-5-vaccines\">18.5</a>, <a href=\"https://openstax.org/books/microbiology/pages/19-1-hypersensitivities\">19.1</a>, <a href=\"https://openstax.org/books/microbiology/pages/19-2-autoimmune-disorders\">19.2</a>, <a href=\"https://openstax.org/books/microbiology/pages/19-3-organ-transplantation-and-rejection\">19.3</a>, <a href=\"https://openstax.org/books/microbiology/pages/19-4-immunodeficiency\">19.4</a>, <a href=\"https://openstax.org/books/microbiology/pages/19-5-cancer-immunobiology-and-immunotherapy\">19.5</a>, <a href=\"https://openstax.org/books/microbiology/pages/25-3-viral-infections-of-the-circulatory-and-lymphatic-systems\">25.3</a>.",
+      "ca": "Parker, N., Schneegurt, M., Tu, A.-H. T., Lister, P. i Forster, B. M. (2016). <i>Microbiology</i>. OpenStax. Seccions: <a href=\"https://openstax.org/books/microbiology/pages/6-2-the-viral-life-cycle\">6.2</a>, <a href=\"https://openstax.org/books/microbiology/pages/9-1-how-microbes-grow\">9.1</a>, <a href=\"https://openstax.org/books/microbiology/pages/15-3-virulence-factors-of-bacterial-and-viral-pathogens\">15.3</a>, <a href=\"https://openstax.org/books/microbiology/pages/18-4-b-lymphocytes-and-humoral-immunity\">18.4</a>, <a href=\"https://openstax.org/books/microbiology/pages/18-5-vaccines\">18.5</a>, <a href=\"https://openstax.org/books/microbiology/pages/19-1-hypersensitivities\">19.1</a>, <a href=\"https://openstax.org/books/microbiology/pages/19-2-autoimmune-disorders\">19.2</a>, <a href=\"https://openstax.org/books/microbiology/pages/19-3-organ-transplantation-and-rejection\">19.3</a>, <a href=\"https://openstax.org/books/microbiology/pages/19-4-immunodeficiency\">19.4</a>, <a href=\"https://openstax.org/books/microbiology/pages/19-5-cancer-immunobiology-and-immunotherapy\">19.5</a>, <a href=\"https://openstax.org/books/microbiology/pages/25-3-viral-infections-of-the-circulatory-and-lymphatic-systems\">25.3</a>."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Organismos",
+     "ca": "Organismes"
+    },
+    "citas": [
+     {
+      "es": "Organización Mundial de la Salud. Fichas: <a href=\"https://www.who.int/news-room/fact-sheets/detail/diphtheria\">difteria</a>, <a href=\"https://www.who.int/news-room/fact-sheets/detail/tetanus\">tétanos</a>, <a href=\"https://www.who.int/news-room/fact-sheets/detail/rabies\">rabia</a>, <a href=\"https://www.who.int/news-room/fact-sheets/detail/measles\">sarampión</a>, <a href=\"https://www.who.int/news-room/fact-sheets/detail/hiv-aids\">VIH y sida</a>, <a href=\"https://www.who.int/news-room/fact-sheets/detail/diabetes\">diabetes</a>, <a href=\"https://www.who.int/news-room/fact-sheets/detail/immunization-coverage\">cobertura de vacunación</a>.",
+      "ca": "Organització Mundial de la Salut. Fitxes: <a href=\"https://www.who.int/news-room/fact-sheets/detail/diphtheria\">diftèria</a>, <a href=\"https://www.who.int/news-room/fact-sheets/detail/tetanus\">tètan</a>, <a href=\"https://www.who.int/news-room/fact-sheets/detail/rabies\">ràbia</a>, <a href=\"https://www.who.int/news-room/fact-sheets/detail/measles\">xarampió</a>, <a href=\"https://www.who.int/news-room/fact-sheets/detail/hiv-aids\">VIH i sida</a>, <a href=\"https://www.who.int/news-room/fact-sheets/detail/diabetes\">diabetis</a>, <a href=\"https://www.who.int/news-room/fact-sheets/detail/immunization-coverage\">cobertura de vacunació</a>."
+     },
+     {
+      "es": "Organización Mundial de la Salud. <a href=\"https://www.who.int/health-topics/smallpox\">Smallpox</a>.",
+      "ca": "Organització Mundial de la Salut. <a href=\"https://www.who.int/health-topics/smallpox\">Smallpox</a>."
+     },
+     {
+      "es": "Organización Mundial de la Salud. <a href=\"https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-smallpox-vaccination\">History of smallpox vaccination</a>.",
+      "ca": "Organització Mundial de la Salut. <a href=\"https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-smallpox-vaccination\">History of smallpox vaccination</a>."
+     },
+     {
+      "es": "Organización Mundial de la Salud. <a href=\"https://www.who.int/news/item/08-05-2020-commemorating-smallpox-eradication-a-legacy-of-hope-for-covid-19-and-other-diseases\">Commemorating Smallpox Eradication</a> (2020).",
+      "ca": "Organització Mundial de la Salut. <a href=\"https://www.who.int/news/item/08-05-2020-commemorating-smallpox-eradication-a-legacy-of-hope-for-covid-19-and-other-diseases\">Commemorating Smallpox Eradication</a> (2020)."
+     },
+     {
+      "es": "Organización Mundial de la Salud. <a href=\"https://www.who.int/news-room/questions-and-answers/item/herd-immunity-lockdowns-and-covid-19\">Herd immunity, lockdowns and COVID-19</a>.",
+      "ca": "Organització Mundial de la Salut. <a href=\"https://www.who.int/news-room/questions-and-answers/item/herd-immunity-lockdowns-and-covid-19\">Herd immunity, lockdowns and COVID-19</a>."
+     },
+     {
+      "es": "Fundación Nobel. Premios de Fisiología o Medicina de <a href=\"https://www.nobelprize.org/prizes/medicine/1901/summary/\">1901</a>, <a href=\"https://www.nobelprize.org/prizes/medicine/1984/press-release/\">1984</a>, <a href=\"https://www.nobelprize.org/prizes/medicine/1990/press-release/\">1990</a>, <a href=\"https://www.nobelprize.org/prizes/medicine/2018/press-release/\">2018</a> y <a href=\"https://www.nobelprize.org/prizes/medicine/2023/press-release/\">2023</a>.",
+      "ca": "Fundació Nobel. Premis de Fisiologia o Medicina de <a href=\"https://www.nobelprize.org/prizes/medicine/1901/summary/\">1901</a>, <a href=\"https://www.nobelprize.org/prizes/medicine/1984/press-release/\">1984</a>, <a href=\"https://www.nobelprize.org/prizes/medicine/1990/press-release/\">1990</a>, <a href=\"https://www.nobelprize.org/prizes/medicine/2018/press-release/\">2018</a> i <a href=\"https://www.nobelprize.org/prizes/medicine/2023/press-release/\">2023</a>."
+     },
+     {
+      "es": "Archivo del Estado de Alaska. <a href=\"https://archives.alaska.gov/education/serum.html\">Serum Run of 1925</a>.",
+      "ca": "Arxiu de l’Estat d’Alaska. <a href=\"https://archives.alaska.gov/education/serum.html\">Serum Run of 1925</a>."
+     },
+     "Rozell, N. (2001). <a href=\"https://www.gi.alaska.edu/alaska-science-forum/sled-dogs-were-lifesavers-serum-run\">Sled dogs were lifesavers in the serum run</a>. <i>Alaska Science Forum</i>, University of Alaska Fairbanks.",
+     "Moyer, S. (2013). <a href=\"https://www.neh.gov/humanities/2013/novemberdecember/feature/dog-vs-airplane\">Dog vs. airplane</a>. <i>Humanities</i>, <i>34</i>(6). National Endowment for the Humanities.",
+     "National Human Genome Research Institute. <a href=\"https://www.genome.gov/about-genomics/fact-sheets/Understanding-COVID-19-mRNA-Vaccines\">Understanding COVID-19 mRNA Vaccines</a>.",
+     "National Cancer Institute. <a href=\"https://www.cancer.gov/about-cancer/treatment/research/car-t-cells\">CAR T Cells: Engineering Immune Cells to Treat Cancer</a>.",
+     "HIV.gov. <a href=\"https://www.hiv.gov/hiv-basics/hiv-prevention/potential-future-options/hiv-vaccines\">HIV Vaccines</a>.",
+     {
+      "es": "Agencia Europea de Medicamentos. <a href=\"https://www.ema.europa.eu/en/medicines/human/EPAR/strimvelis\">Strimvelis</a>.",
+      "ca": "Agència Europea de Medicaments. <a href=\"https://www.ema.europa.eu/en/medicines/human/EPAR/strimvelis\">Strimvelis</a>."
+     },
+     {
+      "es": "Ministerio de Sanidad. <a href=\"https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/VRS/poblacionInfantil/home.htm\">Inmunización frente al virus respiratorio sincitial en la población infantil</a>.",
+      "ca": "Ministeri de Sanitat. <a href=\"https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/VRS/poblacionInfantil/home.htm\">Immunització contra el virus respiratori sincicial en la població infantil</a>."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Bases de datos y datos de los mapas",
+     "ca": "Bases de dades i dades dels mapes"
+    },
+    "citas": [
+     "<a href=\"https://www.rcsb.org/\">RCSB Protein Data Bank</a>.",
+     {
+      "es": "IPD-IMGT/HLA. <a href=\"https://www.ebi.ac.uk/ipd/imgt/hla/about/statistics/\">Estadísticas</a>.",
+      "ca": "IPD-IMGT/HLA. <a href=\"https://www.ebi.ac.uk/ipd/imgt/hla/about/statistics/\">Estadístiques</a>."
+     },
+     "<a href=\"https://timetree.org/\">TimeTree 5</a>.",
+     "NOAA. <a href=\"https://www.ncei.noaa.gov/products/etopo-global-relief-model\">ETOPO Global Relief Model</a>.",
+     "<a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>."
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Estructuras dibujadas, del Protein Data Bank",
+     "ca": "Estructures dibuixades, del Protein Data Bank"
+    },
+    "citas": [
+     {
+      "es": "<a href=\"https://www.rcsb.org/structure/1F0L\">1F0L</a> (la toxina diftérica); <a href=\"https://www.rcsb.org/structure/1IGT\">1IGT</a> (una IgG de ratón entera); <a href=\"https://www.rcsb.org/structure/1OGA\">1OGA</a> (MHC de clase I, con su fragmento y el receptor T); <a href=\"https://www.rcsb.org/structure/4ZQK\">4ZQK</a> (PD-1 con PD-L1); <a href=\"https://www.rcsb.org/structure/3BIS\">3BIS</a> (PD-L1 entera); <a href=\"https://www.rcsb.org/structure/5GGS\">5GGS</a> (PD-1 con pembrolizumab).",
+      "ca": "<a href=\"https://www.rcsb.org/structure/1F0L\">1F0L</a> (la toxina diftèrica); <a href=\"https://www.rcsb.org/structure/1IGT\">1IGT</a> (una IgG de ratolí sencera); <a href=\"https://www.rcsb.org/structure/1OGA\">1OGA</a> (MHC de classe I, amb el seu fragment i el receptor T); <a href=\"https://www.rcsb.org/structure/4ZQK\">4ZQK</a> (PD-1 amb PD-L1); <a href=\"https://www.rcsb.org/structure/3BIS\">3BIS</a> (PD-L1 sencera); <a href=\"https://www.rcsb.org/structure/5GGS\">5GGS</a> (PD-1 amb pembrolizumab)."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Planes de estudio",
+     "ca": "Plans d’estudi"
+    },
+    "citas": [
+     {
+      "es": "Real Decreto 243/2022, de 5 de abril, por el que se establecen la ordenación y las enseñanzas mínimas del Bachillerato. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>.",
+      "ca": "Reial decret 243/2022, de 5 d’abril, pel qual s’estableixen l’ordenació i els ensenyaments mínims del Batxillerat. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>."
+     },
+     {
+      "es": "Currículos de Bachillerato y pruebas de acceso a la universidad (PAU) de Biología.",
+      "ca": "Currículums de Batxillerat i proves d’accés a la universitat (PAU) de Biologia."
+     }
+    ]
+   }
+  ],
+  "articulos": [
+   {
+    "doi": "10.1007/s10912-016-9428-y",
+    "cita": "Aboul-Enein, B. H., Puddy, W. C. y Bowser, J. E. (2019). The 1925 Diphtheria Antitoxin Run to Nome - Alaska: A Public Health Illustration of Human-Animal Collaboration. <i>Journal of Medical Humanities</i>, <i>40</i>(3), 287–296.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1056/nejmoa0805817",
+    "cita": "Aiuti, A., Cattaneo, F., Galimberti, S., Benninghoff, U., Cassani, B., Callegaro, L., Scaramuzza, S., Andolfi, G., Mirolo, M., Brigida, I., Tabucchi, A., Carlucci, F., Eibl, M., Aker, M., Slavin, S., Al-Mousa, H., Al Ghonaium, A., Ferster, A., Duppenthaler, A., … Roncarolo, M.-G. (2009). Gene Therapy for Immunodeficiency Due to Adenosine Deaminase Deficiency. <i>New England Journal of Medicine</i>, <i>360</i>(5), 447–458.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/s1473-3099(24)00215-9",
+    "cita": "Ares-Gómez, S., Mallah, N., Santiago-Pérez, M.-I., Pardo-Seco, J., Pérez-Martínez, O., Otero-Barrós, M.-T., Suárez-Gaiche, N., Kramer, R., Jin, J., Platero-Alonso, L., Alvárez-Gil, R.-M., Ces-Ozores, O.-M., Nartallo-Penas, V., Mirás-Carballal, S., Piñeiro-Sotelo, M., Malvar-Pintos, A., González-Pérez, J.-M., Rodríguez-Tenreiro-Sánchez, C., Rivero-Calle, I., … Martinón-Torres, F. (2024). Effectiveness and impact of universal prophylaxis with nirsevimab in infants against hospitalisation for respiratory syncytial virus in Galicia, Spain: initial results of a population-based longitudinal study. <i>The Lancet Infectious Diseases</i>, <i>24</i>(8), 817–828.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/nar/gkac1011",
+    "cita": "Barker, D. J., Maccari, G., Georgiou, X., Cooper, M. A., Flicek, P., Robinson, J. y Marsh, S. G. E. (2023). The IPD-IMGT/HLA Database. <i>Nucleic Acids Research</i>, <i>51</i>(D1), D1053–D1060.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1055/s-0029-1207589",
+    "cita": "Behring, E. y Kitasato, S. (1890). Ueber das Zustandekommen der Diphtherie-Immunität und der Tetanus-Immunität bei Thieren. <i>DMW - Deutsche Medizinische Wochenschrift</i>, <i>16</i>(49), 1113–1114.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1126/science.abj8222",
+    "cita": "Bjornevik, K., Cortese, M., Healy, B. C., Kuhle, J., Mina, M. J., Leng, Y., Elledge, S. J., Niebuhr, D. W., Scher, A. I., Munger, K. L. y Ascherio, A. (2022). Longitudinal analysis reveals high prevalence of Epstein-Barr virus associated with multiple sclerosis. <i>Science</i>, <i>375</i>(6578), 296–301.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.waojou.2020.100472",
+    "cita": "Cardona, V., Ansotegui, I. J., Ebisawa, M., El-Gamal, Y., Fernandez Rivas, M., Fineman, S., Geller, M., Gonzalez-Estrada, A., Greenberger, P. A., Sanchez Borges, M., Senna, G., Sheikh, A., Tanno, L. K., Thong, B. Y., Turner, P. J. y Worm, M. (2020). World Allergy Organization Anaphylaxis Guidance 2020. <i>World Allergy Organization Journal</i>, <i>13</i>(10), 100472.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.283.5408.1748",
+    "cita": "Carrington, M., Nelson, G. W., Martin, M. P., Kissner, T., Vlahov, D., Goedert, J. J., Kaslow, R., Buchbinder, S., Hoots, K. y O'Brien, S. J. (1999). <i>HLA</i> and HIV-1: Heterozygote Advantage and <i>B*35</i>-<i>Cw*04</i> Disadvantage. <i>Science</i>, <i>283</i>(5408), 1748–1752.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.3389/fimmu.2013.00371",
+    "cita": "Chmielewski, M., Hombach, A. A. y Abken, H. (2013). Antigen-Specific T-Cell Activation Independently of the MHC: Chimeric Antigen Receptor-Redirected T Cells. <i>Frontiers in Immunology</i>, <i>4</i>, 371.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/s0140-6736(00)02061-4",
+    "cita": "Collaborative Group on AIDS Incubation and HIV Survival (2000). Time from HIV-1 seroconversion to AIDS and death before widespread use of highly-active antiretroviral therapy: a collaborative re-analysis. <i>The Lancet</i>, <i>355</i>(9210), 1131–1137.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1016/s0140-6736(23)00457-9",
+    "cita": "Conrad, N., Misra, S., Verbakel, J. Y., Verbeke, G., Molenberghs, G., Taylor, P. N., Mason, J., Sattar, N., McMurray, J. J. V., McInnes, I. B., Khunti, K. y Cambridge, G. (2023). Incidence, prevalence, and co-occurrence of autoimmune disorders over time and by age, sex, and socioeconomic status: a population-based cohort study of 22 million individuals in the UK. <i>The Lancet</i>, <i>401</i>(10391), 1878–1890.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/scitranslmed.aag1974",
+    "cita": "Dendrou, C. A., Cortes, A., Shipman, L., Evans, H. G., Attfield, K. E., Jostins, L., Barber, T., Kaur, G., Kuttikkatte, S. B., Leach, O. A., Desel, C., Faergeman, S. L., Cheeseman, J., Neville, M. J., Sawcer, S., Compston, A., Johnson, A. R., Everett, C., Bell, J. I., … Fugger, L. (2016). Resolving <i>TYK2</i> locus genotype-to-phenotype differences in autoimmunity. <i>Science Translational Medicine</i>, <i>8</i>(363).",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nri.2017.143",
+    "cita": "Dendrou, C. A., Petersen, J., Rossjohn, J. y Fugger, L. (2018). HLA variation and disease. <i>Nature Reviews Immunology</i>, <i>18</i>(5), 325–339.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/256050a0",
+    "cita": "Doherty, P. C. y Zinkernagel, R. M. (1975). Enhanced immunological surveillance in mice heterozygous at the H-2 gene complex. <i>Nature</i>, <i>256</i>(5512), 50–52.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1186/s13059-020-02079-z",
+    "cita": "Duggan, A. T., Klunk, J., Porter, A. F., Dhody, A. N., Hicks, R., Smith, G. L., Humphreys, M., McCollum, A. M., Davidson, W. B., Wilkins, K., Li, Y., Burke, A., Polasky, H., Flanders, L., Poinar, D., Raphenya, A. R., Lau, T. T. Y., Alcock, B., McArthur, A. G., … Poinar, H. N. (2020). The origins and genomic diversity of American Civil War Era smallpox vaccine strains. <i>Genome Biology</i>, <i>21</i>(1), 175.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/ni1102-991",
+    "cita": "Dunn, G. P., Bruce, A. T., Ikeda, H., Old, L. J. y Schreiber, R. D. (2002). Cancer immunoediting: from immunosurveillance to tumor escape. <i>Nature Immunology</i>, <i>3</i>(11), 991–998.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.32687/0869-866x-2023-31-5-1035-1040",
+    "cita": "Ershov, A. E., Sorokina, T. S. y Ermolaev, A. V. (2023). Gaston Ramon (to centenary of the discovery of anatoxins). <i>Problems of Social Hygiene, Public Health and History of Medicine</i>, <i>31</i>(5), 1035–1040.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.1256739",
+    "cita": "Faria, N. R., Rambaut, A., Suchard, M. A., Baele, G., Bedford, T., Ward, M. J., Tatem, A. J., Sousa, J. D., Arinaminpathy, N., Pépin, J., Posada, D., Peeters, M., Pybus, O. G. y Lemey, P. (2014). The early spread and epidemic ignition of HIV-1 in human populations. <i>Science</i>, <i>346</i>(6205), 56–61.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nrdp.2015.61",
+    "cita": "Fischer, A., Notarangelo, L. D., Neven, B., Cavazzana, M. y Puck, J. M. (2015). Severe combined immunodeficiencies and related disorders. <i>Nature Reviews Disease Primers</i>, <i>1</i>(1), 15061.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.3389/fimmu.2014.00061",
+    "cita": "Fitzsimmons, C. M., Falcone, F. H. y Dunne, D. W. (2014). Helminth Allergens, Parasite-Specific IgE, and Its Protective Role in Human Immunity. <i>Frontiers in Immunology</i>, <i>5</i>, 61.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nrg2703",
+    "cita": "Flajnik, M. F. y Kasahara, M. (2010). Origin and evolution of the adaptive immune system: genetic events and selective pressures. <i>Nature Reviews Genetics</i>, <i>11</i>(1), 47–59.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1093/oxfordjournals.aje.a121325",
+    "cita": "Foege, W. H., Millar, J. D. y Lane, J. M. (1971). Selective epidemiologic control in smallpox eradication. <i>American Journal of Epidemiology</i>, <i>94</i>(4), 311–315.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1056/nejmoa2201422",
+    "cita": "Griffith, B. P., Goerlich, C. E., Singh, A. K., Rothblatt, M., Lau, C. L., Shah, A., Lorber, M., Grazioli, A., Saharia, K. K., Hong, S. N., Joseph, S. M., Ayares, D. y Mohiuddin, M. M. (2022). Genetically Modified Porcine-to-Human Cardiac Xenotransplantation. <i>New England Journal of Medicine</i>, <i>387</i>(1), 35–44.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/s1473-3099(17)30307-9",
+    "cita": "Guerra, F. M., Bolotin, S., Lim, G., Heffernan, J., Deeks, S. L., Li, Y. y Crowcroft, N. S. (2017). The basic reproduction number (R0) of measles: a systematic review. <i>The Lancet Infectious Diseases</i>, <i>17</i>(12), e420–e428.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1021/bi962514+",
+    "cita": "Harris, L. J., Larson, S. B., Hasel, K. W. y McPherson, A. (1997). Refined Structure of an Intact IgG2a Monoclonal Antibody. <i>Biochemistry</i>, <i>36</i>(7), 1581–1597.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.3389/fimmu.2017.01749",
+    "cita": "Hellman, L. T., Akula, S., Thorpe, M. y Fu, Z. (2017). Tracing the Origins of IgE, Mast Cells, and Allergies by Studies of Wild Animals. <i>Frontiers in Immunology</i>, <i>8</i>, 1749.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1128/mbio.00117-17",
+    "cita": "Kaufmann, S. H. E. (2017). Remembering Emil von Behring: from Tetanus Treatment to Antibody Cooperation with Phagocytes. <i>mBio</i>, <i>8</i>(1), e00117–17.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1056/nejmoa2412747",
+    "cita": "Kawai, T., Williams, W. W., Elias, N., Fishman, J. A., Crisalli, K., Longchamp, A., Rosales, I. A., Duggan, M., Kimura, S., Morena, L., Borges, T. J., Tomosugi, T., Karadagi, A., Nakamura, T., Safa, K., Giarraputo, A., Avillach, C. T., Patalas, E. D., Smith, R. N., … Riella, L. V. (2025). Xenotransplantation of a Porcine Kidney for End-Stage Kidney Disease. <i>New England Journal of Medicine</i>, <i>392</i>(19), 1933–1940.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.1126531",
+    "cita": "Keele, B. F., Van Heuverswyn, F., Li, Y., Bailes, E., Takehisa, J., Santiago, M. L., Bibollet-Ruche, F., Chen, Y., Wain, L. V., Liegeois, F., Loul, S., Ngole, E. M., Bienvenue, Y., Delaporte, E., Brookfield, J. F. Y., Sharp, P. M., Shaw, G. M., Peeters, M. y Hahn, B. H. (2006). Chimpanzee Reservoirs of Pandemic and Nonpandemic HIV-1. <i>Science</i>, <i>313</i>(5786), 523–526.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.ajhg.2021.02.009",
+    "cita": "Kerner, G., Laval, G., Patin, E., Boisson-Dupuis, S., Abel, L., Casanova, J.-L. y Quintana-Murci, L. (2021). Human ancient DNA analyses reveal the high burden of tuberculosis in Europeans over the last 2,000 years. <i>The American Journal of Human Genetics</i>, <i>108</i>(3), 517–524.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1128/jvi.00256-14",
+    "cita": "Kiss, G., Holl, J. M., Williams, G. M., Alonas, E., Vanover, D., Lifland, A. W., Gudheti, M., Guerrero-Ferreira, R. C., Nair, V., Yi, H., Graham, B. S., Santangelo, P. J. y Wright, E. R. (2014). Structural Analysis of Respiratory Syncytial Virus Reveals the Position of M2-1 between the Matrix Protein and the Ribonucleoprotein Complex. <i>Journal of Virology</i>, <i>88</i>(13), 7602–7617.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/bmb/58.1.19",
+    "cita": "Korber, B., Gaschen, B., Yusim, K., Thakallapally, R., Kesmir, C. y Detours, V. (2001). Evolutionary and immunological implications of contemporary HIV-1 variation. <i>British Medical Bulletin</i>, <i>58</i>(1), 19–42.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/256495a0",
+    "cita": "Köhler, G. y Milstein, C. (1975). Continuous cultures of fused cells secreting antibody of predefined specificity. <i>Nature</i>, <i>256</i>(5517), 495–497.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/ncomms13354",
+    "cita": "Lee, J. Y., Lee, H. T., Shin, W., Chae, J., Choi, J., Kim, S. H., Lim, H., Won Heo, T., Park, K. Y., Lee, Y. J., Ryu, S. E., Son, J. Y., Lee, J. U. y Heo, Y.-S. (2016). Structural basis of checkpoint blockade by monoclonal antibodies in cancer immunotherapy. <i>Nature Communications</i>, <i>7</i>(1), 13354.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1073/pnas.0712278105",
+    "cita": "Lin, D. Y.-W., Tanaka, Y., Iwasaki, M., Gittis, A. G., Su, H.-P., Mikami, B., Okazaki, T., Honjo, T., Minato, N. y Garboczi, D. N. (2008). The PD-1/PD-L1 complex resembles the antigen-binding Fv domains of antibodies and T cell receptors. <i>Proceedings of the National Academy of Sciences</i>, <i>105</i>(8), 3011–3016.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1016/j.immuni.2013.10.005",
+    "cita": "Marichal, T., Starkl, P., Reber, L. L., Kalesnikoff, J., Oettgen, H. C., Tsai, M., Metz, M. y Galli, S. J. (2013). A Beneficial Role for Immunoglobulin E in Host Defense against Honeybee Venom. <i>Immunity</i>, <i>39</i>(5), 963–975.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/307178a0",
+    "cita": "McAleer, W. J., Buynak, E. B., Maigetter, R. Z., Wampler, D. E., Miller, W. J. y Hilleman, M. R. (1984). Human hepatitis B vaccine from recombinant yeast. <i>Nature</i>, <i>307</i>(5947), 178–180.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nature11047",
+    "cita": "Palm, N. W., Rosenstein, R. K. y Medzhitov, R. (2012). Allergic host defences. <i>Nature</i>, <i>484</i>(7395), 465–472.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1086/417049",
+    "cita": "Profet, M. (1991). The Function of Allergy: Immunological Defense Against Toxins. <i>The Quarterly Review of Biology</i>, <i>66</i>(1), 23–62.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.cub.2005.04.050",
+    "cita": "Prugnolle, F., Manica, A., Charpentier, M., Guégan, J. F., Guernier, V. y Balloux, F. (2005). Pathogen-Driven Selection and Worldwide HLA Class I Diversity. <i>Current Biology</i>, <i>15</i>(11), 1022–1027.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.tig.2020.01.008",
+    "cita": "Radwan, J., Babik, W., Kaufman, J., Lenz, T. L. y Winternitz, J. (2020). Advances in the Evolutionary Understanding of MHC Polymorphism. <i>Trends in Genetics</i>, <i>36</i>(4), 298–311.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/s0140-6736(19)30418-0",
+    "cita": "Rodger, A. J., Cambiano, V., Bruun, T., Vernazza, P., Collins, S., Degen, O., Corbelli, G. M., Estrada, V., Geretti, A. M., Beloukas, A., Raben, D., Coll, P., Antinori, A., Nwokolo, N., Rieger, A., Prins, J. M., Blaxhult, A., Weber, R., Van Eeden, A., … Janeiro, N. (2019). Risk of HIV transmission through condomless sex in serodifferent gay couples with the HIV-positive partner taking suppressive antiretroviral therapy (PARTNER): final results of a multicentre, prospective, observational study. <i>The Lancet</i>, <i>393</i>(10189), 2428–2438.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1080/19420862.2025.2510336",
+    "cita": "Rousseau, F., Menier, C., Brochard, P., Simon, S., Perez-Toralla, K. y Wijkhuisen, A. (2025). Targeted fusion of antibody-secreting cells: Unlocking monoclonal antibody production with hybridoma technology. <i>mAbs</i>, <i>17</i>(1), 2510336.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1056/nejmc1707600",
+    "cita": "Schrick, L., Tausch, S. H., Dabrowski, P. W., Damaso, C. R., Esparza, J. y Nitsche, A. (2017). An Early American Smallpox Vaccine Based on Horsepox. <i>New England Journal of Medicine</i>, <i>377</i>(15), 1491–1492.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/s41572-019-0131-y",
+    "cita": "Sharma, N. C., Efstratiou, A., Mokrousov, I., Mutreja, A., Das, B. y Ramamurthy, T. (2019). Diphtheria. <i>Nature Reviews Disease Primers</i>, <i>5</i>(1), 81.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1101/cshperspect.a006841",
+    "cita": "Sharp, P. M. y Hahn, B. H. (2011). Origins of HIV and the AIDS Pandemic. <i>Cold Spring Harbor Perspectives in Medicine</i>, <i>1</i>(1), a006841–a006841.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/ni942",
+    "cita": "Stewart-Jones, G. B. E., McMichael, A. J., Bell, J. I., Stuart, D. I. y Jones, E. Y. (2003). A structural basis for immunodominant human T cell receptor recognition. <i>Nature Immunology</i>, <i>4</i>(7), 657–663.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1001/jama.1925.02660430048031",
+    "cita": "Welch, C. (1925). The diphtheria epidemic at Nome. <i>JAMA: The Journal of the American Medical Association</i>, <i>84</i>(17), 1290.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/nature07390",
+    "cita": "Worobey, M., Gemmel, M., Teuwen, D. E., Haselkorn, T., Kunstman, K., Bunce, M., Muyembe, J.-J., Kabongo, J.-M. M., Kalengayi, R. M., Van Marck, E., Gilbert, M. T. P. y Wolinsky, S. M. (2008). Direct evidence of extensive diversity of HIV-1 in Kinshasa by 1960. <i>Nature</i>, <i>455</i>(7213), 661–664.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.str.2015.09.010",
+    "cita": "Zak, K. M., Kitel, R., Przetocka, S., Golik, P., Guzik, K., Musielak, B., Dömling, A., Dubin, G. y Holak, T. A. (2015). Structure of the Complex of Human Programmed Death 1, PD-1, and Its Ligand PD-L1. <i>Structure</i>, <i>23</i>(12), 2341–2348.",
+    "leido": "referencia"
+   }
+  ]
+ }
+}

@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.73.0 · 2026-12-25
+
+- Página nueva, «Cómo se hacen los vídeos»: qué hace cada modelo de IA, los pasos, las fuentes y el coste. Cada vídeo tiene la suya, con lo destacable, los modelos y las referencias completas, y de cada artículo se dice qué se consultó.
+
 ## 1.72.0 · 2026-12-25
 
 - «Vibe coding en marcha», la guía para crear aplicaciones educativas conversando con la IA, en la Biblioteca y en Inteligencia artificial.
