@@ -1320,6 +1320,8 @@ body:has(.a-oscuras) > header::after { opacity: .91; } body:has(.a-oscuras) > he
 .sal-cartelera { grid-area: 1 / 1; position: relative; z-index: 2; align-self: start; display: flex; flex-direction: column; min-height: 0; max-height: calc(var(--lado) - 88px); margin-top: 18px; border: 6px solid #e0ad45; border-radius: 6px; background: #2a0a15; box-shadow: 0 4px 0 #0004; }
 .sal-cartelera h3 { margin: 0; padding: 6px 12px 7px; background: #e0ad45; color: #2a0a15; font-size: calc(.95rem * var(--tam)); letter-spacing: .1em; text-transform: uppercase; text-align: center; }
 .temas-video { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #e0ad45 #0000; }
+.sal-como { flex: none; border-top: 1px solid #e0ad4566; } .sal-como a { display: block; padding: 8px 13px 9px 12px; color: #ffe08a; font-size: calc(.92rem * var(--tam)); line-height: 1.25; text-decoration: underline; text-underline-offset: 3px; }
+.sal-como a:focus-visible { outline-offset: -3px; } @media (hover: hover) { .sal-como a:hover { background: #7c1f38; } } @media (max-width: 1000px) { .sal-como a { padding-block: 12px; } }
 .temas-video details + details { border-top: 1px solid #e0ad4566; }
 .temas-video summary { display: flex; align-items: center; gap: 10px; padding: 6px 13px 8px 12px; font-size: calc(1rem * var(--tam)); font-weight: 700; line-height: 1.2; color: #ffe08a; list-style: none; cursor: pointer; }
 .temas-video summary::-webkit-details-marker { display: none; }

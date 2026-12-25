@@ -418,6 +418,10 @@
     const de = (v) => v[voz] || v.es;
     const pantalla = el('div', { class: 'pantalla' });
     const telones = el('div', { class: 'telones', 'aria-hidden': 'true' }, el('i'), el('i'));
+    // Las páginas de cómo se hacen los vídeos y sus fuentes (ADR 39): solo en castellano y en catalán, como la voz. Aparte, para no cortar el vídeo
+    const comoSeHace = (id) => `/videos/${id ? id + '/' : ''}${voz === 'ca' ? 'ca/' : ''}`;
+    const aPagina = (clase, id, texto) => el('a', { class: clase, href: comoSeHace(id), hreflang: voz, target: '_blank', rel: 'noopener' }, el('span', {}, texto));
+    const general = el('div', { class: 'sal-como' });
     const lista = el('div', { class: 'temas-video' }), programa = el('section', { class: 'sal-programa', 'aria-label': T('sal_programa') });
     const puerta = el('a', { class: 'salir-arriba', href: '#', title: T('todas_aulas') }, el('span', { class: 'oculto' }, T('todas_aulas')));
     puerta.insertAdjacentHTML('afterbegin', PUERTA_AULA);
@@ -429,7 +433,7 @@
     puerta.append(el('span', { class: 'sal-salida', 'aria-hidden': 'true' }, T('sal_salida')));
     const rincon = el('div', { class: 'sal-rincon' }, puerta);
     const sala = el('div', { class: 'sala-actos con-telon' },
-      el('div', { class: 'sal-cartelera' }, el('h3', {}, T('sal_cartelera')), lista),
+      el('div', { class: 'sal-cartelera' }, el('h3', {}, T('sal_cartelera')), lista, general),
       el('div', { class: 'escenario' }, pantalla, el('div', { class: 'bambalina', 'aria-hidden': 'true' }), el('div', { class: 'tarima', 'aria-hidden': 'true' })),
       programa, rincon);
     sala.insertAdjacentHTML('beforeend', '<svg class="publico" viewBox="0 0 1600 110" aria-hidden="true">' + [-1600, 0, 1600].map((x) => `<use href="#d-publico" x="${x}" width="1600" height="110"/>`).join('') + '</svg>');
@@ -454,6 +458,7 @@
     const pintarCartelera = () => {
       const abierto = [...lista.children].find((d) => d.open)?.id.slice(9);
       lista.replaceChildren(...grupos.map(([id, nombre, suyos]) => grupo(id, nombre, 'tema', suyos.map(cartel))), ...(pronto.length ? [grupo('proximamente', T('sal_proximo'), 'proximos', pronto.map(cartelProximo))] : []));
+      general.replaceChildren(aPagina('', '', T('sal_como')));
       abrirTema(abierto || puesto.tema);
     };
     const aLaPantalla = () => { const e = sala.querySelector('.escenario'), r = e.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight + 40) e.scrollIntoView({ block: 'start', behavior: quieto() ? 'auto' : 'smooth' }); };
@@ -467,8 +472,9 @@
       const plegado = programa.querySelector('details'), det = el('details', {}, el('summary', {}, T('sal_capitulos')), el('ol', {}, ...capitulos.map((b) => el('li', {}, b))));
       det.open = plegado ? plegado.open : innerWidth > 1000;
       const yt = el('a', { href: 'https://www.youtube.com/watch?v=' + d.yt, target: '_blank', rel: 'noopener' }); yt.innerHTML = icono('abrir'); yt.append(el('span', {}, T('sal_youtube')));
+      const hecho = aPagina('', puesto.id, T('sal_hecho')); hecho.insertAdjacentHTML('afterbegin', icono('abrir'));
       programa.replaceChildren(el('h3', { id: 'sal-titulo', lang: voz }, d.titulo), el('p', {}, f.querySelector(':scope > span').textContent.replace(/^[^:]+: (.)/, (_, x) => x.toUpperCase())),
-        ...(voces.length > 1 ? [el('div', { class: 'voces', role: 'group', 'aria-label': T('sal_voz') }, ...voces)] : []), det, el('p', { class: 'sal-pie' }, yt, el('small', {}, T('sal_ia') + ' ' + T('sal_priv'))));
+        ...(voces.length > 1 ? [el('div', { class: 'voces', role: 'group', 'aria-label': T('sal_voz') }, ...voces)] : []), det, el('p', { class: 'sal-pie' }, hecho, yt, el('small', {}, T('sal_ia') + ' ' + T('sal_priv'))));
       marcarCapitulo();
     };
     // El reproductor de YouTube. Se habla con él por mensajes, los mismos que usa su programa, sin cargar ese programa en la página: así se

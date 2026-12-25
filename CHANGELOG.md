@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.73.1 · 2026-12-25
+
+- En el salón de actos, enlaces a «Cómo se hacen los vídeos» y a la página de cada vídeo, con sus fuentes.
+
 ## 1.73.0 · 2026-12-25
 
 - Página nueva, «Cómo se hacen los vídeos»: qué hace cada modelo de IA, los pasos, las fuentes y el coste. Cada vídeo tiene la suya, con lo destacable, los modelos y las referencias completas, y de cada artículo se dice qué se consultó.

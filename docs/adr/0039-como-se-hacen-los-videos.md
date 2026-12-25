@@ -15,6 +15,8 @@ con los modelos, lo destacable de cada uno y su bibliografía.
   Juanjo preparó para contestar a una pregunta en Telegram.
 - **`videos/ID/`**, una por vídeo: lo destacable, qué hizo cada modelo y todas las fuentes. La enlazan la descripción de YouTube y, en los vídeos nuevos,
   también los créditos, con la dirección a la vista (lo pidió Juanjo). En catalán, `videos/ca/` y `videos/ID/ca/`.
+- **En el salón de actos**, dos enlaces (los aprobó Juanjo): al pie de la cartelera, la página general; al pie del programa de mano, la del vídeo que está en la pantalla.
+  Siguen el idioma de la voz y se abren aparte, para no cortar el vídeo.
 - **Cada artículo dice qué se consultó**: el texto completo, solo el resumen o solo la referencia (`leido` en `datos/fuentes.json`). Una lista larga sin esa
   indicación daría a entender que se han leído todos enteros, y no es así.
 - Las páginas son estáticas y no abren la escuela: quien llega busca una fuente. Las hace `herramientas/videos-paginas.mjs` desde `construir.mjs`.

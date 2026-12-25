@@ -237,6 +237,8 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       lleva('en catalán', await enSala(), otro, 'ca');
       if ((await enSala()).titulo !== videos[otro].ca.titulo) mal('salón: el programa no cambia de idioma con la voz');
       await revisar('salón con un vídeo');
+      const paginas = await p.evaluate(async (id) => { const h = ['.sal-como a', '.sal-pie a[href^="/videos/"]'].map((x) => document.querySelector(x)?.getAttribute('href')); return h[0] === '/videos/ca/' && h[1] === `/videos/${id}/ca/` && (await Promise.all(h.map((x) => fetch(x)))).every((r) => r.ok); }, otro);
+      if (!paginas) mal('salón: los enlaces a cómo se hacen los vídeos no van');
       await p.goBack(); await p.waitForTimeout(500); lleva('atrás', await enSala(), uno, 'ca');
       const cabe = await p.evaluate(() => { const r = document.querySelector('.pantalla').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && Math.abs(r.width - r.height) < 1 && r.height < innerHeight; });
       if (!cabe) mal('salón: la pantalla no cabe entera o no es cuadrada');
