@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.71.1 · 2026-12-25
+
+- En la cartelera del salón de actos, el vídeo de las vacunas sale con su nombre completo, no solo «Vacunas».
+
 ## 1.71.0 · 2026-12-25
 
 - Vídeo nuevo en el salón de actos: «Vacunas, sueros y fallos de la inmunidad», en castellano y en catalán. Cierra la serie de tres sobre la inmunidad.

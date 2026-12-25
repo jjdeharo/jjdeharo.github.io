@@ -407,7 +407,7 @@
   // reproductor de YouTube, que no se carga hasta que se elige uno: antes, en la pantalla está solo su portada, que es nuestra
   const VOCES = { es: 'Castellano', ca: 'Català' };
   const reloj = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-  const breve = (titulo) => titulo.split(/[:,]/)[0];
+  const breve = (titulo) => titulo.split(titulo.includes(':') ? ':' : ',')[0]; // «Vacunas, sueros y fallos de la inmunidad: alergia…» lleva comas en el nombre
   const cartelera = () => fichas.filter((f) => f.dataset.video).map((f) => ({ id: f.dataset.id, alta: f.dataset.alta, tema: f.dataset.temas.split(/[ :]/)[1], href: '#salon/' + f.dataset.temas.split(/[ :]/)[1] + '/' + f.dataset.id, f, ...JSON.parse(f.dataset.video) }));
   let proyectar = () => {}, callarSalon = () => {}, oirSalon = null;
   function verSalon(t, direccion) {
