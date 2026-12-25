@@ -1469,12 +1469,14 @@
     if (instalada) {
       let m = $('meta[name=theme-color]'); // la barra de la ventana, del color del cielo
       if (!m) { m = el('meta', { name: 'theme-color' }); document.head.append(m); }
-      m.content = t === 'oscuro' ? '#0a1230' : '#8fd0ef';
+      const sala = $('.sala-actos'); // en el salón, del color del techo
+      m.content = t === 'oscuro' ? (sala ? '#2b0a14' : '#0a1230') : sala ? '#551226' : '#8fd0ef';
     }
   };
   // Instalada como aplicación (ADR 22), guarda una copia para abrirse sin conexión; en el navegador no se guarda nada
   const instalada = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   if (instalada && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js', { scope: '/index.html' }).catch(() => {});
+  if (instalada) addEventListener('hashchange', () => setTimeout(() => ponTema(raiz.dataset.tema), 100));
   ponTema(raiz.dataset.tema);
   $('#tema').addEventListener('click', () => ponTema(raiz.dataset.tema === 'oscuro' ? 'claro' : 'oscuro'));
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => ponTema(e.matches ? 'oscuro' : 'claro'));

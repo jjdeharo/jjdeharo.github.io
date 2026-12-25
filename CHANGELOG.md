@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.70.1 · 2026-12-25
+
+- En el salón de actos ya no hay cielo encima: la cabecera es del granate de la sala, y el sol y la luna pasan a ser un botón como los demás.
+
 ## 1.70.0 · 2026-12-25
 
 - Dos vídeos nuevos en el salón de actos, en un tema nuevo, Inmunología: la inmunidad innata y la inmunidad adquirida, en castellano y en catalán.
