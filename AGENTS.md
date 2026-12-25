@@ -86,6 +86,8 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   (`"tipo": "video"`, sin `url`, y su tema: `"temas": ["salon:genetica"]`) y su frase en los cuatro idiomas. Los temas son los apartados de `salon` en `datos/temas.json`; el que no tiene
   vídeos no sale. Los reproduce YouTube, y no se le pide nada hasta que se elige uno. Los que se están haciendo van en `datos/proximos.json` y salen en «Próximamente», sin enlace;
   al dar de alta su ficha con el mismo ID dejan de salir ahí, y se quita su línea.
+- En pantallas anchas la portada no tiene barra arriba (ADR 38): el título va a la izquierda de la escuela y el buscador y los botones, a la derecha, y todo cabe en la
+  pantalla, con el salón. Lo que se añada a la cabecera tiene que caber en `--izq` o `--der`; dentro de las aulas la barra sigue.
 - Las fiestas (ADR 36): nieve el 24 y el 25 de diciembre y fuegos artificiales en Fin de Año, en `recursos/fiestas.js`. Las fechas están al principio de
   `web.js`. Para verlas otro día, `?fiesta=nieve` o `?fiesta=ano`. Si se añade a la portada algo en lo que se posaría la nieve, va en `colocar()`.
 - La escuela se instala como aplicación (ADR 22). El ámbito, en `manifest.webmanifest` y al registrar `sw.js`, es `/index.html`, nunca `/`:

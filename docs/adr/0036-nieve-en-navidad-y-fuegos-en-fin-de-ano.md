@@ -16,8 +16,8 @@ Año y la mañana de Año Nuevo hubiera fuegos artificiales con un «Feliz 2027�
 - **La nieve se posa donde caen los copos**: el tejado, los carteles, la valla, la prensa, el buzón, los árboles, la torre y el suelo. En los dibujos, el
   perfil se saca del propio dibujo; en lo empinado cuaja menos. Al abrir ya hay un poco y crece hasta un tope que no tapa ningún texto.
 - **Mientras nieva no sopla el viento** (ADR 29): lo posado se quedaría en el aire.
-- Los fuegos van por detrás de la escuela. El saludo es texto, en los cinco idiomas, y va en la cabecera, entre el título y el buscador, para no
-  bajar la escuela; en tabletas y móviles, donde no cabe, en su propia línea (25-12-2026, lo pidió Juanjo).
+- Los fuegos van por detrás de la escuela. El saludo es texto, en los cinco idiomas, y va bajo el título, a la izquierda de la escuela, para no
+  bajarla (ADR 38); en tabletas y móviles, donde no cabe, en su propia línea (25-12-2026, lo pidió Juanjo).
 - **Los fuegos suenan** (25-12-2026, lo pidió Juanjo) con grabaciones reales de Freesound, todas CC0, seguidas en `recursos/sonidos/fuegos.mp3`; dónde
   empieza cada una está en `fiestas.js`. El estallido llega algo después que la luz y, cuanto más lejos, más flojo y más sordo.
 - **El sonido se pone con un botón**, y hasta entonces no se descarga: los navegadores no dejan sonar sin una pulsación, y en una clase sería un

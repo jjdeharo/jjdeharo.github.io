@@ -43,3 +43,4 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [35](0035-opciones-de-accesibilidad.md) | Opciones de accesibilidad: tamaño del texto, espacio y movimiento | aceptado |
 | [36](0036-nieve-en-navidad-y-fuegos-en-fin-de-ano.md) | Nieve en Navidad y fuegos artificiales en Fin de Año | aceptado |
 | [37](0037-el-salon-de-actos.md) | El salón de actos, para ver los vídeos en la escuela | aceptado |
+| [38](0038-la-portada-sin-barra-arriba.md) | La portada, sin barra arriba en pantallas anchas | aceptado |

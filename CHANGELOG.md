@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.69.0 · 2026-12-25
+
+- En el ordenador, la escuela sube hasta arriba y cabe entera en la pantalla, con el salón de actos y el pie. El título pasa a su izquierda, y el buscador, el idioma, la accesibilidad y el sol, a su derecha.
+- Los fósiles y el hormiguero son más pequeños, y el hormiguero tiene su salida a la superficie.
+
 ## 1.68.0 · 2026-12-25
 
 - Salón de actos, en el sótano de la escuela, para ver los vídeos de biología sin salir de ella. Se eligen por temas en la cartelera, en castellano o en catalán, con sus capítulos. Los reproduce YouTube, y no se carga nada suyo hasta que se elige un vídeo. Al empezar se apagan las luces. «Próximamente» anuncia los que se están haciendo.

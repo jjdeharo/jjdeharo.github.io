@@ -161,9 +161,9 @@
     };
     // Al entrar en un aula o cambiar de pestaña se calla, y al volver sigue
     setInterval(() => { if (!audio || !cinta) return; const debe = suena && seVe() && !calma(); if (debe && audio.state === 'suspended') audio.resume(); else if (!debe && audio.state === 'running') audio.suspend(); }, 250);
-    const ancha = matchMedia('(min-width: 1001px)'), poner = () => ancha.matches ? $('header .titulo').after(letrero) : portada.before(letrero);
+    const ancha = matchMedia('(min-width: 1001px)'), poner = () => ancha.matches ? $('header .titulo').append(letrero) : portada.before(letrero);
     rotula(); poner(); ancha.addEventListener('change', poner); quieto.addEventListener('change', rotula); new MutationObserver(rotula).observe(raiz, { attributes: true, attributeFilter: ['lang', 'data-calma'] });
-    let cohetes = [], chispas = [], espera = .3, techo = 100, fondo = 300;
+    let cohetes = [], chispas = [], espera = .3, techo = 100, fondo = 300, lados = [0, 0]; // con la escuela hasta arriba, el cielo está a los lados (ADR 38)
     const estalla = (x, y, color) => {
       const n = 80 + Math.random() * 40 | 0, v = azar(170, 290) * Math.min(1, .6 + W / 2400), dos = Math.random() < .4 ? COLORES[Math.random() * COLORES.length | 0] : color, anillo = Math.random() < .25;
       for (let i = 0; i < n; i++) { const a = i / n * 6.283 + azar(-.05, .05), k = anillo ? 1 : Math.sqrt(Math.random()); chispas.push({ x, y, vx: Math.cos(a) * v * k, vy: Math.sin(a) * v * k, vida: 0, dura: azar(1.5, 2.4), color: i % 2 ? color : dos, rastro: [] }); }
@@ -181,7 +181,7 @@
     };
     const avanza = (dt) => {
       if ((espera -= dt) < 0) {
-        espera = azar(.45, 1.1); const y = azar(techo, fondo), x = azar(.05, .95) * W, T = azar(.9, 1.3), y0 = Math.min(H - 40, fondo + 320);
+        espera = azar(.45, 1.1); const lado = ancha.matches && Math.random() < .75, y = lado ? azar(60, 330) : azar(techo, fondo), x = lado ? (Math.random() < .5 ? azar(.02 * W, lados[0]) : azar(lados[1], .98 * W)) : azar(.05, .95) * W, T = azar(.9, 1.3), y0 = Math.min(H - 40, fondo + 320);
         if (Math.random() < .2) toca('silba', x, .16, 0, 1.7 / T * azar(.9, 1)); else toca('sale', x, azar(.18, .3), 0, azar(.9, 1.15), 2500);
         cohetes.push({ x: x + azar(-40, 40), y: y0, ax: x, ay: y, vx: 0, vy: (y - y0) / T, color: COLORES[Math.random() * COLORES.length | 0] });
       }
@@ -193,7 +193,7 @@
     };
     // Sin movimiento, unos cuantos ya abiertos, quietos
     const quietos = () => { if (!calma()) return; cohetes = []; chispas = []; for (const [i, x] of [.1, .3, .52, .72, .9].entries()) estalla(x * W, techo + (i % 2 ? .75 : .2) * (fondo - techo), COLORES[i]); const c0 = cohetes; for (let i = 0; i < 34; i++) { espera = 9; avanza(1 / 60); } cohetes = c0; pinta(); };
-    const colocar = () => { medir(c); const p = enPagina(portada); techo = enPagina(letrero).y + 20; fondo = p.y + Math.min(300, Math.max(130, enPagina($('.edificio')).y - p.y + 60)); if (calma()) quietos(); };
+    const colocar = () => { medir(c); const p = enPagina(portada), e = $('.edificio').getBoundingClientRect(); lados = [e.left, e.right]; techo = ancha.matches ? 50 : enPagina(letrero).y + 20; fondo = p.y + Math.min(300, Math.max(130, enPagina($('.edificio')).y - p.y + 60)); if (calma()) quietos(); };
     colocar(); alCambiar(colocar);
     bucle((dt) => { avanza(dt); pinta(); }, quietos);
   }
