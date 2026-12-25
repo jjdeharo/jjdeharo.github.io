@@ -13,10 +13,14 @@ const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: 'light' });
 await p.goto('file://' + ruta('index.html'));
 await p.addStyleTag({ content: `
-  header, footer { display: none !important; }
-  body { height: 630px; overflow: hidden; }
-  #portada { --an: 157px !important; padding-top: 100px !important; overflow: visible !important; }
-  .losa { font-size: 11px !important; height: 30px !important; padding: 0 7px !important; gap: 2px !important; white-space: nowrap; }
+  /* La escuela entera, con el salón, y el título a su izquierda, como en la página (ADR 38) */
+  footer, header > :not(.titulo) { display: none !important; }
+  body { height: 630px; overflow: hidden; --an: 131px !important; --casa: 150px !important; }
+  #portada { --sotano: 98px !important; padding-top: 98px !important; }
+  header { padding: 22px 0 0 30px !important; } h1 { font-size: 46px !important; } .titulo p { font-size: 17px !important; max-width: 225px; }
+  .titulo::after { content: '@jjdeharo · CC BY-SA 4.0'; display: block; margin-top: 8px; font-size: 13px; font-weight: 600; }
+  .losa { font-size: 10px !important; height: 30px !important; padding: 0 7px !important; gap: 2px !important; white-space: nowrap; }
+  .estrecha .losa { font-size: 8.5px !important; padding: 2px !important; } .estrecha .losa * { font-size: inherit !important; }
   /* El periódico del quiosco, sin la fecha ni el titular del día, para que la imagen no se quede atrasada */
   .periodico time, .periodico strong { display: none !important; }
   /* Y el cartel luminoso, con un rótulo fijo en lugar de los títulos del día */
@@ -25,10 +29,7 @@ await p.addStyleTag({ content: `
   .grupos .lema { bottom: calc(100% + 5px) !important; }
   /* La valla, con un texto fijo en lugar del aviso o la novedad del día */
   .valla .avisos li { display: none !important; }
-  .valla .avisos::before { content: 'Lo último de la escuela'; display: grid; place-items: center; height: 100%; padding: 8px; text-align: center; font-weight: 700; font-size: 13px; }
-  .cesped { height: 96px !important; display: flex; align-items: center; justify-content: space-between; padding: 0 44px; color: #12301c; }
-  .cesped::before { content: 'Escuela Bilateria'; font-size: 46px; font-weight: 700; letter-spacing: -.025em; }
-  .cesped::after { content: '@jjdeharo · CC BY-SA 4.0'; font-size: 20px; }` });
+  .valla .avisos::before { content: 'Lo último de la escuela'; display: grid; place-items: center; height: 100%; padding: 8px; text-align: center; font-weight: 700; font-size: 13px; }` });
 await p.evaluate(() => document.fonts.ready);
 await p.waitForTimeout(400);
 await p.screenshot({ path: ruta('recursos/og.png') });
