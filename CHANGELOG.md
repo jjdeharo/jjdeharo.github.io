@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.71.0 · 2026-12-25
+
+- Vídeo nuevo en el salón de actos: «Vacunas, sueros y fallos de la inmunidad», en castellano y en catalán. Cierra la serie de tres sobre la inmunidad.
+
 ## 1.70.1 · 2026-12-25
 
 - En el salón de actos ya no hay cielo encima: la cabecera es del granate de la sala, y el sol y la luna pasan a ser un botón como los demás.

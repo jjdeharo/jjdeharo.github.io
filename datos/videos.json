@@ -894,5 +894,125 @@
     ]
    ]
   }
+ },
+ "vacunas": {
+  "ca": {
+   "yt": "SgChM7ekHso",
+   "titulo": "Vacunes, sèrums i fallades de la immunitat: al·lèrgia, autoimmunitat, sida i trasplantaments",
+   "segundos": 905,
+   "capitulos": [
+    [
+     0,
+     "El sèrum de Nome, 1925"
+    ],
+    [
+     65,
+     "Quatre maneres de ser immune"
+    ],
+    [
+     123,
+     "Els sèrums"
+    ],
+    [
+     192,
+     "Les vacunes"
+    ],
+    [
+     251,
+     "Tipus de vacunes"
+    ],
+    [
+     319,
+     "La immunitat de grup"
+    ],
+    [
+     404,
+     "L'al·lèrgia"
+    ],
+    [
+     473,
+     "Les malalties autoimmunitàries"
+    ],
+    [
+     527,
+     "Les immunodeficiències"
+    ],
+    [
+     630,
+     "Els trasplantaments"
+    ],
+    [
+     690,
+     "El càncer i els anticossos monoclonals"
+    ],
+    [
+     768,
+     "L'evolució de la immunitat"
+    ],
+    [
+     860,
+     "Fonts i crèdits"
+    ]
+   ]
+  },
+  "es": {
+   "yt": "iswf-ZacKpY",
+   "titulo": "Vacunas, sueros y fallos de la inmunidad: alergia, autoinmunidad, sida y trasplantes",
+   "segundos": 908,
+   "capitulos": [
+    [
+     0,
+     "El suero de Nome, 1925"
+    ],
+    [
+     64,
+     "Cuatro maneras de ser inmune"
+    ],
+    [
+     116,
+     "Los sueros"
+    ],
+    [
+     191,
+     "Las vacunas"
+    ],
+    [
+     251,
+     "Tipos de vacunas"
+    ],
+    [
+     317,
+     "La inmunidad de grupo"
+    ],
+    [
+     406,
+     "La alergia"
+    ],
+    [
+     474,
+     "Las enfermedades autoinmunes"
+    ],
+    [
+     534,
+     "Las inmunodeficiencias"
+    ],
+    [
+     633,
+     "Los trasplantes"
+    ],
+    [
+     696,
+     "El cáncer y los anticuerpos monoclonales"
+    ],
+    [
+     777,
+     "La evolución de la inmunidad"
+    ],
+    [
+     863,
+     "Fuentes y créditos"
+    ]
+   ]
+  }
  }
 }
