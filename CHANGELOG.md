@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.72.0 · 2026-12-25
+
+- «Vibe coding en marcha», la guía para crear aplicaciones educativas conversando con la IA, en la Biblioteca y en Inteligencia artificial.
+
 ## 1.71.2 · 2026-12-25
 
 - Al salir del salón de actos, la cabecera de la portada ya no se queda del granate de la sala.
