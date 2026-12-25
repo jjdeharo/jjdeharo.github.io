@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.73.3 · 2026-12-25
+
+- «Cómo se hacen los vídeos» y la página de cada vídeo llevan la cabecera de la escuela, con el buscador, el selector de idioma, la accesibilidad y el sol, y la franja del salón de actos, para volver a él.
+
 ## 1.73.2 · 2026-12-25
 
 - «Cómo se hacen los vídeos» y la página de cada vídeo, también en gallego, euskera e inglés.

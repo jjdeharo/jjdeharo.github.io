@@ -1,22 +1,27 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Las páginas de cómo se hacen los vídeos (ADR 39); lo común está en paginas.css */
-.videos { overflow-wrap: break-word; line-height: 1.6; }
-.videos .de { margin: 14px 0 4px; }
-.videos h1 { margin: 14px 0 16px; font-size: clamp(1.6rem, 3.6vw, 2.4rem); } .videos .de + h1 { margin-top: 0; }
-.videos h2 { margin-top: 38px; } .videos h3 { margin: 24px 0 10px; font-size: 1.08rem; }
+/* Las páginas de cómo se hacen los vídeos (ADR 39). La cabecera, la franja del salón, el menú y el pie son los de la escuela (estilos.css) */
+.titulo-franja, .franja p.titulo-franja { margin: 0; font-size: calc(1.45rem * var(--tam-t)); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; }
+.titulo-franja a { text-decoration: none; } .titulo-franja a:hover { text-decoration: underline; text-underline-offset: 4px; }
+#contenido.videos { display: block; box-sizing: border-box; width: 100%; max-width: 1366px; margin: 0; padding: 30px clamp(16px, 3vw, 44px) 48px; overflow-wrap: break-word; line-height: 1.6; }
+.videos > :first-child { margin-top: 0; }
+.dentro .videos h1 { width: auto; margin: 0 0 16px; font-size: calc(clamp(1.6rem, 3.2vw, 2.2rem) * var(--tam-t)); }
+.videos h2 { margin: 38px 0 12px; font-size: calc(1.35rem * var(--tam)); line-height: 1.2; } .videos h3 { margin: 24px 0 10px; font-size: calc(1.08rem * var(--tam)); }
 .videos p { margin: 0 0 12px; }
-.videos p a, .citas a, .fichas a, footer a { text-decoration: underline; text-underline-offset: 3px; } .videos p a:hover, .citas a:hover, .fichas a:hover, footer a:hover { text-decoration-thickness: 2px; }
+.videos p a, .citas a, .fichas a { text-decoration: underline; text-underline-offset: 3px; } .videos p a:hover, .citas a:hover, .fichas a:hover { text-decoration-thickness: 2px; }
 .videos ol { margin: 0 0 12px; padding-left: 1.5em; } .videos ol li { margin-bottom: 8px; padding-left: 4px; }
-.puntos { padding-left: 1.2em; list-style: disc; } .puntos li { margin-bottom: 8px; }
-table { width: 100%; margin: 0 0 14px; border-collapse: collapse; }
-th, td { padding: 10px 12px; border-bottom: 1px solid color-mix(in srgb, var(--borde) 35%, transparent); text-align: left; vertical-align: top; }
-th { width: 45%; padding-left: 0; font-weight: 600; } td { padding-right: 0; }
+.videos ul { margin: 0; padding: 0; list-style: none; } .videos .puntos { padding-left: 1.2em; list-style: disc; } .puntos li { margin-bottom: 8px; }
+.entrar { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 2px solid #1d2b4a; border-radius: 24px; background: #ffd24d; color: #1d2b4a; font-weight: 700; text-decoration: none; } .entrar:hover { background: #ffe08a; }
+.videos table { width: 100%; margin: 0 0 14px; border-collapse: collapse; }
+.videos :is(th, td) { padding: 10px 12px; border-bottom: 1px solid color-mix(in srgb, var(--tinta) 30%, transparent); text-align: left; vertical-align: top; }
+.videos th { width: 45%; padding-left: 0; font-weight: 600; } .videos td { padding-right: 0; }
 .citas li { margin: 0 0 11px; padding-left: 1.6em; text-indent: -1.6em; } .citas a { overflow-wrap: anywhere; }
-.leido { display: inline-block; padding: 0 7px; border: 1.5px solid currentColor; border-radius: 5px; color: var(--suave); font-size: .78rem; line-height: 1.5; text-indent: 0; white-space: nowrap; }
-.leido.texto { background: var(--tinta); border-color: var(--tinta); color: var(--fondo); } .leido.referencia { border-style: dashed; }
+.leido { display: inline-block; padding: 0 7px; border: 1.5px solid currentColor; border-radius: 5px; color: var(--tinta-suave); font-size: calc(.78rem * var(--tam)); line-height: 1.5; text-indent: 0; white-space: nowrap; }
+.leido.texto { background: var(--tinta); border-color: var(--tinta); color: var(--papel); } .leido.referencia { border-style: dashed; }
 .fichas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 22px 18px; }
 .fichas li { position: relative; line-height: 1.35; } .fichas img { display: block; width: 100%; height: auto; margin-bottom: 8px; border: 2px solid var(--borde); border-radius: 10px; }
-.fichas a { font-weight: 600; } .fichas a::after { content: ''; position: absolute; inset: 0; } .fichas span { display: block; margin-top: 3px; color: var(--suave); font-size: .9rem; }
+.fichas a { font-weight: 600; } .fichas a::after { content: ''; position: absolute; inset: 0; } .fichas span { display: block; margin-top: 3px; color: var(--tinta-suave); font-size: calc(.9rem * var(--tam)); }
 @media (max-width: 720px) { .fichas { grid-template-columns: repeat(auto-fill, minmax(min(145px, 100%), 1fr)); gap: 18px 12px; } }
-@media print { header nav, #tema, .entrar, .fichas { display: none; } }
-@media (max-width: 900px) { #tema span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } } /* en tableta, con cinco idiomas, solo el icono */
+/* En las aulas, el título de la franja se esconde en el móvil porque ya está en la escena; aquí no hay escena */
+.franja h2.titulo-franja { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+@media (max-width: 640px) { .franja h2.titulo-franja, .franja p.titulo-franja, .titulo-franja { font-size: calc(1.1rem * var(--tam)); } #contenido.videos { padding-top: 20px; } }
+@media print { .cabeza, .entrar, .fichas { display: none; } }

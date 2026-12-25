@@ -89,6 +89,7 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
 - Cómo se hacen los vídeos (`videos/`) y la página de cada uno, con sus modelos y sus fuentes (`videos/ID/`), están en los cinco idiomas (ADR 39). Al publicar un vídeo:
   `node herramientas/citas.mjs ID` (los artículos) y, en `datos/fuentes.json`, `trabajo`, `detalles`, `secciones` y, en cada artículo, `leido` (`texto`, `resumen` o `referencia`): solo lo que
   conste que se consultó. Las direcciones no se cambian: están en YouTube y en los créditos. El reparto de modelos del proceso, en `herramientas/videos-paginas.mjs`, se pone al día si cambia.
+- Toda página nueva de la escuela lleva su cabecera, su selector de idioma y su pie; no se le inventa otra. Las de los vídeos la sacan de `plantilla.html` (ADR 39).
 - En pantallas anchas la portada no tiene barra arriba (ADR 38): el título va a la izquierda de la escuela y el buscador y los botones, a la derecha, y todo cabe en la
   pantalla, con el salón. Lo que se añada a la cabecera tiene que caber en `--izq` o `--der`; dentro de las aulas la barra sigue.
 - Las fiestas (ADR 36): nieve el 24 y el 25 de diciembre y fuegos artificiales en Fin de Año, en `recursos/fiestas.js`. Las fechas están al principio de

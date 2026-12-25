@@ -19,6 +19,9 @@ con los modelos, lo destacable de cada uno y su bibliografía.
   Van a la página en el idioma de la web y se abren aparte, para no cortar el vídeo.
 - **Cada artículo dice qué se consultó**: el texto completo, solo el resumen o solo la referencia (`leido` en `datos/fuentes.json`). Una lista larga sin esa
   indicación daría a entender que se han leído todos enteros, y no es así.
+- **Son parte de la escuela y se ven como ella** (Juanjo, el 25-12-2026, al ver que tenían otra cabecera: «ha de ser coherente con la escuela, no es una cosa aparte»): llevan
+  su cabecera, la franja del salón con «Acciones», su menú de accesibilidad y su pie, con `estilos.css`. La cabecera se saca de `plantilla.html` al construir, para que no se separen. Lo que
+  hace cada botón está en `recursos/videos.js`, porque `web.js` necesita la página entera; si cambia allí un menú, se cambia también aquí. `videos.css` tiene solo lo propio.
 - Las páginas son estáticas y no abren la escuela: quien llega busca una fuente. Las hace `herramientas/videos-paginas.mjs` desde `construir.mjs`.
 - `herramientas/citas.mjs ID` saca las citas de Crossref a partir de los DOI de la ficha de YouTube y no toca las que ya están, para conservar lo corregido a mano.
 - **En los cinco idiomas de la escuela**, aunque los vídeos solo estén en castellano y en catalán: al principio se hicieron solo en esos dos y Juanjo lo corrigió («tiene que

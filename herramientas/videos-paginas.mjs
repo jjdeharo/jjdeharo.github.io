@@ -9,27 +9,27 @@ import { ESCUDO } from './paginas.mjs';
 
 const SITIO = 'https://jjdeharo.github.io/';
 const T = {
-  es: { nombre: 'Castellano', noche: 'Ver de noche', dia: 'Ver de día', idioma: 'Idioma', licencia: 'Licencia CC BY-SA 4.0',
+  es: {
     como: 'Cómo se hacen los vídeos', de: 'Cómo se ha hecho', ver: 'Ver el vídeo', detalles: 'Lo destacable', quien: 'Qué hizo cada modelo', fuentes: 'Fuentes', articulos: 'Artículos',
     niveles: { texto: 'Texto completo', resumen: 'Resumen', referencia: 'Solo la referencia' },
     aviso: 'La etiqueta de cada artículo indica qué consultó la IA: el texto completo (entero o las partes que necesitaba), solo el resumen o solo la referencia, es decir, que el artículo existe y sus datos son correctos.',
     que: (t) => `Qué hizo cada modelo de IA en el vídeo «${t}», qué tiene de particular y todas sus fuentes.`, mas: 'Detalles y fuentes', min: (s) => `${Math.round(s / 60)} min` },
-  ca: { nombre: 'Català', noche: 'Veure de nit', dia: 'Veure de dia', idioma: 'Idioma', licencia: 'Llicència CC BY-SA 4.0',
+  ca: {
     como: 'Com es fan els vídeos', de: 'Com s’ha fet', ver: 'Mira el vídeo', detalles: 'El més destacable', quien: 'Què va fer cada model', fuentes: 'Fonts', articulos: 'Articles',
     niveles: { texto: 'Text complet', resumen: 'Resum', referencia: 'Només la referència' },
     aviso: 'L’etiqueta de cada article indica què va consultar la IA: el text complet (sencer o les parts que necessitava), només el resum o només la referència, és a dir, que l’article existeix i les dades són correctes.',
     que: (t) => `Què va fer cada model d’IA al vídeo «${t}», què té de particular i totes les fonts.`, mas: 'Detalls i fonts', min: (s) => `${Math.round(s / 60)} min` },
-  gl: { nombre: 'Galego', noche: 'Ver de noite', dia: 'Ver de día', idioma: 'Idioma', licencia: 'Licenza CC BY-SA 4.0',
+  gl: {
     como: 'Como se fan os vídeos', de: 'Como se fixo', ver: 'Ver o vídeo', detalles: 'O máis destacable', quien: 'Que fixo cada modelo', fuentes: 'Fontes', articulos: 'Artigos',
     niveles: { texto: 'Texto completo', resumen: 'Resumo', referencia: 'Só a referencia' },
     aviso: 'A etiqueta de cada artigo indica que consultou a IA: o texto completo (enteiro ou as partes que necesitaba), só o resumo ou só a referencia, é dicir, que o artigo existe e os seus datos son correctos.',
     que: (t) => `Que fixo cada modelo de IA no vídeo «${t}», que ten de particular e todas as súas fontes.`, mas: 'Detalles e fontes', min: (s) => `${Math.round(s / 60)} min` },
-  eu: { nombre: 'Euskara', noche: 'Gauez ikusi', dia: 'Egunez ikusi', idioma: 'Hizkuntza', licencia: 'CC BY-SA 4.0 lizentzia',
+  eu: {
     como: 'Nola egiten diren bideoak', de: 'Nola egin den', ver: 'Ikusi bideoa', detalles: 'Aipagarriena', quien: 'Zer egin zuen eredu bakoitzak', fuentes: 'Iturriak', articulos: 'Artikuluak',
     niveles: { texto: 'Testu osoa', resumen: 'Laburpena', referencia: 'Erreferentzia soilik' },
     aviso: 'Artikulu bakoitzaren etiketak adierazten du zer kontsultatu zuen AAk: testu osoa (osorik edo behar zituen zatiak), laburpena soilik edo erreferentzia soilik, hau da, artikulua badela eta haren datuak zuzenak direla.',
     que: (t) => `Zer egin zuen AA eredu bakoitzak «${t}» bideoan, zer duen berezia eta iturri guztiak.`, mas: 'Xehetasunak eta iturriak', min: (s) => `${Math.round(s / 60)} min` },
-  en: { nombre: 'English', noche: 'Switch to night view', dia: 'Switch to day view', idioma: 'Language', licencia: 'Licence: CC BY-SA 4.0',
+  en: {
     como: 'How the videos are made', de: 'How it was made', ver: 'Watch the video', detalles: 'Highlights', quien: 'What each model did', fuentes: 'Sources', articulos: 'Papers',
     niveles: { texto: 'Full text', resumen: 'Abstract', referencia: 'Reference only' },
     aviso: 'The label on each paper shows what the AI consulted: the full text (all of it or the parts it needed), only the abstract, or only the reference, meaning that the paper exists and its details are correct.',
@@ -202,9 +202,21 @@ const enLengua = (c, l) => { if (l === 'es') return c; const i = c.indexOf(' (')
 // Los vídeos y sus nombres están en castellano y en catalán, y los nombres no se traducen (ADR 9): en los demás idiomas, en castellano
 const deVideo = (l) => (l === 'ca' ? 'ca' : 'es');
 
-export function videosPaginas({ RAIZ, apps }) {
+export function videosPaginas({ RAIZ, apps, temas, idiomas, version, astros }) {
   const leer = (f) => JSON.parse(fs.readFileSync(new URL(f, RAIZ), 'utf8')), datos = leer('datos/fuentes.json'), videos = leer('datos/videos.json');
-  const sello = createHash('sha1').update(fs.readFileSync(new URL('recursos/paginas.css', RAIZ))).update(fs.readFileSync(new URL('recursos/videos.css', RAIZ))).digest('hex').slice(0, 8);
+  const crudo = (f) => fs.readFileSync(new URL(f, RAIZ), 'utf8'), sala = temas.find((t) => t.id === 'salon');
+  const sello = createHash('sha1').update(crudo('recursos/estilos.css') + crudo('recursos/videos.css') + crudo('recursos/videos.js')).digest('hex').slice(0, 8);
+  // La cabecera es la de la escuela, sacada de su plantilla, con los textos de cada idioma ya puestos: si cambia allí, cambia aquí
+  const ventana = {}; new Function('window', crudo('recursos/textos.js'))(ventana);
+  const texto = (l, k, ...a) => { const v = ventana.TEXTOS[l]?.[k] ?? ventana.TEXTOS.es[k]; return typeof v === 'function' ? v(...a) : v; };
+  const suya = crudo('herramientas/plantilla.html').match(/<header>[\s\S]*?<\/header>/)[0].replace('{{ESCUDO}}', () => ESCUDO).replace('{{ASTROS}}', () => astros);
+  const cabecera = (l) => suya.replace('href="#"', `href="/?lang=${l}"`)
+    .replace(/<([a-z]+)([^>]*) data-ka="([^"]*)"([^>]*)>/g, (_, n, antes, ka, despues) => { let e = antes + despues; for (const x of ka.split(';')) { const [at, k] = x.split(':'); e = e.replace(new RegExp(` ${at}="[^"]*"`), '') + ` ${at}="${esc(texto(l, k))}"`; } return `<${n}${e}>`; })
+    .replace(/ data-k="([^"]*)">[^<]*/g, (_, k) => `>${esc(texto(l, k))}`)
+    .replace(/(<span id="idioma-codigo"[^>]*>)ES/, `$1${l.toUpperCase()}`).replace(`<option value="${l}"`, `<option value="${l}" selected`)
+    .replace(/<option value="(\w+)"/g, (o, x) => `${o} data-ruta="{{${x}}}"`)
+    .replace(/(<button type="button" id="tema" aria-label=")[^"]*/, `$1${esc(texto(l, 'ver_noche'))}`).replace('<span>Ver de noche</span>', `<span>${esc(texto(l, 'ver_noche'))}</span>`)
+    .replace('<form role="search" id="buscador">', `<form role="search" id="buscador" action="/" data-lengua="${l}">`);
   const ruta = (id, l) => `videos/${id ? id + '/' : ''}${l === 'es' ? '' : l + '/'}`;
   const nombre = (id, l) => videos[id][deVideo(l)].titulo, enSuLengua = (l) => (l === deVideo(l) ? '' : ' lang="es"'), salon = (id, l) => `/?lang=${l}#salon/${apps.find((a) => a.id === id).temas[0].split(':')[1]}/${id}`;
   const marco = (id, l, titulo, descripcion, cuerpo, imagen) => `<!doctype html>
@@ -220,7 +232,7 @@ export function videosPaginas({ RAIZ, apps }) {
 <link rel="canonical" href="${SITIO}${ruta(id, l)}">
 ${Object.keys(T).map((x) => `<link rel="alternate" hreflang="${x}" href="${SITIO}${ruta(id, x)}">`).join('\n')}
 <link rel="icon" href="/recursos/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/recursos/paginas.css?v=${sello}">
+<link rel="stylesheet" href="/recursos/estilos.css?v=${sello}">
 <link rel="stylesheet" href="/recursos/videos.css?v=${sello}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Escuela Bilateria">
@@ -229,27 +241,22 @@ ${Object.keys(T).map((x) => `<link rel="alternate" hreflang="${x}" href="${SITIO
 <meta property="og:description" content="${esc(descripcion)}">
 <meta property="og:image" content="${SITIO}${imagen}">
 <meta name="twitter:card" content="summary_large_image">
-<script>document.documentElement.dataset.tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';</script>
+<script>document.documentElement.dataset.tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro'; try { const a = JSON.parse(localStorage.getItem('bilateria-accesible')) || {}; for (const k of ['letra', 'espacio', 'calma']) if (a[k]) document.documentElement.dataset[k] = a[k]; } catch { /* sin nada guardado */ }</script>
 </head>
-<body>
-<header>
-<a class="escuela" href="/?lang=${l}">${ESCUDO}Escuela Bilateria</a>
-<nav aria-label="${T[l].idioma}">${Object.keys(T).map((x) => `<a href="/${ruta(id, x)}" hreflang="${x}" lang="${x}"${x === l ? ' aria-current="page"' : ''}>${T[x].nombre}</a>`).join('')}</nav>
-<button type="button" id="tema" hidden data-noche="${T[l].noche}" data-dia="${T[l].dia}"><svg class="a-noche" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="a-dia" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span></span></button>
-</header>
-<main class="videos">
+<body class="dentro">
+${cabecera(l).replace(/{{(\w+)}}/g, (_, x) => `/${ruta(id, x)}`)}
+<main>
+<section id="vista" style="--pared:${sala.pared};--letra:${sala.texto}">
+<div class="cabeza"><div class="franja"><a class="volver" href="/?lang=${l}#salon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>${esc(idiomas[l]?.temas.salon.nombre || sala.nombre)}</a><div class="linea">${id ? `<p class="titulo-franja"><a href="/${ruta('', l)}">${T[l].como}</a></p>` : `<h2 class="titulo-franja">${T[l].como}</h2>`}<button type="button" class="acciones" id="acciones" aria-haspopup="true" aria-expanded="false" data-que="${esc(titulo)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg><span>${esc(texto(l, 'acciones'))}</span></button></div></div></div>
+<div class="videos" id="contenido">
 ${cuerpo}
+</div>
+</section>
 </main>
-<footer><p>© 2026 Juan José de Haro · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.${l}" target="_blank" rel="noopener">${T[l].licencia}</a></p></footer>
-<script>
-(() => {
-  const b = document.getElementById('tema'), r = document.documentElement, s = matchMedia('(prefers-color-scheme: dark)');
-  const poner = (t) => { r.dataset.tema = t; b.lastChild.textContent = b.title = t === 'oscuro' ? b.dataset.dia : b.dataset.noche; };
-  b.onclick = () => poner(r.dataset.tema === 'oscuro' ? 'claro' : 'oscuro');
-  s.addEventListener('change', () => poner(s.matches ? 'oscuro' : 'claro'));
-  poner(r.dataset.tema); b.hidden = false;
-})();
-</script>
+<div id="menu" popover role="dialog" aria-label="${esc(texto(l, 'compartir'))}"></div>
+<footer><p>${texto(l, 'pie', version).replace('href="#creditos"', `href="/?lang=${l}#creditos"`).replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http')}</p></footer>
+<script id="textos" type="application/json">${JSON.stringify(Object.fromEntries(['ver_noche', 'ver_dia', 'tam_texto', 'tam_niveles', 'mas_espacio', 'sin_movimiento', 'compartir', 'enviar', 'copiar', 'copiado'].map((k) => [k, texto(l, k)]))).replace(/</g, '\\u003c')}</script>
+<script src="/recursos/videos.js?v=${sello}"></script>
 </body>
 </html>
 `;
@@ -261,8 +268,7 @@ ${cuerpo}
   };
   const deUno = (id, l) => {
     const t = T[l], v = datos[id], titulo = nombre(id, l);
-    return marco(id, l, titulo + ' · ' + t.de, t.que(titulo), `<p class="de"><a href="/${ruta('', l)}">${t.como}</a></p>
-<h1${enSuLengua(l)}>${esc(titulo)}</h1>
+    return marco(id, l, titulo + ' · ' + t.de, t.que(titulo), `<h1${enSuLengua(l)}>${esc(titulo)}</h1>
 <a class="entrar" href="${salon(id, l)}">${t.ver}</a>
 <h2>${t.detalles}</h2>
 <ul class="puntos">
@@ -281,8 +287,7 @@ ${lista(v.articulos.map((a) => articulo(a, l)))}` : ''}`, `recursos/videos/${id}
   const unicos = [...new Map(Object.values(datos).flatMap((v) => v.articulos).map((a) => [a.doi || a.url, a.leido])).values()];
   const c = { total: unicos.length }; for (const n of ['texto', 'resumen', 'referencia']) c[n] = unicos.filter((x) => x === n).length;
   const general = (l) => marco('', l, T[l].como, { es: 'Qué modelos de IA intervienen en los vídeos de la Escuela Bilateria, cómo se hacen paso a paso y las fuentes de cada uno.', ca: 'Quins models d’IA intervenen en els vídeos de l’Escuela Bilateria, com es fan pas a pas i les fonts de cadascun.' , gl: 'Que modelos de IA interveñen nos vídeos da Escuela Bilateria, como se fan paso a paso e as fontes de cada un.', eu: 'Zer AA eredu erabiltzen diren Escuela Bilateriako bideoetan, nola egiten diren urratsez urrats eta bakoitzaren iturriak.', en: 'Which AI models are involved in the videos of Escuela Bilateria, how they are made step by step, and the sources for each one.' }[l],
-    `<h1>${T[l].como}</h1>
-${PROCESO[l](RECUENTO[l](c))}
+    `${PROCESO[l](RECUENTO[l](c))}
 <ul class="fichas">
 ${Object.keys(datos).reverse().map((id) => `<li><img src="/recursos/videos/${id}-${deVideo(l)}.webp" width="720" height="720" alt=""><a href="/${ruta(id, l)}"${enSuLengua(l)}>${esc(nombre(id, l))}</a><span>${T[l].min(videos[id][deVideo(l)].segundos)}</span></li>`).join('\n')}
 </ul>`, 'recursos/og.png');

@@ -15,8 +15,8 @@
 <link rel="alternate" hreflang="eu" href="https://jjdeharo.github.io/videos/metodo-cientifico/eu/">
 <link rel="alternate" hreflang="en" href="https://jjdeharo.github.io/videos/metodo-cientifico/en/">
 <link rel="icon" href="/recursos/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/recursos/paginas.css?v=5300eb40">
-<link rel="stylesheet" href="/recursos/videos.css?v=5300eb40">
+<link rel="stylesheet" href="/recursos/estilos.css?v=746b0884">
+<link rel="stylesheet" href="/recursos/videos.css?v=746b0884">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Escuela Bilateria">
 <meta property="og:url" content="https://jjdeharo.github.io/videos/metodo-cientifico/eu/">
@@ -24,16 +24,27 @@
 <meta property="og:description" content="Zer egin zuen AA eredu bakoitzak «El método científico, con el experimento de Meselson y Stahl» bideoan, zer duen berezia eta iturri guztiak.">
 <meta property="og:image" content="https://jjdeharo.github.io/recursos/videos/metodo-cientifico-es.webp">
 <meta name="twitter:card" content="summary_large_image">
-<script>document.documentElement.dataset.tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';</script>
+<script>document.documentElement.dataset.tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro'; try { const a = JSON.parse(localStorage.getItem('bilateria-accesible')) || {}; for (const k of ['letra', 'espacio', 'calma']) if (a[k]) document.documentElement.dataset[k] = a[k]; } catch { /* sin nada guardado */ }</script>
 </head>
-<body>
+<body class="dentro">
 <header>
-<a class="escuela" href="/?lang=eu"><svg class="escudo" aria-hidden="true" viewBox="0 0 64 64"><g transform="translate(0 2.5)"><path d="M27.5 6.8L32 3.56L36.5 6.8z" fill="#c4472f"/><rect x="28.76" y="6.8" width="6.48" height="4" fill="#f3b73b"/><path d="M8 10h48l6 10H2z" fill="#d85a3f"/><rect x="5" y="20" width="54" height="35" fill="#f3b73b"/><rect x="8" y="23" width="17" height="13" fill="#4b3f83"/><rect x="28" y="23" width="8" height="13" fill="#ff9d7e"/><rect x="39" y="23" width="17" height="13" fill="#9fdcc0"/><rect x="8" y="39" width="17" height="13" fill="#a9cdf2"/><path d="M27 55V43a5 5 0 0 1 10 0v12z" fill="#2f7f4f"/><rect x="39" y="39" width="17" height="13" fill="#555bb5"/></g></svg>Escuela Bilateria</a>
-<nav aria-label="Hizkuntza"><a href="/videos/metodo-cientifico/" hreflang="es" lang="es">Castellano</a><a href="/videos/metodo-cientifico/ca/" hreflang="ca" lang="ca">Català</a><a href="/videos/metodo-cientifico/gl/" hreflang="gl" lang="gl">Galego</a><a href="/videos/metodo-cientifico/eu/" hreflang="eu" lang="eu" aria-current="page">Euskara</a><a href="/videos/metodo-cientifico/en/" hreflang="en" lang="en">English</a></nav>
-<button type="button" id="tema" hidden data-noche="Gauez ikusi" data-dia="Egunez ikusi"><svg class="a-noche" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="a-dia" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span></span></button>
+  <div class="titulo">
+    <h1><a href="/?lang=eu"><svg class="escudo" aria-hidden="true" viewBox="0 0 64 64"><g transform="translate(0 2.5)"><path d="M27.5 6.8L32 3.56L36.5 6.8z" fill="#c4472f"/><rect x="28.76" y="6.8" width="6.48" height="4" fill="#f3b73b"/><path d="M8 10h48l6 10H2z" fill="#d85a3f"/><rect x="5" y="20" width="54" height="35" fill="#f3b73b"/><rect x="8" y="23" width="17" height="13" fill="#4b3f83"/><rect x="28" y="23" width="8" height="13" fill="#ff9d7e"/><rect x="39" y="23" width="17" height="13" fill="#9fdcc0"/><rect x="8" y="39" width="17" height="13" fill="#a9cdf2"/><path d="M27 55V43a5 5 0 0 1 10 0v12z" fill="#2f7f4f"/><rect x="39" y="39" width="17" height="13" fill="#555bb5"/></g></svg>Escuela Bilateria</a></h1>
+    <p>Juan José de Haroren webgunea: hezkuntza, AA eta software librea</p>
+  </div>
+  <form role="search" id="buscador" action="/" data-lengua="eu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+    <input type="search" id="q" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Bilatu baliabide bat" placeholder="Bilatu: taldeak, azterketa…">
+  </form>
+  <label class="idioma" title="Hizkuntza"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg><span id="idioma-codigo" aria-hidden="true">EU</span>
+    <select id="idioma" aria-label="Idioma · Language" autocomplete="off"><option value="es" data-ruta="/videos/metodo-cientifico/" lang="es">Castellano</option><option value="ca" data-ruta="/videos/metodo-cientifico/ca/" lang="ca">Català</option><option value="gl" data-ruta="/videos/metodo-cientifico/gl/" lang="gl">Galego</option><option value="eu" data-ruta="/videos/metodo-cientifico/eu/" selected lang="eu">Euskara</option><option value="en" data-ruta="/videos/metodo-cientifico/en/" lang="en">English</option></select></label>
+  <button type="button" id="accesible" aria-haspopup="true" aria-expanded="false" aria-label="Irisgarritasuna: testuaren tamaina, tartea eta mugimendua" title="Irisgarritasuna: testuaren tamaina, tartea eta mugimendua"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6M6 8l6 2 6-2M12 10v4"/></svg></button>
+  <button type="button" id="tema" aria-label="Gauez ikusi"><span class="astros"><svg class="sol" viewBox="-50 -50 100 100" aria-hidden="true"><g class="rayos"><path transform="rotate(0)" d="M-5.500-34L0-49L5.500-34z" fill="#ffb01f"/><path transform="rotate(30)" d="M-5.500-34L0-45L5.500-34z" fill="#ffb01f"/><path transform="rotate(60)" d="M-5.500-34L0-49L5.500-34z" fill="#ffb01f"/><path transform="rotate(90)" d="M-5.500-34L0-45L5.500-34z" fill="#ffb01f"/><path transform="rotate(120)" d="M-5.500-34L0-49L5.500-34z" fill="#ffb01f"/><path transform="rotate(150)" d="M-5.500-34L0-45L5.500-34z" fill="#ffb01f"/><path transform="rotate(180)" d="M-5.500-34L0-49L5.500-34z" fill="#ffb01f"/><path transform="rotate(210)" d="M-5.500-34L0-45L5.500-34z" fill="#ffb01f"/><path transform="rotate(240)" d="M-5.500-34L0-49L5.500-34z" fill="#ffb01f"/><path transform="rotate(270)" d="M-5.500-34L0-45L5.500-34z" fill="#ffb01f"/><path transform="rotate(300)" d="M-5.500-34L0-49L5.500-34z" fill="#ffb01f"/><path transform="rotate(330)" d="M-5.500-34L0-45L5.500-34z" fill="#ffb01f"/></g><circle cx="0" cy="0" r="30" fill="#ffb01f" /><circle cx="0" cy="0" r="27" fill="#ffd24d" /><path d="M-20-4A20 20 0 0 1-4-20Q-12-14-20-4z" fill="#ffe9a0" /></svg><svg class="luna" viewBox="-50 -50 100 100" aria-hidden="true"><circle cx="0" cy="0" r="36" fill="#1b2655" /><path d="M9-34.900A36 36 0 1 0 34.900 9A29 29 0 1 1 9-34.900z" fill="#fbeebc" /><circle cx="-25" cy="3" r="4.5" fill="#e3cf8e" /><circle cx="-14" cy="22" r="3.5" fill="#e3cf8e" /><circle cx="6" cy="30" r="3" fill="#e3cf8e" /><circle cx="-24" cy="-12" r="2.5" fill="#e3cf8e" /></svg></span><span class="nube"><svg class="a-noche" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="a-dia" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Gauez ikusi</span></span></button>
 </header>
-<main class="videos">
-<p class="de"><a href="/videos/eu/">Nola egiten diren bideoak</a></p>
+<main>
+<section id="vista" style="--pared:#7c1f38;--letra:#ffffff">
+<div class="cabeza"><div class="franja"><a class="volver" href="/?lang=eu#salon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>Ekitaldi-aretoa</a><div class="linea"><p class="titulo-franja"><a href="/videos/eu/">Nola egiten diren bideoak</a></p><button type="button" class="acciones" id="acciones" aria-haspopup="true" aria-expanded="false" data-que="El método científico, con el experimento de Meselson y Stahl · Nola egin den"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg><span>Ekintzak</span></button></div></div></div>
+<div class="videos" id="contenido">
 <h1 lang="es">El método científico, con el experimento de Meselson y Stahl</h1>
 <a class="entrar" href="/?lang=eu#salon/metodo/metodo-cientifico">Ikusi bideoa</a>
 <h2>Aipagarriena</h2>
@@ -68,16 +79,12 @@
 <ul class="citas">
 <li>Meselson, M. eta Stahl, F. W. (1958). The replication of DNA in <i>Escherichia coli</i>. <i>Proceedings of the National Academy of Sciences</i>, <i>44</i>(7), 671–682. <a href="https://doi.org/10.1073/pnas.44.7.671" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.44.7.671</a> <span class="leido texto">Testu osoa</span></li>
 </ul>
+</div>
+</section>
 </main>
-<footer><p>© 2026 Juan José de Haro · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.eu" target="_blank" rel="noopener">CC BY-SA 4.0 lizentzia</a></p></footer>
-<script>
-(() => {
-  const b = document.getElementById('tema'), r = document.documentElement, s = matchMedia('(prefers-color-scheme: dark)');
-  const poner = (t) => { r.dataset.tema = t; b.lastChild.textContent = b.title = t === 'oscuro' ? b.dataset.dia : b.dataset.noche; };
-  b.onclick = () => poner(r.dataset.tema === 'oscuro' ? 'claro' : 'oscuro');
-  s.addEventListener('change', () => poner(s.matches ? 'oscuro' : 'claro'));
-  poner(r.dataset.tema); b.hidden = false;
-})();
-</script>
+<div id="menu" popover role="dialog" aria-label="Partekatu"></div>
+<footer><p>© 2026 Juan José de Haro. <a target="_blank" rel="noopener" href="https://github.com/jjdeharo/jjdeharo.github.io/releases">1.73.3 bertsioa</a>. <a target="_blank" rel="noopener" href="https://github.com/jjdeharo/jjdeharo.github.io">Kodea</a> <a target="_blank" rel="noopener" href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, edukiak <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.eu">CC BY-SA 4.0</a>. <a href="/?lang=eu#creditos">Kredituak eta AAren erabilera</a>.</p></footer>
+<script id="textos" type="application/json">{"ver_noche":"Gauez ikusi","ver_dia":"Egunez ikusi","tam_texto":"Testuaren tamaina","tam_niveles":["Normala","Handia","Handiagoa","Oso handia"],"mas_espacio":"Tarte gehiago testuan","sin_movimiento":"Mugimendurik gabe","compartir":"Partekatu","enviar":"Bidali","copiar":"Kopiatu esteka","copiado":"Esteka kopiatu da"}</script>
+<script src="/recursos/videos.js?v=746b0884"></script>
 </body>
 </html>

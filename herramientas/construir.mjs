@@ -363,7 +363,7 @@ for (const [carpeta, lista] of Object.entries(paginas)) {
 // Las páginas de las aulas para los buscadores, en cinco idiomas, con el mapa del sitio (ADR 26)
 const cuantas = paginasDeAulas({ RAIZ, temas, idiomas, apps, imagen, version, sello: createHash('sha1').update(leer('recursos/paginas.css')).digest('hex').slice(0, 8) });
 // Cómo se hacen los vídeos y la página de cada uno, con sus fuentes (ADR 39)
-const deVideos = videosPaginas({ RAIZ, apps });
+const deVideos = videosPaginas({ RAIZ, apps, temas, idiomas, version, astros: sol + luna });
 // El texto de cada artículo, para que los buscadores los encuentren también por lo que dicen dentro, palabra a palabra o
 // por una frase exacta entre comillas. Se descarga solo cuando se busca (web.js); va como lo compara el buscador: sin
 // tildes, en minúsculas y con todo lo que no es letra o número cambiado por un espacio
