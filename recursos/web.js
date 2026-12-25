@@ -418,9 +418,9 @@
     const de = (v) => v[voz] || v.es;
     const pantalla = el('div', { class: 'pantalla' });
     const telones = el('div', { class: 'telones', 'aria-hidden': 'true' }, el('i'), el('i'));
-    // Las páginas de cómo se hacen los vídeos y sus fuentes (ADR 39): solo en castellano y en catalán, como la voz. Aparte, para no cortar el vídeo
-    const comoSeHace = (id) => `/videos/${id ? id + '/' : ''}${voz === 'ca' ? 'ca/' : ''}`;
-    const aPagina = (clase, id, texto) => el('a', { class: clase, href: comoSeHace(id), hreflang: voz, target: '_blank', rel: 'noopener' }, el('span', {}, texto));
+    // Las páginas de cómo se hacen los vídeos y sus fuentes (ADR 39), en el idioma de la web. Aparte, para no cortar el vídeo
+    const comoSeHace = (id) => `/videos/${id ? id + '/' : ''}${LANG === 'es' ? '' : LANG + '/'}`;
+    const aPagina = (clase, id, texto) => el('a', { class: clase, href: comoSeHace(id), target: '_blank', rel: 'noopener' }, el('span', {}, texto));
     const general = el('div', { class: 'sal-como' });
     const lista = el('div', { class: 'temas-video' }), programa = el('section', { class: 'sal-programa', 'aria-label': T('sal_programa') });
     const puerta = el('a', { class: 'salir-arriba', href: '#', title: T('todas_aulas') }, el('span', { class: 'oculto' }, T('todas_aulas')));

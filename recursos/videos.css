@@ -19,3 +19,4 @@ th { width: 45%; padding-left: 0; font-weight: 600; } td { padding-right: 0; }
 .fichas a { font-weight: 600; } .fichas a::after { content: ''; position: absolute; inset: 0; } .fichas span { display: block; margin-top: 3px; color: var(--suave); font-size: .9rem; }
 @media (max-width: 720px) { .fichas { grid-template-columns: repeat(auto-fill, minmax(min(145px, 100%), 1fr)); gap: 18px 12px; } }
 @media print { header nav, #tema, .entrar, .fichas { display: none; } }
+@media (max-width: 900px) { #tema span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } } /* en tableta, con cinco idiomas, solo el icono */

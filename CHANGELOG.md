@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.73.2 · 2026-12-25
+
+- «Cómo se hacen los vídeos» y la página de cada vídeo, también en gallego, euskera e inglés.
+
 ## 1.73.1 · 2026-12-25
 
 - En el salón de actos, enlaces a «Cómo se hacen los vídeos» y a la página de cada vídeo, con sus fuentes.

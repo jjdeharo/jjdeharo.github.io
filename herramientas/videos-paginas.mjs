@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Cómo se hacen los vídeos (ADR 39): videos/ explica el proceso y videos/ID/, lo destacable de cada uno, qué hizo cada modelo y sus
-// fuentes completas; en catalán, lo mismo en …/ca/. Los datos están en datos/fuentes.json, y el texto del proceso, aquí.
+// fuentes completas; en los otros cuatro idiomas, lo mismo en …/ca/, /gl/, /eu/ y /en/. Los datos están en datos/fuentes.json, y el texto del proceso, aquí.
 // Las enlazan las descripciones de YouTube y los créditos de los vídeos, así que sus direcciones no se cambian.
 // Lo llama construir.mjs: las páginas no se editan a mano.
 import fs from 'node:fs';
@@ -19,6 +19,21 @@ const T = {
     niveles: { texto: 'Text complet', resumen: 'Resum', referencia: 'Només la referència' },
     aviso: 'L’etiqueta de cada article indica què va consultar la IA: el text complet (sencer o les parts que necessitava), només el resum o només la referència, és a dir, que l’article existeix i les dades són correctes.',
     que: (t) => `Què va fer cada model d’IA al vídeo «${t}», què té de particular i totes les fonts.`, mas: 'Detalls i fonts', min: (s) => `${Math.round(s / 60)} min` },
+  gl: { nombre: 'Galego', noche: 'Ver de noite', dia: 'Ver de día', idioma: 'Idioma', licencia: 'Licenza CC BY-SA 4.0',
+    como: 'Como se fan os vídeos', de: 'Como se fixo', ver: 'Ver o vídeo', detalles: 'O máis destacable', quien: 'Que fixo cada modelo', fuentes: 'Fontes', articulos: 'Artigos',
+    niveles: { texto: 'Texto completo', resumen: 'Resumo', referencia: 'Só a referencia' },
+    aviso: 'A etiqueta de cada artigo indica que consultou a IA: o texto completo (enteiro ou as partes que necesitaba), só o resumo ou só a referencia, é dicir, que o artigo existe e os seus datos son correctos.',
+    que: (t) => `Que fixo cada modelo de IA no vídeo «${t}», que ten de particular e todas as súas fontes.`, mas: 'Detalles e fontes', min: (s) => `${Math.round(s / 60)} min` },
+  eu: { nombre: 'Euskara', noche: 'Gauez ikusi', dia: 'Egunez ikusi', idioma: 'Hizkuntza', licencia: 'CC BY-SA 4.0 lizentzia',
+    como: 'Nola egiten diren bideoak', de: 'Nola egin den', ver: 'Ikusi bideoa', detalles: 'Aipagarriena', quien: 'Zer egin zuen eredu bakoitzak', fuentes: 'Iturriak', articulos: 'Artikuluak',
+    niveles: { texto: 'Testu osoa', resumen: 'Laburpena', referencia: 'Erreferentzia soilik' },
+    aviso: 'Artikulu bakoitzaren etiketak adierazten du zer kontsultatu zuen AAk: testu osoa (osorik edo behar zituen zatiak), laburpena soilik edo erreferentzia soilik, hau da, artikulua badela eta haren datuak zuzenak direla.',
+    que: (t) => `Zer egin zuen AA eredu bakoitzak «${t}» bideoan, zer duen berezia eta iturri guztiak.`, mas: 'Xehetasunak eta iturriak', min: (s) => `${Math.round(s / 60)} min` },
+  en: { nombre: 'English', noche: 'Switch to night view', dia: 'Switch to day view', idioma: 'Language', licencia: 'Licence: CC BY-SA 4.0',
+    como: 'How the videos are made', de: 'How it was made', ver: 'Watch the video', detalles: 'Highlights', quien: 'What each model did', fuentes: 'Sources', articulos: 'Papers',
+    niveles: { texto: 'Full text', resumen: 'Abstract', referencia: 'Reference only' },
+    aviso: 'The label on each paper shows what the AI consulted: the full text (all of it or the parts it needed), only the abstract, or only the reference, meaning that the paper exists and its details are correct.',
+    que: (t) => `What each AI model did in the video “${t}”, what is special about it and all its sources.`, mas: 'Details and sources', min: (s) => `${Math.round(s / 60)} min` },
 };
 const PROCESO = {
   es: (n) => `<p>Los vídeos de biología de la Escuela Bilateria se hacen con inteligencia artificial, pero sin generadores de vídeo. La IA escribe un programa que dibuja la animación, y el ordenador la convierte en vídeo. Por eso se puede corregir cualquier detalle, desde una molécula hasta un rótulo.</p>
@@ -81,21 +96,117 @@ const PROCESO = {
 <h2>Equip i cost</h2>
 <p>L’ordinador és un portàtil normal, sense targeta gràfica dedicada. Cal una subscripció a Claude, en aquest cas Max 5x, perquè els dibuixos gasten molt. ChatGPT Team es fa servir per a una part de les revisions i no és imprescindible. La veu surt gratis amb l’API de Gemini, amb un límit diari, i la resta són programes lliures.</p>
 <h2>Els vídeos, un per un</h2>`,
+  gl: (n) => `<p>Os vídeos de bioloxía da Escuela Bilateria fanse con intelixencia artificial, pero sen xeradores de vídeo. A IA escribe un programa que debuxa a animación, e o ordenador convértea en vídeo. Por iso se pode corrixir calquera detalle, desde unha molécula ata un rótulo. Os vídeos están en castelán e en catalán.</p>
+<h2>Que fai cada modelo</h2>
+<p>Esta é a repartición nos vídeos máis recentes. Na páxina de cada un está a súa.</p>
+<table><tbody>
+<tr><th scope="row">Coordinación, guión e música</th><td>Claude Opus 5.6</td></tr>
+<tr><th scope="row">Revisión do guión, debuxos e animación</th><td>Claude Fable 5.2</td></tr>
+<tr><th scope="row">Revisión das imaxes</th><td>Claude Opus 5.6 e GPT-6.3 Astra</td></tr>
+<tr><th scope="row">Voz</th><td>Gemini</td></tr>
+<tr><th scope="row">Tradución ao catalán</th><td>Claude Fable 5.2, revisada por Claude Sonnet 5.6</td></tr>
+</tbody></table>
+<p>Onde máis se nota o modelo é nos debuxos: con Opus, os resultados eran mediocres. Tamén importa que ningún traballo o revise o mesmo axente que o fixo.</p>
+<h2>Paso a paso</h2>
+<ol>
+<li><strong>Que se explica.</strong> A IA busca o tema nos currículos de bacharelato e nas probas de acceso á universidade das comunidades autónomas.</li>
+<li><strong>O guión.</strong> Parte dun caso concreto, como a picada dunha espiña ou un soro que viaxa en zorra, e sempre que se pode inclúe a evolución.</li>
+<li><strong>A revisión do guión.</strong> Outro axente compróbao frase a frase con fontes, e mira tamén se o que se dirá encaixa co que se debuxará.</li>
+<li><strong>A voz.</strong> Xérase co guión xa revisado. Un programa compáraa co texto e anota en que momento soa cada palabra.</li>
+<li><strong>Os debuxos.</strong> Cada escena prográmase seguindo a voz, de maneira que as imaxes cambian coas palabras. A IA mira capturas do que debuxa e corríxeo. Moitas moléculas parten da súa estrutura real.</li>
+<li><strong>A revisión das imaxes.</strong> Outros axentes percorren o vídeo captura a captura na procura de erros científicos, rótulos tapados ou escalas equivocadas.</li>
+<li><strong>A música.</strong> Tamén é un programa. É distinta en cada vídeo e acompaña o que se conta.</li>
+<li><strong>O catalán.</strong> Tradúcense o guión e os rótulos, e xérase outra voz. Os debuxos son os mesmos.</li>
+</ol>
+<p>As revisións sempre atopan erros. Na páxina de cada vídeo cóntanse algúns.</p>
+<h2>Quen responde do resultado</h2>
+<p>Juan José de Haro, doutor en Bioloxía, elixe os temas, decide como teñen que ser os vídeos e veos rematados antes de publicalos. Os guións e as imaxes revísaos a IA, non unha persoa experta, e pode quedar algún erro. Se atopas un, podes escribilo na <a href="/?lang=gl#buzon">caixa do correo da escola</a>.</p>
+<h2>As fontes</h2>
+<p>A páxina de cada vídeo reúne todas as súas fontes coa súa ligazón: libros de texto en aberto, bases de datos, organismos e artigos científicos. ${n}</p>
+<h2>Equipo e custo</h2>
+<p>O ordenador é un portátil normal, sen tarxeta gráfica dedicada. Fai falta unha subscrición a Claude, neste caso Max 5x, porque os debuxos gastan moito. ChatGPT Team úsase para unha parte das revisións e non é imprescindible. A voz sae gratis coa API de Gemini, cun límite diario, e o resto son programas libres.</p>
+<h2>Os vídeos, un por un</h2>`,
+  eu: (n) => `<p>Escuela Bilateriako biologia-bideoak adimen artifizialarekin egiten dira, baina bideo-sorgailurik gabe. AAk animazioa marrazten duen programa bat idazten du, eta ordenagailuak bideo bihurtzen du. Horregatik zuzendu daiteke edozein xehetasun, molekula batetik errotulu bateraino. Bideoak gaztelaniaz eta katalanez daude.</p>
+<h2>Zer egiten duen eredu bakoitzak</h2>
+<p>Hau da azken bideoetako banaketa. Bideo bakoitzaren orrian harena dago.</p>
+<table><tbody>
+<tr><th scope="row">Koordinazioa, gidoia eta musika</th><td>Claude Opus 5.6</td></tr>
+<tr><th scope="row">Gidoiaren berrikuspena, marrazkiak eta animazioa</th><td>Claude Fable 5.2</td></tr>
+<tr><th scope="row">Irudien berrikuspena</th><td>Claude Opus 5.6 eta GPT-6.3 Astra</td></tr>
+<tr><th scope="row">Ahotsa</th><td>Gemini</td></tr>
+<tr><th scope="row">Katalanerako itzulpena</th><td>Claude Fable 5.2, Claude Sonnet 5.6k berrikusia</td></tr>
+</tbody></table>
+<p>Marrazkietan nabaritzen da gehien eredua: Opusekin, emaitzak kaskarrak ziren. Garrantzitsua da, halaber, lan bat egin duen agenteak berak ez berrikustea.</p>
+<h2>Urratsez urrats</h2>
+<ol>
+<li><strong>Zer azaltzen den.</strong> AAk gaia bilatzen du Batxilergoko curriculumetan eta autonomia-erkidegoetan unibertsitatera sartzeko egiten diren probetan.</li>
+<li><strong>Gidoia.</strong> Kasu zehatz batetik abiatzen da, hala nola arantza baten ziztadatik edo leran bidaiatzen duen serum batetik, eta ahal den guztietan eboluzioa sartzen du.</li>
+<li><strong>Gidoiaren berrikuspena.</strong> Beste agente batek esaldiz esaldi egiaztatzen du iturriekin, eta esango dena marraztuko denarekin bat datorren ere begiratzen du.</li>
+<li><strong>Ahotsa.</strong> Gidoia berrikusi ondoren sortzen da. Programa batek testuarekin alderatzen du, eta hitz bakoitza zein unetan entzuten den idazten du.</li>
+<li><strong>Marrazkiak.</strong> Eszena bakoitza ahotsari jarraituz programatzen da, irudiak hitzekin batera alda daitezen. AAk marrazten duenaren pantaila-argazkiak begiratzen ditu, eta zuzendu egiten du. Molekula asko beren benetako egituratik abiatuta marrazten dira.</li>
+<li><strong>Irudien berrikuspena.</strong> Beste agente batzuek bideoa irudiz irudi aztertzen dute, akats zientifikoen, estalitako errotuluen edo eskala okerren bila.</li>
+<li><strong>Musika.</strong> Hori ere programa bat da. Desberdina da bideo bakoitzean, eta kontatzen dena laguntzen du.</li>
+<li><strong>Katalana.</strong> Gidoia eta errotuluak itzultzen dira, eta beste ahots bat sortzen da. Marrazkiak berberak dira.</li>
+</ol>
+<p>Berrikuspenek beti aurkitzen dituzte akatsak. Bideo bakoitzaren orrian batzuk kontatzen dira.</p>
+<h2>Nor den emaitzaren erantzule</h2>
+<p>Juan José de Harok, biologian doktoreak, gaiak aukeratzen ditu, bideoak nolakoak izango diren erabakitzen du eta amaituta ikusten ditu argitaratu aurretik. Gidoiak eta irudiak AAk berrikusten ditu, ez aditu batek, eta baliteke akatsen bat geratzea. Bat aurkitzen baduzu, <a href="/?lang=eu#buzon">eskolako postontzian</a> idatz dezakezu.</p>
+<h2>Iturriak</h2>
+<p>Bideo bakoitzaren orriak iturri guztiak biltzen ditu, estekekin: testuliburu irekiak, datu-baseak, erakundeak eta artikulu zientifikoak. ${n}</p>
+<h2>Ekipoa eta kostua</h2>
+<p>Ordenagailua eramangarri arrunt bat da, txartel grafiko dedikaturik gabea. Claudeko harpidetza bat behar da, kasu honetan Max 5x, marrazkiek asko gastatzen dutelako. ChatGPT Team berrikuspenen zati baterako erabiltzen da, eta ez da ezinbestekoa. Ahotsa doakoa da Geminiren APIarekin, eguneko muga batekin, eta gainerakoak programa libreak dira.</p>
+<h2>Bideoak, banan-banan</h2>`,
+  en: (n) => `<p>The biology videos of Escuela Bilateria are made with artificial intelligence, but without video generators. The AI writes a program that draws the animation, and the computer turns it into a video. That is why any detail can be corrected, from a molecule to a label. The videos are in Spanish and Catalan.</p>
+<h2>What each model does</h2>
+<p>This is how the work is shared out in the most recent videos. Each video’s own page shows who did what.</p>
+<table><tbody>
+<tr><th scope="row">Coordination, script and music</th><td>Claude Opus 5.6</td></tr>
+<tr><th scope="row">Script review, drawings and animation</th><td>Claude Fable 5.2</td></tr>
+<tr><th scope="row">Image review</th><td>Claude Opus 5.6 and GPT-6.3 Astra</td></tr>
+<tr><th scope="row">Voice</th><td>Gemini</td></tr>
+<tr><th scope="row">Translation into Catalan</th><td>Claude Fable 5.2, reviewed by Claude Sonnet 5.6</td></tr>
+</tbody></table>
+<p>The choice of model matters most in the drawings: with Opus, the results were mediocre. It also matters that no work is reviewed by the same agent that did it.</p>
+<h2>Step by step</h2>
+<ol>
+<li><strong>What to explain.</strong> The AI looks for the topic in the curricula for Bachillerato (the last two years of secondary school in Spain) and in the university entrance exams of Spain’s autonomous communities.</li>
+<li><strong>The script.</strong> It starts from a specific case, such as a prick from a thorn or an antiserum travelling by dog sled, and includes evolution whenever possible.</li>
+<li><strong>The script review.</strong> Another agent checks it sentence by sentence against sources, and also looks at whether what will be said matches what will be drawn.</li>
+<li><strong>The voice.</strong> It is generated once the script has been reviewed. A program compares it with the text and records when each word is heard.</li>
+<li><strong>The drawings.</strong> Each scene is programmed to follow the voice, so that the images change with the words. The AI looks at screenshots of what it draws and corrects it. Many of the molecular drawings are based on the real structure.</li>
+<li><strong>The image review.</strong> Other agents go through the video screenshot by screenshot, looking for scientific errors, hidden labels or wrong scales.</li>
+<li><strong>The music.</strong> It is a program too. It is different in each video and follows the story.</li>
+<li><strong>The Catalan version.</strong> The script and the labels are translated, and another voice is generated. The drawings are the same.</li>
+</ol>
+<p>The reviews always find errors. Each video’s page describes some of them.</p>
+<h2>Who is responsible for the result</h2>
+<p>Juan José de Haro, who holds a PhD in Biology, chooses the topics, decides what the videos should be like and watches the finished videos before publishing them. The scripts and images are reviewed by AI, not by a human expert, and some errors may remain. If you find one, you can report it via the <a href="/?lang=en#buzon">school mailbox</a>.</p>
+<h2>The sources</h2>
+<p>Each video’s page lists all its sources with links: open textbooks, databases, organisations and scientific papers. ${n}</p>
+<h2>Equipment and cost</h2>
+<p>The computer is an ordinary laptop without a dedicated graphics card. A Claude subscription is needed, in this case Max 5x, because creating the drawings uses up much of its allowance. ChatGPT Team is used for part of the reviews and is not essential. The voice is free with the Gemini API, within a daily limit, and everything else is free software.</p>
+<h2>The videos, one by one</h2>`,
 };
 const RECUENTO = {
   es: (c) => `De los ${c.total} artículos, la IA consultó el texto completo de ${c.texto} y solo el resumen de ${c.resumen}. De los ${c.referencia} restantes solo consta que comprobara la referencia. En cada artículo se indica cuál es el caso.`,
   ca: (c) => `Dels ${c.total} articles, la IA va consultar el text complet de ${c.texto} i només el resum de ${c.resumen}. Dels ${c.referencia} restants només consta que en comprovés la referència. A cada article s’indica quin és el cas.`,
+  gl: (c) => `Dos ${c.total} artigos, a IA consultou o texto completo de ${c.texto} e só o resumo de ${c.resumen}. Dos ${c.referencia} restantes só consta que comprobase a referencia. En cada artigo indícase cal é o caso.`,
+  eu: (c) => `Guztira ${c.total} artikulu daude. AAk ${c.texto} artikuluren testu osoa kontsultatu zuen, eta beste ${c.resumen} artikuluren laburpena soilik. Gainerako ${c.referencia} artikuluei dagokienez, erreferentzia egiaztatu zuela baino ez dago jasota. Artikulu bakoitzean adierazten da zein den kasua.`,
+  en: (c) => `Of the ${c.total} papers, the AI consulted the full text of ${c.texto} and only the abstract of ${c.resumen}. For the remaining ${c.referencia}, there is only a record of it checking the reference. Each paper is labelled to show what the AI consulted.`,
 };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fuera = (s) => s.replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http');
-// En catalán cambian la «y» que une a los autores y el «En» de los capítulos, no los títulos
-const enLengua = (c, l) => { if (l !== 'ca') return c; const i = c.indexOf(' ('); return (c.slice(0, i).replace(/ y (?=[^,]+(, [^,]+)?$)/, ' i ') + c.slice(i)).replace('. En <i>', '. A <i>'); };
+// En cada idioma cambian la «y» que une a los autores y el «En» de los capítulos, no los títulos
+const Y = { ca: 'i', gl: 'e', eu: 'eta', en: 'and' }, EN = { ca: 'A', gl: 'En', eu: 'In', en: 'In' };
+const enLengua = (c, l) => { if (l === 'es') return c; const i = c.indexOf(' ('); return (c.slice(0, i).replace(/ y (?=[^,]+(, [^,]+)?$)/, ` ${Y[l]} `) + c.slice(i)).replace('. En <i>', `. ${EN[l]} <i>`); };
+// Los vídeos y sus nombres están en castellano y en catalán, y los nombres no se traducen (ADR 9): en los demás idiomas, en castellano
+const deVideo = (l) => (l === 'ca' ? 'ca' : 'es');
 
 export function videosPaginas({ RAIZ, apps }) {
   const leer = (f) => JSON.parse(fs.readFileSync(new URL(f, RAIZ), 'utf8')), datos = leer('datos/fuentes.json'), videos = leer('datos/videos.json');
   const sello = createHash('sha1').update(fs.readFileSync(new URL('recursos/paginas.css', RAIZ))).update(fs.readFileSync(new URL('recursos/videos.css', RAIZ))).digest('hex').slice(0, 8);
   const ruta = (id, l) => `videos/${id ? id + '/' : ''}${l === 'es' ? '' : l + '/'}`;
-  const nombre = (id, l) => videos[id][l].titulo, salon = (id, l) => `/?lang=${l}#salon/${apps.find((a) => a.id === id).temas[0].split(':')[1]}/${id}`;
+  const nombre = (id, l) => videos[id][deVideo(l)].titulo, enSuLengua = (l) => (l === deVideo(l) ? '' : ' lang="es"'), salon = (id, l) => `/?lang=${l}#salon/${apps.find((a) => a.id === id).temas[0].split(':')[1]}/${id}`;
   const marco = (id, l, titulo, descripcion, cuerpo, imagen) => `<!doctype html>
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 <!-- La hace herramientas/videos-paginas.mjs: no se edita -->
@@ -151,7 +262,7 @@ ${cuerpo}
   const deUno = (id, l) => {
     const t = T[l], v = datos[id], titulo = nombre(id, l);
     return marco(id, l, titulo + ' · ' + t.de, t.que(titulo), `<p class="de"><a href="/${ruta('', l)}">${t.como}</a></p>
-<h1>${esc(titulo)}</h1>
+<h1${enSuLengua(l)}>${esc(titulo)}</h1>
 <a class="entrar" href="${salon(id, l)}">${t.ver}</a>
 <h2>${t.detalles}</h2>
 <ul class="puntos">
@@ -165,17 +276,20 @@ ${v.trabajo.map(([r, q]) => `<tr><th scope="row">${r[l]}</th><td>${q[l] || q}</t
 ${v.nota ? `<p>${v.nota[l]}</p>\n` : ''}${v.secciones.map((s) => `<h3>${esc(s.titulo[l])}</h3>\n${lista(s.citas.map((c) => typeof c === 'string' ? c : c[l]).filter(Boolean).map(fuera))}`).join('\n')}${v.articulos.length ? `
 <h3>${t.articulos}</h3>
 <p>${t.aviso}</p>
-${lista(v.articulos.map((a) => articulo(a, l)))}` : ''}`, `recursos/videos/${id}-${l}.webp`);
+${lista(v.articulos.map((a) => articulo(a, l)))}` : ''}`, `recursos/videos/${id}-${deVideo(l)}.webp`);
   };
   const unicos = [...new Map(Object.values(datos).flatMap((v) => v.articulos).map((a) => [a.doi || a.url, a.leido])).values()];
   const c = { total: unicos.length }; for (const n of ['texto', 'resumen', 'referencia']) c[n] = unicos.filter((x) => x === n).length;
-  const general = (l) => marco('', l, T[l].como, { es: 'Qué modelos de IA intervienen en los vídeos de la Escuela Bilateria, cómo se hacen paso a paso y las fuentes de cada uno.', ca: 'Quins models d’IA intervenen en els vídeos de l’Escuela Bilateria, com es fan pas a pas i les fonts de cadascun.' }[l],
+  const general = (l) => marco('', l, T[l].como, { es: 'Qué modelos de IA intervienen en los vídeos de la Escuela Bilateria, cómo se hacen paso a paso y las fuentes de cada uno.', ca: 'Quins models d’IA intervenen en els vídeos de l’Escuela Bilateria, com es fan pas a pas i les fonts de cadascun.' , gl: 'Que modelos de IA interveñen nos vídeos da Escuela Bilateria, como se fan paso a paso e as fontes de cada un.', eu: 'Zer AA eredu erabiltzen diren Escuela Bilateriako bideoetan, nola egiten diren urratsez urrats eta bakoitzaren iturriak.', en: 'Which AI models are involved in the videos of Escuela Bilateria, how they are made step by step, and the sources for each one.' }[l],
     `<h1>${T[l].como}</h1>
 ${PROCESO[l](RECUENTO[l](c))}
 <ul class="fichas">
-${Object.keys(datos).reverse().map((id) => `<li><img src="/recursos/videos/${id}-${l}.webp" width="720" height="720" alt=""><a href="/${ruta(id, l)}">${esc(nombre(id, l))}</a><span>${T[l].min(videos[id][l].segundos)}</span></li>`).join('\n')}
+${Object.keys(datos).reverse().map((id) => `<li><img src="/recursos/videos/${id}-${deVideo(l)}.webp" width="720" height="720" alt=""><a href="/${ruta(id, l)}"${enSuLengua(l)}>${esc(nombre(id, l))}</a><span>${T[l].min(videos[id][deVideo(l)].segundos)}</span></li>`).join('\n')}
 </ul>`, 'recursos/og.png');
   const escribir = (f, html) => { const u = new URL(f + 'index.html', RAIZ); if (!fs.existsSync(u) || fs.readFileSync(u, 'utf8') !== html) { fs.mkdirSync(new URL('.', u), { recursive: true }); fs.writeFileSync(u, html); } };
+  // Lo que falta por traducir: un texto con castellano y sin alguno de los otros idiomas
+  const mirar = (x, id) => { if (Array.isArray(x)) x.forEach((y) => mirar(y, id)); else if (x && typeof x === 'object') { if (typeof x.es === 'string') { for (const l of Object.keys(T)) if (!x[l]) console.warn(`Sin traducir (${l}) en la página del vídeo ${id}: ${x.es.slice(0, 60)}`); } else Object.values(x).forEach((y) => mirar(y, id)); } };
+  for (const [id, v] of Object.entries(datos)) mirar(v, id);
   for (const id of Object.keys(videos)) if (!datos[id]) console.warn(`Vídeo sin su página: ${id} (datos/fuentes.json, ADR 39)`);
   for (const l of Object.keys(T)) { escribir(ruta('', l), general(l)); for (const id of Object.keys(datos)) escribir(ruta(id, l), deUno(id, l)); }
   return Object.keys(T).length * (Object.keys(datos).length + 1);
