@@ -102,6 +102,8 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   `npm run comprobar` la pasa también.
 - Antes de dar un cambio por terminado, `npm run comprobar` (unos 12 minutos). Un cambio que es solo texto (una frase, una
   traducción) no lo necesita: basta con que `construir.mjs` acabe sin avisos.
+  Una ficha nueva del catálogo, tampoco: `construir.mjs` sin avisos, `node herramientas/funciona.mjs` (unos segundos) y mirar la ficha en su aula.
+  Si hace falta la batería entera, se reparte en procesos a la vez con `ANCHO`, `NAVEGADORES` y `TEMA` (explicado en `comprobar.mjs`): unos 5 minutos.
 - Un formulario o una ventana en la que se escribe se prueba en el móvil con el teclado en pantalla abierto: la página se
   tiene que poder desplazar. La 1.47.0 se retiró el mismo día por esto, aunque se había probado en tamaño de móvil.
 - Si se trabaja en una copia de la carpeta, los cambios no se devuelven copiando los archivos encima: otra sesión puede haber publicado desde esta misma carpeta, y `git fetch` no lo avisa. Se mira que `HEAD` sea el de cuando se hizo la copia y, si no, se juntan con `git merge-file` (el 20-12-2026 se deshizo así un cambio ajeno).
