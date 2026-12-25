@@ -12,6 +12,7 @@ import { TIPOS, COMUN, libreta, charla } from '../dibujos/objetos.mjs';
 import { buzon, matas } from '../dibujos/buzon.mjs';
 import { paginas as paginasDeAulas, ESCUDO } from './paginas.mjs';
 import { campana, antena, gato, arboles, sol, luna, quiosquero } from '../dibujos/exterior.mjs';
+import { hormiguero } from '../dibujos/hormiguero.mjs';
 import { cajaDetras, cajaDelante } from '../dibujos/caja.mjs';
 
 const RAIZ = new URL('..', import.meta.url);
@@ -292,7 +293,7 @@ const salida = leer('herramientas/plantilla.html')
   .replace('{{ESTILO_DIARIO}}', () => diario?.vineta ? `<style>\n${diario.vineta.css.replace(/<\//g, '')}\n</style>` : '')
   .replace('{{QUIOSCO}}', () => quiosco).replace('{{PERIODICO}}', () => periodico).replace('{{FECHA_DIARIO}}', () => esc(fechaDiario))
   .replace('{{VALLA}}', () => valla).replace('{{TEJADO}}', () => campana + antena + gato).replace('{{ASTROS}}', () => sol + luna).replace('{{GRUPOS}}', () => grupos).replace('{{ESCUDO}}', () => ESCUDO)
-  .replaceAll('{{BUZON}}', () => buzon)
+  .replaceAll('{{BUZON}}', () => buzon).replace('{{HORMIGUERO}}', hormiguero)
   .replace('{{IZQUIERDA}}', () => arboles('izquierda')).replace('{{DERECHA}}', () => arboles('derecha'))
   .replace('{{FICHAS}}', () => apps.map(ficha).join('\n'))
   .replace('{{IDIOMAS}}', () => JSON.stringify(idiomas).replace(/</g, '\\u003c'))

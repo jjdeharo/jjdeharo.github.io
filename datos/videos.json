@@ -662,5 +662,237 @@
     ]
    ]
   }
+ },
+ "inmunidad-adquirida": {
+  "ca": {
+   "yt": "SMKV7AUexr8",
+   "titulo": "La immunitat adquirida: limfòcits, anticossos, selecció clonal i memòria",
+   "segundos": 754,
+   "capitulos": [
+    [
+     0,
+     "Els supervivents de 1918"
+    ],
+    [
+     63,
+     "Antígens i limfòcits"
+    ],
+    [
+     112,
+     "El repertori de receptors"
+    ],
+    [
+     169,
+     "La presentació de l'antigen"
+    ],
+    [
+     213,
+     "La selecció clonal"
+    ],
+    [
+     268,
+     "Els limfòcits T col·laboradors"
+    ],
+    [
+     315,
+     "La immunitat cel·lular"
+    ],
+    [
+     370,
+     "La immunitat humoral"
+    ],
+    [
+     426,
+     "Els anticossos"
+    ],
+    [
+     499,
+     "Què fan els anticossos"
+    ],
+    [
+     546,
+     "La memòria"
+    ],
+    [
+     620,
+     "La selecció clonal i l'evolució"
+    ],
+    [
+     719,
+     "Fonts i crèdits"
+    ]
+   ]
+  },
+  "es": {
+   "yt": "uxwTAFrnZd0",
+   "titulo": "La inmunidad adquirida: linfocitos, anticuerpos, selección clonal y memoria",
+   "segundos": 762,
+   "capitulos": [
+    [
+     0,
+     "Los supervivientes de 1918"
+    ],
+    [
+     57,
+     "Antígenos y linfocitos"
+    ],
+    [
+     105,
+     "El repertorio de receptores"
+    ],
+    [
+     167,
+     "La presentación del antígeno"
+    ],
+    [
+     213,
+     "La selección clonal"
+    ],
+    [
+     267,
+     "Los linfocitos T colaboradores"
+    ],
+    [
+     315,
+     "La inmunidad celular"
+    ],
+    [
+     372,
+     "La inmunidad humoral"
+    ],
+    [
+     433,
+     "Los anticuerpos"
+    ],
+    [
+     508,
+     "Qué hacen los anticuerpos"
+    ],
+    [
+     551,
+     "La memoria"
+    ],
+    [
+     618,
+     "La selección clonal y la evolución"
+    ],
+    [
+     727,
+     "Fuentes y créditos"
+    ]
+   ]
+  }
+ },
+ "inmunidad-innata": {
+  "ca": {
+   "yt": "CvXJTh4mxE0",
+   "titulo": "La immunitat innata: barreres, inflamació, fagòcits i fases de la infecció",
+   "segundos": 897,
+   "capitulos": [
+    [
+     0,
+     "La punxada"
+    ],
+    [
+     64,
+     "La immunitat"
+    ],
+    [
+     122,
+     "Les barreres externes"
+    ],
+    [
+     213,
+     "L'alarma"
+    ],
+    [
+     296,
+     "La inflamació"
+    ],
+    [
+     374,
+     "Els fagòcits"
+    ],
+    [
+     476,
+     "El complement"
+    ],
+    [
+     555,
+     "Interferó i cèl·lules NK"
+    ],
+    [
+     639,
+     "La febre"
+    ],
+    [
+     672,
+     "Les fases d'una infecció"
+    ],
+    [
+     749,
+     "L'evolució de la immunitat innata"
+    ],
+    [
+     867,
+     "Fonts i crèdits"
+    ]
+   ]
+  },
+  "es": {
+   "yt": "9_xCEzCpQK8",
+   "titulo": "La inmunidad innata: barreras, inflamación, fagocitos y fases de la infección",
+   "segundos": 932,
+   "capitulos": [
+    [
+     0,
+     "El pinchazo"
+    ],
+    [
+     69,
+     "La inmunidad"
+    ],
+    [
+     130,
+     "Las barreras externas"
+    ],
+    [
+     219,
+     "La alarma"
+    ],
+    [
+     308,
+     "La inflamación"
+    ],
+    [
+     385,
+     "Los fagocitos"
+    ],
+    [
+     496,
+     "El complemento"
+    ],
+    [
+     574,
+     "Interferón y células NK"
+    ],
+    [
+     660,
+     "La fiebre"
+    ],
+    [
+     695,
+     "Las fases de una infección"
+    ],
+    [
+     778,
+     "La evolución de la inmunidad innata"
+    ],
+    [
+     903,
+     "Fuentes y créditos"
+    ]
+   ]
+  }
  }
 }

@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.70.0 · 2026-12-25
+
+- Dos vídeos nuevos en el salón de actos, en un tema nuevo, Inmunología: la inmunidad innata y la inmunidad adquirida, en castellano y en catalán.
+- La puerta del salón de actos tiene su letrero de «Salida», que sigue encendido cuando se apagan las luces.
+- Las hormigas del hormiguero andan por las galerías y salen fuera. Se quedan quietas si se ha elegido «Sin movimiento».
+
 ## 1.69.0 · 2026-12-25
 
 - En el ordenador, la escuela sube hasta arriba y cabe entera en la pantalla, con el salón de actos y el pie. El título pasa a su izquierda, y el buscador, el idioma, la accesibilidad y el sol, a su derecha.

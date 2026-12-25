@@ -1,5 +1,3 @@
 {
- "inmunidad-innata": { "tema": "inmunologia", "es": "La inmunidad innata", "ca": "La immunitat innata" },
- "inmunidad-adquirida": { "tema": "inmunologia", "es": "La inmunidad adquirida", "ca": "La immunitat adquirida" },
  "vacunas": { "tema": "inmunologia", "es": "Vacunas, sueros y fallos de la inmunidad", "ca": "Vacunes, sèrums i fallades de la immunitat" }
 }

@@ -30,6 +30,7 @@ castellano y en catalán, cuadrados (1080 × 1080) y de entre 4 y 13 minutos.
   otro y apagar las luces.
 - Al salir de la sala, el reproductor se quita. Si solo se escondiera, seguiría sonando.
 - `herramientas/videos.mjs` saca del proyecto `videos-ciencia` los datos y las portadas.
+- Sobre la puerta hay un letrero verde de «Salida», como en los cines, que sigue encendido cuando se apagan las luces. Lo pidió Juanjo (25-12-2026).
 
 ## Alternativas descartadas
 

@@ -426,6 +426,7 @@
       porLaPuerta = true; if (CALMA.matches) return;
       e.preventDefault(); callarSalon(); puerta.classList.add('abierta'); setTimeout(() => irA(''), 450);
     });
+    puerta.append(el('span', { class: 'sal-salida', 'aria-hidden': 'true' }, T('sal_salida')));
     const rincon = el('div', { class: 'sal-rincon' }, puerta);
     const sala = el('div', { class: 'sala-actos con-telon' },
       el('div', { class: 'sal-cartelera' }, el('h3', {}, T('sal_cartelera')), lista),
