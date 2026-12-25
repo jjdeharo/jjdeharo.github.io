@@ -205,13 +205,57 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       const total = Number(await p.locator(`#aula-${t.id} small`).evaluate((x) => parseInt(x.textContent)));
       await p.evaluate((h) => { va(h); }, t.id);
       await p.waitForTimeout(80);
-      const vistas = await p.locator('#contenido .app').count();
+      const vistas = await p.locator(t.id === 'salon' ? '#contenido .cartel-video' : '#contenido .app').count();
       if (!total || vistas !== total) mal(`${t.id}: anuncia ${total} y muestra ${vistas}`);
       // Cada ficha, con su objeto, que cabe en su hueco (ADR 20)
       const sinObjeto = await p.locator('#contenido .app').evaluateAll((x) => x.filter((f) => { const o = f.querySelector('.objeto'), d = o?.firstElementChild;
         return !d?.querySelector('.captura') || getComputedStyle(d).paddingTop === '0px' && !o.matches('.o-apuntes') || d.offsetHeight > o.clientHeight + 1 || d.offsetWidth > o.clientWidth + 1; }).map((f) => f.dataset.id));
       if (sinObjeto.length) mal(`${t.id}: fichas sin objeto o que no cabe: ${sinObjeto.join(', ')}`);
       await revisar(t.id);
+    }
+    // El salón de actos (ADR 37): nada de YouTube hasta que se elige un vídeo; entonces se proyecta sin salir, con sus capítulos, en la voz
+    // elegida; atrás vuelve al anterior; un vídeo hallado en el buscador lleva a él, y al salir de la sala se quita y deja de sonar.
+    // YouTube se cambia aquí por una página que contesta como él: se mira qué se pide y qué hace la sala, no el vídeo
+    {
+      const pedidos = [];
+      await p.route(/youtube/, (r) => { pedidos.push(r.request().url()); r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="es"><title>Vídeo</title><script>let t = +new URLSearchParams(location.search).get('start');
+        const di = (m) => parent.postMessage(JSON.stringify(m), '*');
+        addEventListener('message', (e) => { const m = JSON.parse(e.data); if (m.func === 'seekTo') t = m.args[0]; if (m.func === 'loadVideoById') t = m.args[1]; di({ event: 'infoDelivery', info: { currentTime: t, playerState: 1 } }); });</script></html>` }); });
+      const enSala = () => p.evaluate(() => { const v = document.querySelector('.pantalla iframe'), a = document.querySelector('.cartel-video[aria-current]'); return { src: v?.src, video: v?.dataset.video, oscuras: !!document.querySelector('.a-oscuras'), cartel: a?.getAttribute('href'), cuantos: document.querySelectorAll('.cartel-video[aria-current]').length, caps: document.querySelectorAll('.sal-programa li button').length, cap: [...document.querySelectorAll('.sal-programa li button')].findIndex((b) => b.hasAttribute('aria-current')), titulo: document.querySelector('#sal-titulo')?.textContent, donde: DONDE() }; });
+      const videos = JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos/videos.json'))), [uno, otro] = Object.keys(videos);
+      const lleva = (que, x, id, voz) => { if (!x.src?.startsWith('https://www.youtube-nocookie.com/embed/') || x.video !== videos[id][voz].yt || !x.oscuras || !x.cartel?.endsWith('/' + id) || x.cuantos !== 1 || x.caps < 3) mal(`salón, ${que}: ${JSON.stringify(x)}`); };
+      for (const [id, v] of Object.entries(videos)) for (const l of Object.keys(v)) if (!fs.existsSync(path.join(RAIZ, `recursos/videos/${id}-${l}.webp`))) mal(`falta recursos/videos/${id}-${l}.webp`);
+      await p.evaluate(() => { va(''); va('salon'); }); await p.waitForTimeout(400);
+      // el gato sugiere un vídeo mientras no se proyecta ninguno
+      if (!(await p.locator('.sal-rincon .bocadillo a').waitFor({ timeout: 5000 }).then(() => p.locator('.gato-aula.en-salon').isVisible(), () => false))) mal('salón: el gato no está o no sugiere nada');
+      if (pedidos.length) mal('salón: se pide algo a YouTube sin haber elegido ningún vídeo');
+      for (const id of [uno, otro]) { const suyo = p.locator(`.cartel-video[href$="/${id}"]`); if (!(await suyo.isVisible())) await p.locator(`.temas-video details:has([href$="/${id}"]) summary`).click(); await suyo.click(); await p.waitForFunction(() => document.querySelector('.a-oscuras'), null, { timeout: 5000 }).catch(() => {}); lleva('al elegir', await enSala(), id, 'es'); }
+      await p.locator('.sal-programa details').evaluate((d) => { d.open = true; }); await p.locator('.sal-programa li button').nth(2).click(); await p.waitForTimeout(300);
+      if ((await enSala()).cap !== 2) mal('salón: no se marca el capítulo elegido');
+      await p.locator('.voces [lang=ca]').click(); await p.waitForTimeout(500);
+      if ((await enSala()).cap !== 2) mal('salón: al cambiar de voz no sigue en el mismo capítulo');
+      lleva('en catalán', await enSala(), otro, 'ca');
+      if ((await enSala()).titulo !== videos[otro].ca.titulo) mal('salón: el programa no cambia de idioma con la voz');
+      await revisar('salón con un vídeo');
+      await p.goBack(); await p.waitForTimeout(500); lleva('atrás', await enSala(), uno, 'ca');
+      const cabe = await p.evaluate(() => { const r = document.querySelector('.pantalla').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && Math.abs(r.width - r.height) < 1 && r.height < innerHeight; });
+      if (!cabe) mal('salón: la pantalla no cabe entera o no es cuadrada');
+      // al salir, a la portada, a otra aula o al buscador, el reproductor se quita: si solo se escondiera, seguiría sonando
+      for (const fuera of ['', 'mates', 'buscar=examen']) {
+        await p.evaluate((id) => va('salon/' + id), uno); await p.waitForTimeout(300);
+        if (!(await enSala()).src) await p.locator('.portada-video').click();
+        await p.evaluate((f) => va(f), fuera); await p.waitForTimeout(300);
+        if (await p.evaluate(() => document.querySelectorAll('iframe[src*=youtube]').length)) mal(`salón: al salir a «${fuera || 'la portada'}» el vídeo sigue`);
+      }
+      await p.evaluate(() => va('salon')); await p.waitForTimeout(200);
+      // por temas: todos los vídeos están en alguno, y la dirección de un tema abre solo ese
+      const porTemas = await p.evaluate(async () => { const d = [...document.querySelectorAll('.temas-video .tema')], ultimo = d.at(-1); va('salon/' + ultimo.id.slice(9)); await new Promise((r) => setTimeout(r, 200)); return { suma: d.reduce((s, x) => s + parseInt(x.querySelector('small').textContent), 0), hay: document.querySelectorAll('.cartel-video').length, abiertos: d.filter((x) => x.open).length, el: ultimo.open }; });
+      const esperan = await p.evaluate((ya) => { const x = JSON.parse(document.querySelector('#aula-salon').dataset.proximos), d = document.querySelector('.temas-video .proximos'); return x.some((v) => ya.includes(v.id)) || (d?.querySelectorAll('li').length || 0) !== x.length || !!d?.querySelector('a'); }, Object.keys(videos));
+      if (esperan) mal('salón: «Próximamente» no enseña los que faltan por publicar, o deja pulsarlos');
+      if (porTemas.suma !== Object.keys(videos).length || porTemas.hay !== porTemas.suma || porTemas.abiertos !== 1 || !porTemas.el) mal(`salón: los temas no cuadran ${JSON.stringify(porTemas)}`);
+      await p.evaluate(() => { va('buscar=' + encodeURIComponent('glucosa')); }); await p.waitForTimeout(300);
+      await p.locator('#contenido .app[data-video] .abrir').first().click(); await p.waitForTimeout(300);
+      if (!/^#salon\/./.test((await enSala()).donde) || await p.locator('#ficha').evaluate((d) => d.open)) mal('un vídeo hallado no lleva al salón');
     }
     // El gato entra en el aula, sugiere un recurso de ella al sentarse y otro al pulsarlo, que lleva a su ficha señalada
     await p.evaluate(() => { va('mates'); scrollTo(0, 0); });
@@ -435,8 +479,16 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     for (const [f, n] of [['nieve', 2], ['ano', 1]]) {
       await p.goto(base + '?lang=es&fiesta=' + f); await p.waitForTimeout(900);
       const x = await p.evaluate(() => { const r = document.querySelector('#letrero').getBoundingClientRect();
-        return { lienzos: document.querySelectorAll('.fiesta').length, ancha: document.documentElement.scrollWidth > innerWidth, libre: Boolean(document.elementFromPoint(r.x + r.width / 2, r.y + 12)?.closest('#letrero')) || r.top > innerHeight, feliz: document.querySelector('.feliz')?.textContent || '' }; });
-      if (x.lienzos !== n || x.ancha || !x.libre || (f === 'ano') !== /^Feliz 20\d\d$/.test(x.feliz)) mal(`la fiesta «${f}» no va como debe (${JSON.stringify(x)})`);
+        return { lienzos: document.querySelectorAll('.fiesta').length, ancha: document.documentElement.scrollWidth > innerWidth, libre: Boolean(document.elementFromPoint(r.x + r.width / 2, r.y + 12)?.closest('#letrero')) || r.top > innerHeight, feliz: document.querySelector('.feliz > span')?.textContent || '' }; });
+      if (x.lienzos !== n || x.ancha || !x.libre || (f === 'ano') !== /^¡Feliz 20\d\d!$/.test(x.feliz)) mal(`la fiesta «${f}» no va como debe (${JSON.stringify(x)})`);
+      // El sonido de los fuegos no se baja ni suena hasta que se pide; sin movimiento no se ofrece
+      if (f === 'ano') {
+        const boton = p.locator('.feliz button'); let bajado = 0; const mira = (r) => { if (r.url().endsWith('/fuegos.mp3')) bajado++; }; p.on('request', mira);
+        const escondido = !(await boton.isVisible()); await p.emulateMedia({ reducedMotion: 'no-preference' }); await p.waitForTimeout(300);
+        const antes = bajado; await boton.click(); await p.waitForTimeout(400);
+        if (!escondido || antes || bajado !== 1 || !(await boton.evaluate((b) => b.classList.contains('suena')))) mal(`el sonido de los fuegos no va como debe (${escondido}, ${antes}, ${bajado})`);
+        await boton.click(); p.off('request', mira); await p.emulateMedia({ reducedMotion: 'reduce' });
+      }
       await p.evaluate(() => { va('mates'); }); await p.waitForTimeout(150);
       if (await p.locator('.fiesta:visible, .feliz:visible').count()) mal(`la fiesta «${f}» sale dentro de un aula`);
     }
@@ -691,7 +743,7 @@ if (!fs.existsSync(path.join(RAIZ, `blog/${articulo.slug}/index.html`))) fallos.
       // Y lo normal: en esa dirección se abre la escuela, en el aula, con los datos de la página en la cabecera
       await p.unroute('**/index.html');
       const nombre = (await p.locator('#rotulo').textContent()), titulo = leida(r + 'index.html').match(/<title>([^<]*)/)[1];
-      const abre = async (x) => { await p.goto('about:blank'); await p.goto(base + x); await p.waitForFunction(() => document.querySelector('#contenido .escena') && !document.documentElement.classList.contains('traduciendo'), null, { timeout: 8000 }); };
+      const abre = async (x) => { await p.goto('about:blank'); await p.goto(base + x); await p.waitForFunction(() => document.querySelector('#contenido :is(.escena, .sala-actos)') && !document.documentElement.classList.contains('traduciendo'), null, { timeout: 8000 }); };
       const ahora = () => p.evaluate(() => `${location.pathname + location.search + location.hash} ${document.querySelector('#vista').hidden ? '' : document.querySelector('#rotulo').textContent}`.trim());
       const queda = async (que, x) => { const ok = await p.waitForFunction((y) => `${location.pathname + location.search + location.hash} ${document.querySelector('#vista').hidden ? '' : document.querySelector('#rotulo')?.textContent}`.trim() === y, x, { timeout: 5000 }).then(() => true, () => false); if (!ok) mal(`${que}: ${await ahora()} y no ${x}`); };
       try {
@@ -710,7 +762,7 @@ if (!fs.existsSync(path.join(RAIZ, `blog/${articulo.slug}/index.html`))) fallos.
         await p.locator('#q').fill('latex'); await p.waitForFunction(() => location.hash === '#buscar=latex' && document.querySelector('#contenido .app'), null, { timeout: 5000 });
         await abre(r); await p.locator('#contenido .plano a[href="#blog"]').click(); await p.waitForFunction(() => document.querySelector('#tablon').open && location.hash === '#blog', null, { timeout: 5000 });
         await p.locator('#tablon .cerrar').click(); await queda('al cerrar el tablón', `/${r} ${nombre}`);
-        if (t.apartados?.length > 1) { const x = t.apartados[1][0]; await abre(`${r}#${x}`); if (!(await p.waitForFunction((y) => { const c = document.querySelector('#apartado-' + y)?.getBoundingClientRect().top; const b = document.querySelector('#contenido .cabeza').getBoundingClientRect(); return c >= (getComputedStyle(document.querySelector('#contenido .cabeza')).position === 'sticky' && b.top < 1 ? b.bottom : 0) && c < innerHeight * 0.7; }, x, { timeout: 4000 }).then(() => true, () => false))) mal(`no baja al apartado ${x}`); await p.evaluate(() => scrollTo(0, 0)); }
+        if (t.apartados?.length > 1) { const x = t.apartados[1][0]; await abre(`${r}#${x}`); if (!(await p.waitForFunction((y) => { const c = document.querySelector(`#apartado-${y}, #cartelde-${y}[open]`)?.getBoundingClientRect().top; const b = document.querySelector('#contenido .cabeza').getBoundingClientRect(); return c >= (getComputedStyle(document.querySelector('#contenido .cabeza')).position === 'sticky' && b.top < 1 ? b.bottom : 0) && c < innerHeight * 0.7; }, x, { timeout: 4000 }).then(() => true, () => false))) mal(`no baja al apartado ${x}`); await p.evaluate(() => scrollTo(0, 0)); }
         const a = LENGUAS[(i + 1) % 5]; await p.locator('#idioma').selectOption(a); await p.waitForFunction((x) => location.pathname === x, `/${a}/${t.id}/`, { timeout: 5000 });
         if (await p.evaluate(() => document.documentElement.lang) !== a) mal('el selector no cambia el idioma');
       } catch (e) { mal(`la escuela desde su dirección: ${e.message.split('\n')[0]} (${await ahora().catch(() => '')})`); }

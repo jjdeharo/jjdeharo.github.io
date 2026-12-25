@@ -1,0 +1,666 @@
+{
+ "adn-proteina": {
+  "ca": {
+   "yt": "yG00g0mKHmE",
+   "titulo": "Del DNA a la proteïna: transcripció, codi genètic i traducció",
+   "segundos": 489,
+   "capitulos": [
+    [
+     0,
+     "El problema"
+    ],
+    [
+     37,
+     "El missatge"
+    ],
+    [
+     77,
+     "Transcripció"
+    ],
+    [
+     149,
+     "Maduració de l'RNA"
+    ],
+    [
+     198,
+     "El codi genètic"
+    ],
+    [
+     263,
+     "Traducció"
+    ],
+    [
+     358,
+     "Una lletra"
+    ],
+    [
+     402,
+     "Mutacions"
+    ],
+    [
+     430,
+     "Del DNA a la proteïna"
+    ],
+    [
+     468,
+     "Fonts i crèdits"
+    ]
+   ]
+  },
+  "es": {
+   "yt": "9odDHXI6els",
+   "titulo": "Del ADN a la proteína: transcripción, código genético y traducción",
+   "segundos": 504,
+   "capitulos": [
+    [
+     0,
+     "El problema"
+    ],
+    [
+     40,
+     "El mensaje"
+    ],
+    [
+     78,
+     "Transcripción"
+    ],
+    [
+     151,
+     "Maduración del ARN"
+    ],
+    [
+     206,
+     "El código genético"
+    ],
+    [
+     271,
+     "Traducción"
+    ],
+    [
+     369,
+     "Una letra"
+    ],
+    [
+     415,
+     "Mutaciones"
+    ],
+    [
+     444,
+     "Del ADN a la proteína"
+    ],
+    [
+     484,
+     "Fuentes y créditos"
+    ]
+   ]
+  }
+ },
+ "endosimbiosis": {
+  "ca": {
+   "yt": "Se5udZHWH-o",
+   "titulo": "La teoria endosimbiòtica: l'origen dels mitocondris i els cloroplasts",
+   "segundos": 258,
+   "capitulos": [
+    [
+     0,
+     "L'enigma"
+    ],
+    [
+     35,
+     "La hipòtesi"
+    ],
+    [
+     88,
+     "De llogater a orgànul"
+    ],
+    [
+     118,
+     "El cloroplast"
+    ],
+    [
+     140,
+     "Les proves"
+    ],
+    [
+     179,
+     "Els gens"
+    ],
+    [
+     220,
+     "Preguntes obertes"
+    ]
+   ]
+  },
+  "es": {
+   "yt": "nE2NX9SwNj4",
+   "titulo": "La teoría endosimbiótica: el origen de las mitocondrias y los cloroplastos",
+   "segundos": 263,
+   "capitulos": [
+    [
+     0,
+     "El enigma"
+    ],
+    [
+     37,
+     "La hipótesis"
+    ],
+    [
+     88,
+     "De inquilino a orgánulo"
+    ],
+    [
+     119,
+     "El cloroplasto"
+    ],
+    [
+     142,
+     "Las pruebas"
+    ],
+    [
+     182,
+     "Los genes"
+    ],
+    [
+     223,
+     "Preguntas abiertas"
+    ]
+   ]
+  }
+ },
+ "enzimas": {
+  "ca": {
+   "yt": "GSLX29USOJA",
+   "titulo": "Els enzims: centre actiu, cinètica, inhibició i regulació",
+   "segundos": 740,
+   "capitulos": [
+    [
+     0,
+     "L'experiment"
+    ],
+    [
+     69,
+     "Què fa un enzim"
+    ],
+    [
+     142,
+     "El centre actiu"
+    ],
+    [
+     225,
+     "Cofactors i coenzims"
+    ],
+    [
+     308,
+     "La velocitat de la reacció"
+    ],
+    [
+     378,
+     "Temperatura i pH"
+    ],
+    [
+     458,
+     "Inhibidors"
+    ],
+    [
+     531,
+     "Regulació"
+    ],
+    [
+     586,
+     "Classes d'enzims"
+    ],
+    [
+     632,
+     "L'evolució dels enzims"
+    ],
+    [
+     712,
+     "Fonts i crèdits"
+    ]
+   ]
+  },
+  "es": {
+   "yt": "dQiVhKjrutQ",
+   "titulo": "Las enzimas: centro activo, cinética, inhibición y regulación",
+   "segundos": 784,
+   "capitulos": [
+    [
+     0,
+     "El experimento"
+    ],
+    [
+     70,
+     "Qué hace una enzima"
+    ],
+    [
+     140,
+     "El centro activo"
+    ],
+    [
+     231,
+     "Cofactores y coenzimas"
+    ],
+    [
+     323,
+     "La velocidad de la reacción"
+    ],
+    [
+     395,
+     "Temperatura y pH"
+    ],
+    [
+     479,
+     "Inhibidores"
+    ],
+    [
+     561,
+     "Regulación"
+    ],
+    [
+     622,
+     "Clases de enzimas"
+    ],
+    [
+     670,
+     "Evolución de las enzimas"
+    ],
+    [
+     756,
+     "Fuentes y créditos"
+    ]
+   ]
+  }
+ },
+ "fermentacion": {
+  "ca": {
+   "yt": "k-VVpIB_vIw",
+   "titulo": "La fermentació, energia sense oxigen",
+   "segundos": 292,
+   "capitulos": [
+    [
+     0,
+     "Un esforç intens"
+    ],
+    [
+     17,
+     "La glicòlisi"
+    ],
+    [
+     34,
+     "El problema del NAD⁺"
+    ],
+    [
+     59,
+     "La fermentació"
+    ],
+    [
+     83,
+     "Fermentació làctica"
+    ],
+    [
+     128,
+     "Fermentació alcohòlica"
+    ],
+    [
+     164,
+     "On té lloc cada procés"
+    ],
+    [
+     196,
+     "Rendiment"
+    ],
+    [
+     240,
+     "Un últim detall"
+    ],
+    [
+     267,
+     "Energia sense oxigen"
+    ]
+   ]
+  },
+  "es": {
+   "yt": "z2oAZk7sLnw",
+   "titulo": "La fermentación, energía sin oxígeno",
+   "segundos": 303,
+   "capitulos": [
+    [
+     0,
+     "Un esfuerzo intenso"
+    ],
+    [
+     16,
+     "La glucólisis"
+    ],
+    [
+     35,
+     "El problema del NAD⁺"
+    ],
+    [
+     61,
+     "La fermentación"
+    ],
+    [
+     87,
+     "Fermentación láctica"
+    ],
+    [
+     133,
+     "Fermentación alcohólica"
+    ],
+    [
+     173,
+     "Dónde ocurre cada proceso"
+    ],
+    [
+     206,
+     "Rendimiento"
+    ],
+    [
+     248,
+     "Un último detalle"
+    ],
+    [
+     276,
+     "Energía sin oxígeno"
+    ]
+   ]
+  }
+ },
+ "fotosintesis": {
+  "ca": {
+   "yt": "QiZGUTs0d2A",
+   "titulo": "La fotosíntesi, del Sol a la glucosa",
+   "segundos": 271,
+   "capitulos": [
+    [
+     0,
+     "Del Sol a la fulla"
+    ],
+    [
+     25,
+     "La fulla per dins"
+    ],
+    [
+     51,
+     "El cloroplast"
+    ],
+    [
+     81,
+     "Fase lluminosa"
+    ],
+    [
+     166,
+     "Cicle de Calvin"
+    ],
+    [
+     229,
+     "En una línia"
+    ],
+    [
+     243,
+     "El que ens dona la fotosíntesi"
+    ]
+   ]
+  },
+  "es": {
+   "yt": "5r1C4ijRM3M",
+   "titulo": "La fotosíntesis, del Sol a la glucosa",
+   "segundos": 280,
+   "capitulos": [
+    [
+     0,
+     "Del Sol a la hoja"
+    ],
+    [
+     27,
+     "La hoja por dentro"
+    ],
+    [
+     55,
+     "El cloroplasto"
+    ],
+    [
+     89,
+     "Fase luminosa"
+    ],
+    [
+     175,
+     "Ciclo de Calvin"
+    ],
+    [
+     237,
+     "En una línea"
+    ],
+    [
+     251,
+     "Lo que nos da la fotosíntesis"
+    ]
+   ]
+  }
+ },
+ "metodo-cientifico": {
+  "ca": {
+   "yt": "Vc1yhSAsdCo",
+   "titulo": "El mètode científic, amb l'experiment de Meselson i Stahl",
+   "segundos": 337,
+   "capitulos": [
+    [
+     0,
+     "El mètode científic"
+    ],
+    [
+     32,
+     "1 · Pregunta"
+    ],
+    [
+     55,
+     "2 · Hipòtesis"
+    ],
+    [
+     88,
+     "3 · Predicció"
+    ],
+    [
+     127,
+     "4 · Experiment"
+    ],
+    [
+     172,
+     "Variables i control"
+    ],
+    [
+     202,
+     "5 · Resultats"
+    ],
+    [
+     238,
+     "6 · Conclusió"
+    ],
+    [
+     274,
+     "7 · Comunicació"
+    ],
+    [
+     297,
+     "Observar i comparar"
+    ],
+    [
+     314,
+     "La pregunta de la ciència"
+    ]
+   ]
+  },
+  "es": {
+   "yt": "u-X6CdHvT-Q",
+   "titulo": "El método científico, con el experimento de Meselson y Stahl",
+   "segundos": 351,
+   "capitulos": [
+    [
+     0,
+     "El método científico"
+    ],
+    [
+     32,
+     "1 · Pregunta"
+    ],
+    [
+     55,
+     "2 · Hipótesis"
+    ],
+    [
+     89,
+     "3 · Predicción"
+    ],
+    [
+     132,
+     "4 · Experimento"
+    ],
+    [
+     178,
+     "Variables y control"
+    ],
+    [
+     209,
+     "5 · Resultados"
+    ],
+    [
+     244,
+     "6 · Conclusión"
+    ],
+    [
+     281,
+     "7 · Comunicación"
+    ],
+    [
+     307,
+     "Observar y comparar"
+    ],
+    [
+     326,
+     "La pregunta de la ciencia"
+    ]
+   ]
+  }
+ },
+ "respiracion": {
+  "ca": {
+   "yt": "FCRaTr4iSBw",
+   "titulo": "La respiració cel·lular, de la glucosa a l'ATP",
+   "segundos": 362,
+   "capitulos": [
+    [
+     0,
+     "Respirar"
+    ],
+    [
+     16,
+     "De la sang a la cèl·lula"
+    ],
+    [
+     36,
+     "La glucosa i l'ATP"
+    ],
+    [
+     51,
+     "Glicòlisi"
+    ],
+    [
+     88,
+     "El mitocondri"
+    ],
+    [
+     107,
+     "Descarboxilació oxidativa"
+    ],
+    [
+     125,
+     "Cicle de Krebs"
+    ],
+    [
+     164,
+     "Recompte"
+    ],
+    [
+     186,
+     "Cadena de transport d'electrons"
+    ],
+    [
+     248,
+     "Fosforilació oxidativa"
+    ],
+    [
+     273,
+     "Balanç"
+    ],
+    [
+     303,
+     "En una línia"
+    ],
+    [
+     322,
+     "Per a això respires"
+    ]
+   ]
+  },
+  "es": {
+   "yt": "jRtaZI3etz8",
+   "titulo": "La respiración celular, de la glucosa al ATP",
+   "segundos": 357,
+   "capitulos": [
+    [
+     0,
+     "Respirar"
+    ],
+    [
+     16,
+     "De la sangre a la célula"
+    ],
+    [
+     33,
+     "La glucosa y el ATP"
+    ],
+    [
+     48,
+     "Glucólisis"
+    ],
+    [
+     84,
+     "La mitocondria"
+    ],
+    [
+     102,
+     "Descarboxilación oxidativa"
+    ],
+    [
+     121,
+     "Ciclo de Krebs"
+    ],
+    [
+     158,
+     "Recuento"
+    ],
+    [
+     181,
+     "Cadena de transporte de electrones"
+    ],
+    [
+     241,
+     "Fosforilación oxidativa"
+    ],
+    [
+     267,
+     "Balance"
+    ],
+    [
+     297,
+     "En una línea"
+    ],
+    [
+     315,
+     "Para esto respiras"
+    ]
+   ]
+  }
+ }
+}

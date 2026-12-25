@@ -55,6 +55,8 @@
       return { x, tope, cabe, max, alto: cabe.map((c) => c * .3), dibujo };
     };
     let turno = 0;
+    // En pantallas anchas, bajo la hierba se ve la tierra (ADR 37): la nieve cubre solo la hierba
+    const hierba = () => { const n = $('.plantas > .salon'); return n && getComputedStyle(n).position === 'absolute' ? 27 : enPagina(cesped).h; };
     const colocar = async () => {
       const yo = ++turno, nuevos = [], viejo = sitios.length ? sitios.reduce((a, s) => a + s.alto.reduce((b, h) => b + h, 0), 0) / Math.max(1, sitios.reduce((a, s) => a + s.cabe.reduce((b, h) => b + h, 0), 0)) : calma() ? .9 : .3;
       const recto = (n, max, dentro = 0) => { if (!n) return; const r = enPagina(n); if (r.w > 8 && r.h) nuevos.push(sitio(r.x + dentro, Array(Math.max(2, Math.round((r.w - 2 * dentro) / PASO))).fill(r.y), max)); };
@@ -69,7 +71,7 @@
       // La nieve de los dibujos que quedan detrás de la valla, la prensa o la escuela no se ve
       const tapan = $$('.tablero, .rotulo-valla, .quiosco, .plantas').map(enPagina), tapada = (x, y) => tapan.some((r) => x > r.x - 4 && x < r.x + r.w + 4 && y > r.y - 14 && y < r.y + r.h);
       for (const d of dibujos) if (d) nuevos.push(sitio(d.x, d.tope.map((y, i) => tapada(d.x + i * PASO, y) ? NaN : y), 15, true));
-      const s = enPagina(cesped); nuevos.push({ ...sitio(0, Array(Math.ceil(W / PASO) + 1).fill(s.y + 3), 11, true), suelo: s.h });
+      const s = enPagina(cesped); nuevos.push({ ...sitio(0, Array(Math.ceil(W / PASO) + 1).fill(s.y + 3), 11, true), suelo: hierba() });
       for (const n of nuevos) n.alto = n.cabe.map((c) => c * viejo);
       sitios = nuevos; pintarPosada();
       const cuantos = calma() ? 0 : Math.round(Math.min(420, Math.max(110, W * Math.min(H, 1700) / 4200)));
@@ -129,14 +131,45 @@
 
   function fuegos() {
     const c = lienzo('fuegos'), g = c.getContext('2d'), COLORES = ['#ff4d5e', '#ffb400', '#22b573', '#8a4dff', '#ff5fb0', '#ff7a1a'];
-    const letrero = document.createElement('p'); letrero.className = 'feliz';
-    const rotula = () => { const t = (window.TEXTOS?.[raiz.lang] || window.TEXTOS?.es)?.feliz_ano?.(fiesta.ano) || 'Feliz ' + fiesta.ano; if (letrero.textContent !== t) letrero.textContent = t; };
-    rotula(); portada.before(letrero); new MutationObserver(rotula).observe(raiz, { attributes: true, attributeFilter: ['lang'] });
+    const letrero = document.createElement('p'), texto = document.createElement('span'), boton = document.createElement('button'); letrero.className = 'feliz'; letrero.append(texto, boton);
+    boton.type = 'button'; boton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path class="ondas" d="M15.500 9q2.500 3 0 6M18.300 6.500q4.700 5.500 0 11"/><path class="aspa" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span></span>';
+    const rotula = () => {
+      const x = window.TEXTOS?.[raiz.lang] || window.TEXTOS?.es || {}, pon = (n, t) => { if (n.textContent !== t) n.textContent = t; };
+      pon(texto, x.feliz_ano?.(fiesta.ano) || `¡Feliz ${fiesta.ano}!`); pon(boton.lastChild, (suena ? x.fuegos_quitar : x.fuegos_poner) || '');
+      boton.classList.toggle('suena', suena); boton.hidden = calma();
+    };
+    // El sonido (ADR 36): grabaciones de fuegos de verdad, seguidas en un solo archivo; aquí, dónde empieza y cuánto dura cada una. Solo se
+    // baja y suena si se pide: los navegadores no dejan sonar sin que se pulse algo, y en una clase sería un sobresalto
+    const TROZOS = { golpe: [[.05, 2.2], [2.37, 2.2], [4.69, 2.2], [7.01, 3.6], [10.73, 2.2], [13.05, 4.2]], sale: [[17.37, 1]], chispea: [[18.49, 1.55]], silba: [[20.16, 1.7]] };
+    let suena = false, audio = null, cinta = null, mezcla = null, ultimo = -1;
+    const toca = (cual, x, fuerza, espera = 0, tono = 1, brillo = 20000) => {
+      if (!suena || !cinta || audio.state !== 'running') return;
+      const lista = TROZOS[cual]; let i = Math.random() * lista.length | 0; if (lista.length > 1 && i === ultimo) i = (i + 1) % lista.length; if (cual === 'golpe') ultimo = i;
+      const n = audio.createBufferSource(), v = audio.createGain(), f = audio.createBiquadFilter(), p = audio.createStereoPanner(), [de, dura] = lista[i];
+      n.buffer = cinta; n.playbackRate.value = tono; f.type = 'lowpass'; f.frequency.value = brillo; v.gain.value = fuerza; p.pan.value = Math.max(-.8, Math.min(.8, (x / W - .5) * 1.6));
+      n.connect(f).connect(v).connect(p).connect(mezcla); n.start(audio.currentTime + espera, de, dura);
+    };
+    boton.onclick = async () => {
+      suena = !suena; rotula();
+      if (!audio) {
+        audio = new (window.AudioContext || window.webkitAudioContext)(); mezcla = audio.createDynamicsCompressor(); mezcla.threshold.value = -14; mezcla.ratio.value = 5; mezcla.release.value = .3;
+        const v = audio.createGain(); v.gain.value = .8; mezcla.connect(v).connect(audio.destination);
+        audio.resume(); // dentro de la pulsación, antes de esperar al archivo
+        try { cinta = await audio.decodeAudioData(await (await fetch('/recursos/sonidos/fuegos.mp3')).arrayBuffer()); } catch { suena = false; audio.close(); audio = null; rotula(); return; }
+      }
+      if (suena) audio.resume(); else audio.suspend();
+    };
+    // Al entrar en un aula o cambiar de pestaña se calla, y al volver sigue
+    setInterval(() => { if (!audio || !cinta) return; const debe = suena && seVe() && !calma(); if (debe && audio.state === 'suspended') audio.resume(); else if (!debe && audio.state === 'running') audio.suspend(); }, 250);
+    const ancha = matchMedia('(min-width: 1001px)'), poner = () => ancha.matches ? $('header .titulo').after(letrero) : portada.before(letrero);
+    rotula(); poner(); ancha.addEventListener('change', poner); quieto.addEventListener('change', rotula); new MutationObserver(rotula).observe(raiz, { attributes: true, attributeFilter: ['lang', 'data-calma'] });
     let cohetes = [], chispas = [], espera = .3, techo = 100, fondo = 300;
     const estalla = (x, y, color) => {
       const n = 80 + Math.random() * 40 | 0, v = azar(170, 290) * Math.min(1, .6 + W / 2400), dos = Math.random() < .4 ? COLORES[Math.random() * COLORES.length | 0] : color, anillo = Math.random() < .25;
       for (let i = 0; i < n; i++) { const a = i / n * 6.283 + azar(-.05, .05), k = anillo ? 1 : Math.sqrt(Math.random()); chispas.push({ x, y, vx: Math.cos(a) * v * k, vy: Math.sin(a) * v * k, vida: 0, dura: azar(1.5, 2.4), color: i % 2 ? color : dos, rastro: [] }); }
     };
+    // El estallido llega algo después que la luz, y cuanto más lejos, más flojo y más sordo
+    const truena = (x) => { const lejos = Math.random(), tarde = .06 + lejos * .4; toca('golpe', x, .95 - lejos * .6, tarde, azar(.86, 1.1), 14000 - lejos * 11500); if (Math.random() < .3) toca('chispea', x, .3 - lejos * .15, tarde + .35, azar(.9, 1.15)); };
     const pinta = () => {
       const n = noche(); g.setTransform(escala, 0, 0, escala, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = 'round'; g.globalCompositeOperation = n ? 'lighter' : 'source-over';
       for (const k of cohetes) { g.strokeStyle = n ? '#ffe9b0' : '#d9822b'; g.lineWidth = 2.5; g.globalAlpha = .9; g.beginPath(); g.moveTo(k.x, k.y); g.lineTo(k.x - k.vx * .07, k.y - k.vy * .07); g.stroke(); }
@@ -149,9 +182,10 @@
     const avanza = (dt) => {
       if ((espera -= dt) < 0) {
         espera = azar(.45, 1.1); const y = azar(techo, fondo), x = azar(.05, .95) * W, T = azar(.9, 1.3), y0 = Math.min(H - 40, fondo + 320);
+        if (Math.random() < .2) toca('silba', x, .16, 0, 1.7 / T * azar(.9, 1)); else toca('sale', x, azar(.18, .3), 0, azar(.9, 1.15), 2500);
         cohetes.push({ x: x + azar(-40, 40), y: y0, ax: x, ay: y, vx: 0, vy: (y - y0) / T, color: COLORES[Math.random() * COLORES.length | 0] });
       }
-      cohetes = cohetes.filter((k) => { k.y += k.vy * dt; if (k.y > k.ay) return true; estalla(k.x, k.ay, k.color); return false; });
+      cohetes = cohetes.filter((k) => { k.y += k.vy * dt; if (k.y > k.ay) return true; estalla(k.x, k.ay, k.color); truena(k.x); return false; });
       chispas = chispas.filter((s) => {
         s.rastro.unshift([s.x, s.y]); s.rastro.length = Math.min(s.rastro.length, 9);
         const f = Math.exp(-1.5 * dt); s.vx *= f; s.vy = s.vy * f + 50 * dt; s.x += s.vx * dt; s.y += s.vy * dt; return (s.vida += dt) < s.dura;

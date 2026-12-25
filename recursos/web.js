@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // La portada, los temas y el buscador. La dirección dice qué se ve: #mates (un tema), #mates/funciones
 // (uno de sus apartados), #todas, #nuevas, #azar, #creditos,
+// #salon (el salón de actos, con los vídeos), #salon/genetica (uno de sus temas), #salon/genetica/id (un vídeo, listo para verlo),
 // #buzon (el buzón, para escribir al autor), #buzon/id (sobre ese recurso),
 // #documento/id (un documento, en el lector), #documento/id/12 (en esa página),
 // #blog (el tablón del blog), #blog/artículo (uno, para leerlo), #diario (el Diario de IA Educativa del día), #diario/noticia, #buscar=palabras (en las aplicaciones, la Biblioteca y el blog) o #apps=una,otra (las que alguien ha elegido para compartirlas).
@@ -85,7 +86,7 @@
   // Dentro de un aula se está dentro (ADR 17): su dibujo a lo ancho, con la pared y el suelo alargados hasta los bordes
   // (una franja detrás estira su primera columna), la puerta con la placa encima y un corcho. Al final, el plano de la escuela
   const escA = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-  const dibujoDe = (id, clase = '', caja = '0 0 400 250', ajuste = '') => `<svg class="${clase}" viewBox="${caja}"${ajuste ? ` preserveAspectRatio="${ajuste}"` : ''} aria-hidden="true"><use href="#d-${id}" width="${id === 'puerta' ? 150 : 400}" height="250"/></svg>`;
+  const dibujoDe = (id, clase = '', caja = '0 0 400 250', ajuste = '') => `<svg class="${clase}" viewBox="${caja}"${ajuste ? ` preserveAspectRatio="${ajuste}"` : ''} aria-hidden="true"><use href="#d-${id}" width="${id === 'puerta' ? 150 : id === 'salon-ancho' ? 1000 : 400}" height="${id === 'salon-ancho' ? 100 : 250}"/></svg>`;
   // La puerta del aula, por donde se ha entrado: lleva a la fachada
   const PUERTA_AULA = '<svg class="puerta-aula" viewBox="0 0 98 168" aria-hidden="true"><rect width="98" height="168" fill="#e2c597" rx="4"/><rect x="4" y="4" width="90" height="164" fill="#8c5a34" rx="3"/>' +
     '<rect x="12" y="12" width="74" height="156" fill="#2b2230"/><g class="hoja"><rect x="12" y="12" width="74" height="156" fill="#b98549"/><rect x="22" y="22" width="54" height="40" fill="#bfe4f6" stroke="#8c5a34" stroke-width="3"/><path d="M49 22v40M22 42h54" stroke="#8c5a34" stroke-width="2"/>' +
@@ -312,6 +313,7 @@
   const enFachada = () => [...document.querySelectorAll('.plantas > :is(.aula, .hueco)')].map((a) => {
     const id = a.getAttribute('href').slice(1), t = temas.find((x) => x.id === id);
     // la puerta del edificio saca a la fachada, como la del aula
+    if (id === 'salon') return { id, dibujo: 'salon-ancho', nombre: t.nombre, pared: t.pared, ancha: true };
     return t ? { id, dibujo: id, nombre: t.nombre, pared: t.pared, estrecha: a.classList.contains('estrecha') } : { id: '', dibujo: 'puerta', nombre: T('todas_aulas'), pared: '#f4ead2', estrecha: true };
   });
   // Al final del aula, el plano de la escuela, con la que se está viendo encendida: cada aula lleva a ella
@@ -321,8 +323,8 @@
     const plantas = el('div', { class: 'plantas-plano' });
     for (const a of enFachada()) {
       if (t.id === 'todas' && !a.id) { a.id = 'todas'; a.nombre = T('todo_instituto'); } // en el vestíbulo, la puerta es donde se está
-      const p = el('a', { href: '#' + a.id, title: con?.[a.id] ? `${a.nombre}: ${T('resultados', con[a.id])}` : a.nombre, style: `--pared:${a.pared}`, class: [a.estrecha && 'estrecha', con?.[a.id] && 'con'].filter(Boolean).join(' '), ...(a.id === t.id && { 'aria-current': 'page' }) });
-      p.innerHTML = dibujoDe(a.dibujo, '', a.dibujo === 'puerta' ? '0 0 150 250' : '0 0 400 250', 'xMidYMid slice') + `<span class="oculto">${escA(a.nombre)}</span>` + (con?.[a.id] ? `<b>${con[a.id]}<span class="oculto">${escA(T('sr_resultados', con[a.id]))}</span></b>` : '');
+      const p = el('a', { href: '#' + a.id, title: con?.[a.id] ? `${a.nombre}: ${T('resultados', con[a.id])}` : a.nombre, style: `--pared:${a.pared}`, class: [a.estrecha && 'estrecha', a.ancha && 'ancha', con?.[a.id] && 'con'].filter(Boolean).join(' '), ...(a.id === t.id && { 'aria-current': 'page' }) });
+      p.innerHTML = dibujoDe(a.dibujo, '', a.dibujo === 'puerta' ? '0 0 150 250' : a.ancha ? '0 0 1000 100' : '0 0 400 250', 'xMidYMid slice') + `<span class="oculto">${escA(a.nombre)}</span>` + (con?.[a.id] ? `<b>${con[a.id]}<span class="oculto">${escA(T('sr_resultados', con[a.id]))}</span></b>` : '');
       plantas.append(p);
     }
     // El blog, en el letrero del tejado, como en la fachada: abre el tablón y, desde la búsqueda, con lo buscado ya puesto
@@ -338,6 +340,7 @@
 
   const aOtraAula = (clave = 'otra_aula') => opcion('puerta', T(clave), () => { menu.hidePopover(); contenido.querySelector('.plano')?.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth' }); });
   function verTema(t) {
+    if (t.id === 'salon') { verSalon(t, decodeURIComponent(HASH().slice(1))); return; }
     vista.classList.remove('ancha');
     vista.style.setProperty('--pared', t.pared); vista.style.setProperty('--letra', t.texto);
     const fichasDe = (t) => [true, false].flatMap((si) => fichas.filter((f) => f.dataset.temas.split(' ').some((x) => x.split(':')[0] === t.id) && (f.dataset.temas.split(/[ :]/)[0] === t.id) === si)); // primero, las que tienen este tema como principal
@@ -397,6 +400,176 @@
     gatoEnElAula(t);
     medir(); marcar();
     document.title = `${T('todo_instituto')}. Escuela Bilateria`;
+  }
+
+  // El salón de actos (ADR 37): la pantalla del escenario, con los vídeos de la cartelera de un lado y, al otro, el programa de mano con
+  // los capítulos. Al elegir uno se corre el telón y empieza; mientras se ve, se apagan las luces. Los pone el
+  // reproductor de YouTube, que no se carga hasta que se elige uno: antes, en la pantalla está solo su portada, que es nuestra
+  const VOCES = { es: 'Castellano', ca: 'Català' };
+  const reloj = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const breve = (titulo) => titulo.split(/[:,]/)[0];
+  const cartelera = () => fichas.filter((f) => f.dataset.video).map((f) => ({ id: f.dataset.id, alta: f.dataset.alta, tema: f.dataset.temas.split(/[ :]/)[1], href: '#salon/' + f.dataset.temas.split(/[ :]/)[1] + '/' + f.dataset.id, f, ...JSON.parse(f.dataset.video) }));
+  let proyectar = () => {}, callarSalon = () => {}, oirSalon = null;
+  function verSalon(t, direccion) {
+    vista.classList.remove('ancha');
+    vista.style.setProperty('--pared', t.pared); vista.style.setProperty('--letra', t.texto);
+    const todos = cartelera();
+    let voz = LANG === 'ca' ? 'ca' : 'es', puesto = null;
+    const de = (v) => v[voz] || v.es;
+    const pantalla = el('div', { class: 'pantalla' });
+    const telones = el('div', { class: 'telones', 'aria-hidden': 'true' }, el('i'), el('i'));
+    const lista = el('div', { class: 'temas-video' }), programa = el('section', { class: 'sal-programa', 'aria-label': T('sal_programa') });
+    const puerta = el('a', { class: 'salir-arriba', href: '#', title: T('todas_aulas') }, el('span', { class: 'oculto' }, T('todas_aulas')));
+    puerta.insertAdjacentHTML('afterbegin', PUERTA_AULA);
+    puerta.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      porLaPuerta = true; if (CALMA.matches) return;
+      e.preventDefault(); callarSalon(); puerta.classList.add('abierta'); setTimeout(() => irA(''), 450);
+    });
+    const rincon = el('div', { class: 'sal-rincon' }, puerta);
+    const sala = el('div', { class: 'sala-actos con-telon' },
+      el('div', { class: 'sal-cartelera' }, el('h3', {}, T('sal_cartelera')), lista),
+      el('div', { class: 'escenario' }, pantalla, el('div', { class: 'bambalina', 'aria-hidden': 'true' }), el('div', { class: 'tarima', 'aria-hidden': 'true' })),
+      programa, rincon);
+    sala.insertAdjacentHTML('beforeend', '<svg class="publico" viewBox="0 0 1600 110" aria-hidden="true">' + [-1600, 0, 1600].map((x) => `<use href="#d-publico" x="${x}" width="1600" height="110"/>`).join('') + '</svg>');
+    // La cartelera, por temas (los apartados de datos/temas.json; el que no tiene vídeos no sale). Se abre uno y se ven los suyos, de lo
+    // último a lo primero. Al empezar está abierto el del vídeo que hay en la pantalla
+    todos.sort((a, b) => b.alta.localeCompare(a.alta));
+    const grupos = t.apartados.map(([id, nombre]) => [id, nombre, todos.filter((v) => v.tema === id)]).filter((g) => g[2].length);
+    // Los que se están haciendo (datos/proximos.json), al final y sin enlace. construir.mjs quita de aquí el que ya tiene su ficha
+    const pronto = JSON.parse($('#aula-salon').dataset.proximos || '[]');
+    const cartelProximo = (v) => el('li', {}, el('div', { class: 'cartel-proximo' },
+      v.imagen ? el('img', { src: `recursos/videos/${v.id}-${voz}.webp`, width: 72, height: 72, alt: '' }) : el('span', { class: 'sin-cartel', 'aria-hidden': 'true' }, '…'), el('strong', { lang: voz }, v[voz] || v.es)));
+    const grupo = (id, nombre, clase, lis) => el('details', { id: 'cartelde-' + id, name: 'tema-video', class: clase },
+      el('summary', {}, el('span', {}, nombre), el('small', {}, String(lis.length), el('span', { class: 'oculto' }, T('sr_recursos')))), el('ul', {}, ...lis));
+    const abrirTema = (id) => { for (const d of lista.children) d.open = d.id === 'cartelde-' + id; };
+    const cartel = (v) => {
+      const a = el('a', { href: v.href, class: 'cartel-video', ...(v === puesto && { 'aria-current': 'true' }) },
+        el('img', { src: `recursos/videos/${v.id}-${v[voz] ? voz : 'es'}.webp`, width: 72, height: 72, alt: '' }), el('strong', { lang: v[voz] ? voz : 'es' }, breve(de(v).titulo)), el('small', {}, reloj(de(v).segundos)));
+      // el que ya está en la pantalla no cambia la dirección: sigue o vuelve a empezar
+      a.addEventListener('click', (e) => { if (v === puesto && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.button && HASH() === v.href) { e.preventDefault(); seguir(); aLaPantalla(); } });
+      return el('li', {}, a);
+    };
+    const pintarCartelera = () => {
+      const abierto = [...lista.children].find((d) => d.open)?.id.slice(9);
+      lista.replaceChildren(...grupos.map(([id, nombre, suyos]) => grupo(id, nombre, 'tema', suyos.map(cartel))), ...(pronto.length ? [grupo('proximamente', T('sal_proximo'), 'proximos', pronto.map(cartelProximo))] : []));
+      abrirTema(abierto || puesto.tema);
+    };
+    const aLaPantalla = () => { const e = sala.querySelector('.escenario'), r = e.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight + 40) e.scrollIntoView({ block: 'start', behavior: quieto() ? 'auto' : 'smooth' }); };
+    const irAlCapitulo = (s) => { if (oye) { mandar('seekTo', s, true); mandar('playVideo'); } else arrancar(s); aLaPantalla(); };
+    let capitulos = [];
+    const marcarCapitulo = () => { const n = de(puesto).capitulos.filter(([s]) => s <= tiempo + .3).length - 1; capitulos.forEach((b, i) => { if ((i === n && tiempo > 0) !== b.hasAttribute('aria-current')) { if (b.hasAttribute('aria-current')) b.removeAttribute('aria-current'); else b.setAttribute('aria-current', 'true'); } }); };
+    const pintarPrograma = () => {
+      const d = de(puesto), f = puesto.f;
+      capitulos = d.capitulos.map(([s, nombre]) => { const b = el('button', { type: 'button' }, el('small', {}, reloj(s)), el('span', { lang: voz }, nombre)); b.onclick = () => irAlCapitulo(s); return b; });
+      const voces = Object.keys(VOCES).filter((l) => puesto[l]).map((l) => { const b = el('button', { type: 'button', lang: l, 'aria-pressed': String(l === voz) }, VOCES[l]); b.onclick = () => cambiarVoz(l); return b; });
+      const plegado = programa.querySelector('details'), det = el('details', {}, el('summary', {}, T('sal_capitulos')), el('ol', {}, ...capitulos.map((b) => el('li', {}, b))));
+      det.open = plegado ? plegado.open : innerWidth > 1000;
+      const yt = el('a', { href: 'https://www.youtube.com/watch?v=' + d.yt, target: '_blank', rel: 'noopener' }); yt.innerHTML = icono('abrir'); yt.append(el('span', {}, T('sal_youtube')));
+      programa.replaceChildren(el('h3', { id: 'sal-titulo', lang: voz }, d.titulo), el('p', {}, f.querySelector(':scope > span').textContent.replace(/^[^:]+: (.)/, (_, x) => x.toUpperCase())),
+        ...(voces.length > 1 ? [el('div', { class: 'voces', role: 'group', 'aria-label': T('sal_voz') }, ...voces)] : []), det, el('p', { class: 'sal-pie' }, yt, el('small', {}, T('sal_ia') + ' ' + T('sal_priv'))));
+      marcarCapitulo();
+    };
+    // El reproductor de YouTube. Se habla con él por mensajes, los mismos que usa su programa, sin cargar ese programa en la página: así se
+    // sabe por dónde va, para marcar el capítulo y apagar las luces. Si algún día no contestara, el vídeo se vería igual
+    const YT = 'https://www.youtube-nocookie.com';
+    let marco = null, oye = false, tiempo = 0, contado = false, parado = false;
+    const mandar = (func, ...args) => marco?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), YT);
+    const luces = (apagadas) => sala.classList.toggle('a-oscuras', apagadas);
+    const arrancar = (desde = 0) => {
+      const d = de(puesto); tiempo = desde; contado = false; parado = false;
+      // Si ya hay un reproductor en marcha, se le cambia el vídeo: Safari pide pulsar en cada uno nuevo, y así basta con la primera vez
+      if (marco && oye) { marco.title = d.titulo; marco.dataset.video = d.yt; mandar('loadVideoById', d.yt, desde); return; }
+      oye = false;
+      // siempre un marco nuevo: cambiarle la dirección al que hay añadiría un paso al botón de atrás
+      marco = el('iframe', { 'data-video': d.yt, title: d.titulo, allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', allowfullscreen: '', referrerpolicy: 'strict-origin-when-cross-origin',
+        src: `${YT}/embed/${d.yt}?${new URLSearchParams({ autoplay: 1, playsinline: 1, rel: 0, enablejsapi: 1, origin: location.origin, hl: LANG, start: Math.floor(desde) })}` });
+      const este = marco; let veces = 0;
+      marco.addEventListener('load', () => { const saluda = () => { if (marco !== este || oye || veces++ > 40) return; este.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), YT); setTimeout(saluda, 250); }; saluda(); });
+      pantalla.replaceChildren(marco, telones); marco.focus({ preventScroll: true });
+    };
+    const seguir = () => { if (oye) mandar('playVideo'); else if (!marco) arrancar(tiempo); };
+    const recibir = (e) => {
+      if (e.origin !== YT || !marco || e.source !== marco.contentWindow) return;
+      let m; try { m = JSON.parse(e.data); } catch { return; }
+      oye = true;
+      const info = m.info && typeof m.info === 'object' ? m.info : {}, estado = m.event === 'onStateChange' ? m.info : info.playerState;
+      if (typeof info.currentTime === 'number') { tiempo = info.currentTime; marcarCapitulo(); }
+      if (estado >= 0 && estado <= 2) parado = estado !== 1;
+      if (estado === 1) {
+        luces(true); gato.callar();
+        if (!contado) {
+          contado = true; window.contarRecurso(puesto.id, breve(puesto.es.titulo));
+          const a = abiertos(); a[puesto.id] = new Date().toISOString().slice(0, 10);
+          try { localStorage.setItem(ABIERTOS, JSON.stringify(a)); } catch { /* vale para esta visita */ }
+        }
+      } else if (estado === 2) luces(false);
+      else if (estado === 0 && sala.classList.contains('a-oscuras')) { luces(false); gato.sugerir(); }
+    };
+    // Sin el reproductor, la portada, que es el botón para empezar
+    const cargar = () => {
+      const l = puesto[voz] ? voz : 'es', b = el('button', { type: 'button', class: 'portada-video', 'aria-label': `${T('sal_ver')}: ${de(puesto).titulo}` }, el('img', { src: `recursos/videos/${puesto.id}-${l}.webp`, width: 720, height: 720, alt: '' }));
+      b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 6v12l9.500-6z"/></svg>');
+      b.onclick = () => { arrancar(tiempo); aLaPantalla(); };
+      marco = null; oye = false; luces(false); pantalla.replaceChildren(b, telones);
+    };
+    // Fuera de la sala no puede seguir sonando: se quita el reproductor y se queda la portada
+    callarSalon = () => { if (marco) cargar(); };
+    // Al cambiar de voz sigue por el mismo capítulo, porque cada versión tiene sus tiempos
+    const cambiarVoz = (l) => {
+      if (l === voz) return;
+      const seguia = marco && !parado, n = de(puesto).capitulos.filter(([s]) => s <= tiempo + .3).length - 1;
+      voz = l; if (tiempo > 0) tiempo = de(puesto).capitulos[n]?.[0] || 0;
+      if (seguia) arrancar(tiempo); else cargar();
+      pintarCartelera(); pintarPrograma(); programa.querySelector('.voces [aria-pressed=true]')?.focus({ preventScroll: true });
+    };
+    let correr = 0;
+    // La dirección dice qué se ve: la sala, uno de sus temas o un vídeo. Sin vídeo, en la pantalla sigue el que haya
+    proyectar = (h, empieza) => {
+      const [, uno, dos] = h.split('/'), pedido = todos.find((x) => x.id === (dos || uno)), tema = !pedido && grupos.find(([id]) => id === uno);
+      const v = pedido || (!empieza && tema ? tema[2][0] : puesto || todos[0]);
+      if (v !== puesto) {
+        puesto = v; if (pedido && empieza) arrancar(); else { tiempo = 0; cargar(); } pintarPrograma();
+        for (const a of lista.querySelectorAll('a')) { if (a.getAttribute('href') === v.href) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }
+        // el telón se cierra de golpe y se abre despacio
+        sala.classList.add('con-telon'); clearTimeout(correr); correr = setTimeout(() => sala.classList.remove('con-telon'), quieto() ? 0 : 420);
+      }
+      if (!lista.childElementCount) pintarCartelera();
+      if (pedido || tema) abrirTema(pedido ? v.tema : uno);
+      if (tema) { const d = document.getElementById('cartelde-' + uno), r = d?.getBoundingClientRect(); if (r && (r.top < 0 || r.top > innerHeight * .65)) d.scrollIntoView({ block: 'center', behavior: 'instant' }); }
+      document.title = `${pedido ? breve(de(v).titulo) + ' · ' : ''}${t.nombre} · ${T('titulo_pagina').split(' · ')[1]} · Escuela Bilateria`;
+      if (!pedido || !empieza) return;
+      seguir(); // si el navegador no lo deja empezar solo (Safari), queda el botón de YouTube
+      aLaPantalla();
+    };
+    removeEventListener('message', oirSalon); oirSalon = recibir; addEventListener('message', recibir);
+    const gato = gatoDelSalon(rincon, todos, () => puesto, (v) => breve(de(v).titulo));
+    const franja = el('div', { class: 'franja' }, volver(), el('div', { class: 'linea' }, el('h2', { id: 'rotulo', tabindex: -1 }, t.nombre), botonAcciones(() => {
+      const [, uno, dos] = HASH().split('/'), tema = grupos.find(([id]) => id === uno);
+      return [HASH().endsWith('/' + puesto.id) ? compartirEsto(breve(de(puesto).titulo), () => paginaAula('salon', puesto.href.slice(6).replace('/', '#')), () => [['recurso', 'https://youtu.be/' + de(puesto).yt]])
+        : tema && !dos ? compartirEsto(tema[1], () => paginaAula('salon', '#' + uno)) : compartirEsto(t.nombre, () => paginaAula('salon')), [aOtraAula()]];
+    })), el('p', {}, t.frase));
+    contenido.replaceChildren(el('div', { class: 'cabeza de-salon' }, franja), sala, el('div', { class: 'apps' }, plano(t)));
+    medir();
+    proyectar(direccion, direccion.split('/').length > 2 && Boolean(navigator.userActivation?.isActive));
+  }
+  // En el salón, el gato se queda sentado junto a la puerta: al entrar, al acabar un vídeo y al pulsarlo sugiere uno que no se haya visto
+  function gatoDelSalon(rincon, todos, puesto, nombre) {
+    const modelo = $('.tejado .gato'), nada = { sugerir() {}, callar() {} };
+    if (!modelo) return nada;
+    const boton = el('button', { type: 'button', class: 'gato-aula en-salon', 'aria-label': T('gato_t') }), svg = modelo.cloneNode(true);
+    svg.setAttribute('class', 'gato mueve'); svg.removeAttribute('style'); pararPostura(svg); boton.append(svg);
+    const bocadillo = el('p', { class: 'bocadillo', 'aria-live': 'polite' }); bocadillo.hidden = true; rincon.append(boton, bocadillo);
+    let dicho = '';
+    const sugerir = () => {
+      const ya = abiertos(), otros = todos.filter((v) => v !== puesto() && v.id !== dicho), nuevos = otros.filter((v) => !ya[v.id]), de = nuevos.length ? nuevos : otros;
+      const v = de[Math.floor(Math.random() * de.length)]; if (!v) return;
+      dicho = v.id;
+      bocadillo.replaceChildren(el('small', {}, (presentado ? '' : T('gato_soy') + ' ') + T('gato_video')), el('a', { href: v.href }, nombre(v))); presentado = true; bocadillo.hidden = false;
+    };
+    boton.onclick = sugerir;
+    setTimeout(() => { if (boton.isConnected && !document.querySelector('.sala-actos.a-oscuras')) sugerir(); }, quieto() ? 0 : 1600);
+    return { sugerir, callar: () => { bocadillo.hidden = true; } };
   }
 
   // Cada aplicación dice en qué temas y apartados está. Dentro de un aula, solo los de las otras aulas (aula = su id)
@@ -811,10 +984,12 @@
     f.append(c);
     // Pulsar la ficha, en cualquier sitio, la amplía (como los libros de la Biblioteca); la aplicación se abre desde la
     // ficha ampliada, o directamente con Ctrl, Mayúsculas o la rueda. Mientras se eligen, pulsarla la marca
-    abrir.setAttribute('aria-haspopup', 'dialog');
+    if (!f.dataset.video) abrir.setAttribute('aria-haspopup', 'dialog');
     abrir.addEventListener('click', (e) => {
       if (document.body.classList.contains('eligiendo')) { e.preventDefault(); c.checked = !c.checked; contar(); return; }
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button || !ficha.showModal) return;
+      // Un vídeo no tiene ficha que ampliar: se va al salón, donde empieza
+      if (f.dataset.video) { e.preventDefault(); irA(sitioDe(f)); return; }
       e.preventDefault(); verFicha(f);
       // La dirección pasa a ser la de la ficha, sin tocar lo que hay debajo; al cerrarla se vuelve atrás (ADR 34)
       history.pushState({ ficha: f.dataset.id }, '', DIR(sitioDe(f))); visto = HASH();
@@ -971,6 +1146,7 @@
   }
   function abrirVentana(h) {
     if (menu.matches(':popover-open')) menu.hidePopover();
+    callarSalon();
     const [id, ventana, abre] = ventanaDe(h);
     if (!ventana.open) {
       ventana.showModal();
@@ -1177,6 +1353,7 @@
 
   let antes = '', visto = HASH(), porLaPuerta = false, saleElGato = () => {};
   function pintar() {
+    callarSalon();
     apagarSenal(); // en otra vista ya no señala nada
     const h = decodeURIComponent(HASH().slice(1));
     const t = temas.find((x) => x.id === h.split('/')[0]);
@@ -1212,6 +1389,9 @@
     if (ventanaDe(h)) { abrirVentana(h); return; }
     if (h === antes || (ficha.open && ficha.dataset.id && h.endsWith('/' + ficha.dataset.id))) return;
     if (ventanaDe(antes) && !h) { pintar(); return; }
+    // En el salón de actos, otro vídeo: cambia lo que se proyecta y la sala se queda como está
+    if (h.split('/')[0] === 'salon' && antes.split('/')[0] === 'salon' && contenido.querySelector('.sala-actos')) { antes = h; proyectar(h, true); return; }
+    callarSalon(); // al salir de él, enseguida, sin esperar a que cambie la vista
     // Dentro de la misma aula (un apartado, una ficha, un relacionado), solo se va allí: el aula no se vuelve a pintar
     if ((h.startsWith('todas/') || temas.some((x) => x.id === h.split('/')[0])) && h.split('/')[0] === antes.split('/')[0] && contenido.querySelector('.escena')) { antes = h; irAlApartado(); return; }
     // Mientras se escribe, la página no se mueve; una etiqueta que busca lleva arriba, a los resultados

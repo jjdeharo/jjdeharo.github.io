@@ -58,7 +58,7 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
 - El repositorio es público: nada personal.
 - Escuela Bilateria (hasta la 1.28.0, IES Bilateria; ADR 16) es la página principal de Juanjo, con todo lo que hace.
   El nombre no se traduce. Su subtítulo es «La web de Juan José de Haro: educación, IA y software libre», y en el
-  móvil no sale (decidido el 17-12-2026); la misma frase abre la descripción de la página y la tarjeta para redes.
+  móvil y la tableta no sale (decidido el 17-12-2026 y el 25-12-2026); la misma frase abre la descripción de la página y la tarjeta para redes.
   El cartel de la pared lleva a «Sobre el autor» (`#autor`), con su presentación y sus perfiles, sin correo. La descripción sigue con
   «N recursos libres», sin volver a «aplicaciones y recursos gratuitos». La puerta «Todo» lleva el total que se ve,
   con los libros de pago incluidos (ADR 6). El título dice «recursos educativos».
@@ -82,6 +82,10 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
 - «Todo» (`#todas`) es el vestíbulo (`dibujos/vestibulo.mjs`, ADR 24). Los grupos de letras se calculan solos: no hay que tocarlos al añadir recursos. El gato, Schrödinger, vive allí en una caja (`dibujos/caja.mjs`, ADR 28); su broma no se explica en ningún texto de la página.
 - Los dibujos van dentro de la página: las clases de sus piezas no pueden llamarse como las de la página (`.cabeza` es la barra fija de las aulas); llevan el nombre del dibujo delante (`dormido-cabeza`).
 - A cada recurso nuevo se le ponen en `buscar` (`datos/catalogo.json`) las palabras con que lo pediría un docente que no conoce su nombre («pasar lista», «hacer grupos»). Los sinónimos y las palabras de relleno están en `recursos/busqueda.js`; tras tocarlos, `node herramientas/busquedas.mjs --todo` (ADR 30).
+- El salón de actos (`#salon`, ADR 37) enseña los vídeos de `videos-ciencia`. Al publicar uno en YouTube: `node herramientas/videos.mjs ID`, su ficha en `datos/catalogo.json`
+  (`"tipo": "video"`, sin `url`, y su tema: `"temas": ["salon:genetica"]`) y su frase en los cuatro idiomas. Los temas son los apartados de `salon` en `datos/temas.json`; el que no tiene
+  vídeos no sale. Los reproduce YouTube, y no se le pide nada hasta que se elige uno. Los que se están haciendo van en `datos/proximos.json` y salen en «Próximamente», sin enlace;
+  al dar de alta su ficha con el mismo ID dejan de salir ahí, y se quita su línea.
 - Las fiestas (ADR 36): nieve el 24 y el 25 de diciembre y fuegos artificiales en Fin de Año, en `recursos/fiestas.js`. Las fechas están al principio de
   `web.js`. Para verlas otro día, `?fiesta=nieve` o `?fiesta=ano`. Si se añade a la portada algo en lo que se posaría la nieve, va en `colocar()`.
 - La escuela se instala como aplicación (ADR 22). El ámbito, en `manifest.webmanifest` y al registrar `sw.js`, es `/index.html`, nunca `/`:

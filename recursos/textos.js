@@ -5,7 +5,9 @@
 'use strict';
 const TEXTOS = window.TEXTOS = {};
 TEXTOS.es = {
-  feliz_ano: (n) => `Feliz ${n}`,
+  feliz_ano: (n) => `¡Feliz ${n}!`,
+  fuegos_poner: 'Poner sonido',
+  fuegos_quitar: 'Quitar sonido',
   titulo_pagina: 'Escuela Bilateria · recursos educativos',
   subtitulo: 'La web de Juan José de Haro: educación, IA y software libre',
   buscar_aria: 'Buscar un recurso',
@@ -118,6 +120,16 @@ TEXTOS.es = {
   ultimos_recursos: 'Últimos recursos',
   vestibulo: 'Vestíbulo',
   vestibulo_frase: 'Toda la escuela, por orden alfabético.',
+  sal_cartelera: 'Cartelera',
+  sal_programa: 'Programa de mano',
+  sal_voz: 'Idioma de la voz',
+  sal_capitulos: 'Capítulos',
+  sal_youtube: 'Ver en YouTube',
+  gato_video: '¿Has visto este?',
+  sal_ia: 'Hecho con IA. Licencia CC BY-SA 4.0.',
+  sal_proximo: 'Próximamente',
+  sal_ver: 'Ver el vídeo',
+  sal_priv: 'Lo reproduce YouTube.',
   ir_aula: 'Ir a un aula',
   gato_t_escuela: 'Schrödinger, el gato de la escuela, te sugiere un recurso',
   gato_nuevo_escuela: 'Nuevo en la escuela:',
@@ -190,7 +202,7 @@ TEXTOS.es = {
 <p>Esta página está hecha con IA, en el <a href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a> (cocreación), con Claude. El autor ha decidido la organización y el diseño, y ha probado la página para detectar errores y aspectos que mejorar. La accesibilidad y el funcionamiento se comprueban además con pruebas automáticas en cada cambio.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">Evaluación VCER de la versión 1.10.1: Recomendable (100 %), diciembre de 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Informe completo</a>.</p>
 <h3>Privacidad</h3>
-<p>Esta página no usa cookies y solo pide datos a quien escribe en el buzón. Para saber cuántas visitas recibe, qué partes se leen y qué recursos se abren, el navegador guarda la hora de la última visita y envía a bilateria.org, el servidor del autor, solo qué página o qué recurso se ha abierto; no se guarda la dirección IP ni nada que identifique a quien la visita. Además, guarda en el propio navegador, sin enviarla a ningún sitio, la lista de los recursos que se abren y de los que sugiere el gato de las aulas, para que no repita ni sugiera los que ya se conocen, y la página por la que se va en cada documento que se lee aquí. Lo guardado en el navegador se borra a los 13 meses, salvo lo elegido en «Accesibilidad», que se recuerda hasta que se vuelve a lo normal; las cifras se guardan 25 meses, y después solo queda el total de cada año. Si la página se instala como aplicación, guarda además en el aparato una copia de lo que se ve, para abrirla sin conexión; se borra al borrar los datos del navegador. Los artículos del blog y las noticias del Diario se copian en la página. Solo el pódcast de algunos artículos se reproduce desde Internet Archive, y únicamente si se pulsa para escucharlo.</p>
+<p>Esta página no usa cookies y solo pide datos a quien escribe en el buzón. Para saber cuántas visitas recibe, qué partes se leen y qué recursos se abren, el navegador guarda la hora de la última visita y envía a bilateria.org, el servidor del autor, solo qué página o qué recurso se ha abierto; no se guarda la dirección IP ni nada que identifique a quien la visita. Además, guarda en el propio navegador, sin enviarla a ningún sitio, la lista de los recursos que se abren y de los que sugiere el gato de las aulas, para que no repita ni sugiera los que ya se conocen, y la página por la que se va en cada documento que se lee aquí. Lo guardado en el navegador se borra a los 13 meses, salvo lo elegido en «Accesibilidad», que se recuerda hasta que se vuelve a lo normal; las cifras se guardan 25 meses, y después solo queda el total de cada año. Si la página se instala como aplicación, guarda además en el aparato una copia de lo que se ve, para abrirla sin conexión; se borra al borrar los datos del navegador. Los artículos del blog y las noticias del Diario se copian en la página. El pódcast de algunos artículos se reproduce desde Internet Archive, y los vídeos del salón de actos, desde YouTube, y únicamente si se ponen en marcha. En ese momento, YouTube recibe la dirección IP y puede guardar datos en el navegador, según su propia política de privacidad.</p>
 <p>Lo que se escribe en el buzón (el mensaje, el recurso del que trata y, si se quiere, un contacto para la respuesta) pasa por bilateria.org y le llega al autor por Telegram. Solo se usa para leerlo y contestar. En bilateria.org se guarda únicamente si Telegram no responde, y se borra en cuanto se entrega. Para pedir que se borre un mensaje, basta con escribir otro en el mismo buzón.</p>
 <h3>La dirección de cada aula</h3>
 <p>Cada aula tiene su propia dirección en cada idioma, para que se encuentre desde los buscadores. Por ejemplo, <a href="/es/organizar/">Organizar y evaluar</a>.</p>
@@ -201,6 +213,7 @@ TEXTOS.es = {
   <li>Iconos de los botones, de <a href="https://lucide.dev">Lucide</a> (ISC).</li>
   <li>Los documentos se leen con <a href="https://mozilla.github.io/pdf.js/">PDF.js</a>, de Mozilla (Apache 2.0).</li>
   <li>Icono de Telegram, de <a href="https://simpleicons.org">Simple Icons</a> (CC0); la marca es de Telegram.</li>
+<li>Sonido de los fuegos artificiales: unfa, richwise, jakubp.jp, johnnyguitar01, sloppyjoe24, LukaCafuka y Kinoton, <a href="https://freesound.org">Freesound</a> (CC0).</li>
   <li>Logotipo de <a href="https://github.com/exelearning/exelearning">eXeLearning</a>, del proyecto eXeLearning (AGPL v3).</li>
   <li>Imagen del grupo <a href="https://t.me/EduMediaIAG">EduMedia-IAG</a>, de Raül Torres, que lo creó.</li>
   <li>Noticias y dibujos del <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a>, de Juan José de Haro (CC BY-SA 4.0), redactados por agentes de IA a partir de las conversaciones de los grupos.</li>
@@ -212,7 +225,9 @@ TEXTOS.es = {
 };
 
 TEXTOS.ca = {
-  feliz_ano: (n) => `Feliç ${n}`,
+  feliz_ano: (n) => `Feliç ${n}!`,
+  fuegos_poner: 'Posa el so',
+  fuegos_quitar: 'Treu el so',
   tambien_en: 'També a',
   titulo_pagina: 'Escuela Bilateria · recursos educatius',
   subtitulo: 'El web de Juan José de Haro: educació, IA i programari lliure',
@@ -321,6 +336,16 @@ TEXTOS.ca = {
   ultimos_recursos: 'Últims recursos',
   vestibulo: 'Vestíbul',
   vestibulo_frase: 'Tota l’escola, per ordre alfabètic.',
+  sal_cartelera: 'Cartellera',
+  sal_programa: 'Programa de mà',
+  sal_voz: 'Idioma de la veu',
+  sal_capitulos: 'Capítols',
+  sal_youtube: 'Veure-ho a YouTube',
+  gato_video: 'Has vist aquest?',
+  sal_ia: 'Fet amb IA. Llicència CC BY-SA 4.0.',
+  sal_proximo: 'Properament',
+  sal_ver: 'Veure el vídeo',
+  sal_priv: 'El reprodueix YouTube.',
   ir_aula: 'Anar a una aula',
   gato_t_escuela: 'Schrödinger, el gat de l’escola, et suggereix un recurs',
   gato_nuevo_escuela: 'Nou a l’escola:',
@@ -393,7 +418,7 @@ TEXTOS.ca = {
 <p>Aquesta pàgina s’ha fet amb IA, al <a href="https://jjdeharo.github.io/miae/?nivel=4">nivell 4 del MIAE</a> (cocreació), amb Claude. L’autor n’ha decidit l’organització i el disseny i ha provat la pàgina per detectar-hi errors i aspectes que cal millorar. A més, amb cada canvi es comproven l’accessibilitat i el funcionament amb proves automàtiques.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">Avaluació VCER de la versió 1.10.1: Recomanable (100 %), desembre de 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Informe complet</a>.</p>
 <h3>Privadesa</h3>
-<p>Aquesta pàgina no fa servir galetes i només demana dades a qui escriu a la bústia. Per saber quantes visites rep, quines parts es llegeixen i quins recursos s’obren, el navegador desa l’hora de l’última visita i envia a bilateria.org, el servidor de l’autor, només quina pàgina o quin recurs s’ha obert; no es desa l’adreça IP ni res que identifiqui qui la visita. A més, desa al mateix navegador, sense enviar-la enlloc, la llista dels recursos que s’obren i dels que suggereix el gat de les aules, perquè no repeteixi ni suggereixi els que ja es coneixen, i la pàgina per on es va en cada document que es llegeix aquí. El que es desa al navegador s’esborra als 13 mesos, tret del que es tria a «Accessibilitat», que es recorda fins que es torna al que és normal; les xifres es desen 25 mesos, i després només en queda el total de cada any. Si la pàgina s’instal·la com a aplicació, desa a més al dispositiu una còpia del que es veu, per obrir-la sense connexió; s’esborra en esborrar les dades del navegador. Els articles del blog i les notícies del diari es copien a la pàgina. Només el pòdcast d’alguns articles es reprodueix des d’Internet Archive, i només si prems per escoltar-lo.</p>
+<p>Aquesta pàgina no fa servir galetes i només demana dades a qui escriu a la bústia. Per saber quantes visites rep, quines parts es llegeixen i quins recursos s’obren, el navegador desa l’hora de l’última visita i envia a bilateria.org, el servidor de l’autor, només quina pàgina o quin recurs s’ha obert; no es desa l’adreça IP ni res que identifiqui qui la visita. A més, desa al mateix navegador, sense enviar-la enlloc, la llista dels recursos que s’obren i dels que suggereix el gat de les aules, perquè no repeteixi ni suggereixi els que ja es coneixen, i la pàgina per on es va en cada document que es llegeix aquí. El que es desa al navegador s’esborra als 13 mesos, tret del que es tria a «Accessibilitat», que es recorda fins que es torna al que és normal; les xifres es desen 25 mesos, i després només en queda el total de cada any. Si la pàgina s’instal·la com a aplicació, desa a més al dispositiu una còpia del que es veu, per obrir-la sense connexió; s’esborra en esborrar les dades del navegador. Els articles del blog i les notícies del diari es copien a la pàgina. El pòdcast d’alguns articles es reprodueix des d’Internet Archive, i els vídeos de la sala d’actes, des de YouTube, i només si els poses en marxa. En aquell moment, YouTube rep l’adreça IP i pot desar dades al navegador, segons la seva pròpia política de privadesa.</p>
 <p>El que s’escriu a la bústia (el missatge, el recurs de què tracta i, si es vol, un contacte per a la resposta) passa per bilateria.org i arriba a l’autor per Telegram. Només s’utilitza per llegir-ho i contestar. A bilateria.org es desa únicament si Telegram no respon, i s’esborra tan bon punt es lliura. Per demanar que s’esborri un missatge, n’hi ha prou d’escriure’n un altre a la mateixa bústia.</p>
 <h3>L’adreça de cada aula</h3>
 <p>Cada aula té la seva pròpia adreça en cada idioma, perquè es trobi des dels cercadors. Per exemple, <a href="/ca/organizar/">Organitzar i avaluar</a>.</p>
@@ -404,6 +429,7 @@ TEXTOS.ca = {
   <li>Icones dels botons, de <a href="https://lucide.dev">Lucide</a> (ISC).</li>
   <li>Els documents es llegeixen amb <a href="https://mozilla.github.io/pdf.js/">PDF.js</a>, de Mozilla (Apache 2.0).</li>
   <li>Icona de Telegram, de <a href="https://simpleicons.org">Simple Icons</a> (CC0). La marca és de Telegram.</li>
+<li>So dels focs artificials: unfa, richwise, jakubp.jp, johnnyguitar01, sloppyjoe24, LukaCafuka i Kinoton, <a href="https://freesound.org">Freesound</a> (CC0).</li>
   <li>Logotip d’<a href="https://github.com/exelearning/exelearning">eXeLearning</a>, del projecte eXeLearning (AGPL v3).</li>
   <li>Imatge del grup <a href="https://t.me/EduMediaIAG">EduMedia-IAG</a>, de Raül Torres, que va crear el grup.</li>
   <li>Notícies i dibuixos del <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a>, de Juan José de Haro (CC BY-SA 4.0), elaborats per agents d’IA a partir de les converses dels grups.</li>
@@ -415,7 +441,9 @@ TEXTOS.ca = {
 };
 
 TEXTOS.gl = {
-  feliz_ano: (n) => `Feliz ${n}`,
+  feliz_ano: (n) => `Feliz ${n}!`,
+  fuegos_poner: 'Poñer son',
+  fuegos_quitar: 'Quitar son',
   tambien_en: 'Tamén en',
   titulo_pagina: 'Escuela Bilateria · recursos educativos',
   subtitulo: 'A web de Juan José de Haro: educación, IA e software libre',
@@ -524,6 +552,16 @@ TEXTOS.gl = {
   ultimos_recursos: 'Últimos recursos',
   vestibulo: 'Vestíbulo',
   vestibulo_frase: 'Toda a escola, por orde alfabética.',
+  sal_cartelera: 'Carteleira',
+  sal_programa: 'Programa de man',
+  sal_voz: 'Idioma da voz',
+  sal_capitulos: 'Capítulos',
+  sal_youtube: 'Ver en YouTube',
+  gato_video: 'Viches este?',
+  sal_ia: 'Feito con IA. Licenza CC BY-SA 4.0.',
+  sal_proximo: 'Proximamente',
+  sal_ver: 'Ver o vídeo',
+  sal_priv: 'Reprodúceo YouTube.',
   ir_aula: 'Ir a unha aula',
   gato_t_escuela: 'Schrödinger, o gato da escola, suxíreche un recurso',
   gato_nuevo_escuela: 'Novo na escola:',
@@ -596,7 +634,7 @@ TEXTOS.gl = {
 <p>Esta páxina está feita con IA, no <a href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 do MIAE</a> (cocreación), con Claude. O autor decidiu a organización e o deseño, e probou a páxina para detectar erros e ver que se podía mellorar. A accesibilidade e o funcionamento compróbanse tamén con probas automáticas en cada cambio.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">Avaliación VCER da versión 1.10.1: Recomendable (100 %), decembro de 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Informe completo</a>.</p>
 <h3>Privacidade</h3>
-<p>Esta páxina non usa cookies e só lle pide datos a quen escribe na caixa do correo. Para saber cantas visitas recibe, que partes se len e que recursos se abren, o navegador garda a hora da última visita e envía a bilateria.org, o servidor do autor, só que páxina ou que recurso se abriu; non se garda o enderezo IP nin nada que identifique a quen a visita. Ademais, garda no propio navegador, sen enviala a ningures, a lista dos recursos que se abren e dos que suxire o gato das aulas, para que non repita nin suxira os que xa se coñecen, e a páxina pola que se vai en cada documento que se le aquí. O que se garda no navegador bórrase aos 13 meses, agás o elixido en «Accesibilidade», que se lembra ata que se volve ao normal; as cifras gárdanse 25 meses, e despois só queda o total de cada ano. Se a páxina se instala como aplicación, garda ademais no dispositivo unha copia do que se ve, para abrila sen conexión; bórrase ao borrar os datos do navegador. Os artigos do blog e as novas do Diario cópianse na páxina. Só o pódcast dalgúns artigos se reproduce desde Internet Archive, e unicamente se premes para escoitalo.</p>
+<p>Esta páxina non usa cookies e só lle pide datos a quen escribe na caixa do correo. Para saber cantas visitas recibe, que partes se len e que recursos se abren, o navegador garda a hora da última visita e envía a bilateria.org, o servidor do autor, só que páxina ou que recurso se abriu; non se garda o enderezo IP nin nada que identifique a quen a visita. Ademais, garda no propio navegador, sen enviala a ningures, a lista dos recursos que se abren e dos que suxire o gato das aulas, para que non repita nin suxira os que xa se coñecen, e a páxina pola que se vai en cada documento que se le aquí. O que se garda no navegador bórrase aos 13 meses, agás o elixido en «Accesibilidade», que se lembra ata que se volve ao normal; as cifras gárdanse 25 meses, e despois só queda o total de cada ano. Se a páxina se instala como aplicación, garda ademais no dispositivo unha copia do que se ve, para abrila sen conexión; bórrase ao borrar os datos do navegador. Os artigos do blog e as novas do Diario cópianse na páxina. O pódcast dalgúns artigos reprodúcese desde Internet Archive, e os vídeos do salón de actos, desde YouTube, e unicamente se os pos en marcha. Nese momento, YouTube recibe o enderezo IP e pode gardar datos no navegador, segundo a súa propia política de privacidade.</p>
 <p>O que se escribe na caixa do correo (a mensaxe, o recurso do que trata e, se se quere, un contacto para a resposta) pasa por bilateria.org e chégalle ao autor por Telegram. Só se usa para lelo e contestar. En bilateria.org gárdase unicamente se Telegram non responde, e bórrase en canto se entrega. Para pedir que se borre unha mensaxe, abonda con escribir outra na mesma caixa.</p>
 <h3>O enderezo de cada aula</h3>
 <p>Cada aula ten o seu propio enderezo en cada idioma, para que se atope desde os buscadores. Por exemplo, <a href="/gl/organizar/">Organizar e avaliar</a>.</p>
@@ -607,6 +645,7 @@ TEXTOS.gl = {
   <li>Iconas dos botóns, de <a href="https://lucide.dev">Lucide</a> (ISC).</li>
   <li>Os documentos lense con <a href="https://mozilla.github.io/pdf.js/">PDF.js</a>, de Mozilla (Apache 2.0).</li>
   <li>Icona de Telegram, de <a href="https://simpleicons.org">Simple Icons</a> (CC0); a marca é de Telegram.</li>
+<li>Son dos fogos artificiais: unfa, richwise, jakubp.jp, johnnyguitar01, sloppyjoe24, LukaCafuka e Kinoton, <a href="https://freesound.org">Freesound</a> (CC0).</li>
   <li>Logotipo de <a href="https://github.com/exelearning/exelearning">eXeLearning</a>, do proxecto eXeLearning (AGPL v3).</li>
   <li>Imaxe do grupo <a href="https://t.me/EduMediaIAG">EduMedia-IAG</a>, de Raül Torres, que o creou.</li>
   <li>Novas e debuxos do <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a>, de Juan José de Haro (CC BY-SA 4.0), redactados por axentes de IA a partir das conversas dos grupos.</li>
@@ -618,7 +657,9 @@ TEXTOS.gl = {
 };
 
 TEXTOS.eu = {
-  feliz_ano: (n) => `Urte berri on ${n}`,
+  feliz_ano: (n) => `Urte berri on ${n}!`,
+  fuegos_poner: 'Jarri soinua',
+  fuegos_quitar: 'Kendu soinua',
   tambien_en: 'Hemen ere',
   titulo_pagina: 'Escuela Bilateria · hezkuntza-baliabideak',
   subtitulo: 'Juan José de Haroren webgunea: hezkuntza, AA eta software librea',
@@ -727,6 +768,16 @@ TEXTOS.eu = {
   ultimos_recursos: 'Azken baliabideak',
   vestibulo: 'Atondoa',
   vestibulo_frase: 'Eskola osoa, ordena alfabetikoan.',
+  sal_cartelera: 'Kartelera',
+  sal_programa: 'Esku-programa',
+  sal_voz: 'Ahotsaren hizkuntza',
+  sal_capitulos: 'Kapituluak',
+  sal_youtube: 'Ikusi YouTuben',
+  gato_video: 'Hau ikusi duzu?',
+  sal_ia: 'AArekin egina. CC BY-SA 4.0 lizentzia.',
+  sal_proximo: 'Laster',
+  sal_ver: 'Ikusi bideoa',
+  sal_priv: 'YouTubek erreproduzitzen du.',
   ir_aula: 'Ikasgela batera joan',
   gato_t_escuela: 'Schrödingerrek, eskolako katuak, baliabide bat iradokitzen dizu',
   gato_nuevo_escuela: 'Berria eskolan:',
@@ -799,7 +850,7 @@ TEXTOS.eu = {
 <p>Orri hau AArekin egin da, Clauderekin, <a href="https://jjdeharo.github.io/miae/?nivel=4">MIAEren 4. mailan</a> (baterako sorkuntza). Egileak antolaketa eta diseinua erabaki ditu, eta orria probatu du akatsak eta hobetu beharreko alderdiak aurkitzeko. Aldaketa bakoitzean, proba automatikoek irisgarritasuna eta funtzionamendua ere egiaztatzen dituzte.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">1.10.1 bertsioaren VCER ebaluazioa: gomendagarria (% 100), 2026ko abendua</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Txosten osoa</a>.</p>
 <h3>Pribatutasuna</h3>
-<p>Orri honek ez du cookierik erabiltzen, eta postontzian idazten duenari baino ez dizkio datuak eskatzen. Zenbat bisita jasotzen dituen, zein atal irakurtzen diren eta zein baliabide irekitzen diren jakiteko, nabigatzaileak azken bisitaren ordua gordetzen du, eta bilateria.org-era, egilearen zerbitzarira, zein orri edo baliabide ireki den bakarrik bidaltzen du; ez da IP helbidea gordetzen, ezta bisitaria identifikatzen duen ezer ere. Gainera, irekitako baliabideen eta ikasgeletako katuak iradokitakoen zerrenda nabigatzailean bertan gordetzen du, inora bidali gabe, katuak errepika ez dezan eta dagoeneko ezagutzen direnak iradoki ez ditzan. Hemen irakurtzen den dokumentu bakoitzean zein orrialdetan zauden ere bertan gordetzen da. Nabigatzailean gordetakoa 13 hilabetera ezabatzen da, «Irisgarritasuna» menuan aukeratutakoa izan ezik: hori gogoratzen da ohikora itzuli arte; zifrak 25 hilabetez gordetzen dira, eta gero urte bakoitzeko guztizkoa baino ez da geratzen. Orria aplikazio gisa instalatzen bada, ikusten denaren kopia bat ere gordetzen du gailuan, konexiorik gabe irekitzeko; nabigatzaileko datuak ezabatzean ezabatzen da. Blogeko artikuluak eta egunkariko albisteak orrian bertan kopiatuta daude. Artikulu batzuen podcastak baino ez dira Internet Archive-tik erreproduzitzen, eta entzuteko botoia sakatzen baduzu bakarrik.</p>
+<p>Orri honek ez du cookierik erabiltzen, eta postontzian idazten duenari baino ez dizkio datuak eskatzen. Zenbat bisita jasotzen dituen, zein atal irakurtzen diren eta zein baliabide irekitzen diren jakiteko, nabigatzaileak azken bisitaren ordua gordetzen du, eta bilateria.org-era, egilearen zerbitzarira, zein orri edo baliabide ireki den bakarrik bidaltzen du; ez da IP helbidea gordetzen, ezta bisitaria identifikatzen duen ezer ere. Gainera, irekitako baliabideen eta ikasgeletako katuak iradokitakoen zerrenda nabigatzailean bertan gordetzen du, inora bidali gabe, katuak errepika ez dezan eta dagoeneko ezagutzen direnak iradoki ez ditzan. Hemen irakurtzen den dokumentu bakoitzean zein orrialdetan zauden ere bertan gordetzen da. Nabigatzailean gordetakoa 13 hilabetera ezabatzen da, «Irisgarritasuna» menuan aukeratutakoa izan ezik: hori gogoratzen da ohikora itzuli arte; zifrak 25 hilabetez gordetzen dira, eta gero urte bakoitzeko guztizkoa baino ez da geratzen. Orria aplikazio gisa instalatzen bada, ikusten denaren kopia bat ere gordetzen du gailuan, konexiorik gabe irekitzeko; nabigatzaileko datuak ezabatzean ezabatzen da. Blogeko artikuluak eta egunkariko albisteak orrian bertan kopiatuta daude. Artikulu batzuen podcastak Internet Archive-tik erreproduzitzen dira, eta ekitaldi-aretoko bideoak, YouTubetik, eta martxan jartzen badituzu bakarrik. Une horretan, YouTubek IP helbidea jasotzen du eta datuak gorde ditzake nabigatzailean, bere pribatutasun-politikaren arabera.</p>
 <p>Postontzian idatzitakoa (mezua, zein baliabideri buruzkoa den eta, nahi izanez gero, erantzuna jasotzeko kontaktua) bilateria.org-etik pasatzen da, eta Telegram bidez iristen zaio egileari. Irakurtzeko eta erantzuteko baino ez da erabiltzen. Telegramek erantzuten ez badu bakarrik gordetzen da bilateria.org-en, eta entregatu bezain laster ezabatzen da. Mezu bat ezabatzeko eskatzeko, nahikoa da postontzi berean beste bat idaztea.</p>
 <h3>Ikasgela bakoitzaren helbidea</h3>
 <p>Ikasgela bakoitzak bere helbidea du hizkuntza bakoitzean, bilatzaileetatik aurki dadin. Adibidez, <a href="/eu/organizar/">Antolatu eta ebaluatu</a>.</p>
@@ -810,6 +861,7 @@ TEXTOS.eu = {
   <li>Botoien ikonoak, <a href="https://lucide.dev">Lucide</a> proiektuarenak (ISC).</li>
   <li>Dokumentuak <a href="https://mozilla.github.io/pdf.js/">PDF.js</a> programarekin irakurtzen dira, Mozillarena (Apache 2.0).</li>
   <li>Telegramen ikonoa, <a href="https://simpleicons.org">Simple Icons</a> proiektuarena (CC0). Marka Telegramena da.</li>
+<li>Su artifizialen soinua: unfa, richwise, jakubp.jp, johnnyguitar01, sloppyjoe24, LukaCafuka eta Kinoton, <a href="https://freesound.org">Freesound</a> (CC0).</li>
   <li><a href="https://github.com/exelearning/exelearning">eXeLearning</a> logotipoa, eXeLearning proiektuarena (AGPL v3).</li>
   <li><a href="https://t.me/EduMediaIAG">EduMedia-IAG</a> taldearen irudia, taldea sortu zuen Raül Torresena.</li>
   <li><a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a> egunkariko albisteak eta marrazkiak, Juan José de Harorenak (CC BY-SA 4.0). AA agenteek idatzi dituzte albisteak, taldeetako elkarrizketetan oinarrituta.</li>
@@ -821,7 +873,9 @@ TEXTOS.eu = {
 };
 
 TEXTOS.en = {
-  feliz_ano: (n) => `Happy ${n}`,
+  feliz_ano: (n) => `Happy ${n}!`,
+  fuegos_poner: 'Turn sound on',
+  fuegos_quitar: 'Turn sound off',
   tambien_en: 'Also in',
   titulo_pagina: 'Escuela Bilateria · educational resources',
   subtitulo: 'Juan José de Haro’s website: education, AI and free software',
@@ -930,6 +984,16 @@ TEXTOS.en = {
   ultimos_recursos: 'Latest resources',
   vestibulo: 'Entrance hall',
   vestibulo_frase: 'The whole school, in alphabetical order.',
+  sal_cartelera: 'Now showing',
+  sal_programa: 'Programme',
+  sal_voz: 'Voice language',
+  sal_capitulos: 'Chapters',
+  sal_youtube: 'Watch on YouTube',
+  gato_video: 'Have you seen this one?',
+  sal_ia: 'Made with AI. Licence: CC BY-SA 4.0.',
+  sal_proximo: 'Coming soon',
+  sal_ver: 'Watch the video',
+  sal_priv: 'Played by YouTube.',
   ir_aula: 'Go to a classroom',
   gato_t_escuela: 'Schrödinger, the school cat, suggests a resource',
   gato_nuevo_escuela: 'New in the school:',
@@ -1002,7 +1066,7 @@ TEXTOS.en = {
 <p>This page was built with Claude at <a href="https://jjdeharo.github.io/miae/?nivel=4">MIAE level 4</a> (co-creation). The author chose the layout and design and tested the page to spot bugs and find ways to improve it. Automated tests also check accessibility and functionality after every change.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">VCER assessment of version 1.10.1: Recommended (100%), December 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Full report</a>.</p>
 <h3>Privacy</h3>
-<p>This page uses no cookies and only asks for data from people who write to the mailbox. To know how many visits it gets, which parts are read and which resources are opened, the browser stores the time of the last visit and sends bilateria.org, the author’s server, only which page or resource was opened; neither the IP address nor anything that identifies the visitor is stored. It also keeps, in the browser itself and without sending it anywhere, the list of resources opened and of those suggested by the cat in the classrooms, so that it does not repeat itself or suggest ones already known, and the page reached in each document read here. What is stored in the browser is deleted after 13 months, except the choices made under “Accessibility”, which are remembered until they are set back to normal; the figures are kept for 25 months, after which only the total for each year remains. If the page is installed as an app, it also keeps on the device a copy of what is viewed, so that it opens offline; it is deleted when the browser data is cleared. The page includes copies of the blog articles and stories from Diario de IA Educativa. It only contacts another server when you choose to play a podcast from Internet Archive, available with some articles.</p>
+<p>This page uses no cookies and only asks for data from people who write to the mailbox. To know how many visits it gets, which parts are read and which resources are opened, the browser stores the time of the last visit and sends bilateria.org, the author’s server, only which page or resource was opened; neither the IP address nor anything that identifies the visitor is stored. It also keeps, in the browser itself and without sending it anywhere, the list of resources opened and of those suggested by the cat in the classrooms, so that it does not repeat itself or suggest ones already known, and the page reached in each document read here. What is stored in the browser is deleted after 13 months, except the choices made under “Accessibility”, which are remembered until they are set back to normal; the figures are kept for 25 months, after which only the total for each year remains. If the page is installed as an app, it also keeps on the device a copy of what is viewed, so that it opens offline; it is deleted when the browser data is cleared. The page includes copies of the blog articles and stories from Diario de IA Educativa. It only contacts another server when you choose to play a podcast from Internet Archive, available with some articles, or a video in the assembly hall, played by YouTube. From that moment, YouTube receives your IP address and may store data in the browser, under its own privacy policy.</p>
 <p>What is written in the mailbox (the message, the resource it is about and, optionally, contact details for the reply) goes through bilateria.org and reaches the author via Telegram. It is only used to read it and reply. It is stored on bilateria.org only if Telegram does not respond, and deleted as soon as it is delivered. To ask for a message to be deleted, just write another one in the same mailbox.</p>
 <h3>The address of each classroom</h3>
 <p>Each classroom has its own address in each language, so that search engines can find it. For example, <a href="/en/organizar/">Organise and assess</a>.</p>
@@ -1013,6 +1077,7 @@ TEXTOS.en = {
   <li>Button icons by <a href="https://lucide.dev">Lucide</a> (ISC).</li>
   <li>Documents are read with <a href="https://mozilla.github.io/pdf.js/">PDF.js</a>, by Mozilla (Apache 2.0).</li>
   <li>Telegram icon from <a href="https://simpleicons.org">Simple Icons</a> (CC0). The trademark belongs to Telegram.</li>
+<li>Firework sounds: unfa, richwise, jakubp.jp, johnnyguitar01, sloppyjoe24, LukaCafuka and Kinoton, <a href="https://freesound.org">Freesound</a> (CC0).</li>
   <li><a href="https://github.com/exelearning/exelearning">eXeLearning</a> logo from the eXeLearning project (AGPL v3).</li>
   <li><a href="https://t.me/EduMediaIAG">EduMedia-IAG</a> group image by Raül Torres, who started the group.</li>
   <li>News stories and illustrations from <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a>, by Juan José de Haro (CC BY-SA 4.0). AI agents write the stories based on group conversations.</li>

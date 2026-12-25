@@ -113,6 +113,17 @@
     "materias": "Irakasgaiak",
     "consulta": "Kontsulta"
    }
+  },
+  "salon": {
+   "nombre": "Ekitaldi-aretoa",
+   "frase": "Biologiako bideoak, hementxe bertan ikusteko.",
+   "apartados": {
+    "celula": "Zelula",
+    "metabolismo": "Metabolismoa",
+    "genetica": "Genetika",
+    "inmunologia": "Immunologia",
+    "metodo": "Metodo zientifikoa"
+   }
   }
  },
  "apps": {
@@ -320,6 +331,13 @@
   "adaptativos-asistente": "Hezkuntza-baliabide moldagarriak nola dabiltzan eta haien oinarri matematikoak azaltzen ditu.",
   "darwin": "Charles Darwinek bezala hitz egiten du, bere liburu, gutun eta monografietan oinarrituta.",
   "gabriel-vega": "«El profesor que no existía» eleberriko irakasleak irakurritakoari buruz erantzuten du, datorrena aurreratu gabe.",
-  "sorpresa-curiosidad": "Energia askearen printzipioaren sarrera, garapen matematikoarekin eta AArentzat eta ikaskuntzarentzat dakarrenarekin. 2026."
+  "sorpresa-curiosidad": "Energia askearen printzipioaren sarrera, garapen matematikoarekin eta AArentzat eta ikaskuntzarentzat dakarrenarekin. 2026.",
+  "enzimas": "Bideoa: zer egiten duen entzima batek, haren gune aktiboa, abiadura eta erregulazioa, katalasa adibide hartuta.",
+  "adn-proteina": "Bideoa: nola irakurtzen den benetako gene bat, beta-globinarena, transkripziotik proteinaraino.",
+  "endosimbiosis": "Bideoa: zergatik datozen mitokondrioak eta kloroplastoak bakterioetatik.",
+  "metodo-cientifico": "Bideoa: zientziaren urratsak benetako esperimentu batekin, Meselsonek eta Stahlek DNAren kopiari buruz egindakoarekin.",
+  "fermentacion": "Bideoa: nola lortzen den energia oxigenorik gabe, hartzidura laktikoarekin eta alkoholikoarekin.",
+  "respiracion": "Bideoa: glukosaren bidea ATPraino, glukolisitik elektroien garraio-kateraino.",
+  "fotosintesis": "Bideoa: hostoa barrutik, fase argitsua eta Calvinen zikloa, Eguzkitik glukosara."
  }
 }

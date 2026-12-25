@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { AULAS, DONDE_DUERME, gatoDormido } from '../dibujos/aulas.mjs';
+import { salonAncho, publico, escalera } from '../dibujos/salon.mjs';
 import { despacho } from '../dibujos/autor.mjs';
 import { conserjeria } from '../dibujos/conserjeria.mjs';
 import { vestibulo } from '../dibujos/vestibulo.mjs';
@@ -59,12 +60,14 @@ const temaDe = (x) => {
 };
 const corta = (s) => { const f = s.split(/(?<=\.)\s/)[0]; return f.length <= 140 ? f : f.slice(0, 137).replace(/\s+\S*$/, '') + '…'; };
 
+// Los vídeos del salón de actos (ADR 37): sus datos, de herramientas/videos.mjs. Cada uno se ve en la escuela, en #salon/ID
+const videos = json('datos/videos.json');
 const apps = [];
 for (const a of catalogo) {
   if (a.fuera) continue; // está en Vibe Coding Educativo, pero no debe salir
   const x = a.vce && porFecha.get(a.vce);
   if (a.vce && !x) { console.warn(`Ya no está en Vibe Coding Educativo: ${a.nombre}`); continue; }
-  apps.push({ ...a, url: a.url || x.url, alta: a.alta || (a.vce || '').slice(0, 10), palabras: [a.buscar, ...(x ? [x.titulo, x.descripcion, ...(x.palabras_clave || [])] : [])] });
+  apps.push({ ...a, url: a.url || (a.tipo === 'video' ? `https://jjdeharo.github.io/#salon/${a.temas[0].split(':')[1]}/${a.id}` : x.url), alta: a.alta || (a.vce || '').slice(0, 10), palabras: [a.buscar, ...(x ? [x.titulo, x.descripcion, ...(x.palabras_clave || [])] : [])] });
 }
 const vistas = new Set(catalogo.map((a) => a.vce));
 // El propio índice también está en Vibe Coding Educativo, pero no sale en sí mismo
@@ -96,9 +99,14 @@ for (const a of apps) {
   a.tipo = suTipo(a);
   if (!TIPOS[a.tipo]) throw new Error(`Tipo desconocido en ${a.id}: ${a.tipo} (los que hay: ${Object.keys(TIPOS).join(', ')})`);
 }
+for (const a of apps) if (a.tipo === 'video' && !videos[a.id]?.es) throw new Error(`Faltan los datos del vídeo ${a.id}: node herramientas/videos.mjs ${a.id}`);
+for (const id of Object.keys(videos)) if (!apps.some((a) => a.id === id)) console.warn(`Vídeo sin ficha en el catálogo: ${id}`);
+// Los vídeos que se están haciendo, para «Próximamente». El que ya tiene ficha en el catálogo deja de salir ahí
+const proximos = Object.entries(json('datos/proximos.json')).filter(([id]) => !apps.some((a) => a.id === id)).map(([id, x]) => ({ id, ...x, imagen: hay(`recursos/videos/${id}-es.webp`) }));
 const DIBUJADOS = { apuntes: libreta, bot: charla }; // los que no llevan captura
 const enVertical = (a) => ['libro', 'documento'].includes(a.tipo);
 const imagen = (a) => {
+  if (a.tipo === 'video') return `<img class="captura" src="recursos/videos/${a.id}-es.webp" width="720" height="720" loading="lazy" decoding="async" alt="">`;
   if (DIBUJADOS[a.tipo]) return DIBUJADOS[a.tipo](a, console.warn);
   if (a.recorte) { const [aula, ...caja] = a.recorte; return `<svg class="captura" viewBox="${caja.join(' ')}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#d-${aula}" width="400" height="250"/></svg>`; }
   if (hay(`capturas/${a.id}.webp`)) return `<img class="captura" src="capturas/${a.id}.webp" ${enVertical(a) ? 'width="390" height="520"' : 'width="640" height="400"'} loading="lazy" decoding="async" alt="">`;
@@ -157,7 +165,7 @@ const docDe = (a) => {
   const de = (que) => Object.fromEntries(suyos.filter(([l]) => d[l][que]).map(([l]) => [l, d[l][que]]));
   return ` data-doc="${esc(JSON.stringify({ paginas: de('paginas'), bytes: de('bytes'), doi: a.doi, licencia: a.licencia, cita: a.cita }))}"`;
 };
-const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-alta="${a.alta}"` : ''} data-temas="${a.temas.join(' ')}"${a.archivo || a.formatos ? ` data-archivo="${esc(JSON.stringify(archivosDe(a)))}"` : ''}${a.formatos?.pdf && a.formatos.epub ? ` data-epub="${esc(JSON.stringify(epubDe(a)))}"` : ''}${docDe(a)} data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${objeto(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong lang="es">${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${relacionados(a)}${a.pago ? '<b class="pago" data-k="de_pago">De pago · Amazon</b>' : ''}${a.cuaderno ? '<b class="cuaderno" data-k="cuaderno_google">Gemini Notebook · cuenta de Google</b>' : ''}${donde(a)}</article>`;
+const ficha = (a) => `<article class="app" data-id="${a.id}"${a.alta ? ` data-alta="${a.alta}"` : ''} data-temas="${a.temas.join(' ')}"${a.archivo || a.formatos ? ` data-archivo="${esc(JSON.stringify(archivosDe(a)))}"` : ''}${a.formatos?.pdf && a.formatos.epub ? ` data-epub="${esc(JSON.stringify(epubDe(a)))}"` : ''}${docDe(a)}${a.tipo === 'video' ? ` data-video="${esc(JSON.stringify(videos[a.id]))}"` : ''} data-nombre="${esc(llano(a.nombre))}" data-cerca="${esc(busca([a.frase, a.buscar]))}" data-buscar="${esc(busca([a.nombre, a.frase, ...a.palabras, ...a.temas.map((t) => nombreTema.get(t.split(':')[0]))]))}">${objeto(a)}<a class="abrir" href="${esc(a.url)}" target="_blank" rel="noopener"><strong lang="es">${esc(a.nombre)}</strong></a><span>${esc(a.frase)}</span>${relacionados(a)}${a.pago ? '<b class="pago" data-k="de_pago">De pago · Amazon</b>' : ''}${a.cuaderno ? '<b class="cuaderno" data-k="cuaderno_google">Gemini Notebook · cuenta de Google</b>' : ''}${donde(a)}</article>`;
 
 // La de los asistentes está en el hueco estrecho de la escalera: su dibujo se recorta por los lados (lo principal va en el centro)
 const ESTRECHAS = ['casa', 'asistentes'];
@@ -167,14 +175,17 @@ const aula = (t) => `<a class="aula${ESTRECHAS.includes(t.id) ? ' estrecha' : ''
 const puerta = `<a class="hueco puerta" href="#todas" title="Todo, por orden alfabético" data-ka="title:hueco_todas_t"><svg viewBox="0 0 150 250" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><use href="#d-puerta"/></svg><span class="losa"><b><span class="ancho" data-k="hueco_todas">Todo</span><span class="estrecho" data-k="todo_instituto">Toda la escuela</span></b> <small>${apps.length}<span class="oculto" data-k="sr_recursos"> recursos</span></small></span></a>`;
 // Las aulas, planta a planta, en el orden de datos/temas.json; en la columna estrecha del centro, de arriba abajo, «Otros
 // proyectos» (id casa, que antes era la casa de fuera), los asistentes y la puerta
-const A = temas.filter((t) => !ESTRECHAS.includes(t.id)).map(aula), [casa, asistentes] = ESTRECHAS.map((id) => aula(temas.find((t) => t.id === id)));
+// El salón de actos está en el sótano (ADR 37), con la misma sala dibujada más ancha y la escalera por la que se baja
+const sotano = aula(temas.find((t) => t.id === 'salon')).replace('class="aula"', 'class="aula salon"').replace('viewBox="0 0 400 250"', 'viewBox="0 0 1000 100"').replace('href="#d-salon"', 'href="#d-salon-ancho"').replace('<a ', `<a data-proximos="${esc(JSON.stringify(proximos))}" `) + `<svg class="escalera" viewBox="0 0 128 151" preserveAspectRatio="none" aria-hidden="true">${escalera()}</svg><a class="cartel-salon" href="#salon" tabindex="-1" aria-hidden="true"><span data-tn="salon">${esc(temas.find((t) => t.id === 'salon').nombre)}</span> <small>${cuenta('salon')}</small><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 3.500V10H3.500"/></svg></a>`;
+const A = temas.filter((t) => !ESTRECHAS.includes(t.id) && t.id !== 'salon').map(aula), [casa, asistentes] = ESTRECHAS.map((id) => aula(temas.find((t) => t.id === id)));
 // El cartel «Sobre el autor» cuelga de un brazo de hierro: en escritorio, de la pared derecha, sobre la prensa; en tableta y
 // móvil, del borde derecho de la fila de la puerta (web.js le dice a qué altura está)
 const cartelAutor = `<a class="cartel-autor" href="#autor"><span class="brazo" aria-hidden="true"></span><span class="cadenas" aria-hidden="true"></span><span class="tabla" data-k="autor_cartel">Sobre el autor</span></a>`;
 // El buzón (ADR 25): en escritorio, de pie en el césped, entre la escuela y el quiosco; en tableta y móvil, junto a la puerta
 const buzonFachada = `<a class="buzon-fachada" href="#buzon">${buzon}${matas}<span data-k="buzon">Buzón</span></a>`;
-const plantas = [...A.slice(0, 2), casa, ...A.slice(2, 4), ...A.slice(4, 6), asistentes, ...A.slice(6, 8), ...A.slice(8, 10), puerta, cartelAutor, buzonFachada, ...A.slice(10)].join('\n');
+const plantas = [...A.slice(0, 2), casa, ...A.slice(2, 4), ...A.slice(4, 6), asistentes, ...A.slice(6, 8), ...A.slice(8, 10), puerta, cartelAutor, buzonFachada, ...A.slice(10), sotano].join('\n');
 const defs = Object.entries({ ...AULAS, despacho, conserjeria, vestibulo }).map(([id, f]) => `<symbol id="d-${id}" viewBox="0 0 ${id === 'puerta' ? 150 : 400} 250">${f().replace(/(\d\.\d)0+(?=\D)/g, '$1')}</symbol>`).join('\n') +
+  [['salon-ancho', '0 0 1000 100', salonAncho], ['publico', '0 0 1600 110', publico]].map(([id, caja, f]) => `\n<symbol id="d-${id}" viewBox="${caja}">${f().replace(/\d+\.\d{3,}/g, (n) => +(+n).toFixed(2))}</symbol>`).join('') +
   `\n<g id="gato-dormido"><g transform="${DONDE_DUERME}">${gatoDormido}</g></g><g id="caja-detras">${cajaDetras}</g><g id="caja-delante">${cajaDelante}</g>`;
 
 // La valla publicitaria, donde antes estaba la casa: unos ojos tras unas gafas amarillas, como el cartel de El gran
@@ -362,7 +373,7 @@ for (const [l, d] of Object.entries(idiomas)) {
   const faltan = apps.filter((a) => !d.apps?.[a.id]).length + temas.filter((t) => !d.temas?.[t.id]).length;
   if (faltan) console.warn(`${l}: ${faltan} frases o temas sin traducir (salen en castellano)`);
 }
-const sinCaptura = apps.filter((a) => !a.recorte && !DIBUJADOS[a.tipo] && !hay(`capturas/${a.id}.webp`)).map(({ id, url }) => ({ id, url }));
+const sinCaptura = apps.filter((a) => !a.recorte && a.tipo !== 'video' && !DIBUJADOS[a.tipo] && !hay(`capturas/${a.id}.webp`)).map(({ id, url }) => ({ id, url }));
 fs.writeFileSync(new URL('datos/sin-captura.json', RAIZ), JSON.stringify(sinCaptura, null, 1) + '\n');
 // Los documentos que se leen en el lector y en PageKeeper siguen en su sitio, y son los que se miraron al sacar su índice y su texto
 if (!process.argv.includes('--sin-red')) {

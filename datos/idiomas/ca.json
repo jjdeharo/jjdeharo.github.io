@@ -113,6 +113,17 @@
     "materias": "Matèries",
     "consulta": "Consulta"
    }
+  },
+  "salon": {
+   "nombre": "Sala d’actes",
+   "frase": "Vídeos de biologia, per veure’ls aquí mateix.",
+   "apartados": {
+    "celula": "La cèl·lula",
+    "metabolismo": "Metabolisme",
+    "genetica": "Genètica",
+    "inmunologia": "Immunologia",
+    "metodo": "Mètode científic"
+   }
   }
  },
  "apps": {
@@ -320,6 +331,13 @@
   "adaptativos-asistente": "Explica com funcionen els recursos educatius adaptatius i els seus fonaments matemàtics.",
   "darwin": "Parla com Charles Darwin, a partir dels seus llibres, les seves cartes i les seves monografies.",
   "gabriel-vega": "El professor de la novel·la «El profesor que no existía» respon sobre el que s’ha llegit, sense revelar el que ve.",
-  "sorpresa-curiosidad": "Introducció al principi d’energia lliure, amb el seu desenvolupament matemàtic i el que suposa per a la IA i l’aprenentatge. 2026."
+  "sorpresa-curiosidad": "Introducció al principi d’energia lliure, amb el seu desenvolupament matemàtic i el que suposa per a la IA i l’aprenentatge. 2026.",
+  "enzimas": "Vídeo: què fa un enzim, el seu centre actiu, la seva velocitat i la seva regulació, amb la catalasa com a exemple.",
+  "adn-proteina": "Vídeo: com es llegeix un gen real, el de la beta-globina, des de la transcripció fins a la proteïna.",
+  "endosimbiosis": "Vídeo: per què els mitocondris i els cloroplasts descendeixen de bacteris.",
+  "metodo-cientifico": "Vídeo: els passos de la ciència amb un experiment real, el de Meselson i Stahl sobre la còpia del DNA.",
+  "fermentacion": "Vídeo: com s’obté energia sense oxigen, amb la fermentació làctica i l’alcohòlica.",
+  "respiracion": "Vídeo: el camí de la glucosa fins a l’ATP, de la glicòlisi a la cadena de transport d’electrons.",
+  "fotosintesis": "Vídeo: la fulla per dins, la fase lluminosa i el cicle de Calvin, del Sol a la glucosa."
  }
 }

@@ -1,0 +1,52 @@
+# 37. El salón de actos, para ver los vídeos en la escuela
+
+Fecha: 2026-12-25 · Estado: aceptado
+
+## Contexto
+
+Juanjo pidió «una sala de vídeo» en la escuela, «como en un salón de actos», donde elegir sus vídeos de biología publicados en YouTube y
+verlos allí mismo. Después añadió que irán aumentando y que se tienen que poder elegir por temas. Al decidirlo eran siete, cada uno en
+castellano y en catalán, cuadrados (1080 × 1080) y de entre 4 y 13 minutos.
+
+## Decisión
+
+- El salón es **un aula más** (`salon`), y cada vídeo, un recurso del catálogo con `tipo: "video"`: sale en el buscador, en «Todo», en el
+  plano y en las páginas para buscadores. Su ficha no se amplía: lleva al salón.
+- En la fachada está en el **sótano, bajo tierra**: la hierba pasa por delante de la escuela, que se apoya en ella con un zócalo, y debajo se ve la tierra
+  cortada, con el salón, más estrecho que el edificio, y la escalera por la que se baja, con su cartel fuera, bajo la valla de novedades. Las aulas no encogen. En tableta y en móvil, donde el quiosco va debajo del
+  edificio, es la planta de abajo.
+- Por dentro no lleva la escena de las demás aulas: la sala **es** el reproductor. En el centro, la pantalla con su telón; a un lado, la
+  cartelera; al otro, el programa de mano, con los capítulos y la voz. Al empezar un vídeo se apagan las luces, y al parar se encienden.
+- La **cartelera va por temas**, que son los apartados de `datos/temas.json`, y se abre uno cada vez. El que no tiene vídeos no sale. Cada vídeo
+  lleva el suyo en `temas` (`salon:genetica`).
+- Al final de la cartelera, **«Próximamente»** anuncia los vídeos que se están haciendo (`datos/proximos.json`), sin enlace. Al publicar uno y darle su
+  ficha, `construir.mjs` lo quita de ahí y sale en su tema.
+- Direcciones: `#salon`, `#salon/genetica` y `#salon/genetica/adn-proteina`. La de un vídeo lo deja listo, sin empezar solo si se llega de fuera.
+- **Los reproduce YouTube**, con su reproductor en la pantalla. Lo decidió Juanjo: así, quien quiere pulsa el logotipo y lo sigue viendo allí. La primera
+  versión, que no se publicó, usaba archivos propios.
+- **No se pide nada a YouTube hasta que se elige un vídeo**: antes, la pantalla enseña su portada, que está en la escuela. Se usa
+  `youtube-nocookie.com`, y la privacidad lo dice en los créditos, en los cinco idiomas.
+- La sala habla con el reproductor por mensajes (`postMessage`), sin cargar en la página el programa de YouTube. Sirve para marcar el capítulo, saltar a
+  otro y apagar las luces.
+- Al salir de la sala, el reproductor se quita. Si solo se escondiera, seguiría sonando.
+- `herramientas/videos.mjs` saca del proyecto `videos-ciencia` los datos y las portadas.
+
+## Alternativas descartadas
+
+- **Archivos propios en otro repositorio**: Google no recibiría nada, pero no se podría seguir viendo en YouTube, y habría que comprimir y alojar cada vídeo.
+- **Cargar YouTube al entrar en la sala**: mandaría datos de quien solo mira la cartelera.
+- **La librería `iframe_api`**: ejecuta código de Google dentro de la página.
+- **El sótano a todo lo ancho, con el marco de la fachada**: parecía una planta más, y que la escuela salía de debajo de la pantalla.
+- **Un aula más en una de las plantas**: descuadraba las filas o hacía más pequeñas las demás.
+
+## Riesgos
+
+- Los mensajes del reproductor son los que usa la librería oficial ([documentación](https://developers.google.com/youtube/iframe_api_reference)), pero su formato no
+  está documentado. Si cambiara, el vídeo se vería igual, sin apagar las luces ni marcar el capítulo, y el salto a un capítulo volvería a cargarlo en ese punto.
+- Safari no deja que el primer vídeo empiece solo: hay que pulsar el botón de YouTube. Los siguientes sí, porque se ponen en el mismo reproductor.
+
+## Consecuencias
+
+- Un vídeo nuevo necesita tres cosas: `node herramientas/videos.mjs ID`, su ficha en `datos/catalogo.json` (con su tema) y su frase en los otros cuatro
+  idiomas. `construir.mjs` avisa si hay un vídeo sin ficha.
+- Las pruebas automáticas cambian YouTube por una página que contesta como él: comprueban qué se pide y qué hace la sala.

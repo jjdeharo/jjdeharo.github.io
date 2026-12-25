@@ -12,5 +12,6 @@
  {"id": "medios", "nombre": "Audio, vídeo e imagen", "frase": "Transcripción, sonido, libros electrónicos y fotografías en 360°.", "pared": "#2f6d7a", "texto": "#ffffff"},
  {"id": "exe", "nombre": "eXeLearning", "frase": "Estilos, conversores y otros complementos para el programa eXeLearning.", "pared": "#8fd3d8", "texto": "#1d2b4a"},
  {"id": "leer", "nombre": "Biblioteca", "frase": "Guías, libros, apuntes y periódicos.", "pared": "#8c5733", "texto": "#ffffff", "apartados": [["guias", "Guías y marcos"], ["libros", "Libros y capítulos"], ["pago", "Libros de pago"], ["metodo", "Metodología y evaluación"], ["materiales", "Preparar y publicar materiales"], ["apuntes", "Apuntes y cursos"], ["prensa", "Periódicos y boletines"]]},
+ {"id": "salon", "nombre": "Salón de actos", "frase": "Vídeos de biología, para verlos aquí mismo.", "pared": "#7c1f38", "texto": "#ffffff", "apartados": [["celula", "La célula"], ["metabolismo", "Metabolismo"], ["genetica", "Genética"], ["inmunologia", "Inmunología"], ["metodo", "Método científico"]]},
  {"id": "casa", "nombre": "Otros proyectos", "frase": "El tiempo, el barrio, la cocina y un pueblo de agentes de IA.", "pared": "#f3c9a5", "texto": "#1d2b4a"}
 ]

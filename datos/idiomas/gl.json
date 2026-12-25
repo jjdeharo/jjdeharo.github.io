@@ -113,6 +113,17 @@
     "materias": "Materias",
     "consulta": "Consulta"
    }
+  },
+  "salon": {
+   "nombre": "Salón de actos",
+   "frase": "Vídeos de bioloxía, para velos aquí mesmo.",
+   "apartados": {
+    "celula": "A célula",
+    "metabolismo": "Metabolismo",
+    "genetica": "Xenética",
+    "inmunologia": "Inmunoloxía",
+    "metodo": "Método científico"
+   }
   }
  },
  "apps": {
@@ -320,6 +331,13 @@
   "adaptativos-asistente": "Explica como funcionan os recursos educativos adaptativos e os seus fundamentos matemáticos.",
   "darwin": "Fala coma Charles Darwin, a partir dos seus libros, as súas cartas e as súas monografías.",
   "gabriel-vega": "O profesor da novela «El profesor que no existía» responde sobre o que se leu, sen desvelar o que vén.",
-  "sorpresa-curiosidad": "Introdución ao principio de enerxía libre, co seu desenvolvemento matemático e o que supón para a IA e a aprendizaxe. 2026."
+  "sorpresa-curiosidad": "Introdución ao principio de enerxía libre, co seu desenvolvemento matemático e o que supón para a IA e a aprendizaxe. 2026.",
+  "enzimas": "Vídeo: que fai un encima, o seu centro activo, a súa velocidade e a súa regulación, coa catalase como exemplo.",
+  "adn-proteina": "Vídeo: como se le un xene real, o da beta-globina, desde a transcrición ata a proteína.",
+  "endosimbiosis": "Vídeo: por que as mitocondrias e os cloroplastos descenden de bacterias.",
+  "metodo-cientifico": "Vídeo: os pasos da ciencia cun experimento real, o de Meselson e Stahl sobre a copia do ADN.",
+  "fermentacion": "Vídeo: como se obtén enerxía sen osíxeno, coa fermentación láctica e a alcohólica.",
+  "respiracion": "Vídeo: o camiño da glicosa ata o ATP, da glicólise á cadea de transporte de electróns.",
+  "fotosintesis": "Vídeo: a folla por dentro, a fase luminosa e o ciclo de Calvin, do Sol á glicosa."
  }
 }

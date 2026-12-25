@@ -26,6 +26,7 @@ for (const id of ids) {
     const aula = document.getElementById('aula-' + id), estilo = getComputedStyle(aula);
     const pared = estilo.getPropertyValue('--pared').trim(), letra = estilo.getPropertyValue('--letra').trim();
     const dibujo = aula.querySelector('svg').cloneNode(true);
+    if (id === 'salon') { dibujo.setAttribute('viewBox', '0 0 400 250'); dibujo.querySelector('use').setAttribute('href', '#d-salon'); } // en la fachada está a lo ancho
     // Entera, como en la portada (400 × 250), en el centro y con el canto de las paredes de la escuela alrededor
     dibujo.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     dibujo.style.cssText = 'display:block;width:806px;height:504px;margin:15px auto 15px;filter:none;outline:9px solid #fffdf4;box-shadow:0 6px 22px #0004';

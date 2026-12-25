@@ -1,5 +1,13 @@
 # Cambios
 
+## 1.68.0 · 2026-12-25
+
+- Salón de actos, en el sótano de la escuela, para ver los vídeos de biología sin salir de ella. Se eligen por temas en la cartelera, en castellano o en catalán, con sus capítulos. Los reproduce YouTube, y no se carga nada suyo hasta que se elige un vídeo. Al empezar se apagan las luces. «Próximamente» anuncia los que se están haciendo.
+- Los vídeos salen también en el buscador y en «Todo».
+- Los fuegos artificiales de Fin de Año tienen sonido, con grabaciones reales; se pone y se quita con un botón junto al saludo.
+- En pantallas anchas, el «¡Feliz 2027!», ahora con admiraciones, va en la cabecera y la escuela ya no baja.
+- El subtítulo de la escuela no sale en las tabletas, donde ocupaba seis líneas.
+
 ## 1.67.0 · 2026-12-24
 
 - El cartel luminoso del letrero del blog añade al título del último artículo su subtítulo, si lo lleva.

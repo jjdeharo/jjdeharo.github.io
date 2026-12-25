@@ -42,3 +42,4 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [34](0034-el-enlace-abre-lo-que-se-tenia-delante.md) | El enlace abre lo que se tenía delante y, al cerrarlo, sitúa en la escuela | aceptado |
 | [35](0035-opciones-de-accesibilidad.md) | Opciones de accesibilidad: tamaño del texto, espacio y movimiento | aceptado |
 | [36](0036-nieve-en-navidad-y-fuegos-en-fin-de-ano.md) | Nieve en Navidad y fuegos artificiales en Fin de Año | aceptado |
+| [37](0037-el-salon-de-actos.md) | El salón de actos, para ver los vídeos en la escuela | aceptado |

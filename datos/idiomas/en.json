@@ -113,6 +113,17 @@
     "materias": "Subjects",
     "consulta": "Reference"
    }
+  },
+  "salon": {
+   "nombre": "Assembly hall",
+   "frase": "Biology videos to watch right here.",
+   "apartados": {
+    "celula": "The cell",
+    "metabolismo": "Metabolism",
+    "genetica": "Genetics",
+    "inmunologia": "Immunology",
+    "metodo": "Scientific method"
+   }
   }
  },
  "apps": {
@@ -320,6 +331,13 @@
   "adaptativos-asistente": "Explains how adaptive learning resources work and their mathematical foundations.",
   "darwin": "Talks as Charles Darwin, drawing on his books, letters and monographs.",
   "gabriel-vega": "The teacher from the novel “El profesor que no existía” answers questions on what has been read, without giving away what comes next.",
-  "sorpresa-curiosidad": "An introduction to the free energy principle, with its mathematics and what it means for AI and learning. 2026."
+  "sorpresa-curiosidad": "An introduction to the free energy principle, with its mathematics and what it means for AI and learning. 2026.",
+  "enzimas": "Video: what an enzyme does, its active site, its rate and its regulation, using catalase as an example.",
+  "adn-proteina": "Video: how a real gene, the one for beta-globin, is read, from transcription to the protein.",
+  "endosimbiosis": "Video: why mitochondria and chloroplasts are descended from bacteria.",
+  "metodo-cientifico": "Video: the steps of science through a real experiment, Meselson and Stahl’s on how DNA is copied.",
+  "fermentacion": "Video: how energy is obtained without oxygen, through lactic and alcoholic fermentation.",
+  "respiracion": "Video: the path from glucose to ATP, from glycolysis to the electron transport chain.",
+  "fotosintesis": "Video: inside the leaf, the light reactions and the Calvin cycle, from the Sun to glucose."
  }
 }

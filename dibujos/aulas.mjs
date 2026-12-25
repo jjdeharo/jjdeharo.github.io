@@ -3,6 +3,8 @@
 // Las aulas del edificio, una por tema, y la puerta. Cada dibujo mide 400 × 250 (la puerta, 150 × 250).
 import { r, c, e, p, l, t, g, sala, lampara, ventana, planta, persona, deEspaldas, portatilConCara, mesa, libros, oscuro, PIEL, PELO, TINTA } from './piezas.mjs';
 
+import { salon } from './salon.mjs';
+
 const A = {};
 
 A.organizar = () => sala('#ffd27a', '#f2b955', '#c98b4a') + lampara(330, 16) +
@@ -299,5 +301,7 @@ A.casa = () => sala('#f3c9a5', '#e3ac82', '#a8754a') + lampara(200, 2) +
   l('M242 154L234 160', '#8a97ab', 4) + l('M270 152L280 138', '#8a97ab', 4) + c(281, 136, 3.400, '#cfd8e3') + r(244, 172, 8, 4, '#6b7a8f', 1) + r(260, 172, 8, 4, '#6b7a8f', 1) +
   // Una planta, a la derecha
   planta(350, 226, .95);
+
+A.salon = salon;
 
 export const AULAS = A;
