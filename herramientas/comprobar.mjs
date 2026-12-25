@@ -246,6 +246,8 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
         if (!(await enSala()).src) await p.locator('.portada-video').click();
         await p.evaluate((f) => va(f), fuera); await p.waitForTimeout(300);
         if (await p.evaluate(() => document.querySelectorAll('iframe[src*=youtube]').length)) mal(`salón: al salir a «${fuera || 'la portada'}» el vídeo sigue`);
+        // la cabecera es del granate de la sala solo dentro de ella
+        if (await p.evaluate(() => document.querySelector('.sala-actos') || getComputedStyle(document.querySelector('body > header'), '::before').backgroundColor === 'rgb(85, 18, 38)')) mal(`salón: al salir a «${fuera || 'la portada'}» la cabecera sigue granate`);
       }
       await p.evaluate(() => va('salon')); await p.waitForTimeout(200);
       // por temas: todos los vídeos están en alguno, y la dirección de un tema abre solo ese
@@ -376,10 +378,10 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       await p.locator('.lec-cerrar').click(); await p.waitForTimeout(400);
       await p.evaluate(() => localStorage.removeItem('bilateria-lecturas'));
     }
-    // Un enlace a una ficha abre su aula con la ficha ampliada encima
+    // Un enlace a una ficha abre su aula con la ficha ampliada encima (se elige antes de salir: en la portada no queda ninguna)
+    const aFicha = await p.evaluate(() => { const f = [...document.querySelectorAll('.app')].find((x) => x.dataset.temas.split(' ')[0].includes(':')); const [t, ap] = f.dataset.temas.split(' ')[0].split(':'); return [`${t}/${ap}/${f.dataset.id}`, f.dataset.id]; });
     await p.evaluate(() => { va(''); });
     await p.waitForTimeout(200);
-    const aFicha = await p.evaluate(() => { const f = [...document.querySelectorAll('.app')].find((x) => x.dataset.temas.split(' ')[0].includes(':')); const [t, ap] = f.dataset.temas.split(' ')[0].split(':'); return [`${t}/${ap}/${f.dataset.id}`, f.dataset.id]; });
     await p.evaluate((h) => { va(h); }, aFicha[0]);
     await p.waitForTimeout(900);
     if (!(await p.evaluate((id) => document.querySelector('#ficha').open && document.querySelector('#ficha').dataset.id === id, aFicha[1]))) mal('un enlace a una ficha no la abre ampliada');

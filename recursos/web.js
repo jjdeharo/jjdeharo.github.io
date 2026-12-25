@@ -1373,7 +1373,7 @@
       const r = ids.map((id) => fichas.find((f) => f.dataset.id === id)).filter(Boolean);
       verLista(r.length ? T('seleccion', cuantas(r.length)) : T('ya_no_estan'), r);
     } else if (texto) verBusqueda(texto);
-    else document.title = T('titulo_pagina');
+    else { document.title = T('titulo_pagina'); contenido.replaceChildren(); } // vacía: la cabecera se pinta según la sala que haya, aunque esté oculta
     antes = h;
     if (ventanaDe(h)) abrirVentana(h);
     if (porLaPuerta && !dentro) saleElGato();

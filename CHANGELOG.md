@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.71.2 · 2026-12-25
+
+- Al salir del salón de actos, la cabecera de la portada ya no se queda del granate de la sala.
+
 ## 1.71.1 · 2026-12-25
 
 - En la cartelera del salón de actos, el vídeo de las vacunas sale con su nombre completo, no solo «Vacunas».
