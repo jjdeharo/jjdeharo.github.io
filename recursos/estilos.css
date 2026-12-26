@@ -833,7 +833,7 @@ footer p { margin: 0; text-align: center; }
 }
 /* El quiosco del Diario de IA Educativa, en el césped, al otro lado del instituto: en el escaparate, el periódico del día */
 .prado { display: contents; }
-.quiosco { --verde: #2f6b4a; --verde-oscuro: #22503a; position: absolute; left: calc(100% + var(--aire) + var(--hueco)); bottom: 0; z-index: 1; width: var(--casa); display: flex; flex-direction: column; padding: 0 8px 8px; background: var(--verde); color: #1d2b4a; text-decoration: none; }
+.quiosco { --verde: #2f6b4a; --verde-oscuro: #22503a; position: absolute; left: calc(100% + var(--aire) + var(--hueco)); bottom: 0; z-index: 1; width: var(--casa); display: flex; flex-direction: column; padding: 0; background: var(--verde); color: #1d2b4a; text-decoration: none; }
 [data-tema=oscuro] .quiosco { --verde: #1f4a35; --verde-oscuro: #163626; }
 .toldo { position: absolute; left: -12px; right: -12px; bottom: 100%; height: clamp(24px, 2.2vw, 36px);
   background: repeating-linear-gradient(90deg, #c4472f 0 14px, #fff4dc 14px 28px);
@@ -842,10 +842,11 @@ footer p { margin: 0; text-align: center; }
 [data-tema=oscuro] .toldo { filter: brightness(.72); }
 .rotulo-quiosco { position: absolute; left: 50%; bottom: calc(100% + clamp(24px, 2.2vw, 36px) + 6px); transform: translateX(-50%); padding: 2px 12px 3px; border: 3px solid #1d2b4a; border-radius: 6px; background: #fffdf4; font: 700 calc(.8rem * var(--tam))/1.2 Lexend, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
 [data-tema=oscuro] .rotulo-quiosco { background: #141d3f; border-color: #55659c; color: #ffe08a; box-shadow: 0 0 18px #ffd24d55; }
-.escaparate { display: block; margin-top: 8px; padding: 8px 6px 10px; border: 3px solid var(--verde-oscuro); background: linear-gradient(160deg, #d9eef7, #f1f8fb 60%, #d4e9f3); }
+.escaparate { display: block; margin: 8px 8px 6px; padding: 7px 6px 9px; border: 3px solid var(--verde-oscuro); background: linear-gradient(160deg, #d9eef7, #f1f8fb 60%, #d4e9f3); }
 [data-tema=oscuro] .escaparate { background: linear-gradient(160deg, #ffe7a3, #fff3cd 60%, #ffe39a); box-shadow: 0 0 22px #ffd24d66; }
-/* La escena mide 112 de alto y las aulas, 400 de ancho: así la persona del quiosco está a la misma escala que las de las aulas */
-.quiosquero { display: block; width: 100%; height: calc(var(--an) * 112 / 400); margin-bottom: 6px; }
+/* A pie de calle, bajo la portada del diario. La escena mide 138 de alto y las aulas, 400 de ancho: así la persona del quiosco está a la misma escala que las de las aulas */
+.quiosquero { display: block; width: 100%; height: calc(var(--an) * 138 / 400); box-sizing: border-box; border: solid var(--verde); border-width: 0 5px; }
+.quiosquero .frente { fill: var(--verde); } .quiosquero .zocalo { fill: var(--verde-oscuro); }
 .periodico { display: block; padding: 5px 6px 7px; background: #fbf7ec; color: #16181d; box-shadow: 1px 2px 5px #0005; }
 .cabecera-periodico { display: block; padding-bottom: 2px; border-bottom: 2px solid #16181d; font: 700 calc(clamp(.6rem, calc(var(--casa) * .052), .78rem) * var(--tam))/1.1 Georgia, 'Times New Roman', serif; text-align: center; }
 .periodico time { display: block; margin: 2px 0 4px; font-size: calc(clamp(.52rem, calc(var(--casa) * .042), .66rem) * var(--tam)); text-align: center; color: #474b55; }

@@ -246,7 +246,7 @@ const fechaDiario = diario ? diario.fecha_texto.replace(/^\w/, (l) => l.toUpperC
 const quiosco = !diario ? '' : (() => {
   const [abre] = diario.noticias;
   return `<div class="prado"><a class="quiosco" id="quiosco" href="#diario" aria-describedby="quiosco-que"><span class="toldo" aria-hidden="true"></span><span class="rotulo-quiosco" aria-hidden="true" data-k="prensa">Prensa</span>` +
-    `<span class="escaparate">${quiosquero}<span class="periodico"><span class="cabecera-periodico">Diario de IA Educativa</span><time datetime="${diario.fecha}" data-f="diario">${esc(fechaDiario)}</time>${dibujo(abre)}<strong lang="es">${esc(abre.titular)}</strong></span></span>` +
+    `<span class="escaparate"><span class="periodico"><span class="cabecera-periodico">Diario de IA Educativa</span><time datetime="${diario.fecha}" data-f="diario">${esc(fechaDiario)}</time>${dibujo(abre)}<strong lang="es">${esc(abre.titular)}</strong></span></span>${quiosquero}` +
     `<em class="frase" id="quiosco-que" aria-hidden="true" data-k="quiosco_que">Las noticias de IA educativa de este día, en el Diario de IA Educativa</em></a></div>`;
 })();
 // La barra de arriba al leer una noticia y, al final, la anterior y la siguiente (web.js hace lo mismo con el blog)

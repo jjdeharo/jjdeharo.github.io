@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.75.0 · 2026-12-26
+
+- El quiosco de prensa, más real: la portada del diario cuelga arriba, bajo el toldo, y la persona atiende debajo, a pie de calle, detrás de un mostrador que llega al suelo.
+
 ## 1.74.2 · 2026-12-26
 
 - El selector de idioma abre un menú con el aspecto de la escuela, como el de accesibilidad, en vez del desplegable del navegador. También en las páginas de los vídeos.
