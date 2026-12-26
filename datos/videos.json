@@ -1014,5 +1014,109 @@
     ]
    ]
   }
+ },
+ "replicacion": {
+  "ca": {
+   "yt": "ne5E0c3wcMs",
+   "titulo": "La replicació del DNA: com una cèl·lula copia el seu DNA i per què gairebé no s'equivoca",
+   "segundos": 677,
+   "capitulos": [
+    [
+     0,
+     "El bacteri que es divideix cada 20 minuts"
+    ],
+    [
+     48,
+     "Dues cadenes, dos motlles"
+    ],
+    [
+     107,
+     "La iniciació: origen i forquetes"
+    ],
+    [
+     171,
+     "L'encebador i la DNA polimerasa"
+    ],
+    [
+     226,
+     "Cadena conductora i cadena retardada"
+    ],
+    [
+     274,
+     "El replisoma i la terminació"
+    ],
+    [
+     340,
+     "La còpia que va començar l'àvia"
+    ],
+    [
+     387,
+     "A les teves cèl·lules: molts orígens i telòmers"
+    ],
+    [
+     484,
+     "L'exactitud"
+    ],
+    [
+     551,
+     "Mutació i evolució"
+    ],
+    [
+     635,
+     "Fonts i crèdits"
+    ]
+   ]
+  },
+  "es": {
+   "yt": "78iue4071ys",
+   "titulo": "La replicación del ADN: cómo una célula copia su ADN y por qué casi no se equivoca",
+   "segundos": 699,
+   "capitulos": [
+    [
+     0,
+     "La bacteria que se divide cada 20 minutos"
+    ],
+    [
+     50,
+     "Dos hebras, dos moldes"
+    ],
+    [
+     112,
+     "La iniciación: origen y horquillas"
+    ],
+    [
+     187,
+     "El cebador y la ADN polimerasa"
+    ],
+    [
+     242,
+     "Hebra conductora y hebra retardada"
+    ],
+    [
+     289,
+     "El replisoma y la terminación"
+    ],
+    [
+     357,
+     "La copia que empezó la abuela"
+    ],
+    [
+     409,
+     "En tus células: muchos orígenes y telómeros"
+    ],
+    [
+     501,
+     "La exactitud"
+    ],
+    [
+     573,
+     "Mutación y evolución"
+    ],
+    [
+     657,
+     "Fuentes y créditos"
+    ]
+   ]
+  }
  }
 }

@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.74.0 · 2026-12-26
+
+- Vídeo nuevo en el salón de actos: «La replicación del ADN», en castellano y en catalán, con su página de modelos y referencias en los cinco idiomas.
+
 ## 1.73.3 · 2026-12-25
 
 - «Cómo se hacen los vídeos» y la página de cada vídeo llevan la cabecera de la escuela, con el buscador, el selector de idioma, la accesibilidad y el sol, y la franja del salón de actos, para volver a él.

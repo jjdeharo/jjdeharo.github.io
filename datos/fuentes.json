@@ -3612,5 +3612,457 @@
     "leido": "referencia"
    }
   ]
+ },
+ "replicacion": {
+  "secciones": [
+   {
+    "titulo": {
+     "es": "Libros de texto en abierto",
+     "ca": "Llibres de text en obert",
+     "gl": "Libros de texto en aberto",
+     "eu": "Testuliburu irekiak",
+     "en": "Open textbooks"
+    },
+    "citas": [
+     {
+      "es": "Clark, M. A., Douglas, M. y Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Secciones: <a href=\"https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing\">14.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-3-basics-of-dna-replication\">14.3</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-4-dna-replication-in-prokaryotes\">14.4</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-5-dna-replication-in-eukaryotes\">14.5</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-6-dna-repair\">14.6</a>.",
+      "ca": "Clark, M. A., Douglas, M. i Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Seccions: <a href=\"https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing\">14.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-3-basics-of-dna-replication\">14.3</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-4-dna-replication-in-prokaryotes\">14.4</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-5-dna-replication-in-eukaryotes\">14.5</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-6-dna-repair\">14.6</a>.",
+      "gl": "Clark, M. A., Douglas, M. e Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Seccións: <a href=\"https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing\">14.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-3-basics-of-dna-replication\">14.3</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-4-dna-replication-in-prokaryotes\">14.4</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-5-dna-replication-in-eukaryotes\">14.5</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-6-dna-repair\">14.6</a>.",
+      "eu": "Clark, M. A., Douglas, M. eta Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Atalak: <a href=\"https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing\">14.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-3-basics-of-dna-replication\">14.3</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-4-dna-replication-in-prokaryotes\">14.4</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-5-dna-replication-in-eukaryotes\">14.5</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-6-dna-repair\">14.6</a>.",
+      "en": "Clark, M. A., Douglas, M. and Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Sections: <a href=\"https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing\">14.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-3-basics-of-dna-replication\">14.3</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-4-dna-replication-in-prokaryotes\">14.4</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-5-dna-replication-in-eukaryotes\">14.5</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-6-dna-repair\">14.6</a>."
+     },
+     {
+      "es": "Parker, N., Schneegurt, M., Tu, A.-H. T., Lister, P. y Forster, B. M. (2016). <i>Microbiology</i>. OpenStax. Sección <a href=\"https://openstax.org/books/microbiology/pages/11-2-dna-replication\">11.2</a>.",
+      "ca": "Parker, N., Schneegurt, M., Tu, A.-H. T., Lister, P. i Forster, B. M. (2016). <i>Microbiology</i>. OpenStax. Secció <a href=\"https://openstax.org/books/microbiology/pages/11-2-dna-replication\">11.2</a>.",
+      "gl": "Parker, N., Schneegurt, M., Tu, A.-H. T., Lister, P. e Forster, B. M. (2016). <i>Microbiology</i>. OpenStax. Sección <a href=\"https://openstax.org/books/microbiology/pages/11-2-dna-replication\">11.2</a>.",
+      "eu": "Parker, N., Schneegurt, M., Tu, A.-H. T., Lister, P. eta Forster, B. M. (2016). <i>Microbiology</i>. OpenStax. Atala: <a href=\"https://openstax.org/books/microbiology/pages/11-2-dna-replication\">11.2</a>.",
+      "en": "Parker, N., Schneegurt, M., Tu, A.-H. T., Lister, P. and Forster, B. M. (2016). <i>Microbiology</i>. OpenStax. Section <a href=\"https://openstax.org/books/microbiology/pages/11-2-dna-replication\">11.2</a>."
+     },
+     {
+      "es": "Milo, R. y Phillips, R. <i>Cell Biology by the Numbers</i>: <a href=\"https://book.bionumbers.org/how-long-does-it-take-cells-to-copy-their-genomes/\">la copia del genoma</a>, <a href=\"https://book.bionumbers.org/how-big-is-an-e-coli-cell-and-what-is-its-mass/\">el tamaño de E. coli</a>, <a href=\"https://book.bionumbers.org/how-long-do-the-different-stages-of-the-cell-cycle-take/\">las fases del ciclo celular</a>, <a href=\"https://book.bionumbers.org/what-is-the-mutation-rate-during-genome-replication/\">la tasa de mutación</a>.",
+      "ca": "Milo, R. i Phillips, R. <i>Cell Biology by the Numbers</i>: <a href=\"https://book.bionumbers.org/how-long-does-it-take-cells-to-copy-their-genomes/\">la còpia del genoma</a>, <a href=\"https://book.bionumbers.org/how-big-is-an-e-coli-cell-and-what-is-its-mass/\">la mida d’E. coli</a>, <a href=\"https://book.bionumbers.org/how-long-do-the-different-stages-of-the-cell-cycle-take/\">les fases del cicle cel·lular</a>, <a href=\"https://book.bionumbers.org/what-is-the-mutation-rate-during-genome-replication/\">la taxa de mutació</a>.",
+      "gl": "Milo, R. e Phillips, R. <i>Cell Biology by the Numbers</i>: <a href=\"https://book.bionumbers.org/how-long-does-it-take-cells-to-copy-their-genomes/\">a copia do xenoma</a>, <a href=\"https://book.bionumbers.org/how-big-is-an-e-coli-cell-and-what-is-its-mass/\">o tamaño de E. coli</a>, <a href=\"https://book.bionumbers.org/how-long-do-the-different-stages-of-the-cell-cycle-take/\">as fases do ciclo celular</a>, <a href=\"https://book.bionumbers.org/what-is-the-mutation-rate-during-genome-replication/\">a taxa de mutación</a>.",
+      "eu": "Milo, R. eta Phillips, R. <i>Cell Biology by the Numbers</i>: <a href=\"https://book.bionumbers.org/how-long-does-it-take-cells-to-copy-their-genomes/\">genomaren kopia</a>, <a href=\"https://book.bionumbers.org/how-big-is-an-e-coli-cell-and-what-is-its-mass/\">E. coliren tamaina</a>, <a href=\"https://book.bionumbers.org/how-long-do-the-different-stages-of-the-cell-cycle-take/\">zelula-zikloaren faseak</a>, <a href=\"https://book.bionumbers.org/what-is-the-mutation-rate-during-genome-replication/\">mutazio-tasa</a>.",
+      "en": "Milo, R. and Phillips, R. <i>Cell Biology by the Numbers</i>: <a href=\"https://book.bionumbers.org/how-long-does-it-take-cells-to-copy-their-genomes/\">copying a genome</a>, <a href=\"https://book.bionumbers.org/how-big-is-an-e-coli-cell-and-what-is-its-mass/\">the size of E. coli</a>, <a href=\"https://book.bionumbers.org/how-long-do-the-different-stages-of-the-cell-cycle-take/\">the stages of the cell cycle</a>, <a href=\"https://book.bionumbers.org/what-is-the-mutation-rate-during-genome-replication/\">the mutation rate</a>."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Bases de datos",
+     "ca": "Bases de dades",
+     "gl": "Bases de datos",
+     "eu": "Datu-baseak",
+     "en": "Databases"
+    },
+    "citas": [
+     "<a href=\"https://www.rcsb.org/\">RCSB Protein Data Bank</a>.",
+     {
+      "es": "NCBI Datasets, el genoma humano completo: <a href=\"https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/\">T2T-CHM13v2.0</a>.",
+      "ca": "NCBI Datasets, el genoma humà complet: <a href=\"https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/\">T2T-CHM13v2.0</a>.",
+      "gl": "NCBI Datasets, o xenoma humano completo: <a href=\"https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/\">T2T-CHM13v2.0</a>.",
+      "eu": "NCBI Datasets, giza genoma osoa: <a href=\"https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/\">T2T-CHM13v2.0</a>.",
+      "en": "NCBI Datasets, the complete human genome: <a href=\"https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/\">T2T-CHM13v2.0</a>."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Estructuras dibujadas, del Protein Data Bank",
+     "ca": "Estructures dibuixades, del Protein Data Bank",
+     "gl": "Estruturas debuxadas, do Protein Data Bank",
+     "eu": "Marraztutako egiturak, Protein Data Bank-ekoak",
+     "en": "Protein Data Bank structures used in the drawings"
+    },
+    "citas": [
+     {
+      "es": "<a href=\"https://www.rcsb.org/structure/5FKV\">5FKV</a> (la ADN polimerasa III con su abrazadera; Fernández-Leiro y otros, 2015); <a href=\"https://www.rcsb.org/structure/7T20\">7T20</a> (la helicasa; Oakley y Xu, 2021); <a href=\"https://www.rcsb.org/structure/1EYG\">1EYG</a> (la proteína de unión a la hebra sencilla; Raghunathan y otros, 2000); <a href=\"https://www.rcsb.org/structure/6RKW\">6RKW</a> (la girasa; Vanden Broeck y otros, 2019); <a href=\"https://www.rcsb.org/structure/2OWO\">2OWO</a> (la ADN ligasa; Nandakumar y otros, 2007); <a href=\"https://www.rcsb.org/structure/1KLN\">1KLN</a> (la ADN polimerasa I; Beese y otros, 1993); <a href=\"https://www.rcsb.org/structure/7BG9\">7BG9</a> (la telomerasa humana; Ghanim y otros, 2021).",
+      "ca": "<a href=\"https://www.rcsb.org/structure/5FKV\">5FKV</a> (la DNA polimerasa III amb la seva abraçadora; Fernández-Leiro i altres, 2015); <a href=\"https://www.rcsb.org/structure/7T20\">7T20</a> (l’helicasa; Oakley i Xu, 2021); <a href=\"https://www.rcsb.org/structure/1EYG\">1EYG</a> (la proteïna d’unió a la cadena senzilla; Raghunathan i altres, 2000); <a href=\"https://www.rcsb.org/structure/6RKW\">6RKW</a> (la girasa; Vanden Broeck i altres, 2019); <a href=\"https://www.rcsb.org/structure/2OWO\">2OWO</a> (la DNA ligasa; Nandakumar i altres, 2007); <a href=\"https://www.rcsb.org/structure/1KLN\">1KLN</a> (la DNA polimerasa I; Beese i altres, 1993); <a href=\"https://www.rcsb.org/structure/7BG9\">7BG9</a> (la telomerasa humana; Ghanim i altres, 2021).",
+      "gl": "<a href=\"https://www.rcsb.org/structure/5FKV\">5FKV</a> (a ADN polimerasa III coa súa abrazadeira; Fernández-Leiro e outros, 2015); <a href=\"https://www.rcsb.org/structure/7T20\">7T20</a> (a helicasa; Oakley e Xu, 2021); <a href=\"https://www.rcsb.org/structure/1EYG\">1EYG</a> (a proteína de unión á febra sinxela; Raghunathan e outros, 2000); <a href=\"https://www.rcsb.org/structure/6RKW\">6RKW</a> (a xirase; Vanden Broeck e outros, 2019); <a href=\"https://www.rcsb.org/structure/2OWO\">2OWO</a> (a ADN ligase; Nandakumar e outros, 2007); <a href=\"https://www.rcsb.org/structure/1KLN\">1KLN</a> (a ADN polimerasa I; Beese e outros, 1993); <a href=\"https://www.rcsb.org/structure/7BG9\">7BG9</a> (a telomerase humana; Ghanim e outros, 2021).",
+      "eu": "<a href=\"https://www.rcsb.org/structure/5FKV\">5FKV</a> (III. DNA polimerasa, bere uztaiarekin; Fernández-Leiro eta beste batzuk, 2015); <a href=\"https://www.rcsb.org/structure/7T20\">7T20</a> (helikasa; Oakley eta Xu, 2021); <a href=\"https://www.rcsb.org/structure/1EYG\">1EYG</a> (harizpi bakarrera lotzen den proteina; Raghunathan eta beste batzuk, 2000); <a href=\"https://www.rcsb.org/structure/6RKW\">6RKW</a> (girasa; Vanden Broeck eta beste batzuk, 2019); <a href=\"https://www.rcsb.org/structure/2OWO\">2OWO</a> (DNA ligasa; Nandakumar eta beste batzuk, 2007); <a href=\"https://www.rcsb.org/structure/1KLN\">1KLN</a> (I. DNA polimerasa; Beese eta beste batzuk, 1993); <a href=\"https://www.rcsb.org/structure/7BG9\">7BG9</a> (giza telomerasa; Ghanim eta beste batzuk, 2021).",
+      "en": "<a href=\"https://www.rcsb.org/structure/5FKV\">5FKV</a> (DNA polymerase III with its sliding clamp; Fernández-Leiro et al., 2015); <a href=\"https://www.rcsb.org/structure/7T20\">7T20</a> (the helicase; Oakley and Xu, 2021); <a href=\"https://www.rcsb.org/structure/1EYG\">1EYG</a> (the single-strand binding protein; Raghunathan et al., 2000); <a href=\"https://www.rcsb.org/structure/6RKW\">6RKW</a> (DNA gyrase; Vanden Broeck et al., 2019); <a href=\"https://www.rcsb.org/structure/2OWO\">2OWO</a> (DNA ligase; Nandakumar et al., 2007); <a href=\"https://www.rcsb.org/structure/1KLN\">1KLN</a> (DNA polymerase I; Beese et al., 1993); <a href=\"https://www.rcsb.org/structure/7BG9\">7BG9</a> (human telomerase; Ghanim et al., 2021)."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Planes de estudio",
+     "ca": "Plans d’estudi",
+     "gl": "Plans de estudo",
+     "eu": "Ikasketa-planak",
+     "en": "Curricula"
+    },
+    "citas": [
+     {
+      "es": "Real Decreto 243/2022, de 5 de abril, por el que se establecen la ordenación y las enseñanzas mínimas del Bachillerato. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>.",
+      "ca": "Reial decret 243/2022, de 5 d’abril, pel qual s’estableixen l’ordenació i els ensenyaments mínims del Batxillerat. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>.",
+      "gl": "Real decreto 243/2022, do 5 de abril, polo que se establecen a ordenación e as ensinanzas mínimas do bacharelato. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>.",
+      "eu": "243/2022 Errege Dekretua, apirilaren 5ekoa, Batxilergoaren antolamendua eta gutxieneko irakaskuntzak ezartzen dituena. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>.",
+      "en": "Royal Decree 243/2022, of 5 April, establishing the organisation and minimum content of Bachillerato (Spain). <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>."
+     },
+     {
+      "es": "Currículos de Bachillerato y pruebas de acceso a la universidad (PAU) de Biología.",
+      "ca": "Currículums de Batxillerat i proves d’accés a la universitat (PAU) de Biologia.",
+      "gl": "Currículos de Bacharelato e probas de acceso á universidade (PAU) de Bioloxía.",
+      "eu": "Batxilergoko curriculumak eta unibertsitatera sartzeko Biologiako probak (PAU).",
+      "en": "Bachillerato curricula and university entrance exams (PAU) in Biology."
+     }
+    ]
+   }
+  ],
+  "articulos": [
+   {
+    "doi": "10.1371/journal.pone.0018881",
+    "cita": "Ballanco, J. y Mansfield, M. L. (2011). A Model for the Evolution of Nucleotide Polymerase Directionality. <i>PLoS ONE</i>, <i>6</i>(4), e18881.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.277.5331.1453",
+    "cita": "Blattner, F. R., Plunkett, G., III, Bloch, C. A., Perna, N. T., Burland, V., Riley, M., Collado-Vides, J., Glasner, J. D., Rode, C. K., Mayhew, G. F., Gregor, J., Davis, N. W., Kirkpatrick, H. A., Goeden, M. A., Rose, D. J., Mau, B. y Shao, Y. (1997). The Complete Genome Sequence of <i>Escherichia coli</i> K-12. <i>Science</i>, <i>277</i>(5331), 1453–1462.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1101/gad.187211.112",
+    "cita": "Chow, T. T., Zhao, Y., Mak, S. S., Shay, J. W. y Wright, W. E. (2012). Early and late steps in telomere overhang processing in normal human cells: the position of the final RNA primer drives telomere shortening. <i>Genes &amp; Development</i>, <i>26</i>(11), 1167–1178.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1091/mbc.e06-08-0689",
+    "cita": "Conti, C., Saccà, B., Herrick, J., Lalou, C., Pommier, Y. y Bensimon, A. (2007). Replication Fork Velocities at Adjacent Replication Origins Are Coordinately Modified during DNA Replication in Human Cells. <i>Molecular Biology of the Cell</i>, <i>18</i>(8), 3059–3067.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/0022-2836(68)90425-7",
+    "cita": "Cooper, S. y Helmstetter, C. E. (1968). Chromosome replication and the division cycle of Escherichia coli B/r. <i>Journal of Molecular Biology</i>, <i>31</i>(3), 519–540.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1073/pnas.88.16.7160",
+    "cita": "Drake, J. W. (1991). A constant rate of spontaneous mutation in DNA-based microbes. <i>Proceedings of the National Academy of Sciences</i>, <i>88</i>(16), 7160–7164.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1111/j.1365-2958.2008.06500.x",
+    "cita": "Duggin, I. G., Wake, R. G., Bell, S. D. y Hill, T. M. (2008). The replication fork trap and termination of chromosome replication. <i>Molecular Microbiology</i>, <i>70</i>(6), 1323–1333.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41586-023-06186-2",
+    "cita": "Eme, L., Tamarit, D., Caceres, E. F., Stairs, C. W., De Anda, V., Schön, M. E., Seitz, K. W., Dombrowski, N., Lewis, W. H., Homa, F., Saw, J. H., Lombard, J., Nunoura, T., Li, W.-J., Hua, Z.-S., Chen, L.-X., Banfield, J. F., John, E. S., Reysenbach, A.-L., … Ettema, T. J. G. (2023). Inference and reconstruction of the heimdallarchaeial ancestry of eukaryotes. <i>Nature</i>, <i>618</i>(7967), 992–999.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1111/j.1574-6976.2012.00338.x",
+    "cita": "Fijalkowska, I. J., Schaaper, R. M. y Jonczyk, P. (2012). DNA replication fidelity in <i>Escherichia coli</i>: a multi-DNA polymerase affair. <i>FEMS Microbiology Reviews</i>, <i>36</i>(6), 1105–1121.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/j.cell.2011.07.045",
+    "cita": "Fu, Y. V., Yardimci, H., Long, D. T., Guainazzi, A., Bermudez, V. P., Hurwitz, J., van Oijen, A., Schärer, O. D. y Walter, J. C. (2011). Selective Bypass of a Lagging Strand Roadblock by the Eukaryotic Replicative DNA Helicase. <i>Cell</i>, <i>146</i>(6), 931–941.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.cell.2017.05.041",
+    "cita": "Graham, J. E., Marians, K. J. y Kowalczykowski, S. C. (2017). Independent and Stochastic Action of DNA Polymerases in the Replisome. <i>Cell</i>, <i>169</i>(7), 1201–1213.e17.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nature07512",
+    "cita": "Hamdan, S. M., Loparo, J. J., Takahashi, M., Richardson, C. C. y van Oijen, A. M. (2009). Dynamics of DNA replication loops reveal temporal control of lagging-strand synthesis. <i>Nature</i>, <i>457</i>(7227), 336–339.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.3389/fmicb.2018.00319",
+    "cita": "Hansen, F. G. y Atlung, T. (2018). The DnaA Tale. <i>Frontiers in Microbiology</i>, <i>9</i>, 319.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/345458a0",
+    "cita": "Harley, C. B., Futcher, A. B. y Greider, C. W. (1990). Telomeres shorten during ageing of human fibroblasts. <i>Nature</i>, <i>345</i>(6274), 458–460.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.3390/genes14030715",
+    "cita": "Holesova, Z., Krasnicanova, L., Saade, R., Pös, O., Budis, J., Gazdarica, J., Repiska, V. y Szemes, T. (2023). Telomere Length Changes in Cancer: Insights on Carcinogenesis and Potential for Non-Invasive Diagnostic Strategies. <i>Genes</i>, <i>14</i>(3), 715.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.3390/ijms22083984",
+    "cita": "Hudson, J. J. R. y Rass, U. (2021). DNA2 in Chromosome Stability and Cell Survival—Is It All about Replication Forks? <i>International Journal of Molecular Sciences</i>, <i>22</i>(8), 3984.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1073/pnas.1010436107",
+    "cita": "Hyde, S. J., Eckenroth, B. E., Smith, B. A., Eberley, W. A., Heintz, N. H., Jackman, J. E. y Doublié, S. (2010). tRNA <sup>His</sup> guanylyltransferase (THG1), a unique 3′-5′ nucleotidyl transferase, shares unexpected structural homology with canonical 5′-3′ DNA polymerases. <i>Proceedings of the National Academy of Sciences</i>, <i>107</i>(47), 20305–20310.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.0603068103",
+    "cita": "Jackman, J. E. y Phizicky, E. M. (2006). tRNA <sup>His</sup> guanylyltransferase catalyzes a 3′-5′ polymerization reaction that is distinct from G <sub>−1</sub> addition. <i>Proceedings of the National Academy of Sciences</i>, <i>103</i>(23), 8640–8645.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1261/rna.032300.112",
+    "cita": "Jackman, J. E., Gott, J. M. y Gray, M. W. (2012). Doing it in reverse: 3′-to-5′ polymerization by the Thg1 superfamily. <i>RNA</i>, <i>18</i>(5), 886–899.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/381694a0",
+    "cita": "Kibota, T. T. y Lynch, M. (1996). Estimate of the genomic mutation rate deleterious to overall fitness in E. coli. <i>Nature</i>, <i>381</i>(6584), 694–696.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.7605428",
+    "cita": "Kim, N. W., Piatyszek, M. A., Prowse, K. R., Harley, C. B., West, M. D., Ho, P. L. C., Coviello, G. M., Wright, W. E., Weinrich, S. L. y Shay, J. W. (1994). Specific Association of Human Telomerase Activity with Immortal Cells and Cancer. <i>Science</i>, <i>266</i>(5193), 2011–2015.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1186/s12915-020-00800-9",
+    "cita": "Koonin, E. V., Krupovic, M., Ishino, S. y Ishino, Y. (2020). The replication machinery of LUCA: common origin of DNA replication and transcription. <i>BMC Biology</i>, <i>18</i>(1), 61.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1074/jbc.r400006200",
+    "cita": "Kunkel, T. A. (2004). DNA Replication Fidelity. <i>Journal of Biological Chemistry</i>, <i>279</i>(17), 16895–16898.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1093/femsre/fuae018",
+    "cita": "Łazowski, K., Woodgate, R. y Fijalkowska, I. J. (2024). <i>Escherichia coli</i> DNA replication: the old model organism still holds many surprises. <i>FEMS Microbiology Reviews</i>, <i>48</i>(4), fuae018.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1073/pnas.1210309109",
+    "cita": "Lee, H., Popodi, E., Tang, H. y Foster, P. L. (2012). Rate and molecular spectrum of spontaneous mutations in the bacterium <i>Escherichia coli</i> as determined by whole-genome sequencing. <i>Proceedings of the National Academy of Sciences</i>, <i>109</i>(41).",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/nar/27.17.3389",
+    "cita": "Leipe, D. D., Aravind, L. y Koonin, E. V. (1999). Did DNA replication evolve twice independently? <i>Nucleic Acids Research</i>, <i>27</i>(17), 3389–3401.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.7545310",
+    "cita": "Lingner, J., Cooper, J. P. y Cech, T. R. (1995). Telomerase and DNA End Replication: No Longer a Lagging Strand Problem? <i>Science</i>, <i>269</i>(5230), 1533–1534.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/nrg.2016.104",
+    "cita": "Lynch, M., Ackerman, M. S., Gout, J.-F., Long, H., Sung, W., Thomas, W. K. y Foster, P. L. (2016). Genetic drift, selection and the evolution of the mutation rate. <i>Nature Reviews Genetics</i>, <i>17</i>(11), 704–714.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nrm2976",
+    "cita": "Méchali, M. (2010). Eukaryotic DNA replication origins: many choices for appropriate answers. <i>Nature Reviews Molecular Cell Biology</i>, <i>11</i>(10), 728–738.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/femsre/fuaa046",
+    "cita": "Meunier, A., Cornet, F. y Campos, M. (2021). Bacterial cell proliferation: from molecules to cells. <i>FEMS Microbiology Reviews</i>, <i>45</i>(1), fuaa046.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/s41559-024-02461-1",
+    "cita": "Moody, E. R. R., Álvarez-Carretero, S., Mahendrarajah, T. A., Clark, J. W., Betts, H. C., Dombrowski, N., Szánthó, L. L., Boyle, R. A., Daines, S., Chen, X., Lane, N., Yang, Z., Shields, G. A., Szöllősi, G. J., Spang, A., Pisani, D., Williams, T. A., Lenton, T. M. y Donoghue, P. C. J. (2024). The nature of the last universal common ancestor and its impact on the early Earth system. <i>Nature Ecology &amp; Evolution</i>, <i>8</i>(9), 1654–1666.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1073/pnas.85.18.6622",
+    "cita": "Moyzis, R. K., Buckingham, J. M., Cram, L. S., Dani, M., Deaven, L. L., Jones, M. D., Meyne, J., Ratliff, R. L. y Wu, J. R. (1988). A highly conserved repetitive DNA sequence, (TTAGGG)n, present at the telomeres of human chromosomes. <i>Proceedings of the National Academy of Sciences</i>, <i>85</i>(18), 6622–6626.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.3389/fonc.2012.00135",
+    "cita": "Muraki, K., Nyhan, K., Han, L. y Murnane, J. P. (2012). Mechanisms of telomere loss and their consequences for chromosome instability. <i>Frontiers in Oncology</i>, <i>2</i>, 135.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/j.molcel.2008.02.022",
+    "cita": "Nick McElhinny, S. A., Gordenin, D. A., Stith, C. M., Burgers, P. M. J. y Kunkel, T. A. (2008). Division of Labor at the Eukaryotic Replication Fork. <i>Molecular Cell</i>, <i>30</i>(2), 137–144.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/0022-2836(92)90820-a",
+    "cita": "Niederweis, M., Lederer, T. y Hillen, W. (1992). An accurate method for determining the helical repeat of DNA in solution reveals differences to the crystal structures of two B-DNA decamers. <i>Journal of Molecular Biology</i>, <i>228</i>(2), 322–326.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.abj6987",
+    "cita": "Nurk, S., Koren, S., Rhie, A., Rautiainen, M., Bzikadze, A. V., Mikheenko, A., Vollger, M. R., Altemose, N., Uralsky, L., Gershman, A., Aganezov, S., Hoyt, S. J., Diekhans, M., Logsdon, G. A., Alonge, M., Antonarakis, S. E., Borchers, M., Bouffard, G. G., Brooks, S. Y., … Phillippy, A. M. (2022). The complete sequence of a human genome. <i>Science</i>, <i>376</i>(6588), 44–53.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1101/cshperspect.a010108",
+    "cita": "O'Donnell, M., Langston, L. y Stillman, B. (2013). Principles and Concepts of DNA Replication in Bacteria, Archaea, and Eukarya. <i>Cold Spring Harbor Perspectives in Biology</i>, <i>5</i>(7), a010108.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.59.2.598",
+    "cita": "Okazaki, R., Okazaki, T., Sakabe, K., Sugimoto, K. y Sugino, A. (1968). Mechanism of DNA chain growth. I. Possible discontinuity and unusual secondary structure of newly synthesized chains. <i>Proceedings of the National Academy of Sciences</i>, <i>59</i>(2), 598–605.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.2183/pjab.93.020",
+    "cita": "Okazaki, T. (2017). Days weaving the lagging strand synthesis of DNA. A personal recollection of the discovery of Okazaki fragments and studies on discontinuous replication mechanism. <i>Proceedings of the Japan Academy, Series B</i>, <i>93</i>(5), 322–338.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.1185757",
+    "cita": "Reyes-Lamothe, R., Sherratt, D. J. y Leake, M. C. (2010). Stoichiometry and Architecture of Active DNA Replication Machinery in <i>Escherichia coli</i>. <i>Science</i>, <i>328</i>(5977), 498–501.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1101/cshperspect.a010132",
+    "cita": "Rhind, N. y Gilbert, D. M. (2013). DNA Replication Timing. <i>Cold Spring Harbor Perspectives in Biology</i>, <i>5</i>(8), a010132.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1371/journal.pgen.1010505",
+    "cita": "Sanders, S., Joshi, K., Levin, P. A. y Iyer-Biswas, S. (2023). Beyond the average: An updated framework for understanding the relationship between cell growth, DNA replication, and division in a bacterial system. <i>PLOS Genetics</i>, <i>19</i>(1), e1010505.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/nature10895",
+    "cita": "Smith, D. J. y Whitehouse, I. (2012). Intrinsic coupling of lagging-strand synthesis to chromatin assembly. <i>Nature</i>, <i>483</i>(7390), 434–438.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1002/1521-1878(200012)22:12<1057::aid-bies3>3.0.co;2-w",
+    "cita": "Sniegowski, P. D., Gerrish, P. J., Johnson, T. y Shaver, A. (2000). The evolution of mutation rates: separating causes from consequences. <i>BioEssays</i>, <i>22</i>(12), 1057–1066.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/nar/gky1143",
+    "cita": "Stracy, M., Wollman, A. J. M., Kaja, E., Gapinski, J., Lee, J.-E., Leek, V. A., McKie, S. J., Mitchenall, L. A., Maxwell, A., Sherratt, D. J., Leake, M. C. y Zawadzki, P. (2019). Single-molecule imaging of DNA gyrase activity in living <i>Escherichia coli</i>. <i>Nucleic Acids Research</i>, <i>47</i>(1), 210–220.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/s41586-024-07137-1",
+    "cita": "Takai, H., Aria, V., Borges, P., Yeeles, J. T. P. y de Lange, T. (2024). CST–polymerase α-primase solves a second telomere end-replication problem. <i>Nature</i>, <i>627</i>(8004), 664–670.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1073/pnas.76.1.200",
+    "cita": "Wang, J. C. (1979). Helical repeat of DNA in solution. <i>Proceedings of the National Academy of Sciences</i>, <i>76</i>(1), 200–203.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nrmicro2202",
+    "cita": "Wang, J. D. y Levin, P. A. (2009). Metabolism, cell growth and the bacterial cell cycle. <i>Nature Reviews Microbiology</i>, <i>7</i>(11), 822–827.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1098/rstb.2024.0106",
+    "cita": "Westall, F. (2025). What the earliest evidence for life tells us about the early evolution of the biosphere. <i>Philosophical Transactions of the Royal Society B: Biological Sciences</i>, <i>380</i>(1931), 20240106.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/j.cell.2012.05.026",
+    "cita": "Wu, P., Takai, H. y de Lange, T. (2012). Telomeric 3′ Overhangs Derive from Resection by Exo1 and Apollo and Fill-In by POT1b-Associated CST. <i>Cell</i>, <i>150</i>(1), 39–52.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1101/gad.9.22.2859",
+    "cita": "Zechiedrich, E. L. y Cozzarelli, N. R. (1995). Roles of topoisomerase IV and DNA gyrase in DNA unlinking during replication in Escherichia coli. <i>Genes &amp; Development</i>, <i>9</i>(22), 2859–2869.",
+    "leido": "resumen"
+   }
+  ],
+  "trabajo": [
+   [
+    {
+     "es": "Guion",
+     "ca": "Guió",
+     "gl": "Guión",
+     "eu": "Gidoia",
+     "en": "Script"
+    },
+    {
+     "es": "Claude Opus 5.6, revisado por Claude Fable 5.2",
+     "ca": "Claude Opus 5.6, revisat per Claude Fable 5.2",
+     "gl": "Claude Opus 5.6, revisado por Claude Fable 5.2",
+     "eu": "Claude Opus 5.6, Claude Fable 5.2k berrikusia",
+     "en": "Claude Opus 5.6, reviewed by Claude Fable 5.2"
+    }
+   ],
+   [
+    {
+     "es": "Dibujos y animación",
+     "ca": "Dibuixos i animació",
+     "gl": "Debuxos e animación",
+     "eu": "Marrazkiak eta animazioa",
+     "en": "Drawings and animation"
+    },
+    "Claude Fable 5.2"
+   ],
+   [
+    {
+     "es": "Revisión de las imágenes",
+     "ca": "Revisió de les imatges",
+     "gl": "Revisión das imaxes",
+     "eu": "Irudien berrikuspena",
+     "en": "Image review"
+    },
+    "Claude Opus 5.6"
+   ],
+   [
+    {
+     "es": "Música, compuesta por programa",
+     "ca": "Música, composta per programa",
+     "gl": "Música, composta por programa",
+     "eu": "Musika, programa bidez konposatua",
+     "en": "Music, composed by a program"
+    },
+    "Claude Opus 5.6"
+   ],
+   [
+    {
+     "es": "Voz",
+     "ca": "Veu",
+     "gl": "Voz",
+     "eu": "Ahotsa",
+     "en": "Voice"
+    },
+    "Gemini 3.8 Flash TTS"
+   ],
+   [
+    {
+     "es": "Traducción al catalán, automática y sin revisión profesional",
+     "ca": "Traducció al català, automàtica i sense revisió professional",
+     "gl": "Tradución ao catalán, automática e sen revisión profesional",
+     "eu": "Katalanerako itzulpena, automatikoa eta berrikuspen profesionalik gabea",
+     "en": "Automated translation into Catalan, without professional review"
+    },
+    {
+     "es": "Claude Opus 5.6, con una segunda lectura de GPT-6.2 Sol",
+     "ca": "Claude Opus 5.6, amb una segona lectura de GPT-6.2 Sol",
+     "gl": "Claude Opus 5.6, cunha segunda lectura de GPT-6.2 Sol",
+     "eu": "Claude Opus 5.6, GPT-6.2 Solen bigarren irakurketa batekin",
+     "en": "Claude Opus 5.6, with a second reading by GPT-6.2 Sol"
+    }
+   ]
+  ],
+  "detalles": [
+   {
+    "es": "Parte de una paradoja real: Escherichia coli tarda unos 40 minutos en copiar su ADN y puede dividirse cada 20. La respuesta es que la copia la empezó su abuela.",
+    "ca": "Parteix d’una paradoxa real: Escherichia coli triga uns 40 minuts a copiar el seu DNA i es pot dividir cada 20. La resposta és que la còpia la va començar la seva àvia.",
+    "gl": "Parte dun paradoxo real: Escherichia coli tarda uns 40 minutos en copiar o seu ADN e pode dividirse cada 20. A resposta é que a copia a empezou a súa avoa.",
+    "eu": "Benetako paradoxa batetik abiatzen da: Escherichia colik 40 minutu inguru behar ditu bere DNA kopiatzeko, eta 20 minutuan behin zati daiteke. Erantzuna: kopia haren amonak hasi zuen.",
+    "en": "It starts from a real paradox: Escherichia coli takes about 40 minutes to copy its DNA, yet it can divide every 20. The answer is that its grandmother started the copy."
+   },
+   {
+    "es": "El tema de la música suena a la vez del derecho y desde el final, como las dos hebras del ADN, que van en sentidos contrarios. Cada letra es una nota.",
+    "ca": "El tema de la música sona alhora del dret i des del final, com les dues cadenes del DNA, que van en sentits contraris. Cada lletra és una nota.",
+    "gl": "O tema da música soa á vez do dereito e desde o final, como as dúas febras do ADN, que van en sentidos contrarios. Cada letra é unha nota.",
+    "eu": "Musikaren gaia aldi berean entzuten da hasieratik eta amaieratik, DNAren bi harizpiak bezala, kontrako noranzkoetan baitoaz. Letra bakoitza nota bat da.",
+    "en": "The main theme is played forwards and backwards at the same time, like the two strands of DNA, which run in opposite directions. Each letter is a note."
+   },
+   {
+    "es": "Las revisiones encontraron tres errores científicos en el guion y cuatro en las imágenes, corregidos antes de publicarlo. Uno de ellos: el antepasado común de todas las células se había dibujado con núcleo.",
+    "ca": "Les revisions van trobar tres errors científics al guió i quatre a les imatges, corregits abans de publicar-lo. Un d’ells: l’avantpassat comú de totes les cèl·lules s’havia dibuixat amb nucli.",
+    "gl": "As revisións atoparon tres erros científicos no guión e catro nas imaxes, corrixidos antes de publicalo. Un deles: o antepasado común de todas as células debuxárase con núcleo.",
+    "eu": "Berrikuspenek hiru akats zientifiko aurkitu zituzten gidoian eta lau irudietan, argitaratu aurretik zuzenduak. Horietako bat: zelula guztien arbaso komuna nukleoarekin marraztuta zegoen.",
+    "en": "The reviews found three scientific errors in the script and four in the images, corrected before publication. One of them: the common ancestor of all cells had been drawn with a nucleus."
+   }
+  ]
  }
 }
