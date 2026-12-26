@@ -19,6 +19,7 @@ castellano y en catalán, cuadrados (1080 × 1080) y de entre 4 y 13 minutos.
   cartelera; al otro, el programa de mano, con los capítulos y la voz. Al empezar un vídeo se apagan las luces, y al parar se encienden.
 - La **cartelera va por temas**, que son los apartados de `datos/temas.json`, y se abre uno cada vez. El que no tiene vídeos no sale. Cada vídeo
   lleva el suyo en `temas` (`salon:genetica`).
+- Dentro de un tema salen de lo último a lo primero, salvo que lleven `"lugar": 1, 2, 3…`, el orden en que conviene verlos (Genética): si un tema lo usa, lo llevan todos sus vídeos. «Las mutaciones» usa lo que explica «Del ADN a la proteína», y por fecha salía antes (26-12-2026).
 - Al final de la cartelera, **«Próximamente»** anuncia los vídeos que se están haciendo (`datos/proximos.json`), sin enlace. Al publicar uno y darle su
   ficha, `construir.mjs` lo quita de ahí y sale en su tema.
 - Direcciones: `#salon`, `#salon/genetica` y `#salon/genetica/adn-proteina`. La de un vídeo lo deja listo, sin empezar solo si se llega de fuera.

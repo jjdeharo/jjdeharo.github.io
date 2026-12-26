@@ -87,6 +87,7 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   (`"tipo": "video"`, sin `url`, y su tema: `"temas": ["salon:genetica"]`) y su frase en los cuatro idiomas. Los temas son los apartados de `salon` en `datos/temas.json`; el que no tiene
   vídeos no sale. Los reproduce YouTube, y no se le pide nada hasta que se elige uno. Los que se están haciendo van en `datos/proximos.json` y salen en «Próximamente», sin enlace;
   al dar de alta su ficha con el mismo ID dejan de salir ahí, y se quita su línea.
+  Dentro de un tema salen de lo último a lo primero, salvo que lleven `"lugar": 1, 2, 3…`, el orden en que conviene verlos (Genética): si un tema lo usa, lo llevan todos sus vídeos.
 - Cómo se hacen los vídeos (`videos/`) y la página de cada uno, con sus modelos y sus fuentes (`videos/ID/`), están en los cinco idiomas (ADR 39). Al publicar un vídeo:
   `node herramientas/citas.mjs ID` (los artículos) y, en `datos/fuentes.json`, `trabajo`, `detalles`, `secciones` y, en cada artículo, `leido` (`texto`, `resumen` o `referencia`): solo lo que
   conste que se consultó. `detalles` no cuenta los errores que se corrigieron antes de publicar (Juanjo, 26-12-2026: «no interesan demasiado»); sí un fallo que siga en el vídeo publicado. Las direcciones no se cambian: están en YouTube y en los créditos. El reparto de modelos del proceso, en `herramientas/videos-paginas.mjs`, se pone al día si cambia.

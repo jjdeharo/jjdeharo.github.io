@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.76.1 · 2026-12-26
+
+- En el salón de actos, los vídeos de Genética salen en el orden en que conviene verlos: la replicación del ADN, del ADN a la proteína y las mutaciones.
+
 ## 1.76.0 · 2026-12-26
 
 - Vídeo nuevo en el salón de actos: «Las mutaciones», en castellano y en catalán, con su página de modelos y referencias en los cinco idiomas.

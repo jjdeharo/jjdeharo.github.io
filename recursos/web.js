@@ -408,7 +408,7 @@
   const VOCES = { es: 'Castellano', ca: 'Català' };
   const reloj = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const breve = (titulo) => titulo.split(titulo.includes(':') ? ':' : ',')[0]; // «Vacunas, sueros y fallos de la inmunidad: alergia…» lleva comas en el nombre
-  const cartelera = () => fichas.filter((f) => f.dataset.video).map((f) => ({ id: f.dataset.id, alta: f.dataset.alta, tema: f.dataset.temas.split(/[ :]/)[1], href: '#salon/' + f.dataset.temas.split(/[ :]/)[1] + '/' + f.dataset.id, f, ...JSON.parse(f.dataset.video) }));
+  const cartelera = () => fichas.filter((f) => f.dataset.video).map((f) => ({ id: f.dataset.id, alta: f.dataset.alta, lugar: +f.dataset.lugar || 0, tema: f.dataset.temas.split(/[ :]/)[1], href: '#salon/' + f.dataset.temas.split(/[ :]/)[1] + '/' + f.dataset.id, f, ...JSON.parse(f.dataset.video) }));
   let proyectar = () => {}, callarSalon = () => {}, oirSalon = null;
   function verSalon(t, direccion) {
     vista.classList.remove('ancha');
@@ -438,9 +438,9 @@
       programa, rincon);
     sala.insertAdjacentHTML('beforeend', '<svg class="publico" viewBox="0 0 1600 110" aria-hidden="true">' + [-1600, 0, 1600].map((x) => `<use href="#d-publico" x="${x}" width="1600" height="110"/>`).join('') + '</svg>');
     // La cartelera, por temas (los apartados de datos/temas.json; el que no tiene vídeos no sale). Se abre uno y se ven los suyos, de lo
-    // último a lo primero. Al empezar está abierto el del vídeo que hay en la pantalla
+    // último a lo primero, salvo los que llevan «lugar» en el catálogo (el orden en que conviene verlos). Al empezar está abierto el del vídeo que hay en la pantalla
     todos.sort((a, b) => b.alta.localeCompare(a.alta));
-    const grupos = t.apartados.map(([id, nombre]) => [id, nombre, todos.filter((v) => v.tema === id)]).filter((g) => g[2].length);
+    const grupos = t.apartados.map(([id, nombre]) => [id, nombre, todos.filter((v) => v.tema === id).sort((a, b) => a.lugar - b.lugar)]).filter((g) => g[2].length);
     // Los que se están haciendo (datos/proximos.json), al final y sin enlace. construir.mjs quita de aquí el que ya tiene su ficha
     const pronto = JSON.parse($('#aula-salon').dataset.proximos || '[]');
     const cartelProximo = (v) => el('li', {}, el('div', { class: 'cartel-proximo' },
