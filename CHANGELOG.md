@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.76.2 · 2026-12-26
+
+- En el móvil y la tableta, el salón de actos empieza por la cartelera; debajo van el vídeo y sus capítulos. El enlace de un vídeo sigue llevando directamente a él.
+
 ## 1.76.1 · 2026-12-26
 
 - En el salón de actos, los vídeos de Genética salen en el orden en que conviene verlos: la replicación del ADN, del ADN a la proteína y las mutaciones.

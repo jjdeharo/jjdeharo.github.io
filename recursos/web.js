@@ -545,6 +545,7 @@
       if (pedido || tema) abrirTema(pedido ? v.tema : uno);
       if (tema) { const d = document.getElementById('cartelde-' + uno), r = d?.getBoundingClientRect(); if (r && (r.top < 0 || r.top > innerHeight * .65)) d.scrollIntoView({ block: 'center', behavior: 'instant' }); }
       document.title = `${pedido ? breve(de(v).titulo) + ' · ' : ''}${t.nombre} · ${T('titulo_pagina').split(' · ')[1]} · Escuela Bilateria`;
+      if (pedido && !empieza && innerWidth <= 1000) aLaPantalla(); // el enlace de un vídeo enseña el vídeo: en el móvil, la cartelera va delante
       if (!pedido || !empieza) return;
       seguir(); // si el navegador no lo deja empezar solo (Safari), queda el botón de YouTube
       aLaPantalla();

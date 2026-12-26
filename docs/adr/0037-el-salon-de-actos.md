@@ -17,6 +17,8 @@ castellano y en catalán, cuadrados (1080 × 1080) y de entre 4 y 13 minutos.
   edificio, es la planta de abajo.
 - Por dentro no lleva la escena de las demás aulas: la sala **es** el reproductor. En el centro, la pantalla con su telón; a un lado, la
   cartelera; al otro, el programa de mano, con los capítulos y la voz. Al empezar un vídeo se apagan las luces, y al parar se encienden.
+- Hasta 1000 px de ancho todo va en una columna: cartelera, pantalla y programa de mano. La cartelera va delante porque lo primero es elegir; lo pidió
+  Juanjo para el móvil (26-12-2026; antes empezaba por la pantalla). Con el enlace de un vídeo, la página baja sola hasta la pantalla.
 - La **cartelera va por temas**, que son los apartados de `datos/temas.json`, y se abre uno cada vez. El que no tiene vídeos no sale. Cada vídeo
   lleva el suyo en `temas` (`salon:genetica`).
 - Dentro de un tema salen de lo último a lo primero, salvo que lleven `"lugar": 1, 2, 3…`, el orden en que conviene verlos (Genética): si un tema lo usa, lo llevan todos sus vídeos. «Las mutaciones» usa lo que explica «Del ADN a la proteína», y por fecha salía antes (26-12-2026).

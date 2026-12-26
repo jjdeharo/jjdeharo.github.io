@@ -1379,13 +1379,15 @@ body:has(.a-oscuras) > header::after { opacity: .91; } body:has(.a-oscuras) > he
   .cabeza.de-salon .franja { order: -4; }
   .cabeza.de-salon .linea { min-width: 0; flex-wrap: wrap; }
   .cabeza.de-salon .franja { transition: filter 1.4s; } .cabeza.de-salon:has(~ .a-oscuras) .franja { filter: brightness(.2); } .cabeza.de-salon:has(~ .a-oscuras) .franja:focus-within { filter: none; }
-  .sala-actos { --lado: min(100vw - 56px, 100svh - 210px); display: flex; flex-direction: column; min-height: 0; padding: 0 0 18px; gap: 16px; background: linear-gradient(#0000 calc(var(--lado) + 40px), #4d1424 calc(var(--lado) + 40px)), var(--pared); }
+  .sala-actos { --lado: min(100vw - 56px, 100svh - 210px); display: flex; flex-direction: column; min-height: 0; padding: 0 0 18px; gap: 16px; background: var(--pared); }
+  /* El suelo empieza al pie del escenario, que está debajo de la cartelera y no a una altura fija */
+  .sala-actos::after { content: ''; flex: none; order: 1; margin: -6px 0 -10px; box-shadow: 0 3000px 0 3000px #4d1424; }
   .escenario { align-self: center; padding: 14px 18px 0; }
   .telones { inset: -14px -18px 0; } .telones i { --recogido: .075; }
   .tarima { margin: 0 -120px; height: 16px; }
   .publico { --fila: 58px; position: relative; flex: none; margin: -30px 0 0; }
-  .escenario { order: 0; } .publico { order: 1; } .sal-programa { order: 2; } .sal-cartelera { order: 3; } .sal-rincon { order: 4; }
-  .sal-programa, .sal-cartelera { align-self: stretch; max-height: none; margin: 0 16px; }
+  .sal-cartelera { order: 0; } .escenario { order: 1; } .publico { order: 2; } .sal-programa { order: 3; } .sal-rincon { order: 4; }
+  .sal-programa, .sal-cartelera { align-self: stretch; max-height: none; margin: 0 16px; } .sal-cartelera { margin-top: 16px; }
   .temas-video ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 2px 10px; }
   .cartel-video { min-height: 52px; } .temas-video summary { min-height: 46px; box-sizing: border-box; } .sal-programa li button { padding-block: 9px; }
   .voces button { min-height: 40px; }
