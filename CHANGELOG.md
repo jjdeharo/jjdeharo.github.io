@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.74.1 · 2026-12-26
+
+- Las páginas de los vídeos ya no cuentan los errores que se corrigieron durante el trabajo.
+
 ## 1.74.0 · 2026-12-26
 
 - Vídeo nuevo en el salón de actos: «La replicación del ADN», en castellano y en catalán, con su página de modelos y referencias en los cinco idiomas.

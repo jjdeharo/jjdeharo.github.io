@@ -58,7 +58,6 @@ const PROCESO = {
 <li><strong>La música.</strong> También es un programa. Es distinta en cada vídeo y acompaña lo que se cuenta.</li>
 <li><strong>El catalán.</strong> Se traducen el guion y los rótulos, y se genera otra voz. Los dibujos son los mismos.</li>
 </ol>
-<p>Las revisiones siempre encuentran errores. En la página de cada vídeo se cuentan algunos.</p>
 <h2>Quién responde del resultado</h2>
 <p>Juan José de Haro, doctor en Biología, elige los temas, decide cómo tienen que ser los vídeos y los ve terminados antes de publicarlos. Los guiones y las imágenes los revisa la IA, no una persona experta, y puede quedar algún error. Si encuentras uno, puedes escribirlo en el <a href="/?lang=es#buzon">buzón de la escuela</a>.</p>
 <h2>Las fuentes</h2>
@@ -88,7 +87,6 @@ const PROCESO = {
 <li><strong>La música.</strong> També és un programa. És diferent en cada vídeo i acompanya el que s’explica.</li>
 <li><strong>El català.</strong> Es tradueixen el guió i els rètols, i es genera una altra veu. Els dibuixos són els mateixos. La traducció és automàtica, sense revisió professional.</li>
 </ol>
-<p>Les revisions sempre troben errors. A la pàgina de cada vídeo se n’expliquen alguns.</p>
 <h2>Qui respon del resultat</h2>
 <p>Juan José de Haro, doctor en Biologia, tria els temes, decideix com han de ser els vídeos i els veu acabats abans de publicar-los. Els guions i les imatges els revisa la IA, no una persona experta, i hi pot quedar algun error. Si en trobes un, pots escriure’l a la <a href="/?lang=ca#buzon">bústia de l’escola</a>.</p>
 <h2>Les fonts</h2>
@@ -118,7 +116,6 @@ const PROCESO = {
 <li><strong>A música.</strong> Tamén é un programa. É distinta en cada vídeo e acompaña o que se conta.</li>
 <li><strong>O catalán.</strong> Tradúcense o guión e os rótulos, e xérase outra voz. Os debuxos son os mesmos.</li>
 </ol>
-<p>As revisións sempre atopan erros. Na páxina de cada vídeo cóntanse algúns.</p>
 <h2>Quen responde do resultado</h2>
 <p>Juan José de Haro, doutor en Bioloxía, elixe os temas, decide como teñen que ser os vídeos e veos rematados antes de publicalos. Os guións e as imaxes revísaos a IA, non unha persoa experta, e pode quedar algún erro. Se atopas un, podes escribilo na <a href="/?lang=gl#buzon">caixa do correo da escola</a>.</p>
 <h2>As fontes</h2>
@@ -148,7 +145,6 @@ const PROCESO = {
 <li><strong>Musika.</strong> Hori ere programa bat da. Desberdina da bideo bakoitzean, eta kontatzen dena laguntzen du.</li>
 <li><strong>Katalana.</strong> Gidoia eta errotuluak itzultzen dira, eta beste ahots bat sortzen da. Marrazkiak berberak dira.</li>
 </ol>
-<p>Berrikuspenek beti aurkitzen dituzte akatsak. Bideo bakoitzaren orrian batzuk kontatzen dira.</p>
 <h2>Nor den emaitzaren erantzule</h2>
 <p>Juan José de Harok, biologian doktoreak, gaiak aukeratzen ditu, bideoak nolakoak izango diren erabakitzen du eta amaituta ikusten ditu argitaratu aurretik. Gidoiak eta irudiak AAk berrikusten ditu, ez aditu batek, eta baliteke akatsen bat geratzea. Bat aurkitzen baduzu, <a href="/?lang=eu#buzon">eskolako postontzian</a> idatz dezakezu.</p>
 <h2>Iturriak</h2>
@@ -178,7 +174,6 @@ const PROCESO = {
 <li><strong>The music.</strong> It is a program too. It is different in each video and follows the story.</li>
 <li><strong>The Catalan version.</strong> The script and the labels are translated, and another voice is generated. The drawings are the same.</li>
 </ol>
-<p>The reviews always find errors. Each video’s page describes some of them.</p>
 <h2>Who is responsible for the result</h2>
 <p>Juan José de Haro, who holds a PhD in Biology, chooses the topics, decides what the videos should be like and watches the finished videos before publishing them. The scripts and images are reviewed by AI, not by a human expert, and some errors may remain. If you find one, you can report it via the <a href="/?lang=en#buzon">school mailbox</a>.</p>
 <h2>The sources</h2>
