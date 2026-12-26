@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.75.1 · 2026-12-26
+
+- Las hormigas giran poco a poco al salir del hormiguero, en los cruces y en las cámaras; antes cambiaban de dirección de golpe.
+- Imagen para redes, al día: el quiosco nuevo y los totales de las aulas.
+
 ## 1.75.0 · 2026-12-26
 
 - El quiosco de prensa, más real: la portada del diario cuelga arriba, bajo el toldo, y la persona atiende debajo, a pie de calle, detrás de un mostrador que llega al suelo.
