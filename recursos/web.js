@@ -934,6 +934,18 @@
     mostrarMenu(b);
   }
   $('#accesible').addEventListener('click', (e) => menuAccesible(e.currentTarget));
+  // El idioma (ADR 9), en el mismo menú: los nombres, cada uno en su lengua, los lleva el botón
+  const bIdioma = $('#idioma'), LENGUAS = bIdioma.dataset.lenguas.split(' ').map((x) => x.split(':'));
+  bIdioma.addEventListener('click', () => {
+    if (bIdioma === abridor) { menu.hidePopover(); return; }
+    menu.replaceChildren(...LENGUAS.map(([l, nombre]) => {
+      const o = el('button', { type: 'button', class: 'lengua', lang: l, ...(l === LANG && { 'aria-current': 'true' }) });
+      o.innerHTML = '<svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'; o.append(el('span', {}, nombre));
+      o.onclick = () => { menu.hidePopover(); if (l !== LANG) cambiarIdioma(l); };
+      return o;
+    }));
+    mostrarMenu(bIdioma);
+  });
   const botonAccesible = () => {
     const b = el('button', { type: 'button', class: 'accesible', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-label': T('accesible_t'), title: T('accesible_t') });
     b.innerHTML = icono('accesible'); b.onclick = () => menuAccesible(b); return b;
@@ -944,7 +956,7 @@
     menu.showPopover();
     abridor = b; desde = b.getBoundingClientRect().top; b.setAttribute('aria-expanded', 'true');
     situarMenu(b);
-    menu.querySelector('button, a').focus({ preventScroll: true });
+    (menu.querySelector('[aria-current]') || menu.querySelector('button, a')).focus({ preventScroll: true });
   }
   // Junto al botón y siempre dentro de la pantalla
   function situarMenu(b) {
@@ -1704,10 +1716,10 @@
     ponTema(raiz.dataset.tema);
     for (const a of document.querySelectorAll('footer a:not([href^="#"])')) { a.target = '_blank'; a.rel = 'noopener'; }
     if (!suya) descripcion.content = LANG === 'es' ? descripcionEs : `${T('subtitulo')}. ${T('recursos', descripcionEs.match(/\d+/)[0])}.`;
-    $('#idioma').value = LANG; $('#idioma-codigo').textContent = LANG.toUpperCase();
+    $('#idioma-codigo').textContent = LANG.toUpperCase(); bIdioma.setAttribute('aria-label', `${T('idioma_t')}: ${LENGUAS.find(([l]) => l === LANG)[1]}, ${LANG.toUpperCase()}`);
   }
-  $('#idioma').addEventListener('change', (e) => {
-    LANG = e.target.value;
+  function cambiarIdioma(l) {
+    LANG = l;
     // El elegido va en la dirección, para que se mantenga al recargar; no se guarda en el navegador
     const u = new URL(location.href);
     if (aulaDe()) u.pathname = `/${LANG}/${aulaDe()}/`; else u.searchParams.set('lang', LANG);
@@ -1720,7 +1732,7 @@
     const h = decodeURIComponent(HASH().slice(1));
     antes = '\u0000'; pintar();
     if (!ventanaDe(h) && !vista.hidden) irAlApartado();
-  });
+  }
   ponerIdioma();
   document.documentElement.classList.remove('traduciendo');
   ponerDireccion(); visto = HASH();

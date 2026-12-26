@@ -18,7 +18,9 @@ comunica con otros servidores. Una tarea automática la rehace cinco veces al d�
   esté entre los cinco; si ninguno, castellano. Lo decide un guion en la cabecera, antes de pintar,
   que oculta la página mientras se ponen los textos (como mucho 3 s, por si fallara).
   El selector de la cabecera (el globo) cambia el idioma y lo pone en la dirección, para que se
-  mantenga al recargar. **No se guarda en el navegador**: la página sigue sin guardar nada.
+  mantenga al recargar. Desde el 26-12-2026 abre el menú de la página, el mismo de la accesibilidad (ADR 35), y no el
+  desplegable del sistema, que cada navegador pinta a su manera: Juanjo vio que «no sigue el aspecto del resto de la web».
+  **No se guarda en el navegador**: la página sigue sin guardar nada.
 - **Los enlaces que se comparten no llevan el idioma**: quien los recibe ve la página en el suyo.
 - **Los textos de la interfaz**, en `recursos/textos.js` (`TEXTOS.es`, `.ca`, `.gl`, `.eu`,
   `.en`), con cadenas o funciones para los plurales. Los textos fijos del HTML llevan su clave:

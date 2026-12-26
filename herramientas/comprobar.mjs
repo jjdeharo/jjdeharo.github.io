@@ -494,7 +494,8 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
         if (!escondido || antes || bajado !== 1 || !(await boton.evaluate((b) => b.classList.contains('suena')))) mal(`el sonido de los fuegos no va como debe (${escondido}, ${antes}, ${bajado})`);
         await boton.click(); p.off('request', mira); await p.emulateMedia({ reducedMotion: 'reduce' });
       }
-      await p.evaluate(() => { va('mates'); }); await p.waitForTimeout(150);
+      await p.evaluate(() => { va('mates'); }); // en Firefox tarda unos 130 ms en irse, y más con varios procesos a la vez
+      for (let i = 0; i < 20 && await p.locator('.fiesta:visible, .feliz:visible').count(); i++) await p.waitForTimeout(100);
       if (await p.locator('.fiesta:visible, .feliz:visible').count()) mal(`la fiesta «${f}» sale dentro de un aula`);
     }
     // La puerta «Todo» lleva al vestíbulo (ADR 24), con todos los recursos en grupos de letras
@@ -620,7 +621,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       for (const v of await p.evaluate(async () => (await window.axe.run()).violations.map((x) => `${x.id} (${x.nodes.length}): ${x.nodes[0].html.slice(0, 120)}`))) mal(`${vista}, accesibilidad: ${v}`);
     };
     await p.goto(base + '?lang=' + l);
-    if ((await p.evaluate(() => document.documentElement.lang)) !== l || (await p.locator('#idioma').inputValue()) !== l) mal('no abre en el idioma de la dirección');
+    if ((await p.evaluate(() => document.documentElement.lang)) !== l || (await p.locator('#idioma-codigo').textContent()) !== l.toUpperCase()) mal('no abre en el idioma de la dirección');
     if ((await p.locator('.titulo p').textContent()).trim() !== TEXTOS[l].subtitulo) mal('el subtítulo no está traducido');
     await revisar('portada');
     await p.goto(base + '?lang=' + l + '#mates');
@@ -646,9 +647,14 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       if (!c.startsWith('/' + l) || !x.test(c.slice(l.length + 1))) mal(`al compartir ${que} se copia ${c}`);
       await p.keyboard.press('Escape');
     }
-    await p.selectOption('#idioma', 'es');
+    // El menú del idioma, con el aspecto de los demás y el suyo marcado
+    await p.locator('#idioma').click(); await revisar('menú del idioma');
+    if ((await p.locator('#menu [aria-current]').getAttribute('lang')) !== l || (await p.locator('#menu .lengua').count()) !== 5) mal('el menú del idioma no marca el elegido');
+    await p.keyboard.press('Escape');
+    if (!(await p.evaluate(() => document.activeElement.id === 'idioma'))) mal('al cerrar el menú del idioma no se vuelve a su botón');
+    await p.locator('#idioma').click(); await p.locator('#menu [lang=es]').click();
     const vuelve = await p.waitForFunction(() => document.querySelector('#contenido .volver')?.textContent.trim() === 'Todas las aulas' && location.pathname === '/es/mates/', null, { timeout: 5000 }).then(() => true, () => false);
-    if (!vuelve) mal(`el selector no vuelve al castellano en la misma aula (${await p.evaluate(() => [location.pathname + location.search + location.hash, document.querySelector('#contenido .volver')?.textContent, document.documentElement.lang, document.querySelector('#idioma').value].join(' | '))})`);
+    if (!vuelve) mal(`el selector no vuelve al castellano en la misma aula (${await p.evaluate(() => [location.pathname + location.search + location.hash, document.querySelector('#contenido .volver')?.textContent, document.documentElement.lang, document.querySelector('#idioma-codigo').textContent].join(' | '))})`);
     await p.close();
   }
   await b.close();
@@ -768,7 +774,7 @@ if (!fs.existsSync(path.join(RAIZ, `blog/${articulo.slug}/index.html`))) fallos.
         await abre(r); await p.locator('#contenido .plano a[href="#blog"]').click(); await p.waitForFunction(() => document.querySelector('#tablon').open && location.hash === '#blog', null, { timeout: 5000 });
         await p.locator('#tablon .cerrar').click(); await queda('al cerrar el tablón', `/${r} ${nombre}`);
         if (t.apartados?.length > 1) { const x = t.apartados[1][0]; await abre(`${r}#${x}`); if (!(await p.waitForFunction((y) => { const c = document.querySelector(`#apartado-${y}, #cartelde-${y}[open]`)?.getBoundingClientRect().top; const b = document.querySelector('#contenido .cabeza').getBoundingClientRect(); return c >= (getComputedStyle(document.querySelector('#contenido .cabeza')).position === 'sticky' && b.top < 1 ? b.bottom : 0) && c < innerHeight * 0.7; }, x, { timeout: 4000 }).then(() => true, () => false))) mal(`no baja al apartado ${x}`); await p.evaluate(() => scrollTo(0, 0)); }
-        const a = LENGUAS[(i + 1) % 5]; await p.locator('#idioma').selectOption(a); await p.waitForFunction((x) => location.pathname === x, `/${a}/${t.id}/`, { timeout: 5000 });
+        const a = LENGUAS[(i + 1) % 5]; await p.locator('#idioma').click(); await p.locator(`#menu [lang=${a}]`).click(); await p.waitForFunction((x) => location.pathname === x, `/${a}/${t.id}/`, { timeout: 5000 });
         if (await p.evaluate(() => document.documentElement.lang) !== a) mal('el selector no cambia el idioma');
       } catch (e) { mal(`la escuela desde su dirección: ${e.message.split('\n')[0]} (${await ahora().catch(() => '')})`); }
       await p.close();

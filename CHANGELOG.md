@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.74.2 · 2026-12-26
+
+- El selector de idioma abre un menú con el aspecto de la escuela, como el de accesibilidad, en vez del desplegable del navegador. También en las páginas de los vídeos.
+- La persona del quiosco de prensa tiene el mismo tamaño que las de las aulas, en todas las pantallas; antes se veía bastante mayor.
+
 ## 1.74.1 · 2026-12-26
 
 - Las páginas de los vídeos ya no cuentan los errores que se corrigieron durante el trabajo.

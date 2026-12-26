@@ -208,8 +208,7 @@ export function videosPaginas({ RAIZ, apps, temas, idiomas, version, astros }) {
   const cabecera = (l) => suya.replace('href="#"', `href="/?lang=${l}"`)
     .replace(/<([a-z]+)([^>]*) data-ka="([^"]*)"([^>]*)>/g, (_, n, antes, ka, despues) => { let e = antes + despues; for (const x of ka.split(';')) { const [at, k] = x.split(':'); e = e.replace(new RegExp(` ${at}="[^"]*"`), '') + ` ${at}="${esc(texto(l, k))}"`; } return `<${n}${e}>`; })
     .replace(/ data-k="([^"]*)">[^<]*/g, (_, k) => `>${esc(texto(l, k))}`)
-    .replace(/(<span id="idioma-codigo"[^>]*>)ES/, `$1${l.toUpperCase()}`).replace(`<option value="${l}"`, `<option value="${l}" selected`)
-    .replace(/<option value="(\w+)"/g, (o, x) => `${o} data-ruta="{{${x}}}"`)
+    .replace(/(<span id="idioma-codigo"[^>]*>)ES/, `$1${l.toUpperCase()}`)
     .replace(/(<button type="button" id="tema" aria-label=")[^"]*/, `$1${esc(texto(l, 'ver_noche'))}`).replace('<span>Ver de noche</span>', `<span>${esc(texto(l, 'ver_noche'))}</span>`)
     .replace('<form role="search" id="buscador">', `<form role="search" id="buscador" action="/" data-lengua="${l}">`);
   const ruta = (id, l) => `videos/${id ? id + '/' : ''}${l === 'es' ? '' : l + '/'}`;
@@ -239,7 +238,7 @@ ${Object.keys(T).map((x) => `<link rel="alternate" hreflang="${x}" href="${SITIO
 <script>document.documentElement.dataset.tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro'; try { const a = JSON.parse(localStorage.getItem('bilateria-accesible')) || {}; for (const k of ['letra', 'espacio', 'calma']) if (a[k]) document.documentElement.dataset[k] = a[k]; } catch { /* sin nada guardado */ }</script>
 </head>
 <body class="dentro">
-${cabecera(l).replace(/{{(\w+)}}/g, (_, x) => `/${ruta(id, x)}`)}
+${cabecera(l)}
 <main>
 <section id="vista" style="--pared:${sala.pared};--letra:${sala.texto}">
 <div class="cabeza"><div class="franja"><a class="volver" href="/?lang=${l}#salon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg>${esc(idiomas[l]?.temas.salon.nombre || sala.nombre)}</a><div class="linea">${id ? `<p class="titulo-franja"><a href="/${ruta('', l)}">${T[l].como}</a></p>` : `<h2 class="titulo-franja">${T[l].como}</h2>`}<button type="button" class="acciones" id="acciones" aria-haspopup="true" aria-expanded="false" data-que="${esc(titulo)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg><span>${esc(texto(l, 'acciones'))}</span></button></div></div></div>

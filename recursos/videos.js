@@ -11,9 +11,6 @@
   $('#tema').addEventListener('click', () => ponTema(raiz.dataset.tema === 'oscuro' ? 'claro' : 'oscuro'));
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => ponTema(e.matches ? 'oscuro' : 'claro'));
 
-  const idioma = $('#idioma'), suyo = idioma.value;
-  idioma.addEventListener('change', () => { location.href = idioma.selectedOptions[0].dataset.ruta + location.hash; });
-  addEventListener('pageshow', () => { idioma.value = suyo; }); // al volver atrás, el de esta página
   $('#buscador').addEventListener('submit', (e) => { e.preventDefault(); const q = $('#q').value.trim(); if (q) location.href = `/?lang=${e.currentTarget.dataset.lengua}#buscar=${encodeURIComponent(q)}`; });
 
   let abridor = null;
@@ -24,7 +21,7 @@
   };
   const abrir = (b, ...dentro) => {
     menu.setAttribute('aria-label', b.getAttribute('aria-label') || b.textContent.trim());
-    menu.replaceChildren(...dentro); menu.showPopover(); abridor = b; b.setAttribute('aria-expanded', 'true'); situar(b); menu.querySelector('button').focus({ preventScroll: true });
+    menu.replaceChildren(...dentro); menu.showPopover(); abridor = b; b.setAttribute('aria-expanded', 'true'); situar(b); (menu.querySelector('[aria-current]') || menu.querySelector('button, a')).focus({ preventScroll: true });
   };
   menu.addEventListener('toggle', (e) => {
     if (e.newState !== 'closed' || !abridor) return;
@@ -45,6 +42,19 @@
         o.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONO.hecho}</svg>`; o.append(el('span', { role: 'status' }, T.copiado));
         setTimeout(() => { if (o.isConnected && menu.matches(':popover-open')) menu.hidePopover(); }, 1300);
       }));
+  });
+
+  // El idioma: cada uno es un enlace a esta página en él, que dice la propia página (hreflang)
+  const idioma = $('#idioma'), lenguas = idioma.dataset.lenguas.split(' ').map((x) => x.split(':'));
+  idioma.setAttribute('aria-label', `${idioma.title}: ${lenguas.find(([l]) => l === raiz.lang)[1]}, ${raiz.lang.toUpperCase()}`);
+  idioma.addEventListener('click', () => {
+    if (idioma === abridor) { menu.hidePopover(); return; }
+    abrir(idioma, ...lenguas.map(([l, nombre]) => {
+      const a = el('a', { class: 'lengua', lang: l, hreflang: l, href: new URL($(`link[hreflang=${l}]`).href).pathname + location.hash, ...(l === raiz.lang && { 'aria-current': 'page' }) });
+      a.innerHTML = '<svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'; a.append(el('span', {}, nombre));
+      a.addEventListener('click', () => menu.hidePopover());
+      return a;
+    }));
   });
 
   const ajustar = (k, v) => {

@@ -35,15 +35,16 @@ export const sol = `<svg class="sol" viewBox="-50 -50 100 100" aria-hidden="true
 export const luna = `<svg class="luna" viewBox="-50 -50 100 100" aria-hidden="true">` + c(0, 0, 36, '#1b2655') + p('M9-34.900A36 36 0 1 0 34.900 9A29 29 0 1 1 9-34.900z', '#fbeebc') +
   c(-25, 3, 4.500, '#e3cf8e') + c(-14, 22, 3.500, '#e3cf8e') + c(6, 30, 3, '#e3cf8e') + c(-24, -12, 2.500, '#e3cf8e') + '</svg>';
 
-// El quiosquero, detrás del mostrador del quiosco de prensa, entre estantes de revistas
-const revistas = (x, y) => ['#3f7fd0', '#e2574c', '#f2b632', '#3fa66b', '#8a5cc2', '#e2574c', '#3f7fd0'].map((color, i) =>
-  r(x + i * 8, y - 22 + (i % 3) * 2, 7, 22 - (i % 3) * 2, color, 1)).join('');
-export const quiosquero = `<svg class="quiosquero" viewBox="0 0 200 96" aria-hidden="true">` +
-  r(0, 0, 200, 96, '#f3e2b8') + r(0, 0, 200, 6, '#e6cf98') +
-  revistas(6, 34) + r(4, 34, 60, 4, '#b98549') + revistas(6, 68) + r(4, 68, 60, 4, '#b98549') +
-  revistas(138, 34) + r(136, 34, 60, 4, '#b98549') + revistas(138, 68) + r(136, 68, 60, 4, '#b98549') +
-  persona({ x: 100, y: 132, piel: PIEL.morena, pelo: PELO.negro, peinado: 'rizado', ropa: '#e2574c', mira: 0, gafas: true,
+// El quiosquero, detrás del mostrador del quiosco de prensa, entre estantes de revistas. La escena es más ancha de lo que se ve: la hoja
+// de estilos le da la altura con la escala de las aulas, para que la persona mida lo mismo que las de dentro, y el quiosco enseña lo que cabe
+const revistas = (x, y, n) => ['#3f7fd0', '#e2574c', '#f2b632', '#3fa66b', '#8a5cc2', '#e2574c', '#3f7fd0'].map((_, i, a) =>
+  r(x + i * 8, y - 22 + ((i + n) % 3) * 2, 7, 22 - ((i + n) % 3) * 2, a[(i + n * 2) % 7], 1)).join('');
+const montones = (x) => r(x, 80, 34, 8, '#fbf7ec', 1) + l(`M${x + 2} 83H${x + 32}M${x + 2} 85.500H${x + 26}`, '#9aa1ad', 1);
+export const quiosquero = `<svg class="quiosquero" viewBox="0 0 640 112" preserveAspectRatio="xMidYMax slice" aria-hidden="true">` +
+  r(0, 0, 640, 112, '#f3e2b8') + r(0, 0, 640, 6, '#e6cf98') +
+  [-4, -3, -2, -1, 0, 1, 2, 3].map((i) => { const x = i < 0 ? 284 + (i + 1) * 68 - 60 : 356 + i * 68; return [40, 76].map((y, k) => revistas(x + 2, y, i + 4 + k * 3) + r(x, y, 60, 4, '#b98549')).join(''); }).join('') +
+  persona({ x: 320, y: 142, piel: PIEL.morena, pelo: PELO.negro, peinado: 'rizado', ropa: '#e2574c', mira: 0, gafas: true,
     bi: [-24, -66, -30, -54], bd: [24, -66, 30, -54] }) +
-  r(0, 78, 200, 18, '#2f6b4a') + r(0, 78, 200, 4, '#4f8f6a') +
-  // Un montón de periódicos en el mostrador
-  r(150, 70, 34, 8, '#fbf7ec', 1) + l('M152 73H182M152 75.500H176', '#9aa1ad', 1) + `</svg>`;
+  r(0, 88, 640, 60, '#2f6b4a') + r(0, 88, 640, 4, '#4f8f6a') +
+  // Montones de periódicos en el mostrador
+  [120, 232, 366, 470].map(montones).join('') + '</svg>';

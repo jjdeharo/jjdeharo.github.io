@@ -80,6 +80,7 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
 - Los resultados del buscador salen en la conserjería (`dibujos/conserjeria.mjs`, ADR 23), que no está en la fachada ni es un aula. Mientras se
   escribe, `verBusqueda` solo cambia lo que cambia; la sala no se rehace.
 - «Todo» (`#todas`) es el vestíbulo (`dibujos/vestibulo.mjs`, ADR 24). Los grupos de letras se calculan solos: no hay que tocarlos al añadir recursos. El gato, Schrödinger, vive allí en una caja (`dibujos/caja.mjs`, ADR 28); su broma no se explica en ningún texto de la página.
+- Las personas de la portada van todas a la misma escala, la de las aulas (`--an` / 400). Un dibujo nuevo con personas fuera de un aula toma su altura de `--an`, como `.quiosquero`, y no del ancho de su caja.
 - Los dibujos van dentro de la página: las clases de sus piezas no pueden llamarse como las de la página (`.cabeza` es la barra fija de las aulas); llevan el nombre del dibujo delante (`dormido-cabeza`).
 - A cada recurso nuevo se le ponen en `buscar` (`datos/catalogo.json`) las palabras con que lo pediría un docente que no conoce su nombre («pasar lista», «hacer grupos»). Los sinónimos y las palabras de relleno están en `recursos/busqueda.js`; tras tocarlos, `node herramientas/busquedas.mjs --todo` (ADR 30).
 - El salón de actos (`#salon`, ADR 37) enseña los vídeos de `videos-ciencia`. Al publicar uno en YouTube: `node herramientas/videos.mjs ID`, su ficha en `datos/catalogo.json`
