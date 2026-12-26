@@ -269,6 +269,14 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     // al salir y volver a entrar, sugiere otra cosa
     const dijo = await p.locator('.bocadillo a').getAttribute('href').catch(() => '');
     // Se sale por la puerta, si la hay, por «Todas las aulas» y por el nombre de la escuela, y el gato del tejado sale de dentro de la torre y se sienta a su lado
+    // El letrero de «Salida» cabe entre la placa y la puerta, también con la letra más grande (ADR 17)
+    if (ancho > 1000) for (const sala of ['mates', 'todas', 'autor']) {
+      await p.evaluate((s) => va(s), sala); await p.waitForTimeout(200);
+      const pisa = await p.evaluate(() => { const raiz = document.documentElement, antes = raiz.dataset.letra, caja = (s) => document.querySelector('#contenido ' + s)?.getBoundingClientRect();
+        const malos = ['', '4'].filter((l) => { raiz.dataset.letra = l; const s = caja('.letrero-salida'), a = caja('.placa'), b = caja('.puerta-aula'); return !s || s.top < a.bottom || s.bottom > b.top; });
+        if (antes === undefined) delete raiz.dataset.letra; else raiz.dataset.letra = antes; return malos.length; });
+      if (pisa) mal(`${sala}: el letrero de «Salida» falta o se pisa con la placa o la puerta`);
+    }
     for (const salida of ['.salir-arriba', '#contenido .volver', 'header h1 a']) {
       await p.evaluate(() => { va('mates'); scrollTo(0, 0); }); await p.waitForTimeout(200);
       if (!(await p.locator(salida).isVisible())) continue;

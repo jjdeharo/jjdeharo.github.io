@@ -285,8 +285,14 @@ body { --casa: clamp(112px, 15vw - 52px, 212px); --aire: clamp(16px, 2vw, 28px);
 .placa { position: absolute; left: clamp(16px, 3vw, 44px); top: 8%; max-width: calc(100% - var(--alto-escena) * 1.6 - 60px); margin: 0; padding: 6px 16px 8px;
   border: 3px solid #1d2b4a; border-radius: 8px; background: #fffdf4; color: #1d2b4a; box-shadow: 0 5px 0 rgb(0 0 0 / .18);
   font-weight: 700; font-size: calc(clamp(1.2rem, 1.9vw, 1.9rem) * var(--tam-t)); line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
-.salir-arriba { position: absolute; left: calc(clamp(16px, 3vw, 44px) + 20px); bottom: 9.6%; height: 58%; display: flex; align-items: flex-end; gap: 8px; color: var(--letra); text-decoration: none; }
-.salir-arriba .puerta-aula { flex: none; height: 100%; width: calc(var(--alto-escena) * .58 * 98 / 168); }
+.salir-arriba { position: absolute; left: calc(clamp(16px, 3vw, 44px) + 20px); bottom: 9.6%; height: var(--alto-puerta); display: flex; align-items: flex-end; gap: 8px; color: var(--letra); text-decoration: none;
+  /* lo que queda bajo la placa (con su letra, que crece con el botón de accesibilidad) tras dejar sitio al letrero de «Salida» */
+  --alto-puerta: calc(var(--alto-escena) * .824 - clamp(1.2rem, 1.9vw, 1.9rem) * var(--tam-t) * 1.1 - .68rem * var(--tam) - 40px); }
+.salir-arriba .puerta-aula { flex: none; height: 100%; width: calc(var(--alto-puerta) * 98 / 168); }
+/* El letrero luminoso de «Salida», sobre la puerta de todas las salas (ADR 17); de noche brilla más */
+.letrero-salida { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); padding: 3px 7px 4px; border: 1.5px solid #d9f7e2; border-radius: 3px; background: #0c7a3d; color: #fff;
+  font-size: calc(.68rem * var(--tam)); font-weight: 800; line-height: 1; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 0 8px 1px #35d07a80; }
+[data-tema=oscuro] .letrero-salida { box-shadow: 0 0 14px 3px #35d07ab3; }
 .salir-arriba:hover .hoja > rect:first-child { fill: #c99659; }
 /* la hoja gira sobre las bisagras (a la izquierda) para dejar salir al gato */
 .puerta-aula .hoja { transform-box: fill-box; transform-origin: 0 50%; transition: transform .4s ease-in-out; }
@@ -482,7 +488,7 @@ body { --casa: clamp(112px, 15vw - 52px, 212px); --aire: clamp(16px, 2vw, 28px);
   .conserjeria ~ .cabeza h2, .conserjeria ~ .apps > .nota { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 /* El vestíbulo (ADR 24): la puerta de la calle, de dos hojas; la pared es clara aunque la franja sea verde */
-.salir-arriba .puerta-aula.calle { width: calc(var(--alto-escena) * .58 * 120 / 168); }
+.salir-arriba .puerta-aula.calle { width: calc(var(--alto-puerta) * 120 / 168); }
 .puerta-aula.calle .hoja + .hoja { transform-origin: 100% 50%; }
 .salir-arriba:hover .calle .hoja > path:first-child { fill: #3f9a63; }
 .apartados.letras button { min-width: 42px; padding-inline: 10px; }
@@ -1366,8 +1372,8 @@ body:has(.a-oscuras) > header::after { opacity: .91; } body:has(.a-oscuras) > he
 
 /* La puerta y el gato, al pie de la cartelera */
 .sal-rincon { grid-area: 2 / 1; position: relative; z-index: 2; display: flex; align-items: flex-end; gap: 14px; height: 98px; margin-bottom: 88px; --alto-escena: 166px; }
-.sal-rincon .salir-arriba { position: relative; left: auto; bottom: auto; height: 100%; }
-.sal-salida { position: absolute; bottom: calc(100% + 5px); left: 50%; transform: translateX(-50%); padding: 3px 7px 4px; border: 1.5px solid #d9f7e2; border-radius: 3px; background: #0c7a3d; color: #fff; font-size: .72rem; font-weight: 800; line-height: 1; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 0 10px 1px #35d07a99; }
+.sal-rincon .salir-arriba { position: relative; left: auto; bottom: auto; height: 100%; --alto-puerta: 96px; }
+.sal-rincon .letrero-salida { font-size: .72rem; box-shadow: 0 0 10px 1px #35d07a99; }
 .gato-aula.en-salon { position: static; flex: none; translate: none; visibility: visible; width: 52px; }
 .sal-rincon .bocadillo { position: relative; align-self: center; max-width: none; padding: 6px 10px 7px; font-size: calc(.88rem * var(--tam)); animation: entrar-en-sala .3s ease-out; }
 .sal-rincon .bocadillo::after { top: 60%; left: auto; right: 100%; margin: 0; border-top-color: transparent; border-right-color: #1d2b4a; }

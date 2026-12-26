@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.77.0 · 2026-12-26
+
+- Las puertas de todas las salas tienen su letrero luminoso de «Salida», como la del salón de actos; con el tema oscuro brilla más.
+
 ## 1.76.2 · 2026-12-26
 
 - En el móvil y la tableta, el salón de actos empieza por la cartelera; debajo van el vídeo y sus capítulos. El enlace de un vídeo sigue llevando directamente a él.

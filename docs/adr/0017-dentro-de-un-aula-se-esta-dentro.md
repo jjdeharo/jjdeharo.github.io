@@ -26,6 +26,10 @@ Juanjo eligió entre dos maquetas aplicadas sobre la página publicada (la otra 
   fachada («Todas las aulas»); el marco claro la separa de las paredes oscuras (la Biblioteca). Desde más de 1200 px,
   en medio hay un corcho con la frase del aula (la que en la fachada sale al pasar por encima) y cuántos recursos
   tiene. Por debajo, la placa cuelga del techo a media altura, como antes.
+- **El letrero de «Salida» (1.77.0).** Sobre la puerta de todas las salas, el mismo letrero verde del salón de actos (ADR 37),
+  a propuesta de Juanjo: es lo que hay en cualquier escuela y dice para qué sirve la puerta. No repite el «Todas las aulas» que
+  se quitó (ADR 18), que decía lo mismo que el botón de debajo. Es decorativo (`aria-hidden`). La puerta mide lo que queda bajo la
+  placa y el letrero (`--alto-puerta`), también con la letra agrandada. En la puerta de la fachada no va, porque por ella se entra.
 - **Desaparece el lateral** (`#lado`). Las fichas ocupan todo el ancho: cinco por fila en un portátil, en vez de tres.
 - **El plano de la escuela.** Al final, «Ir a otra aula»: la fachada en pequeño (tejado, plantas y césped), centrada,
   con el aula en la que se está encendida y las demás algo apagadas. Cada aula lleva a ella, y su puerta, a la fachada

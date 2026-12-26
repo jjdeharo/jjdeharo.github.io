@@ -94,9 +94,11 @@
   // La del vestíbulo es la de la calle, la verde de la fachada, vista desde dentro
   const PUERTA_CALLE = '<svg class="puerta-aula calle" viewBox="0 0 120 168" aria-hidden="true"><path d="M2 168V58Q2 0 60 0T118 58V168z" fill="#8c5a34"/><path d="M10 168V60Q10 8 60 8T110 60V168z" fill="#2b2230"/><g class="hoja"><path d="M10 168V60Q10 8 60 8V168z" fill="#2f7f4f"/><path d="M16 74V61Q16 15 56 14V74z" fill="var(--cielo-aula, #bfe4f6)"/><path d="M18 50H56M37 20V74" fill="none" stroke="#24633d" stroke-width="3"/><rect x="16" y="84" width="34" height="32" rx="2" fill="#24633d"/><rect x="16" y="124" width="34" height="32" rx="2" fill="#24633d"/><circle cx="55" cy="104" r="3.500" fill="#f2b632"/></g><g class="hoja"><path d="M110 168V60Q110 8 60 8V168z" fill="#2f7f4f"/><path d="M104 74V61Q104 15 64 14V74z" fill="var(--cielo-aula, #bfe4f6)"/><path d="M102 50H64M83 20V74" fill="none" stroke="#24633d" stroke-width="3"/><rect x="70" y="84" width="34" height="32" rx="2" fill="#24633d"/><rect x="70" y="124" width="34" height="32" rx="2" fill="#24633d"/><circle cx="65" cy="104" r="3.500" fill="#f2b632"/></g></svg>';
   // Y en medio, un corcho con de qué trata el aula y cuántos recursos tiene
+  const letreroSalida = () => el('span', { class: 'letrero-salida', 'aria-hidden': 'true' }, T('sal_salida'));
   function escena(t, n) {
     const salir = el('a', { class: 'salir-arriba', href: '#', title: T('todas_aulas') }, el('span', { class: 'oculto' }, T('todas_aulas')));
     salir.insertAdjacentHTML('afterbegin', t.dibujo === 'vestibulo' ? PUERTA_CALLE : PUERTA_AULA);
+    salir.append(letreroSalida());
     // al pulsarla, se abre y después se sale a la escuela, donde el gato sale de dentro de la torre de la campana
     salir.addEventListener('click', (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
@@ -430,7 +432,7 @@
       porLaPuerta = true; if (CALMA.matches) return;
       e.preventDefault(); callarSalon(); puerta.classList.add('abierta'); setTimeout(() => irA(''), 450);
     });
-    puerta.append(el('span', { class: 'sal-salida', 'aria-hidden': 'true' }, T('sal_salida')));
+    puerta.append(letreroSalida());
     const rincon = el('div', { class: 'sal-rincon' }, puerta);
     const sala = el('div', { class: 'sala-actos con-telon' },
       el('div', { class: 'sal-cartelera' }, el('h3', {}, T('sal_cartelera')), lista, general),
