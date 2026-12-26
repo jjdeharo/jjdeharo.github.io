@@ -1118,5 +1118,117 @@
     ]
    ]
   }
+ },
+ "mutaciones": {
+  "ca": {
+   "yt": "vjLjL3V3ih8",
+   "titulo": "Les mutacions: què canvia en el DNA, per què passa i com s'estén un canvi",
+   "segundos": 736,
+   "capitulos": [
+    [
+     0,
+     "El got de llet i una lletra del DNA"
+    ],
+    [
+     50,
+     "Què és una mutació: les gèniques"
+    ],
+    [
+     104,
+     "L'interruptor de la lactasa"
+    ],
+    [
+     158,
+     "Mutacions cromosòmiques"
+    ],
+    [
+     226,
+     "Mutacions genòmiques"
+    ],
+    [
+     308,
+     "Per què es produeixen"
+    ],
+    [
+     383,
+     "Somàtiques i germinals"
+    ],
+    [
+     432,
+     "Mutacions i càncer"
+    ],
+    [
+     489,
+     "L'atzar: l'experiment de Luria i Delbrück"
+    ],
+    [
+     552,
+     "La selecció natural i la llet"
+    ],
+    [
+     636,
+     "Ni bona ni dolenta per si mateixa"
+    ],
+    [
+     694,
+     "Fonts i crèdits"
+    ]
+   ]
+  },
+  "es": {
+   "yt": "3_FLto7XG3k",
+   "titulo": "Las mutaciones: qué cambia en el ADN, por qué ocurre y cómo se extiende un cambio",
+   "segundos": 763,
+   "capitulos": [
+    [
+     0,
+     "El vaso de leche y una letra del ADN"
+    ],
+    [
+     48,
+     "Qué es una mutación: las génicas"
+    ],
+    [
+     99,
+     "El interruptor de la lactasa"
+    ],
+    [
+     151,
+     "Mutaciones cromosómicas"
+    ],
+    [
+     220,
+     "Mutaciones genómicas"
+    ],
+    [
+     304,
+     "Por qué ocurren"
+    ],
+    [
+     379,
+     "Somáticas y germinales"
+    ],
+    [
+     435,
+     "Mutaciones y cáncer"
+    ],
+    [
+     498,
+     "El azar: el experimento de Luria y Delbrück"
+    ],
+    [
+     575,
+     "La selección natural y la leche"
+    ],
+    [
+     663,
+     "Ni buena ni mala por sí misma"
+    ],
+    [
+     721,
+     "Fuentes y créditos"
+    ]
+   ]
+  }
  }
 }

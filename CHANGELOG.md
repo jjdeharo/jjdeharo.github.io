@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.76.0 · 2026-12-26
+
+- Vídeo nuevo en el salón de actos: «Las mutaciones», en castellano y en catalán, con su página de modelos y referencias en los cinco idiomas.
+
 ## 1.75.1 · 2026-12-26
 
 - Las hormigas giran poco a poco al salir del hormiguero, en los cruces y en las cámaras; antes cambiaban de dirección de golpe.

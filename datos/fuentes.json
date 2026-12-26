@@ -3994,5 +3994,599 @@
     "en": "The main theme is played forwards and backwards at the same time, like the two strands of DNA, which run in opposite directions. Each letter is a note."
    }
   ]
+ },
+ "mutaciones": {
+  "secciones": [
+   {
+    "titulo": {
+     "es": "Libros de texto en abierto",
+     "ca": "Llibres de text en obert",
+     "gl": "Libros de texto en aberto",
+     "eu": "Testuliburu irekiak",
+     "en": "Open textbooks"
+    },
+    "citas": [
+     {
+      "es": "Clark, M. A., Douglas, M. y Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Secciones: <a href=\"https://openstax.org/books/biology-2e/pages/10-4-cancer-and-the-cell-cycle\">10.4</a>, <a href=\"https://openstax.org/books/biology-2e/pages/13-2-chromosomal-basis-of-inherited-disorders\">13.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-6-dna-repair\">14.6</a>, <a href=\"https://openstax.org/books/biology-2e/pages/18-2-formation-of-new-species\">18.2</a>.",
+      "ca": "Clark, M. A., Douglas, M. i Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Seccions: <a href=\"https://openstax.org/books/biology-2e/pages/10-4-cancer-and-the-cell-cycle\">10.4</a>, <a href=\"https://openstax.org/books/biology-2e/pages/13-2-chromosomal-basis-of-inherited-disorders\">13.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-6-dna-repair\">14.6</a>, <a href=\"https://openstax.org/books/biology-2e/pages/18-2-formation-of-new-species\">18.2</a>.",
+      "gl": "Clark, M. A., Douglas, M. e Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Seccións: <a href=\"https://openstax.org/books/biology-2e/pages/10-4-cancer-and-the-cell-cycle\">10.4</a>, <a href=\"https://openstax.org/books/biology-2e/pages/13-2-chromosomal-basis-of-inherited-disorders\">13.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-6-dna-repair\">14.6</a>, <a href=\"https://openstax.org/books/biology-2e/pages/18-2-formation-of-new-species\">18.2</a>.",
+      "eu": "Clark, M. A., Douglas, M. eta Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Atalak: <a href=\"https://openstax.org/books/biology-2e/pages/10-4-cancer-and-the-cell-cycle\">10.4</a>, <a href=\"https://openstax.org/books/biology-2e/pages/13-2-chromosomal-basis-of-inherited-disorders\">13.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-6-dna-repair\">14.6</a>, <a href=\"https://openstax.org/books/biology-2e/pages/18-2-formation-of-new-species\">18.2</a>.",
+      "en": "Clark, M. A., Douglas, M. and Choi, J. (2018). <i>Biology 2e</i>. OpenStax. Sections: <a href=\"https://openstax.org/books/biology-2e/pages/10-4-cancer-and-the-cell-cycle\">10.4</a>, <a href=\"https://openstax.org/books/biology-2e/pages/13-2-chromosomal-basis-of-inherited-disorders\">13.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/14-6-dna-repair\">14.6</a>, <a href=\"https://openstax.org/books/biology-2e/pages/18-2-formation-of-new-species\">18.2</a>."
+     },
+     {
+      "es": "Parker, N., Schneegurt, M., Tu, A.-H. T., Lister, P. y Forster, B. M. (2016). <i>Microbiology</i>. OpenStax. Sección <a href=\"https://openstax.org/books/microbiology/pages/11-5-mutations\">11.5</a>.",
+      "ca": "Parker, N., Schneegurt, M., Tu, A.-H. T., Lister, P. i Forster, B. M. (2016). <i>Microbiology</i>. OpenStax. Secció <a href=\"https://openstax.org/books/microbiology/pages/11-5-mutations\">11.5</a>.",
+      "gl": "Parker, N., Schneegurt, M., Tu, A.-H. T., Lister, P. e Forster, B. M. (2016). <i>Microbiology</i>. OpenStax. Sección <a href=\"https://openstax.org/books/microbiology/pages/11-5-mutations\">11.5</a>.",
+      "eu": "Parker, N., Schneegurt, M., Tu, A.-H. T., Lister, P. eta Forster, B. M. (2016). <i>Microbiology</i>. OpenStax. Atala: <a href=\"https://openstax.org/books/microbiology/pages/11-5-mutations\">11.5</a>.",
+      "en": "Parker, N., Schneegurt, M., Tu, A.-H. T., Lister, P. and Forster, B. M. (2016). <i>Microbiology</i>. OpenStax. Section <a href=\"https://openstax.org/books/microbiology/pages/11-5-mutations\">11.5</a>."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Bases de datos y organismos",
+     "ca": "Bases de dades i organismes",
+     "gl": "Bases de datos e organismos",
+     "eu": "Datu-baseak eta erakundeak",
+     "en": "Databases and organisations"
+    },
+    "citas": [
+     "<a href=\"https://www.rcsb.org/\">RCSB Protein Data Bank</a>.",
+     {
+      "es": "NCBI, RefSeq: <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NC_000002.12\">NC_000002.12</a> (cromosoma 2, GRCh38.p14); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NG_008104.2\">NG_008104.2</a>, <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_002299.4\">NM_002299.4</a> (<i>LCT</i>, lactasa); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NG_059281.1\">NG_059281.1</a>, <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000518.5\">NM_000518.5</a> (<i>HBB</i>, beta-globina); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000546.6\">NM_000546.6</a> (<i>TP53</i>).",
+      "ca": "NCBI, RefSeq: <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NC_000002.12\">NC_000002.12</a> (cromosoma 2, GRCh38.p14); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NG_008104.2\">NG_008104.2</a>, <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_002299.4\">NM_002299.4</a> (<i>LCT</i>, lactasa); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NG_059281.1\">NG_059281.1</a>, <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000518.5\">NM_000518.5</a> (<i>HBB</i>, beta-globina); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000546.6\">NM_000546.6</a> (<i>TP53</i>).",
+      "gl": "NCBI, RefSeq: <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NC_000002.12\">NC_000002.12</a> (cromosoma 2, GRCh38.p14); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NG_008104.2\">NG_008104.2</a>, <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_002299.4\">NM_002299.4</a> (<i>LCT</i>, lactase); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NG_059281.1\">NG_059281.1</a>, <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000518.5\">NM_000518.5</a> (<i>HBB</i>, beta-globina); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000546.6\">NM_000546.6</a> (<i>TP53</i>).",
+      "eu": "NCBI, RefSeq: <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NC_000002.12\">NC_000002.12</a> (2. kromosoma, GRCh38.p14); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NG_008104.2\">NG_008104.2</a>, <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_002299.4\">NM_002299.4</a> (<i>LCT</i>, laktasa); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NG_059281.1\">NG_059281.1</a>, <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000518.5\">NM_000518.5</a> (<i>HBB</i>, beta-globina); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000546.6\">NM_000546.6</a> (<i>TP53</i>).",
+      "en": "NCBI, RefSeq: <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NC_000002.12\">NC_000002.12</a> (chromosome 2, GRCh38.p14); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NG_008104.2\">NG_008104.2</a>, <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_002299.4\">NM_002299.4</a> (<i>LCT</i>, lactase); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NG_059281.1\">NG_059281.1</a>, <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000518.5\">NM_000518.5</a> (<i>HBB</i>, beta-globin); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000546.6\">NM_000546.6</a> (<i>TP53</i>)."
+     },
+     {
+      "es": "dbSNP, las variantes cercanas al gen de la lactasa: <a href=\"https://www.ncbi.nlm.nih.gov/snp/rs4988235\">rs4988235</a>, <a href=\"https://www.ncbi.nlm.nih.gov/snp/rs145946881\">rs145946881</a>, <a href=\"https://www.ncbi.nlm.nih.gov/snp/rs41380347\">rs41380347</a>, <a href=\"https://www.ncbi.nlm.nih.gov/snp/rs41525747\">rs41525747</a>.",
+      "ca": "dbSNP, les variants properes al gen de la lactasa: <a href=\"https://www.ncbi.nlm.nih.gov/snp/rs4988235\">rs4988235</a>, <a href=\"https://www.ncbi.nlm.nih.gov/snp/rs145946881\">rs145946881</a>, <a href=\"https://www.ncbi.nlm.nih.gov/snp/rs41380347\">rs41380347</a>, <a href=\"https://www.ncbi.nlm.nih.gov/snp/rs41525747\">rs41525747</a>.",
+      "gl": "dbSNP, as variantes próximas ao xene da lactase: <a href=\"https://www.ncbi.nlm.nih.gov/snp/rs4988235\">rs4988235</a>, <a href=\"https://www.ncbi.nlm.nih.gov/snp/rs145946881\">rs145946881</a>, <a href=\"https://www.ncbi.nlm.nih.gov/snp/rs41380347\">rs41380347</a>, <a href=\"https://www.ncbi.nlm.nih.gov/snp/rs41525747\">rs41525747</a>.",
+      "eu": "dbSNP, laktasaren genetik hurbil dauden aldaerak: <a href=\"https://www.ncbi.nlm.nih.gov/snp/rs4988235\">rs4988235</a>, <a href=\"https://www.ncbi.nlm.nih.gov/snp/rs145946881\">rs145946881</a>, <a href=\"https://www.ncbi.nlm.nih.gov/snp/rs41380347\">rs41380347</a>, <a href=\"https://www.ncbi.nlm.nih.gov/snp/rs41525747\">rs41525747</a>.",
+      "en": "dbSNP, the variants near the lactase gene: <a href=\"https://www.ncbi.nlm.nih.gov/snp/rs4988235\">rs4988235</a>, <a href=\"https://www.ncbi.nlm.nih.gov/snp/rs145946881\">rs145946881</a>, <a href=\"https://www.ncbi.nlm.nih.gov/snp/rs41380347\">rs41380347</a>, <a href=\"https://www.ncbi.nlm.nih.gov/snp/rs41525747\">rs41525747</a>."
+     },
+     {
+      "es": "ClinVar, las mutaciones de los ejemplos: <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/15333/\">15333</a>, <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/869230/\">869230</a>, <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/193106/\">193106</a>, <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/15418/\">15418</a>, <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/36308/\">36308</a>; <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/12353/\">12353</a> (<i>TP53</i>).",
+      "ca": "ClinVar, les mutacions dels exemples: <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/15333/\">15333</a>, <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/869230/\">869230</a>, <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/193106/\">193106</a>, <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/15418/\">15418</a>, <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/36308/\">36308</a>; <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/12353/\">12353</a> (<i>TP53</i>).",
+      "gl": "ClinVar, as mutacións dos exemplos: <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/15333/\">15333</a>, <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/869230/\">869230</a>, <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/193106/\">193106</a>, <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/15418/\">15418</a>, <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/36308/\">36308</a>; <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/12353/\">12353</a> (<i>TP53</i>).",
+      "eu": "ClinVar, adibideetako mutazioak: <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/15333/\">15333</a>, <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/869230/\">869230</a>, <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/193106/\">193106</a>, <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/15418/\">15418</a>, <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/36308/\">36308</a>; <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/12353/\">12353</a> (<i>TP53</i>).",
+      "en": "ClinVar, the mutations used as examples: <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/15333/\">15333</a>, <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/869230/\">869230</a>, <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/193106/\">193106</a>, <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/15418/\">15418</a>, <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/36308/\">36308</a>; <a href=\"https://www.ncbi.nlm.nih.gov/clinvar/variation/12353/\">12353</a> (<i>TP53</i>)."
+     },
+     {
+      "es": "Ensembl, la posición de los genes: <a href=\"https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000115850\"><i>LCT</i></a>, <a href=\"https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000076003\"><i>MCM6</i></a>, <a href=\"https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000133703\"><i>KRAS</i></a>, <a href=\"https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000141510\"><i>TP53</i></a>.",
+      "ca": "Ensembl, la posició dels gens: <a href=\"https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000115850\"><i>LCT</i></a>, <a href=\"https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000076003\"><i>MCM6</i></a>, <a href=\"https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000133703\"><i>KRAS</i></a>, <a href=\"https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000141510\"><i>TP53</i></a>.",
+      "gl": "Ensembl, a posición dos xenes: <a href=\"https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000115850\"><i>LCT</i></a>, <a href=\"https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000076003\"><i>MCM6</i></a>, <a href=\"https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000133703\"><i>KRAS</i></a>, <a href=\"https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000141510\"><i>TP53</i></a>.",
+      "eu": "Ensembl, geneen kokapena: <a href=\"https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000115850\"><i>LCT</i></a>, <a href=\"https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000076003\"><i>MCM6</i></a>, <a href=\"https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000133703\"><i>KRAS</i></a>, <a href=\"https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000141510\"><i>TP53</i></a>.",
+      "en": "Ensembl, gene positions: <a href=\"https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000115850\"><i>LCT</i></a>, <a href=\"https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000076003\"><i>MCM6</i></a>, <a href=\"https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000133703\"><i>KRAS</i></a>, <a href=\"https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000141510\"><i>TP53</i></a>."
+     },
+     {
+      "es": "UCSC Genome Browser, el tamaño, las bandas y los centrómeros de los cromosomas: <a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/\">GRCh38 (hg38)</a>.",
+      "ca": "UCSC Genome Browser, la mida, les bandes i els centròmers dels cromosomes: <a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/\">GRCh38 (hg38)</a>.",
+      "gl": "UCSC Genome Browser, o tamaño, as bandas e os centrómeros dos cromosomas: <a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/\">GRCh38 (hg38)</a>.",
+      "eu": "UCSC Genome Browser, kromosomen tamaina, bandak eta zentromeroak: <a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/\">GRCh38 (hg38)</a>.",
+      "en": "UCSC Genome Browser, chromosome sizes, bands and centromeres: <a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/\">GRCh38 (hg38)</a>."
+     },
+     {
+      "es": "<a href=\"https://viralzone.expasy.org/9\">ViralZone</a> (SIB), la forma de un virus que se inserta en el ADN.",
+      "ca": "<a href=\"https://viralzone.expasy.org/9\">ViralZone</a> (SIB), la forma d’un virus que s’insereix en el DNA.",
+      "gl": "<a href=\"https://viralzone.expasy.org/9\">ViralZone</a> (SIB), a forma dun virus que se insire no ADN.",
+      "eu": "<a href=\"https://viralzone.expasy.org/9\">ViralZone</a> (SIB), DNAn txertatzen den birus baten forma.",
+      "en": "<a href=\"https://viralzone.expasy.org/9\">ViralZone</a> (SIB), the shape of a virus that inserts itself into DNA."
+     },
+     {
+      "es": "Departamento de Agricultura de Estados Unidos, FoodData Central: <a href=\"https://fdc.nal.usda.gov/food-details/171265/nutrients\">composición de la leche entera</a>.",
+      "ca": "Departament d’Agricultura dels Estats Units, FoodData Central: <a href=\"https://fdc.nal.usda.gov/food-details/171265/nutrients\">composició de la llet sencera</a>.",
+      "gl": "Departamento de Agricultura dos Estados Unidos, FoodData Central: <a href=\"https://fdc.nal.usda.gov/food-details/171265/nutrients\">composición do leite enteiro</a>.",
+      "eu": "Estatu Batuetako Nekazaritza Saila, FoodData Central: <a href=\"https://fdc.nal.usda.gov/food-details/171265/nutrients\">esne osoaren osaera</a>.",
+      "en": "US Department of Agriculture, FoodData Central: <a href=\"https://fdc.nal.usda.gov/food-details/171265/nutrients\">composition of whole milk</a>."
+     },
+     {
+      "es": "<a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>, los contornos del mapa.",
+      "ca": "<a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>, els contorns del mapa.",
+      "gl": "<a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>, os contornos do mapa.",
+      "eu": "<a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>, maparen ingeradak.",
+      "en": "<a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>, the map outlines."
+     },
+     {
+      "es": "<a href=\"https://github.com/eeeeeric/rSalvador\">rSalvador</a> (Zheng), los recuentos de uno de los experimentos de Luria y Delbrück.",
+      "ca": "<a href=\"https://github.com/eeeeeric/rSalvador\">rSalvador</a> (Zheng), els recomptes d’un dels experiments de Luria i Delbrück.",
+      "gl": "<a href=\"https://github.com/eeeeeric/rSalvador\">rSalvador</a> (Zheng), os recontos dun dos experimentos de Luria e Delbrück.",
+      "eu": "<a href=\"https://github.com/eeeeeric/rSalvador\">rSalvador</a> (Zheng), Luria eta Delbrücken esperimentuetako baten zenbaketak.",
+      "en": "<a href=\"https://github.com/eeeeeric/rSalvador\">rSalvador</a> (Zheng), the counts from one of the Luria and Delbrück experiments."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Estructuras dibujadas, del Protein Data Bank",
+     "ca": "Estructures dibuixades, del Protein Data Bank",
+     "gl": "Estruturas debuxadas, do Protein Data Bank",
+     "eu": "Marraztutako egiturak, Protein Data Bank-ekoak",
+     "en": "Protein Data Bank structures used in the drawings"
+    },
+    "citas": [
+     {
+      "es": "<a href=\"https://www.rcsb.org/structure/1OCT\">1OCT</a> (la parte de Oct-1 que se une al ADN; Klemm y otros, 1994); <a href=\"https://www.rcsb.org/structure/1N4E\">1N4E</a> (un trozo de ADN con un dímero de timina; Park y otros, 2002); <a href=\"https://www.rcsb.org/structure/1AXO\">1AXO</a> (el derivado del benzopireno unido a una G; Feng y otros, 1997); <a href=\"https://www.rcsb.org/structure/3TS8\">3TS8</a> (la proteína p53 unida al ADN; Emamzadah y otros, 2011).",
+      "ca": "<a href=\"https://www.rcsb.org/structure/1OCT\">1OCT</a> (la part d’Oct-1 que s’uneix al DNA; Klemm i altres, 1994); <a href=\"https://www.rcsb.org/structure/1N4E\">1N4E</a> (un tros de DNA amb un dímer de timina; Park i altres, 2002); <a href=\"https://www.rcsb.org/structure/1AXO\">1AXO</a> (el derivat del benzopirè unit a una G; Feng i altres, 1997); <a href=\"https://www.rcsb.org/structure/3TS8\">3TS8</a> (la proteïna p53 unida al DNA; Emamzadah i altres, 2011).",
+      "gl": "<a href=\"https://www.rcsb.org/structure/1OCT\">1OCT</a> (a parte de Oct-1 que se une ao ADN; Klemm e outros, 1994); <a href=\"https://www.rcsb.org/structure/1N4E\">1N4E</a> (un anaco de ADN cun dímero de timina; Park e outros, 2002); <a href=\"https://www.rcsb.org/structure/1AXO\">1AXO</a> (o derivado do benzopireno unido a unha G; Feng e outros, 1997); <a href=\"https://www.rcsb.org/structure/3TS8\">3TS8</a> (a proteína p53 unida ao ADN; Emamzadah e outros, 2011).",
+      "eu": "<a href=\"https://www.rcsb.org/structure/1OCT\">1OCT</a> (Oct-1en DNAri lotzen zaion zatia; Klemm eta beste batzuk, 1994); <a href=\"https://www.rcsb.org/structure/1N4E\">1N4E</a> (timina-dimero bat duen DNA zati bat; Park eta beste batzuk, 2002); <a href=\"https://www.rcsb.org/structure/1AXO\">1AXO</a> (benzopirenoaren deribatua, G bati lotuta; Feng eta beste batzuk, 1997); <a href=\"https://www.rcsb.org/structure/3TS8\">3TS8</a> (p53 proteina, DNAri lotuta; Emamzadah eta beste batzuk, 2011).",
+      "en": "<a href=\"https://www.rcsb.org/structure/1OCT\">1OCT</a> (the part of Oct-1 that binds DNA; Klemm et al., 1994); <a href=\"https://www.rcsb.org/structure/1N4E\">1N4E</a> (a piece of DNA with a thymine dimer; Park et al., 2002); <a href=\"https://www.rcsb.org/structure/1AXO\">1AXO</a> (the benzopyrene derivative bound to a G; Feng et al., 1997); <a href=\"https://www.rcsb.org/structure/3TS8\">3TS8</a> (the p53 protein bound to DNA; Emamzadah et al., 2011)."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Otros textos sobre la réplica en placa",
+     "ca": "Altres textos sobre la rèplica en placa",
+     "gl": "Outros textos sobre a réplica en placa",
+     "eu": "Plaka-erreplikari buruzko beste testu batzuk",
+     "en": "Other texts on replica plating"
+    },
+    "citas": [
+     {
+      "es": "Cavalli-Sforza, L. L. (1957). <a href=\"https://digirepo.nlm.nih.gov/pdf/nlm:nlmuid-101584906X817-doc\">Indirect selection and origin of resistance</a>. En <i>Drug Resistance in Micro-organisms</i>. Ciba Foundation Symposium.",
+      "ca": "Cavalli-Sforza, L. L. (1957). <a href=\"https://digirepo.nlm.nih.gov/pdf/nlm:nlmuid-101584906X817-doc\">Indirect selection and origin of resistance</a>. A <i>Drug Resistance in Micro-organisms</i>. Ciba Foundation Symposium.",
+      "gl": "Cavalli-Sforza, L. L. (1957). <a href=\"https://digirepo.nlm.nih.gov/pdf/nlm:nlmuid-101584906X817-doc\">Indirect selection and origin of resistance</a>. En <i>Drug Resistance in Micro-organisms</i>. Ciba Foundation Symposium.",
+      "eu": "Cavalli-Sforza, L. L. (1957). <a href=\"https://digirepo.nlm.nih.gov/pdf/nlm:nlmuid-101584906X817-doc\">Indirect selection and origin of resistance</a>. In <i>Drug Resistance in Micro-organisms</i>. Ciba Foundation Symposium.",
+      "en": "Cavalli-Sforza, L. L. (1957). <a href=\"https://digirepo.nlm.nih.gov/pdf/nlm:nlmuid-101584906X817-doc\">Indirect selection and origin of resistance</a>. In <i>Drug Resistance in Micro-organisms</i>. Ciba Foundation Symposium."
+     },
+     {
+      "es": "Lederberg, J. <a href=\"https://collections.nlm.nih.gov/catalog/nlm:nlmuid-101584906X19324-doc\">Bacterial Genetics: Clones</a>. Texto de una conferencia de curso, National Library of Medicine.",
+      "ca": "Lederberg, J. <a href=\"https://collections.nlm.nih.gov/catalog/nlm:nlmuid-101584906X19324-doc\">Bacterial Genetics: Clones</a>. Text d’una conferència de curs, National Library of Medicine.",
+      "gl": "Lederberg, J. <a href=\"https://collections.nlm.nih.gov/catalog/nlm:nlmuid-101584906X19324-doc\">Bacterial Genetics: Clones</a>. Texto dunha conferencia de curso, National Library of Medicine.",
+      "eu": "Lederberg, J. <a href=\"https://collections.nlm.nih.gov/catalog/nlm:nlmuid-101584906X19324-doc\">Bacterial Genetics: Clones</a>. Ikastaro bateko hitzaldi baten testua, National Library of Medicine.",
+      "en": "Lederberg, J. <a href=\"https://collections.nlm.nih.gov/catalog/nlm:nlmuid-101584906X19324-doc\">Bacterial Genetics: Clones</a>. Course lecture, National Library of Medicine."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Planes de estudio",
+     "ca": "Plans d’estudi",
+     "gl": "Plans de estudo",
+     "eu": "Ikasketa-planak",
+     "en": "Curricula"
+    },
+    "citas": [
+     {
+      "es": "Real Decreto 243/2022, de 5 de abril, por el que se establecen la ordenación y las enseñanzas mínimas del Bachillerato. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>.",
+      "ca": "Reial decret 243/2022, de 5 d’abril, pel qual s’estableixen l’ordenació i els ensenyaments mínims del Batxillerat. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>.",
+      "gl": "Real decreto 243/2022, do 5 de abril, polo que se establecen a ordenación e as ensinanzas mínimas do bacharelato. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>.",
+      "eu": "243/2022 Errege Dekretua, apirilaren 5ekoa, Batxilergoaren antolamendua eta gutxieneko irakaskuntzak ezartzen dituena. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>.",
+      "en": "Royal Decree 243/2022, of 5 April, establishing the organisation and minimum content of Bachillerato (Spain). <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>."
+     },
+     {
+      "es": "Currículos de Bachillerato y pruebas de acceso a la universidad (PAU) de Biología.",
+      "ca": "Currículums de Batxillerat i proves d’accés a la universitat (PAU) de Biologia.",
+      "gl": "Currículos de Bacharelato e probas de acceso á universidade (PAU) de Bioloxía.",
+      "eu": "Batxilergoko curriculumak eta unibertsitatera sartzeko Biologiako probak (PAU).",
+      "en": "Bachillerato curricula and university entrance exams (PAU) in Biology."
+     }
+    ]
+   }
+  ],
+  "articulos": [
+   {
+    "doi": "10.1126/science.aag0299",
+    "cita": "Alexandrov, L. B., Ju, Y. S., Haase, K., Van Loo, P., Martincorena, I., Nik-Zainal, S., Totoki, Y., Fujimoto, A., Nakagawa, H., Shibata, T., Campbell, P. J., Vineis, P., Phillips, D. H. y Stratton, M. R. (2016). Mutational signatures associated with tobacco smoking in human cancer. <i>Science</i>, <i>354</i>(6312), 618–622.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/s41572-019-0143-7",
+    "cita": "Antonarakis, S. E., Skotko, B. G., Rafii, M. S., Strydom, A., Pape, S. E., Bianchi, D. W., Sherman, S. L. y Reeves, R. H. (2020). Down syndrome. <i>Nature Reviews Disease Primers</i>, <i>6</i>(1), 9.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1007/bf00217134",
+    "cita": "Avarello, R., Pedicini, A., Caiulo, A., Zuffardi, O. y Fraccaro, M. (1992). Evidence for an ancestral alphoid domain on the long arm of human chromosome 2. <i>Human Genetics</i>, <i>89</i>(2), 247–249.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1086/421051",
+    "cita": "Bersaglieri, T., Sabeti, P. C., Patterson, N., Vanderploeg, T., Schaffner, S. F., Drake, J. A., Rhodes, M., Reich, D. E. y Hirschhorn, J. N. (2004). Genetic Signatures of Strong Recent Positive Selection at the Lactase Gene. <i>The American Journal of Human Genetics</i>, <i>74</i>(6), 1111–1120.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nature19768",
+    "cita": "Blokzijl, F., de Ligt, J., Jager, M., Sasselli, V., Roerink, S., Sasaki, N., Huch, M., Boymans, S., Kuijk, E., Prins, P., Nijman, I. J., Martincorena, I., Mokry, M., Wiegerinck, C. L., Middendorp, S., Sato, T., Schwank, G., Nieuwenhuis, E. E. S., Verstegen, M. M. A., … van Boxtel, R. (2016). Tissue-specific mutation accumulation in human adult stem cells during life. <i>Nature</i>, <i>538</i>(7624), 260–264.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1073/pnas.0607187104",
+    "cita": "Burger, J., Kirchner, M., Bramanti, B., Haak, W. y Thomas, M. G. (2007). Absence of the lactase-persistence-associated allele in early Neolithic Europeans. <i>Proceedings of the National Academy of Sciences</i>, <i>104</i>(10), 3736–3741.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.cub.2020.08.033",
+    "cita": "Burger, J., Link, V., Blöcher, J., Schulz, A., Sell, C., Pochon, Z., Diekmann, Y., Žegarac, A., Hofmanová, Z., Winkelbach, L., Reyna-Blanco, C. S., Bieker, V., Orschiedt, J., Brinker, U., Scheu, A., Leuenberger, C., Bertino, T. S., Bollongino, R., Lidke, G., … Wegmann, D. (2020). Low Prevalence of Lactase Persistence in Bronze Age Europe Indicates Ongoing Strong Selection over the Last 3,000 Years. <i>Current Biology</i>, <i>30</i>(21), 4307–4315.e13.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41586-022-04618-z",
+    "cita": "Cagan, A., Baez-Ortega, A., Brzozowska, N., Abascal, F., Coorens, T. H. H., Sanders, M. A., Lawson, A. R. J., Harvey, L. M. R., Bhosle, S., Jones, D., Alcantara, R. E., Butler, T. M., Hooks, Y., Roberts, K., Anderson, E., Lunn, S., Flach, E., Spiro, S., Januszczak, I., … Martincorena, I. (2022). Somatic mutation rates scale with lifespan across mammals. <i>Nature</i>, <i>604</i>(7906), 517–524.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/nrg.2015.25",
+    "cita": "Carvalho, C. M. B. y Lupski, J. R. (2016). Mechanisms underlying structural variant formation in genomic disorders. <i>Nature Reviews Genetics</i>, <i>17</i>(4), 224–238.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.3390/v17030351",
+    "cita": "Chen, Y., Xiao, H., Zhou, J., Peng, Z., Peng, Y., Song, J., Zheng, J. y Liu, H. (2025). The In Situ Structure of T-Series T1 Reveals a Conserved Lambda-Like Tail Tip. <i>Viruses</i>, <i>17</i>(3), 351.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1093/molbev/msx108",
+    "cita": "Chiatante, G., Giannuzzi, G., Calabrese, F. M., Eichler, E. E. y Ventura, M. (2017). Centromere Destiny in Dicentric Chromosomes: New Insights from the Evolution of Human Chromosome 2 Ancestral Centromeric Region. <i>Molecular Biology and Evolution</i>, <i>34</i>(7), 1669–1681.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.274.5286.430",
+    "cita": "Denissenko, M. F., Pao, A., Tang, M.-S. y Pfeifer, G. P. (1996). Preferential Formation of Benzo[<i>a</i>]pyrene Adducts at Lung Cancer Mutational Hotspots in <i>P53</i>. <i>Science</i>, <i>274</i>(5286), 430–432.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.celrep.2019.07.001",
+    "cita": "Donehower, L. A., Soussi, T., Korkut, A., Liu, Y., Schultz, A., Cardenas, M., Li, X., Babur, O., Hsu, T.-K., Lichtarge, O., Weinstein, J. N., Akbani, R. y Wheeler, D. A. (2019). Integrated Analysis of TP53 Gene and Pathway Alterations in The Cancer Genome Atlas. <i>Cell Reports</i>, <i>28</i>(5), 1370–1384.e5.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1101/gr.9.7.629",
+    "cita": "Dulai, K. S., von Dornum, M., Mollon, J. D. y Hunt, D. M. (1999). The Evolution of Trichromatic Color Vision by Opsin Gene Duplication in New World and Old World Primates. <i>Genome Research</i>, <i>9</i>(7), 629–638.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/287560a0",
+    "cita": "Duncan, B. K. y Miller, J. H. (1980). Mutagenic deamination of cytosine residues in DNA. <i>Nature</i>, <i>287</i>(5782), 560–561.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1158/1541-7786.mcr-11-0351",
+    "cita": "Emamzadah, S., Tropia, L. y Halazonetis, T. D. (2011). Crystal Structure of a Multidomain Human p53 Tetramer Bound to the Natural <i>CDKN1A</i> (<i>p21</i>) p53-Response Element. <i>Molecular Cancer Research</i>, <i>9</i>(11), 1493–1499.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/ng826",
+    "cita": "Enattah, N. S., Sahi, T., Savilahti, E., Terwilliger, J. D., Peltonen, L. y Järvelä, I. (2002). Identification of a variant associated with adult-type hypolactasia. <i>Nature Genetics</i>, <i>30</i>(2), 233–237.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41586-022-05010-7",
+    "cita": "Evershed, R. P., Davey Smith, G., Roffet-Salque, M., Timpson, A., Diekmann, Y., Lyon, M. S., Cramp, L. J. E., Casanova, E., Smyth, J., Whelton, H. L., Dunne, J., Brychova, V., Šoberl, L., Gerbault, P., Gillis, R. E., Heyd, V., Johnson, E., Kendall, I., Manning, K., … Thomas, M. G. (2022). Dairying, diseases and the evolution of lactase persistence in Europe. <i>Nature</i>, <i>608</i>(7922), 336–345.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/nature07180",
+    "cita": "Evershed, R. P., Payne, S., Sherratt, A. G., Copley, M. S., Coolidge, J., Urem-Kotsu, D., Kotsakis, K., Özdoğan, M., Özdoğan, A. E., Nieuwenhuyse, O., Akkermans, P. M. M. G., Bailey, D., Andeescu, R.-R., Campbell, S., Farid, S., Hodder, I., Yalman, N., Özbaşaran, M., Bıçakcı, E., … Burton, M. M. (2008). Earliest date for milk use in the Near East and southeastern Europe linked to cattle herding. <i>Nature</i>, <i>455</i>(7212), 528–531.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nrg2146",
+    "cita": "Eyre-Walker, A. y Keightley, P. D. (2007). The distribution of fitness effects of new mutations. <i>Nature Reviews Genetics</i>, <i>8</i>(8), 610–618.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1101/gr.337602",
+    "cita": "Fan, Y., Linardopoulou, E., Friedman, C., Williams, E. y Trask, B. J. (2002). Genomic Structure and Evolution of the Ancestral Chromosome Fusion Site in 2q13–2q14.1 and Paralogous Regions on Other Human Chromosomes. <i>Genome Research</i>, <i>12</i>(11), 1651–1662.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1021/bi970069s",
+    "cita": "Feng, B., Gorin, A., Hingerty, B. E., Geacintov, N. E., Broyde, S. y Patel, D. J. (1997). Structural Alignment of the (+)-<i>trans-anti</i>-Benzo[<i>a</i>]pyrene-dG Adduct Positioned Opposite dC at a DNA Template−Primer Junction. <i>Biochemistry</i>, <i>36</i>(45), 13769–13779.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.cell.2011.07.045",
+    "cita": "Fu, Y. V., Yardimci, H., Long, D. T., Guainazzi, A., Bermudez, V. P., Hurwitz, J., van Oijen, A., Schärer, O. D. y Walter, J. C. (2011). Selective Bypass of a Lagging Strand Roadblock by the Eukaryotic Replicative DNA Helicase. <i>Cell</i>, <i>146</i>(6), 931–941.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1017/s0952523800174036",
+    "cita": "Govardovskii, V. I., Fyhrquist, N., Reuter, T., Kuzmin, D. G. y Donner, K. (2000). In search of the visual pigment template. <i>Visual Neuroscience</i>, <i>17</i>(4), 509–528.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.20411/pai.v10i1.763",
+    "cita": "Greenspan, N. S. y Kukan, E. (2024). Historical Highlight: The Luria-Delbrück Fluctuation Test – A Study of the Nature of Bacterial Mutations Conferring Resistance to Infection by Bacteriophage. <i>Pathogens and Immunity</i>, <i>10</i>(1), 12–18.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.1088547",
+    "cita": "Hacein-Bey-Abina, S., Von Kalle, C., Schmidt, M., McCormack, M. P., Wulffraat, N., Leboulch, P., Lim, A., Osborne, C. S., Pawliuk, R., Morillon, E., Sorensen, R., Forster, A., Fraser, P., Cohen, J. I., de Saint Basile, G., Alexander, I., Wintergerst, U., Frebourg, T., Aurias, A., … Cavazzana-Calvo, M. (2003). <i>LMO2</i>-Associated Clonal T Cell Proliferation in Two Patients after Gene Therapy for SCID-X1. <i>Science</i>, <i>302</i>(5644), 415–419.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/narcan/zcae038",
+    "cita": "Hale, A. y Moldovan, G.-L. (2024). Novel insights into the role of bisphenol A (BPA) in genomic instability. <i>NAR Cancer</i>, <i>6</i>(3), zcae038.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/35066065",
+    "cita": "Hassold, T. y Hunt, P. (2001). To err (meiotically) is human: the genesis of human aneuploidy. <i>Nature Reviews Genetics</i>, <i>2</i>(4), 280–291.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1088/1478-3975/aa8230",
+    "cita": "Holmes, C. M., Ghafari, M., Abbas, A., Saravanan, V. y Nemenman, I. (2017). Luria–Delbrück, revisited: the classic experiment does not rule out Lamarckian evolution. <i>Physical Biology</i>, <i>14</i>(5), 055004.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.88.20.9051",
+    "cita": "IJdo, J. W., Baldini, A., Ward, D. C., Reeders, S. T. y Wells, R. A. (1991). Origin of human chromosome 2: an ancestral telomere-telomere fusion. <i>Proceedings of the National Academy of Sciences</i>, <i>88</i>(20), 9051–9055.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1186/1471-2148-10-36",
+    "cita": "Itan, Y., Jones, B. L., Ingram, C. J., Swallow, D. M. y Thomas, M. G. (2010). A worldwide correlation of lactase persistence phenotype and genotypes. <i>BMC Evolutionary Biology</i>, <i>10</i>(1), 36.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1098/rstb.2009.0039",
+    "cita": "Jacobs, G. H. (2009). Evolution of colour vision in mammals. <i>Philosophical Transactions of the Royal Society B: Biological Sciences</i>, <i>364</i>(1531), 2957–2967.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nature24018",
+    "cita": "Jónsson, H., Sulem, P., Kehr, B., Kristmundsdottir, S., Zink, F., Hjartarson, E., Hardarson, M. T., Hjorleifsson, K. E., Eggertsson, H. P., Gudjonsson, S. A., Ward, L. D., Arnadottir, G. A., Helgason, E. A., Helgason, H., Gylfason, A., Jonasdottir, A., Jonasdottir, A., Rafnar, T., Frigge, M., … Stefansson, K. (2017). Parental influence on human germline de novo mutations in 1,548 trios from Iceland. <i>Nature</i>, <i>549</i>(7673), 519–522.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1007/s13258-016-0448-9",
+    "cita": "Kawamura, S. (2016). Color vision diversity and significance in primates inferred from genetic and field studies. <i>Genes &amp; Genomics</i>, <i>38</i>(9), 779–791.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1056/nejmra1510092",
+    "cita": "Kazazian, H. H., Jr. y Moran, J. V. (2017). Mobile DNA in Health and Disease. <i>New England Journal of Medicine</i>, <i>377</i>(4), 361–370.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/0092-8674(94)90231-3",
+    "cita": "Klemm, J. D., Rould, M. A., Aurora, R., Herr, W. y Pabo, C. O. (1994). Crystal structure of the Oct-1 POU domain bound to an octamer site: DNA recognition with tethered DNA-binding modules. <i>Cell</i>, <i>77</i>(1), 21–32.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.68.4.820",
+    "cita": "Knudson, A. G., Jr. (1971). Mutation and Cancer: Statistical Study of Retinoblastoma. <i>Proceedings of the National Academy of Sciences</i>, <i>68</i>(4), 820–823.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nature11396",
+    "cita": "Kong, A., Frigge, M. L., Masson, G., Besenbacher, S., Sulem, P., Magnusson, G., Gudjonsson, S. A., Sigurdsson, A., Jonasdottir, A., Jonasdottir, A., Wong, W. S. W., Sigurdsson, G., Walters, G. B., Steinberg, S., Helgason, H., Thorleifsson, G., Gudbjartsson, D. F., Helgason, A., Magnusson, O. T., … Stefansson, K. (2012). Rate of de novo mutations and the importance of father’s age to disease risk. <i>Nature</i>, <i>488</i>(7412), 471–475.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/nsmb.3227",
+    "cita": "Labrie, V., Buske, O. J., Oh, E., Jeremian, R., Ptak, C., Gasiūnas, G., Maleckas, A., Petereit, R., Žvirbliene, A., Adamonis, K., Kriukienė, E., Koncevičius, K., Gordevičius, J., Nair, A., Zhang, A., Ebrahimi, S., Oh, G., Šikšnys, V., Kupčinskas, L., … Petronis, A. (2016). Lactase nonpersistence is directed by DNA-variation-dependent epigenetic aging. <i>Nature Structural &amp; Molecular Biology</i>, <i>23</i>(6), 566–573.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1128/jb.63.3.399-406.1952",
+    "cita": "Lederberg, J. y Lederberg, E. M. (1952). Replica plating and indirect selection of bacterial mutants. <i>Journal of Bacteriology</i>, <i>63</i>(3), 399–406.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1093/plcell/koac130",
+    "cita": "Levy, A. A. y Feldman, M. (2022). Evolution and origin of bread wheat. <i>The Plant Cell</i>, <i>34</i>(7), 2549–2567.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1093/hmg/ddi418",
+    "cita": "Lewinsky, R. H., Jensen, T. G. K., Møller, J., Stensballe, A., Olsen, J. y Troelsen, J. T. (2005). T−13910 DNA variant associated with lactase persistence interacts with Oct-1 and stimulates lactase promoter activity in vitro. <i>Human Molecular Genetics</i>, <i>14</i>(24), 3945–3953.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/362709a0",
+    "cita": "Lindahl, T. (1993). Instability and decay of the primary structure of DNA. <i>Nature</i>, <i>362</i>(6422), 709–715.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/genetics/28.6.491",
+    "cita": "Luria, S. E. y Delbrück, M. (1943). Mutations of bacteria from virus sensitivity to virus resistance. <i>Genetics</i>, <i>28</i>(6), 491–511.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1126/science.1250092",
+    "cita": "Marcussen, T., Sandve, S. R., Heier, L., Spannagl, M., Pfeifer, M., The International Wheat Genome Sequencing Consortium, Jakobsen, K. S., Wulff, B. B. H., Steuernagel, B., Mayer, K. F. X., Olsen, O.-A., Rogers, J., Doležel, J., Pozniak, C., Eversole, K., Feuillet, C., Gill, B., Friebe, B., Lukaszewski, A. J., … Praud, S. (2014). Ancient hybridizations among the ancestral genomes of bread wheat. <i>Science</i>, <i>345</i>(6194), 1250092.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.cell.2017.09.042",
+    "cita": "Martincorena, I., Raine, K. M., Gerstung, M., Dawson, K. J., Haase, K., Van Loo, P., Davies, H., Stratton, M. R. y Campbell, P. J. (2017). Universal Patterns of Selection in Cancer and Somatic Tissues. <i>Cell</i>, <i>171</i>(5), 1029–1041.e21.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/nature16152",
+    "cita": "Mathieson, I., Lazaridis, I., Rohland, N., Mallick, S., Patterson, N., Roodenberg, S. A., Harney, E., Stewardson, K., Fernandes, D., Novak, M., Sirak, K., Gamba, C., Jones, E. R., Llamas, B., Dryomov, S., Pickrell, J., Arsuaga, J. L., de Castro, J. M. B., Carbonell, E., … Reich, D. (2015). Genome-wide patterns of selection in 230 ancient Eurasians. <i>Nature</i>, <i>528</i>(7583), 499–503.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1136/gutjnl-2019-318404",
+    "cita": "Misselwitz, B., Butter, M., Verbeke, K. y Fox, M. R. (2019). Update on lactose malabsorption and intolerance: pathogenesis, diagnosis and clinical management. <i>Gut</i>, <i>68</i>(11), 2080–2091.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/nrg3245",
+    "cita": "Nagaoka, S. I., Hassold, T. J. y Hunt, P. A. (2012). Human aneuploidy: mechanisms and new insights into an age-old problem. <i>Nature Reviews Genetics</i>, <i>13</i>(7), 493–504.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.2937147",
+    "cita": "Nathans, J., Thomas, D. y Hogness, D. S. (1986). Molecular Genetics of Human Color Vision: The Genes Encoding Blue, Green, and Red Pigments. <i>Science</i>, <i>232</i>(4747), 193–202.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.visres.2010.12.002",
+    "cita": "Neitz, J. y Neitz, M. (2011). The genetics of normal and defective color vision. <i>Vision Research</i>, <i>51</i>(7), 633–651.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.abj6987",
+    "cita": "Nurk, S., Koren, S., Rhie, A., Rautiainen, M., Bzikadze, A. V., Mikheenko, A., Vollger, M. R., Altemose, N., Uralsky, L., Gershman, A., Aganezov, S., Hoyt, S. J., Diekhans, M., Logsdon, G. A., Alonge, M., Antonarakis, S. E., Borchers, M., Bouffard, G. G., Brooks, S. Y., … Phillippy, A. M. (2022). The complete sequence of a human genome. <i>Science</i>, <i>376</i>(6588), 44–53.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.242422699",
+    "cita": "Park, H., Zhang, K., Ren, Y., Nadji, S., Sinha, N., Taylor, J.-S. y Kang, C. (2002). Crystal structure of a DNA decamer containing a <i>cis-syn</i> thymine dimer. <i>Proceedings of the National Academy of Sciences</i>, <i>99</i>(25), 15965–15970.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1186/s12864-022-08828-7",
+    "cita": "Poszewiecka, B., Gogolewski, K., Stankiewicz, P. y Gambin, A. (2022). Revised time estimation of the ancestral human chromosome 2 fusion. <i>BMC Genomics</i>, <i>23</i>(S6), 616.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1371/journal.pgen.1004525",
+    "cita": "Rands, C. M., Meader, S., Ponting, C. P. y Lunter, G. (2014). 8.2% of the Human Genome Is Constrained: Variation in Rates of Turnover across Functional Element Classes in the Human Lineage. <i>PLoS Genetics</i>, <i>10</i>(7), e1004525.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1371/journal.pbio.3000742",
+    "cita": "Segurel, L., Guarino-Vignon, P., Marchi, N., Lafosse, S., Laurent, R., Bon, C., Fabre, A., Hegay, T. y Heyer, E. (2020). Why and when was lactase persistence selected for? Insights from Central Asian herders and ancient DNA. <i>PLOS Biology</i>, <i>18</i>(6), e3000742.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1007/s00359-010-0568-7",
+    "cita": "Stavenga, D. G. (2010). On visual pigment templates and the spectral shape of invertebrate rhodopsins and metarhodopsins. <i>Journal of Comparative Physiology A</i>, <i>196</i>(11), 869–878.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/ng.2295",
+    "cita": "Sung, W.-K., Zheng, H., Li, S., Chen, R., Liu, X., Li, Y., Lee, N. P., Lee, W. H., Ariyaratne, P. N., Tennakoon, C., Mulawadi, F. H., Wong, K. F., Liu, A. M., Poon, R. T., Fan, S. T., Chan, K. L., Gong, Z., Hu, Y., Lin, Z., … Luk, J. M. (2012). Genome-wide survey of recurrent HBV integration in hepatocellular carcinoma. <i>Nature Genetics</i>, <i>44</i>(7), 765–769.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1101/2020.03.19.999144",
+    "cita": "Tang, W. y Liang, P. (2020). Identification and characterization of retro-DNAs, a new type of retrotransposons originated from DNA transposons, in primate genomes. <i>bioRxiv</i>.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/ng1946",
+    "cita": "Tishkoff, S. A., Reed, F. A., Ranciaro, A., Voight, B. F., Babbitt, C. C., Silverman, J. S., Powell, K., Mortensen, H. M., Hirbo, J. B., Osman, M., Ibrahim, M., Omar, S. A., Lema, G., Nyambo, T. B., Ghori, J., Bumpstead, S., Pritchard, J. K., Wray, G. A. y Deloukas, P. (2007). Convergent adaptation of human lactase persistence in Africa and Europe. <i>Nature Genetics</i>, <i>39</i>(1), 31–40.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.aaf9011",
+    "cita": "Tomasetti, C., Li, L. y Vogelstein, B. (2017). Stem cell divisions, somatic mutations, cancer etiology, and cancer prevention. <i>Science</i>, <i>355</i>(6331), 1330–1334.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1053/j.gastro.2003.09.031",
+    "cita": "Troelsen, J. T., Olsen, J., Møller, J. y Sjöström, H. (2003). An upstream polymorphism associated with lactase persistence has increased enhancer activity. <i>Gastroenterology</i>, <i>125</i>(6), 1686–1694.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1002/(sici)1520-6378(199908)24:4<243::aid-col5>3.0.co;2-3",
+    "cita": "Viénot, F., Brettel, H. y Mollon, J. D. (1999). Digital video colourmaps for checking the legibility of displays by dichromats. <i>Color Research &amp; Application</i>, <i>24</i>(4), 243–252.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.1235122",
+    "cita": "Vogelstein, B., Papadopoulos, N., Velculescu, V. E., Zhou, S., Diaz, L. A., Jr. y Kinzler, K. W. (2013). Cancer Genome Landscapes. <i>Science</i>, <i>339</i>(6127), 1546–1558.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1534/g3.117.300120",
+    "cita": "Zheng, Q. (2017). rSalvador: An R Package for the Fluctuation Experiment. <i>G3 Genes|Genomes|Genetics</i>, <i>7</i>(12), 3849–3856.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1128/jmbe.00161-23",
+    "cita": "Zheng, Q. (2024). What are we missing in teaching the Luria-Delbrück experiment? <i>Journal of Microbiology &amp; Biology Education</i>, <i>25</i>(1), e00161-23.",
+    "leido": "texto"
+   }
+  ],
+  "trabajo": [
+   [
+    {
+     "es": "Guion",
+     "ca": "Guió",
+     "gl": "Guión",
+     "eu": "Gidoia",
+     "en": "Script"
+    },
+    {
+     "es": "Claude Opus 5.6, revisado por Claude Fable 5.2",
+     "ca": "Claude Opus 5.6, revisat per Claude Fable 5.2",
+     "gl": "Claude Opus 5.6, revisado por Claude Fable 5.2",
+     "eu": "Claude Opus 5.6, Claude Fable 5.2k berrikusia",
+     "en": "Claude Opus 5.6, reviewed by Claude Fable 5.2"
+    }
+   ],
+   [
+    {
+     "es": "Dibujos y animación",
+     "ca": "Dibuixos i animació",
+     "gl": "Debuxos e animación",
+     "eu": "Marrazkiak eta animazioa",
+     "en": "Drawings and animation"
+    },
+    "Claude Fable 5.2"
+   ],
+   [
+    {
+     "es": "Revisión de las imágenes",
+     "ca": "Revisió de les imatges",
+     "gl": "Revisión das imaxes",
+     "eu": "Irudien berrikuspena",
+     "en": "Image review"
+    },
+    "Claude Opus 5.6"
+   ],
+   [
+    {
+     "es": "Música, compuesta por programa",
+     "ca": "Música, composta per programa",
+     "gl": "Música, composta por programa",
+     "eu": "Musika, programa bidez konposatua",
+     "en": "Music, composed by a program"
+    },
+    "Claude Opus 5.6"
+   ],
+   [
+    {
+     "es": "Voz",
+     "ca": "Veu",
+     "gl": "Voz",
+     "eu": "Ahotsa",
+     "en": "Voice"
+    },
+    "Gemini 3.8 Flash TTS"
+   ],
+   [
+    {
+     "es": "Traducción al catalán, automática y sin revisión profesional",
+     "ca": "Traducció al català, automàtica i sense revisió professional",
+     "gl": "Tradución ao catalán, automática e sen revisión profesional",
+     "eu": "Katalanerako itzulpena, automatikoa eta berrikuspen profesionalik gabea",
+     "en": "Automated translation into Catalan, without professional review"
+    },
+    {
+     "es": "Claude Opus 5.6, con una segunda lectura de GPT-6.2 Sol",
+     "ca": "Claude Opus 5.6, amb una segona lectura de GPT-6.2 Sol",
+     "gl": "Claude Opus 5.6, cunha segunda lectura de GPT-6.2 Sol",
+     "eu": "Claude Opus 5.6, GPT-6.2 Solen bigarren irakurketa batekin",
+     "en": "Claude Opus 5.6, with a second reading by GPT-6.2 Sol"
+    }
+   ]
+  ],
+  "detalles": [
+   {
+    "es": "La música toca una frase real de ADN, las ocho letras que acaban en la variante de la lactasa. Cuando esa letra cambia de C a T, cambia la última nota.",
+    "ca": "La música toca una frase real de DNA, les vuit lletres que acaben en la variant de la lactasa. Quan aquesta lletra canvia de C a T, canvia l’última nota.",
+    "gl": "A música toca unha frase real de ADN, as oito letras que acaban na variante da lactase. Cando esa letra cambia de C a T, cambia a última nota.",
+    "eu": "Musikak benetako DNA esaldi bat jotzen du: laktasaren aldaeran amaitzen diren zortzi letrak. Letra hori Ctik Tra aldatzen denean, azken nota aldatzen da.",
+    "en": "The music plays a real DNA phrase, the eight letters that end at the lactase variant. When that letter changes from C to T, the last note changes."
+   },
+   {
+    "es": "Las veinte placas del experimento de Luria y Delbrück (1943) llevan dibujadas las colonias que contaron en uno de sus ensayos, según los datos recogidos por Zheng (2017): once quedaron vacías y en una salieron 107.",
+    "ca": "Les vint plaques de l’experiment de Luria i Delbrück (1943) porten dibuixades les colònies que van comptar en un dels seus assajos, segons les dades recollides per Zheng (2017): onze van quedar buides i en una en van sortir 107.",
+    "gl": "As vinte placas do experimento de Luria e Delbrück (1943) levan debuxadas as colonias que contaron nun dos seus ensaios, segundo os datos recollidos por Zheng (2017): once quedaron baleiras e nunha saíron 107.",
+    "eu": "Luria eta Delbrücken esperimentuko (1943) hogei plaketan, haien saio batean zenbatu zituzten koloniak daude marraztuta, Zhengek (2017) jasotako datuen arabera: hamaika hutsik geratu ziren, eta batean 107 agertu ziren.",
+    "en": "The twenty plates in the Luria and Delbrück experiment (1943) show the colonies they counted in one of their trials, according to the data compiled by Zheng (2017): eleven were empty and one had 107."
+   }
+  ]
  }
 }
