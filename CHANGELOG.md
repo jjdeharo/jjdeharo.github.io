@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.77.1 · 2026-12-26
+
+- En el móvil, los botones de cada ficha (Abrir, Leer, Compartir…) quedan siempre a la vista, abajo; antes había que deslizar para encontrarlos.
+
 ## 1.77.0 · 2026-12-26
 
 - Las puertas de todas las salas tienen su letrero luminoso de «Salida», como la del salón de actos; con el tema oscuro brilla más.

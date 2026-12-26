@@ -319,6 +319,8 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       await p.evaluate((x) => { va(x); }, h); await p.waitForTimeout(900);
       const va = await p.evaluate(() => document.querySelector('#ficha[open]') && (document.querySelector('#ficha a[href*=pagekeeper]')?.href || ''));
       if (va === null || (si ? !/^https:\/\/pagekeeper\.github\.io\/#libro=https%3A.+&nombre=MIAE/.test(va) : va)) mal(`el botón de PageKeeper en ${h}: ${va}`);
+      // En el móvil, los botones de la ficha están a la vista al abrirla, sin deslizar (ADR 19)
+      if (ancho === 390 && !(await p.evaluate(() => { const b = document.querySelector('#ficha .ficha-botones').getBoundingClientRect(), t = document.querySelector('#ficha .ficha-texto > p').getBoundingClientRect(); return b.bottom <= innerHeight && t.bottom <= b.top; }))) mal(`en ${h}, los botones de la ficha no se ven al abrirla o tapan de qué trata`);
       await p.keyboard.press('Escape'); await p.waitForTimeout(200);
     }
     // Los documentos se leen en el lector (ADR 32): se abre desde la ficha, pasa página, busca, recuerda por dónde se iba y al cerrarlo se vuelve a ella

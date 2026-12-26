@@ -49,6 +49,10 @@ menú, y ampliar la ficha.
   compartir la página. Los apartados conservan su botón de compartir, pequeño, junto a su nombre.
 - Las tarjetas de los artículos del blog (en el buscador y en «Lo último») tampoco llevan botón: el artículo se
   comparte al leerlo. Dentro del tablón, en la portada, se quedan como estaban.
+- **En el móvil, los botones de la ficha están siempre a la vista** (26-12-2026, aprobado por Juanjo): fijos abajo, el principal a lo
+  ancho y los demás en una fila de iconos con su rótulo. En una pantalla de 317 × 566 px no se veían enteros en ninguna de las
+  206 fichas medidas. La imagen se alinea con el texto y no llega a la X, así que ya no lleva un hueco encima; con el móvil
+  apaisado, es más pequeña. En pantallas mayores, la ficha sigue igual.
 
 ## Alternativas descartadas
 
@@ -65,3 +69,4 @@ menú, y ampliar la ficha.
 de la aplicación que se cierre con Escape, que un enlace a una ficha y la sugerencia del gato la abran ampliada y que al cerrarla quede
 la dirección del aula, y que una etiqueta lleve a la ficha sin ampliarla; y elige varias desde «Acciones». A mano, con Playwright: Chrome a 1366 px,
 Firefox de noche y Safari en un móvil de 390 px.
+`npm run comprobar` mira también, a 390 px, que los botones se vean al abrir la ficha y no tapen de qué trata.

@@ -547,7 +547,22 @@ body { --casa: clamp(112px, 15vw - 52px, 212px); --aire: clamp(16px, 2vw, 28px);
 .abrir-app { background: #f3b73b; color: #1d2b4a; }
 .abrir-app:hover { background: #ffe08a; }
 .leer-pk, .avisar { color: inherit; } .leer-pk, .avisar, #ficha .ficha-botones .compartir { border-color: currentColor; }
-@media (max-width: 640px) { .ficha-imagen { padding-top: 44px; } .ficha-texto { padding: 14px 16px 18px; } .ficha-texto h2 { font-size: calc(1.25rem * var(--tam)); } }
+@media (max-width: 640px) {
+  /* La imagen, en el margen del texto y sin llegar a la X, que así no necesita un hueco encima */
+  .ficha-imagen { padding: 14px 62px 2px 16px; } .ficha-imagen .objeto { margin: 0; }
+  .ficha-texto { padding: 12px 16px 18px; } .ficha-texto h2 { font-size: calc(1.25rem * var(--tam)); }
+}
+/* En el móvil, los botones quedan siempre a la vista, abajo: el principal, a lo ancho; los demás, en una fila de iconos con su rótulo (ADR 19) */
+@media (max-width: 640px), (max-height: 480px) {
+  .ficha-texto { padding-bottom: 0; }
+  .ficha-botones { position: sticky; bottom: 0; z-index: 2; gap: 4px 6px; margin: 14px -16px 0; padding: 8px 12px 6px; border-top: 1px solid color-mix(in srgb, var(--tinta), transparent 80%); background: var(--hoja); }
+  .ficha-botones > * { flex: 1 1 40%; justify-content: center; }
+  .ficha-botones > .abrir-app, .ficha-botones > .leer-aqui { height: 44px; padding: 0 10px; }
+  .ficha-botones > .leer-pk:not(.leer-aqui), .ficha-botones > .avisar, #ficha .ficha-botones .compartir { flex: 1 1 0; min-width: min-content; flex-direction: column; justify-content: flex-start; gap: 3px; height: auto; min-height: 46px;
+    padding: 4px 2px; border: 0; border-radius: 8px; font-size: calc(.75rem * var(--tam)); font-weight: 600; line-height: 1.15; text-align: center; }
+}
+@media (max-height: 480px) { .ficha-imagen { padding-top: 12px; } .ficha-imagen .objeto { width: min(100%, 40svh); } .ficha-botones > :is(.abrir-app, .leer-aqui) { flex-basis: 20%; } }
+@media (max-width: 640px) { .ficha-botones > .abrir-app:not(:has(~ .leer-aqui)) { flex-basis: 100%; } }
 /* En las hojas del tablón, en su esquina; en la lista de todos, al final de cada fila */
 #tablon .notas li { position: relative; }
 #tablon .notas .compartir { position: absolute; top: 6px; right: 6px; z-index: 1; }
