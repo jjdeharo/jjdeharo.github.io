@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.77.4 · 2026-12-27
+
+- En el salón de actos, los botones de la voz van sobre la cortina, y el vídeo recupera su tamaño.
+
 ## 1.77.3 · 2026-12-27
 
 - En el salón de actos, el letrero de la voz se queda solo con los dos idiomas, sin rótulo.

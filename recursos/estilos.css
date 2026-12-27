@@ -1290,7 +1290,7 @@ footer p { margin: 0; text-align: center; }
 .objeto.o-video .captura { aspect-ratio: 1; object-fit: cover; }
 
 /* Por dentro. La pantalla es cuadrada, como los vídeos: su lado (--lado) es lo que deja la altura de la ventana */
-.sala-actos { --letrero: calc(30px + 22px * var(--tam)); --lado: clamp(280px, min(100svh - 268px - var(--letrero), 100vw - 700px), 1000px); --luz-sala: 1; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template: minmax(0, 1fr) auto / minmax(250px, 1fr) auto minmax(250px, 1fr);
+.sala-actos { --letrero: calc(6px + 18px * var(--tam)); --lado: clamp(280px, min(100svh - 268px, 100vw - 700px), 1000px); --luz-sala: 1; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template: minmax(0, 1fr) auto / minmax(250px, 1fr) auto minmax(250px, 1fr);
   gap: 0 clamp(14px, 2.2vw, 40px); min-height: calc(var(--lado) + var(--letrero) + 126px); padding: 0 clamp(16px, 3vw, 44px); color: #fff;
   background: linear-gradient(#0000 calc(100% - 92px), #3c0f1d calc(100% - 92px)), repeating-linear-gradient(90deg, #00000024 0 2px, #0000 2px 84px, #ffffff12 84px 86px), var(--pared); }
 /* Las luces: al empezar el vídeo se apaga poco a poco toda la página, también la barra de arriba, y solo queda la pantalla. Lo que hay a oscuras
@@ -1322,10 +1322,10 @@ body:has(.a-oscuras) > header::after { opacity: .91; } body:has(.a-oscuras) > he
 .a-oscuras :is(.sal-cartelera, .sal-programa):is(:hover, :focus-within), .cabeza.de-salon:has(~ .a-oscuras):is(:hover, :focus-within), .a-oscuras + .apps:is(:hover, :focus-within), body:has(.a-oscuras) footer:is(:hover, :focus-within) { filter: none; transition-duration: .3s; }
 
 .escenario { grid-area: 1 / 2 / 3 / 3; position: relative; z-index: 2; align-self: start; padding: 18px 34px 0; background: #1c0710; border: solid #e0ad45; border-width: 0 5px; }
-/* La voz del vídeo, en un letrero sobre la pantalla, por delante del telón. Con las luces apagadas se atenúa, y se enciende al ir a él */
-.letrero-voz { position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: var(--lado); height: var(--letrero); padding: 10px 0 8px; color: #ffe08a; font-size: min(1rem * var(--tam), max(13px, var(--lado) * .054)); font-weight: 600; line-height: 1.1; transition: filter 1.4s; }
-.voces { display: flex; flex: none; overflow: hidden; border: 2px solid #e0ad45; border-radius: 9px; background: #1c0710; }
-.voces button { min-height: calc(12px + 18px * var(--tam)); padding: 3px clamp(9px, var(--lado) * .045, 18px) 4px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; transition: background-color .2s, color .2s; }
+/* La voz del vídeo, sobre las ondas de la bambalina y por delante del telón. --letrero es lo que baja la pantalla para dejarle sitio, sin menguar. Con las luces apagadas se atenúa, y se enciende al ir a él */
+.letrero-voz { position: relative; z-index: 3; display: flex; align-items: flex-end; justify-content: center; width: var(--lado); height: var(--letrero); color: #ffe08a; font-size: min(1rem * var(--tam), max(13px, var(--lado) * .054)); font-weight: 600; line-height: 1.1; transition: filter 1.4s; }
+.voces { display: flex; flex: none; overflow: hidden; margin-bottom: 7px; box-shadow: 0 2px 6px #0009; border: 2px solid #e0ad45; border-radius: 9px; background: #1c0710; }
+.voces button { min-height: calc(8px + 18px * var(--tam)); padding: 2px clamp(9px, var(--lado) * .045, 18px) 3px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; transition: background-color .2s, color .2s; }
 .voces [aria-pressed=true] { background: #ffe08a; color: #2a0a15; } .voces button:focus-visible { outline-offset: -4px; }
 @media (hover: hover) { .voces button:not([aria-pressed=true]):hover { background: #7c1f38; } }
 .a-oscuras .letrero-voz { filter: brightness(.45); } .a-oscuras .letrero-voz:is(:hover, :has(:focus-visible)) { filter: none; transition-duration: .3s; }
@@ -1404,8 +1404,8 @@ body:has(.a-oscuras) > header::after { opacity: .91; } body:has(.a-oscuras) > he
   .cabeza.de-salon .franja { order: -4; }
   .cabeza.de-salon .linea { min-width: 0; flex-wrap: wrap; }
   .cabeza.de-salon .franja { transition: filter 1.4s; } .cabeza.de-salon:has(~ .a-oscuras) .franja { filter: brightness(.2); } .cabeza.de-salon:has(~ .a-oscuras) .franja:focus-within { filter: none; }
-  .voces button { min-height: calc(18px + 18px * var(--tam)); } .letrero-voz { padding-top: 14px; }
-  .sala-actos { --letrero: calc(40px + 22px * var(--tam)); --lado: min(100vw - 56px, 100svh - 210px); display: flex; flex-direction: column; min-height: 0; padding: 0 0 18px; gap: 16px; background: var(--pared); }
+  .voces button { min-height: calc(14px + 18px * var(--tam)); }
+  .sala-actos { --letrero: calc(18px + 18px * var(--tam)); --lado: min(100vw - 56px, 100svh - 210px); display: flex; flex-direction: column; min-height: 0; padding: 0 0 18px; gap: 16px; background: var(--pared); }
   /* El suelo empieza al pie del escenario, que está debajo de la cartelera y no a una altura fija */
   .sala-actos::after { content: ''; flex: none; order: 1; margin: -6px 0 -10px; box-shadow: 0 3000px 0 3000px #4d1424; }
   .escenario { align-self: center; padding: 14px 18px 0; }
