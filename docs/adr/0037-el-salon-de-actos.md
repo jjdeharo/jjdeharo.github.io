@@ -16,7 +16,10 @@ castellano y en catalán, cuadrados (1080 × 1080) y de entre 4 y 13 minutos.
   cortada, con el salón, más estrecho que el edificio, y la escalera por la que se baja, con su cartel fuera, bajo la valla de novedades. Las aulas no encogen. En tableta y en móvil, donde el quiosco va debajo del
   edificio, es la planta de abajo.
 - Por dentro no lleva la escena de las demás aulas: la sala **es** el reproductor. En el centro, la pantalla con su telón; a un lado, la
-  cartelera; al otro, el programa de mano, con los capítulos y la voz. Al empezar un vídeo se apagan las luces, y al parar se encienden.
+  cartelera; al otro, el programa de mano, con los capítulos. Al empezar un vídeo se apagan las luces, y al parar se encienden.
+- La **voz** (castellano o catalán) se elige en un letrero dentro del escenario, encima de la pantalla. Estaba en el programa de mano, donde no se veía, y en el móvil quedaba
+  debajo del vídeo; lo pidió Juanjo (27-12-2026). En el ordenador la pantalla mengua lo que ocupa el letrero, para que todo siga cabiendo. En la cartelera no la vería, en el móvil,
+  quien llega con el enlace de un vídeo. Con las luces apagadas se atenúa, pero se puede pulsar.
 - Hasta 1000 px de ancho todo va en una columna: cartelera, pantalla y programa de mano. La cartelera va delante porque lo primero es elegir; lo pidió
   Juanjo para el móvil (26-12-2026; antes empezaba por la pantalla). Con el enlace de un vídeo, la página baja sola hasta la pantalla.
 - La **cartelera va por temas**, que son los apartados de `datos/temas.json`, y se abre uno cada vez. El que no tiene vídeos no sale. Cada vídeo

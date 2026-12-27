@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.77.2 · 2026-12-27
+
+- En el salón de actos, el idioma de la voz (castellano o catalán) se elige en un letrero encima del vídeo; antes estaba en el programa de mano y, en el móvil, quedaba debajo del vídeo.
+
 ## 1.77.1 · 2026-12-26
 
 - En el móvil, los botones de cada ficha (Abrir, Leer, Compartir…) quedan siempre a la vista, abajo; antes había que deslizar para encontrarlos.

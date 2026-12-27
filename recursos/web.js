@@ -419,6 +419,8 @@
     let voz = LANG === 'ca' ? 'ca' : 'es', puesto = null;
     const de = (v) => v[voz] || v.es;
     const pantalla = el('div', { class: 'pantalla' });
+    // La voz, en un letrero encima de la pantalla: cambia también los títulos y las portadas de la cartelera
+    const letrero = el('div', { class: 'letrero-voz' });
     const telones = el('div', { class: 'telones', 'aria-hidden': 'true' }, el('i'), el('i'));
     // Las páginas de cómo se hacen los vídeos y sus fuentes (ADR 39), en el idioma de la web. Aparte, para no cortar el vídeo
     const comoSeHace = (id) => `/videos/${id ? id + '/' : ''}${LANG === 'es' ? '' : LANG + '/'}`;
@@ -436,7 +438,7 @@
     const rincon = el('div', { class: 'sal-rincon' }, puerta);
     const sala = el('div', { class: 'sala-actos con-telon' },
       el('div', { class: 'sal-cartelera' }, el('h3', {}, T('sal_cartelera')), lista, general),
-      el('div', { class: 'escenario' }, pantalla, el('div', { class: 'bambalina', 'aria-hidden': 'true' }), el('div', { class: 'tarima', 'aria-hidden': 'true' })),
+      el('div', { class: 'escenario' }, letrero, pantalla, el('div', { class: 'bambalina', 'aria-hidden': 'true' }), el('div', { class: 'tarima', 'aria-hidden': 'true' })),
       programa, rincon);
     sala.insertAdjacentHTML('beforeend', '<svg class="publico" viewBox="0 0 1600 110" aria-hidden="true">' + [-1600, 0, 1600].map((x) => `<use href="#d-publico" x="${x}" width="1600" height="110"/>`).join('') + '</svg>');
     // La cartelera, por temas (los apartados de datos/temas.json; el que no tiene vídeos no sale). Se abre uno y se ven los suyos, de lo
@@ -476,7 +478,8 @@
       const yt = el('a', { href: 'https://www.youtube.com/watch?v=' + d.yt, target: '_blank', rel: 'noopener' }); yt.innerHTML = icono('abrir'); yt.append(el('span', {}, T('sal_youtube')));
       const hecho = aPagina('', puesto.id, T('sal_hecho')); hecho.insertAdjacentHTML('afterbegin', icono('abrir'));
       programa.replaceChildren(el('h3', { id: 'sal-titulo', lang: voz }, d.titulo), el('p', {}, f.querySelector(':scope > span').textContent.replace(/^[^:]+: (.)/, (_, x) => x.toUpperCase())),
-        ...(voces.length > 1 ? [el('div', { class: 'voces', role: 'group', 'aria-label': T('sal_voz') }, ...voces)] : []), det, el('p', { class: 'sal-pie' }, hecho, yt, el('small', {}, T('sal_ia') + ' ' + T('sal_priv'))));
+        det, el('p', { class: 'sal-pie' }, hecho, yt, el('small', {}, T('sal_ia') + ' ' + T('sal_priv'))));
+      letrero.replaceChildren(...(voces.length > 1 ? [el('span', { id: 'sal-voz' }, T('sal_voz')), el('div', { class: 'voces', role: 'group', 'aria-labelledby': 'sal-voz' }, ...voces)] : []));
       marcarCapitulo();
     };
     // El reproductor de YouTube. Se habla con él por mensajes, los mismos que usa su programa, sin cargar ese programa en la página: así se
@@ -530,7 +533,7 @@
       const seguia = marco && !parado, n = de(puesto).capitulos.filter(([s]) => s <= tiempo + .3).length - 1;
       voz = l; if (tiempo > 0) tiempo = de(puesto).capitulos[n]?.[0] || 0;
       if (seguia) arrancar(tiempo); else cargar();
-      pintarCartelera(); pintarPrograma(); programa.querySelector('.voces [aria-pressed=true]')?.focus({ preventScroll: true });
+      pintarCartelera(); pintarPrograma(); letrero.querySelector('[aria-pressed=true]')?.focus({ preventScroll: true });
     };
     let correr = 0;
     // La dirección dice qué se ve: la sala, uno de sus temas o un vídeo. Sin vídeo, en la pantalla sigue el que haya

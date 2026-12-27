@@ -1290,8 +1290,8 @@ footer p { margin: 0; text-align: center; }
 .objeto.o-video .captura { aspect-ratio: 1; object-fit: cover; }
 
 /* Por dentro. La pantalla es cuadrada, como los vídeos: su lado (--lado) es lo que deja la altura de la ventana */
-.sala-actos { --lado: clamp(280px, min(100svh - 268px, 100vw - 700px), 1000px); --luz-sala: 1; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template: minmax(0, 1fr) auto / minmax(250px, 1fr) auto minmax(250px, 1fr);
-  gap: 0 clamp(14px, 2.2vw, 40px); min-height: calc(var(--lado) + 126px); padding: 0 clamp(16px, 3vw, 44px); color: #fff;
+.sala-actos { --letrero: calc(30px + 22px * var(--tam)); --lado: clamp(280px, min(100svh - 268px - var(--letrero), 100vw - 700px), 1000px); --luz-sala: 1; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template: minmax(0, 1fr) auto / minmax(250px, 1fr) auto minmax(250px, 1fr);
+  gap: 0 clamp(14px, 2.2vw, 40px); min-height: calc(var(--lado) + var(--letrero) + 126px); padding: 0 clamp(16px, 3vw, 44px); color: #fff;
   background: linear-gradient(#0000 calc(100% - 92px), #3c0f1d calc(100% - 92px)), repeating-linear-gradient(90deg, #00000024 0 2px, #0000 2px 84px, #ffffff12 84px 86px), var(--pared); }
 /* Las luces: al empezar el vídeo se apaga poco a poco toda la página, también la barra de arriba, y solo queda la pantalla. Lo que hay a oscuras
    se enciende al pasar por ello o al llegar con el teclado, para poder usarlo */
@@ -1322,6 +1322,14 @@ body:has(.a-oscuras) > header::after { opacity: .91; } body:has(.a-oscuras) > he
 .a-oscuras :is(.sal-cartelera, .sal-programa):is(:hover, :focus-within), .cabeza.de-salon:has(~ .a-oscuras):is(:hover, :focus-within), .a-oscuras + .apps:is(:hover, :focus-within), body:has(.a-oscuras) footer:is(:hover, :focus-within) { filter: none; transition-duration: .3s; }
 
 .escenario { grid-area: 1 / 2 / 3 / 3; position: relative; z-index: 2; align-self: start; padding: 18px 34px 0; background: #1c0710; border: solid #e0ad45; border-width: 0 5px; }
+/* La voz del vídeo, en un letrero sobre la pantalla, por delante del telón. Con las luces apagadas se atenúa, y se enciende al ir a él */
+.letrero-voz { position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; width: var(--lado); height: var(--letrero); padding: 10px 0 8px; container-type: inline-size; color: #ffe08a; font-size: min(1rem * var(--tam), max(13px, var(--lado) * .054)); font-weight: 600; line-height: 1.1; transition: filter 1.4s; }
+.voces { display: flex; flex: none; overflow: hidden; border: 2px solid #e0ad45; border-radius: 9px; background: #1c0710; }
+.voces button { min-height: calc(12px + 18px * var(--tam)); padding: 3px clamp(9px, var(--lado) * .045, 18px) 4px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; transition: background-color .2s, color .2s; }
+.voces [aria-pressed=true] { background: #ffe08a; color: #2a0a15; } .voces button:focus-visible { outline-offset: -4px; }
+@media (hover: hover) { .voces button:not([aria-pressed=true]):hover { background: #7c1f38; } }
+@container (max-width: 270px) { #sal-voz { display: none; } }
+.a-oscuras .letrero-voz { filter: brightness(.45); } .a-oscuras .letrero-voz:is(:hover, :has(:focus-visible)) { filter: none; transition-duration: .3s; }
 .pantalla { position: relative; width: var(--lado); height: var(--lado); background: #000; outline: 4px solid #fffdf4; }
 .pantalla iframe { display: block; width: 100%; height: 100%; border: 0; }
 .portada-video { display: block; position: relative; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; }
@@ -1329,7 +1337,7 @@ body:has(.a-oscuras) > header::after { opacity: .91; } body:has(.a-oscuras) > he
 .portada-video svg { position: absolute; inset: 50% auto auto 50%; width: 92px; translate: -50% -50%; border-radius: 50%; background: #1d2b4ae6; fill: #fff; box-shadow: 0 0 0 4px #fff; transition: scale .2s; }
 .portada-video:hover svg, .portada-video:focus-visible svg { scale: 1.1; } .portada-video:focus-visible { outline-offset: -6px; }
 /* El telón: abierto, sus dos hojas quedan recogidas a los lados de la pantalla */
-.telones { position: absolute; inset: -18px -34px 0; overflow: hidden; pointer-events: none; }
+.telones { position: absolute; inset: calc(-18px - var(--letrero)) -34px 0; overflow: hidden; pointer-events: none; }
 .telones i { --tela: repeating-linear-gradient(90deg, #8f1c31 0 9px, #b3283f 13px 20px, #cc3b50 24px 27px, #b3283f 31px 36px); position: absolute; top: 0; bottom: 0; left: 0; width: 50.5%; background: var(--tela); transform-origin: 0 0; box-shadow: 3px 0 10px #0008; transform: scaleX(var(--recogido)); transition: transform 1.5s cubic-bezier(.5, 0, .2, 1); --recogido: calc(26 / 284); }
 .telones i + i { left: auto; right: 0; transform-origin: 100% 0; box-shadow: -3px 0 10px #0008; }
 .con-telon .telones i { transform: none; transition-duration: .16s; }
@@ -1338,7 +1346,7 @@ body:has(.a-oscuras) > header::after { opacity: .91; } body:has(.a-oscuras) > he
 /* Siempre al mismo tamaño y repetido a los lados: si se ampliara con la ventana, se cortarían las cabezas de la última fila */
 .publico { --fila: 92px; position: absolute; z-index: 3; left: 50%; bottom: 0; translate: -50% 0; width: calc(var(--fila) * 1600 / 110); height: var(--fila); overflow: visible; pointer-events: none; }
 
-.sal-cartelera { grid-area: 1 / 1; position: relative; z-index: 2; align-self: start; display: flex; flex-direction: column; min-height: 0; max-height: calc(var(--lado) - 88px); margin-top: 18px; border: 6px solid #e0ad45; border-radius: 6px; background: #2a0a15; box-shadow: 0 4px 0 #0004; }
+.sal-cartelera { grid-area: 1 / 1; position: relative; z-index: 2; align-self: start; display: flex; flex-direction: column; min-height: 0; max-height: calc(var(--lado) + var(--letrero) - 88px); margin-top: 18px; border: 6px solid #e0ad45; border-radius: 6px; background: #2a0a15; box-shadow: 0 4px 0 #0004; }
 .sal-cartelera h3 { margin: 0; padding: 6px 12px 7px; background: #e0ad45; color: #2a0a15; font-size: calc(.95rem * var(--tam)); letter-spacing: .1em; text-transform: uppercase; text-align: center; }
 .temas-video { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #e0ad45 #0000; }
 .sal-como { flex: none; border-top: 1px solid #e0ad4566; } .sal-como a { display: block; padding: 8px 13px 9px 12px; color: #ffe08a; font-size: calc(.92rem * var(--tam)); line-height: 1.25; text-decoration: underline; text-underline-offset: 3px; }
@@ -1367,12 +1375,9 @@ body:has(.a-oscuras) > header::after { opacity: .91; } body:has(.a-oscuras) > he
 .temas-video .proximos summary { font-weight: 500; font-style: italic; }
 @media (hover: hover) { .cartel-video:not([aria-current]):hover { background: #7c1f38; } }
 
-.sal-programa { grid-area: 1 / 3 / 3 / 4; position: relative; z-index: 2; align-self: start; box-sizing: border-box; display: flex; flex-direction: column; max-height: calc(var(--lado) + 6px); margin-top: 18px; padding: 14px 16px 12px; background: #fffdf4; color: #1d2b4a; box-shadow: 0 4px 10px #0005; }
+.sal-programa { grid-area: 1 / 3 / 3 / 4; position: relative; z-index: 2; align-self: start; box-sizing: border-box; display: flex; flex-direction: column; max-height: calc(var(--lado) + var(--letrero) + 6px); margin-top: 18px; padding: 14px 16px 12px; background: #fffdf4; color: #1d2b4a; box-shadow: 0 4px 10px #0005; }
 .sal-programa h3 { margin: 0; font-size: calc(1.1rem * var(--tam-t)); line-height: 1.2; }
 .sal-programa > p { margin: 6px 0 0; font-size: calc(.92rem * var(--tam)); line-height: 1.35; }
-.voces { display: flex; gap: 6px; margin-top: 10px; }
-.voces button { padding: 5px 12px 6px; border: 2px solid #1d2b4a; border-radius: 7px; background: none; color: inherit; font: 500 calc(.86rem * var(--tam))/1.1 Lexend, sans-serif; cursor: pointer; }
-.voces [aria-pressed=true] { background: #1d2b4a; color: #fff; }
 .sal-programa details { display: flex; flex-direction: column; min-height: 0; margin-top: 10px; border-top: 1px solid #1d2b4a40; overflow-y: auto; scrollbar-width: thin; }
 .sal-programa summary { position: sticky; top: 0; padding: 8px 0 6px; background: #fffdf4; font-size: calc(.92rem * var(--tam)); font-weight: 700; cursor: pointer; }
 .sal-programa ol { margin: 0; padding: 0; list-style: none; }
@@ -1380,7 +1385,7 @@ body:has(.a-oscuras) > header::after { opacity: .91; } body:has(.a-oscuras) > he
 .sal-programa li small { font-size: 1em; color: #475573; font-variant-numeric: tabular-nums; }
 .sal-programa li [aria-current] { background: #ffe08a; font-weight: 700; } .sal-programa li [aria-current] small { color: inherit; }
 .sal-programa li button:focus-visible, .sal-programa summary:focus-visible { outline-offset: -3px; }
-@media (hover: hover) { .sal-programa li button:not([aria-current]):hover { background: #1d2b4a1a; } .voces button:not([aria-pressed=true]):hover { background: #1d2b4a1a; } }
+@media (hover: hover) { .sal-programa li button:not([aria-current]):hover { background: #1d2b4a1a; } }
 .sal-programa .sal-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 14px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #1d2b4a40; }
 .sal-pie a { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; } .sal-pie svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .sal-pie small { color: #475573; font-size: calc(.8rem * var(--tam)); }
@@ -1393,25 +1398,25 @@ body:has(.a-oscuras) > header::after { opacity: .91; } body:has(.a-oscuras) > he
 .sal-rincon .bocadillo { position: relative; align-self: center; max-width: none; padding: 6px 10px 7px; font-size: calc(.88rem * var(--tam)); animation: entrar-en-sala .3s ease-out; }
 .sal-rincon .bocadillo::after { top: 60%; left: auto; right: 100%; margin: 0; border-top-color: transparent; border-right-color: #1d2b4a; }
 .sala-actos + .apps { padding-top: 4px; }
-@media (min-width: 1001px) and (max-height: 700px) { .sal-rincon .salir-arriba { display: none; } .sal-rincon { height: 62px; } .sal-cartelera { max-height: calc(var(--lado) - 40px); } }
+@media (min-width: 1001px) and (max-height: 700px) { .sal-rincon .salir-arriba { display: none; } .sal-rincon { height: 62px; } .sal-cartelera { max-height: calc(var(--lado) + var(--letrero) - 40px); } }
 
 @media (max-width: 1000px) {
   .cabeza.de-salon .franja h2 { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
   .cabeza.de-salon .franja { order: -4; }
   .cabeza.de-salon .linea { min-width: 0; flex-wrap: wrap; }
   .cabeza.de-salon .franja { transition: filter 1.4s; } .cabeza.de-salon:has(~ .a-oscuras) .franja { filter: brightness(.2); } .cabeza.de-salon:has(~ .a-oscuras) .franja:focus-within { filter: none; }
-  .sala-actos { --lado: min(100vw - 56px, 100svh - 210px); display: flex; flex-direction: column; min-height: 0; padding: 0 0 18px; gap: 16px; background: var(--pared); }
+  .voces button { min-height: calc(18px + 18px * var(--tam)); } .letrero-voz { padding-top: 14px; }
+  .sala-actos { --letrero: calc(40px + 22px * var(--tam)); --lado: min(100vw - 56px, 100svh - 210px); display: flex; flex-direction: column; min-height: 0; padding: 0 0 18px; gap: 16px; background: var(--pared); }
   /* El suelo empieza al pie del escenario, que está debajo de la cartelera y no a una altura fija */
   .sala-actos::after { content: ''; flex: none; order: 1; margin: -6px 0 -10px; box-shadow: 0 3000px 0 3000px #4d1424; }
   .escenario { align-self: center; padding: 14px 18px 0; }
-  .telones { inset: -14px -18px 0; } .telones i { --recogido: .075; }
+  .telones { inset: calc(-14px - var(--letrero)) -18px 0; } .telones i { --recogido: .075; }
   .tarima { margin: 0 -120px; height: 16px; }
   .publico { --fila: 58px; position: relative; flex: none; margin: -30px 0 0; }
   .sal-cartelera { order: 0; } .escenario { order: 1; } .publico { order: 2; } .sal-programa { order: 3; } .sal-rincon { order: 4; }
   .sal-programa, .sal-cartelera { align-self: stretch; max-height: none; margin: 0 16px; } .sal-cartelera { margin-top: 16px; }
   .temas-video ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 2px 10px; }
   .cartel-video { min-height: 52px; } .temas-video summary { min-height: 46px; box-sizing: border-box; } .sal-programa li button { padding-block: 9px; }
-  .voces button { min-height: 40px; }
   .sal-rincon { height: auto; margin: 0 16px; }
   .sala-actos { --apagado: brightness(.33); } /* con el dedo no se pasa por encima: que se lea sin tocarlo */
 }
@@ -1419,11 +1424,11 @@ body:has(.a-oscuras) > header::after { opacity: .91; } body:has(.a-oscuras) > he
   body:has(.sala-actos) > header::before, body:has(.sala-actos) > header::after { bottom: -10px; }
   body:has(.sala-actos) #tema { width: 46px; height: 46px; }
   .sala-actos { --lado: min(100vw - 22px, 100svh - 190px); }
-  .escenario { padding: 10px 8px 0; border-width: 0 3px; } .telones { inset: -10px -8px 0; } .telones i { --recogido: .04; }
+  .escenario { padding: 10px 8px 0; border-width: 0 3px; } .telones { inset: calc(-10px - var(--letrero)) -8px 0; } .telones i { --recogido: .04; }
   .bambalina { height: 18px; background-size: 32px 18px, 32px 18px, auto; }
 }
 :root[data-calma] .telones i, :root[data-calma] .sala-actos::before { transition: none; }
-@media (prefers-reduced-motion: reduce) { .telones i, .sala-actos::before, body:has(.sala-actos) > header::after, #vista:has(.sala-actos), .cabeza.de-salon, .cabeza.de-salon .franja, .publico, .tarima, .bambalina, .telones, .escenario, .pantalla, .sal-cartelera, .sal-programa, .sal-rincon *, .sala-actos + .apps, body:has(.sala-actos) footer { transition: none; } .sal-rincon .bocadillo, .temas-video [open] > ul { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .telones i, .sala-actos::before, body:has(.sala-actos) > header::after, #vista:has(.sala-actos), .cabeza.de-salon, .cabeza.de-salon .franja, .publico, .tarima, .bambalina, .telones, .escenario, .pantalla, .letrero-voz, .voces button, .sal-cartelera, .sal-programa, .sal-rincon *, .sala-actos + .apps, body:has(.sala-actos) footer { transition: none; } .sal-rincon .bocadillo, .temas-video [open] > ul { animation: none; } }
 
 /* La portada en pantallas anchas (ADR 38): sin barra arriba. La escuela sube hasta el borde y cabe entera, con el salón; el título va en el cielo de la
    izquierda y el buscador, los botones y el sol, en el de la derecha. --izq y --der son el ancho libre a cada lado del tejado */
