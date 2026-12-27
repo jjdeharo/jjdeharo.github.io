@@ -17,8 +17,8 @@ castellano y en catalán, cuadrados (1080 × 1080) y de entre 4 y 13 minutos.
   edificio, es la planta de abajo.
 - Por dentro no lleva la escena de las demás aulas: la sala **es** el reproductor. En el centro, la pantalla con su telón; a un lado, la
   cartelera; al otro, el programa de mano, con los capítulos. Al empezar un vídeo se apagan las luces, y al parar se encienden.
-- La **voz** (castellano o catalán) se elige en un letrero dentro del escenario, encima de la pantalla. Estaba en el programa de mano, donde no se veía, y en el móvil quedaba
-  debajo del vídeo; lo pidió Juanjo (27-12-2026). Va sobre las ondas de la cortina, para que el vídeo conserve su tamaño (Juanjo, el mismo día): la pantalla solo baja unos píxeles. En la cartelera no la vería, en el móvil,
+- La **voz** (castellano o catalán) se elige en la cortina del escenario, encima de la pantalla. Estaba en el programa de mano, donde no se veía, y en el móvil quedaba
+  debajo del vídeo; lo pidió Juanjo (27-12-2026). Los dos idiomas son dos ondas más anchas de la propia cortina, con la elegida en dorado, para que el vídeo conserve su tamaño y su sitio (idea de Juanjo, el mismo día); la pantalla solo baja con la letra ampliada. En la cartelera no la vería, en el móvil,
   quien llega con el enlace de un vídeo. Con las luces apagadas se atenúa, pero se puede pulsar.
   No lleva rótulo («Voz del vídeo»): con el nombre de los idiomas ya se entiende (Juanjo, 27-12-2026).
 - Hasta 1000 px de ancho todo va en una columna: cartelera, pantalla y programa de mano. La cartelera va delante porque lo primero es elegir; lo pidió

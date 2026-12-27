@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.77.5 · 2026-12-27
+
+- En el salón de actos, los idiomas de la voz son dos ondas de la propia cortina, y el vídeo vuelve justo a donde estaba.
+
 ## 1.77.4 · 2026-12-27
 
 - En el salón de actos, los botones de la voz van sobre la cortina, y el vídeo recupera su tamaño.

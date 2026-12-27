@@ -419,7 +419,7 @@
     let voz = LANG === 'ca' ? 'ca' : 'es', puesto = null;
     const de = (v) => v[voz] || v.es;
     const pantalla = el('div', { class: 'pantalla' });
-    // La voz, en un letrero encima de la pantalla: cambia también los títulos y las portadas de la cartelera
+    // La voz, en dos ondas de la cortina, encima de la pantalla: cambia también los títulos y las portadas de la cartelera
     const letrero = el('div', { class: 'letrero-voz' });
     const telones = el('div', { class: 'telones', 'aria-hidden': 'true' }, el('i'), el('i'));
     // Las páginas de cómo se hacen los vídeos y sus fuentes (ADR 39), en el idioma de la web. Aparte, para no cortar el vídeo
