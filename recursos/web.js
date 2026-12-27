@@ -479,7 +479,7 @@
       const hecho = aPagina('', puesto.id, T('sal_hecho')); hecho.insertAdjacentHTML('afterbegin', icono('abrir'));
       programa.replaceChildren(el('h3', { id: 'sal-titulo', lang: voz }, d.titulo), el('p', {}, f.querySelector(':scope > span').textContent.replace(/^[^:]+: (.)/, (_, x) => x.toUpperCase())),
         det, el('p', { class: 'sal-pie' }, hecho, yt, el('small', {}, T('sal_ia') + ' ' + T('sal_priv'))));
-      letrero.replaceChildren(...(voces.length > 1 ? [el('span', { id: 'sal-voz' }, T('sal_voz')), el('div', { class: 'voces', role: 'group', 'aria-labelledby': 'sal-voz' }, ...voces)] : []));
+      letrero.replaceChildren(...(voces.length > 1 ? [el('div', { class: 'voces', role: 'group', 'aria-label': T('sal_voz') }, ...voces)] : []));
       marcarCapitulo();
     };
     // El reproductor de YouTube. Se habla con él por mensajes, los mismos que usa su programa, sin cargar ese programa en la página: así se

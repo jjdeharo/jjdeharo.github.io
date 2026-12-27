@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.77.3 · 2026-12-27
+
+- En el salón de actos, el letrero de la voz se queda solo con los dos idiomas, sin rótulo.
+
 ## 1.77.2 · 2026-12-27
 
 - En el salón de actos, el idioma de la voz (castellano o catalán) se elige en un letrero encima del vídeo; antes estaba en el programa de mano y, en el móvil, quedaba debajo del vídeo.
