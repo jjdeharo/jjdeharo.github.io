@@ -2734,6 +2734,11 @@
   "ancho": 1000,
   "alto": 1000
  },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-agentes-expandidos-1024x1024.jpg": {
+  "archivo": "89b76800468f.webp",
+  "ancho": 1000,
+  "alto": 1000
+ },
  "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-guia-de-vibe-coding-1024x1024.jpg": {
   "archivo": "d3c814318c94.webp",
   "ancho": 1000,
@@ -2769,6 +2774,16 @@
   "ancho": 1000,
   "alto": 625
  },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/01-tres-piezas-1024x768.png": {
+  "archivo": "84f0043812a2.webp",
+  "ancho": 1000,
+  "alto": 750
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/02-curiosidad-1024x982.png": {
+  "archivo": "e80aa3167089.webp",
+  "ancho": 1000,
+  "alto": 959
+ },
  "https://educacion.bilateria.org/wp-content/uploads/2026/12/02-ficha-vecino-v2-1024x640.jpg": {
   "archivo": "d498b97c8a64.webp",
   "ancho": 1000,
@@ -2794,15 +2809,35 @@
   "ancho": 1000,
   "alto": 723
  },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/03-oficio-1024x964.png": {
+  "archivo": "c928181fbbc1.webp",
+  "ancho": 1000,
+  "alto": 941
+ },
  "https://educacion.bilateria.org/wp-content/uploads/2026/12/04-bando-1024x640.jpg": {
   "archivo": "90850dccd90f.webp",
   "ancho": 1000,
   "alto": 625
  },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/04-medida-1024x512.png": {
+  "archivo": "2b4aed0f56a6.webp",
+  "ancho": 1000,
+  "alto": 500
+ },
  "https://educacion.bilateria.org/wp-content/uploads/2026/12/05-cronica-1024x640.jpg": {
   "archivo": "cbb3d603f3c6.webp",
   "ancho": 1000,
   "alto": 625
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/05-que-pieza-1024x768.png": {
+  "archivo": "cf89268eac5e.webp",
+  "ancho": 1000,
+  "alto": 750
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/06-eleccion-de-piezas.png": {
+  "archivo": "ce890024c74a.webp",
+  "ancho": 1000,
+  "alto": 1383
  },
  "https://educacion.bilateria.org/wp-content/uploads/2026/12/06-leyes-1024x640.jpg": {
   "archivo": "18041ec127d1.webp",

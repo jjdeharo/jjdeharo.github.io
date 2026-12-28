@@ -1,5 +1,16 @@
 [
  {
+  "titulo": "Agentes de IA que recuerdan, investigan y aprenden de sus errores",
+  "slug": "agentes-de-ia-que-recuerdan-investigan-y-aprenden-de-sus-errores",
+  "url": "https://educacion.bilateria.org/agentes-de-ia-que-recuerdan-investigan-y-aprenden-de-sus-errores",
+  "fecha": "2026-12-28",
+  "resumen": "Los agentes de IA olvidan cada sesión, dan por ciertas algunas suposiciones y repiten errores ya corregidos. «Agentes expandidos» reúne tres piezas gratuitas que lo remedian: Memoria, Curiosidad y Oficio. Se explica cómo funciona cada una, a qué agentes corresponde y cómo se montan con un solo prompt.",
+  "subtitulo": "Memoria, curiosidad y oficio para los agentes del ordenador",
+  "imagen": "4875-4874.jpg",
+  "ancho": 768,
+  "alto": 768
+ },
+ {
   "titulo": "Guía de vibe coding",
   "slug": "guia-de-vibe-coding",
   "url": "https://educacion.bilateria.org/guia-de-vibe-coding",
@@ -49,15 +60,5 @@
   "imagen": "4565-4575.jpg",
   "ancho": 768,
   "alto": 768
- },
- {
-  "titulo": "Sirena: diagramas para clase sin saber dibujar ni programar",
-  "slug": "sirena-diagramas-para-clase-sin-saber-dibujar-ni-programar",
-  "url": "https://educacion.bilateria.org/sirena-diagramas-para-clase-sin-saber-dibujar-ni-programar",
-  "fecha": "2026-11-26",
-  "resumen": "Sirena es un editor libre de diagramas Mermaid que funciona en el navegador, sin cuenta ni servidor. Permite pedir el código de un diagrama a un chat de IA, pegarlo y retocarlo a la vista sin conocer la sintaxis: orientación, colores, temas o fórmulas. El diagrama se descarga como imagen o PDF, se guarda en el navegador y se comparte con un enlace que lo lleva dentro.",
-  "imagen": "4484-4483.jpg",
-  "ancho": 768,
-  "alto": 403
  }
 ]

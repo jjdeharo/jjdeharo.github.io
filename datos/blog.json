@@ -1,5 +1,26 @@
 [
  {
+  "titulo": "Agentes de IA que recuerdan, investigan y aprenden de sus errores",
+  "slug": "agentes-de-ia-que-recuerdan-investigan-y-aprenden-de-sus-errores",
+  "url": "https://educacion.bilateria.org/agentes-de-ia-que-recuerdan-investigan-y-aprenden-de-sus-errores",
+  "fecha": "2026-12-28",
+  "resumen": "Los agentes de IA olvidan cada sesión, dan por ciertas algunas suposiciones y repiten errores ya corregidos. «Agentes expandidos» reúne tres piezas gratuitas que lo remedian: Memoria, Curiosidad y Oficio. Se explica cómo funciona cada una, a qué agentes corresponde y cómo se montan con un solo prompt.",
+  "etiquetas": [
+   "Agentes",
+   "Inteligencia Artificial",
+   "agentes de IA",
+   "automatización",
+   "Claude",
+   "curiosidad"
+  ],
+  "miniatura": "4875-4874.jpg",
+  "redes": {
+   "url": "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-agentes-expandidos.jpg",
+   "ancho": 1200,
+   "alto": 1200
+  }
+ },
+ {
   "titulo": "Guía de vibe coding",
   "slug": "guia-de-vibe-coding",
   "url": "https://educacion.bilateria.org/guia-de-vibe-coding",
