@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.79.2 · 2026-12-29
+
+- En las páginas de «El ADN recombinante», «Las mutaciones» y «La replicación del ADN», frases más claras sobre la música.
+
 ## 1.79.1 · 2026-12-29
 
 - En la página de «PCR y CRISPR», una frase más clara sobre la música.

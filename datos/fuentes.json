@@ -3987,11 +3987,11 @@
     "en": "It starts from a real paradox: Escherichia coli takes about 40 minutes to copy its DNA, yet it can divide every 20. The answer is that its grandmother started the copy."
    },
    {
-    "es": "El tema de la música suena a la vez del derecho y desde el final, como las dos hebras del ADN, que van en sentidos contrarios. Cada letra es una nota.",
-    "ca": "El tema de la música sona alhora del dret i des del final, com les dues cadenes del DNA, que van en sentits contraris. Cada lletra és una nota.",
-    "gl": "O tema da música soa á vez do dereito e desde o final, como as dúas febras do ADN, que van en sentidos contrarios. Cada letra é unha nota.",
-    "eu": "Musikaren gaia aldi berean entzuten da hasieratik eta amaieratik, DNAren bi harizpiak bezala, kontrako noranzkoetan baitoaz. Letra bakoitza nota bat da.",
-    "en": "The main theme is played forwards and backwards at the same time, like the two strands of DNA, which run in opposite directions. Each letter is a note."
+    "es": "Música basada en el ADN: a cada letra (A, C, G y T) le corresponde una nota. La melodía suena a la vez hacia delante y hacia atrás, como las dos hebras.",
+    "ca": "Música basada en el DNA: a cada lletra (A, C, G i T) li correspon una nota. La melodia sona alhora cap endavant i cap enrere, com les dues cadenes.",
+    "gl": "Música baseada no ADN: a cada letra (A, C, G e T) correspóndelle unha nota. A melodía soa á vez cara adiante e cara atrás, como as dúas febras.",
+    "eu": "DNAn oinarritutako musika: letra bakoitzari (A, C, G eta T) nota bat dagokio. Doinua aldi berean aurrera eta atzera entzuten da, bi harizpiak bezala.",
+    "en": "Music based on DNA: each letter (A, C, G and T) has its own note. The melody plays forwards and backwards at once, like the two strands."
    }
   ]
  },
@@ -4574,11 +4574,11 @@
   ],
   "detalles": [
    {
-    "es": "La música toca una frase real de ADN, las ocho letras que acaban en la variante de la lactasa. Cuando esa letra cambia de C a T, cambia la última nota.",
-    "ca": "La música toca una frase real de DNA, les vuit lletres que acaben en la variant de la lactasa. Quan aquesta lletra canvia de C a T, canvia l’última nota.",
-    "gl": "A música toca unha frase real de ADN, as oito letras que acaban na variante da lactase. Cando esa letra cambia de C a T, cambia a última nota.",
-    "eu": "Musikak benetako DNA esaldi bat jotzen du: laktasaren aldaeran amaitzen diren zortzi letrak. Letra hori Ctik Tra aldatzen denean, azken nota aldatzen da.",
-    "en": "The music plays a real DNA phrase, the eight letters that end at the lactase variant. When that letter changes from C to T, the last note changes."
+    "es": "Música basada en el ADN: a cada letra (A, C, G y T) le corresponde una nota. Cuando hay una mutación, cambia una nota.",
+    "ca": "Música basada en el DNA: a cada lletra (A, C, G i T) li correspon una nota. Quan hi ha una mutació, canvia una nota.",
+    "gl": "Música baseada no ADN: a cada letra (A, C, G e T) correspóndelle unha nota. Cando hai unha mutación, cambia unha nota.",
+    "eu": "DNAn oinarritutako musika: letra bakoitzari (A, C, G eta T) nota bat dagokio. Mutazio bat dagoenean, nota bat aldatzen da.",
+    "en": "Music based on DNA: each letter (A, C, G and T) has its own note. When there is a mutation, one note changes."
    },
    {
     "es": "Las veinte placas del experimento de Luria y Delbrück (1943) llevan dibujadas las colonias que contaron en uno de sus ensayos, según los datos recogidos por Zheng (2017): once quedaron vacías y en una salieron 107.",
@@ -5008,11 +5008,11 @@
   ],
   "detalles": [
    {
-    "es": "La música toca el sitio de corte de EcoRI: cada letra de GAATTC es una nota, y la otra hebra suena debajo, en sentido contrario. El corte es un silencio, y la ligasa, una nota larga que lo tapa.",
-    "ca": "La música toca el lloc de tall d’EcoRI: cada lletra de GAATTC és una nota, i l’altra cadena sona a sota, en sentit contrari. El tall és un silenci, i la ligasa, una nota llarga que el tapa.",
-    "gl": "A música toca o sitio de corte de EcoRI: cada letra de GAATTC é unha nota, e a outra febra soa debaixo, en sentido contrario. O corte é un silencio, e a ligase, unha nota longa que o tapa.",
-    "eu": "Musikak EcoRIren mozketa-lekua jotzen du: GAATTCren letra bakoitza nota bat da, eta beste harizpia azpian entzuten da, kontrako noranzkoan. Mozketa isilune bat da, eta ligasa, hura estaltzen duen nota luze bat.",
-    "en": "The music plays the EcoRI cut site: each letter of GAATTC is a note, and the other strand sounds underneath, in the opposite direction. The cut is a silence, and the ligase is a long note that covers it."
+    "es": "Música basada en el ADN: a cada letra (A, C, G y T) le corresponde una nota. Cuando la enzima corta el ADN, la melodía también se corta.",
+    "ca": "Música basada en el DNA: a cada lletra (A, C, G i T) li correspon una nota. Quan l’enzim talla el DNA, la melodia també es talla.",
+    "gl": "Música baseada no ADN: a cada letra (A, C, G e T) correspóndelle unha nota. Cando o encima corta o ADN, a melodía tamén se corta.",
+    "eu": "DNAn oinarritutako musika: letra bakoitzari (A, C, G eta T) nota bat dagokio. Entzimak DNA mozten duenean, doinua ere eten egiten da.",
+    "en": "Music based on DNA: each letter (A, C, G and T) has its own note. When the enzyme cuts the DNA, the melody is cut too."
    },
    {
     "es": "El gen que recorre la escena de los intrones es la secuencia real del de la insulina humana, con sus 1431 letras. Traducida sin quitar los intrones, da lo que se ve: 62 aminoácidos correctos, 42 equivocados y una señal de fin.",
