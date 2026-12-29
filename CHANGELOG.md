@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.78.2 · 2026-12-29
+
+- Se quita «Cuadernos RAG», retirado.
+
 ## 1.78.1 · 2026-12-29
 
 - Se quita «Creador de prompts», una herramienta antigua que los asistentes de IA ya hacen innecesaria.
