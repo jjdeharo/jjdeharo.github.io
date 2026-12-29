@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.79.1 · 2026-12-29
+
+- En la página de «PCR y CRISPR», una frase más clara sobre la música.
+
 ## 1.79.0 · 2026-12-29
 
 - Vídeo nuevo en el salón de actos: «PCR y CRISPR», en castellano y en catalán, con su página de modelos y referencias en los cinco idiomas.

@@ -5447,11 +5447,11 @@
   ],
   "detalles": [
    {
-    "es": "La música toca CTGAG, el sitio que reconoce la enzima, con una nota para cada letra. En la persona enferma suena CTGTG. Al final la letra sigue cambiada y las notas son las mismas: lo que cambia son los acordes de debajo.",
-    "ca": "La música toca CTGAG, el lloc que reconeix l’enzim, amb una nota per a cada lletra. En la persona malalta sona CTGTG. Al final la lletra continua canviada i les notes són les mateixes: el que canvia són els acords de sota.",
-    "gl": "A música toca CTGAG, o sitio que recoñece o encima, cunha nota para cada letra. Na persoa enferma soa CTGTG. Ao final a letra segue cambiada e as notas son as mesmas: o que cambia son os acordes de debaixo.",
-    "eu": "Musikak CTGAG jotzen du, entzimak ezagutzen duen tokia, letra bakoitzeko nota batekin. Pertsona gaixoarengan CTGTG entzuten da. Amaieran letrak aldatuta jarraitzen du eta notak berberak dira: aldatzen direnak azpiko akordeak dira.",
-    "en": "The music plays CTGAG, the site the enzyme recognises, with one note for each letter. In the person with the disease it plays CTGTG. At the end the letter is still changed and the notes are the same: what changes is the chords underneath."
+    "es": "Música basada en el propio gen: a cada letra del ADN (A, C, G y T) le corresponde una nota.",
+    "ca": "Música basada en el mateix gen: a cada lletra del DNA (A, C, G i T) li correspon una nota.",
+    "gl": "Música baseada no propio xene: a cada letra do ADN (A, C, G e T) correspóndelle unha nota.",
+    "eu": "Genean bertan oinarritutako musika: DNAren letra bakoitzari (A, C, G eta T) nota bat dagokio.",
+    "en": "Music based on the gene itself: each DNA letter (A, C, G and T) has its own note."
    },
    {
     "es": "El trozo que se copia es el real: 262 letras del principio del gen de la beta-globina. La enzima lo parte en 149 y 113 si la letra es la habitual, y lo deja entero si está cambiada; por eso las bandas del gel dicen qué copias tiene cada persona.",
