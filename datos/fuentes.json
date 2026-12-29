@@ -4588,5 +4588,439 @@
     "en": "The twenty plates in the Luria and Delbrück experiment (1943) show the colonies they counted in one of their trials, according to the data compiled by Zheng (2017): eleven were empty and one had 107."
    }
   ]
+ },
+ "adn-recombinante": {
+  "secciones": [
+   {
+    "titulo": {
+     "es": "Bases de datos y organismos",
+     "ca": "Bases de dades i organismes",
+     "gl": "Bases de datos e organismos",
+     "eu": "Datu-baseak eta erakundeak",
+     "en": "Databases and organisations"
+    },
+    "citas": [
+     {
+      "es": "NCBI: <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NG_007114.1\">NG_007114.1</a> (el gen de la insulina, <i>INS</i>), <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000207.3\">NM_000207.3</a> (su ARN mensajero), <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NC_000011.10\">NC_000011.10</a> (el cromosoma 11) y <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/J01749.1\">J01749.1</a> (el plásmido pBR322).",
+      "ca": "NCBI: <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NG_007114.1\">NG_007114.1</a> (el gen de la insulina, <i>INS</i>), <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000207.3\">NM_000207.3</a> (el seu RNA missatger), <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NC_000011.10\">NC_000011.10</a> (el cromosoma 11) i <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/J01749.1\">J01749.1</a> (el plasmidi pBR322).",
+      "gl": "NCBI: <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NG_007114.1\">NG_007114.1</a> (o xene da insulina, <i>INS</i>), <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000207.3\">NM_000207.3</a> (o seu ARN mensaxeiro), <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NC_000011.10\">NC_000011.10</a> (o cromosoma 11) e <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/J01749.1\">J01749.1</a> (o plásmido pBR322).",
+      "eu": "NCBI: <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NG_007114.1\">NG_007114.1</a> (intsulinaren genea, <i>INS</i>), <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000207.3\">NM_000207.3</a> (haren RNA mezularia), <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NC_000011.10\">NC_000011.10</a> (11. kromosoma) eta <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/J01749.1\">J01749.1</a> (pBR322 plasmidoa).",
+      "en": "NCBI: <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NG_007114.1\">NG_007114.1</a> (the insulin gene, <i>INS</i>), <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000207.3\">NM_000207.3</a> (its messenger RNA), <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NC_000011.10\">NC_000011.10</a> (chromosome 11) and <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/J01749.1\">J01749.1</a> (the pBR322 plasmid)."
+     },
+     {
+      "es": "UniProt, la insulina humana, la de cerdo y la de vaca: <a href=\"https://www.uniprot.org/uniprotkb/P01308/entry\">P01308</a>, <a href=\"https://www.uniprot.org/uniprotkb/P01315/entry\">P01315</a>, <a href=\"https://www.uniprot.org/uniprotkb/P01317/entry\">P01317</a>.",
+      "ca": "UniProt, la insulina humana, la de porc i la de vaca: <a href=\"https://www.uniprot.org/uniprotkb/P01308/entry\">P01308</a>, <a href=\"https://www.uniprot.org/uniprotkb/P01315/entry\">P01315</a>, <a href=\"https://www.uniprot.org/uniprotkb/P01317/entry\">P01317</a>.",
+      "gl": "UniProt, a insulina humana, a de porco e a de vaca: <a href=\"https://www.uniprot.org/uniprotkb/P01308/entry\">P01308</a>, <a href=\"https://www.uniprot.org/uniprotkb/P01315/entry\">P01315</a>, <a href=\"https://www.uniprot.org/uniprotkb/P01317/entry\">P01317</a>.",
+      "eu": "UniProt, giza, txerri eta behi intsulina: <a href=\"https://www.uniprot.org/uniprotkb/P01308/entry\">P01308</a>, <a href=\"https://www.uniprot.org/uniprotkb/P01315/entry\">P01315</a>, <a href=\"https://www.uniprot.org/uniprotkb/P01317/entry\">P01317</a>.",
+      "en": "UniProt, human, pig and cow insulin: <a href=\"https://www.uniprot.org/uniprotkb/P01308/entry\">P01308</a>, <a href=\"https://www.uniprot.org/uniprotkb/P01315/entry\">P01315</a>, <a href=\"https://www.uniprot.org/uniprotkb/P01317/entry\">P01317</a>."
+     },
+     {
+      "es": "REBASE, dónde cortan las enzimas de restricción: <a href=\"http://rebase.neb.com/rebase/enz/EcoRI.html\">EcoRI</a>, <a href=\"http://rebase.neb.com/rebase/enz/EcoRV.html\">EcoRV</a>.",
+      "ca": "REBASE, on tallen els enzims de restricció: <a href=\"http://rebase.neb.com/rebase/enz/EcoRI.html\">EcoRI</a>, <a href=\"http://rebase.neb.com/rebase/enz/EcoRV.html\">EcoRV</a>.",
+      "gl": "REBASE, onde cortan os encimas de restrición: <a href=\"http://rebase.neb.com/rebase/enz/EcoRI.html\">EcoRI</a>, <a href=\"http://rebase.neb.com/rebase/enz/EcoRV.html\">EcoRV</a>.",
+      "eu": "REBASE, non mozten duten murrizketa-entzimek: <a href=\"http://rebase.neb.com/rebase/enz/EcoRI.html\">EcoRI</a>, <a href=\"http://rebase.neb.com/rebase/enz/EcoRV.html\">EcoRV</a>.",
+      "en": "REBASE, where the restriction enzymes cut: <a href=\"http://rebase.neb.com/rebase/enz/EcoRI.html\">EcoRI</a>, <a href=\"http://rebase.neb.com/rebase/enz/EcoRV.html\">EcoRV</a>."
+     },
+     {
+      "es": "New England Biolabs: <a href=\"https://www.neb.com/en/products/m0211-ecori-methyltransferase\">la marca que protege el ADN de la bacteria</a> y <a href=\"https://www.neb.com/en/tools-and-resources/selection-charts/properties-of-dna-and-rna-ligases\">las propiedades de las ligasas</a>.",
+      "ca": "New England Biolabs: <a href=\"https://www.neb.com/en/products/m0211-ecori-methyltransferase\">la marca que protegeix el DNA del bacteri</a> i <a href=\"https://www.neb.com/en/tools-and-resources/selection-charts/properties-of-dna-and-rna-ligases\">les propietats de les ligases</a>.",
+      "gl": "New England Biolabs: <a href=\"https://www.neb.com/en/products/m0211-ecori-methyltransferase\">a marca que protexe o ADN da bacteria</a> e <a href=\"https://www.neb.com/en/tools-and-resources/selection-charts/properties-of-dna-and-rna-ligases\">as propiedades das ligases</a>.",
+      "eu": "New England Biolabs: <a href=\"https://www.neb.com/en/products/m0211-ecori-methyltransferase\">bakterioaren DNA babesten duen marka</a> eta <a href=\"https://www.neb.com/en/tools-and-resources/selection-charts/properties-of-dna-and-rna-ligases\">ligasen propietateak</a>.",
+      "en": "New England Biolabs: <a href=\"https://www.neb.com/en/products/m0211-ecori-methyltransferase\">the mark that protects the bacterium’s DNA</a> and <a href=\"https://www.neb.com/en/tools-and-resources/selection-charts/properties-of-dna-and-rna-ligases\">the properties of ligases</a>."
+     },
+     {
+      "es": "ViralZone (SIB): <a href=\"https://viralzone.expasy.org/512\">el fago lambda</a> y <a href=\"https://viralzone.expasy.org/226\">los virus adenoasociados</a>.",
+      "ca": "ViralZone (SIB): <a href=\"https://viralzone.expasy.org/512\">el fag lambda</a> i <a href=\"https://viralzone.expasy.org/226\">els virus adenoassociats</a>.",
+      "gl": "ViralZone (SIB): <a href=\"https://viralzone.expasy.org/512\">o fago lambda</a> e <a href=\"https://viralzone.expasy.org/226\">os virus adenoasociados</a>.",
+      "eu": "ViralZone (SIB): <a href=\"https://viralzone.expasy.org/512\">lambda fagoa</a> eta <a href=\"https://viralzone.expasy.org/226\">birus adenoasoziatuak</a>.",
+      "en": "ViralZone (SIB): <a href=\"https://viralzone.expasy.org/512\">phage lambda</a> and <a href=\"https://viralzone.expasy.org/226\">adeno-associated viruses</a>."
+     },
+     {
+      "es": "BioNumbers, el tamaño de los microbios: <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100001\">100001</a>, <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100427\">100427</a>.",
+      "ca": "BioNumbers, la mida dels microbis: <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100001\">100001</a>, <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100427\">100427</a>.",
+      "gl": "BioNumbers, o tamaño dos microbios: <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100001\">100001</a>, <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100427\">100427</a>.",
+      "eu": "BioNumbers, mikrobioen tamaina: <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100001\">100001</a>, <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100427\">100427</a>.",
+      "en": "BioNumbers, the size of the microbes: <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100001\">100001</a>, <a href=\"https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100427\">100427</a>."
+     },
+     {
+      "es": "Agencia del medicamento de Estados Unidos (FDA): <a href=\"https://webarchive.library.unt.edu/eot2008/20080917195641/http://www.fda.gov/oc/history/makinghistory/humulin.html\">la autorización de 1982</a> y dos insulinas con aminoácidos cambiados, <a href=\"https://www.accessdata.fda.gov/drugsatfda_docs/label/2000/20563s10-11-12-13lbl.pdf\">lispro</a> y <a href=\"https://www.accessdata.fda.gov/drugsatfda_docs/label/2015/021081s063lbl.pdf\">glargina</a>.",
+      "ca": "Agència del medicament dels Estats Units (FDA): <a href=\"https://webarchive.library.unt.edu/eot2008/20080917195641/http://www.fda.gov/oc/history/makinghistory/humulin.html\">l’autorització de 1982</a> i dues insulines amb aminoàcids canviats, <a href=\"https://www.accessdata.fda.gov/drugsatfda_docs/label/2000/20563s10-11-12-13lbl.pdf\">lispro</a> i <a href=\"https://www.accessdata.fda.gov/drugsatfda_docs/label/2015/021081s063lbl.pdf\">glargina</a>.",
+      "gl": "Axencia do medicamento dos Estados Unidos (FDA): <a href=\"https://webarchive.library.unt.edu/eot2008/20080917195641/http://www.fda.gov/oc/history/makinghistory/humulin.html\">a autorización de 1982</a> e dúas insulinas con aminoácidos cambiados, <a href=\"https://www.accessdata.fda.gov/drugsatfda_docs/label/2000/20563s10-11-12-13lbl.pdf\">lispro</a> e <a href=\"https://www.accessdata.fda.gov/drugsatfda_docs/label/2015/021081s063lbl.pdf\">glarxina</a>.",
+      "eu": "Estatu Batuetako medikamentuen agentzia (FDA): <a href=\"https://webarchive.library.unt.edu/eot2008/20080917195641/http://www.fda.gov/oc/history/makinghistory/humulin.html\">1982ko baimena</a> eta aminoazido aldatuak dituzten bi intsulina: <a href=\"https://www.accessdata.fda.gov/drugsatfda_docs/label/2000/20563s10-11-12-13lbl.pdf\">lispro</a> eta <a href=\"https://www.accessdata.fda.gov/drugsatfda_docs/label/2015/021081s063lbl.pdf\">glargina</a>.",
+      "en": "US Food and Drug Administration (FDA): <a href=\"https://webarchive.library.unt.edu/eot2008/20080917195641/http://www.fda.gov/oc/history/makinghistory/humulin.html\">the 1982 approval</a> and two insulins with altered amino acids, <a href=\"https://www.accessdata.fda.gov/drugsatfda_docs/label/2000/20563s10-11-12-13lbl.pdf\">lispro</a> and <a href=\"https://www.accessdata.fda.gov/drugsatfda_docs/label/2015/021081s063lbl.pdf\">glargine</a>."
+     },
+     {
+      "es": "CDC, <i>Pink Book</i>: <a href=\"https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-10-hepatitis-b.html\">la vacuna de la hepatitis B</a>.",
+      "ca": "CDC, <i>Pink Book</i>: <a href=\"https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-10-hepatitis-b.html\">la vacuna de l’hepatitis B</a>.",
+      "gl": "CDC, <i>Pink Book</i>: <a href=\"https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-10-hepatitis-b.html\">a vacina da hepatite B</a>.",
+      "eu": "CDC, <i>Pink Book</i>: <a href=\"https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-10-hepatitis-b.html\">B hepatitisaren txertoa</a>.",
+      "en": "CDC, <i>Pink Book</i>: <a href=\"https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-10-hepatitis-b.html\">the hepatitis B vaccine</a>."
+     },
+     {
+      "es": "IQVIA (2021): <a href=\"https://www.iqvia.com/pl-pl/insights/the-iqvia-institute/reports-and-publications/reports/understanding-insulin-market-dynamics-in-low-and-middle-income-countries\">la insulina en países de renta media y baja</a>. De este informe, la autorización de 1982, la ficha de la lispro y la página de las ligasas solo se ha consultado el extracto que da el buscador.",
+      "ca": "IQVIA (2021): <a href=\"https://www.iqvia.com/pl-pl/insights/the-iqvia-institute/reports-and-publications/reports/understanding-insulin-market-dynamics-in-low-and-middle-income-countries\">la insulina en països de renda mitjana i baixa</a>. D’aquest informe, l’autorització de 1982, la fitxa de la lispro i la pàgina de les ligases només s’ha consultat l’extracte que en dona el cercador.",
+      "gl": "IQVIA (2021): <a href=\"https://www.iqvia.com/pl-pl/insights/the-iqvia-institute/reports-and-publications/reports/understanding-insulin-market-dynamics-in-low-and-middle-income-countries\">a insulina en países de renda media e baixa</a>. Deste informe, a autorización de 1982, a ficha da lispro e a páxina das ligases só se consultou o extracto que dá o buscador.",
+      "eu": "IQVIA (2021): <a href=\"https://www.iqvia.com/pl-pl/insights/the-iqvia-institute/reports-and-publications/reports/understanding-insulin-market-dynamics-in-low-and-middle-income-countries\">intsulina errenta ertain eta baxuko herrialdeetan</a>. Txosten honetatik, 1982ko baimenetik, lispro intsulinaren fitxatik eta ligasen orritik, bilatzaileak ematen duen laburpena baino ez da kontsultatu.",
+      "en": "IQVIA (2021): <a href=\"https://www.iqvia.com/pl-pl/insights/the-iqvia-institute/reports-and-publications/reports/understanding-insulin-market-dynamics-in-low-and-middle-income-countries\">insulin in low- and middle-income countries</a>. For this report, the 1982 approval, the lispro label and the ligase page, only the excerpt shown by the search engine was consulted."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Estructuras dibujadas, del Protein Data Bank",
+     "ca": "Estructures dibuixades, del Protein Data Bank",
+     "gl": "Estruturas debuxadas, do Protein Data Bank",
+     "eu": "Marraztutako egiturak, Protein Data Bank-ekoak",
+     "en": "Protein Data Bank structures used in the drawings"
+    },
+    "citas": [
+     {
+      "es": "<a href=\"https://www.rcsb.org/structure/1ERI\">1ERI</a> (EcoRI con su ADN; Kim y otros, 1990); <a href=\"https://www.rcsb.org/structure/1QPS\">1QPS</a> (EcoRI con el ADN ya cortado; Horvath y otros, 1999, sin artículo publicado); <a href=\"https://www.rcsb.org/structure/6DT1\">6DT1</a> (la ADN ligasa del fago T4; Shi y otros, 2018); <a href=\"https://www.rcsb.org/structure/4PQU\">4PQU</a> (la transcriptasa inversa del VIH; Das y otros, 2014); <a href=\"https://www.rcsb.org/structure/3I40\">3I40</a> (la insulina humana; Timofeev y otros, 2010); <a href=\"https://www.rcsb.org/structure/2KQP\">2KQP</a> (la proinsulina humana; Yang y otros, 2010); <a href=\"https://www.rcsb.org/structure/3UX1\">3UX1</a> (la cápside del virus AAV9; DiMattia y otros, 2012).",
+      "ca": "<a href=\"https://www.rcsb.org/structure/1ERI\">1ERI</a> (EcoRI amb el seu DNA; Kim i altres, 1990); <a href=\"https://www.rcsb.org/structure/1QPS\">1QPS</a> (EcoRI amb el DNA ja tallat; Horvath i altres, 1999, sense article publicat); <a href=\"https://www.rcsb.org/structure/6DT1\">6DT1</a> (la DNA ligasa del fag T4; Shi i altres, 2018); <a href=\"https://www.rcsb.org/structure/4PQU\">4PQU</a> (la transcriptasa inversa del VIH; Das i altres, 2014); <a href=\"https://www.rcsb.org/structure/3I40\">3I40</a> (la insulina humana; Timofeev i altres, 2010); <a href=\"https://www.rcsb.org/structure/2KQP\">2KQP</a> (la proinsulina humana; Yang i altres, 2010); <a href=\"https://www.rcsb.org/structure/3UX1\">3UX1</a> (la càpsida del virus AAV9; DiMattia i altres, 2012).",
+      "gl": "<a href=\"https://www.rcsb.org/structure/1ERI\">1ERI</a> (EcoRI co seu ADN; Kim e outros, 1990); <a href=\"https://www.rcsb.org/structure/1QPS\">1QPS</a> (EcoRI co ADN xa cortado; Horvath e outros, 1999, sen artigo publicado); <a href=\"https://www.rcsb.org/structure/6DT1\">6DT1</a> (a ADN ligase do fago T4; Shi e outros, 2018); <a href=\"https://www.rcsb.org/structure/4PQU\">4PQU</a> (a transcritase inversa do VIH; Das e outros, 2014); <a href=\"https://www.rcsb.org/structure/3I40\">3I40</a> (a insulina humana; Timofeev e outros, 2010); <a href=\"https://www.rcsb.org/structure/2KQP\">2KQP</a> (a proinsulina humana; Yang e outros, 2010); <a href=\"https://www.rcsb.org/structure/3UX1\">3UX1</a> (a cápside do virus AAV9; DiMattia e outros, 2012).",
+      "eu": "<a href=\"https://www.rcsb.org/structure/1ERI\">1ERI</a> (EcoRI bere DNArekin; Kim eta beste batzuk, 1990); <a href=\"https://www.rcsb.org/structure/1QPS\">1QPS</a> (EcoRI DNA jada moztuta duela; Horvath eta beste batzuk, 1999, argitaratutako artikulurik gabe); <a href=\"https://www.rcsb.org/structure/6DT1\">6DT1</a> (T4 fagoaren DNA ligasa; Shi eta beste batzuk, 2018); <a href=\"https://www.rcsb.org/structure/4PQU\">4PQU</a> (GIBaren alderantzizko transkriptasa; Das eta beste batzuk, 2014); <a href=\"https://www.rcsb.org/structure/3I40\">3I40</a> (giza intsulina; Timofeev eta beste batzuk, 2010); <a href=\"https://www.rcsb.org/structure/2KQP\">2KQP</a> (giza proinsulina; Yang eta beste batzuk, 2010); <a href=\"https://www.rcsb.org/structure/3UX1\">3UX1</a> (AAV9 birusaren kapsidea; DiMattia eta beste batzuk, 2012).",
+      "en": "<a href=\"https://www.rcsb.org/structure/1ERI\">1ERI</a> (EcoRI with its DNA; Kim et al., 1990); <a href=\"https://www.rcsb.org/structure/1QPS\">1QPS</a> (EcoRI with the DNA already cut; Horvath et al., 1999, no published article); <a href=\"https://www.rcsb.org/structure/6DT1\">6DT1</a> (phage T4 DNA ligase; Shi et al., 2018); <a href=\"https://www.rcsb.org/structure/4PQU\">4PQU</a> (HIV reverse transcriptase; Das et al., 2014); <a href=\"https://www.rcsb.org/structure/3I40\">3I40</a> (human insulin; Timofeev et al., 2010); <a href=\"https://www.rcsb.org/structure/2KQP\">2KQP</a> (human proinsulin; Yang et al., 2010); <a href=\"https://www.rcsb.org/structure/3UX1\">3UX1</a> (the capsid of the AAV9 virus; DiMattia et al., 2012)."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Planes de estudio",
+     "ca": "Plans d’estudi",
+     "gl": "Plans de estudo",
+     "eu": "Ikasketa-planak",
+     "en": "Curricula"
+    },
+    "citas": [
+     {
+      "es": "Real Decreto 243/2022, de 5 de abril, por el que se establecen la ordenación y las enseñanzas mínimas del Bachillerato. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>.",
+      "ca": "Reial decret 243/2022, de 5 d’abril, pel qual s’estableixen l’ordenació i els ensenyaments mínims del Batxillerat. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>.",
+      "gl": "Real decreto 243/2022, do 5 de abril, polo que se establecen a ordenación e as ensinanzas mínimas do bacharelato. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>.",
+      "eu": "243/2022 Errege Dekretua, apirilaren 5ekoa, Batxilergoaren antolamendua eta gutxieneko irakaskuntzak ezartzen dituena. <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>.",
+      "en": "Royal Decree 243/2022, of 5 April, establishing the organisation and minimum content of Bachillerato (Spain). <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521\">BOE-A-2022-5521</a>."
+     },
+     {
+      "es": "Currículos de Bachillerato y pruebas de acceso a la universidad (PAU) de Biología.",
+      "ca": "Currículums de Batxillerat i proves d’accés a la universitat (PAU) de Biologia.",
+      "gl": "Currículos de Bacharelato e probas de acceso á universidade (PAU) de Bioloxía.",
+      "eu": "Batxilergoko curriculumak eta unibertsitatera sartzeko Biologiako probak (PAU).",
+      "en": "Bachillerato curricula and university entrance exams (PAU) in Biology."
+     }
+    ]
+   }
+  ],
+  "articulos": [
+   {
+    "doi": "10.3389/fmicb.2017.02169",
+    "cita": "Asif, A., Mohsin, H., Tanvir, R. y Rehman, Y. (2017). Revisiting the Mechanisms Involved in Calcium Chloride Induced Bacterial Transformation. <i>Frontiers in Microbiology</i>, <i>8</i>, 2169.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/mtm.2015.49",
+    "cita": "Ayuso, E. (2016). Manufacturing of recombinant adeno-associated viral vectors: new technologies are welcome. <i>Molecular Therapy - Methods &amp; Clinical Development</i>, <i>3</i>, 15049.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1186/s12934-014-0141-0",
+    "cita": "Baeshen, N. A., Baeshen, M. N., Sheikh, A., Bora, R. S., Ahmed, M. M. M., Ramadan, H. A. I., Saini, K. S. y Redwan, E. M. (2014). Cell factories for insulin production. <i>Microbial Cell Factories</i>, <i>13</i>(1), 141.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/2261209a0",
+    "cita": "Baltimore, D. (1970). Viral RNA-dependent DNA Polymerase: RNA-dependent DNA Polymerase in Virions of RNA Tumour Viruses. <i>Nature</i>, <i>226</i>(5252), 1209–1211.",
+    "leido": "referencia"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1524425/",
+    "cita": "Banting, F. G., Best, C. H., Collip, J. B., Campbell, W. R. y Fletcher, A. A. (1922). Pancreatic extracts in the treatment of diabetes mellitus. <i>Canadian Medical Association Journal</i>, <i>12</i>, 141–146.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/284026a0",
+    "cita": "Bell, G. I., Pictet, R. L., Rutter, W. J., Cordell, B., Tischer, E. y Goodman, H. M. (1980). Sequence of the human insulin gene. <i>Nature</i>, <i>284</i>(5751), 26–32.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.2217/fvl-2017-0011",
+    "cita": "Bennett, A., Mietzsch, M. y Agbandje-McKenna, M. (2017). Understanding Capsid Assembly and Genome Packaging for Adeno-Associated Viruses. <i>Future Virology</i>, <i>12</i>(6), 283–297.",
+    "leido": "texto"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/776705/",
+    "cita": "Betlach, M., Hershfield, V., Chow, L., Brown, W., Goodman, H. y Boyer, H. W. (1976). A restriction endonuclease analysis of the bacterial plasmid controlling the ecoRI restriction and modification of DNA. <i>Federation Proceedings</i>, <i>35</i>, 2037–2043.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.277.5331.1453",
+    "cita": "Blattner, F. R., Plunkett, G., III, Bloch, C. A., Perna, N. T., Burland, V., Riley, M., Collado-Vides, J., Glasner, J. D., Rode, C. K., Mayhew, G. F., Gregor, J., Davis, N. W., Kirkpatrick, H. A., Goeden, M. A., Rose, D. J., Mau, B. y Shao, Y. (1997). The Complete Genome Sequence of <i>Escherichia coli</i> K-12. <i>Science</i>, <i>277</i>(5331), 1453–1462.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1073/pnas.75.12.5765",
+    "cita": "Crea, R., Kraszewski, A., Hirose, T. y Itakura, K. (1978). Chemical synthesis of genes for human insulin. <i>Proceedings of the National Academy of Sciences</i>, <i>75</i>(12), 5765–5769.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/nar/gku487",
+    "cita": "Das, K., Martinez, S. E., Bandwar, R. P. y Arnold, E. (2014). Structures of HIV-1 RT-RNA/DNA ternary complexes with dATP and nevirapine reveal conformational flexibility of RNA/DNA: insights into requirements for RNase H cleavage. <i>Nucleic Acids Research</i>, <i>42</i>(12), 8125–8137.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1128/jvi.07232-11",
+    "cita": "DiMattia, M. A., Nam, H.-J., Van Vliet, K., Mitchell, M., Bennett, A., Gurda, B. L., McKenna, R., Olson, N. H., Sinkovits, R. S., Potter, M., Byrne, B. J., Aslanidi, G., Zolotukhin, S., Muzyczka, N., Baker, T. S. y Agbandje-McKenna, M. (2012). Structural Insight into the Unique Properties of Adeno-Associated Virus Serotype 9. <i>Journal of Virology</i>, <i>86</i>(12), 6947–6958.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.2903/j.efsa.2022.7228",
+    "cita": "European Food Safety Authority (EFSA), Devos, Y., Aiassa, E., Muñoz‐Guajardo, I., Messéan, A. y Mullins, E. (2022). Update of environmental risk assessment conclusions and risk management recommendations of EFSA (2016) on EU teosinte. <i>EFSA Journal</i>, <i>20</i>(4).",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1007/s00125-011-2438-4",
+    "cita": "Fava, E., Dehghany, J., Ouwendijk, J., Müller, A., Niederlein, A., Verkade, P., Meyer-Hermann, M. y Solimena, M. (2012). Novel standards in the measurement of rat insulin granules combining electron microscopy, high-content image analysis and in silico modelling. <i>Diabetologia</i>, <i>55</i>(4), 1013–1023.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/j.molmet.2021.101194",
+    "cita": "Flier, J. S. y Kahn, C. R. (2021). Insulin: A pacesetter for the shape of modern biomedical science and the Nobel Prize. <i>Molecular Metabolism</i>, <i>52</i>, 101194.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1073/pnas.76.1.106",
+    "cita": "Goeddel, D. V., Kleid, D. G., Bolivar, F., Heyneker, H. L., Yansura, D. G., Crea, R., Hirose, T., Kraszewski, A., Itakura, K. y Riggs, A. D. (1979). Expression in Escherichia coli of chemically synthesized genes for human insulin. <i>Proceedings of the National Academy of Sciences</i>, <i>76</i>(1), 106–110.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1002/ps.4783",
+    "cita": "Grimi, D. A., Parody, B., Ramos, M. L., Machado, M., Ocampo, F., Willse, A., Martinelli, S. y Head, G. (2018). Field‐evolved resistance to Bt maize in sugarcane borer (<i>Diatraea saccharalis</i>) in Argentina. <i>Pest Management Science</i>, <i>74</i>(4), 905–913.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nature22336",
+    "cita": "Hublin, J.-J., Ben-Ncer, A., Bailey, S. E., Freidline, S. E., Neubauer, S., Skinner, M. M., Bergmann, I., Le Cabec, A., Benazzi, S., Harvati, K. y Gunz, P. (2017). New fossils from Jebel Irhoud, Morocco and the pan-African origin of Homo sapiens. <i>Nature</i>, <i>546</i>(7657), 289–292.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.1190242",
+    "cita": "Hutchison, W. D., Burkness, E. C., Mitchell, P. D., Moon, R. D., Leslie, T. W., Fleischer, S. J., Abrahamson, M., Hamilton, K. L., Steffey, K. L., Gray, M. E., Hellmich, R. L., Kaster, L. V., Hunt, T. E., Wright, R. J., Pecinovsky, K., Rabaey, T. L., Flood, B. R. y Raun, E. S. (2010). Areawide Suppression of European Corn Borer with Bt Maize Reaps Savings to Non-Bt Maize Growers. <i>Science</i>, <i>330</i>(6001), 222–225.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.2399465",
+    "cita": "Kim, Y., Grable, J. C., Love, R., Greene, P. J. y Rosenberg, J. M. (1990). Refinement of Eco RI Endonuclease Crystal Structure: A Revised Protein Chain Tracing. <i>Science</i>, <i>249</i>(4974), 1307–1309.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1111/1751-7915.13561",
+    "cita": "Komarova, E. S., Chervontseva, Z. S., Osterman, I. A., Evfratov, S. A., Rubtsova, M. P., Zatsepin, T. S., Semashko, T. A., Kostryukova, E. S., Bogdanov, A. A., Gelfand, M. S., Dontsova, O. A. y Sergiev, P. V. (2020). Influence of the spacer region between the Shine–Dalgarno box and the start codon for fine‐tuning of the translation efficiency in <i>Escherichia coli</i>. <i>Microbial Biotechnology</i>, <i>13</i>(4), 1254–1261.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.3324/haematol.2018.188219",
+    "cita": "Lai, J. D., Swystun, L. L., Cartier, D., Nesbitt, K., Zhang, C., Hough, C., Dennis, J. W. y Lillicrap, D. (2018). N-linked glycosylation modulates the immunogenicity of recombinant human factor VIII in hemophilia A mice. <i>Haematologica</i>, <i>103</i>(11), 1925–1936.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.3390/biomedicines12030533",
+    "cita": "Lambert, C. y Delgado, E. (2024). 100 Years since the Discovery of Insulin, from Its Discovery to the Insulins of the Future. <i>Biomedicines</i>, <i>12</i>(3), 533.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/j.envpol.2026.129379",
+    "cita": "Liu, H., Li, X., Ren, Y., Qi, X., Gao, W., Sun, L., Zhu, G. y Shen, L. (2026). Exposure to the broad-spectrum disinfectant glutaraldehyde facilitates antibiotic resistance genes dissemination via plasmid-mediated conjugation. <i>Environmental Pollution</i>, <i>411</i>, 129379.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/nar/gkt990",
+    "cita": "Loenen, W. A. M., Dryden, D. T. F., Raleigh, E. A., Wilson, G. G. y Murray, N. E. (2014). Highlights of the DNA cutters: a short history of the restriction enzymes. <i>Nucleic Acids Research</i>, <i>42</i>(1), 3–19.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1186/1475-2859-10-48",
+    "cita": "Lünsdorf, H., Gurramkonda, C., Adnan, A., Khanna, N. y Rinas, U. (2011). Virus-like particle production with yeast: ultrastructural and immunocytochemical insights into Pichia pastoris producing high levels of the Hepatitis B surface antigen. <i>Microbial Cell Factories</i>, <i>10</i>(1), 48.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.3390/cimb46080499",
+    "cita": "Matsuzaka, Y. y Yashiro, R. (2024). Therapeutic Application and Structural Features of Adeno-Associated Virus Vector. <i>Current Issues in Molecular Biology</i>, <i>46</i>(8), 8464–8498.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/s41598-020-75338-5",
+    "cita": "Miao, N., Zheng, H., Sun, X., Zhang, G. y Wang, F. (2020). Protective effect of vaccinating infants with a 5 µg recombinant yeast-derived hepatitis B vaccine and the need for a booster dose in China. <i>Scientific Reports</i>, <i>10</i>(1), 18155.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.80.1.1",
+    "cita": "Miyanohara, A., Toh-e, A., Nozaki, C., Hamada, F., Ohtomo, N. y Matsubara, K. (1983). Expression of hepatitis B surface antigen gene in yeast. <i>Proceedings of the National Academy of Sciences</i>, <i>80</i>(1), 1–5.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41559-024-02461-1",
+    "cita": "Moody, E. R. R., Álvarez-Carretero, S., Mahendrarajah, T. A., Clark, J. W., Betts, H. C., Dombrowski, N., Szánthó, L. L., Boyle, R. A., Daines, S., Chen, X., Lane, N., Yang, Z., Shields, G. A., Szöllősi, G. J., Spang, A., Pisani, D., Williams, T. A., Lenton, T. M. y Donoghue, P. C. J. (2024). The nature of the last universal common ancestor and its impact on the early Earth system. <i>Nature Ecology &amp; Evolution</i>, <i>8</i>(9), 1654–1666.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1007/s00592-009-0135-2",
+    "cita": "Oak, S., Phan, T.-H. T., Gilliam, L. K., Hirsch, I. B. y Hampe, C. S. (2010). Animal insulin therapy induces a biased insulin antibody response that persists for years after introduction of human insulin. <i>Acta Diabetologica</i>, <i>47</i>(2), 131–135.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.3390/pharmaceutics15061764",
+    "cita": "René, C. A. y Parks, R. J. (2023). Expanding the Availability of Onasemnogene Abeparvovec to Older Patients: The Evolving Treatment Landscape for Spinal Muscular Atrophy. <i>Pharmaceutics</i>, <i>15</i>(6), 1764.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1210/endrev/bnaa029",
+    "cita": "Riggs, A. D. (2021). Making, Cloning, and the Expression of Human Insulin Genes in Bacteria: The Path to Humulin. <i>Endocrine Reviews</i>, <i>42</i>(3), 374–380.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1128/mmbr.62.3.775-806.1998",
+    "cita": "Schnepf, E., Crickmore, N., Van Rie, J., Lereclus, D., Baum, J., Feitelson, J., Zeigler, D. R. y Dean, D. H. (1998). <i>Bacillus thuringiensis</i> and Its Pesticidal Crystal Proteins. <i>Microbiology and Molecular Biology Reviews</i>, <i>62</i>(3), 775–806.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1177/03000605251397777",
+    "cita": "Sel, E. K., Gkrinia, E. M. M., Roncato, R., Vitezić, D., Janković, S., Belančić, A. y EACPT Early Career Clinical Pharmacologists Working Group. (2025). Pharmacokinetics of therapies approved for spinal muscular atrophy: A narrative review of current evidence. <i>Journal of International Medical Research</i>, <i>53</i>(11), 03000605251397777.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1093/nar/gky776",
+    "cita": "Shi, K., Bohl, T. E., Park, J., Zasada, A., Malik, S., Banerjee, S., Tran, V., Li, N., Yin, Z., Kurniawan, F., Orellana, K. y Aihara, H. (2018). T4 DNA ligase structure reveals a prototypical ATP-dependent ligase with a unique mode of sliding clamp interaction. <i>Nucleic Acids Research</i>, <i>46</i>(19), 10474–10488.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1534/genetics.108.092809",
+    "cita": "Shi, Y., Wang, T., Li, Y. y Darmency, H. (2008). Impact of Transgene Inheritance on the Mitigation of Gene Flow Between Crops and Their Wild Relatives: The Example of Foxtail Millet. <i>Genetics</i>, <i>180</i>(2), 969–975.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.jip.2013.08.007",
+    "cita": "Tan, S. Y., Cayabyab, B. F., Alcantara, E. P., Huang, F., He, K., Nickerson, K. W. y Siegfried, B. D. (2013). Comparative binding of Cry1Ab and Cry1F Bacillus thuringiensis toxins to brush border membrane proteins from Ostrinia nubilalis, Ostrinia furnacalis and Diatraea saccharalis (Lepidoptera: Crambidae) midgut tissue. <i>Journal of Invertebrate Pathology</i>, <i>114</i>(3), 234–240.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/2261211a0",
+    "cita": "Temin, H. M. y Mizutani, S. (1970). Viral RNA-dependent DNA Polymerase: RNA-dependent DNA Polymerase in Virions of Rous Sarcoma Virus. <i>Nature</i>, <i>226</i>(5252), 1211–1213.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1107/s1744309110000461",
+    "cita": "Timofeev, V. I., Chuprov-Netochin, R. N., Samigina, V. R., Bezuglov, V. V., Miroshnikov, K. A. y Kuranova, I. P. (2010). X-ray investigation of gene-engineered human insulin crystallized from a solution containing polysialic acid. <i>Acta Crystallographica Section F Structural Biology and Crystallization Communications</i>, <i>66</i>(3), 259–263.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.3390/s120201544",
+    "cita": "Trögl, J., Chauhan, A., Ripp, S., Layton, A. C., Kuncová, G. y Sayler, G. S. (2012). Pseudomonas fluorescens HK44: Lessons Learned from a Model Whole-Cell Bioreporter with a Broad Application History. <i>Sensors</i>, <i>12</i>(2), 1544–1571.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.7554/elife.83409",
+    "cita": "Wilkinson, M., Wilkinson, O. J., Feyerherm, C., Fletcher, E. E., Wigley, D. B. y Dillingham, M. S. (2022). Structures of RecBCD in complex with phage-encoded inhibitor proteins reveal distinctive strategies for evasion of a bacterial immunity hub. <i>eLife</i>, <i>11</i>, e83409.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1074/jbc.c109.084921",
+    "cita": "Yang, Y., Hua, Q.-X., Liu, J., Shimizu, E. H., Choquette, M. H., Mackin, R. B. y Weiss, M. A. (2010). Solution Structure of Proinsulin. <i>Journal of Biological Chemistry</i>, <i>285</i>(11), 7847–7851.",
+    "leido": "referencia"
+   }
+  ],
+  "trabajo": [
+   [
+    {
+     "es": "Guion",
+     "ca": "Guió",
+     "gl": "Guión",
+     "eu": "Gidoia",
+     "en": "Script"
+    },
+    {
+     "es": "Claude Opus 5.6, revisado por otro agente del mismo modelo",
+     "ca": "Claude Opus 5.6, revisat per un altre agent del mateix model",
+     "gl": "Claude Opus 5.6, revisado por outro axente do mesmo modelo",
+     "eu": "Claude Opus 5.6, eredu bereko beste agente batek berrikusia",
+     "en": "Claude Opus 5.6, reviewed by another agent running the same model"
+    }
+   ],
+   [
+    {
+     "es": "Dibujos y animación",
+     "ca": "Dibuixos i animació",
+     "gl": "Debuxos e animación",
+     "eu": "Marrazkiak eta animazioa",
+     "en": "Drawings and animation"
+    },
+    {
+     "es": "Claude Fable 5.2, las nueve primeras escenas; Claude Opus 5.6, las tres últimas",
+     "ca": "Claude Fable 5.2, les nou primeres escenes; Claude Opus 5.6, les tres últimes",
+     "gl": "Claude Fable 5.2, as nove primeiras escenas; Claude Opus 5.6, as tres últimas",
+     "eu": "Claude Fable 5.2, lehen bederatzi eszenak; Claude Opus 5.6, azken hirurak",
+     "en": "Claude Fable 5.2, the first nine scenes; Claude Opus 5.6, the last three"
+    }
+   ],
+   [
+    {
+     "es": "Revisión de las imágenes",
+     "ca": "Revisió de les imatges",
+     "gl": "Revisión das imaxes",
+     "eu": "Irudien berrikuspena",
+     "en": "Image review"
+    },
+    "Claude Opus 5.6"
+   ],
+   [
+    {
+     "es": "Música, compuesta por programa",
+     "ca": "Música, composta per programa",
+     "gl": "Música, composta por programa",
+     "eu": "Musika, programa bidez konposatua",
+     "en": "Music, composed by a program"
+    },
+    "Claude Opus 5.6"
+   ],
+   [
+    {
+     "es": "Voz",
+     "ca": "Veu",
+     "gl": "Voz",
+     "eu": "Ahotsa",
+     "en": "Voice"
+    },
+    "Gemini 3.8 Flash TTS"
+   ],
+   [
+    {
+     "es": "Traducción al catalán, automática y sin revisión profesional",
+     "ca": "Traducció al català, automàtica i sense revisió professional",
+     "gl": "Tradución ao catalán, automática e sen revisión profesional",
+     "eu": "Katalanerako itzulpena, automatikoa eta berrikuspen profesionalik gabea",
+     "en": "Automated translation into Catalan, without professional review"
+    },
+    {
+     "es": "Claude Opus 5.6 y, los rótulos, Claude Sonnet 5.6, con una segunda lectura de GPT-6.2 Sol",
+     "ca": "Claude Opus 5.6 i, els rètols, Claude Sonnet 5.6, amb una segona lectura de GPT-6.2 Sol",
+     "gl": "Claude Opus 5.6 e, os rótulos, Claude Sonnet 5.6, cunha segunda lectura de GPT-6.2 Sol",
+     "eu": "Claude Opus 5.6 eta, errotuluak, Claude Sonnet 5.6, GPT-6.2 Solen bigarren irakurketa batekin",
+     "en": "Claude Opus 5.6 and, for the on-screen text, Claude Sonnet 5.6, with a second reading by GPT-6.2 Sol"
+    }
+   ]
+  ],
+  "detalles": [
+   {
+    "es": "La música toca el sitio de corte de EcoRI: cada letra de GAATTC es una nota, y la otra hebra suena debajo, en sentido contrario. El corte es un silencio, y la ligasa, una nota larga que lo tapa.",
+    "ca": "La música toca el lloc de tall d’EcoRI: cada lletra de GAATTC és una nota, i l’altra cadena sona a sota, en sentit contrari. El tall és un silenci, i la ligasa, una nota llarga que el tapa.",
+    "gl": "A música toca o sitio de corte de EcoRI: cada letra de GAATTC é unha nota, e a outra febra soa debaixo, en sentido contrario. O corte é un silencio, e a ligase, unha nota longa que o tapa.",
+    "eu": "Musikak EcoRIren mozketa-lekua jotzen du: GAATTCren letra bakoitza nota bat da, eta beste harizpia azpian entzuten da, kontrako noranzkoan. Mozketa isilune bat da, eta ligasa, hura estaltzen duen nota luze bat.",
+    "en": "The music plays the EcoRI cut site: each letter of GAATTC is a note, and the other strand sounds underneath, in the opposite direction. The cut is a silence, and the ligase is a long note that covers it."
+   },
+   {
+    "es": "El gen que recorre la escena de los intrones es la secuencia real del de la insulina humana, con sus 1431 letras. Traducida sin quitar los intrones, da lo que se ve: 62 aminoácidos correctos, 42 equivocados y una señal de fin.",
+    "ca": "El gen que recorre l’escena dels introns és la seqüència real del de la insulina humana, amb les seves 1431 lletres. Traduïda sense treure els introns, dona el que es veu: 62 aminoàcids correctes, 42 d’equivocats i un senyal de final.",
+    "gl": "O xene que percorre a escena dos intróns é a secuencia real do da insulina humana, coas súas 1431 letras. Traducida sen quitar os intróns, dá o que se ve: 62 aminoácidos correctos, 42 equivocados e un sinal de fin.",
+    "eu": "Introien eszenan agertzen den genea giza intsulinaren genearen benetako sekuentzia da, 1431 letrakoa. Introiak kendu gabe itzulita, ikusten dena ematen du: 62 aminoazido zuzen, 42 oker eta amaiera-seinale bat.",
+    "en": "The gene that runs through the intron scene is the real sequence of the human insulin gene, all 1431 letters of it. Translated without removing the introns, it gives what you see: 62 correct amino acids, 42 wrong ones and a stop signal."
+   }
+  ]
  }
 }

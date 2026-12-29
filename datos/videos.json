@@ -1230,5 +1230,125 @@
     ]
    ]
   }
+ },
+ "adn-recombinante": {
+  "ca": {
+   "yt": "04FhoBpL4Po",
+   "titulo": "El DNA recombinant: com un bacteri fabrica insulina humana",
+   "segundos": 703,
+   "capitulos": [
+    [
+     0,
+     "Toronto, 1922: la insulina"
+    ],
+    [
+     64,
+     "Un codi compartit"
+    ],
+    [
+     100,
+     "El missatge sense introns"
+    ],
+    [
+     155,
+     "Les tisores: enzims de restricció"
+    ],
+    [
+     221,
+     "El vehicle: els plasmidis"
+    ],
+    [
+     274,
+     "Enganxar: la DNA ligasa"
+    ],
+    [
+     320,
+     "Clonar un gen"
+    ],
+    [
+     384,
+     "La fàbrica"
+    ],
+    [
+     450,
+     "La primera vegada"
+    ],
+    [
+     493,
+     "Transgènics"
+    ],
+    [
+     560,
+     "Teràpia gènica"
+    ],
+    [
+     619,
+     "Eines que ja existien"
+    ],
+    [
+     661,
+     "Fonts i crèdits"
+    ]
+   ]
+  },
+  "es": {
+   "yt": "TJcCPrEvUOE",
+   "titulo": "El ADN recombinante: cómo una bacteria fabrica insulina humana",
+   "segundos": 705,
+   "capitulos": [
+    [
+     0,
+     "Toronto, 1922: la insulina"
+    ],
+    [
+     64,
+     "Un código compartido"
+    ],
+    [
+     100,
+     "El mensaje sin intrones"
+    ],
+    [
+     152,
+     "Las tijeras: enzimas de restricción"
+    ],
+    [
+     211,
+     "El vehículo: los plásmidos"
+    ],
+    [
+     270,
+     "Pegar: la ADN ligasa"
+    ],
+    [
+     317,
+     "Clonar un gen"
+    ],
+    [
+     378,
+     "La fábrica"
+    ],
+    [
+     445,
+     "La primera vez"
+    ],
+    [
+     490,
+     "Transgénicos"
+    ],
+    [
+     563,
+     "Terapia génica"
+    ],
+    [
+     622,
+     "Herramientas que ya existían"
+    ],
+    [
+     663,
+     "Fuentes y créditos"
+    ]
+   ]
+  }
  }
 }

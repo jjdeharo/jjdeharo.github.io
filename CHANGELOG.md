@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.78.0 · 2026-12-29
+
+- Vídeo nuevo en el salón de actos: «El ADN recombinante», en castellano y en catalán, con su página de modelos y referencias en los cinco idiomas.
+
 ## 1.77.5 · 2026-12-27
 
 - En el salón de actos, los idiomas de la voz son dos ondas de la propia cortina, y el vídeo vuelve justo a donde estaba.
