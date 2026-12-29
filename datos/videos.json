@@ -1350,5 +1350,157 @@
     ]
    ]
   }
+ },
+ "pcr-crispr": {
+  "ca": {
+   "yt": "ubVDqae4x5E",
+   "titulo": "PCR i CRISPR: trobar una lletra del DNA entre milions i canviar un gen",
+   "segundos": 950,
+   "capitulos": [
+    [
+     0,
+     "Nashville, 2019"
+    ],
+    [
+     64,
+     "Una lletra entre milions"
+    ],
+    [
+     107,
+     "El que porta el tub"
+    ],
+    [
+     168,
+     "Un cicle"
+    ],
+    [
+     224,
+     "Un enzim que aguanta"
+    ],
+    [
+     267,
+     "Còpies de còpies"
+    ],
+    [
+     314,
+     "Llegir una lletra"
+    ],
+    [
+     376,
+     "Per què és tan freqüent"
+    ],
+    [
+     431,
+     "Per a què serveix la PCR"
+    ],
+    [
+     486,
+     "La memòria dels bacteris"
+    ],
+    [
+     562,
+     "Tisores que es programen"
+    ],
+    [
+     628,
+     "Reparar el tall"
+    ],
+    [
+     676,
+     "Encendre un altre gen"
+    ],
+    [
+     740,
+     "El tractament"
+    ],
+    [
+     785,
+     "Riscos i límits"
+    ],
+    [
+     855,
+     "Copiar i tallar"
+    ],
+    [
+     909,
+     "Fonts i crèdits"
+    ]
+   ]
+  },
+  "es": {
+   "yt": "nIMg6OPxUy4",
+   "titulo": "PCR y CRISPR: encontrar una letra del ADN entre millones y cambiar un gen",
+   "segundos": 974,
+   "capitulos": [
+    [
+     0,
+     "Nashville, 2019"
+    ],
+    [
+     64,
+     "Una letra entre millones"
+    ],
+    [
+     105,
+     "Lo que lleva el tubo"
+    ],
+    [
+     167,
+     "Un ciclo"
+    ],
+    [
+     223,
+     "Una enzima que aguanta"
+    ],
+    [
+     264,
+     "Copias de copias"
+    ],
+    [
+     311,
+     "Leer una letra"
+    ],
+    [
+     375,
+     "Por qué es tan frecuente"
+    ],
+    [
+     433,
+     "Para qué sirve la PCR"
+    ],
+    [
+     487,
+     "La memoria de las bacterias"
+    ],
+    [
+     573,
+     "Tijeras que se programan"
+    ],
+    [
+     640,
+     "Reparar el corte"
+    ],
+    [
+     686,
+     "Encender otro gen"
+    ],
+    [
+     752,
+     "El tratamiento"
+    ],
+    [
+     798,
+     "Riesgos y límites"
+    ],
+    [
+     876,
+     "Copiar y cortar"
+    ],
+    [
+     933,
+     "Fuentes y créditos"
+    ]
+   ]
+  }
  }
 }
