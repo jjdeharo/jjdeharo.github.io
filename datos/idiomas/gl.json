@@ -253,7 +253,6 @@
   "contraste-proporciones": "Comproba se a diferenza entre dúas proporcións é significativa.",
   "igualdad-medias": "Proba con bootstrap e coa t de Student.",
   "ficha-lectura": "Rexistro dos libros lidos, co seu resumo.",
-  "creador-prompts": "Enche as partes variables dun prompt gardado nun ficheiro.",
   "pdf-markdown": "Extrae o texto dun PDF.",
   "markdown-tiddlywiki": "Converte o formato dun texto.",
   "url-prompts": "Guía para crear ligazóns que abren un chatbot co prompt xa escrito.",

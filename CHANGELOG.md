@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.78.1 · 2026-12-29
+
+- Se quita «Creador de prompts», una herramienta antigua que los asistentes de IA ya hacen innecesaria.
+
 ## 1.78.0 · 2026-12-29
 
 - Vídeo nuevo en el salón de actos: «El ADN recombinante», en castellano y en catalán, con su página de modelos y referencias en los cinco idiomas.

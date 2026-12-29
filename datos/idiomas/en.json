@@ -253,7 +253,6 @@
   "contraste-proporciones": "Tests whether the difference between two proportions is statistically significant.",
   "igualdad-medias": "Compares means using bootstrapping and Student's t-test.",
   "ficha-lectura": "A record of books you've read, with a summary of each.",
-  "creador-prompts": "Fills in the variable parts of a prompt saved in a file.",
   "pdf-markdown": "Extracts text from a PDF.",
   "markdown-tiddlywiki": "Converts text from one format to another.",
   "url-prompts": "Guide to creating links that open a chatbot with a prompt already filled in.",
