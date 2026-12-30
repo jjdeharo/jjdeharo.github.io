@@ -1,5 +1,16 @@
 [
  {
+  "titulo": "Com preparar les PAU de Matemàtiques Aplicades a les Ciències Socials",
+  "slug": "com-preparar-les-pau-de-matematiques-aplicades-a-les-ciencies-socials",
+  "url": "https://educacion.bilateria.org/com-preparar-les-pau-de-matematiques-aplicades-a-les-ciencies-socials",
+  "fecha": "2026-12-30",
+  "resumen": "Per preparar les PAU de Matemàtiques Aplicades a les Ciències Socials cal saber resoldre els problemes i també explicar-ne la resposta. Es mostra com es reparteixen els punts, quins continguts surten més sovint i un quadern per practicar, amb el tema de probabilitat per descarregar.",
+  "subtitulo": "Explicar bé les respostes també dona punts. Inclou un tema complet per descarregar",
+  "imagen": "4887-4886.jpg",
+  "ancho": 768,
+  "alto": 768
+ },
+ {
   "titulo": "Agentes de IA que recuerdan, investigan y aprenden de sus errores",
   "slug": "agentes-de-ia-que-recuerdan-investigan-y-aprenden-de-sus-errores",
   "url": "https://educacion.bilateria.org/agentes-de-ia-que-recuerdan-investigan-y-aprenden-de-sus-errores",
@@ -48,16 +59,6 @@
   "fecha": "2026-11-28",
   "resumen": "El Diario de IA Educativa recoge cada mañana lo que se habló el día anterior en tres comunidades docentes de Telegram y lo explica para cualquier docente. Lo escriben, revisan, ilustran y traducen agentes de IA. Este artículo explica sus secciones, cómo se hace, las formas de leerlo y sus límites.",
   "imagen": "4583-4582.jpg",
-  "ancho": 768,
-  "alto": 768
- },
- {
-  "titulo": "El tiempo en Montflorit: una web de barrio que aprende de sus errores",
-  "slug": "el-tiempo-en-montflorit-una-web-de-barrio-que-aprende-de-sus-errores",
-  "url": "https://educacion.bilateria.org/el-tiempo-en-montflorit-una-web-de-barrio-que-aprende-de-sus-errores",
-  "fecha": "2026-11-27",
-  "resumen": "El tiempo en Montflorit da la previsión de un barrio de Cerdanyola del Vallès con datos de muchas fuentes, la corrige cada día con lo que se mide allí y deja que unos agentes de inteligencia artificial la construyan, la revisen y la reparen. El artículo explica cómo funciona, cuánto acierta y cómo puede servir de base para proyectos más sencillos en los centros educativos.",
-  "imagen": "4565-4575.jpg",
   "ancho": 768,
   "alto": 768
  }

@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.80.1 · 2026-12-30
+
+- La ficha del cuaderno de las PAU enlaza el artículo del blog que lo presenta.
+
 ## 1.80.0 · 2026-12-30
 
 - La valla enseña los libros del autor, en vez de los ojos y del rótulo «Novedades»: en castellano, los dos; en catalán, el cuaderno de las PAU, y en los demás idiomas, el de R. Las novedades siguen pasando debajo.

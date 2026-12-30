@@ -2744,6 +2744,11 @@
   "ancho": 1000,
   "alto": 1000
  },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-quadern-pau-macs-1024x1024.jpg": {
+  "archivo": "e1dc11e4c9de.webp",
+  "ancho": 1000,
+  "alto": 1000
+ },
  "https://educacion.bilateria.org/wp-content/uploads/2026/12/00-portada-sorpresa-y-curiosidad-1024x1024.jpg": {
   "archivo": "4bf9c28b6db6.webp",
   "ancho": 1000,
@@ -2794,10 +2799,20 @@
   "ancho": 1000,
   "alto": 894
  },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/02-troba-error-1024x481.png": {
+  "archivo": "de125392efd2.webp",
+  "ancho": 1000,
+  "alto": 470
+ },
  "https://educacion.bilateria.org/wp-content/uploads/2026/12/03-concejo-1024x248.jpg": {
   "archivo": "7737c3d86995.webp",
   "ancho": 1000,
   "alto": 242
+ },
+ "https://educacion.bilateria.org/wp-content/uploads/2026/12/03-corregeix-tribunal-1149x1536.png": {
+  "archivo": "0226d1cc065d.webp",
+  "ancho": 1000,
+  "alto": 1337
  },
  "https://educacion.bilateria.org/wp-content/uploads/2026/12/03-curso-y-guia-viva-1024x614.png": {
   "archivo": "578c16ffa83f.webp",
