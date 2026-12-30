@@ -9,15 +9,14 @@ Juanjo pidió que el cartel «Sobre el autor» se balanceara suavemente con el v
 ## Decisión
 
 - **Un solo viento para todo.** Sopla en dos rachas cada 15 segundos, la segunda más floja, de izquierda a derecha: primero se inclina
-  el ciprés, después ondea la bandera de la torre, luego se balancea el cartel y al final se mueven los árboles de la derecha. Entre
+  el ciprés, después ondea la bandera de la torre y al final se mueven los árboles de la derecha. Entre
   racha y racha hay calma. Que cada cosa se moviera por su cuenta no parecería viento.
-- **Suave, pero que se vea**: el cartel se desplaza unos 10 píxeles y se ladea unos 4 grados. Las cadenas se inclinan sin soltarse del
-  brazo y la tabla va con ellas. Con el ratón o el foco encima se para, para pulsarlo o leerlo. El ciprés, que es alto y está pegado a
+- **Suave, pero que se vea**. El cartel «Sobre el autor», que también se balanceaba, se quitó el 30-12-2026 (ADR 40). El ciprés, que es alto y está pegado a
   la pared, se mueve la mitad que los demás árboles, para no echarse encima de las aulas.
 - **Solo con CSS** (`@keyframes viento-…` en `estilos.css`). Los pasos salen de una oscilación que se apaga: uno en cada extremo, con
   aceleración suave entre ellos.
 - Si el equipo pide menos movimiento, no hay viento.
-- **No se añade más movimiento a la portada**: ya se mueven el gato, el cartel luminoso del blog y los ojos de la valla.
+- **No se añade más movimiento a la portada**: ya se mueven el gato, el cartel luminoso del blog y las hormigas.
 
 ## Alternativas descartadas
 

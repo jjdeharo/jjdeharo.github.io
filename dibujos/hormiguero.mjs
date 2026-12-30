@@ -4,8 +4,9 @@
 // galerías: va, da la vuelta en una cámara o fuera, en el montículo, y vuelve. Las mueve estilos.css; sin movimiento, se quedan repartidas.
 import { p, c, e, g } from './piezas.mjs';
 
-const HUECO = '#2b1a10', HORMIGA = '#c8552f';
-// Tramos, de ida (I) y de vuelta (V). La boca está en 60 7; los cruces, en 66 76 y 64 102; las cámaras: A, a la derecha; B, la de las larvas; C, abajo
+// Es Messor barbarus, la de la ficha que se abre al pulsarlo (ADR 41): negra, así que las galerías son de tierra clara, para que se vea
+const HUECO = '#d3a878', BOCA = '#2b1a10', HORMIGA = '#17110f';
+// Tramos, de ida (I) y de vuelta (V). La boca está en 60 7; los cruces, en 66 76 y 64 102; las cámaras: A, a la derecha; B, la de las larvas; C, abajo, el granero
 const IDA = 'Q57 21 60 48Q56 66 66 76', VUELTA = 'Q56 66 60 48Q57 21 60 7';
 const aA = 'Q88 78 100 91C116 88 122 95 114 100C104 104 94 99 100 91Q88 78 66 76';
 const baja = 'Q70 90 64 102', sube = 'Q70 90 66 76';
@@ -52,8 +53,9 @@ const hormiga = ([camino, dura, donde]) => `<g class="hormiga" style="offset-pat
 
 export const hormiguero = () => `<svg class="hormiguero" viewBox="0 0 150 160" width="105" height="112" aria-hidden="true">` +
   g('translate(0 4)',
-    p('M34 12q10-3 15-9 4-3 11-3t11 3q5 6 15 9z', '#805a3b') + e(60, 3, 6, 2.2, HUECO) + c(46, 9, 1.4, '#5b3b22') + c(72, 8, 1.5, '#5b3b22') + c(79, 11, 1.2, '#5b3b22')) +
+    p('M34 12q10-3 15-9 4-3 11-3t11 3q5 6 15 9z', '#805a3b') + c(46, 9, 1.4, '#5b3b22') + c(72, 8, 1.5, '#5b3b22') + c(79, 11, 1.2, '#5b3b22')) +
   `<path d="M60 7Q57 21 60 48Q56 66 66 76Q70 90 64 102M66 76Q88 78 100 91M64 102Q46 106 36 119M64 102Q78 112 80 134" fill="none" stroke="${HUECO}" stroke-width="7" stroke-linecap="round"/>` +
-  e(106, 96, 19, 9.5, HUECO) + e(32, 124, 21, 10.5, HUECO) + e(84, 142, 22, 10.5, HUECO) +
-  [[26, 126], [33, 128], [39, 125]].map(([x, y]) => e(x, y, 4, 2.5, '#f3e6c8')).join('') +
+  e(60, 3, 6, 2.2, BOCA) + e(106, 96, 19, 9.5, HUECO) + e(32, 124, 21, 10.5, HUECO) + e(84, 142, 22, 10.5, HUECO) +
+  [[26, 126], [33, 128], [39, 125]].map(([x, y]) => e(x, y, 4, 2.5, '#fffaf0', 'stroke="#a87f55" stroke-width=".6"')).join('') +
+  [[72, 146], [77, 148.500], [82, 146.500], [87, 149], [92, 146.500], [97, 147], [80, 144], [89, 144.500]].map(([x, y], i) => e(x, y, 2.6, 1.5, i % 2 ? '#8a5a1e' : '#a8742a', `transform="rotate(${i * 47 % 180} ${x} ${y})"`)).join('') +
   `<g fill="none" stroke="${HORMIGA}" stroke-width=".7" stroke-linecap="round">${HORMIGAS.map(hormiga).join('')}</g></svg>`;

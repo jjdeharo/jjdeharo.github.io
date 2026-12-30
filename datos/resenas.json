@@ -1,0 +1,68 @@
+{
+ "pau-macs": {
+  "es": [
+   "Un cuaderno en catalán para preparar el examen de Matemáticas Aplicadas a las Ciencias Sociales de las PAU 2027 en Cataluña. Enseña a resolver los problemas y también a escribir la respuesta para que puntúe: qué hay que explicar y dónde se pierden puntos según los criterios oficiales.",
+   "Repasa todo el temario (álgebra, análisis, probabilidad y estadística) con problemas comentados y ejercicios originales, todos con solución, y acaba con diez simulacros de examen con sus criterios de corrección. Incluye una prueba inicial para saber por dónde empezar y un plan por si solo quedan dos semanas."
+  ],
+  "ca": [
+   "Un quadern per preparar l’examen de Matemàtiques Aplicades a les Ciències Socials de les PAU 2027 a Catalunya. Ensenya a resoldre els problemes i també a escriure la resposta perquè puntuï: què cal explicar i on es perden punts segons els criteris oficials.",
+   "Repassa tot el temari (àlgebra, anàlisi, probabilitat i estadística) amb problemes comentats i exercicis originals, tots amb solució, i acaba amb deu simulacres d’examen amb els seus criteris de correcció. Inclou una prova inicial per saber per on començar i un pla per si només queden dues setmanes."
+  ],
+  "gl": [
+   "Un caderno en catalán para preparar o exame de Matemáticas Aplicadas ás Ciencias Sociais das PAU 2027 en Cataluña. Ensina a resolver os problemas e tamén a escribir a resposta para que puntúe: que hai que explicar e onde se perden puntos segundo os criterios oficiais.",
+   "Repasa todo o temario (álxebra, análise, probabilidade e estatística) con problemas comentados e exercicios orixinais, todos con solución, e remata con dez simulacros de exame cos seus criterios de corrección. Inclúe unha proba inicial para saber por onde empezar e un plan por se só quedan dúas semanas."
+  ],
+  "eu": [
+   "Katalanezko koadernoa, Kataluniako 2027ko PAU probetako Gizarte Zientziei Aplikatutako Matematika azterketa prestatzeko. Problemak ebazten irakasten du, baita erantzuna puntuatzeko moduan idazten ere: zer azaldu behar den eta non galtzen diren puntuak irizpide ofizialen arabera.",
+   "Gai-zerrenda osoa errepasatzen du (aljebra, analisia, probabilitatea eta estatistika), problema iruzkinduekin eta ariketa originalekin, guztiak soluzioarekin, eta hamar azterketa-simulaziorekin amaitzen da, zuzenketa-irizpideekin. Hasierako proba bat dakar, nondik hasi jakiteko, eta plan bat, bi aste baino geratzen ez badira."
+  ],
+  "en": [
+   "A workbook in Catalan to prepare for the 2027 university entrance exam (PAU) in Mathematics Applied to the Social Sciences in Catalonia. It teaches how to solve the problems and how to write answers that score: what has to be explained and where marks are lost under the official criteria.",
+   "It covers the whole syllabus (algebra, calculus, probability and statistics) with annotated problems and original exercises, all with solutions, and ends with ten mock exams and their marking criteria. It includes an initial test to find out where to start and a plan in case only two weeks are left."
+  ]
+ },
+ "libro-r": {
+  "es": [
+   "Un libro para aprender a programar en R desde cero y usarlo después para analizar datos. La primera parte enseña a programar: variables, funciones, estructuras de control, gráficos, textos y archivos, también de Excel.",
+   "La segunda lo aplica a la estadística: análisis exploratorio, contraste de hipótesis, regresión y modelos de clasificación. El último capítulo presenta dplyr y ggplot2. Segunda edición, puesta al día con R 4.6, con 96 ejercicios resueltos."
+  ],
+  "ca": [
+   "Un llibre en castellà per aprendre a programar en R des de zero i fer-lo servir després per analitzar dades. La primera part ensenya a programar: variables, funcions, estructures de control, gràfics, textos i fitxers, també d’Excel.",
+   "La segona ho aplica a l’estadística: anàlisi exploratòria, contrast d’hipòtesis, regressió i models de classificació. L’últim capítol presenta dplyr i ggplot2. Segona edició, posada al dia amb R 4.6, amb 96 exercicis resolts."
+  ],
+  "gl": [
+   "Un libro en castelán para aprender a programar en R desde cero e usalo despois para analizar datos. A primeira parte ensina a programar: variables, funcións, estruturas de control, gráficos, textos e ficheiros, tamén de Excel.",
+   "A segunda aplícao á estatística: análise exploratoria, contraste de hipóteses, regresión e modelos de clasificación. O último capítulo presenta dplyr e ggplot2. Segunda edición, posta ao día con R 4.6, con 96 exercicios resoltos."
+  ],
+  "eu": [
+   "Gaztelaniazko liburua, R-n programatzen hutsetik ikasteko eta gero datuak aztertzeko erabiltzeko. Lehen zatiak programatzen irakasten du: aldagaiak, funtzioak, kontrol-egiturak, grafikoak, testuak eta fitxategiak, Excelekoak ere bai.",
+   "Bigarrenak estatistikan aplikatzen du: analisi esploratzailea, hipotesi-kontrastea, erregresioa eta sailkapen-ereduak. Azken kapituluak dplyr eta ggplot2 aurkezten ditu. Bigarren edizioa, R 4.6rekin eguneratua, 96 ariketa ebatzirekin."
+  ],
+  "en": [
+   "A book in Spanish for learning to program in R from scratch and then using it to analyse data. The first part teaches programming: variables, functions, control structures, charts, text and files, including Excel ones.",
+   "The second applies it to statistics: exploratory analysis, hypothesis testing, regression and classification models. The last chapter introduces dplyr and ggplot2. Second edition, updated to R 4.6, with 96 solved exercises."
+  ]
+ },
+ "libro-python": {
+  "es": [
+   "Una introducción a la programación para quien no ha programado nunca, escrita a partir de la experiencia de enseñar Python en clase a alumnado de 14 años.",
+   "La primera parte explica lo básico: tipos de datos, funciones, estructuras de control, textos, números y archivos. La segunda es para practicar, con programas explicados y ejercicios de dificultad variable, con las soluciones al final."
+  ],
+  "ca": [
+   "Una introducció a la programació, en castellà, per a qui no ha programat mai, escrita a partir de l’experiència d’ensenyar Python a classe a alumnat de 14 anys.",
+   "La primera part explica les bases: tipus de dades, funcions, estructures de control, textos, nombres i fitxers. La segona és per practicar, amb programes explicats i exercicis de dificultat variable, amb les solucions al final."
+  ],
+  "gl": [
+   "Unha introdución á programación, en castelán, para quen non programou nunca, escrita a partir da experiencia de ensinar Python na aula a alumnado de 14 anos.",
+   "A primeira parte explica o básico: tipos de datos, funcións, estruturas de control, textos, números e ficheiros. A segunda é para practicar, con programas explicados e exercicios de dificultade variable, coas solucións ao final."
+  ],
+  "eu": [
+   "Programaziorako sarrera, gaztelaniaz, inoiz programatu ez duenarentzat, 14 urteko ikasleei Python ikasgelan irakasteko esperientziatik idatzia.",
+   "Lehen zatiak oinarriak azaltzen ditu: datu motak, funtzioak, kontrol-egiturak, testuak, zenbakiak eta fitxategiak. Bigarrena praktikatzeko da: azaldutako programak eta zailtasun desberdineko ariketak, soluzioak amaieran dituztela."
+  ],
+  "en": [
+   "An introduction to programming, in Spanish, for people who have never programmed, based on the experience of teaching Python in class to 14-year-olds.",
+   "The first part explains the basics: data types, functions, control structures, text, numbers and files. The second is for practice, with explained programs and exercises of varying difficulty, with solutions at the end."
+  ]
+ }
+}

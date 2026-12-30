@@ -21,7 +21,7 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [13](0013-contador-de-visitas-sin-datos-de-quien-visita.md) | Contador de visitas y de recursos abiertos, sin datos de quien visita | aceptado |
 | [14](0014-otros-proyectos-entra-en-el-instituto-y-su-sitio-lo-ocupa-una-valla.md) | «Otros proyectos» entra en el instituto y su sitio lo ocupa una valla con las novedades | aceptado |
 | [15](0015-el-gato-del-tejado-anda-por-el-tejado.md) | El gato del tejado anda por el tejado | aceptado |
-| [16](0016-escuela-bilateria-y-sobre-el-autor.md) | El índice se llama Escuela Bilateria y un cartel lleva a «Sobre el autor» | aceptado |
+| [16](0016-escuela-bilateria-y-sobre-el-autor.md) | El índice se llama Escuela Bilateria y tiene una vista «Sobre el autor» | aceptado |
 | [17](0017-dentro-de-un-aula-se-esta-dentro.md) | Dentro de un aula se está dentro: el dibujo a lo ancho y el plano de la escuela | aceptado |
 | [18](0018-el-gato-acompana-dentro-de-las-aulas.md) | El gato acompaña dentro de las aulas y sugiere un recurso | aceptado |
 | [19](0019-la-ficha-se-amplia-y-cada-vista-tiene-sus-acciones.md) | La ficha se amplía y cada vista tiene su botón «Acciones» | aceptado |
@@ -45,3 +45,5 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [37](0037-el-salon-de-actos.md) | El salón de actos, para ver los vídeos en la escuela | aceptado |
 | [38](0038-la-portada-sin-barra-arriba.md) | La portada, sin barra arriba en pantallas anchas | aceptado |
 | [39](0039-como-se-hacen-los-videos.md) | Cómo se hacen los vídeos, con una página para cada uno | aceptado |
+| [40](0040-la-valla-anuncia-los-libros-propios.md) | La valla anuncia los libros propios, y su ficha dice lo que son y lo que cuestan | aceptado |
+| [41](0041-el-hormiguero-cuenta-que-hormiga-es.md) | El hormiguero cuenta qué hormiga es | aceptado |

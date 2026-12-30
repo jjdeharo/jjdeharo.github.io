@@ -16,11 +16,9 @@ durante un tiempo y, si no dice nada, las últimas novedades.
   descartó «Recreo» («suena a juegos») y «Azotea». El `id` sigue siendo `casa`, porque está en los enlaces compartidos
   (ADR 4). El dibujo, nuevo y pensado para el hueco estrecho (lo principal entre x = 110 y 290): la ventana con el
   termómetro, el plano del barrio, quien cocina con el recetario y un robot del pueblo de agentes.
-- **La valla**, donde estaba la casa, sobre dos postes: arriba, unos ojos azules tras unas gafas amarillas redondas
-  sobre fondo oscuro, que recuerdan el cartel del doctor Eckleburg de la novela, dibujados con el trazo plano del resto
-  de la página; debajo, el aviso. Encima, dos focos: de día, apagados; de noche (tema oscuro), encendidos, y el cartel
-  se ve iluminado, claro y con la luz cayendo desde arriba, como una valla de verdad (pedido por Juanjo el mismo día). El rótulo «Novedades» lleva a «Últimos
-  recursos», que se quedaba sin entrada.
+- **La valla**, donde estaba la casa, sobre dos postes: arriba, desde el 30-12-2026, los libros propios (ADR 40); debajo, el aviso. Encima, dos focos:
+  de día, apagados; de noche (tema oscuro), encendidos, y el cartel se ve iluminado, claro y con la luz cayendo desde arriba, como una valla de verdad
+  (pedido por Juanjo el mismo día). En los avisos de un recurso, «Nuevo recurso» lleva a la lista «Últimos recursos», y el nombre, a su ficha.
 - Entre la valla y la pared, un ciprés, por detrás del borde de la valla. Llega casi hasta el tejado y tiene cuerpo, como
   uno de verdad junto a un edificio de tres plantas, con el contorno irregular del follaje, la luz por la derecha y unas
   vetas oscuras (Juanjo lo pidió el mismo día, primero más alto que la valla y después «el doble de alto… que quede
@@ -34,22 +32,14 @@ durante un tiempo y, si no dice nada, las últimas novedades.
 - **Caducan en el navegador**: web.js compara la fecha con la del día, así que un aviso deja de salir sin publicar nada.
 - **Cómo cambia**: un aviso cada 6 a 9 segundos, con un fundido corto; se para con el ratón encima o el foco dentro, con la
   pestaña oculta y si el sistema pide menos animaciones. Sin JavaScript se ve el primero.
-- **Los ojos parpadean** (18-12-2026, pedido por Juanjo, «de vez en cuando de forma realista»), y el aviso cambia mientras
-  están cerrados: hacerlos coincidir también es idea suya. Para que no se note un ritmo de reloj, entre aviso y aviso pasan
-  de 6 a 9 segundos, al azar; en la mitad de ellos hay además un parpadeo suelto, y uno de cada ocho es doble. Los dos ojos
-  a la vez: 90 ms para cerrarse, 45 cerrados y 190 para abrirse. Baja el párpado de arriba, siguiendo la curva del ojo, y
-  el de abajo sube apenas; cerrado queda la línea de las pestañas. Son de un azul más claro que el fondo, porque del mismo
-  color parecía que el ojo desaparecía. Con el ratón encima, el aviso se queda quieto y los ojos siguen. Quietos del todo
-  si la valla no está a la vista, con la pestaña oculta o con menos animaciones. El trazado se calcula en `web.js`, porque
-  Safari no anima el de un SVG con CSS.
-- **En tableta y móvil**, a lo ancho y encima del edificio, con los ojos a un lado y el aviso al otro, sin postes, para
+- **Hasta el 30-12-2026** llevaba arriba unos ojos tras unas gafas amarillas, que parpadeaban al cambiar el aviso y recordaban el cartel de *El gran Gatsby*,
+  y encima, el rótulo «Novedades». Juanjo los quitó para poner los libros sin añadir elementos a la portada (ADR 40).
+- **En tableta y móvil**, a lo ancho y encima del edificio, con los libros a un lado y el aviso al otro, sin postes, para
   que se vea sin bajar.
 
 ## Alternativas descartadas
 
 - **Mantener «Nuevos» en la escalera y meter el aula en otro sitio**: no queda ningún otro hueco.
-- **Mencionar la novela en la propia valla**: Juanjo no quiere textos de derechos en ella. El dibujo es propio y solo
-  se inspira en cómo describe la novela el cartel (de dominio público).
 
 ## Consecuencias
 

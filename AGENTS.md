@@ -59,7 +59,7 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
 - Escuela Bilateria (hasta la 1.28.0, IES Bilateria; ADR 16) es la página principal de Juanjo, con todo lo que hace.
   El nombre no se traduce. Su subtítulo es «La web de Juan José de Haro: educación, IA y software libre», y en el
   móvil y la tableta no sale (decidido el 17-12-2026 y el 25-12-2026); la misma frase abre la descripción de la página y la tarjeta para redes.
-  El cartel de la pared lleva a «Sobre el autor» (`#autor`), con su presentación y sus perfiles, sin correo. La descripción sigue con
+  El nombre del autor, en el pie, lleva a «Sobre el autor» (`#autor`), con su presentación y sus perfiles, sin correo. La descripción sigue con
   «N recursos libres», sin volver a «aplicaciones y recursos gratuitos». La puerta «Todo» lleva el total que se ve,
   con los libros de pago incluidos (ADR 6). El título dice «recursos educativos».
 - La página está en cinco idiomas (ADR 9). Al añadir o cambiar una aplicación del catálogo, su
@@ -103,6 +103,10 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   "hasta": "AAAA-MM-DD"}`, con las traducciones hechas por el agente, un enlace (una vista de la página, `#mates`, o una
   dirección de fuera) y, si no dice fecha, una semana desde el día en que lo pide. Caduca solo: no hay que volver a publicar.
   Los caducados se quitan del archivo la próxima vez que se toque. Texto corto: caben unas cuatro líneas.
+- Arriba, la valla anuncia los libros propios (ADR 40): cuáles, en `ANUNCIADOS` de `construir.mjs`, y qué idioma ve cada uno, al final de `estilos.css`.
+  Su reseña está en `datos/resenas.json`, en los cinco idiomas, y sus precios, en `precios` del catálogo: los de Amazon.es con IVA, que es lo que se paga
+  (KDP los enseña sin IVA: 24,04 € son 25 € en papel; el del Kindle ya lo lleva). **Si cambia un precio en KDP, se cambia aquí el mismo día.**
+- El hormiguero abre la ficha de su hormiga (ADR 41): el texto y las fuentes, en `hormiga` de `recursos/textos.js`; las fotos, en `recursos/hormiguero/`.
 - La tarea diaria publica el Diario y el blog si la página funciona (`funciona.mjs`) y avisa a Juanjo por Telegram de lo que falle después
   (ADR 27). Si cambia algo de lo que mira `funciona.mjs` (el quiosco, el tablón, las aulas, el buscador), se pone al día, o el número no saldrá;
   `npm run comprobar` la pasa también.

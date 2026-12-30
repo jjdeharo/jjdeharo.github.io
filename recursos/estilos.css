@@ -267,7 +267,7 @@ body { --casa: clamp(112px, 15vw - 52px, 212px); --aire: clamp(16px, 2vw, 28px);
 .aula:hover::after, .hueco:hover::after { content: ''; position: absolute; inset: -4px; border: 4px solid #fff; pointer-events: none; z-index: 1; }
 .aula:hover .losa, .hueco:hover .losa, .aula:focus-visible .losa, [data-tema=oscuro] :is(.aula:hover, .hueco:hover, .aula:focus-visible) .losa { background: #fff; color: #1d2b4a; }
 .aula:focus-visible, .hueco:focus-visible { outline-offset: -3px; z-index: 2; }
-.hormiguero { display: none; }
+.ver-hormiguero { display: none; }
 @keyframes galerias { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 .cesped { height: 30px; background: var(--cesped); border-top: 5px solid color-mix(in srgb, var(--cesped), #fff 18%); }
 
@@ -985,8 +985,8 @@ footer p { margin: 0; text-align: center; }
   .apps { padding-top: 20px; }
 }
 
-/* La valla publicitaria, junto al instituto: los ojos tras las gafas amarillas, como el cartel de El gran Gatsby, y el aviso
-   que cambia (web.js); sin JavaScript se ve el primero. En tableta y móvil, a lo ancho y encima del edificio, sin postes */
+/* La valla publicitaria, junto a la escuela: arriba, los libros propios (ADR 40), y debajo, el aviso que cambia (web.js); sin JavaScript
+   se ve el primero. En tableta y móvil, a lo ancho y encima del edificio, sin postes */
 /* El ciprés, pegado a la pared y por detrás del borde de la valla; llega casi hasta el tejado */
 .cipres-pared { position: absolute; right: 100%; bottom: 0; width: 76px; height: calc(100% - 52px); margin-right: -4px; }
 [data-tema=oscuro] .cipres-pared [fill="#24563b"] { fill: #16302a; }
@@ -995,12 +995,7 @@ footer p { margin: 0; text-align: center; }
 [data-tema=oscuro] .cipres-pared [fill="#3b7f59"] { fill: #254638; }
 [data-tema=oscuro] .cipres-pared [fill="#7a5136"] { fill: #43302a; }
 .valla { position: absolute; right: calc(100% + var(--aire)); bottom: 0; z-index: 1; width: calc(var(--casa) + 20px); display: flex; flex-direction: column; }
-.rotulo-valla { align-self: center; margin-bottom: 16px; padding: 2px 12px 3px; border: 3px solid #1d2b4a; border-radius: 6px; background: #fffdf4; color: #1d2b4a; font: 700 calc(.8rem * var(--tam))/1.2 Lexend, sans-serif; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
-.rotulo-valla:hover { background: #ffe08a; }
 .cartel { position: relative; border: 4px solid #1d2b4a; border-radius: 4px; background: #fffdf4; overflow: hidden; }
-.ojos { display: block; width: 100%; height: auto; padding: 7px 5px 5px; background: #1d2b4a; }
-.parpado { display: none; fill: #5f7bb8; }
-.parpado path:last-child { fill: none; stroke: #101a33; stroke-width: 3; }
 .avisos { margin: 0; padding: 0; list-style: none; height: calc(var(--casa) * .42 + 30px); }
 .avisos li { display: none; height: 100%; }
 .avisos li.actual, html:not(.con-js) .avisos li:first-child { display: block; }
@@ -1012,7 +1007,6 @@ footer p { margin: 0; text-align: center; }
 .avisos small { font: 700 calc(.64rem * var(--tam))/1.1 Lexend, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #b4512c; }
 .avisos strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; font: 700 calc(clamp(.8rem, calc(var(--casa) * .078), 1.1rem) * var(--tam))/1.2 Lexend, sans-serif; text-wrap: balance; }
 .postes { height: clamp(26px, 3.6vw, 52px); margin: 0 16%; border: solid #8c5a34; border-width: 0 7px; background: linear-gradient(#7a4c2b, #7a4c2b) center 35% / 100% 5px no-repeat; }
-[data-tema=oscuro] .rotulo-valla { background: #141d3f; border-color: #55659c; color: #ffe08a; box-shadow: 0 0 18px #ffd24d55; }
 /* Los focos, sobre el borde de arriba: de día, apagados; de noche, encendidos, y su luz cae sobre el cartel */
 .tablero { position: relative; }
 .focos { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
@@ -1024,7 +1018,6 @@ footer p { margin: 0; text-align: center; }
 [data-tema=oscuro] .focos::after { content: ''; position: absolute; inset: 4px 4px 4px 4px; mix-blend-mode: screen;
   background: radial-gradient(ellipse 60% 100% at 10% 0, #ffe9a050, transparent 70%), radial-gradient(ellipse 60% 100% at 90% 0, #ffe9a050, transparent 70%); }
 [data-tema=oscuro] .cartel { border-color: #55659c; background: #fff3c4; box-shadow: 0 6px 26px #ffd24d40; }
-[data-tema=oscuro] .ojos { background: #0d1430; }
 [data-tema=oscuro] .avisos a { color: #1d2b4a; }
 [data-tema=oscuro] .avisos a:hover { background: #ffe08a; }
 [data-tema=oscuro] .postes { filter: brightness(.6); }
@@ -1032,59 +1025,31 @@ footer p { margin: 0; text-align: center; }
 /* Donde el edificio casi llena la pantalla, la valla tiene el ancho que tenía la casa, para que no se salga */
 @media (min-width: 1001px) and (max-width: 1300px) { .valla { width: var(--casa); } }
 @media (max-width: 1000px) {
-  #portada { padding-top: 250px; }
+  #portada { padding-top: 224px; }
   .cipres-pared { display: none; }
   .valla { right: 0; left: 0; bottom: calc(100% + 108px); width: min(100%, 560px); margin: 0 auto; }
   .cartel { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-  .ojos { height: 100%; padding: 6px 8px; }
   .avisos { height: 92px; }
   .avisos strong { font-size: calc(clamp(.82rem, 3.4vw, 1rem) * var(--tam)); -webkit-line-clamp: 3; line-clamp: 3; }
   .postes { display: none; }
 }
 @media (max-width: 640px) {
-  #portada { padding-top: 232px; }
+  #portada { padding-top: 202px; }
   .valla { bottom: calc(100% + 92px); }
-  .rotulo-valla { margin-bottom: 14px; font-size: calc(.74rem * var(--tam)); }
   .avisos { height: 84px; }
 }
 
-/* «Sobre el autor»: el cartel cuelga de un brazo de hierro. En escritorio sale de la pared derecha, a la altura de la
-   primera planta, sobre la prensa (con la ventana baja el edificio se encoge y el rótulo de la prensa sube: el cartel
-   sube con él, sin pasar del alero, y acaba antes de ese rótulo, porque lo alta que es la prensa depende del titular del día); en tableta y móvil, del borde derecho de la fila de la puerta (--fila-puerta, de web.js) */
-.cartel-autor { position: absolute; z-index: 2; left: 100%; top: clamp(36px, calc(100% - 420px), 84px); width: min(150px, calc(var(--casa) + var(--aire) - 6px), calc(var(--aire) + var(--hueco) + var(--casa) / 2 - 62px)); height: 70px; text-decoration: none; }
-.cartel-autor .brazo { position: absolute; z-index: 1; left: 0; top: 0; right: 0; height: 5px; border-radius: 2px; background: #2c3446; }
-.cartel-autor .brazo::before { content: ''; position: absolute; left: 0; top: 0; width: 5px; height: 18px; border-radius: 2px; background: #2c3446; }
-.cartel-autor .cadenas { position: absolute; left: 22%; right: 10%; top: 4px; height: 19px; border: dashed #2c3446; border-width: 0 2px; }
-.cartel-autor .tabla { position: absolute; left: 12%; right: 0; top: 17px; display: grid; place-items: center; padding: 6px 8px 7px; border: 3px solid #1d2b4a;
-  border-radius: 6px; background: #fffdf4; color: #1d2b4a; font-weight: 800; font-size: calc(.95rem * var(--tam)); line-height: 1.15; text-align: center; box-shadow: 0 3px 0 #1d2b4a33; }
-.cartel-autor:hover .tabla { background: #ffe08a; }
-.cartel-autor:focus-visible { outline: none; } .cartel-autor:focus-visible .tabla { outline: 3px solid var(--foco); outline-offset: 3px; }
-[data-tema=oscuro] .cartel-autor .tabla { background: #141d3f; border-color: #55659c; color: #ffe08a; box-shadow: 0 0 20px #ffd24d55; }
-[data-tema=oscuro] .cartel-autor:hover .tabla { background: #ffe08a; color: #1d2b4a; }
-[data-tema=oscuro] .cartel-autor :is(.brazo, .brazo::before) { background: #8592b8; }
-[data-tema=oscuro] .cartel-autor .cadenas { border-color: #8592b8; }
-@media (max-width: 1000px) {
-  .cartel-autor { left: auto; right: 8px; top: calc(var(--fila-puerta, 0px) + 10px); width: min(150px, 30%); }
-  .cartel-autor .brazo { left: 0; right: 0; } .cartel-autor .brazo::before { left: auto; right: 0; }
-  .cartel-autor .cadenas { left: 10%; right: 22%; } .cartel-autor .tabla { left: 0; right: 12%; }
-}
-@media (max-width: 640px) { .cartel-autor .tabla { font-size: calc(.8rem * var(--tam)); padding: 4px 6px 5px; } }
 /* El viento (ADR 29): dos rachas cada 15 s, que pasan de izquierda a derecha y mueven lo que cuelga, la bandera y los árboles. Todo
    con el mismo reloj y cada cosa a su compás; entre racha y racha, calma. Los pasos salen de una oscilación que se va apagando.
    Las cadenas se inclinan sin soltarse del brazo, y la tabla va con ellas */
-.cartel-autor .cadenas { transform-origin: 50% 0; animation: viento-cadenas 15s ease-in-out .9s infinite; }
-.cartel-autor .tabla { transform-origin: 50% 0; animation: viento-cartel 15s ease-in-out .9s infinite; }
-.cartel-autor:is(:hover, :focus-visible) :is(.cadenas, .tabla) { animation-play-state: paused; }
 .bandera { transform-box: fill-box; transform-origin: 0 50%; animation: viento-bandera 15s ease-in-out .5s infinite; }
 .mece-copa, .mece-cipres { animation: viento-arbol 15s ease-in-out infinite; } .cipres-pared { animation: viento-cipres 15s ease-in-out infinite; }
 .mece-copa, .mece-cipres { transform-box: fill-box; transform-origin: 50% 100%; } .cipres-pared { transform-origin: 50% 100%; }
 .arboles.derecha :is(.mece-copa, .mece-cipres) { animation-delay: 1.300s; }
-@keyframes viento-cadenas { 0%, 100% { transform: none; } 2% { transform: none; } 4.7% { transform: skewX(14.3deg); } 10% { transform: skewX(-9.2deg); } 15.3% { transform: skewX(27.0deg); } 20.7% { transform: skewX(-6.6deg); } 26% { transform: skewX(14.1deg); } 31.3% { transform: skewX(-6.3deg); } 36.7% { transform: skewX(4.0deg); } 42% { transform: skewX(-2.6deg); } 47.3% { transform: none; } 52% { transform: none; } 54.7% { transform: skewX(10.7deg); } 60% { transform: skewX(-6.9deg); } 65.3% { transform: skewX(20.2deg); } 70.7% { transform: skewX(-4.9deg); } 76% { transform: skewX(10.6deg); } 81.3% { transform: skewX(-4.7deg); } 86.7% { transform: skewX(3.0deg); } 92% { transform: skewX(-1.9deg); } 97.3% { transform: none; } }
-@keyframes viento-cartel { 0%, 100% { transform: none; } 2% { transform: none; } 4.7% { transform: translateX(3.3px) rotate(-2.14deg); } 10% { transform: translateX(-2.1px) rotate(1.38deg); } 15.3% { transform: translateX(6.6px) rotate(-4.05deg); } 20.7% { transform: translateX(-1.5px) rotate(0.98deg); } 26% { transform: translateX(3.3px) rotate(-2.11deg); } 31.3% { transform: translateX(-1.4px) rotate(0.94deg); } 36.7% { transform: translateX(0.9px) rotate(-0.60deg); } 42% { transform: translateX(-0.6px) rotate(0.39deg); } 47.3% { transform: none; } 52% { transform: none; } 54.7% { transform: translateX(2.5px) rotate(-1.61deg); } 60% { transform: translateX(-1.6px) rotate(1.03deg); } 65.3% { transform: translateX(4.8px) rotate(-3.03deg); } 70.7% { transform: translateX(-1.1px) rotate(0.74deg); } 76% { transform: translateX(2.4px) rotate(-1.59deg); } 81.3% { transform: translateX(-1.1px) rotate(0.70deg); } 86.7% { transform: translateX(0.7px) rotate(-0.45deg); } 92% { transform: translateX(-0.4px) rotate(0.29deg); } 97.3% { transform: none; } }
 @keyframes viento-arbol { 0%, 100% { transform: none; } 2% { transform: none; } 5.7% { transform: skewX(-2.25deg); } 13% { transform: skewX(-0.58deg); } 20.3% { transform: skewX(-3.30deg); } 27.7% { transform: skewX(0.08deg); } 35% { transform: skewX(-0.31deg); } 42.3% { transform: skewX(0.15deg); } 49.3% { transform: none; } 52% { transform: none; } 55.7% { transform: skewX(-1.69deg); } 63% { transform: skewX(-0.43deg); } 70.3% { transform: skewX(-2.48deg); } 77.7% { transform: skewX(0.06deg); } 85% { transform: skewX(-0.23deg); } 92.3% { transform: skewX(0.11deg); } 99.3% { transform: none; } }
 @keyframes viento-cipres { 0%, 100% { transform: none; } 2% { transform: none; } 5.7% { transform: skewX(-1.12deg); } 13% { transform: skewX(-0.29deg); } 20.3% { transform: skewX(-1.65deg); } 27.7% { transform: skewX(0.04deg); } 35% { transform: skewX(-0.15deg); } 42.3% { transform: skewX(0.07deg); } 49.3% { transform: none; } 52% { transform: none; } 55.7% { transform: skewX(-0.84deg); } 63% { transform: skewX(-0.21deg); } 70.3% { transform: skewX(-1.24deg); } 77.7% { transform: skewX(0.03deg); } 85% { transform: skewX(-0.12deg); } 92.3% { transform: skewX(0.06deg); } 99.3% { transform: none; } }
 @keyframes viento-bandera { 0%, 100% { transform: none; } 2% { transform: none; } 2.8% { transform: skewY(3.6deg); } 4.5% { transform: skewY(-14.2deg); } 6.2% { transform: skewY(17.3deg); } 7.8% { transform: skewY(-23.7deg); } 9.5% { transform: skewY(15.5deg); } 11.2% { transform: skewY(-25.1deg); } 12.8% { transform: skewY(14.4deg); } 14.5% { transform: skewY(-25.9deg); } 16.2% { transform: skewY(14.0deg); } 17.8% { transform: skewY(-25.9deg); } 19.5% { transform: skewY(14.2deg); } 21.2% { transform: skewY(-22.2deg); } 22.8% { transform: skewY(10.6deg); } 24.5% { transform: skewY(-16.5deg); } 26.2% { transform: skewY(8.8deg); } 27.8% { transform: skewY(-11.3deg); } 29.5% { transform: skewY(8.2deg); } 31.2% { transform: skewY(-7.5deg); } 32.8% { transform: skewY(6.5deg); } 34.5% { transform: skewY(-5.7deg); } 36.2% { transform: skewY(4.9deg); } 37.8% { transform: skewY(-4.3deg); } 39.5% { transform: skewY(3.7deg); } 41.2% { transform: skewY(-3.2deg); } 42.8% { transform: skewY(2.8deg); } 44.5% { transform: skewY(-2.5deg); } 46.2% { transform: none; } 52% { transform: none; } 52.8% { transform: skewY(2.7deg); } 54.5% { transform: skewY(-10.6deg); } 56.2% { transform: skewY(13.0deg); } 57.8% { transform: skewY(-17.7deg); } 59.5% { transform: skewY(11.6deg); } 61.2% { transform: skewY(-18.9deg); } 62.8% { transform: skewY(10.8deg); } 64.5% { transform: skewY(-19.4deg); } 66.2% { transform: skewY(10.5deg); } 67.8% { transform: skewY(-19.4deg); } 69.5% { transform: skewY(10.6deg); } 71.2% { transform: skewY(-16.6deg); } 72.8% { transform: skewY(8.0deg); } 74.5% { transform: skewY(-12.4deg); } 76.2% { transform: skewY(6.6deg); } 77.8% { transform: skewY(-8.5deg); } 79.5% { transform: skewY(6.2deg); } 81.2% { transform: skewY(-5.6deg); } 82.8% { transform: skewY(4.9deg); } 84.5% { transform: skewY(-4.2deg); } 86.2% { transform: skewY(3.7deg); } 87.8% { transform: skewY(-3.2deg); } 89.5% { transform: skewY(2.8deg); } 91.2% { transform: skewY(-2.4deg); } 92.8% { transform: skewY(2.1deg); } 94.5% { transform: skewY(-1.8deg); } 96.2% { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .cartel-autor :is(.cadenas, .tabla), .bandera, .mece-copa, .mece-cipres, .cipres-pared { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .bandera, .mece-copa, .mece-cipres, .cipres-pared { animation: none; } }
 /* La vista: el despacho es una sala como las aulas; debajo, la presentación en su hoja y los perfiles en un corcho */
 .autor-texto { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(270px, 1fr); gap: 28px 32px; align-items: start; max-width: 1240px; margin: 0 auto; }
 .hoja-autor { padding: 26px 32px 24px; border: 2px solid var(--borde); border-radius: 10px; background: var(--hoja); font-size: calc(1.05rem * var(--tam)); line-height: 1.6; }
@@ -1153,7 +1118,7 @@ footer p { margin: 0; text-align: center; }
 [data-tema=oscuro] .buzon-fachada:is(:hover, :focus-visible) > span { background: #ffe08a; color: #1d2b4a; }
 @media (min-width: 1001px) { #portada { padding-bottom: 30px; margin-bottom: -30px; padding-right: var(--hueco); } }
 /* Con la ventana justa, la prensa es más baja, para no tocar el cartel del autor, y los rótulos de la columna estrecha no se parten */
-@media (min-width: 1001px) and (max-width: 1250px) { .periodico strong { -webkit-line-clamp: 3; line-clamp: 3; } .cartel-autor { width: min(150px, calc(var(--casa) + var(--aire) - 6px)); } }
+@media (min-width: 1001px) and (max-width: 1250px) { .periodico strong { -webkit-line-clamp: 3; line-clamp: 3; } }
 @media (min-width: 1001px) and (max-width: 1150px) { .estrecha .losa { padding-inline: 0; font-size: calc(.68rem * var(--tam)); }
   .losa { padding-inline: 8px; }
   .puerta .losa { padding-inline: 2px; gap: 4px; font-size: calc(.74rem * var(--tam)); } .tejado .campana { width: 62px; left: 41%; } .tejado .antena { left: 28%; } .tejado .gato { left: calc(28% + 26px); } }
@@ -1219,7 +1184,7 @@ footer p { margin: 0; text-align: center; }
 @media print { .fiesta { display: none; } }
 [data-fiesta=nieve] body:not(.dentro) header { z-index: 4; }
 /* Con nieve no sopla el viento: lo que está posado no puede quedarse en el aire */
-[data-fiesta=nieve] :is(.cartel-autor :is(.cadenas, .tabla), .mece-copa, .mece-cipres, .cipres-pared) { animation: none; }
+[data-fiesta=nieve] :is(.mece-copa, .mece-cipres, .cipres-pared) { animation: none; }
 .feliz { margin: 10px 0 0; padding: 0 10px; color: #c81e3a; font-size: calc(clamp(2rem, 5vw, 4.4rem) * var(--tam-t)); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; text-align: center; pointer-events: none; text-shadow: 0 0 2px #fff, 0 0 5px #fff, 0 0 10px #fff, 0 0 18px #fff; }
 [data-tema=oscuro] .feliz { color: #ffd75e; text-shadow: 0 0 6px #0b1330, 0 0 18px #ff9d00; }
 .feliz button { display: inline-flex; align-items: center; gap: 8px; margin-left: 18px; padding: 9px 18px 10px 13px; border: 3px solid #1d2b4a; border-radius: 12px; background: #ffd23f; color: #1d2b4a; font: 700 calc(1.15rem * var(--tam))/1.1 Lexend, sans-serif; letter-spacing: 0; text-shadow: none; vertical-align: middle; pointer-events: auto; cursor: pointer; }
@@ -1245,12 +1210,12 @@ footer p { margin: 0; text-align: center; }
   .cesped { position: relative; box-sizing: border-box; height: calc(44px + max(134px, 6vw)); --tierra: #80593a; --mantillo: #59391f; background: linear-gradient(var(--cesped) 0 15px, var(--mantillo) 15px 25px, #0000 25px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='140' viewBox='0 0 440 140'%3E%3Cpath d='M96 14q-3 14 5 24t-2 22' fill='none' stroke='%23000' stroke-opacity='.26' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M100 34q9 5 10 14' fill='none' stroke='%23000' stroke-opacity='.26' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M270 14q5 11-3 20t3 17' fill='none' stroke='%23000' stroke-opacity='.26' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M268 32q-9 3-12 10' fill='none' stroke='%23000' stroke-opacity='.26' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M390 14q-2 9 3 15' fill='none' stroke='%23000' stroke-opacity='.26' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M28 50Q29 42 39 41Q51 42 52 49Q50 55 40 54Q29 55 28 50z' fill='%23000' fill-opacity='.2'/%3E%3Cpath d='M32 47Q34 43 40 43' fill='none' stroke='%23fff' stroke-opacity='.22' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M102 99Q104 89 116 87Q132 88 134 98Q131 105 118 104Q104 105 102 99z' fill='%23000' fill-opacity='.2'/%3E%3Cpath d='M107 95Q110 90 118 90' fill='none' stroke='%23fff' stroke-opacity='.22' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M164 40Q165 34 170 33Q177 34 178 39Q177 43 171 42Q165 43 164 40z' fill='%23000' fill-opacity='.2'/%3E%3Cpath d='M166 38Q168 34 171 34' fill='none' stroke='%23fff' stroke-opacity='.22' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M225 72Q226 64 235 63Q246 64 247 71Q245 77 236 76Q226 77 225 72z' fill='%23000' fill-opacity='.2'/%3E%3Cpath d='M228 69Q230 65 236 65' fill='none' stroke='%23fff' stroke-opacity='.22' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M287 114Q288 106 299 104Q312 105 313 114Q310 120 300 119Q288 120 287 114z' fill='%23000' fill-opacity='.2'/%3E%3Cpath d='M291 111Q294 106 300 106' fill='none' stroke='%23fff' stroke-opacity='.22' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M335 55Q337 44 350 42Q367 43 369 54Q366 62 352 61Q337 62 335 55z' fill='%23000' fill-opacity='.2'/%3E%3Cpath d='M340 51Q344 45 352 45' fill='none' stroke='%23fff' stroke-opacity='.22' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M406 94Q407 87 414 86Q423 87 424 93Q422 98 415 97Q407 98 406 94z' fill='%23000' fill-opacity='.2'/%3E%3Cpath d='M409 91Q410 88 415 88' fill='none' stroke='%23fff' stroke-opacity='.22' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M66 124Q67 118 73 117Q81 118 82 123Q80 127 74 126Q67 127 66 124z' fill='%23000' fill-opacity='.2'/%3E%3Cpath d='M68 122Q70 118 74 118' fill='none' stroke='%23fff' stroke-opacity='.22' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='169' cy='49' r='1.6' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='41' cy='135' r='2' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='191' cy='104' r='1.2' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='23' cy='41' r='1.6' fill='%23fff' fill-opacity='.14'/%3E%3Ccircle cx='39' cy='60' r='1.2' fill='%23fff' fill-opacity='.14'/%3E%3Ccircle cx='34' cy='135' r='2' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='118' cy='110' r='2' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='299' cy='104' r='1.6' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='117' cy='35' r='2' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='152' cy='83' r='1.2' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='296' cy='69' r='2' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='56' cy='104' r='2' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='194' cy='42' r='2' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='292' cy='37' r='2' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='258' cy='117' r='2' fill='%23fff' fill-opacity='.14'/%3E%3Ccircle cx='401' cy='70' r='1.6' fill='%23fff' fill-opacity='.14'/%3E%3Ccircle cx='189' cy='68' r='1.2' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='361' cy='129' r='1.2' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='298' cy='68' r='2' fill='%23fff' fill-opacity='.14'/%3E%3Ccircle cx='179' cy='123' r='1.6' fill='%23fff' fill-opacity='.14'/%3E%3Ccircle cx='315' cy='39' r='1.2' fill='%23fff' fill-opacity='.14'/%3E%3Ccircle cx='88' cy='126' r='1.6' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='254' cy='83' r='1.2' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='395' cy='101' r='2' fill='%23fff' fill-opacity='.14'/%3E%3Ccircle cx='178' cy='118' r='1.6' fill='%23fff' fill-opacity='.14'/%3E%3Ccircle cx='300' cy='132' r='1.6' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='434' cy='41' r='1.6' fill='%23fff' fill-opacity='.14'/%3E%3Ccircle cx='360' cy='115' r='1.2' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='378' cy='119' r='1.6' fill='%23fff' fill-opacity='.14'/%3E%3Ccircle cx='149' cy='121' r='1.6' fill='%23fff' fill-opacity='.14'/%3E%3Ccircle cx='15' cy='89' r='1.6' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='316' cy='44' r='1.6' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='115' cy='128' r='1.6' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='382' cy='61' r='1.6' fill='%23fff' fill-opacity='.14'/%3E%3Ccircle cx='258' cy='40' r='1.2' fill='%23fff' fill-opacity='.14'/%3E%3Ccircle cx='209' cy='100' r='1.6' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='423' cy='85' r='2' fill='%23fff' fill-opacity='.14'/%3E%3Ccircle cx='365' cy='83' r='1.6' fill='%23fff' fill-opacity='.14'/%3E%3Ccircle cx='122' cy='49' r='1.2' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='81' cy='59' r='2' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='10' cy='92' r='2' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='138' cy='66' r='1.2' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='218' cy='98' r='1.6' fill='%23fff' fill-opacity='.14'/%3E%3Ccircle cx='68' cy='118' r='2' fill='%23000' fill-opacity='.14'/%3E%3Ccircle cx='237' cy='129' r='2' fill='%23fff' fill-opacity='.14'/%3E%3Ccircle cx='207' cy='81' r='1.6' fill='%23000' fill-opacity='.14'/%3E%3C/svg%3E") 0 0 / 440px 140px repeat-x, linear-gradient(var(--tierra) 40%, color-mix(in srgb, var(--tierra), #000 22%)); }
   .cesped::after { content: ''; position: absolute; top: 24px; width: 150px; height: 112px; transform: scale(.7); transform-origin: 0 0; }
   /* El hormiguero (dibujos/hormiguero.mjs): cada hormiga da vueltas por su camino */
-  .hormiguero { display: block; position: absolute; left: 18px; top: -10px; overflow: visible; }
+  .ver-hormiguero { display: block; position: absolute; left: 18px; top: -10px; padding: 0; border: 0; border-radius: 8px; background: none; cursor: pointer; }
+  .ver-hormiguero:focus-visible { outline: 3px solid #ffe08a; outline-offset: 2px; } .hormiguero { display: block; overflow: visible; }
   .hormiga { offset-rotate: auto; offset-distance: var(--en); animation: galerias var(--d) linear var(--ya) infinite; }
   .cesped::after { right: 28px; top: 44px; transform-origin: 100% 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='112' viewBox='0 0 150 112'%3E%3Cg transform='translate(48 44)'%3E%3Ccircle r='23' fill='%23d9c49a'/%3E%3Cpath d='M0 0q3-5 7-1t0 11t-15 1t-3-19t24 1t0 26t-29-2' fill='none' stroke='%238a6d43' stroke-width='2.400'/%3E%3Cpath d='M0-22v5' transform='rotate(0)' stroke='%238a6d43' stroke-width='1.600'/%3E%3Cpath d='M0-22v5' transform='rotate(24)' stroke='%238a6d43' stroke-width='1.600'/%3E%3Cpath d='M0-22v5' transform='rotate(48)' stroke='%238a6d43' stroke-width='1.600'/%3E%3Cpath d='M0-22v5' transform='rotate(72)' stroke='%238a6d43' stroke-width='1.600'/%3E%3Cpath d='M0-22v5' transform='rotate(96)' stroke='%238a6d43' stroke-width='1.600'/%3E%3Cpath d='M0-22v5' transform='rotate(120)' stroke='%238a6d43' stroke-width='1.600'/%3E%3Cpath d='M0-22v5' transform='rotate(144)' stroke='%238a6d43' stroke-width='1.600'/%3E%3Cpath d='M0-22v5' transform='rotate(168)' stroke='%238a6d43' stroke-width='1.600'/%3E%3Cpath d='M0-22v5' transform='rotate(192)' stroke='%238a6d43' stroke-width='1.600'/%3E%3Cpath d='M0-22v5' transform='rotate(216)' stroke='%238a6d43' stroke-width='1.600'/%3E%3Cpath d='M0-22v5' transform='rotate(240)' stroke='%238a6d43' stroke-width='1.600'/%3E%3Cpath d='M0-22v5' transform='rotate(264)' stroke='%238a6d43' stroke-width='1.600'/%3E%3Cpath d='M0-22v5' transform='rotate(288)' stroke='%238a6d43' stroke-width='1.600'/%3E%3Cpath d='M0-22v5' transform='rotate(312)' stroke='%238a6d43' stroke-width='1.600'/%3E%3Cpath d='M0-22v5' transform='rotate(336)' stroke='%238a6d43' stroke-width='1.600'/%3E%3C/g%3E%3Cg transform='translate(112 82) rotate(-24)'%3E%3Cpath d='M-20 0q0-12 12-12h14q14 4 16 12q-2 8-16 12h-14q-12 0-12-12z' fill='%23cdb68a'/%3E%3Cpath d='M-9-12q-4 12 0 24M-3-12v24M3-12v24M9-11v22M14-8v16M-9-4h27M-9 4h27' fill='none' stroke='%238a6d43' stroke-width='1.500'/%3E%3Ccircle cx='-14' cy='-5' r='1.600' fill='%236b5232'/%3E%3Ccircle cx='-14' cy='5' r='1.600' fill='%236b5232'/%3E%3C/g%3E%3C/svg%3E"); }
   .plantas::after { content: ''; position: absolute; z-index: 1; top: 100%; left: -7px; right: -7px; height: 9px; border-radius: 2px 2px 0 0; background: repeating-linear-gradient(90deg, #0000 0 38px, #0003 38px 40px), linear-gradient(#d8d2c4 3px, #b3ab9a 3px); box-shadow: 0 3px 0 #0002; }
   .plantas { position: relative; }
-  .cartel-autor { top: calc(clamp(36px, calc(100% - 386px), 84px) - 34px); } /* se mide desde las plantas, que empiezan 34px por debajo del tejado */
   .plantas > .salon { position: absolute; z-index: 1; top: calc(100% + var(--hierba)); left: 9%; right: 9%; height: var(--sotano); box-sizing: border-box; border: 7px solid #a3a4a8; border-radius: 4px; box-shadow: 0 0 0 2px #0004; }
   /* Su nombre y su número están en el cartel de la entrada; aquí queda solo para quien usa lector de pantalla */
   .plantas > .salon .losa { position: absolute; width: 1px; min-width: 0; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
@@ -1314,7 +1279,12 @@ body:has(.a-oscuras) > header::after { opacity: .91; } body:has(.a-oscuras) > he
 .a-oscuras :is(.sal-cartelera, .sal-programa) { filter: var(--apagado); }
 /* El letrero de la salida sigue encendido con las luces apagadas, como en un cine: en el rincón se oscurece todo menos él */
 .sal-rincon > :not(.salir-arriba), .sal-rincon .puerta-aula { transition: filter 1.4s; }
-.a-oscuras .sal-rincon:not(:hover, :focus-within) > :not(.salir-arriba), .a-oscuras .sal-rincon:not(:hover, :focus-within) .puerta-aula { filter: var(--apagado); }
+.a-oscuras .sal-rincon:not(:hover, :focus-within) > :not(.salir-arriba, .gato-aula), .a-oscuras .sal-rincon:not(:hover, :focus-within) .puerta-aula { filter: var(--apagado); }
+/* Del gato se oscurece el cuerpo, y los ojos se siguen viendo. Se cambia el color de cada pieza, porque un filtro sobre el gato apagaría también los ojos */
+.sala-actos { --gato-apagado: #090809; } .gato-aula.en-salon [fill], .gato-aula.en-salon [stroke] { transition: fill 1.4s, stroke 1.4s; } .gato-aula.en-salon svg { transition: filter 1.4s; }
+.a-oscuras .sal-rincon:not(:hover, :focus-within) .gato-aula svg { filter: drop-shadow(0 0 1.5px rgb(255 255 255 / .09)); }
+.a-oscuras .sal-rincon:not(:hover, :focus-within) .gato-aula [fill]:not([fill=none], [fill="#ffe08a"]) { fill: var(--gato-apagado); }
+.a-oscuras .sal-rincon:not(:hover, :focus-within) .gato-aula [stroke] { stroke: var(--gato-apagado); }
 .a-oscuras :is(.publico, .tarima, .bambalina, .telones) { filter: brightness(.13); }
 .a-oscuras .escenario { border-color: #271d0a; } .escenario { transition: border-color 1.4s; } .a-oscuras .pantalla { outline-color: #1c1712; } .pantalla { transition: outline-color 1.4s; }
 .cabeza.de-salon:has(~ .a-oscuras), body:has(.a-oscuras) footer { filter: brightness(.1); }
@@ -1418,7 +1388,7 @@ body:has(.a-oscuras) > header::after { opacity: .91; } body:has(.a-oscuras) > he
   .temas-video ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 2px 10px; }
   .cartel-video { min-height: 52px; } .temas-video summary { min-height: 46px; box-sizing: border-box; } .sal-programa li button { padding-block: 9px; }
   .sal-rincon { height: auto; margin: 0 16px; }
-  .sala-actos { --apagado: brightness(.33); } /* con el dedo no se pasa por encima: que se lea sin tocarlo */
+  .sala-actos { --apagado: brightness(.33); --gato-apagado: #131015; } /* con el dedo no se pasa por encima: que se lea sin tocarlo */
 }
 @media (max-width: 640px) {
   body:has(.sala-actos) > header::before, body:has(.sala-actos) > header::after { bottom: -10px; }
@@ -1464,4 +1434,55 @@ body:has(.a-oscuras) > header::after { opacity: .91; } body:has(.a-oscuras) > he
   :root:not([data-tema=oscuro]) body:not(.dentro) .a-noche, [data-tema=oscuro] body:not(.dentro) .a-dia { display: block; }
 }
 @media (min-width: 1001px) and (max-width: 1150px), (min-width: 1001px) and (max-height: 760px) { [lang=eu] .plantas > :not(.estrecha, .puerta, .salon) .losa { gap: 4px; padding: 0 7px; font-size: calc(.76rem * var(--tam)); } }
-@media (min-width: 1001px) and (max-height: 760px) { .cartel-autor { margin-top: -17px; } .periodico strong { -webkit-line-clamp: 3; line-clamp: 3; } }
+@media (min-width: 1001px) and (max-height: 760px) { .periodico strong { -webkit-line-clamp: 3; line-clamp: 3; } }
+
+/* Los libros propios (ADR 40). En la valla, en la parte de arriba; donde no caben los rótulos enteros, abreviados (<i> se quita y <u> se pone) */
+.libros-valla { container-type: inline-size; background: #1d2b4a; }
+.libros-valla > div { display: flex; justify-content: space-evenly; padding: 9px 3px 7px; }
+.libros-valla a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 3px; color: #fffdf4; font: 700 calc(.68rem * var(--tam))/1.15 Lexend, sans-serif; text-align: center; text-decoration: none; white-space: nowrap; }
+.libros-valla img { width: auto; height: clamp(58px, calc(var(--casa) * .46), 104px); border-radius: 2px; box-shadow: 0 0 0 1px #fff3; transition: transform .15s; }
+.libros-valla a:is(:hover, :focus-visible) { color: #ffe08a; } .libros-valla a:hover img { transform: scale(1.05); }
+.libros-valla a:focus-visible { outline-color: #ffe08a; outline-offset: 1px; }
+.libros-valla i { font-style: normal; } .libros-valla u { display: none; text-decoration: none; }
+@container (max-width: 149px) { .libros-valla i { display: none; } .libros-valla u { display: inline; } .libros-valla a { padding: 0 1px; } }
+@container (min-width: 150px) and (max-width: 199px) { .libros-valla > div { padding-inline: 0; } .libros-valla a { padding: 0 1px; font-size: calc(.61rem * var(--tam)); } }
+html:not([lang=es], [lang=ca]) .anuncio-pau-macs, html[lang=ca] .anuncio-libro-r { display: none; }
+[data-tema=oscuro] .libros-valla { background: #0d1430; }
+/* «Nuevo recurso» lleva a la lista de los últimos; el nombre, a su ficha */
+.avisos li.con-lista.actual { display: flex; flex-direction: column; justify-content: center; }
+.avisos .con-lista a { height: auto; padding: 3px 9px; }
+.avisos .a-nuevas { font: 700 calc(.64rem * var(--tam))/1.1 Lexend, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #b4512c; text-decoration: underline; text-underline-offset: 3px; }
+[data-tema=oscuro] .avisos .a-nuevas { color: #a34522; }
+@media (min-width: 1001px) and (max-height: 760px) { .libros-valla img { height: 56px; } }
+@media (max-width: 1000px) { .libros-valla { display: grid; align-items: center; } .libros-valla > div { padding: 4px 2px; } .libros-valla a { gap: 3px; } .libros-valla img { height: 52px; } }
+@media (max-width: 640px) { .libros-valla img { height: 46px; } }
+@media (max-width: 370px) { .libros-valla a { font-size: calc(.58rem * var(--tam)); } }
+/* En la ficha: la reseña, los precios y, en pantallas anchas, la cubierta a un lado, para que se vea todo sin bajar */
+#ficha.con-resena .ficha-texto > p { line-height: 1.5; }
+.precios { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 4px 0 8px; padding: 0; list-style: none; font-size: calc(.92rem * var(--tam)); }
+.precios li { padding: 2px 9px 3px; border: 1.5px solid currentColor; border-radius: 5px; } .precios b { font-weight: 800; }
+.precios .donde-precios { padding: 0; border: 0; font-size: calc(.85rem * var(--tam)); color: var(--tinta-suave); }
+@media (min-width: 641px) {
+  #ficha.con-resena { width: min(860px, 100vw - 24px); }
+  #ficha.con-resena[open] { display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr); align-items: start; }
+  #ficha.con-resena .ficha-imagen { overflow: hidden; padding: 26px 0 20px 22px; } #ficha.con-resena .ficha-imagen .objeto { width: 176%; margin: 0 -38%; }
+  #ficha.con-resena .ficha-texto h2 { padding-right: 44px; }
+}
+
+/* El hormiguero (ADR 41): al pulsarlo, su hormiga, en una hoja como la del buzón, con una franja de césped y tierra */
+#hormiguero { width: min(840px, 100vw - 24px); max-width: none; max-height: calc(100svh - 24px); padding: 0; border: 0; border-radius: 8px; background: #fffdf4; color: #1d2b4a; overflow: auto; box-shadow: 0 22px 60px #000a;
+  opacity: 0; transform: scale(.12); transition: transform .34s cubic-bezier(.2, .75, .25, 1), opacity .2s, display .34s allow-discrete, overlay .34s allow-discrete; }
+[data-tema=oscuro] #hormiguero { background: #1c2133; color: #eef2ff; }
+#hormiguero::before { content: ''; display: block; height: 16px; background: linear-gradient(#5aa653 0 6px, #59391f 6px 9px, #80593a 9px); }
+#hormiguero[open] { opacity: 1; transform: none; }
+@starting-style { #hormiguero[open] { opacity: 0; transform: scale(.12); } }
+#hormiguero::backdrop { background: #0a1230b8; }
+.hoja-hormiguero { display: grid; gap: 4px 22px; padding: 4px 18px 18px; line-height: 1.45; } .hoja-hormiguero a { color: inherit; }
+.hoja-hormiguero figure { margin: 0 0 10px; } .hoja-hormiguero img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.hoja-hormiguero figcaption { margin-top: 3px; font-size: calc(.88rem * var(--tam)); font-weight: 600; }
+.fotos-hormiga > p, .fuentes-hormiga { margin: 0; font-size: calc(.82rem * var(--tam)); }
+.nombre-cientifico { margin: 0 0 10px; font-size: calc(1.1rem * var(--tam)); } .nombre-cientifico small { display: block; font-size: calc(.86rem * var(--tam)); }
+.hoja-hormiguero dl { margin: 0 0 12px; } .hoja-hormiguero dt { font-weight: 700; } .hoja-hormiguero dd { margin: 0 0 8px; font-size: calc(.95rem * var(--tam)); }
+@media (min-width: 641px) { .hoja-hormiguero { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); } }
+@media (max-width: 640px) { .fotos-hormiga { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; margin-bottom: 10px; } .fotos-hormiga > p { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { #hormiguero { transition: none; } }

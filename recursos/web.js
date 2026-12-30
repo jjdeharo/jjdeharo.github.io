@@ -1045,7 +1045,7 @@
         leerAqui = botonOpciones('abrir-app leer-aqui', 'leer', T('lec_leer'), () => [opcionEnlace('leer', 'PDF · ' + rotuloLeer(doc), '#documento/' + id), opcionEnlace('leer', 'EPUB · ' + rotuloLeer(doc, true), `#documento/${id}/epub`)]);
       }
     }
-    const ir = el('a', { class: 'abrir-app', href: destino, target: '_blank', rel: 'noopener' }); ir.innerHTML = icono('abrir'); ir.append(el('span', {}, T('abrir_app')));
+    const ir = el('a', { class: 'abrir-app', href: destino, target: '_blank', rel: 'noopener' }); ir.innerHTML = icono('abrir'); ir.append(el('span', {}, T(f.querySelector(':scope > .pago') ? 'ver_amazon' : 'abrir_app')));
     // Un documento que se lee en el lector se comparte desde él (su enlace abre la escuela con el documento abierto), y allí se
     // descarga y se imprime: en la ficha, solo el enlace a la ficha. Lo demás ofrece también su enlace directo
     const epub = doc?.epub[lenguaDe(doc)], formato = (u) => (/\.pdf$/i.test(u) ? 'pdf' : /\.epub$/i.test(u) ? 'epub' : f.querySelector('.o-app') ? 'app' : 'recurso');
@@ -1070,9 +1070,14 @@
     const donde = f.querySelector('.donde').cloneNode(true);
     for (const i of donde.children) i.hidden = false;
     donde.hidden = !donde.children.length; donde.classList.remove('tambien'); donde.prepend(el('span', {}, T('esta_en')));
+    // Un libro propio (ADR 40): su reseña, y lo que cuesta cada formato en Amazon.es
+    const resena = f.dataset.resena && JSON.parse(f.dataset.resena), cuesta = f.dataset.precios && JSON.parse(f.dataset.precios);
+    const euros = (n) => new Intl.NumberFormat(LANG, { style: 'currency', currency: 'EUR', minimumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
+    const precios = cuesta ? el('ul', { class: 'precios', 'aria-label': T('precios_en') }, ...[['blanda', T('tapa_blanda')], ['dura', T('tapa_dura')], ['kindle', 'Kindle']].filter(([k]) => cuesta[k]).map(([k, t]) => el('li', {}, t + ' ', el('b', {}, euros(cuesta[k])))), el('li', { class: 'donde-precios', 'aria-hidden': 'true' }, T('precios_en'))) : '';
+    ficha.classList.toggle('con-resena', Boolean(resena));
     ficha.replaceChildren(cerrar, el('div', { class: 'ficha-imagen' }, imagen), el('div', { class: 'ficha-texto' },
-      el('h2', { id: 'ficha-titulo', lang: abrir.querySelector('strong').lang || null }, nombre), el('p', {}, f.querySelector(':scope > span').textContent),
-      ...[...f.querySelectorAll(':scope > :is(.pago, .cuaderno, .relacion)')].map((x) => x.cloneNode(true)), ...datosDoc, donde,
+      el('h2', { id: 'ficha-titulo', lang: abrir.querySelector('strong').lang || null }, nombre), precios, ...(resena ? resena[LANG] || resena.es : [f.querySelector(':scope > span').textContent]).map((x) => el('p', {}, x)),
+      ...[...f.querySelectorAll(precios ? ':scope > :is(.cuaderno, .relacion)' : ':scope > :is(.pago, .cuaderno, .relacion)')].map((x) => x.cloneNode(true)), ...datosDoc, donde,
       el('div', { class: 'ficha-botones' }, ...(doc && esPdf ? [leerAqui] : [ir, leerAqui]), leer, compartir, avisar)));
     ficha.dataset.id = f.dataset.id;
     if (!ficha.open) ficha.showModal();
@@ -1118,7 +1123,7 @@
   // El letrero del blog abre el tablón de anuncios, y el quiosco, el diario del día; cada ventana crece desde lo que la
   // abre. Dentro se leen los artículos y las noticias enteros. La dirección dice qué se ve (#blog, #blog/artículo,
   // #diario, #diario/noticia, #buzon, #buzon/recurso), para que el botón de volver atrás lleve a lo anterior y se pueda compartir
-  const ventanas = [['blog', $('#tablon'), $('#letrero')], ['diario', $('#diario'), $('#quiosco')], ['buzon', $('#buzon'), $('.buzon-fachada')]].filter(([, v, a]) => v && a);
+  const ventanas = [['blog', $('#tablon'), $('#letrero')], ['diario', $('#diario'), $('#quiosco')], ['buzon', $('#buzon'), $('.buzon-fachada')], ['hormiguero', $('#hormiguero'), $('.ver-hormiguero')]].filter(([, v, a]) => v && a);
   // El lector de documentos (#documento/id) no tiene sitio en la fachada: se abre desde las fichas y la búsqueda
   const lector = el('dialog', { id: 'lector', 'aria-labelledby': 'lector-titulo' }); document.body.append(lector); ventanas.push(['documento', lector]);
   const ventanaDe = (h) => ventanas.find(([id]) => id === h.split('/')[0]);
@@ -1178,7 +1183,7 @@
       const r = abre?.getBoundingClientRect();
       if (r?.width) ventana.style.transformOrigin = `${r.left + r.width / 2 - ventana.offsetLeft}px ${r.top + r.height / 2 - ventana.offsetTop}px`;
     }
-    ({ blog: verTablon, diario: verDiario, buzon: verBuzon, documento: verDocumento })[id](h.split('/').slice(1).join('/'));
+    ({ blog: verTablon, diario: verDiario, buzon: verBuzon, documento: verDocumento, hormiguero: () => { $('.hoja-hormiguero').innerHTML = T('hormiga'); } })[id](h.split('/').slice(1).join('/'));
   }
 
   // El lector (recursos/lector/, que es una copia: ADR 33) se pide la primera vez que se abre un documento. Por dónde se va en cada uno se guarda
@@ -1520,52 +1525,21 @@
     const calma = CALMA;
     for (const ev of ['mouseenter', 'focusin']) valla.addEventListener(ev, () => { quieta = true; });
     for (const ev of ['mouseleave', 'focusout']) valla.addEventListener(ev, () => { quieta = false; });
-    // Los ojos parpadean al cambiar el aviso, que cambia mientras están cerrados. Entre cambio y cambio hay de 6 a 9 segundos, sin
-    // intervalo fijo, y en la mitad de ellos, además, un parpadeo suelto; uno de cada ocho es doble. Los dos ojos a la vez, en unas
-    // tres décimas, más deprisa al cerrarse que al abrirse. El párpado de arriba baja siguiendo la curva del ojo y el de abajo
-    // apenas sube. Quietos si la valla no se ve o con menos animaciones
-    const parpados = [...valla.querySelectorAll('.parpado')], CIERRA = 90, CERRADO = 45, ABRE = 190;
-    let enMarcha = false, alCerrar = null;
-    const cierra = (k) => {   // k: de 0, abiertos, a 1, cerrados
-      for (const g of parpados) {
-        const x = +g.dataset.x, borde = (y) => `M${x - 36} 32Q${x} ${y} ${x + 36} 32`, [arriba, abajo, linea] = g.children;
-        g.style.display = k ? 'inline' : '';
-        arriba.setAttribute('d', borde(4 - 5 * k) + `Q${x} ${4 + 46 * k} ${x - 36} 32z`);
-        abajo.setAttribute('d', borde(60 + 4 * k) + `Q${x} ${60 - 10 * k} ${x - 36} 32z`);
-        linea.setAttribute('d', borde(4 + 46 * k));
-      }
-    };
-    const seVe = () => { const c = valla.getBoundingClientRect(); return !document.hidden && c.height > 0 && c.bottom > 0 && c.top < innerHeight; };
-    function parpadea(otraVez = Math.random() < .125) {
-      if (enMarcha) return;
-      if (!seVe()) { alCerrar?.(); alCerrar = null; return; }
-      enMarcha = true;
-      let inicio;
-      requestAnimationFrame(function paso(ahora) {
-        const t = ahora - (inicio ??= ahora), a = (t - CIERRA - CERRADO) / ABRE;
-        if (t >= CIERRA && alCerrar) { alCerrar(); alCerrar = null; }
-        if (a >= 1) { cierra(0); enMarcha = false; if (otraVez) setTimeout(parpadea, 110, false); return; }
-        cierra(t < CIERRA ? (t / CIERRA) ** 2 || .001 : a < 0 ? 1 : (1 - a) ** 2);
-        requestAnimationFrame(paso);
-      });
-    }
+    // Cada aviso está de 6 a 9 segundos, sin intervalo fijo
     const siguiente = () => {
-      const espera = 6000 + Math.random() * 3000;
-      if (Math.random() < .5) setTimeout(() => { if (!calma.matches) parpadea(); }, 2000 + Math.random() * (espera - 3500));
       setTimeout(() => {
         siguiente();
-        if (calma.matches || document.hidden) return;
-        if (!quieta && lista.length > 1) alCerrar = () => { lista[n].classList.remove('actual'); n = (n + 1) % lista.length; lista[n].classList.add('actual'); };
-        parpadea();
-      }, espera);
+        if (calma.matches || document.hidden || quieta || lista.length < 2) return;
+        lista[n].classList.remove('actual'); n = (n + 1) % lista.length; lista[n].classList.add('actual');
+      }, 6000 + Math.random() * 3000);
     };
     siguiente();
   }
 
-  // El cartel «Sobre el autor» y el buzón: en tableta y móvil están en la fila de la puerta, que cambia de altura con el ancho
-  const cartel = $('.cartel-autor'), puertaHueco = $('.hueco.puerta');
-  if (cartel && puertaHueco) {
-    const colocar = () => { for (const n of [cartel, $('.buzon-fachada')]) { n?.style.setProperty('--fila-puerta', puertaHueco.offsetTop + 'px'); n?.style.setProperty('--pie-puerta', puertaHueco.offsetTop + puertaHueco.offsetHeight + 'px'); } };
+  // El buzón: en tableta y móvil está en la fila de la puerta, que cambia de altura con el ancho
+  const enPuerta = $('.buzon-fachada'), puertaHueco = $('.hueco.puerta');
+  if (enPuerta && puertaHueco) {
+    const colocar = () => { enPuerta.style.setProperty('--fila-puerta', puertaHueco.offsetTop + 'px'); enPuerta.style.setProperty('--pie-puerta', puertaHueco.offsetTop + puertaHueco.offsetHeight + 'px'); };
     new ResizeObserver(colocar).observe(puertaHueco.parentElement);
     colocar();
   }
@@ -1756,7 +1730,7 @@
 
   // El contador (ADR 13; la cuenta, en la plantilla): cada vista suma con una ruta que es su dirección sin el # y un
   // título en castellano. Las búsquedas suman todas juntas, sin las palabras, y las selecciones también
-  const VISTAS = { blog: 'Tablón del blog', buzon: 'Buzón', diario: 'Diario de IA Educativa', todas: 'Toda la escuela', autor: 'Sobre el autor', nuevas: 'Últimos recursos', azar: 'Al azar', creditos: 'Créditos' };
+  const VISTAS = { blog: 'Tablón del blog', buzon: 'Buzón', hormiguero: 'Hormiguero', diario: 'Diario de IA Educativa', todas: 'Toda la escuela', autor: 'Sobre el autor', nuevas: 'Últimos recursos', azar: 'Al azar', creditos: 'Créditos' };
   function contarVista() {
     const h = decodeURIComponent(HASH().slice(1)), [id, resto] = h.split('/');
     if (!h) window.contarVisita('/', 'Portada');

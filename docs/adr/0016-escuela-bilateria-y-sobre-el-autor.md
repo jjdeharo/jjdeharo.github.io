@@ -1,4 +1,4 @@
-# 16. El índice se llama Escuela Bilateria y un cartel lleva a «Sobre el autor»
+# 16. El índice se llama Escuela Bilateria y tiene una vista «Sobre el autor»
 
 Fecha: 2026-12-17 · Estado: aceptado
 
@@ -14,10 +14,9 @@ primaria, de bachillerato, de universidad y para el profesorado.
   nivel: se usa también en la universidad (Escuela Técnica Superior, Escuela de Doctorado) y en la formación de
   adultos. La puerta dice «Toda la escuela». La dirección y los `id` no cambian (ADR 4). La evaluación VCER conserva
   en su enlace el nombre con que se hizo.
-- Un **cartel «Sobre el autor»** cuelga de un brazo de hierro en la pared exterior derecha, a la altura de la primera
-  planta y sobre la prensa. En tableta y móvil, donde la prensa va debajo del edificio, cuelga del borde derecho de
-  la fila de la puerta, que tiene sitio libre; `web.js` le da la altura de esa fila, que cambia con el ancho.
-- El cartel lleva a la vista `#autor`: un dibujo propio de un despacho (`dibujos/autor.mjs`: caja de insectos,
+- A **«Sobre el autor»** se llega por el nombre del autor, en el pie de la página. Hasta el 30-12-2026 llevaba allí un cartel colgado de la pared derecha,
+  que Juanjo quitó porque en la portada había demasiados elementos (ADR 40).
+- La vista es `#autor`: un dibujo propio de un despacho (`dibujos/autor.mjs`: caja de insectos,
   estantería, mesa con portátil y la silla vacía, para no dibujar a nadie que se tome por él), su presentación y los
   enlaces a su blog, GitHub, Google Scholar, ORCID, Zenodo (la búsqueda por su ORCID), iNaturalist, LinkedIn, Bluesky, X y sus libros de pago. El texto
   dice «docente», sin correo ni más datos personales. Los enlaces de fuera se abren en otra pestaña. Cuenta en el
@@ -34,7 +33,6 @@ primaria, de bachillerato, de universidad y para el profesorado.
   «instituto» sigue sonando a secundaria.
 - Una placa «Dirección» junto a la puerta o en una planta: Juanjo no le vio sentido, y una placa en la fachada tapaba
   las aulas vecinas.
-- Poner su nombre en el cartel: «Sobre el autor» dice mejor qué hay detrás.
 - Un retrato suyo en el despacho: un dibujo de una persona se toma por él sin parecérsele.
 
 ## Consecuencias
@@ -42,7 +40,4 @@ primaria, de bachillerato, de universidad y para el profesorado.
 - Quien conocía «IES Bilateria» verá otro nombre en la misma dirección. Los textos ya publicados fuera (el blog,
   mensajes) siguen con el anterior hasta que se cambien.
 - La presentación vive en `recursos/textos.js` (`autor`), en los cinco idiomas; si cambia algo de él, se cambia allí.
-- Las pruebas comprueban que el cartel no tapa aulas, la puerta ni el quiosco en los tamaños de ventana de siempre,
-  que lleva a la vista y que la vista está traducida. Lo miran con el titular más largo posible: el 20-12-2026, uno largo
-  hizo crecer la prensa hasta tocar el cartel en 1280×720, y la tarea diaria no publicó el número del día. Desde entonces
-  el cartel acaba antes del rótulo de la prensa, crezca lo que crezca.
+- Las pruebas comprueban que el nombre del pie lleva a la vista y que está traducida.

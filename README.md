@@ -2,7 +2,7 @@
 
 Índice de todas las aplicaciones de Juan José de Haro, educativas o no, y de sus guías,
 libros y apuntes, con buscador y por temas. Cada tema es un aula de una escuela dibujada en corte; a un lado,
-una valla publicitaria va pasando las novedades y, al otro, un cartel lleva a «Sobre el autor».
+una valla publicitaria anuncia sus libros y va pasando las novedades y, al otro, está el quiosco del diario.
 
 **Abrir el índice:** https://jjdeharo.github.io/
 
@@ -66,6 +66,7 @@ Cada ficha enseña su recurso en un objeto según su `tipo` (ADR 20): `app`, una
 | Los textos de la página en cada idioma | `recursos/textos.js` |
 | Los temas y las frases en catalán, gallego, euskera e inglés | `datos/idiomas/` |
 | Los avisos de la valla (ADR 14) | `datos/valla.json` |
+| Las reseñas de los libros propios (ADR 40) | `datos/resenas.json` |
 | La instalación como aplicación (ADR 22) | `manifest.webmanifest`, `sw.js` y `recursos/iconos/` |
 | El icono | `recursos/favicon.svg` (la pestaña y la cabecera) y `recursos/iconos/icono.svg` (la aplicación; los tamaños, con `node herramientas/iconos.mjs`) |
 | El contador de visitas y su panel (ADR 13) | la cabecera de `herramientas/plantilla.html`, el final de `recursos/web.js` y `ionos/estadisticas/`, que se copia a mano al hosting |

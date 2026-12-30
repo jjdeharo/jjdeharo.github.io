@@ -44,12 +44,10 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       await p.evaluate(() => { const t = document.querySelector('.periodico strong'); if (t) t.textContent = 'Un titular largo para llenar todas las líneas '.repeat(6); });
       const fuera = await p.evaluate(() => ['.valla', 'a.letrero', '.grupos', '.grupos > svg', '.quiosco'].filter((s) => document.querySelector(s)).filter((s) => { const x = document.querySelector(s).getBoundingClientRect(); return x.left < 0 || x.right > innerWidth || x.top < document.querySelector('#portada').getBoundingClientRect().top; }));
       if (fuera.length) mal(`a ${w}×${h} se corta ${fuera.join(', ')}`);
-      // el cartel «Sobre el autor» se ve entero y no tapa aulas, la puerta, el quiosco ni el rótulo de la prensa
-      const tapa = await p.evaluate(() => { const c = document.querySelector('.cartel-autor .tabla').getBoundingClientRect();
-        if (c.left < 0 || c.right > innerWidth || !c.width) return 'se corta';
-        return [...document.querySelectorAll('.hueco, .quiosco, .rotulo-quiosco')].map((n) => [n, n.getBoundingClientRect()])
-          .filter(([, r]) => r.width && r.left < c.right && r.right > c.left && r.top < c.bottom && r.bottom > c.top).map(([n]) => n.className).join(', '); });
-      if (tapa) mal(`a ${w}×${h} el cartel del autor: ${tapa}`);
+      // los libros de la valla (ADR 40), enteros y dentro de ella
+      const libros = await p.evaluate(() => { const v = document.querySelector('.valla .cartel').getBoundingClientRect(), a = [...document.querySelectorAll('.libros-valla a')].filter((x) => x.checkVisibility()).map((x) => x.getBoundingClientRect());
+        return a.length === 2 && a[0].right <= a[1].left + 1 && a.every((r) => r.left >= v.left && r.right <= v.right && r.top >= v.top && r.bottom <= v.bottom); });
+      if (!libros) mal(`a ${w}×${h} los libros de la valla no caben`);
     }
     await p.setViewportSize({ width: ancho, height: alto });
     // El gato anda por el tejado hasta otro sitio al pulsarlo, se sienta al llegar y se recuerda dónde se quedó
@@ -60,11 +58,12 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.locator('.tejado .gato').click({ force: true });
     await p.waitForFunction(() => !document.querySelector('.tejado .gato').classList.contains('anda'), null, { timeout: 20000 });
     if ((await sitioGato()) === gatoAntes || !(await p.evaluate(() => localStorage.getItem('bilateria-gato')))) mal('el gato no anda al pulsarlo');
-    // Los ojos de la valla parpadean y se vuelven a abrir; con menos animaciones, que es como se hace el resto, están quietos
-    await p.emulateMedia({ reducedMotion: 'no-preference' });
-    await p.waitForFunction(() => document.querySelector('.parpado').style.display, null, { timeout: 25000, polling: 20 }).catch(() => mal('los ojos de la valla no parpadean'));
-    await p.waitForFunction(() => !document.querySelector('.parpado').style.display, null, { timeout: 3000 }).catch(() => mal('los ojos de la valla se quedan cerrados'));
+    // La valla cambia de aviso; con menos animaciones, que es como se hace el resto, está quieta. «Nuevo recurso» lleva a la lista
+    const aviso = () => p.evaluate(() => document.querySelector('.avisos .actual').textContent);
+    const avisoAntes = await aviso(); await p.emulateMedia({ reducedMotion: 'no-preference' });
+    await p.waitForFunction((x) => document.querySelector('.avisos .actual').textContent !== x, avisoAntes, { timeout: 12000 }).catch(() => mal('la valla no cambia de aviso'));
     await p.emulateMedia({ reducedMotion: 'reduce' });
+    if (await p.evaluate(() => [...document.querySelectorAll('.avisos .con-lista')].some((x) => x.querySelector('.a-nuevas').getAttribute('href') !== '#nuevas'))) mal('«Nuevo recurso» no lleva a la lista');
     // El sol pasa a la noche y la luna vuelve al día
     const tema = () => p.evaluate(() => document.documentElement.dataset.tema);
     const alAbrir = await tema();
@@ -411,7 +410,7 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     // El buzón (ADR 25): se ve entero, sin tapar aulas ni el quiosco; se escribe, se envía y, si falla, no se pierde lo escrito
     await p.goto(base + '#'); await p.waitForTimeout(150);
     const tapaBuzon = await p.evaluate(() => { const piezas = [...document.querySelectorAll('.buzon-fachada .dibujo-buzon, .buzon-fachada > span')].map((n) => n.getBoundingClientRect());
-      return piezas.some((c) => !c.width || c.left < 0 || c.right > innerWidth) ? 'no se ve entero' : [...document.querySelectorAll('.aula, .cartel-autor .tabla, .quiosco, .rotulo-quiosco')].filter((n) => { const r = n.getBoundingClientRect(); return piezas.some((c) => c.left < r.right - 3 && c.right > r.left + 3 && c.top < r.bottom - 3 && c.bottom > r.top + 3); }).map((n) => n.id || n.className).join(', '); });
+      return piezas.some((c) => !c.width || c.left < 0 || c.right > innerWidth) ? 'no se ve entero' : [...document.querySelectorAll('.aula, .quiosco, .rotulo-quiosco')].filter((n) => { const r = n.getBoundingClientRect(); return piezas.some((c) => c.left < r.right - 3 && c.right > r.left + 3 && c.top < r.bottom - 3 && c.bottom > r.top + 3); }).map((n) => n.id || n.className).join(', '); });
     if (tapaBuzon) mal(`el buzón: ${tapaBuzon}`);
     // y en escritorio tiene su hueco: ni pegado a la escuela ni a la prensa, con el pie dentro del césped
     const hueco = await p.evaluate(() => { if (innerWidth <= 1000) return ''; const r = (s) => document.querySelector(s).getBoundingClientRect(), b = r('.buzon-fachada .dibujo-buzon'), c = r('#portada + .cesped');
@@ -446,13 +445,29 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     if (await p.evaluate(() => DONDE() !== '#creditos' || document.querySelector('#buzon').open || document.querySelector('#ficha').open)) mal('«Privacidad» del buzón no lleva a los créditos');
     await p.unroute('**/buzon/enviar.php');
     await p.goto(base + '#'); await p.waitForTimeout(150);
-    // El cartel lleva a «Sobre el autor», con su título y los enlaces de fuera en otra pestaña
+    // Los libros de la valla llevan a su ficha, con la reseña, los precios y «Ver en Amazon» (ADR 40)
+    for (const id of ['pau-macs', 'libro-r']) {
+      await p.evaluate(() => { va(''); scrollTo(0, 0); }); await p.waitForTimeout(150);
+      await p.locator('.anuncio-' + id).click();
+      await p.waitForFunction(() => document.querySelector('#ficha').open, null, { timeout: 5000 }).catch(() => mal(`${id}: la valla no abre su ficha`));
+      if (await p.evaluate((t) => document.querySelectorAll('#ficha .ficha-texto > p').length < 2 || !/\d/.test(document.querySelector('#ficha .precios')?.textContent) || document.querySelector('#ficha .abrir-app').textContent.trim() !== t, 'Ver en Amazon')) mal(`${id}: la ficha no enseña la reseña, los precios o «Ver en Amazon»`);
+      await revisar('ficha de ' + id);
+      await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+    }
+    // El hormiguero (ADR 41): en pantallas anchas se pulsa; su ficha se ve entera, con las fotos, y se cierra
+    await p.goto(base + '#'); await p.waitForTimeout(150);
+    if (ancho > 1000) await p.locator('.ver-hormiguero').click(); else await p.goto(base + '#hormiguero');
+    await p.waitForFunction(() => document.querySelector('#hormiguero').open && [...document.querySelectorAll('#hormiguero img')].filter((x) => x.complete && x.naturalWidth).length === 2, null, { timeout: 6000 }).catch(() => mal('el hormiguero no abre su ficha con las fotos'));
+    await revisar('hormiguero');
+    await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+    if (await p.evaluate(() => document.querySelector('#hormiguero').open || DONDE() === '#hormiguero')) mal('el hormiguero no se cierra');
+    // El nombre del pie lleva a «Sobre el autor», con su título y los enlaces de fuera en otra pestaña
     await p.evaluate(() => { va(''); scrollTo(0, 0); });
     await p.waitForTimeout(100);
-    await p.locator('.cartel-autor').click();
+    await p.locator('footer a[href="#autor"]').click();
     await p.waitForTimeout(150);
     if (await p.evaluate(() => DONDE() !== '#autor' || !document.querySelector('#contenido .escena use[href="#d-despacho"]') || !document.querySelector('#contenido .salir-arriba') || !document.querySelector('#contenido .plano') || !document.querySelector('#contenido .perfiles a')
-      || [...document.querySelectorAll('#contenido .autor a')].some((a) => !a.getAttribute('href').startsWith('#') && a.target !== '_blank'))) mal('el cartel no lleva a «Sobre el autor»');
+      || [...document.querySelectorAll('#contenido .autor a')].some((a) => !a.getAttribute('href').startsWith('#') && a.target !== '_blank'))) mal('el pie no lleva a «Sobre el autor»');
     // un solo corcho a la vista, en la pared o abajo, y sin pisar la placa
     if (await p.evaluate(() => { const c = [...document.querySelectorAll('#contenido .perfiles')].filter((x) => x.checkVisibility()); if (c.length !== 1) return true;
       const a = c[0].getBoundingClientRect(), b = document.querySelector('#contenido .placa').getBoundingClientRect(); return a.left < b.right && a.top < b.bottom && b.top < a.bottom; })) mal('el corcho de los perfiles no se ve bien');
@@ -485,11 +500,11 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     await p.waitForTimeout(100);
     if ((await p.locator('#contenido .app').count()) !== 2) mal('el enlace de varias no las muestra');
     await revisar('selección');
-    // El viento (ADR 29) mueve el cartel, la bandera y, donde se ven, los árboles; con el movimiento reducido, nada
+    // El viento (ADR 29) mueve la bandera y, donde se ven, los árboles; con el movimiento reducido, nada
     await p.evaluate(() => { va(''); }); await p.waitForTimeout(150);
-    const sopla = () => p.evaluate(() => ['.cartel-autor .tabla', '.bandera'].map((x) => getComputedStyle(document.querySelector(x)).animationName).join());
+    const sopla = () => p.evaluate(() => ['.bandera'].map((x) => getComputedStyle(document.querySelector(x)).animationName).join());
     const quieta = await sopla(); await p.emulateMedia({ reducedMotion: 'no-preference' }); const mueve = await sopla(); await p.emulateMedia({ reducedMotion: 'reduce' });
-    if (quieta !== 'none,none' || mueve !== 'viento-cartel,viento-bandera') mal(`el viento no va como debe (${quieta}; ${mueve})`);
+    if (quieta !== 'none' || mueve !== 'viento-bandera') mal(`el viento no va como debe (${quieta}; ${mueve})`);
     // Las fiestas (ADR 36): solo si se piden; no ensanchan la página, no tapan los enlaces y no salen dentro de un aula
     if (await p.locator('.fiesta').count()) mal('la fiesta sale en las pruebas sin pedirla');
     for (const [f, n] of [['nieve', 2], ['ano', 1]]) {
@@ -639,8 +654,9 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
     if ((await p.locator('#contenido .volver').innerText()).trim() !== TEXTOS[l].todas_aulas) mal('el aula no está traducida');
     await revisar('aula');
     await p.goto(base + '?lang=' + l + '#autor');
-    if ((await p.locator('#rotulo').innerText()).trim() !== TEXTOS[l].autor_t || (await p.locator('.cartel-autor .tabla').textContent()).trim() !== TEXTOS[l].autor_cartel
+    if ((await p.locator('#rotulo').innerText()).trim() !== TEXTOS[l].autor_t
       || (await p.locator('#contenido .autor-texto .cargo').innerHTML()) !== TEXTOS[l].autor.match(/<p class="cargo">(.*?)<\/p>/)[1]) mal('«Sobre el autor» no está traducido');
+    if (await p.evaluate(() => [...document.querySelectorAll('.libros-valla a')].filter((x) => getComputedStyle(x).display !== 'none').map((x) => x.className).join()) !== (l === 'ca' ? 'anuncio-pau-macs' : 'anuncio-libro-r')) mal('la valla no enseña el libro de su idioma');
     await revisar('autor');
     await p.goto(base + '?lang=' + l + '#buscar=' + { ca: 'grup', gl: 'grupo', eu: 'talde', en: 'group' }[l]);
     if (!(await p.locator('#contenido .app').count())) mal('no encuentra con una palabra del idioma');

@@ -28,7 +28,6 @@ TEXTOS.es = {
   grupo_edumedia: 'IA generativa para crear audio, vídeo e imagen en las propuestas didácticas.',
   grupo_exelearning: 'Ayuda y recursos para quienes crean materiales didácticos con el programa eXeLearning.',
   // La valla y la puerta
-  valla_rotulo: 'Novedades',
   valla_recurso: 'Nuevo recurso',
   valla_blog: 'En el blog',
   hueco_nuevas_t: 'Los últimos recursos',
@@ -36,6 +35,10 @@ TEXTOS.es = {
   hueco_todas_t: 'Todo, por orden alfabético',
   sr_recursos: ' recursos',
   de_pago: 'De pago · Amazon',
+  ver_amazon: 'Ver en Amazon',
+  tapa_blanda: 'Tapa blanda',
+  tapa_dura: 'Tapa dura',
+  precios_en: 'Precios en Amazon.es',
   // En las fichas de los asistentes: se abren en Gemini Notebook y piden entrar con una cuenta
   cuaderno_google: 'Gemini Notebook · cuenta de Google',
   // En las fichas, los recursos relacionados directamente y la colección de la que forma parte una pieza
@@ -142,8 +145,10 @@ TEXTOS.es = {
   recursos: (n) => `${n} ${n === 1 ? 'recurso' : 'recursos'}`,
   seleccion: (cuantos) => `Selección de ${cuantos}`,
   ya_no_estan: 'Estos recursos ya no están',
-  autor_cartel: 'Sobre el autor',
   autor_t: 'Sobre el autor',
+  hormiga_t: 'Hormiga granera',
+  hormiga_boton: 'El hormiguero: qué hormiga es',
+  hormiga: `<div class="fotos-hormiga"><figure><a href="https://www.inaturalist.org/observations/347279616" target="_blank" rel="noopener"><img src="recursos/hormiguero/obrera.webp" alt="Una obrera" width="800" height="600"></a><figcaption>Una obrera</figcaption></figure><figure><a href="https://www.inaturalist.org/observations/347279616" target="_blank" rel="noopener"><img src="recursos/hormiguero/semillas.webp" alt="Llevan semillas al nido" width="800" height="600"></a><figcaption>Llevan semillas al nido</figcaption></figure><p>Fotos: Juan José de Haro, 2026, en <a href="https://www.inaturalist.org/observations/347279616" target="_blank" rel="noopener">iNaturalist</a>.</p></div><div><p class="nombre-cientifico"><i lang="la">Messor barbarus</i> (Linnaeus, 1767)<small>Himenópteros · Formícidos · Mirmicinos</small></p><dl><dt>Dónde vive</dt><dd>En pastos y otros lugares secos de casi toda la península ibérica, menos el noroeste. Es común en los alrededores de Barcelona.</dd><dt>Qué come</dt><dd>Semillas, que lleva al nido y almacena. Para que no germinen, les destruye la radícula, la futura raíz.</dd><dt>Obreras</dt><dd>De tamaños muy distintos. Las grandes tienen la cabeza mucho mayor en proporción, y se ven poco en las filas que llevan comida: suelen hacer otras tareas.</dd><dt>Vuelo nupcial</dt><dd>En septiembre y octubre, sobre todo dos o tres días después de que pase un frente de lluvia. Las reinas miden de 9 a 15 mm, y los machos, de 7 a 12.</dd><dt>Una rareza</dt><dd>En la especie hay dos grupos genéticos, iguales a simple vista. Si el padre es del mismo grupo que la madre, nace una reina; si es del otro, una obrera. Por eso cada reina se aparea con machos de los dos: sin unos no tendría hijas reinas, y sin los otros, obreras.</dd></dl><p class="fuentes-hormiga">Fuentes: <a href="https://myrmecologicalnews.org/cms/index.php?option=com_download&amp;view=download&amp;filename=volume16/mn16_25-29_printable.pdf&amp;format=raw" target="_blank" rel="noopener">Gómez y Abril, 2012</a>, <a href="https://doi.org/10.1242/jeb.141556" target="_blank" rel="noopener">Bernadou y otros, 2016</a>, <a href="https://doi.org/10.1098/rsbl.2016.0542" target="_blank" rel="noopener">Norman y otros, 2016</a>, <a href="https://doi.org/10.1371/journal.pone.0166907" target="_blank" rel="noopener">PLOS ONE, 2016</a>, <a href="https://doi.org/10.1111/mec.13899" target="_blank" rel="noopener">Romiguier y otros, 2017</a>.</p></div>`,
   autor: `<div class="hoja-autor"><h3>Juan José de Haro</h3><p class="cargo">Doctor en Biología · docente de Biología, Matemáticas y Digitalización</p><p>Su trabajo se centra en la inteligencia artificial aplicada a la educación, el software libre y los recursos educativos abiertos. Todo lo que hace está en esta escuela: aplicaciones, guías, libros y asistentes de IA, con el blog <a href="https://educacion.bilateria.org/">Bilateria</a> y el <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a>.</p><p>Creó en Telegram las comunidades docentes <a href="https://t.me/ChatGPTedu">ChatGPT-IA-edu</a>, <a href="https://t.me/vceduca">Vibe Coding Educativo</a> y <a href="https://t.me/eXeLearning">eXeLearning</a>, que administra junto con otras personas. Ha impartido cursos y conferencias para el INTEF y varias comunidades autónomas, y es autor del <a href="https://jjdeharo.github.io/miae/">Marco para la integración de la IA generativa en las tareas educativas</a> (MIAE) y de la guía <a href="https://vibe-coding-educativo.github.io/vibe-responsable/">Vibe coding responsable</a>.</p><p>Entomólogo de formación, comparte sus observaciones de insectos y otras especies en <a href="https://www.inaturalist.org/observations?place_id=any&amp;user_id=jjdeharo&amp;verifiable=any">iNaturalist</a>.</p></div><p class="perfiles"><a href="https://educacion.bilateria.org/">Blog</a><a href="https://github.com/jjdeharo">GitHub</a><a href="https://scholar.google.es/citations?user=qDZ1GOUAAAAJ&amp;hl=es">Google Scholar</a><a href="https://orcid.org/0000-0002-8064-5583">ORCID</a><a href="https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A%220000-0002-8064-5583%22&amp;sort=newest">Zenodo</a><a href="https://www.inaturalist.org/observations?place_id=any&amp;user_id=jjdeharo&amp;verifiable=any">iNaturalist</a><a href="https://www.linkedin.com/in/jjdeharo">LinkedIn</a><a href="https://bsky.app/profile/jjdeharo.bsky.social">Bluesky</a><a href="https://x.com/jjdeharo">X</a><a href="#leer/pago">Libros</a></p>`,
   creditos_t: 'Créditos y uso de IA',
   creditos_corto: 'Créditos',
@@ -200,7 +205,7 @@ TEXTOS.es = {
   buzon_lleno: 'El buzón está lleno ahora mismo. Vuelve a intentarlo dentro de un rato: lo que has escrito sigue aquí.',
   avisar_fallo: 'Avisar de un fallo',
   // El pie y los créditos (HTML)
-  pie: (v) => `© 2026 Juan José de Haro. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versión ${v}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Código</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, contenidos <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. <a href="#creditos">Créditos y uso de IA</a>.`,
+  pie: (v) => `© 2026 <a href="#autor">Juan José de Haro</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versión ${v}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Código</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, contenidos <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. <a href="#creditos">Créditos y uso de IA</a>.`,
   creditos: `<h3>Uso de IA</h3>
 <p>Esta página está hecha con IA, en el <a href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a> (cocreación), con Claude. El autor ha decidido la organización y el diseño, y ha probado la página para detectar errores y aspectos que mejorar. La accesibilidad y el funcionamiento se comprueban además con pruebas automáticas en cada cambio.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">Evaluación VCER de la versión 1.10.1: Recomendable (100 %), diciembre de 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Informe completo</a>.</p>
@@ -252,7 +257,6 @@ TEXTOS.ca = {
   grupo_edumedia: 'IA generativa per crear àudio, vídeo i imatges en les propostes didàctiques.',
   grupo_exelearning: 'Ajuda i recursos per a qui crea materials didàctics amb el programa eXeLearning.',
   // L’escala i la porta
-  valla_rotulo: 'Novetats',
   valla_recurso: 'Recurs nou',
   valla_blog: 'Al blog',
   hueco_nuevas_t: 'Els últims recursos',
@@ -260,6 +264,10 @@ TEXTOS.ca = {
   hueco_todas_t: 'Tot, per ordre alfabètic',
   sr_recursos: ' recursos',
   de_pago: 'De pagament · Amazon',
+  ver_amazon: 'Veure a Amazon',
+  tapa_blanda: 'Tapa tova',
+  tapa_dura: 'Tapa dura',
+  precios_en: 'Preus a Amazon.es',
   cuaderno_google: 'Gemini Notebook · compte de Google',
   relacionado: 'Relacionat:',
   articulo_blog: 'Article del blog:',
@@ -361,8 +369,10 @@ TEXTOS.ca = {
   recursos: (n) => `${n} ${n === 1 ? 'recurs' : 'recursos'}`,
   seleccion: (cuantos) => `Selecció de ${cuantos}`,
   ya_no_estan: 'Aquests recursos ja no hi són',
-  autor_cartel: 'Sobre l’autor',
   autor_t: 'Sobre l’autor',
+  hormiga_t: 'Formiga granera',
+  hormiga_boton: 'El formiguer: quina formiga és',
+  hormiga: `<div class="fotos-hormiga"><figure><a href="https://www.inaturalist.org/observations/347279616" target="_blank" rel="noopener"><img src="recursos/hormiguero/obrera.webp" alt="Una obrera" width="800" height="600"></a><figcaption>Una obrera</figcaption></figure><figure><a href="https://www.inaturalist.org/observations/347279616" target="_blank" rel="noopener"><img src="recursos/hormiguero/semillas.webp" alt="Porten llavors al niu" width="800" height="600"></a><figcaption>Porten llavors al niu</figcaption></figure><p>Fotos: Juan José de Haro, 2026, a <a href="https://www.inaturalist.org/observations/347279616" target="_blank" rel="noopener">iNaturalist</a>.</p></div><div><p class="nombre-cientifico"><i lang="la">Messor barbarus</i> (Linnaeus, 1767)<small>Himenòpters · Formícids · Mirmicins</small></p><dl><dt>On viu</dt><dd>En pastures i altres llocs secs de gairebé tota la península Ibèrica, tret del nord-oest. És comuna als voltants de Barcelona.</dd><dt>Què menja</dt><dd>Llavors, que porta al niu i hi emmagatzema. Perquè no germinin, en destrueix la radícula, la futura arrel.</dd><dt>Obreres</dt><dd>De mides molt diferents. Les grosses tenen el cap molt més gran en proporció, i es veuen poc a les fileres que porten menjar: solen fer altres tasques.</dd><dt>Vol nupcial</dt><dd>Al setembre i a l’octubre, sobretot dos o tres dies després que passi un front de pluja. Les reines fan de 9 a 15 mm, i els mascles, de 7 a 12.</dd><dt>Una raresa</dt><dd>En l’espècie hi ha dos grups genètics, iguals a simple vista. Si el pare és del mateix grup que la mare, neix una reina; si és de l’altre, una obrera. Per això cada reina s’aparella amb mascles de tots dos: sense els uns no tindria filles reines, i sense els altres, obreres.</dd></dl><p class="fuentes-hormiga">Fonts: <a href="https://myrmecologicalnews.org/cms/index.php?option=com_download&amp;view=download&amp;filename=volume16/mn16_25-29_printable.pdf&amp;format=raw" target="_blank" rel="noopener">Gómez i Abril, 2012</a>, <a href="https://doi.org/10.1242/jeb.141556" target="_blank" rel="noopener">Bernadou i altres, 2016</a>, <a href="https://doi.org/10.1098/rsbl.2016.0542" target="_blank" rel="noopener">Norman i altres, 2016</a>, <a href="https://doi.org/10.1371/journal.pone.0166907" target="_blank" rel="noopener">PLOS ONE, 2016</a>, <a href="https://doi.org/10.1111/mec.13899" target="_blank" rel="noopener">Romiguier i altres, 2017</a>.</p></div>`,
   autor: `<div class="hoja-autor"><h3>Juan José de Haro</h3><p class="cargo">Doctor en Biologia · docent de Biologia, Matemàtiques i Digitalització</p><p>La seva feina se centra en la intel·ligència artificial aplicada a l’educació, el programari lliure i els recursos educatius oberts. Tot el que fa és en aquesta escola: aplicacions, guies, llibres i assistents d’IA, amb el blog <a href="https://educacion.bilateria.org/">Bilateria</a> i el <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a>.</p><p>Va crear a Telegram les comunitats docents <a href="https://t.me/ChatGPTedu">ChatGPT-IA-edu</a>, <a href="https://t.me/vceduca">Vibe Coding Educativo</a> i <a href="https://t.me/eXeLearning">eXeLearning</a>, que administra juntament amb altres persones. Ha impartit cursos i conferències per a l’INTEF i diverses comunitats autònomes, i és autor del <a href="https://jjdeharo.github.io/miae/">Marc per a la integració de la IA generativa en les tasques educatives</a> (MIAE) i de la guia <a href="https://vibe-coding-educativo.github.io/vibe-responsable/">Vibe coding responsable</a>.</p><p>Entomòleg de formació, comparteix les seves observacions d’insectes i altres espècies a <a href="https://www.inaturalist.org/observations?place_id=any&amp;user_id=jjdeharo&amp;verifiable=any">iNaturalist</a>.</p></div><p class="perfiles"><a href="https://educacion.bilateria.org/">Blog</a><a href="https://github.com/jjdeharo">GitHub</a><a href="https://scholar.google.es/citations?user=qDZ1GOUAAAAJ&amp;hl=es">Google Scholar</a><a href="https://orcid.org/0000-0002-8064-5583">ORCID</a><a href="https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A%220000-0002-8064-5583%22&amp;sort=newest">Zenodo</a><a href="https://www.inaturalist.org/observations?place_id=any&amp;user_id=jjdeharo&amp;verifiable=any">iNaturalist</a><a href="https://www.linkedin.com/in/jjdeharo">LinkedIn</a><a href="https://bsky.app/profile/jjdeharo.bsky.social">Bluesky</a><a href="https://x.com/jjdeharo">X</a><a href="#leer/pago">Llibres</a></p>`,
   creditos_t: 'Crèdits i ús de la IA',
   creditos_corto: 'Crèdits',
@@ -419,7 +429,7 @@ TEXTOS.ca = {
   buzon_lleno: 'La bústia és plena ara mateix. Torna-ho a provar d’aquí a una estona: el que has escrit continua aquí.',
   avisar_fallo: 'Avisar d’un error',
   // El peu i els crèdits (HTML)
-  pie: (v) => `© 2026 Juan José de Haro. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versió ${v}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Codi</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, continguts <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca">CC BY-SA 4.0</a>. <a href="#creditos">Crèdits i ús de la IA</a>.`,
+  pie: (v) => `© 2026 <a href="#autor">Juan José de Haro</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versió ${v}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Codi</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, continguts <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca">CC BY-SA 4.0</a>. <a href="#creditos">Crèdits i ús de la IA</a>.`,
   creditos: `<h3>Ús de la IA</h3>
 <p>Aquesta pàgina s’ha fet amb IA, al <a href="https://jjdeharo.github.io/miae/?nivel=4">nivell 4 del MIAE</a> (cocreació), amb Claude. L’autor n’ha decidit l’organització i el disseny i ha provat la pàgina per detectar-hi errors i aspectes que cal millorar. A més, amb cada canvi es comproven l’accessibilitat i el funcionament amb proves automàtiques.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">Avaluació VCER de la versió 1.10.1: Recomanable (100 %), desembre de 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Informe complet</a>.</p>
@@ -471,7 +481,6 @@ TEXTOS.gl = {
   grupo_edumedia: 'IA xerativa para crear audio, vídeo e imaxes nas propostas didácticas.',
   grupo_exelearning: 'Axuda e recursos para quen crea materiais didácticos co programa eXeLearning.',
   // A escaleira e a porta
-  valla_rotulo: 'Novidades',
   valla_recurso: 'Recurso novo',
   valla_blog: 'No blog',
   hueco_nuevas_t: 'Os últimos recursos',
@@ -479,6 +488,10 @@ TEXTOS.gl = {
   hueco_todas_t: 'Todo, por orde alfabética',
   sr_recursos: ' recursos',
   de_pago: 'De pagamento · Amazon',
+  ver_amazon: 'Ver en Amazon',
+  tapa_blanda: 'Tapa branda',
+  tapa_dura: 'Tapa dura',
+  precios_en: 'Prezos en Amazon.es',
   cuaderno_google: 'Gemini Notebook · conta de Google',
   relacionado: 'Relacionado:',
   articulo_blog: 'Artigo do blog:',
@@ -580,8 +593,10 @@ TEXTOS.gl = {
   recursos: (n) => `${n} ${n === 1 ? 'recurso' : 'recursos'}`,
   seleccion: (cuantos) => `Selección de ${cuantos}`,
   ya_no_estan: 'Estes recursos xa non están dispoñibles',
-  autor_cartel: 'Sobre o autor',
   autor_t: 'Sobre o autor',
+  hormiga_t: 'Formiga graneira',
+  hormiga_boton: 'O formigueiro: que formiga é',
+  hormiga: `<div class="fotos-hormiga"><figure><a href="https://www.inaturalist.org/observations/347279616" target="_blank" rel="noopener"><img src="recursos/hormiguero/obrera.webp" alt="Unha obreira" width="800" height="600"></a><figcaption>Unha obreira</figcaption></figure><figure><a href="https://www.inaturalist.org/observations/347279616" target="_blank" rel="noopener"><img src="recursos/hormiguero/semillas.webp" alt="Levan sementes ao niño" width="800" height="600"></a><figcaption>Levan sementes ao niño</figcaption></figure><p>Fotos: Juan José de Haro, 2026, en <a href="https://www.inaturalist.org/observations/347279616" target="_blank" rel="noopener">iNaturalist</a>.</p></div><div><p class="nombre-cientifico"><i lang="la">Messor barbarus</i> (Linnaeus, 1767)<small>Himenópteros · Formícidos · Mirmicinos</small></p><dl><dt>Onde vive</dt><dd>En pastos e outros lugares secos de case toda a península ibérica, menos o noroeste. É común nos arredores de Barcelona.</dd><dt>Que come</dt><dd>Sementes, que leva ao niño e almacena. Para que non xerminen, destrúelles a radícula, a futura raíz.</dd><dt>Obreiras</dt><dd>De tamaños moi distintos. As grandes teñen a cabeza moito maior en proporción, e vense pouco nas filas que levan comida: adoitan facer outras tarefas.</dd><dt>Voo nupcial</dt><dd>En setembro e outubro, sobre todo dous ou tres días despois de que pase unha fronte de choiva. As raíñas miden de 9 a 15 mm, e os machos, de 7 a 12.</dd><dt>Unha rareza</dt><dd>Na especie hai dous grupos xenéticos, iguais a simple vista. Se o pai é do mesmo grupo que a nai, nace unha raíña; se é do outro, unha obreira. Por iso cada raíña se aparea con machos dos dous: sen uns non tería fillas raíñas, e sen os outros, obreiras.</dd></dl><p class="fuentes-hormiga">Fontes: <a href="https://myrmecologicalnews.org/cms/index.php?option=com_download&amp;view=download&amp;filename=volume16/mn16_25-29_printable.pdf&amp;format=raw" target="_blank" rel="noopener">Gómez e Abril, 2012</a>, <a href="https://doi.org/10.1242/jeb.141556" target="_blank" rel="noopener">Bernadou e outros, 2016</a>, <a href="https://doi.org/10.1098/rsbl.2016.0542" target="_blank" rel="noopener">Norman e outros, 2016</a>, <a href="https://doi.org/10.1371/journal.pone.0166907" target="_blank" rel="noopener">PLOS ONE, 2016</a>, <a href="https://doi.org/10.1111/mec.13899" target="_blank" rel="noopener">Romiguier e outros, 2017</a>.</p></div>`,
   autor: `<div class="hoja-autor"><h3>Juan José de Haro</h3><p class="cargo">Doutor en Bioloxía · docente de Bioloxía, Matemáticas e Dixitalización</p><p>O seu traballo céntrase na intelixencia artificial aplicada á educación, o software libre e os recursos educativos abertos. Todo o que fai está nesta escola: aplicacións, guías, libros e asistentes de IA, co blog <a href="https://educacion.bilateria.org/">Bilateria</a> e o <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a>.</p><p>Creou en Telegram as comunidades docentes <a href="https://t.me/ChatGPTedu">ChatGPT-IA-edu</a>, <a href="https://t.me/vceduca">Vibe Coding Educativo</a> e <a href="https://t.me/eXeLearning">eXeLearning</a>, que administra xunto con outras persoas. Impartiu cursos e conferencias para o INTEF e varias comunidades autónomas, e é autor do <a href="https://jjdeharo.github.io/miae/">Marco para a integración da IA xerativa nas tarefas educativas</a> (MIAE) e da guía <a href="https://vibe-coding-educativo.github.io/vibe-responsable/">Vibe coding responsable</a>.</p><p>Entomólogo de formación, comparte as súas observacións de insectos e outras especies en <a href="https://www.inaturalist.org/observations?place_id=any&amp;user_id=jjdeharo&amp;verifiable=any">iNaturalist</a>.</p></div><p class="perfiles"><a href="https://educacion.bilateria.org/">Blog</a><a href="https://github.com/jjdeharo">GitHub</a><a href="https://scholar.google.es/citations?user=qDZ1GOUAAAAJ&amp;hl=es">Google Scholar</a><a href="https://orcid.org/0000-0002-8064-5583">ORCID</a><a href="https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A%220000-0002-8064-5583%22&amp;sort=newest">Zenodo</a><a href="https://www.inaturalist.org/observations?place_id=any&amp;user_id=jjdeharo&amp;verifiable=any">iNaturalist</a><a href="https://www.linkedin.com/in/jjdeharo">LinkedIn</a><a href="https://bsky.app/profile/jjdeharo.bsky.social">Bluesky</a><a href="https://x.com/jjdeharo">X</a><a href="#leer/pago">Libros</a></p>`,
   creditos_t: 'Créditos e uso da IA',
   creditos_corto: 'Créditos',
@@ -638,7 +653,7 @@ TEXTOS.gl = {
   buzon_lleno: 'A caixa do correo está chea agora mesmo. Téntao de novo dentro dun pouco: o que escribiches segue aquí.',
   avisar_fallo: 'Avisar dun fallo',
   // O pé e os créditos (HTML)
-  pie: (v) => `© 2026 Juan José de Haro. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versión ${v}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Código</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, contidos <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.gl">CC BY-SA 4.0</a>. <a href="#creditos">Créditos e uso da IA</a>.`,
+  pie: (v) => `© 2026 <a href="#autor">Juan José de Haro</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Versión ${v}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Código</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, contidos <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.gl">CC BY-SA 4.0</a>. <a href="#creditos">Créditos e uso da IA</a>.`,
   creditos: `<h3>Uso da IA</h3>
 <p>Esta páxina está feita con IA, no <a href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 do MIAE</a> (cocreación), con Claude. O autor decidiu a organización e o deseño, e probou a páxina para detectar erros e ver que se podía mellorar. A accesibilidade e o funcionamento compróbanse tamén con probas automáticas en cada cambio.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">Avaliación VCER da versión 1.10.1: Recomendable (100 %), decembro de 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Informe completo</a>.</p>
@@ -690,7 +705,6 @@ TEXTOS.eu = {
   grupo_edumedia: 'AA sortzailea, proposamen didaktikoetarako audioa, bideoa eta irudiak sortzeko.',
   grupo_exelearning: 'eXeLearning programarekin material didaktikoak sortzen dituztenentzako laguntza eta baliabideak.',
   // La valla y la puerta
-  valla_rotulo: 'Berrikuntzak',
   valla_recurso: 'Baliabide berria',
   valla_blog: 'Blogean',
   hueco_nuevas_t: 'Azken baliabideak',
@@ -698,6 +712,10 @@ TEXTOS.eu = {
   hueco_todas_t: 'Guztia, ordena alfabetikoan',
   sr_recursos: ' baliabide',
   de_pago: 'Ordainpekoa · Amazon',
+  ver_amazon: 'Ikusi Amazonen',
+  tapa_blanda: 'Azal biguna',
+  tapa_dura: 'Azal gogorra',
+  precios_en: 'Amazon.es-eko prezioak',
   cuaderno_google: 'Gemini Notebook · Google kontua',
   relacionado: 'Lotuta:',
   articulo_blog: 'Blogeko artikulua:',
@@ -799,8 +817,10 @@ TEXTOS.eu = {
   recursos: (n) => `${n} baliabide`,
   seleccion: (cuantos) => `Hautaketa: ${cuantos}`,
   ya_no_estan: 'Baliabide hauek jada ez daude eskuragarri',
-  autor_cartel: 'Egileari buruz',
   autor_t: 'Egileari buruz',
+  hormiga_t: 'Inurri hazi-biltzailea',
+  hormiga_boton: 'Inurritegia: zer inurri den',
+  hormiga: `<div class="fotos-hormiga"><figure><a href="https://www.inaturalist.org/observations/347279616" target="_blank" rel="noopener"><img src="recursos/hormiguero/obrera.webp" alt="Langile bat" width="800" height="600"></a><figcaption>Langile bat</figcaption></figure><figure><a href="https://www.inaturalist.org/observations/347279616" target="_blank" rel="noopener"><img src="recursos/hormiguero/semillas.webp" alt="Haziak habiara eramaten" width="800" height="600"></a><figcaption>Haziak habiara eramaten</figcaption></figure><p>Argazkiak: Juan José de Haro, 2026, hemen: <a href="https://www.inaturalist.org/observations/347279616" target="_blank" rel="noopener">iNaturalist</a>.</p></div><div><p class="nombre-cientifico"><i lang="la">Messor barbarus</i> (Linnaeus, 1767)<small>Himenopteroak · Formizidoak · Mirmizinoak</small></p><dl><dt>Non bizi den</dt><dd>Larreetan eta beste leku lehor batzuetan, Iberiar penintsula ia osoan, ipar-mendebaldean izan ezik. Ohikoa da Bartzelona inguruan.</dd><dt>Zer jaten duen</dt><dd>Haziak: habiara eraman eta bertan gordetzen ditu. Erne ez daitezen, erroxka suntsitzen die, etorkizuneko sustraia.</dd><dt>Langileak</dt><dd>Oso tamaina desberdinekoak. Handiek proportzioan askoz buru handiagoa dute, eta gutxi ikusten dira janaria daramaten ilaretan: beste lan batzuk egin ohi dituzte.</dd><dt>Ezkontza-hegaldia</dt><dd>Irailean eta urrian, batez ere euri-fronte bat igaro eta bizpahiru egunera. Erreginek 9–15 mm dituzte, eta arrek, 7–12.</dd><dt>Bitxikeria bat</dt><dd>Espeziean bi talde genetiko daude, begi hutsez berdinak. Aita amaren talde berekoa bada, erregina bat jaiotzen da; beste taldekoa bada, langile bat. Horregatik, erregina bakoitza bi taldeetako arrekin estaltzen da: batzuk gabe ez luke alaba erreginarik izango, eta besteak gabe, langilerik.</dd></dl><p class="fuentes-hormiga">Iturriak: <a href="https://myrmecologicalnews.org/cms/index.php?option=com_download&amp;view=download&amp;filename=volume16/mn16_25-29_printable.pdf&amp;format=raw" target="_blank" rel="noopener">Gómez eta Abril, 2012</a>, <a href="https://doi.org/10.1242/jeb.141556" target="_blank" rel="noopener">Bernadou eta beste, 2016</a>, <a href="https://doi.org/10.1098/rsbl.2016.0542" target="_blank" rel="noopener">Norman eta beste, 2016</a>, <a href="https://doi.org/10.1371/journal.pone.0166907" target="_blank" rel="noopener">PLOS ONE, 2016</a>, <a href="https://doi.org/10.1111/mec.13899" target="_blank" rel="noopener">Romiguier eta beste, 2017</a>.</p></div>`,
   autor: `<div class="hoja-autor"><h3>Juan José de Haro</h3><p class="cargo">Biologian doktorea · Biologia, Matematika eta Digitalizazio irakaslea</p><p>Hezkuntzari aplikatutako adimen artifizialean, software librean eta hezkuntza-baliabide irekietan oinarritzen da bere lana. Egiten duen guztia eskola honetan dago: aplikazioak, gidak, liburuak eta AA laguntzaileak, <a href="https://educacion.bilateria.org/">Bilateria</a> blogarekin eta <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a> egunkariarekin batera.</p><p>Telegramen <a href="https://t.me/ChatGPTedu">ChatGPT-IA-edu</a>, <a href="https://t.me/vceduca">Vibe Coding Educativo</a> eta <a href="https://t.me/eXeLearning">eXeLearning</a> irakasle-komunitateak sortu zituen, eta beste pertsona batzuekin batera kudeatzen ditu. INTEFentzat eta hainbat autonomia-erkidegorentzat ikastaroak eta hitzaldiak eman ditu, eta <a href="https://jjdeharo.github.io/miae/">Hezkuntza-zereginetan IA sortzailea integratzeko esparruaren</a> (MIAE) eta <a href="https://vibe-coding-educativo.github.io/vibe-responsable/">Vibe coding responsable</a> gidaren egilea da.</p><p>Entomologoa ikasketaz, intsektuen eta beste espezie batzuen behaketak partekatzen ditu <a href="https://www.inaturalist.org/observations?place_id=any&amp;user_id=jjdeharo&amp;verifiable=any">iNaturalist</a> plataforman.</p></div><p class="perfiles"><a href="https://educacion.bilateria.org/">Blog</a><a href="https://github.com/jjdeharo">GitHub</a><a href="https://scholar.google.es/citations?user=qDZ1GOUAAAAJ&amp;hl=es">Google Scholar</a><a href="https://orcid.org/0000-0002-8064-5583">ORCID</a><a href="https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A%220000-0002-8064-5583%22&amp;sort=newest">Zenodo</a><a href="https://www.inaturalist.org/observations?place_id=any&amp;user_id=jjdeharo&amp;verifiable=any">iNaturalist</a><a href="https://www.linkedin.com/in/jjdeharo">LinkedIn</a><a href="https://bsky.app/profile/jjdeharo.bsky.social">Bluesky</a><a href="https://x.com/jjdeharo">X</a><a href="#leer/pago">Liburuak</a></p>`,
   creditos_t: 'Kredituak eta AAren erabilera',
   creditos_corto: 'Kredituak',
@@ -857,7 +877,7 @@ TEXTOS.eu = {
   buzon_lleno: 'Postontzia beteta dago une honetan. Saiatu berriro geroxeago: idatzitakoa hemen dago oraindik.',
   avisar_fallo: 'Jakinarazi akats bat',
   // El pie y los créditos (HTML)
-  pie: (v) => `© 2026 Juan José de Haro. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">${v} bertsioa</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Kodea</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, edukiak <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.eu">CC BY-SA 4.0</a>. <a href="#creditos">Kredituak eta AAren erabilera</a>.`,
+  pie: (v) => `© 2026 <a href="#autor">Juan José de Haro</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">${v} bertsioa</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Kodea</a> <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, edukiak <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.eu">CC BY-SA 4.0</a>. <a href="#creditos">Kredituak eta AAren erabilera</a>.`,
   creditos: `<h3>AAren erabilera</h3>
 <p>Orri hau AArekin egin da, Clauderekin, <a href="https://jjdeharo.github.io/miae/?nivel=4">MIAEren 4. mailan</a> (baterako sorkuntza). Egileak antolaketa eta diseinua erabaki ditu, eta orria probatu du akatsak eta hobetu beharreko alderdiak aurkitzeko. Aldaketa bakoitzean, proba automatikoek irisgarritasuna eta funtzionamendua ere egiaztatzen dituzte.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">1.10.1 bertsioaren VCER ebaluazioa: gomendagarria (% 100), 2026ko abendua</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Txosten osoa</a>.</p>
@@ -909,7 +929,6 @@ TEXTOS.en = {
   grupo_edumedia: 'Use generative AI to create audio, video and images for teaching.',
   grupo_exelearning: 'Help and resources for anyone creating teaching materials with eXeLearning.',
   // The stairs and the door
-  valla_rotulo: 'What’s new',
   valla_recurso: 'New resource',
   valla_blog: 'On the blog',
   hueco_nuevas_t: 'The latest resources',
@@ -917,6 +936,10 @@ TEXTOS.en = {
   hueco_todas_t: 'All resources in alphabetical order',
   sr_recursos: ' resources',
   de_pago: 'Paid · Amazon',
+  ver_amazon: 'View on Amazon',
+  tapa_blanda: 'Paperback',
+  tapa_dura: 'Hardcover',
+  precios_en: 'Prices on Amazon.es',
   cuaderno_google: 'Gemini Notebook · Google account',
   relacionado: 'Related:',
   articulo_blog: 'Blog article:',
@@ -1018,8 +1041,10 @@ TEXTOS.en = {
   recursos: (n) => `${n} ${n === 1 ? 'resource' : 'resources'}`,
   seleccion: (cuantos) => `A selection of ${cuantos}`,
   ya_no_estan: 'These resources are no longer available',
-  autor_cartel: 'About the author',
   autor_t: 'About the author',
+  hormiga_t: 'Harvester ant',
+  hormiga_boton: 'The ant nest: which ant it is',
+  hormiga: `<div class="fotos-hormiga"><figure><a href="https://www.inaturalist.org/observations/347279616" target="_blank" rel="noopener"><img src="recursos/hormiguero/obrera.webp" alt="A worker" width="800" height="600"></a><figcaption>A worker</figcaption></figure><figure><a href="https://www.inaturalist.org/observations/347279616" target="_blank" rel="noopener"><img src="recursos/hormiguero/semillas.webp" alt="Carrying seeds to the nest" width="800" height="600"></a><figcaption>Carrying seeds to the nest</figcaption></figure><p>Photos: Juan José de Haro, 2026, on <a href="https://www.inaturalist.org/observations/347279616" target="_blank" rel="noopener">iNaturalist</a>.</p></div><div><p class="nombre-cientifico"><i lang="la">Messor barbarus</i> (Linnaeus, 1767)<small>Hymenoptera · Formicidae · Myrmicinae</small></p><dl><dt>Where it lives</dt><dd>In grasslands and other dry places across almost all of the Iberian Peninsula except the north-west. It is common around Barcelona.</dd><dt>What it eats</dt><dd>Seeds, which it carries to the nest and stores. To stop them sprouting, it destroys the radicle, the future root.</dd><dt>Workers</dt><dd>They vary greatly in size. Large ones have proportionally much bigger heads, and few of them are seen in the lines carrying food: they usually do other jobs.</dd><dt>Nuptial flight</dt><dd>In September and October, mostly two or three days after a rain front has passed. Queens are 9 to 15 mm long, and males 7 to 12 mm.</dd><dt>An oddity</dt><dd>The species has two genetic groups that look the same to the naked eye. If the father is from the same group as the mother, a queen is born; if he is from the other, a worker. So each queen mates with males of both: without the first she would have no queen daughters, and without the second, no workers.</dd></dl><p class="fuentes-hormiga">Sources: <a href="https://myrmecologicalnews.org/cms/index.php?option=com_download&amp;view=download&amp;filename=volume16/mn16_25-29_printable.pdf&amp;format=raw" target="_blank" rel="noopener">Gómez and Abril, 2012</a>, <a href="https://doi.org/10.1242/jeb.141556" target="_blank" rel="noopener">Bernadou et al., 2016</a>, <a href="https://doi.org/10.1098/rsbl.2016.0542" target="_blank" rel="noopener">Norman et al., 2016</a>, <a href="https://doi.org/10.1371/journal.pone.0166907" target="_blank" rel="noopener">PLOS ONE, 2016</a>, <a href="https://doi.org/10.1111/mec.13899" target="_blank" rel="noopener">Romiguier et al., 2017</a>.</p></div>`,
   autor: `<div class="hoja-autor"><h3>Juan José de Haro</h3><p class="cargo">PhD in Biology · teacher of Biology, Mathematics and Digital Skills</p><p>His work focuses on artificial intelligence in education, free software and open educational resources. Everything he does is in this school: apps, guides, books and AI assistants, together with the <a href="https://educacion.bilateria.org/">Bilateria</a> blog and the <a href="https://diarioiaeducativa.github.io/">Diario de IA Educativa</a>.</p><p>He set up the teacher communities <a href="https://t.me/ChatGPTedu">ChatGPT-IA-edu</a>, <a href="https://t.me/vceduca">Vibe Coding Educativo</a> and <a href="https://t.me/eXeLearning">eXeLearning</a> on Telegram, which he runs with other people. He has given courses and talks for INTEF and several Spanish regional governments, and is the author of the <a href="https://jjdeharo.github.io/miae/">Framework for integrating generative AI into educational tasks</a> (MIAE) and of the <a href="https://vibe-coding-educativo.github.io/vibe-responsable/">Vibe coding responsable</a> guide.</p><p>An entomologist by training, he shares his observations of insects and other species on <a href="https://www.inaturalist.org/observations?place_id=any&amp;user_id=jjdeharo&amp;verifiable=any">iNaturalist</a>.</p></div><p class="perfiles"><a href="https://educacion.bilateria.org/">Blog</a><a href="https://github.com/jjdeharo">GitHub</a><a href="https://scholar.google.es/citations?user=qDZ1GOUAAAAJ&amp;hl=es">Google Scholar</a><a href="https://orcid.org/0000-0002-8064-5583">ORCID</a><a href="https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A%220000-0002-8064-5583%22&amp;sort=newest">Zenodo</a><a href="https://www.inaturalist.org/observations?place_id=any&amp;user_id=jjdeharo&amp;verifiable=any">iNaturalist</a><a href="https://www.linkedin.com/in/jjdeharo">LinkedIn</a><a href="https://bsky.app/profile/jjdeharo.bsky.social">Bluesky</a><a href="https://x.com/jjdeharo">X</a><a href="#leer/pago">Books</a></p>`,
   creditos_t: 'Credits and use of AI',
   creditos_corto: 'Credits',
@@ -1076,7 +1101,7 @@ TEXTOS.en = {
   buzon_lleno: 'The mailbox is full right now. Try again in a while: what you wrote is still here.',
   avisar_fallo: 'Report a problem',
   // Footer and credits (HTML)
-  pie: (v) => `© 2026 Juan José de Haro. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Version ${v}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Code</a> under <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, content under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>. <a href="#creditos">Credits and use of AI</a>.`,
+  pie: (v) => `© 2026 <a href="#autor">Juan José de Haro</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/releases">Version ${v}</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io">Code</a> under <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>, content under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>. <a href="#creditos">Credits and use of AI</a>.`,
   creditos: `<h3>Use of AI</h3>
 <p>This page was built with Claude at <a href="https://jjdeharo.github.io/miae/?nivel=4">MIAE level 4</a> (co-creation). The author chose the layout and design and tested the page to spot bugs and find ways to improve it. Automated tests also check accessibility and functionality after every change.</p>
 <p><a href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.10.1&amp;t=IES%20Bilateria&amp;u=https%3A%2F%2Fjjdeharo.github.io%2F">VCER assessment of version 1.10.1: Recommended (100%), December 2026</a>. <a href="https://github.com/jjdeharo/jjdeharo.github.io/blob/main/evaluacion-vcer.md">Full report</a>.</p>

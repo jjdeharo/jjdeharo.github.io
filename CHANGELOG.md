@@ -1,5 +1,14 @@
 # Cambios
 
+## 1.80.0 · 2026-12-30
+
+- La valla enseña los libros del autor, en vez de los ojos y del rótulo «Novedades»: en castellano, los dos; en catalán, el cuaderno de las PAU, y en los demás idiomas, el de R. Las novedades siguen pasando debajo.
+- La ficha de los libros de pago lleva una reseña, el precio de cada formato y el botón «Ver en Amazon».
+- El hormiguero se puede pulsar: cuenta qué hormiga es (*Messor barbarus*), con fotos y sus fuentes. Las del dibujo ahora son negras, como ella, y tienen su granero.
+- Se quita el cartel «Sobre el autor»: se llega por el nombre del autor, en el pie.
+- Portada nueva del cuaderno de las PAU.
+- En el salón de actos, los ojos del gato siguen brillando con las luces apagadas.
+
 ## 1.79.2 · 2026-12-29
 
 - En las páginas de «El ADN recombinante», «Las mutaciones» y «La replicación del ADN», frases más claras sobre la música.

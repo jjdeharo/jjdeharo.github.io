@@ -37,7 +37,7 @@ castellano y en catalán, cuadrados (1080 × 1080) y de entre 4 y 13 minutos.
   otro y apagar las luces.
 - Al salir de la sala, el reproductor se quita. Si solo se escondiera, seguiría sonando.
 - `herramientas/videos.mjs` saca del proyecto `videos-ciencia` los datos y las portadas.
-- Sobre la puerta hay un letrero verde de «Salida», como en los cines, que sigue encendido cuando se apagan las luces. Lo pidió Juanjo (25-12-2026).
+- Sobre la puerta hay un letrero verde de «Salida», como en los cines, que sigue encendido cuando se apagan las luces. Lo pidió Juanjo (25-12-2026). También pidió que los ojos del gato no se oscurezcan (30-12-2026): se apaga solo su cuerpo.
 - La cabecera es el techo de la sala, de un granate más oscuro que la pared, y no el cielo: el salón está en un sótano y la franja clara se llevaba la vista. El sol y la luna son allí un botón como los del idioma y la accesibilidad. En las demás aulas sigue el cielo.
 
 ## Alternativas descartadas
