@@ -107,7 +107,9 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
   Su reseña está en `datos/resenas.json`, en los cinco idiomas, y sus precios, en `precios` del catálogo: los de Amazon.es con IVA, que es lo que se paga
   (KDP los enseña sin IVA: 24,04 € son 25 € en papel; el del Kindle ya lo lleva). **Si cambia un precio en KDP, se cambia aquí el mismo día.**
 - El hormiguero abre la ficha de su hormiga (ADR 41): el texto y las fuentes, en `hormiga` de `recursos/textos.js`; las fotos, en `recursos/hormiguero/`. El ciprés y el pino, igual (ADR 42): `cipres` y `pino`, y las fotos, en `recursos/arboles/`.
-  Otro ser vivo con ficha: su `<dialog class="ser-vivo">` en la plantilla, su botón y su línea en `ventanas`, `abrirVentana` y `VISTAS` de `web.js`.
+- El animal de cada aula (ADR 43): el dibujo y su caja, en `dibujos/seres.mjs`; los datos, las fotos y las fuentes, en `datos/seres/seres.json`; el nombre y los textos, en `datos/seres/LL.json` (los cinco idiomas), y las fotos, en `recursos/seres/ID-1.webp` e `ID-2.webp` (800 × 600, o 640 × 794 con `alta`).
+  `construir.mjs` hace `recursos/seres/LL.json`, que no se edita. Un aula nueva lleva el suyo. El sitio se elige mirando el móvil: que no lo tapen la placa ni el bocadillo del gato. Al cambiar un dibujo, `imagen-aulas.mjs`.
+  Otro ser vivo con ficha en la fachada: su `<dialog class="ser-vivo">` en la plantilla, su botón y su línea en `ventanas`, `abrirVentana` y `VISTAS` de `web.js`.
 - La tarea diaria publica el Diario y el blog si la página funciona (`funciona.mjs`) y avisa a Juanjo por Telegram de lo que falle después
   (ADR 27). Si cambia algo de lo que mira `funciona.mjs` (el quiosco, el tablón, las aulas, el buscador), se pone al día, o el número no saldrá;
   `npm run comprobar` la pasa también.

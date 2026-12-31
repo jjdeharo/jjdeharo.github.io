@@ -48,3 +48,4 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [40](0040-la-valla-anuncia-los-libros-propios.md) | La valla anuncia los libros propios, y su ficha dice lo que son y lo que cuestan | aceptado |
 | [41](0041-el-hormiguero-cuenta-que-hormiga-es.md) | El hormiguero cuenta qué hormiga es | aceptado |
 | [42](0042-el-cipres-y-el-pino-tienen-su-ficha.md) | El ciprés y el pino tienen su ficha | aceptado |
+| [43](0043-un-animal-en-cada-aula.md) | Un animal en cada aula | aceptado |

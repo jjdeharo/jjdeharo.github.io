@@ -1,0 +1,452 @@
+{
+ "procesionaria": {
+  "nombre": "Procesionaria del pino",
+  "grupo": "Lepidópteros · Notodóntidos",
+  "pies": [
+   "Su nido de seda, en un pino",
+   "El mismo pino, con el nido en lo alto"
+  ],
+  "apartados": [
+   [
+    "Por qué está en esta aula",
+    "Va en fila, una oruga detrás de otra, y aquí se organiza la clase."
+   ],
+   [
+    "Cómo mantiene la fila",
+    "Cada oruga nota los pelos del extremo del abdomen de la que va delante. En un experimento, ese roce mantuvo la fila mejor que la seda o el olor que van dejando."
+   ],
+   [
+    "Un año de oruga",
+    "Pasa el invierno en un nido de seda, en lo alto del pino, y se alimenta de sus agujas. Cuando ha crecido, baja en procesión a enterrarse, y de allí saldrá una mariposa nocturna."
+   ],
+   [
+    "Cuidado",
+    "No se toca, ni se deja que el perro la olisquee. Una oruga madura puede llevar hasta un millón de pelos diminutos que se sueltan e irritan la piel y los ojos."
+   ],
+   [
+    "Una rareza",
+    "En el laboratorio, unas orugas puestas en un camino circular dieron vueltas hasta doce horas."
+   ]
+  ]
+ },
+ "cigarra": {
+  "nombre": "Cigarra",
+  "grupo": "Hemípteros · Cicádidos",
+  "pies": [
+   "Una adulta, de cerca",
+   "Una ninfa de cigarra, con las patas de cavar"
+  ],
+  "apartados": [
+   [
+    "Por qué está en esta aula",
+    "Suelen cantar muchas a la vez, como un público que responde a la vez desde el móvil."
+   ],
+   [
+    "Quién canta",
+    "Solo los machos, para atraer a las hembras. No frotan nada: hacen vibrar dos membranas que tienen a los lados del abdomen, los timbales."
+   ],
+   [
+    "Cuándo",
+    "En verano, sobre todo en las horas centrales del día. En el centro de la península se siguió su canto durante cuarenta años, y va muy unido a la temperatura."
+   ],
+   [
+    "Bajo tierra",
+    "La ninfa vive enterrada entre dos y seis años y se alimenta de las raíces. La adulta vive solo unas semanas."
+   ],
+   [
+    "Una rareza",
+    "El macho oye mal las notas más fuertes de su propio canto. La hembra, en cambio, está afinada justo para ellas."
+   ]
+  ]
+ },
+ "chinche": {
+  "nombre": "Chinche roja",
+  "grupo": "Hemípteros · Pirrocóridos",
+  "pies": [
+   "Una adulta",
+   "Otra, al salir de un agujero"
+  ],
+  "apartados": [
+   [
+    "Por qué está en esta aula",
+    "Vive en grupos, que van de unas decenas a un centenar, sobre todo de jóvenes."
+   ],
+   [
+    "Por qué se juntan",
+    "Se atraen por el olor. En primavera toman el sol unas al lado de otras, y así entran en calor y se aparean antes."
+   ],
+   [
+    "Qué come",
+    "Sobre todo semillas caídas de tilos y malvas. Es inofensiva para las personas."
+   ],
+   [
+    "Alas que no usa",
+    "Casi todas las tienen cortas. Algunas nacen con las alas largas, y tampoco vuelan."
+   ],
+   [
+    "Una rareza",
+    "En los años sesenta, las que se criaban en Harvard no llegaban nunca a adultas. La culpa era del papel de sus cajas, hecho con un abeto que contiene una sustancia parecida a una hormona de los insectos."
+   ]
+  ]
+ },
+ "avispa": {
+  "nombre": "Avispa alfarera",
+  "grupo": "Himenópteros · Esfécidos",
+  "pies": [
+   "Con su cintura, larga y fina",
+   "Otra, vista de lado"
+  ],
+  "apartados": [
+   [
+    "Por qué está en esta aula",
+    "Construye con barro, y esta es el aula de crear materiales."
+   ],
+   [
+    "El nido",
+    "Son celdas alargadas, una junto a otra, en paredes y muebles, y hasta entre libros o ropa. En cada una guarda arañas paralizadas y pone un huevo: serán la comida de la larva."
+   ],
+   [
+    "De dónde viene",
+    "De las montañas de Asia. En Europa se encontró por primera vez en Austria, en 1979, y hoy está en buena parte del continente, también en España."
+   ],
+   [
+    "¿Pica?",
+    "Vive sola y no es agresiva si no se la molesta."
+   ],
+   [
+    "Una rareza",
+    "Reconoce su nido por el olor, y no solo por el lugar en que está."
+   ]
+  ]
+ },
+ "caracol": {
+  "nombre": "Caracol común",
+  "grupo": "Gasterópodos · Helícidos",
+  "pies": [
+   "Sobre una hoja",
+   "La concha, con su espiral"
+  ],
+  "apartados": [
+   [
+    "Por qué está en esta aula",
+    "Por la espiral de su concha. Al crecer conserva casi la misma forma, y por eso se parece a una espiral logarítmica."
+   ],
+   [
+    "La misma cuenta para otras formas",
+    "Un modelo matemático de 2021 describe con una sola regla cómo crecen dientes, cuernos, garras y conchas: a lo largo, el ancho aumenta según una potencia de la longitud."
+   ],
+   [
+    "De dónde viene",
+    "Del Mediterráneo occidental. Lo más probable es que pasara del norte de África a Europa, y las personas lo han llevado a medio mundo."
+   ],
+   [
+    "Macho y hembra a la vez",
+    "Al aparearse, clava a su pareja un dardo de cal. Así consigue ser el padre de más crías."
+   ],
+   [
+    "Una rareza",
+    "Casi todos enrollan la concha hacia la derecha. En 2016 se encontró en Londres uno zurdo, Jeremy, y se buscó pareja para él por todo el mundo. Suele ser un accidente del desarrollo, no una herencia."
+   ]
+  ]
+ },
+ "mosca": {
+  "nombre": "Mosca del vinagre",
+  "grupo": "Dípteros · Drosofílidos",
+  "pies": [
+   "Vista de lado",
+   "De frente, con los ojos rojos"
+  ],
+  "apartados": [
+   [
+    "Por qué está en esta aula",
+    "Con ella se han descubierto muchas de las reglas de la herencia, criándola en frascos como el de la poyata."
+   ],
+   [
+    "La mosca de los ojos blancos",
+    "En 1910, Thomas H. Morgan encontró un macho con los ojos blancos en vez de rojos. Al cruzarlo vio que ese rasgo iba unido al cromosoma X: los genes están en los cromosomas."
+   ],
+   [
+    "Por qué se eligió",
+    "Ocupa poco, es fácil de alimentar y tiene nietos en menos de un mes: de huevo a adulta pasan de 10 a 15 días."
+   ],
+   [
+    "Qué tiene que ver contigo",
+    "Alrededor del 75 % de los genes que en las personas se relacionan con enfermedades tienen un equivalente en la mosca."
+   ],
+   [
+    "Una rareza",
+    "Con esta mosca que ronda la fruta madura se han ganado varios premios Nobel."
+   ]
+  ]
+ },
+ "urraca": {
+  "nombre": "Urraca",
+  "grupo": "Paseriformes · Córvidos",
+  "pies": [
+   "En el suelo, donde busca comida",
+   "La misma, quieta"
+  ],
+  "apartados": [
+   [
+    "Por qué está en esta aula",
+    "Aprende y recuerda muy bien, y esta es el aula de estudiar."
+   ],
+   [
+    "Buena memoria",
+    "Cuando esconde comida recuerda qué guardó, dónde y cuánto tiempo hace."
+   ],
+   [
+    "Distingue a la gente",
+    "En un estudio, las urracas reconocían a la persona que se había acercado a su nido, y la perseguían a ella y no a otra."
+   ],
+   [
+    "¿Se reconoce en el espejo?",
+    "En 2008 lo hicieron dos de cinco, y se hizo famosa por ello. En 2020 se repitió la prueba con más urracas y no salió. Sigue sin saberse: así trabaja la ciencia."
+   ],
+   [
+    "Una rareza",
+    "No es ladrona. Se probó a ofrecerle objetos brillantes y no le atraían; más bien les tenía miedo."
+   ]
+  ]
+ },
+ "abeja": {
+  "nombre": "Abeja de la miel",
+  "grupo": "Himenópteros · Ápidos",
+  "pies": [
+   "En una flor amarilla",
+   "Otra, entre flores rosas"
+  ],
+  "apartados": [
+   [
+    "Por qué está en esta aula",
+    "Un enjambre decide entre miles sin que nadie mande, ni la reina, y se ha comparado con un cerebro."
+   ],
+   [
+    "Cómo elige casa",
+    "Las exploradoras visitan huecos y bailan para anunciar el que les gusta. Cuando bastantes apoyan el mismo, el enjambre se muda."
+   ],
+   [
+    "Decir que no",
+    "También frenan a las que anuncian otro sitio, con un topetazo y un zumbido. Así no hay empates. Entre las neuronas pasa algo parecido."
+   ],
+   [
+    "El baile se aprende",
+    "Indica hacia dónde está la comida y a qué distancia. Las jóvenes que no han podido seguir a bailarinas expertas se equivocan más."
+   ],
+   [
+    "Una rareza",
+    "Una inteligencia artificial también junta muchas piezas simples, pero el parecido acaba pronto: las abejas buscan una casa de verdad y viven en ella."
+   ]
+  ]
+ },
+ "cotorra": {
+  "nombre": "Cotorra argentina",
+  "grupo": "Psitaciformes · Psitácidos",
+  "pies": [
+   "Comiendo, sobre un poste",
+   "Entre las cañas"
+  ],
+  "apartados": [
+   [
+    "Por qué está en esta aula",
+    "En 2021, unas investigadoras llamaron «loros estocásticos» a los modelos de lenguaje: juntan palabras según su probabilidad, sin entenderlas. No todo el mundo está de acuerdo."
+   ],
+   [
+    "¿Habla?",
+    "En cautividad puede aprender palabras. En libertad tiene sus propias voces y aprende otras toda la vida."
+   ],
+   [
+    "Acentos",
+    "Las de cada ciudad europea suenan distinto. Se cree que las diferencias aparecen al copiarse unas a otras, como los acentos."
+   ],
+   [
+    "De dónde viene",
+    "De Sudamérica. En Europa desciende sobre todo de aves de jaula, y un estudio de 2019 contó unas 23.700 en ocho países. Es una especie invasora."
+   ],
+   [
+    "Una rareza",
+    "Es el único loro que construye nidos comunales, con ramas. Otras aves se alojan en ellos."
+   ]
+  ]
+ },
+ "rayada": {
+  "nombre": "Chinche rayada",
+  "grupo": "Hemípteros · Pentatómidos",
+  "pies": [
+   "Una adulta, con sus rayas",
+   "Por debajo no tiene rayas, sino puntos"
+  ],
+  "apartados": [
+   [
+    "Por qué está en esta aula",
+    "Su nombre científico, <i lang=\"la\">Graphosoma</i>, viene del griego y quiere decir «cuerpo escrito» o «dibujado»."
+   ],
+   [
+    "Para qué son las rayas",
+    "Avisan de que sabe mal. El pájaro que prueba una aprende a dejar en paz a las demás."
+   ],
+   [
+    "Dónde buscarla",
+    "En las flores del hinojo, la zanahoria silvestre y otras plantas de la misma familia. Mide alrededor de un centímetro."
+   ],
+   [
+    "Una confusión de cien años",
+    "Se tomaba por otra especie, <i lang=\"la\">Graphosoma lineatum</i>, que tiene las patas anaranjadas en vez de negras. Muchos libros aún la llaman así."
+   ],
+   [
+    "Una rareza",
+    "A pesar de su aspecto no es un escarabajo, sino una chinche: tiene un pico para chupar las plantas y las semillas."
+   ]
+  ]
+ },
+ "mirlo": {
+  "nombre": "Mirlo",
+  "grupo": "Paseriformes · Túrdidos",
+  "pies": [
+   "Un macho, con el pico naranja",
+   "Otro, con el pico oscuro"
+  ],
+  "apartados": [
+   [
+    "Por qué está en esta aula",
+    "Por su canto, aflautado y muy variado. Además imita sonidos que oye."
+   ],
+   [
+    "Macho y hembra",
+    "El macho adulto es negro, con el pico entre amarillo y naranja. La hembra es parda."
+   ],
+   [
+    "Canta más agudo en la ciudad",
+    "Los sonidos agudos le salen más fuertes, y además el ruido del tráfico, que es grave, los tapa menos."
+   ],
+   [
+    "Madruga más en la ciudad",
+    "En el centro de Leipzig empezaba a cantar hasta cinco horas antes que en el bosque. La causa principal parecía el ruido, aunque es difícil separarlo de la luz de las farolas."
+   ],
+   [
+    "Una rareza",
+    "Se ha medido con qué fuerza canta cada nota, como se hace con los cantantes. Fue la primera vez con un pájaro cantor."
+   ]
+  ]
+ },
+ "mariquita": {
+  "nombre": "Mariquita asiática",
+  "grupo": "Coleópteros · Coccinélidos",
+  "pies": [
+   "Una naranja, con puntos negros",
+   "Una negra, con manchas rojas"
+  ],
+  "apartados": [
+   [
+    "Por qué está en esta aula",
+    "Es una sola especie con muchos diseños, como un mismo proyecto de eXeLearning con distintos estilos."
+   ],
+   [
+    "Más de doscientos diseños",
+    "Hay rojas, naranjas y negras, con muchos puntos, con pocos o sin ninguno. Las cuatro del dibujo son de la misma especie."
+   ],
+   [
+    "Un solo gen",
+    "Las versiones de un gen, llamado <i>pannier</i>, deciden dónde se pone negra el ala."
+   ],
+   [
+    "Una invasora",
+    "Viene de Asia y se llevó a otros países para combatir los pulgones. En Europa, su llegada ha coincidido con el retroceso de la mariquita de dos puntos."
+   ],
+   [
+    "Una rareza",
+    "Lleva un parásito microscópico que a ella no le hace daño y que mata a otras mariquitas si se comen sus huevos o larvas."
+   ]
+  ]
+ },
+ "pececillo": {
+  "nombre": "Pececillo de plata gris",
+  "grupo": "Zigentomos · Lepismátidos",
+  "pies": [
+   "En una pared, de noche",
+   "El mismo, más cerca"
+  ],
+  "apartados": [
+   [
+    "Por qué está en esta aula",
+    "Come papel, y también la cola y la encuadernación de los libros."
+   ],
+   [
+    "No es un pez",
+    "Es un insecto sin alas, cubierto de escamas. Al final del cuerpo lleva tres colas finas."
+   ],
+   [
+    "Un problema para los museos",
+    "En los últimos años se ha extendido por archivos, bibliotecas y museos de Europa. Daña papel, libros y fotografías."
+   ],
+   [
+    "Dónde vive",
+    "En los edificios, casi nunca fuera. Se describió en 1905 con ejemplares de Sudáfrica, y hoy está en casi todo el mundo."
+   ],
+   [
+    "Una rareza",
+    "Es de un linaje muy antiguo: sus antepasados se separaron de los demás insectos antes de que aparecieran las alas."
+   ]
+  ]
+ },
+ "golondrina": {
+  "nombre": "Golondrina común",
+  "grupo": "Paseriformes · Hirundínidos",
+  "pies": [
+   "Dos, en un cable",
+   "Una, posada en una rama"
+  ],
+  "apartados": [
+   [
+    "Por qué está en esta aula",
+    "Cría en las casas y se mira para saber el tiempo: se dice que, si vuela bajo, lloverá."
+   ],
+   [
+    "¿Es verdad?",
+    "La explicación habitual es que baja detrás de los insectos, que vuelan más cerca del suelo cuando empeora el tiempo. Es un dicho, no una previsión."
+   ],
+   [
+    "Una casa de barro",
+    "Hace el nido con bolitas de barro, casi siempre en edificios, y lo aprovecha de un año a otro."
+   ],
+   [
+    "Un viaje largo",
+    "Pesa unos 20 gramos y pasa el invierno en África, al sur del Sáhara."
+   ],
+   [
+    "Una rareza",
+    "En Dinamarca se contaron durante veinte años los insectos que chocaban con el parabrisas de un coche. Cada vez eran menos, y donde había menos insectos también había menos golondrinas."
+   ]
+  ]
+ },
+ "salamanquesa": {
+  "nombre": "Salamanquesa común",
+  "grupo": "Reptiles · Filodactílidos",
+  "pies": [
+   "Una adulta, en una grieta",
+   "Los dedos, por debajo: anchos y con laminillas"
+  ],
+  "apartados": [
+   [
+    "Por qué está en este salón",
+    "Caza de noche junto a las luces, donde acuden los insectos. Aquí espera al lado de una lámpara."
+   ],
+   [
+    "Cómo se sujeta",
+    "En los geckos, sus parientes, se ha comprobado que los dedos no llevan pegamento ni ventosas. Tienen millones de pelillos que se acercan tanto a la pared que la atracción entre las moléculas los sostiene."
+   ],
+   [
+    "Pálida o oscura",
+    "En un estudio, las que salían de noche por las paredes eran pálidas, y las que tomaban el sol de día en los troncos, oscuras."
+   ],
+   [
+    "No hace nada",
+    "No es venenosa, aunque se haya dicho mucho. Se come insectos y arañas de las casas."
+   ],
+   [
+    "Una rareza",
+    "Se ha propuesto que ya cazaba junto al fuego de las personas hace miles de años. Es solo una hipótesis."
+   ]
+  ]
+ }
+}

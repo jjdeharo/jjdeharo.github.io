@@ -1,0 +1,216 @@
+{
+ "procesionaria": {
+  "latin": "Thaumetopoea pityocampa",
+  "autor": "(Denis y Schiffermüller, 1775)",
+  "fechas": "2021",
+  "fotos": [
+   { "obs": 93128833, "alta": true },
+   { "obs": 93128833 }
+  ],
+  "fuentes": [
+   ["Fitzgerald", 2003, "https://doi.org/10.1023/a:1022875102682"],
+   ["Olivieri+", 2023, "https://doi.org/10.3390/ijerph20064735"],
+   ["Gschloessl+", 2018, "https://doi.org/10.1111/1755-0998.12756"],
+   ["Wikipedia", 0, "https://en.wikipedia.org/wiki/Pine_processionary"]
+  ]
+ },
+ "cigarra": {
+  "latin": "Cicada orni",
+  "autor": "Linnaeus, 1758",
+  "fechas": "2022, 2024",
+  "fotos": [
+   { "obs": 127800369 },
+   { "obs": 221312589 }
+  ],
+  "fuentes": [
+   ["AEMET", 2026, "https://aemetblog.es/2026/06/16/fenologia-del-canto-de-la-cigarra-cicada-orni-en-el-centro-peninsular/"],
+   ["Sueur+", 2008, "https://doi.org/10.1242/jeb.018804"],
+   ["Young&Bennet-Clark", 1995, "https://doi.org/10.1242/jeb.198.4.1001"]
+  ]
+ },
+ "chinche": {
+  "latin": "Pyrrhocoris apterus",
+  "autor": "(Linnaeus, 1758)",
+  "fechas": "2021, 2022",
+  "fotos": [
+   { "obs": 93241073 },
+   { "obs": 116548311 }
+  ],
+  "fuentes": [
+   ["Honek&Martinkova", 2019, "https://doi.org/10.1016/j.jtherbio.2019.07.013"],
+   ["Socha&Šula", 2006, "https://doi.org/10.1016/j.jinsphys.2005.10.009"],
+   ["Sláma&Williams", 1966, "https://doi.org/10.1038/210329a0"],
+   ["Wikipedia", 0, "https://en.wikipedia.org/wiki/Pyrrhocoris_apterus"]
+  ]
+ },
+ "avispa": {
+  "latin": "Sceliphron curvatum",
+  "autor": "(F. Smith, 1870)",
+  "fechas": "2025, 2026",
+  "fotos": [
+   { "obs": 377487096 },
+   { "obs": 299771891 }
+  ],
+  "fuentes": [
+   ["Ceccolini", 0, "https://dialnet.unirioja.es/descarga/articulo/8617385.pdf"],
+   ["Vandenabeele&Schmitt", 2023, "https://doi.org/10.1073/pnas.2304703120"],
+   ["Wikipedia", 0, "https://en.wikipedia.org/wiki/Sceliphron_curvatum"]
+  ]
+ },
+ "caracol": {
+  "latin": "Cornu aspersum",
+  "autor": "(O. F. Müller, 1774)",
+  "fechas": "2021",
+  "fotos": [
+   { "obs": 88508575, "alta": true },
+   { "obs": 96466606 }
+  ],
+  "fuentes": [
+   ["Evans+", 2021, "https://doi.org/10.1186/s12915-021-00990-w"],
+   ["Guiller&Madec", 2010, "https://doi.org/10.1186/1471-2148-10-18"],
+   ["Koene", 2006, "https://doi.org/10.1093/icb/icj040"],
+   ["Davison&Thomas", 2020, "https://doi.org/10.1098/rsbl.2020.0110"]
+  ]
+ },
+ "mosca": {
+  "latin": "Drosophila melanogaster",
+  "autor": "Meigen, 1830",
+  "fechas": "2025",
+  "fotos": [
+   { "obs": 320146568 },
+   { "obs": 320146568 }
+  ],
+  "fuentes": [
+   ["Giansanti+", 2025, "https://doi.org/10.3390/ijms26157485"]
+  ]
+ },
+ "urraca": {
+  "latin": "Pica pica",
+  "autor": "(Linnaeus, 1758)",
+  "fechas": "2021",
+  "fotos": [
+   { "obs": 94699310 },
+   { "obs": 94699310 }
+  ],
+  "fuentes": [
+   ["Zinkivskay+", 2009, "https://doi.org/10.1007/s10071-008-0176-x"],
+   ["Lee+", 2011, "https://doi.org/10.1007/s10071-011-0415-4"],
+   ["Prior+", 2008, "https://doi.org/10.1371/journal.pbio.0060202"],
+   ["Soler+", 2020, "https://doi.org/10.1037/com0000223"],
+   ["Shephard+", 2015, "https://doi.org/10.1007/s10071-014-0794-4"]
+  ]
+ },
+ "abeja": {
+  "latin": "Apis mellifera",
+  "autor": "Linnaeus, 1758",
+  "fechas": "2021, 2022",
+  "fotos": [
+   { "obs": 109284121 },
+   { "obs": 92338400 }
+  ],
+  "fuentes": [
+   ["Seeley+", 2012, "https://doi.org/10.1126/science.1210361"],
+   ["Dong+", 2023, "https://doi.org/10.1126/science.ade1702"],
+   ["Beekman&Oldroyd", 2018, "https://doi.org/10.1098/rstb.2017.0010"]
+  ]
+ },
+ "cotorra": {
+  "latin": "Myiopsitta monachus",
+  "autor": "(Boddaert, 1783)",
+  "fechas": "2024, 2025",
+  "fotos": [
+   { "obs": 203207047 },
+   { "obs": 298865139 }
+  ],
+  "fuentes": [
+   ["Bender+", 2021, "https://doi.org/10.1145/3442188.3445922"],
+   ["Smeele+", 2024, "https://doi.org/10.1093/beheco/arad093"],
+   ["Postigo+", 2019, "https://doi.org/10.1002/ps.5320"],
+   ["Hernández-Brito+", 2021, "https://doi.org/10.3390/biology10070683"]
+  ]
+ },
+ "rayada": {
+  "latin": "Graphosoma italicum",
+  "autor": "(O. F. Müller, 1766)",
+  "fechas": "2021, 2022",
+  "fotos": [
+   { "obs": 92219765 },
+   { "obs": 117099434 }
+  ],
+  "fuentes": [
+   ["Wiktionary", 0, "https://en.wiktionary.org/wiki/Graphosoma"],
+   ["Wikipedia", 0, "https://en.wikipedia.org/wiki/Graphosoma_italicum"]
+  ]
+ },
+ "mirlo": {
+  "latin": "Turdus merula",
+  "autor": "Linnaeus, 1758",
+  "fechas": "2021, 2023",
+  "fotos": [
+   { "obs": 91986785 },
+   { "obs": 194355499 }
+  ],
+  "fuentes": [
+   ["Nemeth+", 2013, "https://doi.org/10.1098/rspb.2012.2798"],
+   ["Nordt&Klenke", 2013, "https://doi.org/10.1371/journal.pone.0071476"],
+   ["Wikipedia", 0, "https://en.wikipedia.org/wiki/Common_blackbird"]
+  ]
+ },
+ "mariquita": {
+  "latin": "Harmonia axyridis",
+  "autor": "(Pallas, 1773)",
+  "fechas": "2025",
+  "fotos": [
+   { "obs": 302630381 },
+   { "obs": 308459411 }
+  ],
+  "fuentes": [
+   ["Gautier+", 2018, "https://doi.org/10.1016/j.cub.2018.08.023"],
+   ["Vogel+", 2017, "https://doi.org/10.1016/j.dci.2016.09.015"],
+   ["Wikipedia", 0, "https://en.wikipedia.org/wiki/Harmonia_axyridis"]
+  ]
+ },
+ "pececillo": {
+  "latin": "Ctenolepisma longicaudatum",
+  "autor": "Escherich, 1905",
+  "fechas": "2022",
+  "fotos": [
+   { "obs": 136244282, "alta": true },
+   { "obs": 136244282 }
+  ],
+  "fuentes": [
+   ["Hasnaoui+", 2025, "https://doi.org/10.7717/peerj.18700"],
+   ["Rukke+", 2021, "https://doi.org/10.1371/journal.pone.0260536"],
+   ["Molero-Baltanás+", 2024, "https://doi.org/10.1093/jisesa/ieae045"]
+  ]
+ },
+ "golondrina": {
+  "latin": "Hirundo rustica",
+  "autor": "Linnaeus, 1758",
+  "fechas": "2022",
+  "fotos": [
+   { "obs": 111543496 },
+   { "obs": 128642806 }
+  ],
+  "fuentes": [
+   ["Tella+", 2024, "https://doi.org/10.1002/ece3.70205"],
+   ["Møller", 2019, "https://doi.org/10.1002/ece3.5236"],
+   ["Wikipedia", 0, "https://en.wikipedia.org/wiki/Barn_swallow"]
+  ]
+ },
+ "salamanquesa": {
+  "latin": "Tarentola mauritanica",
+  "autor": "(Linnaeus, 1758)",
+  "fechas": "2025, 2026",
+  "fotos": [
+   { "obs": 388978798, "alta": true },
+   { "obs": 276644307 }
+  ],
+  "fuentes": [
+   ["Fulgione+", 2019, "https://doi.org/10.1038/s41598-018-37587-3"],
+   ["Fulgione+", 2025, "https://doi.org/10.1016/j.isci.2024.111715"],
+   ["Autumn+", 2002, "https://doi.org/10.1073/pnas.192252799"],
+   ["Wikipedia", 0, "https://en.wikipedia.org/wiki/Tarentola_mauritanica"]
+  ]
+ }
+}

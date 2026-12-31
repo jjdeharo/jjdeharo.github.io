@@ -1,0 +1,452 @@
+{
+ "procesionaria": {
+  "nombre": "Processionària del pi",
+  "grupo": "Lepidòpters · Notodòntids",
+  "pies": [
+   "El niu de seda, en un pi",
+   "El mateix pi, amb el niu a dalt de tot"
+  ],
+  "apartados": [
+   [
+    "Per què és en aquesta aula",
+    "Va en fila, una eruga darrere l’altra, i aquí s’organitza la classe."
+   ],
+   [
+    "Com manté la fila",
+    "Cada eruga nota els pèls de l’extrem de l’abdomen de la que té al davant. En un experiment, aquest contacte va mantenir la fila millor que la seda o l’olor que van deixant."
+   ],
+   [
+    "Un any d’eruga",
+    "Passa l’hivern en un niu de seda, a dalt del pi, i s’alimenta de les agulles. Quan ha crescut, baixa en processó a enterrar-se, i d’allà en sortirà una papallona nocturna."
+   ],
+   [
+    "Compte",
+    "No s’ha de tocar, ni deixar que el gos l’ensumi. Una eruga madura pot dur fins a un milió de pèls diminuts que es desprenen i irriten la pell i els ulls."
+   ],
+   [
+    "Una raresa",
+    "Al laboratori, unes erugues posades en un camí circular van fer voltes fins a dotze hores."
+   ]
+  ]
+ },
+ "cigarra": {
+  "nombre": "Cigala",
+  "grupo": "Hemípters · Cicàdids",
+  "pies": [
+   "Una d’adulta, de prop",
+   "Una nimfa de cigala, amb les potes de cavar"
+  ],
+  "apartados": [
+   [
+    "Per què és en aquesta aula",
+    "Solen cantar moltes alhora, com un públic que respon alhora des del mòbil."
+   ],
+   [
+    "Qui canta",
+    "Només els mascles, per atraure les femelles. No freguen res: fan vibrar dues membranes que tenen als costats de l’abdomen, els timbals."
+   ],
+   [
+    "Quan",
+    "A l’estiu, sobretot a les hores centrals del dia. Al centre de la península se’n va seguir el cant durant quaranta anys, i va molt lligat a la temperatura."
+   ],
+   [
+    "Sota terra",
+    "La nimfa viu enterrada entre dos i sis anys i s’alimenta de les arrels. L’adulta només viu unes setmanes."
+   ],
+   [
+    "Una raresa",
+    "El mascle sent malament les notes més fortes del seu propi cant. La femella, en canvi, hi està afinada justament."
+   ]
+  ]
+ },
+ "chinche": {
+  "nombre": "Xinxa roja",
+  "grupo": "Hemípters · Pirrocòrids",
+  "pies": [
+   "Una d’adulta",
+   "Una altra, sortint d’un forat"
+  ],
+  "apartados": [
+   [
+    "Per què és en aquesta aula",
+    "Viu en grups, que van d’unes desenes a un centenar, sobretot de joves."
+   ],
+   [
+    "Per què s’ajunten",
+    "S’atrauen per l’olor. A la primavera prenen el sol les unes al costat de les altres, i així s’escalfen i s’aparellen abans."
+   ],
+   [
+    "Què menja",
+    "Sobretot llavors caigudes de til·lers i malves. És inofensiva per a les persones."
+   ],
+   [
+    "Ales que no fa servir",
+    "Gairebé totes les tenen curtes. Algunes neixen amb les ales llargues, i tampoc no volen."
+   ],
+   [
+    "Una raresa",
+    "Als anys seixanta, les que es criaven a Harvard no arribaven mai a adultes. La culpa era del paper de les capses, fet amb un avet que conté una substància semblant a una hormona dels insectes."
+   ]
+  ]
+ },
+ "avispa": {
+  "nombre": "Vespa terrissaire",
+  "grupo": "Himenòpters · Esfècids",
+  "pies": [
+   "Amb la cintura, llarga i fina",
+   "Una altra, vista de costat"
+  ],
+  "apartados": [
+   [
+    "Per què és en aquesta aula",
+    "Construeix amb fang, i aquesta és l’aula de crear materials."
+   ],
+   [
+    "El niu",
+    "Són cel·les allargades, l’una al costat de l’altra, en parets i mobles, i fins i tot entre llibres o roba. En cadascuna guarda aranyes paralitzades i pon un ou: seran el menjar de la larva."
+   ],
+   [
+    "D’on ve",
+    "De les muntanyes d’Àsia. A Europa es va trobar per primera vegada a Àustria, el 1979, i avui és en bona part del continent, també a Espanya."
+   ],
+   [
+    "Pica?",
+    "Viu sola i no és agressiva si no se la molesta."
+   ],
+   [
+    "Una raresa",
+    "Reconeix el seu niu per l’olor, i no només pel lloc on és."
+   ]
+  ]
+ },
+ "caracol": {
+  "nombre": "Caragol bover",
+  "grupo": "Gasteròpodes · Helícids",
+  "pies": [
+   "Damunt d’una fulla",
+   "La closca, amb l’espiral"
+  ],
+  "apartados": [
+   [
+    "Per què és en aquesta aula",
+    "Per l’espiral de la closca. En créixer conserva gairebé la mateixa forma, i per això s’assembla a una espiral logarítmica."
+   ],
+   [
+    "El mateix càlcul per a altres formes",
+    "Un model matemàtic del 2021 descriu amb una sola regla com creixen dents, banyes, urpes i closques: l’amplada augmenta segons una potència de la longitud."
+   ],
+   [
+    "D’on ve",
+    "De la Mediterrània occidental. El més probable és que passés del nord d’Àfrica a Europa, i les persones l’han portat a mig món."
+   ],
+   [
+    "Mascle i femella alhora",
+    "Quan s’aparella, clava a la parella un dard de calç. Així aconsegueix ser el pare de més cries."
+   ],
+   [
+    "Una raresa",
+    "Gairebé tots enrotllen la closca cap a la dreta. El 2016 se’n va trobar un d’esquerrà a Londres, en Jeremy, i se li va buscar parella per tot el món. Sol ser un accident del desenvolupament, no una herència."
+   ]
+  ]
+ },
+ "mosca": {
+  "nombre": "Mosca del vinagre",
+  "grupo": "Dípters · Drosofílids",
+  "pies": [
+   "Vista de costat",
+   "De cara, amb els ulls vermells"
+  ],
+  "apartados": [
+   [
+    "Per què és en aquesta aula",
+    "Amb ella s’han descobert moltes de les regles de l’herència, criant-la en flascons com el de la taula del laboratori."
+   ],
+   [
+    "La mosca dels ulls blancs",
+    "El 1910, Thomas H. Morgan va trobar un mascle amb els ulls blancs en lloc de vermells. En creuar-lo va veure que aquest tret anava unit al cromosoma X: els gens són als cromosomes."
+   ],
+   [
+    "Per què es va triar",
+    "Ocupa poc, és fàcil d’alimentar i té nets en menys d’un mes: d’ou a adulta passen de 10 a 15 dies."
+   ],
+   [
+    "Què hi tens a veure",
+    "Al voltant del 75 % dels gens que en les persones es relacionen amb malalties tenen un equivalent en la mosca."
+   ],
+   [
+    "Una raresa",
+    "Amb aquesta mosca que ronda la fruita madura s’han guanyat uns quants premis Nobel."
+   ]
+  ]
+ },
+ "urraca": {
+  "nombre": "Garsa",
+  "grupo": "Passeriformes · Còrvids",
+  "pies": [
+   "A terra, on busca menjar",
+   "La mateixa, quieta"
+  ],
+  "apartados": [
+   [
+    "Per què és en aquesta aula",
+    "Aprèn i recorda molt bé, i aquesta és l’aula d’estudiar."
+   ],
+   [
+    "Bona memòria",
+    "Quan amaga menjar recorda què hi va deixar, on i quant temps fa."
+   ],
+   [
+    "Distingeix la gent",
+    "En un estudi, les garses reconeixien la persona que s’havia acostat al seu niu, i la perseguien a ella i no a una altra."
+   ],
+   [
+    "Es reconeix al mirall?",
+    "El 2008 ho van fer dues de cinc, i es va fer famosa per això. El 2020 es va repetir la prova amb més garses i no va sortir. Encara no se sap: així treballa la ciència."
+   ],
+   [
+    "Una raresa",
+    "No és lladre. Es va provar d’oferir-li objectes brillants i no l’atreien; més aviat li feien por."
+   ]
+  ]
+ },
+ "abeja": {
+  "nombre": "Abella de la mel",
+  "grupo": "Himenòpters · Àpids",
+  "pies": [
+   "En una flor groga",
+   "Una altra, entre flors roses"
+  ],
+  "apartados": [
+   [
+    "Per què és en aquesta aula",
+    "Un eixam decideix entre milers sense que ningú mani, ni la reina, i s’ha comparat amb un cervell."
+   ],
+   [
+    "Com tria casa",
+    "Les exploradores visiten forats i ballen per anunciar el que els agrada. Quan prou abelles donen suport al mateix, l’eixam s’hi trasllada."
+   ],
+   [
+    "Dir que no",
+    "També frenen les que anuncien un altre lloc, amb un cop de cap i un brunzit. Així no hi ha empats. Entre les neurones passa una cosa semblant."
+   ],
+   [
+    "El ball s’aprèn",
+    "Indica cap a on és el menjar i a quina distància. Les joves que no han pogut seguir ballarines expertes s’equivoquen més."
+   ],
+   [
+    "Una raresa",
+    "Una intel·ligència artificial també ajunta moltes peces simples, però la semblança s’acaba aviat: les abelles busquen una casa de debò i hi viuen."
+   ]
+  ]
+ },
+ "cotorra": {
+  "nombre": "Cotorreta pitgrisa",
+  "grupo": "Psitaciformes · Psitàcids",
+  "pies": [
+   "Menjant, damunt d’un pal",
+   "Entre les canyes"
+  ],
+  "apartados": [
+   [
+    "Per què és en aquesta aula",
+    "El 2021, unes investigadores van anomenar «lloros estocàstics» els models de llenguatge: ajunten paraules segons la probabilitat, sense entendre-les. No tothom hi està d’acord."
+   ],
+   [
+    "Parla?",
+    "En captivitat pot aprendre paraules. En llibertat té les seves pròpies veus i n’aprèn d’altres tota la vida."
+   ],
+   [
+    "Accents",
+    "Les de cada ciutat europea sonen diferent. Es creu que les diferències apareixen en copiar-se les unes a les altres, com els accents."
+   ],
+   [
+    "D’on ve",
+    "De l’Amèrica del Sud. A Europa descendeix sobretot d’ocells de gàbia, i un estudi del 2019 en va comptar unes 23.700 en vuit països. És una espècie invasora."
+   ],
+   [
+    "Una raresa",
+    "És l’únic lloro que construeix nius comunals, amb branques. Altres ocells s’hi allotgen."
+   ]
+  ]
+ },
+ "rayada": {
+  "nombre": "Xinxa ratllada",
+  "grupo": "Hemípters · Pentatòmids",
+  "pies": [
+   "Una d’adulta, amb les ratlles",
+   "Per sota no té ratlles, sinó punts"
+  ],
+  "apartados": [
+   [
+    "Per què és en aquesta aula",
+    "El seu nom científic, <i lang=\"la\">Graphosoma</i>, ve del grec i vol dir «cos escrit» o «dibuixat»."
+   ],
+   [
+    "Per a què serveixen les ratlles",
+    "Avisen que té mal gust. L’ocell que en tasta una aprèn a deixar tranquil·les les altres."
+   ],
+   [
+    "On buscar-la",
+    "A les flors del fonoll, la pastanaga borda i altres plantes de la mateixa família. Fa cap a un centímetre."
+   ],
+   [
+    "Una confusió de cent anys",
+    "Es prenia per una altra espècie, <i lang=\"la\">Graphosoma lineatum</i>, que té les potes ataronjades en lloc de negres. Molts llibres encara l’anomenen així."
+   ],
+   [
+    "Una raresa",
+    "Malgrat l’aspecte no és un escarabat, sinó una xinxa: té un bec per xuclar les plantes i les llavors."
+   ]
+  ]
+ },
+ "mirlo": {
+  "nombre": "Merla",
+  "grupo": "Passeriformes · Túrdids",
+  "pies": [
+   "Un mascle, amb el bec taronja",
+   "Un altre, amb el bec fosc"
+  ],
+  "apartados": [
+   [
+    "Per què és en aquesta aula",
+    "Pel seu cant, aflautat i molt variat. A més, imita sons que sent."
+   ],
+   [
+    "Mascle i femella",
+    "El mascle adult és negre, amb el bec entre groc i taronja. La femella és bruna."
+   ],
+   [
+    "Canta més agut a la ciutat",
+    "Els sons aguts li surten més forts, i a més el soroll del trànsit, que és greu, els tapa menys."
+   ],
+   [
+    "Matina més a la ciutat",
+    "Al centre de Leipzig començava a cantar fins a cinc hores abans que al bosc. La causa principal semblava el soroll, tot i que costa separar-lo de la llum dels fanals."
+   ],
+   [
+    "Una raresa",
+    "S’ha mesurat amb quina força canta cada nota, com es fa amb els cantants. Va ser la primera vegada amb un ocell cantor."
+   ]
+  ]
+ },
+ "mariquita": {
+  "nombre": "Marieta asiàtica",
+  "grupo": "Coleòpters · Coccinèl·lids",
+  "pies": [
+   "Una de taronja, amb punts negres",
+   "Una de negra, amb taques vermelles"
+  ],
+  "apartados": [
+   [
+    "Per què és en aquesta aula",
+    "És una sola espècie amb molts dissenys, com un mateix projecte d’eXeLearning amb estils diferents."
+   ],
+   [
+    "Més de dos-cents dissenys",
+    "N’hi ha de vermelles, taronges i negres, amb molts punts, amb pocs o sense cap. Les quatre del dibuix són de la mateixa espècie."
+   ],
+   [
+    "Un sol gen",
+    "Les versions d’un gen, anomenat <i>pannier</i>, decideixen on es posa negra l’ala."
+   ],
+   [
+    "Una invasora",
+    "Ve d’Àsia i es va portar a altres països per combatre els pugons. A Europa, la seva arribada ha coincidit amb la reculada de la marieta de dos punts."
+   ],
+   [
+    "Una raresa",
+    "Porta un paràsit microscòpic que a ella no li fa mal i que mata altres marietes si se’n mengen els ous o les larves."
+   ]
+  ]
+ },
+ "pececillo": {
+  "nombre": "Peixet de plata gris",
+  "grupo": "Zigentoms · Lepismàtids",
+  "pies": [
+   "En una paret, de nit",
+   "El mateix, més a prop"
+  ],
+  "apartados": [
+   [
+    "Per què és en aquesta aula",
+    "Menja paper, i també la cola i l’enquadernació dels llibres."
+   ],
+   [
+    "No és un peix",
+    "És un insecte sense ales, cobert d’escates. Al final del cos té tres cues fines."
+   ],
+   [
+    "Un problema per als museus",
+    "Els últims anys s’ha estès per arxius, biblioteques i museus d’Europa. Fa malbé paper, llibres i fotografies."
+   ],
+   [
+    "On viu",
+    "Als edificis, gairebé mai a fora. Es va descriure el 1905 amb exemplars de Sud-àfrica, i avui és gairebé a tot el món."
+   ],
+   [
+    "Una raresa",
+    "És d’un llinatge molt antic: els seus avantpassats es van separar dels altres insectes abans que apareguessin les ales."
+   ]
+  ]
+ },
+ "golondrina": {
+  "nombre": "Oreneta vulgar",
+  "grupo": "Passeriformes · Hirundínids",
+  "pies": [
+   "Dues, en un cable",
+   "Una, posada en una branca"
+  ],
+  "apartados": [
+   [
+    "Per què és en aquesta aula",
+    "Cria a les cases i es mira per saber el temps: es diu que, si vola baix, plourà."
+   ],
+   [
+    "És veritat?",
+    "L’explicació habitual és que baixa darrere dels insectes, que volen més a prop de terra quan empitjora el temps. És una dita, no una previsió."
+   ],
+   [
+    "Una casa de fang",
+    "Fa el niu amb boletes de fang, gairebé sempre en edificis, i l’aprofita d’un any a l’altre."
+   ],
+   [
+    "Un viatge llarg",
+    "Pesa uns 20 grams i passa l’hivern a l’Àfrica, al sud del Sàhara."
+   ],
+   [
+    "Una raresa",
+    "A Dinamarca es van comptar durant vint anys els insectes que xocaven amb el parabrisa d’un cotxe. Cada vegada n’hi havia menys, i on hi havia menys insectes també hi havia menys orenetes."
+   ]
+  ]
+ },
+ "salamanquesa": {
+  "nombre": "Dragó comú",
+  "grupo": "Rèptils · Fil·lodactílids",
+  "pies": [
+   "Un d’adult, en una esquerda",
+   "Els dits, per sota: amples i amb làmines"
+  ],
+  "apartados": [
+   [
+    "Per què és en aquesta sala",
+    "Caça de nit a prop dels llums, on van els insectes. Aquí espera al costat d’una làmpada."
+   ],
+   [
+    "Com s’aguanta",
+    "En els gecos, els seus parents, s’ha comprovat que els dits no porten cola ni ventoses. Tenen milions de pelets que s’acosten tant a la paret que l’atracció entre les molècules els sosté."
+   ],
+   [
+    "Pàl·lid o fosc",
+    "En un estudi, els que sortien de nit per les parets eren pàl·lids, i els que prenien el sol de dia als troncs, foscos."
+   ],
+   [
+    "No fa res",
+    "No és verinós, encara que s’hagi dit molt. Es menja insectes i aranyes de les cases."
+   ],
+   [
+    "Una raresa",
+    "S’ha proposat que ja caçava a prop del foc de les persones fa milers d’anys. És només una hipòtesi."
+   ]
+  ]
+ }
+}

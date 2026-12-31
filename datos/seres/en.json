@@ -1,0 +1,452 @@
+{
+ "procesionaria": {
+  "nombre": "Pine processionary",
+  "grupo": "Lepidoptera · Notodontidae",
+  "pies": [
+   "Its silk nest, in a pine",
+   "The same pine, with the nest at the top"
+  ],
+  "apartados": [
+   [
+    "Why it is in this classroom",
+    "It walks in line, one caterpillar behind another, and this is where the class gets organised."
+   ],
+   [
+    "How it keeps in line",
+    "Each caterpillar feels the hairs at the tip of the abdomen of the one in front. In an experiment, that touch kept the line together better than the silk or scent they leave behind."
+   ],
+   [
+    "A caterpillar’s year",
+    "It spends the winter in a silk nest at the top of the pine and feeds on the needles. Once grown, it comes down in procession to bury itself, and a moth will emerge."
+   ],
+   [
+    "Take care",
+    "Don’t touch it, and don’t let the dog sniff it. A mature caterpillar can carry up to a million tiny hairs that come loose and irritate the skin and eyes."
+   ],
+   [
+    "An oddity",
+    "In the laboratory, caterpillars placed on a circular trail kept going round for up to twelve hours."
+   ]
+  ]
+ },
+ "cigarra": {
+  "nombre": "Cicada",
+  "grupo": "Hemiptera · Cicadidae",
+  "pies": [
+   "An adult, close up",
+   "A cicada nymph, with its digging legs"
+  ],
+  "apartados": [
+   [
+    "Why it is in this classroom",
+    "Many of them tend to sing at once, like an audience all answering together on their phones."
+   ],
+   [
+    "Who sings",
+    "Only the males, to attract females. They don’t rub anything: they vibrate two membranes on the sides of the abdomen, called tymbals."
+   ],
+   [
+    "When",
+    "In summer, mostly in the middle of the day. In central Spain their song was followed for forty years, and it is closely linked to temperature."
+   ],
+   [
+    "Underground",
+    "The nymph lives buried for two to six years and feeds on roots. The adult lives for only a few weeks."
+   ],
+   [
+    "An oddity",
+    "The male hears the loudest notes of his own song poorly. The female, on the other hand, is tuned to exactly those."
+   ]
+  ]
+ },
+ "chinche": {
+  "nombre": "Firebug",
+  "grupo": "Hemiptera · Pyrrhocoridae",
+  "pies": [
+   "An adult",
+   "Another one, coming out of a hole"
+  ],
+  "apartados": [
+   [
+    "Why it is in this classroom",
+    "It lives in groups, from a few dozen to a hundred or so, mostly of young ones."
+   ],
+   [
+    "Why they gather",
+    "They are drawn by smell. In spring they bask side by side, so they warm up and mate earlier."
+   ],
+   [
+    "What it eats",
+    "Mostly fallen seeds of lime trees and mallows. It is harmless to people."
+   ],
+   [
+    "Wings it doesn’t use",
+    "Almost all of them have short wings. Some are born with long ones, and they don’t fly either."
+   ],
+   [
+    "An oddity",
+    "In the 1960s, the ones reared at Harvard never became adults. The culprit was the paper in their boxes, made from a fir that contains a substance similar to an insect hormone."
+   ]
+  ]
+ },
+ "avispa": {
+  "nombre": "Asian mud-dauber wasp",
+  "grupo": "Hymenoptera · Sphecidae",
+  "pies": [
+   "With its long, thin waist",
+   "Another one, from the side"
+  ],
+  "apartados": [
+   [
+    "Why it is in this classroom",
+    "It builds with mud, and this is the classroom for making materials."
+   ],
+   [
+    "The nest",
+    "Long cells, side by side, on walls and furniture, and even among books or clothes. In each one it stores paralysed spiders and lays an egg: they will be food for the larva."
+   ],
+   [
+    "Where it comes from",
+    "The mountains of Asia. In Europe it was first found in Austria in 1979, and today it lives across much of the continent, including Spain."
+   ],
+   [
+    "Does it sting?",
+    "It lives alone and is not aggressive unless disturbed."
+   ],
+   [
+    "An oddity",
+    "It recognises its nest by smell, not only by where it is."
+   ]
+  ]
+ },
+ "caracol": {
+  "nombre": "Garden snail",
+  "grupo": "Gastropods · Helicidae",
+  "pies": [
+   "On a leaf",
+   "The shell, with its spiral"
+  ],
+  "apartados": [
+   [
+    "Why it is in this classroom",
+    "For the spiral of its shell. As it grows it keeps almost the same shape, which is why it resembles a logarithmic spiral."
+   ],
+   [
+    "The same sum for other shapes",
+    "A 2021 mathematical model uses a single rule to describe how teeth, horns, claws and shells grow: width increases as a power of length."
+   ],
+   [
+    "Where it comes from",
+    "The western Mediterranean. It most likely spread from North Africa to Europe, and people have carried it halfway round the world."
+   ],
+   [
+    "Male and female at once",
+    "When mating, it stabs its partner with a chalky dart. That way it fathers more of the young."
+   ],
+   [
+    "An oddity",
+    "Almost all of them coil their shell to the right. In 2016 a left-coiling one, Jeremy, was found in London, and people all over the world looked for a mate for him. It is usually an accident of development, not something inherited."
+   ]
+  ]
+ },
+ "mosca": {
+  "nombre": "Fruit fly",
+  "grupo": "Diptera · Drosophilidae",
+  "pies": [
+   "Seen from the side",
+   "From the front, with its red eyes"
+  ],
+  "apartados": [
+   [
+    "Why it is in this classroom",
+    "Many of the rules of heredity were discovered with it, by rearing it in jars like the one on the lab bench."
+   ],
+   [
+    "The white-eyed fly",
+    "In 1910, Thomas H. Morgan found a male with white eyes instead of red. When he crossed it, he saw that the trait went with the X chromosome: genes are on chromosomes."
+   ],
+   [
+    "Why it was chosen",
+    "It takes up little room, is easy to feed and has grandchildren in less than a month: from egg to adult takes 10 to 15 days."
+   ],
+   [
+    "What it has to do with you",
+    "About 75% of the genes linked to disease in people have an equivalent in the fly."
+   ],
+   [
+    "An oddity",
+    "Several Nobel Prizes have been won with this fly that hangs around ripe fruit."
+   ]
+  ]
+ },
+ "urraca": {
+  "nombre": "Magpie",
+  "grupo": "Passeriformes · Corvidae",
+  "pies": [
+   "On the ground, where it looks for food",
+   "The same one, standing still"
+  ],
+  "apartados": [
+   [
+    "Why it is in this classroom",
+    "It learns and remembers very well, and this is the classroom for studying."
+   ],
+   [
+    "A good memory",
+    "When it hides food, it remembers what it stored, where, and how long ago."
+   ],
+   [
+    "It tells people apart",
+    "In one study, magpies recognised the person who had gone near their nest and chased that person, not someone else."
+   ],
+   [
+    "Does it know itself in the mirror?",
+    "In 2008 two out of five did, and it became famous for it. In 2020 the test was repeated with more magpies and it didn’t work. We still don’t know: that is how science works."
+   ],
+   [
+    "An oddity",
+    "It is no thief. Researchers offered it shiny objects and it wasn’t attracted to them; if anything, it was afraid."
+   ]
+  ]
+ },
+ "abeja": {
+  "nombre": "Honey bee",
+  "grupo": "Hymenoptera · Apidae",
+  "pies": [
+   "On a yellow flower",
+   "Another one, among pink flowers"
+  ],
+  "apartados": [
+   [
+    "Why it is in this classroom",
+    "A swarm of thousands makes decisions with nobody in charge, not even the queen, and it has been compared to a brain."
+   ],
+   [
+    "How it picks a home",
+    "Scouts visit cavities and dance to advertise the one they like. When enough of them back the same one, the swarm moves in."
+   ],
+   [
+    "Saying no",
+    "They also stop those advertising another site, with a head-butt and a buzz. That way there are no ties. Something similar happens between neurons."
+   ],
+   [
+    "The dance is learned",
+    "It shows which way the food is and how far. Young bees that couldn’t follow experienced dancers make more mistakes."
+   ],
+   [
+    "An oddity",
+    "An artificial intelligence also puts many simple pieces together, but the likeness soon ends: bees are looking for a real home, and they live in it."
+   ]
+  ]
+ },
+ "cotorra": {
+  "nombre": "Monk parakeet",
+  "grupo": "Psittaciformes · Psittacidae",
+  "pies": [
+   "Eating, on a post",
+   "Among the reeds"
+  ],
+  "apartados": [
+   [
+    "Why it is in this classroom",
+    "In 2021, a group of researchers called language models “stochastic parrots”: they put words together by probability, without understanding them. Not everyone agrees."
+   ],
+   [
+    "Does it talk?",
+    "In captivity it can learn words. In the wild it has its own calls, and it goes on learning new ones all its life."
+   ],
+   [
+    "Accents",
+    "Those in each European city sound different. The differences are thought to arise as they copy one another, like accents."
+   ],
+   [
+    "Where it comes from",
+    "South America. In Europe it descends mostly from cage birds, and a 2019 study counted about 23,700 in eight countries. It is an invasive species."
+   ],
+   [
+    "An oddity",
+    "It is the only parrot that builds communal nests, out of sticks. Other birds move into them."
+   ]
+  ]
+ },
+ "rayada": {
+  "nombre": "Striped shield bug",
+  "grupo": "Hemiptera · Pentatomidae",
+  "pies": [
+   "An adult, with its stripes",
+   "Underneath it has spots, not stripes"
+  ],
+  "apartados": [
+   [
+    "Why it is in this classroom",
+    "Its scientific name, <i lang=\"la\">Graphosoma</i>, comes from Greek and means “written” or “drawn body”."
+   ],
+   [
+    "What the stripes are for",
+    "They warn that it tastes bad. A bird that tries one learns to leave the others alone."
+   ],
+   [
+    "Where to look for it",
+    "On the flowers of fennel, wild carrot and other plants of the same family. It is about a centimetre long."
+   ],
+   [
+    "A hundred-year mix-up",
+    "It was taken for another species, <i lang=\"la\">Graphosoma lineatum</i>, which has orange legs instead of black. Many books still call it that."
+   ],
+   [
+    "An oddity",
+    "Despite its looks it is not a beetle but a bug: it has a beak for sucking plants and seeds."
+   ]
+  ]
+ },
+ "mirlo": {
+  "nombre": "Blackbird",
+  "grupo": "Passeriformes · Turdidae",
+  "pies": [
+   "A male, with its orange bill",
+   "Another one, with a dark bill"
+  ],
+  "apartados": [
+   [
+    "Why it is in this classroom",
+    "For its song, flute-like and very varied. It also imitates sounds it hears."
+   ],
+   [
+    "Male and female",
+    "The adult male is black, with a bill between yellow and orange. The female is brown."
+   ],
+   [
+    "It sings higher in the city",
+    "High sounds come out louder, and traffic noise, which is low, masks them less."
+   ],
+   [
+    "It starts earlier in the city",
+    "In the centre of Leipzig it began singing up to five hours earlier than in the forest. Noise seemed to be the main cause, although it is hard to separate from street lighting."
+   ],
+   [
+    "An oddity",
+    "How loudly it sings each note has been measured, as is done with singers. It was the first time for a songbird."
+   ]
+  ]
+ },
+ "mariquita": {
+  "nombre": "Harlequin ladybird",
+  "grupo": "Coleoptera · Coccinellidae",
+  "pies": [
+   "An orange one, with black spots",
+   "A black one, with red patches"
+  ],
+  "apartados": [
+   [
+    "Why it is in this classroom",
+    "It is a single species with many designs, like the same eXeLearning project with different styles."
+   ],
+   [
+    "More than two hundred designs",
+    "There are red, orange and black ones, with many spots, a few or none. The four in the drawing belong to the same species."
+   ],
+   [
+    "A single gene",
+    "The versions of one gene, called <i>pannier</i>, decide where the wing turns black."
+   ],
+   [
+    "An invader",
+    "It comes from Asia and was taken to other countries to fight aphids. In Europe, its arrival has coincided with the decline of the two-spot ladybird."
+   ],
+   [
+    "An oddity",
+    "It carries a microscopic parasite that does it no harm but kills other ladybirds if they eat its eggs or larvae."
+   ]
+  ]
+ },
+ "pececillo": {
+  "nombre": "Grey silverfish",
+  "grupo": "Zygentoma · Lepismatidae",
+  "pies": [
+   "On a wall, at night",
+   "The same one, closer"
+  ],
+  "apartados": [
+   [
+    "Why it is in this classroom",
+    "It eats paper, and also the glue and bindings of books."
+   ],
+   [
+    "Not a fish",
+    "It is a wingless insect covered in scales. At the end of its body it has three thin tails."
+   ],
+   [
+    "A problem for museums",
+    "In recent years it has spread through archives, libraries and museums in Europe. It damages paper, books and photographs."
+   ],
+   [
+    "Where it lives",
+    "In buildings, hardly ever outdoors. It was described in 1905 from South African specimens, and today it is found almost worldwide."
+   ],
+   [
+    "An oddity",
+    "It belongs to a very old lineage: its ancestors split from the other insects before wings appeared."
+   ]
+  ]
+ },
+ "golondrina": {
+  "nombre": "Barn swallow",
+  "grupo": "Passeriformes · Hirundinidae",
+  "pies": [
+   "Two of them, on a wire",
+   "One, perched on a branch"
+  ],
+  "apartados": [
+   [
+    "Why it is in this classroom",
+    "It nests on houses and people watch it to tell the weather: if it flies low, they say, it will rain."
+   ],
+   [
+    "Is it true?",
+    "The usual explanation is that it follows insects down, as they fly closer to the ground when the weather turns. It is a saying, not a forecast."
+   ],
+   [
+    "A house of mud",
+    "It builds its nest from little pellets of mud, almost always on buildings, and reuses it from one year to the next."
+   ],
+   [
+    "A long journey",
+    "It weighs about 20 grams and spends the winter in Africa, south of the Sahara."
+   ],
+   [
+    "An oddity",
+    "In Denmark, insects hitting a car windscreen were counted for twenty years. There were fewer and fewer, and where there were fewer insects there were also fewer swallows."
+   ]
+  ]
+ },
+ "salamanquesa": {
+  "nombre": "Moorish gecko",
+  "grupo": "Reptiles · Phyllodactylidae",
+  "pies": [
+   "An adult, in a crack",
+   "The toes from below: wide, with thin plates"
+  ],
+  "apartados": [
+   [
+    "Why it is in this hall",
+    "It hunts at night by the lights, where insects gather. Here it waits beside a lamp."
+   ],
+   [
+    "How it holds on",
+    "In a related gecko, the toes were shown to have no glue or suction cups. They have millions of tiny hairs that get so close to the wall that the attraction between molecules holds them."
+   ],
+   [
+    "Pale or dark",
+    "In one study, those out at night on walls were pale, and those basking by day on tree trunks were dark."
+   ],
+   [
+    "It is harmless",
+    "It is not venomous, although people have often said so. It eats insects and spiders around the house."
+   ],
+   [
+    "An oddity",
+    "It has been suggested that it was already hunting beside people’s fires thousands of years ago. It is only a hypothesis."
+   ]
+  ]
+ }
+}

@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.83.0 · 2026-12-31
+
+- En cada aula y en el salón de actos vive un animal que tiene que ver con ella: una fila de procesionarias en «Organizar y evaluar», una urraca en «Estudiar y practicar», una cotorra en «Asistentes de IA»… Al pulsarlo dentro del aula, cuenta qué especie es y por qué está ahí, con fotos y sus fuentes, en los cinco idiomas.
+
 ## 1.82.0 · 2026-12-31
 
 - El ciprés de la escuela se puede pulsar: cuenta qué árbol es (*Cupressus sempervirens*), con fotos y sus fuentes.

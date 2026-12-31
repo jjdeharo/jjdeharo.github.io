@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { AULAS, DONDE_DUERME, gatoDormido } from '../dibujos/aulas.mjs';
+import { SERES } from '../dibujos/seres.mjs';
 import { salonAncho, publico, escalera } from '../dibujos/salon.mjs';
 import { despacho } from '../dibujos/autor.mjs';
 import { conserjeria } from '../dibujos/conserjeria.mjs';
@@ -191,6 +192,20 @@ const defs = Object.entries({ ...AULAS, despacho, conserjeria, vestibulo }).map(
   [['salon-ancho', '0 0 1000 100', salonAncho], ['publico', '0 0 1600 110', publico]].map(([id, caja, f]) => `\n<symbol id="d-${id}" viewBox="${caja}">${f().replace(/\d+\.\d{3,}/g, (n) => +(+n).toFixed(2))}</symbol>`).join('') +
   `\n<g id="gato-dormido"><g transform="${DONDE_DUERME}">${gatoDormido}</g></g><g id="caja-detras">${cajaDetras}</g><g id="caja-delante">${cajaDelante}</g>`;
 
+// El animal de cada aula (ADR 43): sus datos y fuentes en datos/seres/seres.json, y el nombre y los textos, en datos/seres/LL.json. Con ellos se
+// hace recursos/seres/LL.json, que web.js pide al abrir la primera ficha; en la página van solo los nombres
+const seres = json('datos/seres/seres.json'), textosSeres = Object.fromEntries(['es', ...IDIOMAS].map((l) => [l, json(`datos/seres/${l}.json`)]));
+const ROTULOS_SERES = { es: ['Fotos', 'en', 'Fuentes', 'y otros', 'y'], ca: ['Fotos', 'a', 'Fonts', 'i altres', 'i'], gl: ['Fotos', 'en', 'Fontes', 'e outros', 'e'], eu: ['Argazkiak', 'hemen:', 'Iturriak', 'eta beste', 'eta'], en: ['Photos', 'on', 'Sources', 'et al.', 'and'] };
+const fuera = (u, dentro) => `<a href="${esc(u)}" target="_blank" rel="noopener">${dentro}</a>`, observacion = (n) => `https://www.inaturalist.org/observations/${n}`;
+for (const id of new Set([...Object.keys(SERES), ...Object.keys(seres)])) for (const [l, x] of Object.entries(textosSeres)) if (!SERES[id] || !seres[id] || !x[id] || x[id].apartados.length !== textosSeres.es[id].apartados.length) throw new Error(`Al animal «${id}» le falta el dibujo, los datos o el texto (${l})`);
+for (const [l, x] of Object.entries(textosSeres)) {
+  const [fotos, en, fuentes, otros, y] = ROTULOS_SERES[l];
+  fs.writeFileSync(new URL(`recursos/seres/${l}.json`, RAIZ), JSON.stringify(Object.fromEntries(Object.entries(seres).map(([id, s]) => [id, `<div class="fotos-ser">` + s.fotos.map((f, i) => `<figure>${fuera(observacion(f.obs), `<img${f.alta ? ' class="alta"' : ''} src="recursos/seres/${id}-${i + 1}.webp" alt="${esc(x[id].pies[i])}" width="${f.alta ? 640 : 800}" height="${f.alta ? 794 : 600}">`)}<figcaption>${x[id].pies[i]}</figcaption></figure>`).join('') +
+    `<p>${fotos}: Juan José de Haro, ${s.fechas}, ${en} ${fuera(observacion(s.fotos[0].obs), 'iNaturalist')}.</p></div><div><p class="nombre-cientifico"><i lang="la">${s.latin}</i> ${s.autor.replace(' y ', ' & ')}<small>${x[id].grupo}</small></p><dl>` +
+    x[id].apartados.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('') + `</dl><p class="fuentes-ser">${fuentes}: ${s.fuentes.map(([quien, cuando, u]) => fuera(u, quien.replace('+', ' ' + otros).replace('&', ` ${y} `) + (cuando ? `, ${cuando}` : ''))).join(', ')}.</p></div>`]))) + '\n');
+}
+const nombresSeres = Object.fromEntries(Object.entries(textosSeres).map(([l, x]) => [l, Object.fromEntries(Object.entries(x).map(([id, s]) => [id, s.nombre]))]));
+
 // La valla publicitaria, donde antes estaba la casa: arriba, los libros propios (ADR 40), y debajo, un aviso que cambia. Encima, dos focos que de noche lo iluminan. Los avisos de Juanjo están en datos/valla.json, con su texto en los cinco idiomas,
 // su enlace y la fecha hasta la que salen (inclusive); web.js los quita al pasar la fecha, sin tener que publicar. Si no
 // hay ninguno vigente, pasan las novedades: los últimos recursos, que llevan a su ficha en su aula, y el último artículo
@@ -300,6 +315,7 @@ const salida = leer('herramientas/plantilla.html')
   .replace('{{IZQUIERDA}}', () => arboles('izquierda')).replace('{{DERECHA}}', () => arboles('derecha'))
   .replace('{{FICHAS}}', () => apps.map(ficha).join('\n'))
   .replace('{{IDIOMAS}}', () => JSON.stringify(idiomas).replace(/</g, '\\u003c'))
+  .replace('{{NOMBRES_SERES}}', () => esc(JSON.stringify(nombresSeres)))
   .replace('{{FECHA_ISO}}', () => diario?.fecha || '')
   .replace('{{TEMAS}}', () => JSON.stringify(temas.map((t) => ({ ...t, total: cuenta(t.id) }))))
   // Todos los artículos del blog, para el buscador (web.js hace sus tarjetas)

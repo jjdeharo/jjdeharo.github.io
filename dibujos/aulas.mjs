@@ -4,6 +4,7 @@
 import { r, c, e, p, l, t, g, sala, lampara, ventana, planta, persona, deEspaldas, portatilConCara, mesa, libros, oscuro, PIEL, PELO, TINTA } from './piezas.mjs';
 
 import { salon } from './salon.mjs';
+import { ser } from './seres.mjs';
 
 const A = {};
 
@@ -304,4 +305,5 @@ A.casa = () => sala('#f3c9a5', '#e3ac82', '#a8754a') + lampara(200, 2) +
 
 A.salon = salon;
 
-export const AULAS = A;
+// El animal de cada aula (ADR 43) va encima de lo demás
+export const AULAS = Object.fromEntries(Object.entries(A).map(([id, f]) => [id, () => f() + ser(id)]));

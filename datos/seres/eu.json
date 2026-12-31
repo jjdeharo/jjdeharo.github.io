@@ -1,0 +1,452 @@
+{
+ "procesionaria": {
+  "nombre": "Pinu-prozesionaria",
+  "grupo": "Lepidopteroak · Notodontidoak",
+  "pies": [
+   "Zetazko habia, pinu batean",
+   "Pinu bera, habia goian duela"
+  ],
+  "apartados": [
+   [
+    "Zergatik dagoen gela honetan",
+    "Ilaran doa, beldar bat bestearen atzetik, eta hemen eskola antolatzen da."
+   ],
+   [
+    "Nola eusten dion ilarari",
+    "Beldar bakoitzak aurrekoaren sabelaldearen muturreko ileak sumatzen ditu. Esperimentu batean, ukitze horrek hobeto eutsi zion ilarari uzten dituzten zetak edo usainak baino."
+   ],
+   [
+    "Beldarraren urtea",
+    "Negua zetazko habia batean ematen du, pinuaren goialdean, eta pinuaren orratzak jaten ditu. Hazi denean, prozesioan jaisten da lurperatzera, eta handik gaueko tximeleta bat aterako da."
+   ],
+   [
+    "Kontuz",
+    "Ez da ukitu behar, ezta txakurrari usaintzen utzi ere. Beldar heldu batek milioi bat ile ñimiño izan ditzake; askatu egiten dira, eta azala eta begiak narritatzen dituzte."
+   ],
+   [
+    "Bitxikeria bat",
+    "Laborategian, bide biribil batean jarritako beldarrek hamabi orduraino eman zituzten biraka."
+   ]
+  ]
+ },
+ "cigarra": {
+  "nombre": "Txitxarra",
+  "grupo": "Hemipteroak · Zikadidoak",
+  "pies": [
+   "Heldu bat, hurbiletik",
+   "Txitxarra-ninfa bat, lurra zulatzeko hankekin"
+  ],
+  "apartados": [
+   [
+    "Zergatik dagoen gela honetan",
+    "Askok batera kantatu ohi dute, mugikorretik batera erantzuten duen publiko batek bezala."
+   ],
+   [
+    "Nork kantatzen duen",
+    "Arrek bakarrik, emeak erakartzeko. Ez dute ezer igurzten: sabelaldearen alboetan dituzten bi mintz dardararazten dituzte, tinbalak."
+   ],
+   [
+    "Noiz",
+    "Udan, batez ere eguneko erdiko orduetan. Penintsularen erdialdean berrogei urtez jarraitu zioten kantuari, eta tenperaturari oso lotuta dago."
+   ],
+   [
+    "Lur azpian",
+    "Ninfa bi eta sei urte artean bizi da lurperatuta, eta sustraietatik elikatzen da. Helduak aste batzuk baino ez ditu irauten."
+   ],
+   [
+    "Bitxikeria bat",
+    "Arrak gaizki entzuten ditu bere kantuaren nota ozenenak. Emearen belarria, berriz, horietarako egina dago."
+   ]
+  ]
+ },
+ "chinche": {
+  "nombre": "Zimitz gorria",
+  "grupo": "Hemipteroak · Pirrokoridoak",
+  "pies": [
+   "Heldu bat",
+   "Beste bat, zulo batetik ateratzen"
+  ],
+  "apartados": [
+   [
+    "Zergatik dagoen gela honetan",
+    "Taldean bizi da: hamarnaka batzuetatik ehunera artekoak dira taldeak, batez ere gazteenak."
+   ],
+   [
+    "Zergatik biltzen diren",
+    "Usainak erakartzen ditu. Udaberrian elkarren ondoan hartzen dute eguzkia, eta horrela lehenago berotzen eta estaltzen dira."
+   ],
+   [
+    "Zer jaten duen",
+    "Batez ere ezkien eta malben hazi eroriak. Ez die kalterik egiten pertsonei."
+   ],
+   [
+    "Erabiltzen ez dituen hegoak",
+    "Ia guztiek motzak dituzte. Batzuk hego luzeekin jaiotzen dira, eta horiek ere ez dute hegan egiten."
+   ],
+   [
+    "Bitxikeria bat",
+    "Hirurogeiko urteetan, Harvarden hazten zirenak ez ziren inoiz heldu izatera iristen. Kutxetako paperaren errua zen: intsektuen hormona baten antzeko substantzia duen izei batekin egina zegoen."
+   ]
+  ]
+ },
+ "avispa": {
+  "nombre": "Liztor buztingilea",
+  "grupo": "Himenopteroak · Esfezidoak",
+  "pies": [
+   "Gerri luze eta mehearekin",
+   "Beste bat, albotik ikusita"
+  ],
+  "apartados": [
+   [
+    "Zergatik dagoen gela honetan",
+    "Lokatzarekin eraikitzen du, eta hau materialak sortzeko gela da."
+   ],
+   [
+    "Habia",
+    "Gelaxka luzangak dira, bata bestearen ondoan, hormetan eta altzarietan, eta baita liburuen edo arroparen artean ere. Bakoitzean armiarma geldiaraziak gordetzen ditu eta arrautza bat jartzen du: larbaren janaria izango dira."
+   ],
+   [
+    "Nondik datorren",
+    "Asiako mendietatik. Europan Austrian aurkitu zen lehenengoz, 1979an, eta gaur kontinentearen zati handi batean dago, baita Espainian ere."
+   ],
+   [
+    "Ziztatzen du?",
+    "Bakarrik bizi da, eta ez da erasokorra molestatzen ez bada."
+   ],
+   [
+    "Bitxikeria bat",
+    "Usainetik ezagutzen du bere habia, eta ez kokalekutik bakarrik."
+   ]
+  ]
+ },
+ "caracol": {
+  "nombre": "Barraskilo arrunta",
+  "grupo": "Gasteropodoak · Helizidoak",
+  "pies": [
+   "Hosto baten gainean",
+   "Maskorra, bere kiribilarekin"
+  ],
+  "apartados": [
+   [
+    "Zergatik dagoen gela honetan",
+    "Maskorraren kiribilagatik. Hazten denean ia forma berari eusten dio, eta horregatik espiral logaritmiko baten antza du."
+   ],
+   [
+    "Kalkulu bera beste forma batzuetarako",
+    "2021eko eredu matematiko batek arau bakar batekin azaltzen du nola hazten diren hortzak, adarrak, atzaparrak eta maskorrak: zabalera luzeraren berretura baten arabera handitzen da."
+   ],
+   [
+    "Nondik datorren",
+    "Mediterraneo mendebaldetik. Litekeena da Afrika iparraldetik Europara igaro izana, eta gizakiek mundu erdira eraman dute."
+   ],
+   [
+    "Arra eta emea batera",
+    "Estaltzean, karezko ezten bat sartzen dio bikotekideari. Horrela kume gehiagoren aita izatea lortzen du."
+   ],
+   [
+    "Bitxikeria bat",
+    "Ia guztiek eskuinera kiribiltzen dute maskorra. 2016an ezkerrerako bat aurkitu zuten Londresen, Jeremy, eta mundu osoan bilatu zioten bikotekidea. Garapeneko istripu bat izan ohi da, ez herentzia."
+   ]
+  ]
+ },
+ "mosca": {
+  "nombre": "Ozpin-eulia",
+  "grupo": "Dipteroak · Drosofilidoak",
+  "pies": [
+   "Albotik ikusita",
+   "Aurretik, begi gorriekin"
+  ],
+  "apartados": [
+   [
+    "Zergatik dagoen gela honetan",
+    "Harekin aurkitu dira herentziaren arau asko, laborategiko mahaian dagoena bezalako potoetan hazita."
+   ],
+   [
+    "Begi zuriko eulia",
+    "1910ean, Thomas H. Morganek begiak gorriak beharrean zuriak zituen ar bat aurkitu zuen. Gurutzatu zuenean, ezaugarri hori X kromosomari lotuta zihoala ikusi zuen: geneak kromosometan daude."
+   ],
+   [
+    "Zergatik aukeratu zuten",
+    "Leku gutxi behar du, erraz elikatzen da eta hilabete baino lehen bilobak ditu: arrautzatik heldura 10–15 egun igarotzen dira."
+   ],
+   [
+    "Zer ikusi duen zurekin",
+    "Pertsonetan gaixotasunekin lotzen diren geneen % 75 inguruk baliokide bat dute eulian."
+   ],
+   [
+    "Bitxikeria bat",
+    "Fruta helduaren inguruan ibiltzen den euli honekin hainbat Nobel sari irabazi dira."
+   ]
+  ]
+ },
+ "urraca": {
+  "nombre": "Mika",
+  "grupo": "Paseriformeak · Korbidoak",
+  "pies": [
+   "Lurrean, janari bila",
+   "Bera, geldirik"
+  ],
+  "apartados": [
+   [
+    "Zergatik dagoen gela honetan",
+    "Oso ondo ikasten eta gogoratzen du, eta hau ikasteko gela da."
+   ],
+   [
+    "Oroimen ona",
+    "Janaria ezkutatzen duenean, zer gorde zuen, non eta duela zenbat gogoratzen du."
+   ],
+   [
+    "Jendea bereizten du",
+    "Ikerketa batean, mikek ezagutzen zuten habiara hurbildu zen pertsona, eta hari jarraitzen zioten, ez beste bati."
+   ],
+   [
+    "Ispiluan ezagutzen du bere burua?",
+    "2008an bostetik bik egin zuten, eta horregatik egin zen ospetsu. 2020an mika gehiagorekin errepikatu zuten proba, eta ez zen atera. Oraindik ez dakigu: horrela egiten du lan zientziak."
+   ],
+   [
+    "Bitxikeria bat",
+    "Ez da lapurra. Gauza distiratsuak eskaini zizkioten, eta ez zuten erakartzen; beldurra ematen zioten, gehiago."
+   ]
+  ]
+ },
+ "abeja": {
+  "nombre": "Erlea",
+  "grupo": "Himenopteroak · Apidoak",
+  "pies": [
+   "Lore hori batean",
+   "Beste bat, lore arrosen artean"
+  ],
+  "apartados": [
+   [
+    "Zergatik dagoen gela honetan",
+    "Erlamando batek milaka erleren artean erabakitzen du, inork agindu gabe, ezta erreginak ere, eta garun batekin alderatu izan da."
+   ],
+   [
+    "Nola aukeratzen duen etxea",
+    "Esploratzaileek zuloak bisitatzen dituzte, eta dantzan iragartzen dute gustuko dutena. Nahikoa erlek bera babesten dutenean, erlamandoa hara joaten da."
+   ],
+   [
+    "Ezetz esatea",
+    "Beste leku bat iragartzen dutenak ere gelditzen dituzte, buruaz jota eta burrunba eginez. Horrela ez dago berdinketarik. Neuronen artean antzeko zerbait gertatzen da."
+   ],
+   [
+    "Dantza ikasi egiten da",
+    "Janaria norantz eta zer distantziatara dagoen adierazten du. Dantzari trebeei jarraitu ezin izan dieten gazteek gehiago huts egiten dute."
+   ],
+   [
+    "Bitxikeria bat",
+    "Adimen artifizial batek ere pieza soil asko elkartzen ditu, baina antza laster amaitzen da: erleek benetako etxe bat bilatzen dute, eta hantxe bizi dira."
+   ]
+  ]
+ },
+ "cotorra": {
+  "nombre": "Papagai bulargrisa",
+  "grupo": "Psitaziformeak · Psitazidoak",
+  "pies": [
+   "Jaten, zutoin baten gainean",
+   "Kanaberen artean"
+  ],
+  "apartados": [
+   [
+    "Zergatik dagoen gela honetan",
+    "2021ean, ikertzaile batzuek «loro estokastiko» deitu zieten hizkuntza-ereduei: hitzak probabilitatearen arabera elkartzen dituzte, ulertu gabe. Denak ez datoz bat."
+   ],
+   [
+    "Hitz egiten du?",
+    "Gatibu dagoenean hitzak ikas ditzake. Aske bizi denean bere ahotsak ditu, eta bizitza osoan ikasten ditu berriak."
+   ],
+   [
+    "Azentuak",
+    "Europako hiri bakoitzekoek soinu desberdina dute. Uste da aldeak elkarri kopiatzean sortzen direla, azentuak bezala."
+   ],
+   [
+    "Nondik datorren",
+    "Hego Amerikatik. Europan batez ere kaiolako hegaztien ondorengoa da, eta 2019ko ikerketa batek 23.700 inguru zenbatu zituen zortzi herrialdetan. Espezie inbaditzailea da."
+   ],
+   [
+    "Bitxikeria bat",
+    "Habia komunalak egiten dituen loro bakarra da, adarrekin. Beste hegazti batzuk ere bizi izaten dira haietan."
+   ]
+  ]
+ },
+ "rayada": {
+  "nombre": "Zimitz marraduna",
+  "grupo": "Hemipteroak · Pentatomidoak",
+  "pies": [
+   "Heldu bat, bere marrekin",
+   "Azpitik ez du marrarik, puntuak baizik"
+  ],
+  "apartados": [
+   [
+    "Zergatik dagoen gela honetan",
+    "Izen zientifikoa, <i lang=\"la\">Graphosoma</i>, grekotik dator, eta «gorputz idatzia» edo «marraztua» esan nahi du."
+   ],
+   [
+    "Zertarako diren marrak",
+    "Zapore txarra duela abisatzen dute. Bat probatzen duen txoriak besteak bakean uzten ikasten du."
+   ],
+   [
+    "Non bilatu",
+    "Mihiluaren, azenario basatiaren eta familia bereko beste landare batzuen loreetan. Zentimetro bat inguru neurtzen du."
+   ],
+   [
+    "Ehun urteko nahasketa",
+    "Beste espezie bat zela uste zuten, <i lang=\"la\">Graphosoma lineatum</i>, hankak beltzak beharrean laranjak dituena. Liburu askok hala deitzen diote oraindik."
+   ],
+   [
+    "Bitxikeria bat",
+    "Itxura gorabehera ez da kakalardoa, zimitza baizik: landareak eta haziak xurgatzeko moko bat du."
+   ]
+  ]
+ },
+ "mirlo": {
+  "nombre": "Zozoa",
+  "grupo": "Paseriformeak · Turdidoak",
+  "pies": [
+   "Ar bat, moko laranjarekin",
+   "Beste bat, moko ilunarekin"
+  ],
+  "apartados": [
+   [
+    "Zergatik dagoen gela honetan",
+    "Kantuagatik: txirula-antzekoa eta oso askotarikoa da. Gainera, entzuten dituen soinuak imitatzen ditu."
+   ],
+   [
+    "Arra eta emea",
+    "Ar heldua beltza da, eta mokoa horia edo laranja du. Emea arrea da."
+   ],
+   [
+    "Hirian zorrotzago kantatzen du",
+    "Soinu zorrotzak ozenago ateratzen zaizkio, eta gainera trafikoaren zaratak, grabea denez, gutxiago estaltzen ditu."
+   ],
+   [
+    "Hirian goizago esnatzen da",
+    "Leipzigen erdialdean basoan baino bost ordu lehenago ere hasten zen kantari. Zarata zirudien arrazoi nagusia, nahiz eta zaila den farolen argitik bereiztea."
+   ],
+   [
+    "Bitxikeria bat",
+    "Nota bakoitza zer indarrez kantatzen duen neurtu dute, abeslariekin egiten den bezala. Txori kantari batekin egiten zen lehen aldia izan zen."
+   ]
+  ]
+ },
+ "mariquita": {
+  "nombre": "Marigorringo asiarra",
+  "grupo": "Koleopteroak · Kokzinelidoak",
+  "pies": [
+   "Laranja bat, puntu beltzekin",
+   "Beltz bat, orban gorriekin"
+  ],
+  "apartados": [
+   [
+    "Zergatik dagoen gela honetan",
+    "Espezie bakarra da, diseinu askorekin, eXeLearning proiektu bera estilo desberdinekin bezala."
+   ],
+   [
+    "Berrehun diseinu baino gehiago",
+    "Gorriak, laranjak eta beltzak daude, puntu askorekin, gutxirekin edo batere gabe. Marrazkiko laurak espezie berekoak dira."
+   ],
+   [
+    "Gene bakar bat",
+    "<i>Pannier</i> izeneko gene baten bertsioek erabakitzen dute hegoa non jartzen den beltz."
+   ],
+   [
+    "Inbaditzailea",
+    "Asiatik dator, eta beste herrialde batzuetara eraman zuten landare-zorriei aurre egiteko. Europan, haren etorrera bi puntuko marigorringoaren atzerakadarekin batera gertatu da."
+   ],
+   [
+    "Bitxikeria bat",
+    "Parasito mikroskopiko bat darama. Berari ez dio kalterik egiten, baina beste marigorringoak hiltzen ditu haren arrautzak edo larbak janez gero."
+   ]
+  ]
+ },
+ "pececillo": {
+  "nombre": "Zilar-arrain grisa",
+  "grupo": "Zigentomoak · Lepismatidoak",
+  "pies": [
+   "Horma batean, gauez",
+   "Bera, hurbilagotik"
+  ],
+  "apartados": [
+   [
+    "Zergatik dagoen gela honetan",
+    "Papera jaten du, eta baita liburuen kola eta azala ere."
+   ],
+   [
+    "Ez da arraina",
+    "Hegorik gabeko intsektua da, ezkataz estalia. Gorputzaren amaieran hiru isats mehe ditu."
+   ],
+   [
+    "Museoentzako arazoa",
+    "Azken urteotan Europako artxibo, liburutegi eta museoetan zabaldu da. Papera, liburuak eta argazkiak hondatzen ditu."
+   ],
+   [
+    "Non bizi den",
+    "Eraikinetan, ia inoiz ez kanpoan. 1905ean deskribatu zuten, Hegoafrikako aleekin, eta gaur ia mundu osoan dago."
+   ],
+   [
+    "Bitxikeria bat",
+    "Oso leinu zaharrekoa da: haren arbasoak hegoak agertu baino lehen bereizi ziren gainerako intsektuetatik."
+   ]
+  ]
+ },
+ "golondrina": {
+  "nombre": "Enara arrunta",
+  "grupo": "Paseriformeak · Hirundinidoak",
+  "pies": [
+   "Bi, kable batean",
+   "Bat, adar batean pausatuta"
+  ],
+  "apartados": [
+   [
+    "Zergatik dagoen gela honetan",
+    "Etxeetan egiten du habia, eta eguraldia jakiteko begiratzen zaio: behetik hegan badabil euria egingo duela esaten da."
+   ],
+   [
+    "Egia da?",
+    "Ohiko azalpena da intsektuen atzetik jaisten dela, eguraldia okertzean lurretik hurbilago ibiltzen baitira. Esaera bat da, ez iragarpena."
+   ],
+   [
+    "Lokatzezko etxea",
+    "Lokatz-bolatxoekin egiten du habia, ia beti eraikinetan, eta urte batetik bestera aprobetxatzen du."
+   ],
+   [
+    "Bidaia luzea",
+    "20 gramo inguru pisatzen du, eta negua Afrikan ematen du, Saharatik hegoaldera."
+   ],
+   [
+    "Bitxikeria bat",
+    "Danimarkan hogei urtez zenbatu zituzten auto baten haizetakoaren kontra jotzen zuten intsektuak. Gero eta gutxiago ziren, eta intsektu gutxiago zegoen lekuetan enara gutxiago ere bazegoen."
+   ]
+  ]
+ },
+ "salamanquesa": {
+  "nombre": "Dragoitxo arrunta",
+  "grupo": "Narrastiak · Filodaktilidoak",
+  "pies": [
+   "Heldu bat, arrakala batean",
+   "Behatzak, azpitik: zabalak eta xaflatxoekin"
+  ],
+  "apartados": [
+   [
+    "Zergatik dagoen areto honetan",
+    "Gauez ehizatzen du argien ondoan, intsektuak hara joaten baitira. Hemen lanpara baten ondoan zain dago."
+   ],
+   [
+    "Nola eusten dion",
+    "Geckoetan, haren ahaideetan, egiaztatu da behatzek ez dutela ez kolarik ez bentosarik. Milioika iletxo dituzte, eta hainbeste hurbiltzen dira hormara, non molekulen arteko erakarpenak eusten baitie."
+   ],
+   [
+    "Zurbila edo iluna",
+    "Ikerketa batean, gauez hormetan ibiltzen zirenak zurbilak ziren, eta egunez enborretan eguzkia hartzen zutenak, ilunak."
+   ],
+   [
+    "Ez du ezer egiten",
+    "Ez da pozoitsua, askotan hala esan den arren. Etxeetako intsektuak eta armiarmak jaten ditu."
+   ],
+   [
+    "Bitxikeria bat",
+    "Proposatu dute duela milaka urte jendearen suaren ondoan ehizatzen zuela jada. Hipotesi bat baino ez da."
+   ]
+  ]
+ }
+}

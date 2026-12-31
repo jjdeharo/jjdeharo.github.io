@@ -281,6 +281,18 @@ body { --casa: clamp(112px, 15vw - 52px, 212px); --aire: clamp(16px, 2vw, 28px);
 .escena > svg { position: absolute; top: 0; height: 100%; }
 .escena .fondo { left: 0; width: 100%; }
 .escena .dibujo { right: 0; aspect-ratio: 400 / 250; view-transition-name: aula; }
+/* El animal del aula (ADR 43): encima del dibujo, en su mismo sitio, el que se pulsa; el del dibujo se quita. De vez en cuando se mueve un poco */
+.ser-dibujado { visibility: var(--ser-dibujado, visible); }
+.escena { --ser-dibujado: hidden; }
+.sobre-dibujo { position: absolute; top: 0; right: 0; height: 100%; aspect-ratio: 400 / 250; pointer-events: none; }
+.ser-aula { position: absolute; pointer-events: auto; view-transition-name: ser; }
+.ser-aula svg { display: block; width: 100%; height: 100%; overflow: visible; transition: scale .2s; }
+.ser-aula::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); translate: -50% -50%; }
+.ser-aula:is(:hover, :focus-visible) svg { scale: 1.18; }
+.ser-vive { transform-box: fill-box; transform-origin: 50% 60%; } .ser-aula .ser-vive { animation: ser-vive 7s 1.5s ease-in-out infinite; }
+.ser-aula g:nth-of-type(2n) > .ser-vive { animation-delay: 1.7s; } .ser-aula g:nth-of-type(3n) > .ser-vive { animation-delay: 1.9s; }
+@keyframes ser-vive { 0%, 14%, 100% { transform: none; } 3%, 9% { transform: rotate(-5deg); } 6%, 12% { transform: rotate(5deg); } }
+:root[data-calma] .ser-aula .ser-vive { animation: none; } @media (prefers-reduced-motion: reduce) { .ser-aula .ser-vive { animation: none; } .ser-aula svg { transition: none; } }
 /* En escritorio, la placa va sobre la puerta del aula, y en medio de la pared hay un corcho (si cabe) */
 .placa { position: absolute; left: clamp(16px, 3vw, 44px); top: 8%; max-width: calc(100% - var(--alto-escena) * 1.6 - 60px); margin: 0; padding: 6px 16px 8px;
   border: 3px solid #1d2b4a; border-radius: 8px; background: #fffdf4; color: #1d2b4a; box-shadow: 0 5px 0 rgb(0 0 0 / .18);
@@ -978,7 +990,7 @@ footer p { margin: 0; text-align: center; }
   .conserjeria ~ .cabeza .franja { padding: 10px 16px 6px; } .conserjeria ~ .cabeza .linea { display: contents; } .conserjeria ~ .cabeza .franja h2 { order: 3; width: 100%; font-size: calc(1.1rem * var(--tam)); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
   .buscar-en { gap: 6px; padding-inline: 16px; } .buscar-en > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .buscar-en label { flex: 1 1 auto; justify-content: center; gap: 5px; padding: 4px 6px; font-size: calc(.82rem * var(--tam)); }
-  .escena .dibujo { right: -16%; }
+  .escena :is(.dibujo, .sobre-dibujo) { right: -16%; }
   .placa { top: 40%; max-width: 62%; padding: 8px 14px 10px; font-size: calc(1.45rem * var(--tam-t)); }
   .franja h2 { font-size: calc(1.45rem * var(--tam-t)); } .franja p { font-size: calc(.86rem * var(--tam)); line-height: 1.3; }
   .franja .volver { padding: 5px 10px 5px 6px; font-size: calc(.88rem * var(--tam)); }
@@ -1375,6 +1387,7 @@ body:has(.a-oscuras) > header::after { opacity: .91; } body:has(.a-oscuras) > he
 .gato-aula.en-salon { position: static; flex: none; translate: none; visibility: visible; width: 52px; }
 .sal-rincon .bocadillo { position: relative; align-self: center; max-width: none; padding: 6px 10px 7px; font-size: calc(.88rem * var(--tam)); animation: entrar-en-sala .3s ease-out; }
 .sal-rincon .bocadillo::after { top: 60%; left: auto; right: 100%; margin: 0; border-top-color: transparent; border-right-color: #1d2b4a; }
+.ser-aula.en-salon { left: calc(100% + 1px); bottom: 34px; width: min(2.2vw, 34px); aspect-ratio: 36 / 80; }
 .sala-actos + .apps { padding-top: 4px; }
 @media (min-width: 1001px) and (max-height: 700px) { .sal-rincon .salir-arriba { display: none; } .sal-rincon { height: 62px; } .sal-cartelera { max-height: calc(var(--lado) + var(--letrero) - 40px); } }
 
@@ -1395,7 +1408,7 @@ body:has(.a-oscuras) > header::after { opacity: .91; } body:has(.a-oscuras) > he
   .sal-programa, .sal-cartelera { align-self: stretch; max-height: none; margin: 0 16px; } .sal-cartelera { margin-top: 16px; }
   .temas-video ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 2px 10px; }
   .cartel-video { min-height: 52px; } .temas-video summary { min-height: 46px; box-sizing: border-box; } .sal-programa li button { padding-block: 9px; }
-  .sal-rincon { height: auto; margin: 0 16px; }
+  .sal-rincon { height: auto; margin: 0 16px; } .ser-aula.en-salon { position: relative; left: auto; bottom: 14px; order: 1; flex: none; width: 45px; height: 100px; margin-left: auto; }
   .sala-actos { --apagado: brightness(.33); --gato-apagado: #131015; } /* con el dedo no se pasa por encima: que se lea sin tocarlo */
 }
 @media (max-width: 640px) {
@@ -1494,6 +1507,6 @@ html:not([lang=es], [lang=ca]) .anuncio-pau-macs, html[lang=ca] .anuncio-libro-r
 .fotos-ser > p, .fuentes-ser { margin: 0; font-size: calc(.82rem * var(--tam)); }
 .nombre-cientifico { margin: 0 0 10px; font-size: calc(1.1rem * var(--tam)); } .nombre-cientifico small { display: block; font-size: calc(.86rem * var(--tam)); }
 .hoja-ser dl { margin: 0 0 12px; } .hoja-ser dt { font-weight: 700; } .hoja-ser dd { margin: 0 0 8px; font-size: calc(.95rem * var(--tam)); }
-@media (min-width: 641px) { :is(#cipres, #pino) figure:first-child img { aspect-ratio: 1 / 1.24; object-fit: cover; object-position: 50% 20%; } .hoja-ser { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); } }
+@media (min-width: 641px) { :is(#cipres, #pino) figure:first-child img, .hoja-ser img.alta { aspect-ratio: 1 / 1.24; object-fit: cover; object-position: 50% 20%; } .hoja-ser { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); } }
 @media (max-width: 640px) { .fotos-ser { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; margin-bottom: 10px; } .fotos-ser > p { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { .ser-vivo { transition: none; } }

@@ -461,9 +461,24 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       if (ancho > 1000) { const r = await p.locator(donde).first().boundingBox(); await p.mouse.click(r.x + r.width / 2, r.y + r.height * (id === 'cipres' ? .25 : .5)); } else await p.goto(base + '#' + id);
       await p.waitForFunction((id) => document.getElementById(id).open && [...document.querySelectorAll(`#${id} img`)].filter((x) => x.complete && x.naturalWidth).length === 2, id, { timeout: 6000 }).catch(() => mal(`${id}: no abre su ficha con las fotos`));
       await revisar(id);
-      await p.keyboard.press('Escape'); await p.waitForTimeout(150);
-      if (await p.evaluate((id) => document.getElementById(id).open || DONDE() === '#' + id, id)) mal(`${id}: no se cierra`);
+      await p.keyboard.press('Escape');
+      await p.waitForFunction((id) => !document.getElementById(id).open && DONDE() !== '#' + id, id, { timeout: 8000 }).catch(() => mal(`${id}: no se cierra`));
     }
+    // El animal de cada aula (ADR 43): se pulsa dentro, también en el móvil; su ficha tiene las dos fotos y al cerrarla se sigue en el aula
+    for (const aula of await p.evaluate(() => [...document.querySelectorAll('symbol .ser-dibujado')].map((x) => x.closest('symbol').id.slice(2)))) {
+      await p.evaluate((x) => { va(x); }, aula);
+      const animal = p.locator('#contenido .ser-aula, .ser-aula').first(); await animal.waitFor({ timeout: 5000 }).catch(() => mal(`${aula}: no tiene su animal`));
+      await animal.scrollIntoViewIfNeeded(); await animal.click({ timeout: 5000 }).catch(() => mal(`${aula}: su animal no se puede pulsar`));
+      await p.waitForFunction(() => document.querySelector('#ser').open && document.querySelector('#ser-titulo').textContent && document.querySelectorAll('#ser dt').length > 3 && [...document.querySelectorAll('#ser img')].filter((x) => x.complete && x.naturalWidth).length === 2, null, { timeout: 6000 }).catch(() => mal(`${aula}: el animal no abre su ficha con las fotos`));
+      // La accesibilidad, en tres (las demás fichas tienen la misma estructura); que no se salga de la pantalla, en todas
+      if (['organizar', 'textos', 'salon'].includes(aula)) await revisar('animal de ' + aula);
+      else if (await p.evaluate(() => { const v = document.querySelector('#ser'); return document.documentElement.scrollWidth > innerWidth || v.scrollWidth > v.clientWidth; })) mal(`${aula}: la ficha de su animal se sale de la pantalla`);
+      await p.keyboard.press('Escape');
+      await p.waitForFunction((x) => !document.querySelector('#ser').open && DONDE().split('/')[0] === '#' + x && document.querySelector('.ser-aula'), aula, { timeout: 8000 }).catch(() => mal(`${aula}: al cerrar la ficha de su animal no se sigue en el aula`));
+    }
+    await p.goto(base + '#ser/abeja'); await p.waitForFunction(() => document.querySelectorAll('#ser dt').length > 3, null, { timeout: 6000 }).catch(() => mal('el enlace a la ficha de un animal no la abre'));
+    await p.keyboard.press('Escape');
+    await p.waitForFunction(() => DONDE() === '#ia' && !document.querySelector('#ser').open, null, { timeout: 8000 }).catch(() => mal('al cerrar la ficha de un animal abierta desde un enlace no se queda en su aula'));
     // El nombre del pie lleva a «Sobre el autor», con su título y los enlaces de fuera en otra pestaña
     await p.evaluate(() => { va(''); scrollTo(0, 0); });
     await p.waitForTimeout(100);

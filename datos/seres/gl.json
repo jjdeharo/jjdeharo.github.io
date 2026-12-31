@@ -1,0 +1,452 @@
+{
+ "procesionaria": {
+  "nombre": "Procesionaria do piñeiro",
+  "grupo": "Lepidópteros · Notodóntidos",
+  "pies": [
+   "O seu niño de seda, nun piñeiro",
+   "O mesmo piñeiro, co niño no alto"
+  ],
+  "apartados": [
+   [
+    "Por que está nesta aula",
+    "Vai en fila, unha eiruga detrás doutra, e aquí organízase a clase."
+   ],
+   [
+    "Como mantén a fila",
+    "Cada eiruga nota os pelos do extremo do abdome da que vai diante. Nun experimento, ese contacto mantivo a fila mellor que a seda ou o cheiro que van deixando."
+   ],
+   [
+    "Un ano de eiruga",
+    "Pasa o inverno nun niño de seda, no alto do piñeiro, e aliméntase das súas agullas. Cando medrou, baixa en procesión a enterrarse, e de alí sairá unha bolboreta nocturna."
+   ],
+   [
+    "Coidado",
+    "Non se toca, nin se deixa que o can a cheire. Unha eiruga madura pode levar ata un millón de pelos diminutos que se soltan e irritan a pel e os ollos."
+   ],
+   [
+    "Unha rareza",
+    "No laboratorio, unhas eirugas postas nun camiño circular deron voltas ata doce horas."
+   ]
+  ]
+ },
+ "cigarra": {
+  "nombre": "Cigarra",
+  "grupo": "Hemípteros · Cicádidos",
+  "pies": [
+   "Unha adulta, de preto",
+   "Unha ninfa de cigarra, coas patas de cavar"
+  ],
+  "apartados": [
+   [
+    "Por que está nesta aula",
+    "Adoitan cantar moitas á vez, coma un público que responde á vez desde o móbil."
+   ],
+   [
+    "Quen canta",
+    "Só os machos, para atraer as femias. Non fregan nada: fan vibrar dúas membranas que teñen aos lados do abdome, os timbais."
+   ],
+   [
+    "Cando",
+    "No verán, sobre todo nas horas centrais do día. No centro da península seguiuse o seu canto durante corenta anos, e vai moi unido á temperatura."
+   ],
+   [
+    "Baixo terra",
+    "A ninfa vive enterrada entre dous e seis anos e aliméntase das raíces. A adulta vive só unhas semanas."
+   ],
+   [
+    "Unha rareza",
+    "O macho oe mal as notas máis fortes do seu propio canto. A femia, en cambio, está afinada xusto para elas."
+   ]
+  ]
+ },
+ "chinche": {
+  "nombre": "Chinche vermella",
+  "grupo": "Hemípteros · Pirrocóridos",
+  "pies": [
+   "Unha adulta",
+   "Outra, ao saír dun burato"
+  ],
+  "apartados": [
+   [
+    "Por que está nesta aula",
+    "Vive en grupos, que van dunhas decenas a un cento, sobre todo de novas."
+   ],
+   [
+    "Por que se xuntan",
+    "Atráense polo cheiro. Na primavera toman o sol unhas a carón doutras, e así entran en calor e aparéanse antes."
+   ],
+   [
+    "Que come",
+    "Sobre todo sementes caídas de tileiros e malvas. É inofensiva para as persoas."
+   ],
+   [
+    "Ás que non usa",
+    "Case todas as teñen curtas. Algunhas nacen coas ás longas, e tampouco voan."
+   ],
+   [
+    "Unha rareza",
+    "Nos anos sesenta, as que se criaban en Harvard non chegaban nunca a adultas. A culpa era do papel das súas caixas, feito cun abeto que contén unha substancia parecida a unha hormona dos insectos."
+   ]
+  ]
+ },
+ "avispa": {
+  "nombre": "Avespa oleira",
+  "grupo": "Himenópteros · Esfécidos",
+  "pies": [
+   "Coa súa cintura, longa e fina",
+   "Outra, vista de lado"
+  ],
+  "apartados": [
+   [
+    "Por que está nesta aula",
+    "Constrúe con barro, e esta é a aula de crear materiais."
+   ],
+   [
+    "O niño",
+    "Son celas alongadas, unha a carón doutra, en paredes e mobles, e ata entre libros ou roupa. En cada unha garda arañas paralizadas e pon un ovo: serán a comida da larva."
+   ],
+   [
+    "De onde vén",
+    "Das montañas de Asia. En Europa atopouse por primeira vez en Austria, en 1979, e hoxe está en boa parte do continente, tamén en España."
+   ],
+   [
+    "Pica?",
+    "Vive soa e non é agresiva se non se molesta."
+   ],
+   [
+    "Unha rareza",
+    "Recoñece o seu niño polo cheiro, e non só polo lugar en que está."
+   ]
+  ]
+ },
+ "caracol": {
+  "nombre": "Caracol común",
+  "grupo": "Gasterópodos · Helícidos",
+  "pies": [
+   "Sobre unha folla",
+   "A cuncha, coa súa espiral"
+  ],
+  "apartados": [
+   [
+    "Por que está nesta aula",
+    "Pola espiral da súa cuncha. Ao medrar conserva case a mesma forma, e por iso se parece a unha espiral logarítmica."
+   ],
+   [
+    "A mesma conta para outras formas",
+    "Un modelo matemático de 2021 describe cunha soa regra como medran dentes, cornos, poutas e cunchas: o ancho aumenta segundo unha potencia da lonxitude."
+   ],
+   [
+    "De onde vén",
+    "Do Mediterráneo occidental. O máis probable é que pasase do norte de África a Europa, e as persoas levárono a medio mundo."
+   ],
+   [
+    "Macho e femia á vez",
+    "Ao aparearse, crávalle á súa parella un dardo de cal. Así consegue ser o pai de máis crías."
+   ],
+   [
+    "Unha rareza",
+    "Case todos enrolan a cuncha cara á dereita. En 2016 atopouse en Londres un zurdo, Jeremy, e buscóuselle parella por todo o mundo. Adoita ser un accidente do desenvolvemento, non unha herdanza."
+   ]
+  ]
+ },
+ "mosca": {
+  "nombre": "Mosca do vinagre",
+  "grupo": "Dípteros · Drosofílidos",
+  "pies": [
+   "Vista de lado",
+   "De fronte, cos ollos vermellos"
+  ],
+  "apartados": [
+   [
+    "Por que está nesta aula",
+    "Con ela descubríronse moitas das regras da herdanza, criándoa en frascos coma o da mesa do laboratorio."
+   ],
+   [
+    "A mosca dos ollos brancos",
+    "En 1910, Thomas H. Morgan atopou un macho cos ollos brancos en vez de vermellos. Ao cruzalo viu que ese trazo ía unido ao cromosoma X: os xenes están nos cromosomas."
+   ],
+   [
+    "Por que se elixiu",
+    "Ocupa pouco, é doada de alimentar e ten netos en menos dun mes: de ovo a adulta pasan de 10 a 15 días."
+   ],
+   [
+    "Que ten que ver contigo",
+    "Arredor do 75 % dos xenes que nas persoas se relacionan con enfermidades teñen un equivalente na mosca."
+   ],
+   [
+    "Unha rareza",
+    "Con esta mosca que rolda a froita madura gañáronse varios premios Nobel."
+   ]
+  ]
+ },
+ "urraca": {
+  "nombre": "Pega rabilonga",
+  "grupo": "Paseriformes · Córvidos",
+  "pies": [
+   "No chan, onde busca comida",
+   "A mesma, queda"
+  ],
+  "apartados": [
+   [
+    "Por que está nesta aula",
+    "Aprende e lembra moi ben, e esta é a aula de estudar."
+   ],
+   [
+    "Boa memoria",
+    "Cando agocha comida lembra que gardou, onde e canto tempo hai."
+   ],
+   [
+    "Distingue a xente",
+    "Nun estudo, as pegas recoñecían a persoa que se achegara ao seu niño, e perseguíana a ela e non a outra."
+   ],
+   [
+    "Recoñécese no espello?",
+    "En 2008 fixérono dúas de cinco, e fíxose famosa por iso. En 2020 repetiuse a proba con máis pegas e non saíu. Segue sen saberse: así traballa a ciencia."
+   ],
+   [
+    "Unha rareza",
+    "Non é ladroa. Probouse a ofrecerlle obxectos brillantes e non a atraían; máis ben lles tiña medo."
+   ]
+  ]
+ },
+ "abeja": {
+  "nombre": "Abella do mel",
+  "grupo": "Himenópteros · Ápidos",
+  "pies": [
+   "Nunha flor amarela",
+   "Outra, entre flores rosas"
+  ],
+  "apartados": [
+   [
+    "Por que está nesta aula",
+    "Un enxame decide entre miles sen que ninguén mande, nin a raíña, e comparouse cun cerebro."
+   ],
+   [
+    "Como elixe casa",
+    "As exploradoras visitan ocos e bailan para anunciar o que lles gusta. Cando bastantes apoian o mesmo, o enxame múdase."
+   ],
+   [
+    "Dicir que non",
+    "Tamén frean as que anuncian outro sitio, cun golpe de cabeza e un zunido. Así non hai empates. Entre as neuronas pasa algo parecido."
+   ],
+   [
+    "O baile apréndese",
+    "Indica cara a onde está a comida e a que distancia. As novas que non puideron seguir bailarinas expertas equivócanse máis."
+   ],
+   [
+    "Unha rareza",
+    "Unha intelixencia artificial tamén xunta moitas pezas simples, pero o parecido acaba pronto: as abellas buscan unha casa de verdade e viven nela."
+   ]
+  ]
+ },
+ "cotorra": {
+  "nombre": "Catorra arxentina",
+  "grupo": "Psitaciformes · Psitácidos",
+  "pies": [
+   "Comendo, sobre un poste",
+   "Entre as canas"
+  ],
+  "apartados": [
+   [
+    "Por que está nesta aula",
+    "En 2021, unhas investigadoras chamaron «loros estocásticos» aos modelos de linguaxe: xuntan palabras segundo a súa probabilidade, sen entendelas. Non todo o mundo está de acordo."
+   ],
+   [
+    "Fala?",
+    "En catividade pode aprender palabras. En liberdade ten as súas propias voces e aprende outras toda a vida."
+   ],
+   [
+    "Acentos",
+    "As de cada cidade europea soan distinto. Crese que as diferenzas aparecen ao copiarse unhas a outras, coma os acentos."
+   ],
+   [
+    "De onde vén",
+    "De Suramérica. En Europa descende sobre todo de aves de gaiola, e un estudo de 2019 contou unhas 23.700 en oito países. É unha especie invasora."
+   ],
+   [
+    "Unha rareza",
+    "É o único loro que constrúe niños comunais, con pólas. Outras aves alóxanse neles."
+   ]
+  ]
+ },
+ "rayada": {
+  "nombre": "Chinche raiada",
+  "grupo": "Hemípteros · Pentatómidos",
+  "pies": [
+   "Unha adulta, coas súas raias",
+   "Por debaixo non ten raias, senón puntos"
+  ],
+  "apartados": [
+   [
+    "Por que está nesta aula",
+    "O seu nome científico, <i lang=\"la\">Graphosoma</i>, vén do grego e quere dicir «corpo escrito» ou «debuxado»."
+   ],
+   [
+    "Para que son as raias",
+    "Avisan de que sabe mal. O paxaro que proba unha aprende a deixar en paz as demais."
+   ],
+   [
+    "Onde buscala",
+    "Nas flores do fiúncho, a cenoria silvestre e outras plantas da mesma familia. Mide arredor dun centímetro."
+   ],
+   [
+    "Unha confusión de cen anos",
+    "Tomábase por outra especie, <i lang=\"la\">Graphosoma lineatum</i>, que ten as patas alaranxadas en vez de negras. Moitos libros aínda a chaman así."
+   ],
+   [
+    "Unha rareza",
+    "Malia o seu aspecto non é un escaravello, senón unha chinche: ten un peteiro para chuchar as plantas e as sementes."
+   ]
+  ]
+ },
+ "mirlo": {
+  "nombre": "Merlo",
+  "grupo": "Paseriformes · Túrdidos",
+  "pies": [
+   "Un macho, co peteiro laranxa",
+   "Outro, co peteiro escuro"
+  ],
+  "apartados": [
+   [
+    "Por que está nesta aula",
+    "Polo seu canto, afrautado e moi variado. Ademais imita sons que oe."
+   ],
+   [
+    "Macho e femia",
+    "O macho adulto é negro, co peteiro entre amarelo e laranxa. A femia é parda."
+   ],
+   [
+    "Canta máis agudo na cidade",
+    "Os sons agudos sáenlle máis fortes, e ademais o ruído do tráfico, que é grave, tápaos menos."
+   ],
+   [
+    "Madruga máis na cidade",
+    "No centro de Leipzig empezaba a cantar ata cinco horas antes que no bosque. A causa principal parecía o ruído, aínda que é difícil separalo da luz dos farois."
+   ],
+   [
+    "Unha rareza",
+    "Mediuse con que forza canta cada nota, como se fai cos cantantes. Foi a primeira vez cun paxaro cantor."
+   ]
+  ]
+ },
+ "mariquita": {
+  "nombre": "Xoaniña asiática",
+  "grupo": "Coleópteros · Coccinélidos",
+  "pies": [
+   "Unha laranxa, con puntos negros",
+   "Unha negra, con manchas vermellas"
+  ],
+  "apartados": [
+   [
+    "Por que está nesta aula",
+    "É unha soa especie con moitos deseños, coma un mesmo proxecto de eXeLearning con distintos estilos."
+   ],
+   [
+    "Máis de douscentos deseños",
+    "Hainas vermellas, laranxas e negras, con moitos puntos, con poucos ou sen ningún. As catro do debuxo son da mesma especie."
+   ],
+   [
+    "Un só xene",
+    "As versións dun xene, chamado <i>pannier</i>, deciden onde se pon negra a á."
+   ],
+   [
+    "Unha invasora",
+    "Vén de Asia e levouse a outros países para combater os pulgóns. En Europa, a súa chegada coincidiu co retroceso da xoaniña de dous puntos."
+   ],
+   [
+    "Unha rareza",
+    "Leva un parasito microscópico que a ela non lle fai dano e que mata outras xoaniñas se comen os seus ovos ou larvas."
+   ]
+  ]
+ },
+ "pececillo": {
+  "nombre": "Peixiño de prata gris",
+  "grupo": "Zixentomos · Lepismátidos",
+  "pies": [
+   "Nunha parede, de noite",
+   "O mesmo, máis de preto"
+  ],
+  "apartados": [
+   [
+    "Por que está nesta aula",
+    "Come papel, e tamén a cola e a encadernación dos libros."
+   ],
+   [
+    "Non é un peixe",
+    "É un insecto sen ás, cuberto de escamas. Ao final do corpo leva tres colas finas."
+   ],
+   [
+    "Un problema para os museos",
+    "Nos últimos anos estendeuse por arquivos, bibliotecas e museos de Europa. Dana papel, libros e fotografías."
+   ],
+   [
+    "Onde vive",
+    "Nos edificios, case nunca fóra. Describiuse en 1905 con exemplares de Suráfrica, e hoxe está en case todo o mundo."
+   ],
+   [
+    "Unha rareza",
+    "É dunha liñaxe moi antiga: os seus antepasados separáronse dos demais insectos antes de que aparecesen as ás."
+   ]
+  ]
+ },
+ "golondrina": {
+  "nombre": "Anduriña común",
+  "grupo": "Paseriformes · Hirundínidos",
+  "pies": [
+   "Dúas, nun cable",
+   "Unha, pousada nunha póla"
+  ],
+  "apartados": [
+   [
+    "Por que está nesta aula",
+    "Cría nas casas e mírase para saber o tempo: dise que, se voa baixo, choverá."
+   ],
+   [
+    "É verdade?",
+    "A explicación habitual é que baixa detrás dos insectos, que voan máis preto do chan cando empeora o tempo. É un dito, non unha previsión."
+   ],
+   [
+    "Unha casa de barro",
+    "Fai o niño con boliñas de barro, case sempre en edificios, e aprovéitao dun ano para outro."
+   ],
+   [
+    "Unha viaxe longa",
+    "Pesa uns 20 gramos e pasa o inverno en África, ao sur do Sáhara."
+   ],
+   [
+    "Unha rareza",
+    "En Dinamarca contáronse durante vinte anos os insectos que chocaban co parabrisas dun coche. Cada vez eran menos, e onde había menos insectos tamén había menos anduriñas."
+   ]
+  ]
+ },
+ "salamanquesa": {
+  "nombre": "Osga común",
+  "grupo": "Réptiles · Filodactílidos",
+  "pies": [
+   "Unha adulta, nunha fenda",
+   "Os dedos, por debaixo: anchos e con laminiñas"
+  ],
+  "apartados": [
+   [
+    "Por que está neste salón",
+    "Caza de noite a carón das luces, onde acoden os insectos. Aquí espera ao lado dunha lámpada."
+   ],
+   [
+    "Como se suxeita",
+    "Nos geckos, os seus parentes, comprobouse que os dedos non levan pegamento nin ventosas. Teñen millóns de peliños que se achegan tanto á parede que a atracción entre as moléculas os sostén."
+   ],
+   [
+    "Pálida ou escura",
+    "Nun estudo, as que saían de noite polas paredes eran pálidas, e as que tomaban o sol de día nos troncos, escuras."
+   ],
+   [
+    "Non fai nada",
+    "Non é velenosa, aínda que se dixese moito. Come insectos e arañas das casas."
+   ],
+   [
+    "Unha rareza",
+    "Propúxose que xa cazaba a carón do lume das persoas hai miles de anos. É só unha hipótese."
+   ]
+  ]
+ }
+}

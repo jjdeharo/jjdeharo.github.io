@@ -111,7 +111,17 @@
       ...(t.frase ? [el('div', { class: 'aula-corcho', 'aria-hidden': 'true' }, el('p', { class: 'aula-frase' }, t.frase), el('p', { class: 'aula-total' }, el('b', {}, String(n)), T('recursos', n).replace(String(n), '').trim()))] : []));
     if (t.dibujo) e.classList.add(t.dibujo);
     e.insertAdjacentHTML('afterbegin', dibujoDe(t.dibujo || t.id, 'fondo', '.5 0 1 250', 'none') + dibujoDe(t.dibujo || t.id, 'dibujo'));
+    const ser = !t.dibujo && serDelAula(t.id);
+    if (ser) { const [x, y, w, h] = ser.caja, sobre = el('div', { class: 'sobre-dibujo' }, ser.enlace); ser.enlace.style.cssText = `left:${x / 4}%;top:${y / 2.5}%;width:${w / 4}%;height:${h / 2.5}%`; e.querySelector('.dibujo').after(sobre); }
     return e;
+  }
+  // El animal del aula (ADR 43): encima del que lleva el dibujo, que entonces no se ve, va el mismo en un enlace a su ficha
+  const NOMBRES_SERES = JSON.parse($('#ser').dataset.nombres), nombreSer = (id) => (NOMBRES_SERES[LANG] || NOMBRES_SERES.es)[id];
+  function serDelAula(id) {
+    const g = document.querySelector(`#d-${id} .ser-dibujado`); if (!g) return null;
+    const ser = g.id.slice(4), caja = g.dataset.caja.split(' ').map(Number), enlace = el('a', { class: 'ser-aula', href: '#ser/' + ser, 'aria-label': nombreSer(ser), title: nombreSer(ser) });
+    enlace.innerHTML = `<svg viewBox="${g.dataset.caja}" aria-hidden="true">${g.innerHTML}</svg>`;
+    return { caja, enlace };
   }
   // El gato acompaña dentro (ADR 18): sale por la puerta del aula (en el móvil, entra por la izquierda), da unos pasos y se
   // sienta a su lado, y al sentarse sugiere un recurso del aula (lo nuevo o lo que no se ha abierto) en un bocadillo que se
@@ -436,6 +446,11 @@
     });
     puerta.append(letreroSalida());
     const rincon = el('div', { class: 'sal-rincon' }, puerta);
+    // La salamanquesa (ADR 43), debajo de un aplique, en la pared que queda entre la cartelera y el escenario
+    const { enlace } = serDelAula(t.id); enlace.classList.add('en-salon');
+    enlace.firstChild.setAttribute('viewBox', '12 58 36 80');
+    enlace.firstChild.insertAdjacentHTML('afterbegin', '<path d="M13 84 21 60H37L45 84Q29 91 13 84z" fill="#ffe9a0" opacity=".32"/><path d="M20 70H38L35 82H23z" fill="#e0ad45"/><ellipse cx="29" cy="70" rx="9" ry="3" fill="#fff3c4"/>');
+    rincon.append(enlace);
     const sala = el('div', { class: 'sala-actos con-telon' },
       el('div', { class: 'sal-cartelera' }, el('h3', {}, T('sal_cartelera')), lista, general),
       el('div', { class: 'escenario' }, letrero, pantalla, el('div', { class: 'bambalina', 'aria-hidden': 'true' }), el('div', { class: 'tarima', 'aria-hidden': 'true' })),
@@ -1125,7 +1140,7 @@
   // #diario, #diario/noticia, #buzon, #buzon/recurso), para que el botón de volver atrás lleve a lo anterior y se pueda compartir
   const ventanas = [['blog', $('#tablon'), $('#letrero')], ['diario', $('#diario'), $('#quiosco')], ['buzon', $('#buzon'), $('.buzon-fachada')], ['hormiguero', $('#hormiguero'), $('.ver-hormiguero')], ['cipres', $('#cipres'), $('.ver-cipres')], ['pino', $('#pino'), $('.ver-pino')]].filter(([, v, a]) => v && a);
   // El lector de documentos (#documento/id) no tiene sitio en la fachada: se abre desde las fichas y la búsqueda
-  const lector = el('dialog', { id: 'lector', 'aria-labelledby': 'lector-titulo' }); document.body.append(lector); ventanas.push(['documento', lector]);
+  const lector = el('dialog', { id: 'lector', 'aria-labelledby': 'lector-titulo' }); document.body.append(lector); ventanas.push(['documento', lector], ['ser', $('#ser')]);
   const ventanaDe = (h) => ventanas.find(([id]) => id === h.split('/')[0]);
   // Cada paso dentro de una ventana se apunta en el historial con su profundidad, para salir de una vez al cerrarla
   const ir = (h) => { history.pushState({ hondo: (history.state?.hondo || 0) + 1 }, '', DIR(h)); cambiar(); };
@@ -1139,7 +1154,7 @@
     cambiar();
   });
   document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href^="#blog"], a[href^="#diario"], a[href^="#buzon"], a[href^="#documento"]');
+    const a = e.target.closest('a[href^="#blog"], a[href^="#diario"], a[href^="#buzon"], a[href^="#documento"], a[href^="#ser/"]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button || !ventanaDe(a.getAttribute('href').slice(1)) || !HTMLDialogElement.prototype.showModal) return;
     e.preventDefault(); loBuscado = a.closest('.hallado') ? hecha.texto : ''; bajoElBuzon = ficha.open ? HASH() : null; ir(decodeURIComponent(a.getAttribute('href').slice(1)));
   });
@@ -1156,6 +1171,9 @@
       // Un documento abierto desde un enlace deja en su ficha, con su aula detrás
       const doc = id === 'documento' && documentos.get(decodeURIComponent(HASH()).split('/')[1]);
       if (doc) { history.replaceState(null, '', DIR(sitioDe(doc.f))); antes = ''; avisarCambio(); return; }
+      // Y el animal de un aula, en su aula
+      const suAula = id === 'ser' && document.getElementById('ser-' + HASH().split('/')[1])?.closest('symbol').id.slice(2);
+      if (suAula) { history.replaceState(null, '', DIR('#' + suAula)); antes = ''; avisarCambio(); return; }
       history.replaceState(null, '', location.pathname + location.search);
       if (ventanaDe(antes)) { antes = ''; pintar(); }
     });
@@ -1174,16 +1192,26 @@
     const c = botonAccesible(); c.dataset.ka = 'aria-label:accesible_t;title:accesible_t'; c.title = window.TEXTOS.es.accesible_t; c.setAttribute('aria-label', c.title); // ponerIdioma lo traduce
     n.querySelector('.flechas').before(c, b);
   }
+  // La ficha del animal de un aula (ADR 43). Las de cada idioma se piden la primera vez que se abre una
+  const fichasSeres = {};
+  async function verSer(id) {
+    const v = $('#ser'), hoja = v.querySelector('.hoja-ser'), l = LANG;
+    if (!nombreSer(id)) { v.close(); return; }
+    $('#ser-titulo').textContent = nombreSer(id); hoja.replaceChildren(); v.dataset.ser = id;
+    fichasSeres[l] ??= fetch(GUION.replace('web.js', `seres/${l}.json`)).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))));
+    const texto = await fichasSeres[l].then((f) => f[id], () => { delete fichasSeres[l]; return `<p>${T('ser_no_carga')}</p>`; });
+    if (v.dataset.ser === id && l === LANG) hoja.innerHTML = texto;
+  }
   function abrirVentana(h) {
     if (menu.matches(':popover-open')) menu.hidePopover();
     callarSalon();
     const [id, ventana, abre] = ventanaDe(h);
     if (!ventana.open) {
       ventana.showModal();
-      const r = abre?.getBoundingClientRect();
+      const r = (abre || (id === 'ser' && $('.ser-aula')))?.getBoundingClientRect?.();
       if (r?.width) ventana.style.transformOrigin = `${r.left + r.width / 2 - ventana.offsetLeft}px ${r.top + r.height / 2 - ventana.offsetTop}px`;
     }
-    ({ blog: verTablon, diario: verDiario, buzon: verBuzon, documento: verDocumento, ...Object.fromEntries([['hormiguero', 'hormiga'], ['cipres', 'cipres'], ['pino', 'pino']].map(([v, texto]) => [v, () => { $(`#${v} .hoja-ser`).innerHTML = T(texto); }])) })[id](h.split('/').slice(1).join('/'));
+    ({ ser: verSer, blog: verTablon, diario: verDiario, buzon: verBuzon, documento: verDocumento, ...Object.fromEntries([['hormiguero', 'hormiga'], ['cipres', 'cipres'], ['pino', 'pino']].map(([v, texto]) => [v, () => { $(`#${v} .hoja-ser`).innerHTML = T(texto); }])) })[id](h.split('/').slice(1).join('/'));
   }
 
   // El lector (recursos/lector/, que es una copia: ADR 33) se pide la primera vez que se abre un documento. Por dónde se va en cada uno se guarda
@@ -1738,6 +1766,7 @@
     else if (aulaDe()) window.contarVisita(`/${LANG}/${id}`, `${temasEs.get(id).nombre} (${{ es: 'castellano', ca: 'catalán', gl: 'gallego', eu: 'euskera', en: 'inglés' }[LANG]})`);
     else if (temasEs.has(id)) window.contarVisita('/' + id, temasEs.get(id).nombre);
     else if (id === 'blog' && resto) window.contarVisita('/blog/' + resto, articulos.find((a) => a.slug === resto)?.titulo || resto);
+    else if (id === 'ser' && NOMBRES_SERES.es[resto]) window.contarVisita('/ser/' + resto, NOMBRES_SERES.es[resto]);
     else if (VISTAS[id]) window.contarVisita('/' + id, VISTAS[id]);
     else if (h.startsWith('buscar=')) window.contarVisita('/buscar', 'Búsquedas');
     else if (h.startsWith('apps=')) window.contarVisita('/seleccion', 'Selección de recursos');
