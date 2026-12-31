@@ -106,7 +106,8 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
 - Arriba, la valla anuncia los libros propios (ADR 40): cuáles, en `ANUNCIADOS` de `construir.mjs`, y qué idioma ve cada uno, al final de `estilos.css`.
   Su reseña está en `datos/resenas.json`, en los cinco idiomas, y sus precios, en `precios` del catálogo: los de Amazon.es con IVA, que es lo que se paga
   (KDP los enseña sin IVA: 24,04 € son 25 € en papel; el del Kindle ya lo lleva). **Si cambia un precio en KDP, se cambia aquí el mismo día.**
-- El hormiguero abre la ficha de su hormiga (ADR 41): el texto y las fuentes, en `hormiga` de `recursos/textos.js`; las fotos, en `recursos/hormiguero/`.
+- El hormiguero abre la ficha de su hormiga (ADR 41): el texto y las fuentes, en `hormiga` de `recursos/textos.js`; las fotos, en `recursos/hormiguero/`. El ciprés y el pino, igual (ADR 42): `cipres` y `pino`, y las fotos, en `recursos/arboles/`.
+  Otro ser vivo con ficha: su `<dialog class="ser-vivo">` en la plantilla, su botón y su línea en `ventanas`, `abrirVentana` y `VISTAS` de `web.js`.
 - La tarea diaria publica el Diario y el blog si la página funciona (`funciona.mjs`) y avisa a Juanjo por Telegram de lo que falle después
   (ADR 27). Si cambia algo de lo que mira `funciona.mjs` (el quiosco, el tablón, las aulas, el buscador), se pone al día, o el número no saldrá;
   `npm run comprobar` la pasa también.

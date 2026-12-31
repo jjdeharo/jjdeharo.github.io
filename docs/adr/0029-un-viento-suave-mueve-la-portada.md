@@ -9,7 +9,7 @@ Juanjo pidió que el cartel «Sobre el autor» se balanceara suavemente con el v
 ## Decisión
 
 - **Un solo viento para todo.** Sopla en dos rachas cada 15 segundos, la segunda más floja, de izquierda a derecha: primero se inclina
-  el ciprés, después ondea la bandera de la torre y al final se mueven los árboles de la derecha. Entre
+  el ciprés, después ondea la bandera de la torre y al final se mueve el pino de la derecha (ADR 42). Entre
   racha y racha hay calma. Que cada cosa se moviera por su cuenta no parecería viento.
 - **Suave, pero que se vea**. El cartel «Sobre el autor», que también se balanceaba, se quitó el 30-12-2026 (ADR 40). El ciprés, que es alto y está pegado a
   la pared, se mueve la mitad que los demás árboles, para no echarse encima de las aulas.

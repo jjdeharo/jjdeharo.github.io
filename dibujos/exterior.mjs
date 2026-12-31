@@ -26,7 +26,17 @@ const copa = (x, y, esc, a, b) => g(`translate(${x} ${y}) scale(${esc})`, r(-7, 
 const cipres = (x, y, esc) => g(`translate(${x} ${y}) scale(${esc})`, r(-5, -16, 10, 16, '#7a5136') + mece('cipres', p('M0-168C22-120 26-60 18-14Q0-4-18-14C-26-60-22-120 0-168z', '#2f6b4a') + p('M0-150C10-110 12-60 8-20Q-4-30-6-60C-8-100-4-130 0-150z', '#3b7f59')));
 export const arboles = (lado) => `<svg class="arboles ${lado}" viewBox="0 0 260 210" preserveAspectRatio="xMidYMax meet" aria-hidden="true">` + (lado === 'izquierda'
   ? cipres(54, 210, 1.05) + copa(164, 210, 1.12, '#4c9a5e', '#63b374') + e(232, 206, 26, 14, '#3f8a52')
-  : g('translate(52 210)', l('M0 0V-128Q0-146 18-146', '#33415f', 6) + r(-9, -8, 18, 8, '#33415f', 2) + p('M8-146H40L34-134H14z', '#33415f') + `<circle class="farola" cx="24" cy="-130" r="9" fill="#fff3c4"/>` + `<path class="haz" d="M14-130L-46 0H94L34-130z" fill="#ffe9a0"/>`) + copa(146, 210, 1.2, '#58a35a', '#74ba70') + cipres(226, 210, 0.8)) + '</svg>';
+  : g('translate(52 210)', l('M0 0V-128Q0-146 18-146', '#33415f', 6) + r(-9, -8, 18, 8, '#33415f', 2) + p('M8-146H40L34-134H14z', '#33415f') + `<circle class="farola" cx="24" cy="-130" r="9" fill="#fff3c4"/>` + `<path class="haz" d="M14-130L-46 0H94L34-130z" fill="#ffe9a0"/>`)) + '</svg>';
+
+// El pino piñonero (Pinus pinea, ADR 42), detrás del quiosco: el tronco asoma a su derecha y la copa, en sombrilla, queda por encima (240 × 420)
+const matas = (lista, color) => lista.map(([x, y, rx, ry]) => e(x, y, rx, ry, color)).join('');
+export const pino = '<svg class="pino" viewBox="0 0 240 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' +
+  p('M139 420C144 330 141 250 131 176L142 168C155 246 158 330 161 420Q150 415 139 420z', '#9c6343') +
+  l('M146 404Q149 384 147 368M155 392Q153 372 154 352M148 344Q150 326 146 310M154 330Q152 312 152 296M145 288Q146 270 142 256M150 272Q149 256 147 244M140 232Q140 218 137 206', '#74452d', 2) +
+  mece('copa', l('M136 186Q116 140 66 104M136 184Q128 130 112 82M137 180Q146 128 154 80M138 184Q160 138 200 104M104 144Q80 128 40 112M164 140Q184 124 216 112', '#86533a', 6) +
+    matas([[38, 98, 34, 17], [82, 104, 38, 17], [128, 106, 36, 17], [172, 104, 38, 17], [206, 98, 31, 16]], '#2f6a3c') +
+    matas([[44, 80, 32, 21], [80, 60, 38, 28], [124, 46, 42, 31], [168, 58, 38, 28], [203, 80, 31, 21], [124, 80, 60, 23]], '#418648') +
+    matas([[58, 68, 21, 11], [92, 44, 25, 13], [136, 30, 27, 12], [178, 46, 22, 11], [108, 72, 21, 9], [160, 78, 22, 9], [206, 72, 15, 8]], '#5fa257')) + '</svg>';
 
 // El sol y la luna, que cambian el tema (100 × 100)
 const doce = (f) => Array.from({ length: 12 }, (_, i) => f(i * 30)).join('');

@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.82.0 · 2026-12-31
+
+- El ciprés de la escuela se puede pulsar: cuenta qué árbol es (*Cupressus sempervirens*), con fotos y sus fuentes.
+- Detrás del quiosco hay un pino piñonero (*Pinus pinea*), en lugar del árbol sin especie de antes, y también tiene su ficha.
+
 ## 1.81.0 · 2026-12-31
 
 - Vídeo nuevo en el salón de actos: «El ciclo celular y el cáncer», en castellano y en catalán, con su página de modelos y referencias en los cinco idiomas.

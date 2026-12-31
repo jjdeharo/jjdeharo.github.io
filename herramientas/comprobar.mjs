@@ -454,13 +454,16 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       await revisar('ficha de ' + id);
       await p.keyboard.press('Escape'); await p.waitForTimeout(150);
     }
-    // El hormiguero (ADR 41): en pantallas anchas se pulsa; su ficha se ve entera, con las fotos, y se cierra
-    await p.goto(base + '#'); await p.waitForTimeout(150);
-    if (ancho > 1000) await p.locator('.ver-hormiguero').click(); else await p.goto(base + '#hormiguero');
-    await p.waitForFunction(() => document.querySelector('#hormiguero').open && [...document.querySelectorAll('#hormiguero img')].filter((x) => x.complete && x.naturalWidth).length === 2, null, { timeout: 6000 }).catch(() => mal('el hormiguero no abre su ficha con las fotos'));
-    await revisar('hormiguero');
-    await p.keyboard.press('Escape'); await p.waitForTimeout(150);
-    if (await p.evaluate(() => document.querySelector('#hormiguero').open || DONDE() === '#hormiguero')) mal('el hormiguero no se cierra');
+    // El hormiguero, el ciprés y el pino (ADR 41 y 42): en pantallas anchas se pulsan; su ficha se ve entera, con las fotos, y se cierra
+    for (const [id, donde] of [['hormiguero', '.ver-hormiguero'], ['cipres', '.cipres-pared path'], ['pino', '.pino .mece-copa ellipse:nth-of-type(8)']]) {
+      await p.goto(base + '#'); await p.waitForTimeout(150);
+      // Los árboles se mecen: se pulsa donde están, arriba, sin esperar a que paren
+      if (ancho > 1000) { const r = await p.locator(donde).first().boundingBox(); await p.mouse.click(r.x + r.width / 2, r.y + r.height * (id === 'cipres' ? .25 : .5)); } else await p.goto(base + '#' + id);
+      await p.waitForFunction((id) => document.getElementById(id).open && [...document.querySelectorAll(`#${id} img`)].filter((x) => x.complete && x.naturalWidth).length === 2, id, { timeout: 6000 }).catch(() => mal(`${id}: no abre su ficha con las fotos`));
+      await revisar(id);
+      await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+      if (await p.evaluate((id) => document.getElementById(id).open || DONDE() === '#' + id, id)) mal(`${id}: no se cierra`);
+    }
     // El nombre del pie lleva a «Sobre el autor», con su título y los enlaces de fuera en otra pestaña
     await p.evaluate(() => { va(''); scrollTo(0, 0); });
     await p.waitForTimeout(100);

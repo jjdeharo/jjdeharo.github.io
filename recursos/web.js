@@ -1123,7 +1123,7 @@
   // El letrero del blog abre el tablón de anuncios, y el quiosco, el diario del día; cada ventana crece desde lo que la
   // abre. Dentro se leen los artículos y las noticias enteros. La dirección dice qué se ve (#blog, #blog/artículo,
   // #diario, #diario/noticia, #buzon, #buzon/recurso), para que el botón de volver atrás lleve a lo anterior y se pueda compartir
-  const ventanas = [['blog', $('#tablon'), $('#letrero')], ['diario', $('#diario'), $('#quiosco')], ['buzon', $('#buzon'), $('.buzon-fachada')], ['hormiguero', $('#hormiguero'), $('.ver-hormiguero')]].filter(([, v, a]) => v && a);
+  const ventanas = [['blog', $('#tablon'), $('#letrero')], ['diario', $('#diario'), $('#quiosco')], ['buzon', $('#buzon'), $('.buzon-fachada')], ['hormiguero', $('#hormiguero'), $('.ver-hormiguero')], ['cipres', $('#cipres'), $('.ver-cipres')], ['pino', $('#pino'), $('.ver-pino')]].filter(([, v, a]) => v && a);
   // El lector de documentos (#documento/id) no tiene sitio en la fachada: se abre desde las fichas y la búsqueda
   const lector = el('dialog', { id: 'lector', 'aria-labelledby': 'lector-titulo' }); document.body.append(lector); ventanas.push(['documento', lector]);
   const ventanaDe = (h) => ventanas.find(([id]) => id === h.split('/')[0]);
@@ -1183,7 +1183,7 @@
       const r = abre?.getBoundingClientRect();
       if (r?.width) ventana.style.transformOrigin = `${r.left + r.width / 2 - ventana.offsetLeft}px ${r.top + r.height / 2 - ventana.offsetTop}px`;
     }
-    ({ blog: verTablon, diario: verDiario, buzon: verBuzon, documento: verDocumento, hormiguero: () => { $('.hoja-hormiguero').innerHTML = T('hormiga'); } })[id](h.split('/').slice(1).join('/'));
+    ({ blog: verTablon, diario: verDiario, buzon: verBuzon, documento: verDocumento, ...Object.fromEntries([['hormiguero', 'hormiga'], ['cipres', 'cipres'], ['pino', 'pino']].map(([v, texto]) => [v, () => { $(`#${v} .hoja-ser`).innerHTML = T(texto); }])) })[id](h.split('/').slice(1).join('/'));
   }
 
   // El lector (recursos/lector/, que es una copia: ADR 33) se pide la primera vez que se abre un documento. Por dónde se va en cada uno se guarda
@@ -1730,7 +1730,7 @@
 
   // El contador (ADR 13; la cuenta, en la plantilla): cada vista suma con una ruta que es su dirección sin el # y un
   // título en castellano. Las búsquedas suman todas juntas, sin las palabras, y las selecciones también
-  const VISTAS = { blog: 'Tablón del blog', buzon: 'Buzón', hormiguero: 'Hormiguero', diario: 'Diario de IA Educativa', todas: 'Toda la escuela', autor: 'Sobre el autor', nuevas: 'Últimos recursos', azar: 'Al azar', creditos: 'Créditos' };
+  const VISTAS = { blog: 'Tablón del blog', buzon: 'Buzón', hormiguero: 'Hormiguero', cipres: 'Ciprés', pino: 'Pino piñonero', diario: 'Diario de IA Educativa', todas: 'Toda la escuela', autor: 'Sobre el autor', nuevas: 'Últimos recursos', azar: 'Al azar', creditos: 'Créditos' };
   function contarVista() {
     const h = decodeURIComponent(HASH().slice(1)), [id, resto] = h.split('/');
     if (!h) window.contarVisita('/', 'Portada');

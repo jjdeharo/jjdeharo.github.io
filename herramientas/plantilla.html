@@ -118,8 +118,10 @@
       <div class="plantas">
 {{PLANTAS}}
       </div>
+      <button type="button" class="ver-cipres" aria-haspopup="dialog" aria-label="El ciprés: qué árbol es" title="El ciprés: qué árbol es" data-ka="aria-label:cipres_boton;title:cipres_boton">{{CIPRES}}</button>
       {{VALLA}}
       {{QUIOSCO}}
+      <button type="button" class="ver-pino" aria-haspopup="dialog" aria-label="El pino: qué árbol es" title="El pino: qué árbol es" data-ka="aria-label:pino_boton;title:pino_boton">{{PINO}}</button>
     </nav>
     {{DERECHA}}
   </div>
@@ -219,12 +221,26 @@
     <button type="button" class="otro-buzon" data-k="buzon_otro">Escribir otro</button>
   </div>
 </dialog>
-<dialog id="hormiguero" aria-labelledby="hormiguero-titulo">
+<dialog id="hormiguero" class="ser-vivo" aria-labelledby="hormiguero-titulo">
   <div class="cabecera-buzon">
     <h2 id="hormiguero-titulo" tabindex="-1" autofocus data-k="hormiga_t">Hormiga granera</h2>
     <button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar" data-ka="aria-label:cerrar;title:cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   </div>
-  <div class="hoja-hormiguero"></div>
+  <div class="hoja-ser"></div>
+</dialog>
+<dialog id="cipres" class="ser-vivo" aria-labelledby="cipres-titulo">
+  <div class="cabecera-buzon">
+    <h2 id="cipres-titulo" tabindex="-1" autofocus data-k="cipres_t">Ciprés común</h2>
+    <button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar" data-ka="aria-label:cerrar;title:cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="hoja-ser"></div>
+</dialog>
+<dialog id="pino" class="ser-vivo" aria-labelledby="pino-titulo">
+  <div class="cabecera-buzon">
+    <h2 id="pino-titulo" tabindex="-1" autofocus data-k="pino_t">Pino piñonero</h2>
+    <button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar" data-ka="aria-label:cerrar;title:cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="hoja-ser"></div>
 </dialog>
 <div id="menu" popover role="dialog" aria-label="Compartir" data-ka="aria-label:compartir"></div>
 <div id="barra" role="region" aria-label="Recursos elegidos" data-ka="aria-label:elegidos" hidden></div>

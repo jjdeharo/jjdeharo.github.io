@@ -66,10 +66,10 @@
       recto($('.grupos'), 4); // encima está su lema, que se tiene que leer
       for (const n of $$('.rotulo-quiosco, .buzon-fachada > span')) recto(n, 9);
       recto($('.toldo'), 14); if ($('.prado') && enPagina($('.prado')).h) nuevos.push(sitio(0, Array(Math.ceil(W / PASO) + 1).fill(enPagina($('.prado')).y + 2), 10)); // la hierba va de lado a lado
-      const dibujos = await Promise.all($$('.arboles, .cipres-pared, .campana.torre, .dibujo-buzon').map((n) => perfil(n).catch(() => null)));
+      const dibujos = await Promise.all($$('.arboles, .cipres-pared, .pino, .campana.torre, .dibujo-buzon').map((n) => perfil(n).catch(() => null)));
       if (yo !== turno) return;
       // La nieve de los dibujos que quedan detrás de la valla, la prensa o la escuela no se ve
-      const tapan = $$('.tablero, .quiosco, .plantas').map(enPagina), tapada = (x, y) => tapan.some((r) => x > r.x - 4 && x < r.x + r.w + 4 && y > r.y - 14 && y < r.y + r.h);
+      const tapan = $$('.tablero, .quiosco, .rotulo-quiosco, .toldo, .plantas').map(enPagina), tapada = (x, y) => tapan.some((r) => x > r.x - 4 && x < r.x + r.w + 4 && y > r.y - 14 && y < r.y + r.h);
       for (const d of dibujos) if (d) nuevos.push(sitio(d.x, d.tope.map((y, i) => tapada(d.x + i * PASO, y) ? NaN : y), 15, true));
       const s = enPagina(cesped); nuevos.push({ ...sitio(0, Array(Math.ceil(W / PASO) + 1).fill(s.y + 3), 11, true), suelo: hierba() });
       for (const n of nuevos) n.alto = n.cabe.map((c) => c * viejo);
