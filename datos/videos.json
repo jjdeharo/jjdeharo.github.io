@@ -1502,5 +1502,165 @@
     ]
    ]
   }
+ },
+ "ciclo-celular": {
+  "ca": {
+   "yt": "pOXhl735wCU",
+   "titulo": "El cicle cel·lular i el càncer: la mitosi, els seus controls i l'enigma dels elefants",
+   "segundos": 1030,
+   "capitulos": [
+    [
+     0,
+     "La paradoxa dels elefants"
+    ],
+    [
+     63,
+     "El cicle cel·lular"
+    ],
+    [
+     125,
+     "La quantitat de DNA"
+    ],
+    [
+     179,
+     "Profase"
+    ],
+    [
+     238,
+     "Metafase"
+    ],
+    [
+     271,
+     "Anafase i telofase"
+    ],
+    [
+     319,
+     "Citocinesi"
+    ],
+    [
+     374,
+     "Per a què serveix la mitosi"
+    ],
+    [
+     424,
+     "Una cèl·lula sense fus"
+    ],
+    [
+     467,
+     "Ciclines i CDK"
+    ],
+    [
+     536,
+     "Els punts de control"
+    ],
+    [
+     613,
+     "El càncer"
+    ],
+    [
+     684,
+     "Del tumor a la metàstasi"
+    ],
+    [
+     728,
+     "Per què apareix"
+    ],
+    [
+     792,
+     "Com es tracta"
+    ],
+    [
+     850,
+     "Els elefants i TP53"
+    ],
+    [
+     938,
+     "Un cos de moltes cèl·lules"
+    ],
+    [
+     988,
+     "Fonts i crèdits"
+    ]
+   ]
+  },
+  "es": {
+   "yt": "6pKhZ-YAbC0",
+   "titulo": "El ciclo celular y el cáncer: la mitosis, sus controles y el enigma de los elefantes",
+   "segundos": 1064,
+   "capitulos": [
+    [
+     0,
+     "La paradoja de los elefantes"
+    ],
+    [
+     68,
+     "El ciclo celular"
+    ],
+    [
+     130,
+     "La cantidad de ADN"
+    ],
+    [
+     186,
+     "Profase"
+    ],
+    [
+     250,
+     "Metafase"
+    ],
+    [
+     284,
+     "Anafase y telofase"
+    ],
+    [
+     328,
+     "Citocinesis"
+    ],
+    [
+     382,
+     "Para qué sirve la mitosis"
+    ],
+    [
+     437,
+     "Una célula sin huso"
+    ],
+    [
+     481,
+     "Ciclinas y CDK"
+    ],
+    [
+     554,
+     "Los puntos de control"
+    ],
+    [
+     633,
+     "El cáncer"
+    ],
+    [
+     707,
+     "Del tumor a la metástasis"
+    ],
+    [
+     753,
+     "Por qué aparece"
+    ],
+    [
+     824,
+     "Cómo se trata"
+    ],
+    [
+     883,
+     "Los elefantes y TP53"
+    ],
+    [
+     974,
+     "Un cuerpo de muchas células"
+    ],
+    [
+     1022,
+     "Fuentes y créditos"
+    ]
+   ]
+  }
  }
 }

@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.81.0 · 2026-12-31
+
+- Vídeo nuevo en el salón de actos: «El ciclo celular y el cáncer», en castellano y en catalán, con su página de modelos y referencias en los cinco idiomas.
+- «Cómo se hacen los vídeos» dice quién hace ahora cada cosa: los dibujos son de Claude Opus 5.6.
+- La guía «Vibe coding en marcha» salía dos veces: queda una sola ficha.
+
 ## 1.80.1 · 2026-12-30
 
 - La ficha del cuaderno de las PAU enlaza el artículo del blog que lo presenta.

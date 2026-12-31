@@ -40,13 +40,13 @@ const PROCESO = {
 <h2>Qué hace cada modelo</h2>
 <p>Este es el reparto en los vídeos más recientes. En la página de cada uno está el suyo.</p>
 <table><tbody>
-<tr><th scope="row">Coordinación, guion y música</th><td>Claude Opus 5.6</td></tr>
-<tr><th scope="row">Revisión del guion, dibujos y animación</th><td>Claude Fable 5.2</td></tr>
-<tr><th scope="row">Revisión de las imágenes</th><td>Claude Opus 5.6 y GPT-6.3 Astra</td></tr>
+<tr><th scope="row">Coordinación, guion, dibujos, animación y música</th><td>Claude Opus 5.6</td></tr>
+<tr><th scope="row">Revisión del guion</th><td>Claude Fable 5.2</td></tr>
+<tr><th scope="row">Revisión de las imágenes</th><td>Otros agentes de Claude Opus 5.6</td></tr>
 <tr><th scope="row">Voz</th><td>Gemini</td></tr>
-<tr><th scope="row">Traducción al catalán</th><td>Claude Fable 5.2, revisada por Claude Sonnet 5.6</td></tr>
+<tr><th scope="row">Traducción al catalán</th><td>Claude Opus 5.6, con una segunda lectura de GPT-6.2 Sol</td></tr>
 </tbody></table>
-<p>Donde más se nota el modelo es en los dibujos: con Opus, los resultados eran mediocres. También importa que ningún trabajo lo revise el mismo agente que lo ha hecho.</p>
+<p>Donde más se nota el modelo es en los dibujos: con Opus 5.5, los resultados eran mediocres; los hizo sobre todo Fable 5.2 hasta que Opus 5.6 mejoró lo suficiente. También importa que ningún trabajo lo revise el mismo agente que lo ha hecho.</p>
 <h2>Paso a paso</h2>
 <ol>
 <li><strong>Qué se explica.</strong> La IA busca el tema en los currículos de Bachillerato y en las pruebas de acceso a la universidad de las comunidades autónomas.</li>
@@ -69,13 +69,13 @@ const PROCESO = {
 <h2>Què fa cada model</h2>
 <p>Aquest és el repartiment en els vídeos més recents. A la pàgina de cadascun hi ha el seu.</p>
 <table><tbody>
-<tr><th scope="row">Coordinació, guió i música</th><td>Claude Opus 5.6</td></tr>
-<tr><th scope="row">Revisió del guió, dibuixos i animació</th><td>Claude Fable 5.2</td></tr>
-<tr><th scope="row">Revisió de les imatges</th><td>Claude Opus 5.6 i GPT-6.3 Astra</td></tr>
+<tr><th scope="row">Coordinació, guió, dibuixos, animació i música</th><td>Claude Opus 5.6</td></tr>
+<tr><th scope="row">Revisió del guió</th><td>Claude Fable 5.2</td></tr>
+<tr><th scope="row">Revisió de les imatges</th><td>Altres agents de Claude Opus 5.6</td></tr>
 <tr><th scope="row">Veu</th><td>Gemini</td></tr>
-<tr><th scope="row">Traducció al català</th><td>Claude Fable 5.2, revisada per Claude Sonnet 5.6</td></tr>
+<tr><th scope="row">Traducció al català</th><td>Claude Opus 5.6, amb una segona lectura de GPT-6.2 Sol</td></tr>
 </tbody></table>
-<p>On més es nota el model és en els dibuixos: amb Opus, els resultats eren mediocres. També importa que cap feina la revisi el mateix agent que l’ha fet.</p>
+<p>On més es nota el model és en els dibuixos: amb Opus 5.5, els resultats eren mediocres; els va fer sobretot Fable 5.2 fins que Opus 5.6 va millorar prou. També importa que cap feina la revisi el mateix agent que l’ha fet.</p>
 <h2>Pas a pas</h2>
 <ol>
 <li><strong>Què s’explica.</strong> La IA busca el tema als currículums de Batxillerat i a les proves d’accés a la universitat de les comunitats autònomes.</li>
@@ -98,13 +98,13 @@ const PROCESO = {
 <h2>Que fai cada modelo</h2>
 <p>Esta é a repartición nos vídeos máis recentes. Na páxina de cada un está a súa.</p>
 <table><tbody>
-<tr><th scope="row">Coordinación, guión e música</th><td>Claude Opus 5.6</td></tr>
-<tr><th scope="row">Revisión do guión, debuxos e animación</th><td>Claude Fable 5.2</td></tr>
-<tr><th scope="row">Revisión das imaxes</th><td>Claude Opus 5.6 e GPT-6.3 Astra</td></tr>
+<tr><th scope="row">Coordinación, guión, debuxos, animación e música</th><td>Claude Opus 5.6</td></tr>
+<tr><th scope="row">Revisión do guión</th><td>Claude Fable 5.2</td></tr>
+<tr><th scope="row">Revisión das imaxes</th><td>Outros axentes de Claude Opus 5.6</td></tr>
 <tr><th scope="row">Voz</th><td>Gemini</td></tr>
-<tr><th scope="row">Tradución ao catalán</th><td>Claude Fable 5.2, revisada por Claude Sonnet 5.6</td></tr>
+<tr><th scope="row">Tradución ao catalán</th><td>Claude Opus 5.6, cunha segunda lectura de GPT-6.2 Sol</td></tr>
 </tbody></table>
-<p>Onde máis se nota o modelo é nos debuxos: con Opus, os resultados eran mediocres. Tamén importa que ningún traballo o revise o mesmo axente que o fixo.</p>
+<p>Onde máis se nota o modelo é nos debuxos: con Opus 5.5, os resultados eran mediocres; fíxoos sobre todo Fable 5.2 ata que Opus 5.6 mellorou o suficiente. Tamén importa que ningún traballo o revise o mesmo axente que o fixo.</p>
 <h2>Paso a paso</h2>
 <ol>
 <li><strong>Que se explica.</strong> A IA busca o tema nos currículos de bacharelato e nas probas de acceso á universidade das comunidades autónomas.</li>
@@ -127,13 +127,13 @@ const PROCESO = {
 <h2>Zer egiten duen eredu bakoitzak</h2>
 <p>Hau da azken bideoetako banaketa. Bideo bakoitzaren orrian harena dago.</p>
 <table><tbody>
-<tr><th scope="row">Koordinazioa, gidoia eta musika</th><td>Claude Opus 5.6</td></tr>
-<tr><th scope="row">Gidoiaren berrikuspena, marrazkiak eta animazioa</th><td>Claude Fable 5.2</td></tr>
-<tr><th scope="row">Irudien berrikuspena</th><td>Claude Opus 5.6 eta GPT-6.3 Astra</td></tr>
+<tr><th scope="row">Koordinazioa, gidoia, marrazkiak, animazioa eta musika</th><td>Claude Opus 5.6</td></tr>
+<tr><th scope="row">Gidoiaren berrikuspena</th><td>Claude Fable 5.2</td></tr>
+<tr><th scope="row">Irudien berrikuspena</th><td>Claude Opus 5.6ren beste agente batzuk</td></tr>
 <tr><th scope="row">Ahotsa</th><td>Gemini</td></tr>
-<tr><th scope="row">Katalanerako itzulpena</th><td>Claude Fable 5.2, Claude Sonnet 5.6k berrikusia</td></tr>
+<tr><th scope="row">Katalanerako itzulpena</th><td>Claude Opus 5.6, GPT-6.2 Solen bigarren irakurketa batekin</td></tr>
 </tbody></table>
-<p>Marrazkietan nabaritzen da gehien eredua: Opusekin, emaitzak kaskarrak ziren. Garrantzitsua da, halaber, lan bat egin duen agenteak berak ez berrikustea.</p>
+<p>Marrazkietan nabaritzen da gehien eredua: Opus 5.5ekin, emaitzak kaskarrak ziren; batez ere Fable 5.2k egin zituen, Opus 5.6 behar beste hobetu zen arte. Garrantzitsua da, halaber, lan bat egin duen agenteak berak ez berrikustea.</p>
 <h2>Urratsez urrats</h2>
 <ol>
 <li><strong>Zer azaltzen den.</strong> AAk gaia bilatzen du Batxilergoko curriculumetan eta autonomia-erkidegoetan unibertsitatera sartzeko egiten diren probetan.</li>
@@ -156,13 +156,13 @@ const PROCESO = {
 <h2>What each model does</h2>
 <p>This is how the work is shared out in the most recent videos. Each video’s own page shows who did what.</p>
 <table><tbody>
-<tr><th scope="row">Coordination, script and music</th><td>Claude Opus 5.6</td></tr>
-<tr><th scope="row">Script review, drawings and animation</th><td>Claude Fable 5.2</td></tr>
-<tr><th scope="row">Image review</th><td>Claude Opus 5.6 and GPT-6.3 Astra</td></tr>
+<tr><th scope="row">Coordination, script, drawings, animation and music</th><td>Claude Opus 5.6</td></tr>
+<tr><th scope="row">Script review</th><td>Claude Fable 5.2</td></tr>
+<tr><th scope="row">Image review</th><td>Other Claude Opus 5.6 agents</td></tr>
 <tr><th scope="row">Voice</th><td>Gemini</td></tr>
-<tr><th scope="row">Translation into Catalan</th><td>Claude Fable 5.2, reviewed by Claude Sonnet 5.6</td></tr>
+<tr><th scope="row">Translation into Catalan</th><td>Claude Opus 5.6, with a second reading by GPT-6.2 Sol</td></tr>
 </tbody></table>
-<p>The choice of model matters most in the drawings: with Opus, the results were mediocre. It also matters that no work is reviewed by the same agent that did it.</p>
+<p>The choice of model matters most in the drawings: with Opus 5.5, the results were mediocre; Fable 5.2 did most of them until Opus 5.6 had improved enough. It also matters that no work is reviewed by the same agent that did it.</p>
 <h2>Step by step</h2>
 <ol>
 <li><strong>What to explain.</strong> The AI looks for the topic in the curricula for Bachillerato (the last two years of secondary school in Spain) and in the university entrance exams of Spain’s autonomous communities.</li>

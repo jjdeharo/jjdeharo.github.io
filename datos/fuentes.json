@@ -5461,5 +5461,663 @@
     "en": "The stretch being copied is the real one: 262 letters from the start of the beta-globin gene. The enzyme cuts it into 149 and 113 if the letter is the usual one and leaves it whole if it has changed, so the bands on the gel show which copies each person has."
    }
   ]
+ },
+ "ciclo-celular": {
+  "secciones": [
+   {
+    "titulo": {
+     "es": "Libros de texto y conferencias en abierto",
+     "ca": "Llibres de text i conferències en obert",
+     "gl": "Libros de texto e conferencias en aberto",
+     "eu": "Testuliburu eta hitzaldi irekiak",
+     "en": "Open textbooks and lectures"
+    },
+    "citas": [
+     {
+      "es": "OpenStax, <i>Biology 2e</i>. Secciones: <a href=\"https://openstax.org/books/biology-2e/pages/10-1-cell-division\">10.1</a>, <a href=\"https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle\">10.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/10-3-control-of-the-cell-cycle\">10.3</a>, <a href=\"https://openstax.org/books/biology-2e/pages/10-4-cancer-and-the-cell-cycle\">10.4</a>, <a href=\"https://openstax.org/books/biology-2e/pages/10-5-prokaryotic-cell-division\">10.5</a>.",
+      "ca": "OpenStax, <i>Biology 2e</i>. Seccions: <a href=\"https://openstax.org/books/biology-2e/pages/10-1-cell-division\">10.1</a>, <a href=\"https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle\">10.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/10-3-control-of-the-cell-cycle\">10.3</a>, <a href=\"https://openstax.org/books/biology-2e/pages/10-4-cancer-and-the-cell-cycle\">10.4</a>, <a href=\"https://openstax.org/books/biology-2e/pages/10-5-prokaryotic-cell-division\">10.5</a>.",
+      "gl": "OpenStax, <i>Biology 2e</i>. Seccións: <a href=\"https://openstax.org/books/biology-2e/pages/10-1-cell-division\">10.1</a>, <a href=\"https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle\">10.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/10-3-control-of-the-cell-cycle\">10.3</a>, <a href=\"https://openstax.org/books/biology-2e/pages/10-4-cancer-and-the-cell-cycle\">10.4</a>, <a href=\"https://openstax.org/books/biology-2e/pages/10-5-prokaryotic-cell-division\">10.5</a>.",
+      "eu": "OpenStax, <i>Biology 2e</i>. Atalak: <a href=\"https://openstax.org/books/biology-2e/pages/10-1-cell-division\">10.1</a>, <a href=\"https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle\">10.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/10-3-control-of-the-cell-cycle\">10.3</a>, <a href=\"https://openstax.org/books/biology-2e/pages/10-4-cancer-and-the-cell-cycle\">10.4</a>, <a href=\"https://openstax.org/books/biology-2e/pages/10-5-prokaryotic-cell-division\">10.5</a>.",
+      "en": "OpenStax, <i>Biology 2e</i>. Sections: <a href=\"https://openstax.org/books/biology-2e/pages/10-1-cell-division\">10.1</a>, <a href=\"https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle\">10.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/10-3-control-of-the-cell-cycle\">10.3</a>, <a href=\"https://openstax.org/books/biology-2e/pages/10-4-cancer-and-the-cell-cycle\">10.4</a>, <a href=\"https://openstax.org/books/biology-2e/pages/10-5-prokaryotic-cell-division\">10.5</a>."
+     },
+     "Milo, R. y Phillips, R. <i>Cell Biology by the Numbers</i>: <a href=\"https://book.bionumbers.org/how-long-do-the-different-stages-of-the-cell-cycle-take/\">How long do the different stages of the cell cycle take?</a>",
+     {
+      "es": "Conferencias del Nobel de 2001: <a href=\"https://www.nobelprize.org/uploads/2018/06/hunt-lecture.pdf\">Tim Hunt</a> y <a href=\"https://www.nobelprize.org/uploads/2018/06/nurse-lecture.pdf\">Paul Nurse</a>.",
+      "ca": "Conferències del Nobel del 2001: <a href=\"https://www.nobelprize.org/uploads/2018/06/hunt-lecture.pdf\">Tim Hunt</a> i <a href=\"https://www.nobelprize.org/uploads/2018/06/nurse-lecture.pdf\">Paul Nurse</a>.",
+      "gl": "Conferencias do Nobel de 2001: <a href=\"https://www.nobelprize.org/uploads/2018/06/hunt-lecture.pdf\">Tim Hunt</a> e <a href=\"https://www.nobelprize.org/uploads/2018/06/nurse-lecture.pdf\">Paul Nurse</a>.",
+      "eu": "2001eko Nobel hitzaldiak: <a href=\"https://www.nobelprize.org/uploads/2018/06/hunt-lecture.pdf\">Tim Hunt</a> eta <a href=\"https://www.nobelprize.org/uploads/2018/06/nurse-lecture.pdf\">Paul Nurse</a>.",
+      "en": "2001 Nobel lectures: <a href=\"https://www.nobelprize.org/uploads/2018/06/hunt-lecture.pdf\">Tim Hunt</a> and <a href=\"https://www.nobelprize.org/uploads/2018/06/nurse-lecture.pdf\">Paul Nurse</a>."
+     },
+     {
+      "es": "La mano del embrión: fotografías de Cummins (1929), en <a href=\"https://www.ojp.gov/pdffiles1/nij/225323.pdf\">The Fingerprint Sourcebook</a>, y Yamada y otros (2012), <a href=\"https://cdn.intechopen.com/pdfs/30617/intech-introduction_developmental_overview_of_the_human_embryo.pdf\">Developmental Overview of the Human Embryo</a>.",
+      "ca": "La mà de l’embrió: fotografies de Cummins (1929), a <a href=\"https://www.ojp.gov/pdffiles1/nij/225323.pdf\">The Fingerprint Sourcebook</a>, i Yamada i altres (2012), <a href=\"https://cdn.intechopen.com/pdfs/30617/intech-introduction_developmental_overview_of_the_human_embryo.pdf\">Developmental Overview of the Human Embryo</a>.",
+      "gl": "A man do embrión: fotografías de Cummins (1929), en <a href=\"https://www.ojp.gov/pdffiles1/nij/225323.pdf\">The Fingerprint Sourcebook</a>, e Yamada e outros (2012), <a href=\"https://cdn.intechopen.com/pdfs/30617/intech-introduction_developmental_overview_of_the_human_embryo.pdf\">Developmental Overview of the Human Embryo</a>.",
+      "eu": "Enbrioiaren eskua: Cumminsen argazkiak (1929), <a href=\"https://www.ojp.gov/pdffiles1/nij/225323.pdf\">The Fingerprint Sourcebook</a> liburuan, eta Yamada eta beste batzuk (2012), <a href=\"https://cdn.intechopen.com/pdfs/30617/intech-introduction_developmental_overview_of_the_human_embryo.pdf\">Developmental Overview of the Human Embryo</a>.",
+      "en": "The embryo’s hand: photographs by Cummins (1929), in <a href=\"https://www.ojp.gov/pdffiles1/nij/225323.pdf\">The Fingerprint Sourcebook</a>, and Yamada et al. (2012), <a href=\"https://cdn.intechopen.com/pdfs/30617/intech-introduction_developmental_overview_of_the_human_embryo.pdf\">Developmental Overview of the Human Embryo</a>."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Bases de datos y organismos",
+     "ca": "Bases de dades i organismes",
+     "gl": "Bases de datos e organismos",
+     "eu": "Datu-baseak eta erakundeak",
+     "en": "Databases and organisations"
+    },
+    "citas": [
+     {
+      "es": "Instituto Nacional del Cáncer de Estados Unidos (NCI): <a href=\"https://www.cancer.gov/about-cancer/understanding/what-is-cancer\">What Is Cancer?</a>, <a href=\"https://www.cancer.gov/types/metastatic-cancer\">Metastatic Cancer</a>, <a href=\"https://www.cancer.gov/about-cancer/causes-prevention/genetics/brca-fact-sheet\">BRCA Gene Changes</a> y sus páginas sobre los tratamientos.",
+      "ca": "Institut Nacional del Càncer dels Estats Units (NCI): <a href=\"https://www.cancer.gov/about-cancer/understanding/what-is-cancer\">What Is Cancer?</a>, <a href=\"https://www.cancer.gov/types/metastatic-cancer\">Metastatic Cancer</a>, <a href=\"https://www.cancer.gov/about-cancer/causes-prevention/genetics/brca-fact-sheet\">BRCA Gene Changes</a> i les pàgines sobre els tractaments.",
+      "gl": "Instituto Nacional do Cancro dos Estados Unidos (NCI): <a href=\"https://www.cancer.gov/about-cancer/understanding/what-is-cancer\">What Is Cancer?</a>, <a href=\"https://www.cancer.gov/types/metastatic-cancer\">Metastatic Cancer</a>, <a href=\"https://www.cancer.gov/about-cancer/causes-prevention/genetics/brca-fact-sheet\">BRCA Gene Changes</a> e as súas páxinas sobre os tratamentos.",
+      "eu": "Estatu Batuetako Minbiziaren Institutu Nazionala (NCI): <a href=\"https://www.cancer.gov/about-cancer/understanding/what-is-cancer\">What Is Cancer?</a>, <a href=\"https://www.cancer.gov/types/metastatic-cancer\">Metastatic Cancer</a>, <a href=\"https://www.cancer.gov/about-cancer/causes-prevention/genetics/brca-fact-sheet\">BRCA Gene Changes</a> eta tratamenduei buruzko orriak.",
+      "en": "US National Cancer Institute (NCI): <a href=\"https://www.cancer.gov/about-cancer/understanding/what-is-cancer\">What Is Cancer?</a>, <a href=\"https://www.cancer.gov/types/metastatic-cancer\">Metastatic Cancer</a>, <a href=\"https://www.cancer.gov/about-cancer/causes-prevention/genetics/brca-fact-sheet\">BRCA Gene Changes</a> and its pages on treatments."
+     },
+     {
+      "es": "Organización Mundial de la Salud (2026): <a href=\"https://www.who.int/news/item/03-02-2026-four-in-ten-cancer-cases-could-be-prevented-globally\">Four in ten cancer cases could be prevented globally</a>.",
+      "ca": "Organització Mundial de la Salut (2026): <a href=\"https://www.who.int/news/item/03-02-2026-four-in-ten-cancer-cases-could-be-prevented-globally\">Four in ten cancer cases could be prevented globally</a>.",
+      "gl": "Organización Mundial da Saúde (2026): <a href=\"https://www.who.int/news/item/03-02-2026-four-in-ten-cancer-cases-could-be-prevented-globally\">Four in ten cancer cases could be prevented globally</a>.",
+      "eu": "Osasunaren Mundu Erakundea (2026): <a href=\"https://www.who.int/news/item/03-02-2026-four-in-ten-cancer-cases-could-be-prevented-globally\">Four in ten cancer cases could be prevented globally</a>.",
+      "en": "World Health Organization (2026): <a href=\"https://www.who.int/news/item/03-02-2026-four-in-ten-cancer-cases-could-be-prevented-globally\">Four in ten cancer cases could be prevented globally</a>."
+     },
+     {
+      "es": "NCBI: <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000546\">NM_000546</a> y <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NC_000017.11\">NC_000017.11</a> (el gen <i>TP53</i> humano). UCSC: las longitudes de los cromosomas humanos (<a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.chrom.sizes.txt\">T2T-CHM13</a>).",
+      "ca": "NCBI: <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000546\">NM_000546</a> i <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NC_000017.11\">NC_000017.11</a> (el gen <i>TP53</i> humà). UCSC: les longituds dels cromosomes humans (<a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.chrom.sizes.txt\">T2T-CHM13</a>).",
+      "gl": "NCBI: <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000546\">NM_000546</a> e <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NC_000017.11\">NC_000017.11</a> (o xene <i>TP53</i> humano). UCSC: as lonxitudes dos cromosomas humanos (<a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.chrom.sizes.txt\">T2T-CHM13</a>).",
+      "eu": "NCBI: <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000546\">NM_000546</a> eta <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NC_000017.11\">NC_000017.11</a> (giza <i>TP53</i> genea). UCSC: giza kromosomen luzerak (<a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.chrom.sizes.txt\">T2T-CHM13</a>).",
+      "en": "NCBI: <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NM_000546\">NM_000546</a> and <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NC_000017.11\">NC_000017.11</a> (the human <i>TP53</i> gene). UCSC: the lengths of the human chromosomes (<a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/hs1.chrom.sizes.txt\">T2T-CHM13</a>)."
+     },
+     {
+      "es": "UniProt: <a href=\"https://www.uniprot.org/uniprotkb/P06493\">P06493</a> (la CDK1 humana) y <a href=\"https://www.uniprot.org/uniprotkb/P04551\">P04551</a> (la de la levadura), para contar cuánto se parecen.",
+      "ca": "UniProt: <a href=\"https://www.uniprot.org/uniprotkb/P06493\">P06493</a> (la CDK1 humana) i <a href=\"https://www.uniprot.org/uniprotkb/P04551\">P04551</a> (la del llevat), per comptar com s’assemblen.",
+      "gl": "UniProt: <a href=\"https://www.uniprot.org/uniprotkb/P06493\">P06493</a> (a CDK1 humana) e <a href=\"https://www.uniprot.org/uniprotkb/P04551\">P04551</a> (a do lévedo), para contar canto se parecen.",
+      "eu": "UniProt: <a href=\"https://www.uniprot.org/uniprotkb/P06493\">P06493</a> (giza CDK1) eta <a href=\"https://www.uniprot.org/uniprotkb/P04551\">P04551</a> (legamiarena), zenbat antzekotzen diren zenbatzeko.",
+      "en": "UniProt: <a href=\"https://www.uniprot.org/uniprotkb/P06493\">P06493</a> (human CDK1) and <a href=\"https://www.uniprot.org/uniprotkb/P04551\">P04551</a> (the yeast one), to count how alike they are."
+     },
+     {
+      "es": "<a href=\"https://timetree.org/\">TimeTree</a>: cuándo vivió el antepasado común con la levadura.",
+      "ca": "<a href=\"https://timetree.org/\">TimeTree</a>: quan va viure l’avantpassat comú amb el llevat.",
+      "gl": "<a href=\"https://timetree.org/\">TimeTree</a>: cando viviu o antepasado común co lévedo.",
+      "eu": "<a href=\"https://timetree.org/\">TimeTree</a>: noiz bizi izan zen legamiarekin partekatutako arbasoa.",
+      "en": "<a href=\"https://timetree.org/\">TimeTree</a>: when the common ancestor with yeast lived."
+     },
+     {
+      "es": "<a href=\"https://www.fisheries.noaa.gov/species/bowhead-whale\">NOAA</a>: la ballena de Groenlandia.",
+      "ca": "<a href=\"https://www.fisheries.noaa.gov/species/bowhead-whale\">NOAA</a>: la balena de Groenlàndia.",
+      "gl": "<a href=\"https://www.fisheries.noaa.gov/species/bowhead-whale\">NOAA</a>: a balea de Groenlandia.",
+      "eu": "<a href=\"https://www.fisheries.noaa.gov/species/bowhead-whale\">NOAA</a>: Groenlandiako balea.",
+      "en": "<a href=\"https://www.fisheries.noaa.gov/species/bowhead-whale\">NOAA</a>: the bowhead whale."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Estructuras dibujadas, del Protein Data Bank",
+     "ca": "Estructures dibuixades, del Protein Data Bank",
+     "gl": "Estruturas debuxadas, do Protein Data Bank",
+     "eu": "Marraztutako egiturak, Protein Data Bank-ekoak",
+     "en": "Protein Data Bank structures used in the drawings"
+    },
+    "citas": [
+     {
+      "es": "<a href=\"https://www.rcsb.org/structure/2VAW\">2VAW</a> (la FtsZ de una bacteria; Oliva y otros, 2007); <a href=\"https://www.rcsb.org/structure/1JFF\">1JFF</a> (la tubulina; Löwe y otros, 2001); <a href=\"https://www.rcsb.org/structure/4YC3\">4YC3</a> (la CDK1 con la ciclina B; Brown y otros, 2015); <a href=\"https://www.rcsb.org/structure/3KMD\">3KMD</a> (la p53 sobre el ADN; Chen y otros, 2010); <a href=\"https://www.rcsb.org/structure/5L2I\">5L2I</a> (la CDK6 con el palbociclib; Chen y otros, 2016); <a href=\"https://www.rcsb.org/structure/1JEY\">1JEY</a> (la proteína Ku con el ADN; Walker y otros, 2001).",
+      "ca": "<a href=\"https://www.rcsb.org/structure/2VAW\">2VAW</a> (la FtsZ d’un bacteri; Oliva i altres, 2007); <a href=\"https://www.rcsb.org/structure/1JFF\">1JFF</a> (la tubulina; Löwe i altres, 2001); <a href=\"https://www.rcsb.org/structure/4YC3\">4YC3</a> (la CDK1 amb la ciclina B; Brown i altres, 2015); <a href=\"https://www.rcsb.org/structure/3KMD\">3KMD</a> (la p53 sobre el DNA; Chen i altres, 2010); <a href=\"https://www.rcsb.org/structure/5L2I\">5L2I</a> (la CDK6 amb el palbociclib; Chen i altres, 2016); <a href=\"https://www.rcsb.org/structure/1JEY\">1JEY</a> (la proteïna Ku amb el DNA; Walker i altres, 2001).",
+      "gl": "<a href=\"https://www.rcsb.org/structure/2VAW\">2VAW</a> (a FtsZ dunha bacteria; Oliva e outros, 2007); <a href=\"https://www.rcsb.org/structure/1JFF\">1JFF</a> (a tubulina; Löwe e outros, 2001); <a href=\"https://www.rcsb.org/structure/4YC3\">4YC3</a> (a CDK1 coa ciclina B; Brown e outros, 2015); <a href=\"https://www.rcsb.org/structure/3KMD\">3KMD</a> (a p53 sobre o ADN; Chen e outros, 2010); <a href=\"https://www.rcsb.org/structure/5L2I\">5L2I</a> (a CDK6 co palbociclib; Chen e outros, 2016); <a href=\"https://www.rcsb.org/structure/1JEY\">1JEY</a> (a proteína Ku co ADN; Walker e outros, 2001).",
+      "eu": "<a href=\"https://www.rcsb.org/structure/2VAW\">2VAW</a> (bakterio baten FtsZ; Oliva eta beste batzuk, 2007); <a href=\"https://www.rcsb.org/structure/1JFF\">1JFF</a> (tubulina; Löwe eta beste batzuk, 2001); <a href=\"https://www.rcsb.org/structure/4YC3\">4YC3</a> (CDK1 B ziklinarekin; Brown eta beste batzuk, 2015); <a href=\"https://www.rcsb.org/structure/3KMD\">3KMD</a> (p53 DNAren gainean; Chen eta beste batzuk, 2010); <a href=\"https://www.rcsb.org/structure/5L2I\">5L2I</a> (CDK6 palbociclibarekin; Chen eta beste batzuk, 2016); <a href=\"https://www.rcsb.org/structure/1JEY\">1JEY</a> (Ku proteina DNArekin; Walker eta beste batzuk, 2001).",
+      "en": "<a href=\"https://www.rcsb.org/structure/2VAW\">2VAW</a> (FtsZ from a bacterium; Oliva et al., 2007); <a href=\"https://www.rcsb.org/structure/1JFF\">1JFF</a> (tubulin; Löwe et al., 2001); <a href=\"https://www.rcsb.org/structure/4YC3\">4YC3</a> (CDK1 with cyclin B; Brown et al., 2015); <a href=\"https://www.rcsb.org/structure/3KMD\">3KMD</a> (p53 on DNA; Chen et al., 2010); <a href=\"https://www.rcsb.org/structure/5L2I\">5L2I</a> (CDK6 with palbociclib; Chen et al., 2016); <a href=\"https://www.rcsb.org/structure/1JEY\">1JEY</a> (the Ku protein with DNA; Walker et al., 2001)."
+     }
+    ]
+   }
+  ],
+  "articulos": [
+   {
+    "doi": "10.1001/jama.2015.13134",
+    "cita": "Abegglen, L. M., Caulin, A. F., Chan, A., Lee, K., Robinson, R., Campbell, M. S., Kiso, W. K., Schmitt, D. L., Waddell, P. J., Bhaskara, S., Jensen, S. T., Maley, C. C. y Schiffman, J. D. (2015). Potential Mechanisms for Cancer Resistance in Elephants and Comparative Cellular Response to DNA Damage in Humans. <i>JAMA</i>, <i>314</i>(17), 1850.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1098/rstb.2014.0219",
+    "cita": "Aktipis, C. A., Boddy, A. M., Jansen, G., Hibner, U., Hochberg, M. E., Maley, C. C. y Wilkinson, G. S. (2015). Cancer across the tree of life: cooperation and cheating in multicellularity. <i>Philosophical Transactions of the Royal Society B: Biological Sciences</i>, <i>370</i>(1673), 20140219.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.3390/biology6010015",
+    "cita": "Asbury, C. (2017). Anaphase A: Disassembling Microtubules Move Chromosomes toward Spindle Poles. <i>Biology</i>, <i>6</i>(1), 15.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.26508/lsa.202101222",
+    "cita": "Asthana, J., Cade, N. I., Normanno, D., Lim, W. M. y Surrey, T. (2021). Gradual compaction of the central spindle decreases its dynamicity in PRC1 and EB1 gene-edited cells. <i>Life Science Alliance</i>, <i>4</i>(12), e202101222.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1158/1078-0432.ccr-15-1185",
+    "cita": "Beaver, J. A., Amiri-Kordestani, L., Charlab, R., Chen, W., Palmby, T., Tilley, A., Zirkelbach, J. F., Yu, J., Liu, Q., Zhao, L., Crich, J., Chen, X. H., Hughes, M., Bloomquist, E., Tang, S., Sridhara, R., Kluetz, P. G., Kim, G., Ibrahim, A., … Cortazar, P. (2015). FDA Approval: Palbociclib for the Treatment of Postmenopausal Patients with Estrogen Receptor–Positive, HER2-Negative Metastatic Breast Cancer. <i>Clinical Cancer Research</i>, <i>21</i>(21), 4760–4766.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1083/jcb.201204086",
+    "cita": "Bellis, J., Duluc, I., Romagnolo, B., Perret, C., Faux, M. C., Dujardin, D., Formstone, C., Lightowler, S., Ramsay, R. G., Freund, J.-N. y De Mey, J. R. (2012). The tumor suppressor <i>Apc</i> controls planar cell polarities central to gut homeostasis. <i>Journal of Cell Biology</i>, <i>198</i>(3), 331–341.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1093/aobpla/plr028",
+    "cita": "Brown, R. C. y Lemmon, B. E. (2011). Dividing without centrioles: innovative plant microtubule organizing centres organize mitotic spindles in bryophytes, the earliest extant lineages of land plants. <i>AoB PLANTS</i>, <i>2011</i>.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/emboj.2013.7",
+    "cita": "Buheitel, J. y Stemmann, O. (2013). Prophase pathway‐dependent removal of cohesin from human chromosomes requires opening of the Smc3–Scc1 gate. <i>The EMBO Journal</i>, <i>32</i>(5), 666–676.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1073/pnas.2422861122",
+    "cita": "Butler, G., Baker, J., Amend, S. R., Pienta, K. J. y Venditti, C. (2025). No evidence for Peto’s paradox in terrestrial vertebrates. <i>Proceedings of the National Academy of Sciences</i>, <i>122</i>(9), e2422861122.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1091/mbc.e16-05-0271",
+    "cita": "Chaaban, S. y Brouhard, G. J. (2017). A microtubule bestiary: structural diversity in tubulin polymers. <i>Molecular Biology of the Cell</i>, <i>28</i>(22), 2924–2931.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1016/b978-0-12-417164-0.00023-9",
+    "cita": "Colanzi, A. y Sütterlin, C. (2013). Signaling at the Golgi During Mitosis. En <i>Methods for Analysis of Golgi Complex Function</i>, 383–400.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1158/2159-8290.cd-24-0573",
+    "cita": "Compton, Z. T., Mellon, W., Harris, V. K., Rupp, S., Mallo, D., Kapsetaki, S. E., Wilmot, M., Kennington, R., Noble, K., Baciu, C., Ramirez, L. N., Peraza, A., Martins, B., Sudhakar, S., Aksoy, S., Furukawa, G., Vincze, O., Giraudeau, M., Duke, E. G., … Boddy, A. M. (2025). Cancer Prevalence across Vertebrates. <i>Cancer Discovery</i>, <i>15</i>(1), 227–244.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.3390/ijms140612222",
+    "cita": "D'Orazio, J., Jarrett, S., Amaro-Ortiz, A. y Scott, T. (2013). UV Radiation and the Skin. <i>International Journal of Molecular Sciences</i>, <i>14</i>(6), 12222–12248.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1124/dmd.114.058404",
+    "cita": "Darwich, A. S., Aslam, U., Ashcroft, D. M. y Rostami-Hodjegan, A. (2014). Meta-Analysis of the Turnover of Intestinal Epithelia in Preclinical Animal Species and Humans. <i>Drug Metabolism and Disposition</i>, <i>42</i>(12), 2016–2022.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.2307/1537545",
+    "cita": "Dawson, J. A., Kessler, W. R. y Silberstein, J. K. (1937). Mitosis in <i>Amoeba proteus</i>. <i>The Biological Bulletin</i>, <i>72</i>(1), 125–144.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1083/jcb.201707160",
+    "cita": "DeLuca, K. F., Meppelink, A., Broad, A. J., Mick, J. E., Peersen, O. B., Pektas, S., Lens, S. M. A. y DeLuca, J. G. (2018). Aurora A kinase phosphorylates Hec1 to regulate metaphase kinetochore–microtubule dynamics. <i>Journal of Cell Biology</i>, <i>217</i>(1), 163–177.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.274.5286.430",
+    "cita": "Denissenko, M. F., Pao, A., Tang, M.-S. y Pfeifer, G. P. (1996). Preferential Formation of Benzo[<i>a</i>]pyrene Adducts at Lung Cancer Mutational Hotspots in <i>P53</i>. <i>Science</i>, <i>274</i>(5286), 430–432.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1002/cam4.2474",
+    "cita": "Dillekås, H., Rogers, M. S. y Straume, O. (2019). Are 90% of deaths from cancer caused by metastases? <i>Cancer Medicine</i>, <i>8</i>(12), 5574–5576.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1002/rmv.1822",
+    "cita": "Doorbar, J., Egawa, N., Griffin, H., Kranjec, C. y Murakami, I. (2015). Human papillomavirus molecular biology and disease association. <i>Reviews in Medical Virology</i>, <i>25</i>(S1), 2–23.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/j.cub.2015.09.066",
+    "cita": "dos Reis, M., Thawornwattana, Y., Angelis, K., Telford, M. J., Donoghue, P. C. J. y Yang, Z. (2015). Uncertainty in the Timing of Origin of Animals and the Limits of Precision in Molecular Timescales. <i>Current Biology</i>, <i>25</i>(22), 2939–2950.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/srep40453",
+    "cita": "Dugé de Bernonville, T., Carqueijeiro, I., Lanoue, A., Lafontaine, F., Sánchez Bel, P., Liesecke, F., Musset, K., Oudin, A., Glévarec, G., Pichon, O., Besseau, S., Clastre, M., St-Pierre, B., Flors, V., Maury, S., Huguet, E., O’Connor, S. E. y Courdavault, V. (2017). Folivory elicits a strong defense reaction in <i>Catharanthus roseus</i>: metabolomic and transcriptomic analyses reveal distinct local and systemic responses. <i>Scientific Reports</i>, <i>7</i>(1), 40453.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1098/rsos.250840",
+    "cita": "Dujon, A. M., Biro, P. A., Ujvari, B. y Thomas, F. (2025). Towards a more robust comparative oncology: a Bayesian reanalysis of Peto’s paradox and discussion of comparative cancer risk studies in vertebrates. <i>Royal Society Open Science</i>, <i>12</i>(7), 250840.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1098/rspb.2026.0504",
+    "cita": "Dujon, A. M., Courtalon, J., Asselin, K. y Thomas, F. (2026). The cost of fame for popular species: strong risk of biases in comparative oncology of captive species. <i>Proceedings of the Royal Society B: Biological Sciences</i>, <i>293</i>(2072), 20260504.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s44318-026-00804-1",
+    "cita": "Elliott, L., Yamada, M., Kalde, M., Hála, M., Smertenko, A., Rozier, F., Evry, J., Irani, N., Jaillais, Y., Hussey, P. J., Žárský, V., Moore, I., Pleskot, R. y Kirchhelle, C. (2026). A Rab/Kinesin-12/kinase module couples vesicle delivery and phragmoplast dynamics during plant cell cytokinesis. <i>The EMBO Journal</i>, <i>45</i>(13), 4694–4732.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1080/01926230701320337",
+    "cita": "Elmore, S. (2007). Apoptosis: A Review of Programmed Cell Death. <i>Toxicologic Pathology</i>, <i>35</i>(4), 495–516.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/0092-8674(83)90420-8",
+    "cita": "Evans, T., Rosenthal, E. T., Youngblom, J., Distel, D. y Hunt, T. (1983). Cyclin: A protein specified by maternal mRNA in sea urchin eggs that is destroyed at each cleavage division. <i>Cell</i>, <i>33</i>(2), 389–396.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41591-026-04219-7",
+    "cita": "Fink, H., Langselius, O., Vignat, J., Rumgay, H., Rehm, J., Martinez, R. X., Santero, M., Lopez-Perez, L., Inoue, M., Zeng, H., Shield, K., Morgan, E., Ilbawi, A. y Soerjomataram, I. (2026). Global and regional cancer burden attributable to modifiable risk factors to inform prevention. <i>Nature Medicine</i>, <i>32</i>(4), 1306–1315.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41586-025-09694-5",
+    "cita": "Firsanov, D., Zacher, M., Tian, X., Sformo, T. L., Zhao, Y., Tombline, G., Lu, J. Y., Zheng, Z., Perelli, L., Gurreri, E., Zhang, L., Guo, J., Korotkov, A., Volobaev, V., Biashad, S. A., Zhang, Z., Heid, J., Maslov, A. Y., Sun, S., … Gorbunova, V. (2025). Evidence for improved DNA repair in the long-lived bowhead whale. <i>Nature</i>, <i>648</i>(8094), 717–725.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1002/prp2.616",
+    "cita": "Forkosh, E., Kenig, A. y Ilan, Y. (2020). Introducing variability in targeting the microtubules: Review of current mechanisms and future directions in colchicine therapy. <i>Pharmacology Research &amp; Perspectives</i>, <i>8</i>(4), e00616.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.7554/elife.36851",
+    "cita": "Greenan, G. A., Keszthelyi, B., Vale, R. D. y Agard, D. A. (2018). Insights into centriole geometry revealed by cryotomography of doublet and triplet centrioles. <i>eLife</i>, <i>7</i>, e36851.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1093/plcell/koab249",
+    "cita": "Gu, Y. y Rasmussen, C. G. (2022). Cell biology of primary cell wall synthesis in plants. <i>The Plant Cell</i>, <i>34</i>(1), 103–128.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/emboj.2010.45",
+    "cita": "Guichard, P., Chrétien, D., Marco, S. y Tassin, A. (2010). Procentriole assembly revealed by cryo‐electron tomography. <i>The EMBO Journal</i>, <i>29</i>(9), 1565–1572.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.7554/elife.83021",
+    "cita": "Guyomar, C., Bousquet, C., Ku, S., Heumann, J. M., Guilloux, G., Gaillard, N., Heichette, C., Duchesne, L., Steinmetz, M. O., Gibeaux, R. y Chrétien, D. (2022). Changes in seam number and location induce holes within microtubules assembled from porcine brain tubulin and in Xenopus egg cytoplasmic extracts. <i>eLife</i>, <i>11</i>, e83021.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1073/pnas.2303077120",
+    "cita": "Hatton, I. A., Galbraith, E. D., Merleau, N. S. C., Miettinen, T. P., Smith, B. M. y Shander, J. A. (2023). The human cell count and size distribution. <i>Proceedings of the National Academy of Sciences</i>, <i>120</i>(39), e2303077120.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1186/1478-811x-11-39",
+    "cita": "Kancha, R. K., von Bubnoff, N. y Duyster, J. (2013). Asymmetric kinase dimer formation is crucial for the activation of oncogenic EGFRvIII but not for ERBB3 phosphorylation. <i>Cell Communication and Signaling</i>, <i>11</i>(1), 39.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nature12634",
+    "cita": "Kandoth, C., McLellan, M. D., Vandin, F., Ye, K., Niu, B., Lu, C., Xie, M., Zhang, Q., McMichael, J. F., Wyczalkowski, M. A., Leiserson, M. D. M., Miller, C. A., Welch, J. S., Walter, M. J., Wendl, M. C., Ley, T. J., Wilson, R. K., Raphael, B. J. y Ding, L. (2013). Mutational landscape and significance across 12 major cancer types. <i>Nature</i>, <i>502</i>(7471), 333–339.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/j.devcel.2020.01.032",
+    "cita": "Kashgari, G., Meinecke, L., Gordon, W., Ruiz, B., Yang, J., Ma, A. L., Xie, Y., Ho, H., Plikus, M. V., Nie, Q., Jester, J. V. y Andersen, B. (2020). Epithelial Migration and Non-adhesive Periderm Are Required for Digit Separation during Mammalian Development. <i>Developmental Cell</i>, <i>52</i>(6), 764–778.e4.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/j.cell.2017.08.028",
+    "cita": "Kastenhuber, E. R. y Lowe, S. W. (2017). Putting p53 in Context. <i>Cell</i>, <i>170</i>(6), 1062–1078.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.7554/elife.75459",
+    "cita": "Kiewisz, R., Fabig, G., Conway, W., Baum, D., Needleman, D. y Müller-Reichert, T. (2022). Three-dimensional structure of kinetochore-fibers in human mitotic spindles. <i>eLife</i>, <i>11</i>, e75459.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.7605428",
+    "cita": "Kim, N. W., Piatyszek, M. A., Prowse, K. R., Harley, C. B., West, M. D., Ho, P. L. C., Coviello, G. M., Wright, W. E., Weinrich, S. L. y Shay, J. W. (1994). Specific Association of Human Telomerase Activity with Immortal Cells and Cancer. <i>Science</i>, <i>266</i>(5193), 2011–2015.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1080/19491034.2024.2352203",
+    "cita": "Kono, Y. y Shimi, T. (2024). Crosstalk between mitotic reassembly and repair of the nuclear envelope. <i>Nucleus</i>, <i>15</i>(1), 2352203.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1002/cm.22050",
+    "cita": "Kriechbaum, C. y Müller, S. (2026). Making Two out of One: Kinesin Motors Driving Plant Cell Division. <i>Cytoskeleton</i>, <i>83</i>(6), 384–393.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1016/j.semcdb.2021.06.009",
+    "cita": "Lara-Gonzalez, P., Pines, J. y Desai, A. (2021). Spindle assembly checkpoint activation and silencing at kinetochores. <i>Seminars in Cell &amp; Developmental Biology</i>, <i>117</i>, 86–98.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/327031a0",
+    "cita": "Lee, M. G. y Nurse, P. (1987). Complementation used to clone a human homologue of the fission yeast cell cycle control gene cdc2. <i>Nature</i>, <i>327</i>(6117), 31–35.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.pbi.2013.10.008",
+    "cita": "Lee, Y.-R. J. y Liu, B. (2013). The rise and fall of the phragmoplast microtubule array. <i>Current Opinion in Plant Biology</i>, <i>16</i>(6), 757–763.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1056/nejmoa1917338",
+    "cita": "Lei, J., Ploner, A., Elfström, K. M., Wang, J., Roth, A., Fang, F., Sundström, K., Dillner, J. y Sparén, P. (2020). HPV Vaccination and the Risk of Invasive Cervical Cancer. <i>New England Journal of Medicine</i>, <i>383</i>(14), 1340–1348.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/j.semarthrit.2015.06.013",
+    "cita": "Leung, Y. Y., Yao Hui, L. L. y Kraus, V. B. (2015). Colchicine—Update on mechanisms of action and therapeutic uses. <i>Seminars in Arthritis and Rheumatism</i>, <i>45</i>(3), 341–350.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/s1097-2765(00)00136-2",
+    "cita": "Lindsten, T., Ross, A. J., King, A., Zong, W.-X., Rathmell, J. C., Shiels, H. A., Ulrich, E., Waymire, K. G., Mahar, P., Frauwirth, K., Chen, Y., Wei, M., Eng, V. M., Adelman, D. M., Simon, M. C., Ma, A., Golden, J. A., Evan, G., Korsmeyer, S. J., … Thompson, C. B. (2000). The Combined Functions of Proapoptotic Bcl-2 Family Members Bak and Bax Are Essential for Normal Development of Multiple Tissues. <i>Molecular Cell</i>, <i>6</i>(6), 1389–1399.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1111/pce.15324",
+    "cita": "Liu, Y., Shi, J., Patra, B., Singh, S. K., Wu, X., Lyu, R., Liu, X., Li, Y., Wang, Y., Zhou, X., Pattanaik, S. y Yuan, L. (2025). Transcriptional Reprogramming Deploys a Compartmentalized ‘Timebomb’ in <i>Catharanthus roseus</i> to Fend Off Chewing Herbivores. <i>Plant, Cell &amp; Environment</i>, <i>48</i>(5), 3236–3256.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/34472",
+    "cita": "Löwe, J. y Amos, L. A. (1998). Crystal structure of the bacterial cell-division protein FtsZ. <i>Nature</i>, <i>391</i>(6663), 203–206.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41586-024-08133-1",
+    "cita": "Lu, Z., Mo, S., Xie, D., Zhai, X., Deng, S., Zhou, K., Wang, K., Kang, X., Zhang, H., Tong, J., Hou, L., Hu, H., Li, X., Zhou, D., Lee, L. T. O., Liu, L., Zhu, Y., Yu, J., Lan, P., … Hu, Z. (2024). Polyclonal-to-monoclonal transition in colorectal precancerous evolution. <i>Nature</i>, <i>636</i>(8041), 233–240.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.2502696122",
+    "cita": "Lynch, V. J. (2025). Peto’s paradox revisited (revisited, revisited, revisited, and revisited yet again). <i>Proceedings of the National Academy of Sciences</i>, <i>122</i>(14), e2502696122.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/j.cub.2018.05.019",
+    "cita": "Makrantoni, V. y Marston, A. L. (2018). Cohesin and chromosome segregation. <i>Current Biology</i>, <i>28</i>(12), R688–R693.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/nature16481",
+    "cita": "Martinez-Zapien, D., Ruiz, F. X., Poirson, J., Mitschler, A., Ramirez, J., Forster, A., Cousido-Siah, A., Masson, M., Pol, S. V., Podjarny, A., Travé, G. y Zanier, K. (2016). Structure of the E6/E6AP/p53 complex required for HPV-mediated degradation of p53. <i>Nature</i>, <i>529</i>(7587), 541–545.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/molbev/msaf056",
+    "cita": "Matthews, S., Nikoonejad Fard, V., Tollis, M. y Seoighe, C. (2025). Variable Gene Copy Number in Cancer-Related Pathways Is Associated With Cancer Prevalence Across Mammals. <i>Molecular Biology and Evolution</i>, <i>42</i>(3), msaf056.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1021/cr500373h",
+    "cita": "McGinty, R. K. y Tan, S. (2015). Nucleosome Structure and Function. <i>Chemical Reviews</i>, <i>115</i>(6), 2255–2273.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1002/jcp.25355",
+    "cita": "Meseroll, R. A. y Cohen-Fix, O. (2016). The Malleable Nature of the Budding Yeast Nuclear Envelope: Flares, Fusion, and Fenestrations. <i>Journal of Cellular Physiology</i>, <i>231</i>(11), 2353–2360.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1002/jcp.21172",
+    "cita": "Michalopoulos, G. K. (2007). Liver regeneration. <i>Journal of Cellular Physiology</i>, <i>213</i>(2), 286–300.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.molcel.2025.08.026",
+    "cita": "Minamino, M., Diffley, J. F. X. y Uhlmann, F. (2025). Biochemical reconstitution of sister chromatid cohesion establishment during DNA replication. <i>Molecular Cell</i>, <i>85</i>(19), 3576–3587.e6.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/srep35478",
+    "cita": "Montero, J. A., Sanchez-Fernandez, C., Lorda-Diez, C. I., Garcia-Porrero, J. A. y Hurle, J. M. (2016). DNA damage precedes apoptosis during the regression of the interdigital tissue in vertebrate embryos. <i>Scientific Reports</i>, <i>6</i>(1), 35478.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1530/rep-25-0254",
+    "cita": "Moore, T. (2025). Peto’s paradox and elephant TP53 retrogenes: cancer or reproduction? <i>Reproduction</i>, <i>170</i>(2).",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/ncb1606",
+    "cita": "Mora-Bermúdez, F., Gerlich, D. y Ellenberg, J. (2007). Maximal chromosome compaction occurs by axial shortening in anaphase and depends on Aurora kinase. <i>Nature Cell Biology</i>, <i>9</i>(7), 822–831.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nsb0698-451",
+    "cita": "Nogales, E., Downing, K. H., Amos, L. A. y Löwe, J. (1998). Tubulin and FtsZ form a distinct family of GTPases. <i>Nature Structural Biology</i>, <i>5</i>(6), 451–458.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.959840",
+    "cita": "Nowell, P. C. (1976). The Clonal Evolution of Tumor Cell Populations. <i>Science</i>, <i>194</i>(4260), 23–28.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1111/eva.13383",
+    "cita": "Nunney, L. (2022). Cancer suppression and the evolution of multiple retrogene copies of TP53 in elephants: A re‐evaluation. <i>Evolutionary Applications</i>, <i>15</i>(5), 891–901.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1101/cshperspect.a001008",
+    "cita": "Olivier, M., Hollstein, M. y Hainaut, P. (2010). TP53 Mutations in Human Cancers: Origins, Consequences, and Clinical Use. <i>Cold Spring Harbor Perspectives in Biology</i>, <i>2</i>(1), a001008–a001008.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/molbev/msac149",
+    "cita": "Padariya, M., Jooste, M.-L., Hupp, T., Fåhraeus, R., Vojtesek, B., Vollrath, F., Kalathiya, U. y Karakostis, K. (2022). The Elephant Evolved p53 Isoforms that Escape MDM2-Mediated Repression and Cancer. <i>Molecular Biology and Evolution</i>, <i>39</i>(7), msac149.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.2312250121",
+    "cita": "Pham, A. T., Mani, M., Wang, X. y Vafabakhsh, R. (2024). Multiscale biophysical analysis of nucleolus disassembly during mitosis. <i>Proceedings of the National Academy of Sciences</i>, <i>121</i>(6), e2312250121.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/s41420-023-01348-7",
+    "cita": "Preston, A. J., Rogers, A., Sharp, M., Mitchell, G., Toruno, C., Barney, B. B., Donovan, L. N., Bly, J., Kennington, R., Payne, E., Iovino, A., Furukawa, G., Robinson, R., Shamloo, B., Buccilli, M., Anders, R., Eckstein, S., Fedak, E. A., Wright, T., … Abegglen, L. M. (2023). Elephant TP53-RETROGENE 9 induces transcription-independent apoptosis at the mitochondria. <i>Cell Death Discovery</i>, <i>9</i>(1), 66.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1083/jcb.130.4.941",
+    "cita": "Rieder, C. L., Cole, R. W., Khodjakov, A. y Sluder, G. (1995). The checkpoint delaying anaphase in response to chromosome monoorientation is mediated by an inhibitory signal produced by unattached kinetochores. <i>The Journal of cell biology</i>, <i>130</i>(4), 941–948.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.7554/elife.95289",
+    "cita": "Rubin, S., Agrawal, A., Seewald, A., Lian, M.-J., Gottdenker, O., Villoutreix, P., Baule, A., Stern, T. y Zelzer, E. (2024). Limited column formation in the embryonic growth plate implies divergent growth mechanisms during pre- and postnatal bone development. <i>eLife</i>, <i>13</i>, e95289.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41586-024-08053-0",
+    "cita": "Sadien, I. D., Adler, S., Mehmed, S., Bailey, S., Sawle, A., Couturier, D.-L., Eldridge, M., Adams, D. J., Kemp, R., Lourenço, F. C. y Winton, D. J. (2024). Polyclonality overcomes fitness barriers in Apc-driven tumorigenesis. <i>Nature</i>, <i>634</i>(8036), 1196–1203.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.3389/fmicb.2022.1100249",
+    "cita": "Santana-Molina, C., Del Saz-Navarro, D. y Devos, D. P. (2023). Early origin and evolution of the FtsZ/tubulin protein family. <i>Frontiers in Microbiology</i>, <i>13</i>, 1100249.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/0092-8674(90)90409-8",
+    "cita": "Scheffner, M., Werness, B. A., Huibregtse, J. M., Levine, A. J. y Howley, P. M. (1990). The E6 oncoprotein encoded by human papillomavirus types 16 and 18 promotes the degradation of p53. <i>Cell</i>, <i>63</i>(6), 1129–1136.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41591-020-01182-9",
+    "cita": "Sender, R. y Milo, R. (2021). The distribution of cellular turnover in the human body. <i>Nature Medicine</i>, <i>27</i>(1), 45–48.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1371/journal.pbio.1002533",
+    "cita": "Sender, R., Fuchs, S. y Milo, R. (2016). Revised Estimates for the Number of Human and Bacteria Cells in the Body. <i>PLOS Biology</i>, <i>14</i>(8), e1002533.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.7554/elife.89321",
+    "cita": "Sender, R., Noor, E., Milo, R. y Dor, Y. (2024). What fraction of cellular DNA turnover becomes cfDNA? <i>eLife</i>, <i>12</i>, RP89321.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1056/nejm197111182852108",
+    "cita": "Folkman, J. (1971). Tumor Angiogenesis: Therapeutic Implications. <i>New England Journal of Medicine</i>, <i>285</i>(21), 1182–1186.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.3389/fpls.2023.1120841",
+    "cita": "Shi, Y., Luo, C., Xiang, Y. y Qian, D. (2023). Rab GTPases, tethers, and SNAREs work together to regulate Arabidopsis cell plate formation. <i>Frontiers in Plant Science</i>, <i>14</i>, 1120841.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1073/pnas.2413089121",
+    "cita": "Sitry-Shevah, D., Miniowitz-Shemtov, S., Liburkin Dan, T. y Hershko, A. (2024). The Mitotic Checkpoint Complex controls the association of Cdc20 regulatory protein with the ubiquitin ligase APC/C in mitosis. <i>Proceedings of the National Academy of Sciences</i>, <i>121</i>(37), e2413089121.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.7554/elife.11994",
+    "cita": "Sulak, M., Fong, L., Mika, K., Chigurupati, S., Yon, L., Mongan, N. P., Emes, R. D. y Lynch, V. J. (2016). TP53 copy number expansion is associated with the evolution of increased body size and an enhanced DNA damage response in elephants. <i>eLife</i>, <i>5</i>, e11994.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1042/bst20253014",
+    "cita": "Tang, X., Yao, Y., Li, G. y Gan, H. (2025). Insights into the synchronization between DNA replication and parental histone recycling. <i>Biochemical Society Transactions</i>, <i>53</i>(03), 547–554.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1093/molbev/msab127",
+    "cita": "Tollis, M., Ferris, E., Campbell, M. S., Harris, V. K., Rupp, S. M., Harrison, T. M., Kiso, W. K., Schmitt, D. L., Garner, M. M., Aktipis, C. A., Maley, C. C., Boddy, A. M., Yandell, M., Gregg, C., Schiffman, J. D. y Abegglen, L. M. (2021). Elephant Genomes Reveal Accelerated Evolution in Mechanisms Underlying Disease Defenses. <i>Molecular Biology and Evolution</i>, <i>38</i>(9), 3606–3620.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.aaf9011",
+    "cita": "Tomasetti, C., Li, L. y Vogelstein, B. (2017). Stem cell divisions, somatic mutations, cancer etiology, and cancer prevention. <i>Science</i>, <i>355</i>(6331), 1330–1334.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/j.celrep.2018.07.042",
+    "cita": "Vazquez, J. M., Sulak, M., Chigurupati, S. y Lynch, V. J. (2018). A Zombie LIF Gene in Elephants Is Upregulated by TP53 to Induce Apoptosis in Response to DNA Damage. <i>Cell Reports</i>, <i>24</i>(7), 1765–1776.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41586-021-04224-5",
+    "cita": "Vincze, O., Colchero, F., Lemaître, J.-F., Conde, D. A., Pavard, S., Bieuville, M., Urrutia, A. O., Ujvari, B., Boddy, A. M., Maley, C. C., Thomas, F. y Giraudeau, M. (2022). Cancer risk across mammals. <i>Nature</i>, <i>601</i>(7892), 263–267.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.3390/molecules28248060",
+    "cita": "Wang, H., Ba, J., Kang, Y., Gong, Z., Liang, T., Zhang, Y., Qi, J. y Wang, J. (2023). Recent Progress in CDK4/6 Inhibitors and PROTACs. <i>Molecules</i>, <i>28</i>(24), 8060.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1534/genetics.111.128710",
+    "cita": "Winey, M. y Bloom, K. (2012). Mitotic Spindle Form and Function. <i>Genetics</i>, <i>190</i>(4), 1197–1224.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.7554/elife.97514",
+    "cita": "Wu, Z., Tian, M., Fu, S., Chen, M., Zhang, R. y Yuan, J. (2025). Spatial integration of sensory input and motor output in <i>Pseudomonas aeruginosa</i> chemotaxis through colocalized distribution. <i>eLife</i>, <i>13</i>, RP97514.",
+    "leido": "texto"
+   }
+  ],
+  "trabajo": [
+   [
+    {
+     "es": "Guion",
+     "ca": "Guió",
+     "gl": "Guión",
+     "eu": "Gidoia",
+     "en": "Script"
+    },
+    {
+     "es": "Claude Opus 5.6, revisado por Claude Fable 5.2",
+     "ca": "Claude Opus 5.6, revisat per Claude Fable 5.2",
+     "gl": "Claude Opus 5.6, revisado por Claude Fable 5.2",
+     "eu": "Claude Opus 5.6, Claude Fable 5.2k berrikusia",
+     "en": "Claude Opus 5.6, reviewed by Claude Fable 5.2"
+    }
+   ],
+   [
+    {
+     "es": "Dibujos y animación",
+     "ca": "Dibuixos i animació",
+     "gl": "Debuxos e animación",
+     "eu": "Marrazkiak eta animazioa",
+     "en": "Drawings and animation"
+    },
+    "Claude Opus 5.6"
+   ],
+   [
+    {
+     "es": "Revisión de las imágenes",
+     "ca": "Revisió de les imatges",
+     "gl": "Revisión das imaxes",
+     "eu": "Irudien berrikuspena",
+     "en": "Image review"
+    },
+    {
+     "es": "Otros agentes de Claude Opus 5.6, distintos de los que dibujaron",
+     "ca": "Altres agents de Claude Opus 5.6, diferents dels que van dibuixar",
+     "gl": "Outros axentes de Claude Opus 5.6, distintos dos que debuxaron",
+     "eu": "Claude Opus 5.6ren beste agente batzuk, marraztu zutenez bestelakoak",
+     "en": "Other Claude Opus 5.6 agents, not the ones that did the drawing"
+    }
+   ],
+   [
+    {
+     "es": "Música, compuesta por programa",
+     "ca": "Música, composta per programa",
+     "gl": "Música, composta por programa",
+     "eu": "Musika, programa bidez konposatua",
+     "en": "Music, composed by a program"
+    },
+    "Claude Opus 5.6"
+   ],
+   [
+    {
+     "es": "Voz",
+     "ca": "Veu",
+     "gl": "Voz",
+     "eu": "Ahotsa",
+     "en": "Voice"
+    },
+    "Gemini 3.8 Flash TTS"
+   ],
+   [
+    {
+     "es": "Traducción al catalán, automática y sin revisión profesional",
+     "ca": "Traducció al català, automàtica i sense revisió professional",
+     "gl": "Tradución ao catalán, automática e sen revisión profesional",
+     "eu": "Katalanerako itzulpena, automatikoa eta berrikuspen profesionalik gabea",
+     "en": "Automated translation into Catalan, without professional review"
+    },
+    {
+     "es": "Claude Opus 5.6, con una segunda lectura de GPT-6.2 Sol",
+     "ca": "Claude Opus 5.6, amb una segona lectura de GPT-6.2 Sol",
+     "gl": "Claude Opus 5.6, cunha segunda lectura de GPT-6.2 Sol",
+     "eu": "Claude Opus 5.6, GPT-6.2 Solen bigarren irakurketa batekin",
+     "en": "Claude Opus 5.6, with a second reading by GPT-6.2 Sol"
+    }
+   ]
+  ],
+  "detalles": [
+   {
+    "es": "La música es el propio ciclo celular: una vuelta de 24 notas, una por cada hora de una célula que se divide en un día. En el cáncer suena la misma rueda, al mismo paso, pero sin la llamada que le da permiso.",
+    "ca": "La música és el mateix cicle cel·lular: una volta de 24 notes, una per cada hora d’una cèl·lula que es divideix en un dia. En el càncer sona la mateixa roda, al mateix pas, però sense la crida que li dona permís.",
+    "gl": "A música é o propio ciclo celular: unha volta de 24 notas, unha por cada hora dunha célula que se divide nun día. No cancro soa a mesma roda, ao mesmo paso, pero sen a chamada que lle dá permiso.",
+    "eu": "Musika zelula-zikloa bera da: 24 notako bira bat, egun batean zatitzen den zelula baten ordu bakoitzeko nota bana. Minbizian gurpil bera entzuten da, erritmo berean, baina baimena ematen dion deirik gabe.",
+    "en": "The music is the cell cycle itself: a loop of 24 notes, one for each hour of a cell that divides in a day. In cancer the same wheel plays at the same pace, but without the call that gives it permission."
+   },
+   {
+    "es": "La célula del dibujo tiene 6 cromosomas, y no 46, para que se puedan seguir uno a uno. Los números de la célula humana salen al lado.",
+    "ca": "La cèl·lula del dibuix té 6 cromosomes, i no 46, perquè es puguin seguir un per un. Els nombres de la cèl·lula humana surten al costat.",
+    "gl": "A célula do debuxo ten 6 cromosomas, e non 46, para que se poidan seguir un a un. Os números da célula humana saen ao lado.",
+    "eu": "Marrazkiko zelulak 6 kromosoma ditu, eta ez 46, banan-banan jarraitu ahal izateko. Giza zelularen zenbakiak alboan agertzen dira.",
+    "en": "The cell in the drawing has 6 chromosomes rather than 46, so that each one can be followed. The numbers for a human cell appear alongside."
+   },
+   {
+    "es": "La FtsZ de las bacterias y la tubulina se ven con sus estructuras reales, una sobre otra: así se nota que descienden de una misma proteína.",
+    "ca": "La FtsZ dels bacteris i la tubulina es veuen amb les estructures reals, una sobre l’altra: així es nota que descendeixen d’una mateixa proteïna.",
+    "gl": "A FtsZ das bacterias e a tubulina vense coas súas estruturas reais, unha sobre outra: así nótase que descenden dunha mesma proteína.",
+    "eu": "Bakterioen FtsZ eta tubulina beren benetako egiturekin ikusten dira, bata bestearen gainean: horrela nabaritzen da proteina beretik datozela.",
+    "en": "Bacterial FtsZ and tubulin are shown with their real structures, one on top of the other, which reveals that they descend from the same protein."
+   }
+  ]
  }
 }
