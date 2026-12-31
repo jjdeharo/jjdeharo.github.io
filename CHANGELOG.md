@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.84.0 · 2026-12-31
+
+- Los animales de las aulas se mueven, cada uno a su manera: la golondrina echa a volar y vuelve, el caracol pasea por la pizarra, una abeja hace el baile en ocho, el mirlo canta… Hacen pausas para no distraer, y se quedan quietos si se paran las animaciones.
+
 ## 1.83.0 · 2026-12-31
 
 - En cada aula y en el salón de actos vive un animal que tiene que ver con ella: una fila de procesionarias en «Organizar y evaluar», una urraca en «Estudiar y practicar», una cotorra en «Asistentes de IA»… Al pulsarlo dentro del aula, cuenta qué especie es y por qué está ahí, con fotos y sus fuentes, en los cinco idiomas.
