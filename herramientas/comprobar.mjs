@@ -464,7 +464,16 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       await p.keyboard.press('Escape');
       await p.waitForFunction((id) => !document.getElementById(id).open && DONDE() !== '#' + id, id, { timeout: 8000 }).catch(() => mal(`${id}: no se cierra`));
     }
-    // El animal de cada aula (ADR 43): se pulsa dentro, también en el móvil; su ficha tiene las dos fotos y al cerrarla se sigue en el aula
+    // El animal de cada aula (ADR 43) no está siempre: con el sorteo perdido, no sale (en el salón queda el aplique), y en la fachada no se ve
+    await p.evaluate(() => { window.AZAR = Math.random; Math.random = () => .34; va(''); });
+    if (await p.evaluate(() => [...document.querySelectorAll('.ser-dibujado')].some((x) => getComputedStyle(x).visibility !== 'hidden'))) mal('se ven los animales en la fachada');
+    for (const aula of ['organizar', 'salon']) {
+      await p.evaluate((x) => { va(x); }, aula); await p.waitForTimeout(300);
+      if (await p.evaluate((x) => DONDE() !== '#' + x || document.querySelector('.ser-aula') || (x === 'salon' && !document.querySelector('.bajo-aplique').getBoundingClientRect().height), aula)) mal(`${aula}: sale su animal sin haberle tocado, o falta el aplique`);
+      if (aula === 'salon') await revisar('salón sin animal');
+    }
+    // Con el sorteo ganado: se pulsa dentro, también en el móvil; su ficha tiene las dos fotos y al cerrarla se sigue en el aula
+    await p.evaluate(() => { va(''); Math.random = () => .33; });
     for (const aula of await p.evaluate(() => [...document.querySelectorAll('symbol .ser-dibujado')].map((x) => x.closest('symbol').id.slice(2)))) {
       await p.evaluate((x) => { va(x); }, aula);
       const animal = p.locator('#contenido .ser-aula, .ser-aula').first(); await animal.waitFor({ timeout: 5000 }).catch(() => mal(`${aula}: no tiene su animal`));
@@ -476,9 +485,11 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       await p.keyboard.press('Escape');
       await p.waitForFunction((x) => !document.querySelector('#ser').open && DONDE().split('/')[0] === '#' + x && document.querySelector('.ser-aula'), aula, { timeout: 8000 }).catch(() => mal(`${aula}: al cerrar la ficha de su animal no se sigue en el aula`));
     }
-    await p.goto(base + '#ser/abeja'); await p.waitForFunction(() => document.querySelectorAll('#ser dt').length > 3, null, { timeout: 6000 }).catch(() => mal('el enlace a la ficha de un animal no la abre'));
+    await p.evaluate(() => { Math.random = window.AZAR; });
+    // Con el enlace a su ficha, el animal está siempre, aunque el sorteo se pierda
+    await p.goto('about:blank'); await p.goto(base + '#ser/abeja'); await p.evaluate(() => { Math.random = () => .9; }); await p.waitForFunction(() => document.querySelectorAll('#ser dt').length > 3, null, { timeout: 6000 }).catch(() => mal('el enlace a la ficha de un animal no la abre'));
     await p.keyboard.press('Escape');
-    await p.waitForFunction(() => DONDE() === '#ia' && !document.querySelector('#ser').open, null, { timeout: 8000 }).catch(() => mal('al cerrar la ficha de un animal abierta desde un enlace no se queda en su aula'));
+    await p.waitForFunction(() => DONDE() === '#ia' && !document.querySelector('#ser').open && document.querySelector('.ser-aula'), null, { timeout: 8000 }).catch(() => mal('al cerrar la ficha de un animal abierta desde un enlace no se queda en su aula'));
     // El nombre del pie lleva a «Sobre el autor», con su título y los enlaces de fuera en otra pestaña
     await p.evaluate(() => { va(''); scrollTo(0, 0); });
     await p.waitForTimeout(100);

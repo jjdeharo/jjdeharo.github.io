@@ -15,8 +15,8 @@ Por eso las especies y las fotos son suyas, y no una colección general.
 - **Cada animal está por algo que tiene que ver con el aula**, y su ficha empieza por ahí: la procesionaria va en fila (Organizar), la chinche roja vive
   en grupos (Grupos), la mosca del vinagre sirve para la genética (Ciencias). Las macetas se quedan como están, y «Todo» ya tiene a Schrödinger.
 - **Todas son especies fotografiadas por Juanjo** y subidas a iNaturalist.
-- **El dibujo está en el del aula** (`dibujos/seres.mjs`), así que se ve también en la fachada y en las imágenes para redes. Dentro del aula, `web.js` lo
-  oculta y pone encima el mismo, en un enlace: se resalta, se mueve a su manera (no con las animaciones paradas) y se toca con el dedo.
+- **El dibujo está en el del aula** (`dibujos/seres.mjs`), pero solo se ve en las imágenes para redes (`--ser-dibujado`). Dentro del aula, `web.js`
+  pone encima el mismo, en un enlace, cuando le toca salir: se resalta, se mueve a su manera (no con las animaciones paradas) y se toca con el dedo.
 - **Los sitios se eligieron mirando el móvil**, donde la placa y el bocadillo del gato tapan parte del dibujo.
 - **En el salón de actos**, donde la sala no es un dibujo, la salamanquesa va debajo de un aplique, junto al escenario; en tabletas y móviles, al final.
 - **Una sola ventana para todas** (`#ser/abeja`), con la hoja del hormiguero. Al cerrarla se sigue en el aula, también si se entró con el enlace.
@@ -42,8 +42,19 @@ Por eso las especies y las fotos son suyas, y no una colección general.
 ## El movimiento (1.84.0)
 
 Al principio los quince se balanceaban un poco, todos igual, y no se notaba. Juanjo pidió que se movieran para que se vieran. Cada uno hace ahora lo
-suyo (la procesionaria avanza en fila, la cigarra canta a ráfagas, la abeja baila en ocho), con pausas, para que no distraigan de los recursos. En la
-fachada siguen quietos, porque allí no se pulsan; también con las animaciones paradas y con el salón a oscuras.
+suyo (la procesionaria avanza en fila, la cigarra canta a ráfagas, la abeja baila en ocho), con pausas, para que no distraigan de los recursos. Se
+quedan quietos con las animaciones paradas y con el salón a oscuras.
 
 Las piezas que se mueven llevan su clase en `dibujos/seres.mjs` (`vive`, `eje` y `oculto`), y sus movimientos, solo CSS, están en `estilos.css`.
 Para revisarlos sin esperar, se paran con `getAnimations({ subtree: true })` y se les pone el `currentTime` que se quiera mirar.
+
+## No están siempre (1.85.0)
+
+Juanjo pidió el 01-01-2027 que los animales no aparecieran siempre. Propuso una probabilidad de 1/5 y, tras comparar las cifras, eligió 1/3: quien entra en
+tres aulas ve alguno el 70 % de las veces, frente al 49 % con 1/5. Son cálculos, no medidas de lo que hace la gente.
+
+- Se sortea al entrar en el aula (`estaElSer`, en `web.js`) y vale hasta que se sale: no cambia al abrir una ficha o cambiar de idioma. No se guarda nada.
+- Con el enlace a su ficha (`#ser/abeja`), el animal está siempre en el aula al cerrarla.
+- En la fachada no se dibujan: se vería uno desde fuera que dentro podría no estar. Las imágenes para redes los conservan.
+- En el salón de actos, el aplique se queda aunque no esté la salamanquesa. Schrödinger no entra en el sorteo.
+- `comprobar.mjs` fija el resultado del sorteo cambiando `Math.random`, para probar los dos casos.

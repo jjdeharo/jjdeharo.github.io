@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.85.0 · 2027-01-01
+
+- Los animales de las aulas ya no están siempre: al entrar en una, sale el suyo una de cada tres veces. En la fachada no se ven. Con el enlace a la ficha de un animal, está en su aula.
+
 ## 1.84.0 · 2026-12-31
 
 - Los animales de las aulas se mueven, cada uno a su manera: la golondrina echa a volar y vuelve, el caracol pasea por la pizarra, una abeja hace el baile en ocho, el mirlo canta… Hacen pausas para no distraer, y se quedan quietos si se paran las animaciones.

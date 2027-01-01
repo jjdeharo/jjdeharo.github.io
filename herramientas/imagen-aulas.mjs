@@ -29,7 +29,7 @@ for (const id of ids) {
     if (id === 'salon') { dibujo.setAttribute('viewBox', '0 0 400 250'); dibujo.querySelector('use').setAttribute('href', '#d-salon'); } // en la fachada está a lo ancho
     // Entera, como en la portada (400 × 250), en el centro y con el canto de las paredes de la escuela alrededor
     dibujo.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-    dibujo.style.cssText = 'display:block;width:806px;height:504px;margin:15px auto 15px;filter:none;outline:9px solid #fffdf4;box-shadow:0 6px 22px #0004';
+    dibujo.style.cssText = '--ser-dibujado:visible;display:block;width:806px;height:504px;margin:15px auto 15px;filter:none;outline:9px solid #fffdf4;box-shadow:0 6px 22px #0004';
     const escudo = document.querySelector('header h1 .escudo').cloneNode(true);
     escudo.style.cssText = 'display:block;width:46px;height:46px;flex:none';
     const t = document.createElement('div');

@@ -111,12 +111,16 @@
       ...(t.frase ? [el('div', { class: 'aula-corcho', 'aria-hidden': 'true' }, el('p', { class: 'aula-frase' }, t.frase), el('p', { class: 'aula-total' }, el('b', {}, String(n)), T('recursos', n).replace(String(n), '').trim()))] : []));
     if (t.dibujo) e.classList.add(t.dibujo);
     e.insertAdjacentHTML('afterbegin', dibujoDe(t.dibujo || t.id, 'fondo', '.5 0 1 250', 'none') + dibujoDe(t.dibujo || t.id, 'dibujo'));
-    const ser = !t.dibujo && serDelAula(t.id);
+    const ser = !t.dibujo && estaElSer(t.id) && serDelAula(t.id);
     if (ser) { const [x, y, w, h] = ser.caja, sobre = el('div', { class: 'sobre-dibujo' }, ser.enlace); ser.enlace.style.cssText = `left:${x / 4}%;top:${y / 2.5}%;width:${w / 4}%;height:${h / 2.5}%`; e.querySelector('.dibujo').after(sobre); }
     return e;
   }
   // El animal del aula (ADR 43): encima del que lleva el dibujo, que entonces no se ve, va el mismo en un enlace a su ficha
   const NOMBRES_SERES = JSON.parse($('#ser').dataset.nombres), nombreSer = (id) => (NOMBRES_SERES[LANG] || NOMBRES_SERES.es)[id];
+  // No está siempre: se sortea al entrar, y vale hasta que se sale del aula (pintar lo olvida). Con el enlace de su ficha, está
+  const PROBABILIDAD_SER = 1 / 3, sorteo = { aula: '', sale: false };
+  const estaElSer = (id) => { if (sorteo.aula !== id) Object.assign(sorteo, { aula: id, sale: Math.random() < PROBABILIDAD_SER }); return sorteo.sale; };
+  const aulaDelSer = (ser) => document.getElementById('ser-' + ser)?.closest('symbol').id.slice(2);
   function serDelAula(id) {
     const g = document.querySelector(`#d-${id} .ser-dibujado`); if (!g) return null;
     const ser = g.id.slice(4), caja = g.dataset.caja.split(' ').map(Number), enlace = el('a', { class: 'ser-aula', href: '#ser/' + ser, 'aria-label': nombreSer(ser), title: nombreSer(ser) });
@@ -446,8 +450,9 @@
     });
     puerta.append(letreroSalida());
     const rincon = el('div', { class: 'sal-rincon' }, puerta);
-    // La salamanquesa (ADR 43), debajo de un aplique, en la pared que queda entre la cartelera y el escenario
-    const { enlace } = serDelAula(t.id); enlace.classList.add('en-salon');
+    // La salamanquesa (ADR 43), debajo de un aplique, en la pared que queda entre la cartelera y el escenario. Si no está, queda el aplique
+    const enlace = estaElSer(t.id) ? serDelAula(t.id).enlace : el('span', { 'aria-hidden': 'true' }); enlace.classList.add('bajo-aplique');
+    if (!enlace.firstChild) enlace.innerHTML = '<svg aria-hidden="true"></svg>';
     enlace.firstChild.setAttribute('viewBox', '12 58 36 80');
     enlace.firstChild.insertAdjacentHTML('afterbegin', '<path d="M13 84 21 60H37L45 84Q29 91 13 84z" fill="#ffe9a0" opacity=".32"/><path d="M20 70H38L35 82H23z" fill="#e0ad45"/><ellipse cx="29" cy="70" rx="9" ry="3" fill="#fff3c4"/>');
     rincon.append(enlace);
@@ -1172,7 +1177,7 @@
       const doc = id === 'documento' && documentos.get(decodeURIComponent(HASH()).split('/')[1]);
       if (doc) { history.replaceState(null, '', DIR(sitioDe(doc.f))); antes = ''; avisarCambio(); return; }
       // Y el animal de un aula, en su aula
-      const suAula = id === 'ser' && document.getElementById('ser-' + HASH().split('/')[1])?.closest('symbol').id.slice(2);
+      const suAula = id === 'ser' && aulaDelSer(HASH().split('/')[1]);
       if (suAula) { history.replaceState(null, '', DIR('#' + suAula)); antes = ''; avisarCambio(); return; }
       history.replaceState(null, '', location.pathname + location.search);
       if (ventanaDe(antes)) { antes = ''; pintar(); }
@@ -1415,6 +1420,8 @@
     apagarSenal(); // en otra vista ya no señala nada
     const h = decodeURIComponent(HASH().slice(1));
     const t = temas.find((x) => x.id === h.split('/')[0]);
+    if (h.startsWith('ser/')) Object.assign(sorteo, { aula: aulaDelSer(h.slice(4)) || '', sale: true });
+    else if (t?.id !== sorteo.aula) sorteo.aula = '';
     const ids = h.startsWith('apps=') ? h.slice(5).split(',') : [];
     const texto = h.startsWith('buscar=') ? h.slice(7) : '';
     const dentro = Boolean(t || texto || ids.length || ['todas', 'nuevas', 'azar', 'creditos', 'autor'].includes(h) || h.startsWith('todas/'));

@@ -109,6 +109,7 @@ edita para cada cosa. `CLAUDE.md` y `GEMINI.md` son enlaces a este archivo.
 - El hormiguero abre la ficha de su hormiga (ADR 41): el texto y las fuentes, en `hormiga` de `recursos/textos.js`; las fotos, en `recursos/hormiguero/`. El ciprés y el pino, igual (ADR 42): `cipres` y `pino`, y las fotos, en `recursos/arboles/`.
 - El animal de cada aula (ADR 43): el dibujo y su caja, en `dibujos/seres.mjs`; los datos, las fotos y las fuentes, en `datos/seres/seres.json`; el nombre y los textos, en `datos/seres/LL.json` (los cinco idiomas), y las fotos, en `recursos/seres/ID-1.webp` e `ID-2.webp` (800 × 600, o 640 × 794 con `alta`).
   `construir.mjs` hace `recursos/seres/LL.json`, que no se edita. Un aula nueva lleva el suyo. El sitio se elige mirando el móvil: que no lo tapen la placa ni el bocadillo del gato. Al cambiar un dibujo, `imagen-aulas.mjs`.
+  No está siempre: se sortea al entrar en el aula (`PROBABILIDAD_SER`, en `web.js`), y en la fachada no se ve.
   Cada uno se mueve a su manera, con pausas: sus piezas llevan una clase `ser-…` en `seres.mjs` y su movimiento está en `estilos.css`.
   Otro ser vivo con ficha en la fachada: su `<dialog class="ser-vivo">` en la plantilla, su botón y su línea en `ventanas`, `abrirVentana` y `VISTAS` de `web.js`.
 - La tarea diaria publica el Diario y el blog si la página funciona (`funciona.mjs`) y avisa a Juanjo por Telegram de lo que falle después
