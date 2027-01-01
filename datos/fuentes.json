@@ -6532,5 +6532,441 @@
     "en": "The question about siblings is not new: in 1887 August Weismann already used twins as an argument, in the essay where he predicted that there had to be a division that halved the chromosomes."
    }
   ]
+ },
+ "membrana": {
+  "secciones": [
+   {
+    "titulo": {
+     "es": "Libro y conferencias en abierto",
+     "ca": "Llibre i conferències en obert",
+     "gl": "Libro e conferencias en aberto",
+     "eu": "Liburua eta hitzaldiak, sarbide irekian",
+     "en": "Open-access book and lectures"
+    },
+    "citas": [
+     "Milo, R. y Phillips, R. (2015). <a href=\"https://book.bionumbers.org/\"><i>Cell Biology by the Numbers</i></a>. Garland Science.",
+     {
+      "es": "Agre, P. (2003). <a href=\"https://www.nobelprize.org/uploads/2018/06/agre-lecture.pdf\">Aquaporin Water Channels</a>. Conferencia Nobel.",
+      "ca": "Agre, P. (2003). <a href=\"https://www.nobelprize.org/uploads/2018/06/agre-lecture.pdf\">Aquaporin Water Channels</a>. Conferència Nobel.",
+      "gl": "Agre, P. (2003). <a href=\"https://www.nobelprize.org/uploads/2018/06/agre-lecture.pdf\">Aquaporin Water Channels</a>. Conferencia Nobel.",
+      "eu": "Agre, P. (2003). <a href=\"https://www.nobelprize.org/uploads/2018/06/agre-lecture.pdf\">Aquaporin Water Channels</a>. Nobel hitzaldia.",
+      "en": "Agre, P. (2003). <a href=\"https://www.nobelprize.org/uploads/2018/06/agre-lecture.pdf\">Aquaporin Water Channels</a>. Nobel Lecture."
+     },
+     {
+      "es": "MacKinnon, R. (2003). <a href=\"https://www.nobelprize.org/uploads/2018/06/mackinnon-lecture.pdf\">Potassium Channels and the Atomic Basis of Selective Ion Conduction</a>. Conferencia Nobel.",
+      "ca": "MacKinnon, R. (2003). <a href=\"https://www.nobelprize.org/uploads/2018/06/mackinnon-lecture.pdf\">Potassium Channels and the Atomic Basis of Selective Ion Conduction</a>. Conferència Nobel.",
+      "gl": "MacKinnon, R. (2003). <a href=\"https://www.nobelprize.org/uploads/2018/06/mackinnon-lecture.pdf\">Potassium Channels and the Atomic Basis of Selective Ion Conduction</a>. Conferencia Nobel.",
+      "eu": "MacKinnon, R. (2003). <a href=\"https://www.nobelprize.org/uploads/2018/06/mackinnon-lecture.pdf\">Potassium Channels and the Atomic Basis of Selective Ion Conduction</a>. Nobel hitzaldia.",
+      "en": "MacKinnon, R. (2003). <a href=\"https://www.nobelprize.org/uploads/2018/06/mackinnon-lecture.pdf\">Potassium Channels and the Atomic Basis of Selective Ion Conduction</a>. Nobel Lecture."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "El agua de mar",
+     "ca": "L’aigua de mar",
+     "gl": "A auga de mar",
+     "eu": "Itsasoko ura",
+     "en": "Sea water"
+    },
+    "citas": [
+     {
+      "es": "<a href=\"https://web.archive.org/web/20120812033206/http://www.bordeninstitute.army.mil/published_volumes/harshEnv2/HE2ch29.pdf\">Shipboard Medicine</a>, capítulo 29 de <i>Medical Aspects of Harsh Environments</i>, volumen 2 (2002), Borden Institute. Su tabla 2 tiene las cifras de los botes salvavidas.",
+      "ca": "<a href=\"https://web.archive.org/web/20120812033206/http://www.bordeninstitute.army.mil/published_volumes/harshEnv2/HE2ch29.pdf\">Shipboard Medicine</a>, capítol 29 de <i>Medical Aspects of Harsh Environments</i>, volum 2 (2002), Borden Institute. La taula 2 té les xifres dels bots salvavides.",
+      "gl": "<a href=\"https://web.archive.org/web/20120812033206/http://www.bordeninstitute.army.mil/published_volumes/harshEnv2/HE2ch29.pdf\">Shipboard Medicine</a>, capítulo 29 de <i>Medical Aspects of Harsh Environments</i>, volume 2 (2002), Borden Institute. A súa táboa 2 ten as cifras dos botes salvavidas.",
+      "eu": "<a href=\"https://web.archive.org/web/20120812033206/http://www.bordeninstitute.army.mil/published_volumes/harshEnv2/HE2ch29.pdf\">Shipboard Medicine</a>, <i>Medical Aspects of Harsh Environments</i> liburuaren 29. kapitulua, 2. liburukia (2002), Borden Institute. Haren 2. taulan daude salbamendu-ontzien datuak.",
+      "en": "<a href=\"https://web.archive.org/web/20120812033206/http://www.bordeninstitute.army.mil/published_volumes/harshEnv2/HE2ch29.pdf\">Shipboard Medicine</a>, chapter 29 of <i>Medical Aspects of Harsh Environments</i>, volume 2 (2002), Borden Institute. Its table 2 has the lifeboat figures."
+     },
+     "NOAA, National Ocean Service. <a href=\"https://oceanservice.noaa.gov/facts/drinksw.html\">Can humans drink seawater?</a>"
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Estructuras dibujadas, del Protein Data Bank",
+     "ca": "Estructures dibuixades, del Protein Data Bank",
+     "gl": "Estruturas debuxadas, do Protein Data Bank",
+     "eu": "Marraztutako egiturak, Protein Data Bank-ekoak",
+     "en": "Protein Data Bank structures used in the drawings"
+    },
+    "citas": [
+     {
+      "es": "<a href=\"https://www.rcsb.org/structure/1J4N\">1J4N</a> (la acuaporina 1, de vaca; Sui y otros, 2001); <a href=\"https://www.rcsb.org/structure/1K4C\">1K4C</a> (el canal de potasio KcsA, cerrado; Zhou y otros, 2001); <a href=\"https://www.rcsb.org/structure/5VK6\">5VK6</a> (el mismo canal, abierto; Cuello y otros, 2017); <a href=\"https://www.rcsb.org/structure/4PYP\">4PYP</a> (la permeasa de glucosa GLUT1; Deng y otros, 2014); <a href=\"https://www.rcsb.org/structure/4ZWC\">4ZWC</a> (su pariente GLUT3; Deng y otros, 2015); <a href=\"https://www.rcsb.org/structure/7E21\">7E21</a> (la bomba de sodio y potasio humana, con sodio; Guo y otros, 2022); <a href=\"https://www.rcsb.org/structure/7E20\">7E20</a> (la misma bomba, con potasio; Guo y otros, 2022); <a href=\"https://www.rcsb.org/structure/7SX3\">7SX3</a> (el canal de sodio NALCN; Kschonsak y otros, 2022); <a href=\"https://www.rcsb.org/structure/7WMV\">7WMV</a> (el simporte de sodio y glucosa SGLT1, abierto hacia fuera; Niu y otros, 2022); <a href=\"https://www.rcsb.org/structure/7SLA\">7SLA</a> (el mismo, abierto en parte hacia dentro; Han y otros, 2022); <a href=\"https://www.rcsb.org/structure/7X2U\">7X2U</a> (el antiporte de sodio y protones NHE3; Dong y otros, 2022); <a href=\"https://www.rcsb.org/structure/5UAK\">5UAK</a> (el canal de cloruro CFTR, cerrado; Liu y otros, 2017); <a href=\"https://www.rcsb.org/structure/6MSM\">6MSM</a> (el mismo canal, con ATP; Zhang y otros, 2018); <a href=\"https://www.rcsb.org/structure/1AVH\">1AVH</a> (la anexina A5; Huber y otros, 1992); <a href=\"https://www.rcsb.org/structure/1GC6\">1GC6</a> (la parte de la radixina que se une a la membrana; Hamada y otros, 2000); <a href=\"https://www.rcsb.org/structure/1AFO\">1AFO</a> (la glucoforina A; MacKenzie y otros, 1997).",
+      "ca": "<a href=\"https://www.rcsb.org/structure/1J4N\">1J4N</a> (l’aquaporina 1, de vaca; Sui i altres, 2001); <a href=\"https://www.rcsb.org/structure/1K4C\">1K4C</a> (el canal de potassi KcsA, tancat; Zhou i altres, 2001); <a href=\"https://www.rcsb.org/structure/5VK6\">5VK6</a> (el mateix canal, obert; Cuello i altres, 2017); <a href=\"https://www.rcsb.org/structure/4PYP\">4PYP</a> (la permeasa de glucosa GLUT1; Deng i altres, 2014); <a href=\"https://www.rcsb.org/structure/4ZWC\">4ZWC</a> (la seva parenta GLUT3; Deng i altres, 2015); <a href=\"https://www.rcsb.org/structure/7E21\">7E21</a> (la bomba de sodi i potassi humana, amb sodi; Guo i altres, 2022); <a href=\"https://www.rcsb.org/structure/7E20\">7E20</a> (la mateixa bomba, amb potassi; Guo i altres, 2022); <a href=\"https://www.rcsb.org/structure/7SX3\">7SX3</a> (el canal de sodi NALCN; Kschonsak i altres, 2022); <a href=\"https://www.rcsb.org/structure/7WMV\">7WMV</a> (el simport de sodi i glucosa SGLT1, obert cap a fora; Niu i altres, 2022); <a href=\"https://www.rcsb.org/structure/7SLA\">7SLA</a> (el mateix, obert en part cap a dins; Han i altres, 2022); <a href=\"https://www.rcsb.org/structure/7X2U\">7X2U</a> (l’antiport de sodi i protons NHE3; Dong i altres, 2022); <a href=\"https://www.rcsb.org/structure/5UAK\">5UAK</a> (el canal de clorur CFTR, tancat; Liu i altres, 2017); <a href=\"https://www.rcsb.org/structure/6MSM\">6MSM</a> (el mateix canal, amb ATP; Zhang i altres, 2018); <a href=\"https://www.rcsb.org/structure/1AVH\">1AVH</a> (l’annexina A5; Huber i altres, 1992); <a href=\"https://www.rcsb.org/structure/1GC6\">1GC6</a> (la part de la radixina que s’uneix a la membrana; Hamada i altres, 2000); <a href=\"https://www.rcsb.org/structure/1AFO\">1AFO</a> (la glicoforina A; MacKenzie i altres, 1997).",
+      "gl": "<a href=\"https://www.rcsb.org/structure/1J4N\">1J4N</a> (a acuaporina 1, de vaca; Sui e outros, 2001); <a href=\"https://www.rcsb.org/structure/1K4C\">1K4C</a> (a canle de potasio KcsA, pechada; Zhou e outros, 2001); <a href=\"https://www.rcsb.org/structure/5VK6\">5VK6</a> (a mesma canle, aberta; Cuello e outros, 2017); <a href=\"https://www.rcsb.org/structure/4PYP\">4PYP</a> (a permease de glicosa GLUT1; Deng e outros, 2014); <a href=\"https://www.rcsb.org/structure/4ZWC\">4ZWC</a> (a súa parente GLUT3; Deng e outros, 2015); <a href=\"https://www.rcsb.org/structure/7E21\">7E21</a> (a bomba de sodio e potasio humana, con sodio; Guo e outros, 2022); <a href=\"https://www.rcsb.org/structure/7E20\">7E20</a> (a mesma bomba, con potasio; Guo e outros, 2022); <a href=\"https://www.rcsb.org/structure/7SX3\">7SX3</a> (a canle de sodio NALCN; Kschonsak e outros, 2022); <a href=\"https://www.rcsb.org/structure/7WMV\">7WMV</a> (o simporte de sodio e glicosa SGLT1, aberto cara a fóra; Niu e outros, 2022); <a href=\"https://www.rcsb.org/structure/7SLA\">7SLA</a> (o mesmo, aberto en parte cara a dentro; Han e outros, 2022); <a href=\"https://www.rcsb.org/structure/7X2U\">7X2U</a> (o antiporte de sodio e protóns NHE3; Dong e outros, 2022); <a href=\"https://www.rcsb.org/structure/5UAK\">5UAK</a> (a canle de cloruro CFTR, pechada; Liu e outros, 2017); <a href=\"https://www.rcsb.org/structure/6MSM\">6MSM</a> (a mesma canle, con ATP; Zhang e outros, 2018); <a href=\"https://www.rcsb.org/structure/1AVH\">1AVH</a> (a anexina A5; Huber e outros, 1992); <a href=\"https://www.rcsb.org/structure/1GC6\">1GC6</a> (a parte da radixina que se une á membrana; Hamada e outros, 2000); <a href=\"https://www.rcsb.org/structure/1AFO\">1AFO</a> (a glicoforina A; MacKenzie e outros, 1997).",
+      "eu": "<a href=\"https://www.rcsb.org/structure/1J4N\">1J4N</a> (1 akuaporina, behiarena; Sui eta beste batzuk, 2001); <a href=\"https://www.rcsb.org/structure/1K4C\">1K4C</a> (KcsA potasio-kanala, itxita; Zhou eta beste batzuk, 2001); <a href=\"https://www.rcsb.org/structure/5VK6\">5VK6</a> (kanal bera, irekita; Cuello eta beste batzuk, 2017); <a href=\"https://www.rcsb.org/structure/4PYP\">4PYP</a> (GLUT1 glukosa-permeasa; Deng eta beste batzuk, 2014); <a href=\"https://www.rcsb.org/structure/4ZWC\">4ZWC</a> (haren ahaidea, GLUT3; Deng eta beste batzuk, 2015); <a href=\"https://www.rcsb.org/structure/7E21\">7E21</a> (gizakiaren sodio-potasio ponpa, sodioarekin; Guo eta beste batzuk, 2022); <a href=\"https://www.rcsb.org/structure/7E20\">7E20</a> (ponpa bera, potasioarekin; Guo eta beste batzuk, 2022); <a href=\"https://www.rcsb.org/structure/7SX3\">7SX3</a> (NALCN sodio-kanala; Kschonsak eta beste batzuk, 2022); <a href=\"https://www.rcsb.org/structure/7WMV\">7WMV</a> (SGLT1, sodioaren eta glukosaren sinportea, kanporantz irekita; Niu eta beste batzuk, 2022); <a href=\"https://www.rcsb.org/structure/7SLA\">7SLA</a> (bera, zati batean barrurantz irekita; Han eta beste batzuk, 2022); <a href=\"https://www.rcsb.org/structure/7X2U\">7X2U</a> (NHE3, sodioaren eta protoien antiportea; Dong eta beste batzuk, 2022); <a href=\"https://www.rcsb.org/structure/5UAK\">5UAK</a> (CFTR kloruro-kanala, itxita; Liu eta beste batzuk, 2017); <a href=\"https://www.rcsb.org/structure/6MSM\">6MSM</a> (kanal bera, ATParekin; Zhang eta beste batzuk, 2018); <a href=\"https://www.rcsb.org/structure/1AVH\">1AVH</a> (A5 anexina; Huber eta beste batzuk, 1992); <a href=\"https://www.rcsb.org/structure/1GC6\">1GC6</a> (radixinaren zatia, mintzari lotzen zaiona; Hamada eta beste batzuk, 2000); <a href=\"https://www.rcsb.org/structure/1AFO\">1AFO</a> (A glikoforina; MacKenzie eta beste batzuk, 1997).",
+      "en": "<a href=\"https://www.rcsb.org/structure/1J4N\">1J4N</a> (aquaporin 1, from cattle; Sui et al., 2001); <a href=\"https://www.rcsb.org/structure/1K4C\">1K4C</a> (the KcsA potassium channel, closed; Zhou et al., 2001); <a href=\"https://www.rcsb.org/structure/5VK6\">5VK6</a> (the same channel, open; Cuello et al., 2017); <a href=\"https://www.rcsb.org/structure/4PYP\">4PYP</a> (the glucose permease GLUT1; Deng et al., 2014); <a href=\"https://www.rcsb.org/structure/4ZWC\">4ZWC</a> (its relative GLUT3; Deng et al., 2015); <a href=\"https://www.rcsb.org/structure/7E21\">7E21</a> (the human sodium-potassium pump, with sodium; Guo et al., 2022); <a href=\"https://www.rcsb.org/structure/7E20\">7E20</a> (the same pump, with potassium; Guo et al., 2022); <a href=\"https://www.rcsb.org/structure/7SX3\">7SX3</a> (the NALCN sodium channel; Kschonsak et al., 2022); <a href=\"https://www.rcsb.org/structure/7WMV\">7WMV</a> (the sodium-glucose symporter SGLT1, open to the outside; Niu et al., 2022); <a href=\"https://www.rcsb.org/structure/7SLA\">7SLA</a> (the same one, partly open to the inside; Han et al., 2022); <a href=\"https://www.rcsb.org/structure/7X2U\">7X2U</a> (the sodium-proton antiporter NHE3; Dong et al., 2022); <a href=\"https://www.rcsb.org/structure/5UAK\">5UAK</a> (the CFTR chloride channel, closed; Liu et al., 2017); <a href=\"https://www.rcsb.org/structure/6MSM\">6MSM</a> (the same channel, with ATP; Zhang et al., 2018); <a href=\"https://www.rcsb.org/structure/1AVH\">1AVH</a> (annexin A5; Huber et al., 1992); <a href=\"https://www.rcsb.org/structure/1GC6\">1GC6</a> (the part of radixin that binds to the membrane; Hamada et al., 2000); <a href=\"https://www.rcsb.org/structure/1AFO\">1AFO</a> (glycophorin A; MacKenzie et al., 1997)."
+     },
+     {
+      "es": "<a href=\"https://opm.phar.umich.edu/\">OPM</a>: la posición de las proteínas en la membrana.",
+      "ca": "<a href=\"https://opm.phar.umich.edu/\">OPM</a>: la posició de les proteïnes a la membrana.",
+      "gl": "<a href=\"https://opm.phar.umich.edu/\">OPM</a>: a posición das proteínas na membrana.",
+      "eu": "<a href=\"https://opm.phar.umich.edu/\">OPM</a>: proteinek mintzean duten kokapena.",
+      "en": "<a href=\"https://opm.phar.umich.edu/\">OPM</a>: how the proteins sit in the membrane."
+     }
+    ]
+   }
+  ],
+  "articulos": [
+   {
+    "doi": "10.3390/vetsci9060281",
+    "cita": "Affuso, A., Di Palma, C., Meomartino, L., Pace, A., Montagnaro, S., Russo, V., Mennonna, G., Micieli, F., Maffucci, F., Hochscheid, S., Lamagna, F., D’Aquino, I. y Lamagna, B. (2022). Symblepharon, Ankyloblepharon, and Salt Gland Dysfunction in a Loggerhead Sea Turtle (Caretta caretta). <i>Veterinary Sciences</i>, <i>9</i>(6), 281.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/icb/ics073",
+    "cita": "Babonis, L. S. y Brischoux, F. (2012). Perspectives on the Convergent Evolution of Tetrapod Salt Glands. <i>Integrative and Comparative Biology</i>, <i>52</i>(2), 245–256.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.153.3739.1010",
+    "cita": "Bar, R. S., Deamer, D. W. y Cornwell, D. G. (1966). Surface Area of Human Erythrocyte Lipids: Reinvestigation of Experiments on Plasma Membrane. <i>Science</i>, <i>153</i>(3739), 1010–1012.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/aob/mcu187",
+    "cita": "Beauzamy, L., Nakayama, N. y Boudaoud, A. (2014). Flowers under pressure: ins and outs of turgor regulation in development. <i>Annals of Botany</i>, <i>114</i>(7), 1517–1533.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/nrn2400",
+    "cita": "Bourque, C. W. (2008). Central mechanisms of osmosensation and systemic osmoregulation. <i>Nature Reviews Neuroscience</i>, <i>9</i>(7), 519–531.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/jxb/erx243",
+    "cita": "Cheng, X., Lang, I., Adeniji, O. S. y Griffing, L. (2017). Plasmolysis-deplasmolysis causes changes in endoplasmic reticulum form, movement, flow, and cytoskeletal association. <i>Journal of Experimental Botany</i>, <i>68</i>(15), 4075–4087.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.3389/fphys.2017.00371",
+    "cita": "Clausen, M. V., Hilbers, F. y Poulsen, H. (2017). The Structure and Function of the Na,K-ATPase Isoforms in Health and Disease. <i>Frontiers in Physiology</i>, <i>8</i>, 371.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/317792a0",
+    "cita": "Deamer, D. W. (1985). Boundary structures are formed by organic components of the Murchison carbonaceous chondrite. <i>Nature</i>, <i>317</i>(6040), 792–794.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1126/science.280.5360.69",
+    "cita": "Doyle, D. A., Cabral, J. M., Pfuetzner, R. A., Kuo, A., Gulbis, J. M., Cohen, S. L., Chait, B. T. y MacKinnon, R. (1998). The Structure of the Potassium Channel: Molecular Basis of K<sup>+</sup> Conduction and Selectivity. <i>Science</i>, <i>280</i>(5360), 69–77.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nature04394",
+    "cita": "Engelman, D. M. (2005). Membranes are more mosaic than fluid. <i>Nature</i>, <i>438</i>(7068), 578–580.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1083/jcb.75.1.74",
+    "cita": "Ernst, S. y Mills, J. (1977). Basolateral plasma membrane localization of ouabain-sensitive sodium transport sites in the secretory epithelium of the avian salt gland. <i>The Journal of Cell Biology</i>, <i>75</i>(1), 74–94.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1152/physrev.00050.2003",
+    "cita": "Evans, D. H., Piermarini, P. M. y Choe, K. P. (2005). The Multifunctional Fish Gill: Dominant Site of Gas Exchange, Osmoregulation, Acid-Base Regulation, and Excretion of Nitrogenous Waste. <i>Physiological Reviews</i>, <i>85</i>(1), 97–177.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1242/jcs.7.2.319",
+    "cita": "Frye, L. D. y Edidin, M. (1970). The rapid intermixing of cell surface antigens after formation of mouse-human heterokaryons. <i>Journal of Cell Science</i>, <i>7</i>(2), 319–335.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1093/femsre/fuag056",
+    "cita": "García-Domínguez, R. y Devos, D. P. (2026). Prokaryotes bridging the lipid divide. <i>FEMS Microbiology Reviews</i>, <i>50</i>, fuag056.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1084/jem.41.4.439",
+    "cita": "Gorter, E. y Grendel, F. (1925). On bimolecular layers of lipoids on the chromocytes of the blood. <i>Journal of Experimental Medicine</i>, <i>41</i>(4), 439–443.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1080/10236240600815820",
+    "cita": "Hammerschlag, N. (2006). Osmoregulation in elasmobranchs: a review for fish biologists, behaviourists and ecologists. <i>Marine and Freshwater Behaviour and Physiology</i>, <i>39</i>(3), 209–228.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.3389/fphys.2021.725172",
+    "cita": "Ho, C.-H., Yang, H.-H., Su, S.-H., Yeh, A.-H. y Yu, M.-J. (2021). α-Actinin 4 Links Vasopressin Short-Term and Long-Term Regulation of Aquaporin-2 in Kidney Collecting Duct Cells. <i>Frontiers in Physiology</i>, <i>12</i>, 725172.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/s41586-019-1916-6",
+    "cita": "Imachi, H., Nobu, M. K., Nakahara, N., Morono, Y., Ogawara, M., Takaki, Y., Takano, Y., Uematsu, K., Ikuta, T., Ito, M., Matsui, Y., Miyazaki, M., Murata, K., Saito, Y., Sakai, S., Song, C., Tasumi, E., Yamanaka, Y., Yamaguchi, T., … Takai, K. (2020). Isolation of an archaeon at the prokaryote–eukaryote interface. <i>Nature</i>, <i>577</i>(7791), 519–525.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41598-023-32228-w",
+    "cita": "Kanoh, S., Noma, T., Ito, H., Tsureyama, M. y Funabara, D. (2023). Myosin light chain of shark fast skeletal muscle exhibits intrinsic urea-resistibility. <i>Scientific Reports</i>, <i>13</i>(1), 4909.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.3389/fcell.2017.00041",
+    "cita": "Kay, A. R. (2017). How Cells Can Control Their Size by Pumping Ions. <i>Frontiers in Cell and Developmental Biology</i>, <i>5</i>, 41.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/j.tplants.2012.12.001",
+    "cita": "Kramer, E. M. y Myers, D. R. (2013). Osmosis is not driven by water dilution. <i>Trends in Plant Science</i>, <i>18</i>(4), 195–197.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.3390/plants3040583",
+    "cita": "Lang, I., Sassmann, S., Schmidt, B. y Komis, G. (2014). Plasmolysis: Loss of Turgor and Beyond. <i>Plants</i>, <i>3</i>(4), 583–593.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/282396a0",
+    "cita": "Lawless, J. G. y Yuen, G. U. (1979). Quantification of monocarboxylic acids in the Murchison carbonaceous meteorite. <i>Nature</i>, <i>282</i>(5737), 396–398.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1073/pnas.202617299",
+    "cita": "Lim H. W., G., Wortis, M. y Mukhopadhyay, R. (2002). Stomatocyte–discocyte–echinocyte sequence of the human red blood cell: Evidence for the bilayer-couple hypothesis from membrane mechanics. <i>Proceedings of the National Academy of Sciences</i>, <i>99</i>(26), 16766–16769.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1242/jeb.203.14.2105",
+    "cita": "Logue, J. A., De Vries, A. L., Fodor, E. y Cossins, A. R. (2000). Lipid Compositional Correlates of Temperature-Adaptive Interspecific Differences in Membrane Physical Structure. <i>Journal of Experimental Biology</i>, <i>203</i>(14), 2105–2115.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1186/s13062-014-0032-7",
+    "cita": "Lombard, J. (2014). Once upon a time the cell membranes: 175 years of cell boundary research. <i>Biology Direct</i>, <i>9</i>(1), 32.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/nrmicro2815",
+    "cita": "Lombard, J., López-García, P. y Moreira, D. (2012). The early evolution of lipid membranes and the three domains of life. <i>Nature Reviews Microbiology</i>, <i>10</i>(7), 507–515.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1085/jgp.202313332",
+    "cita": "Manning, G. S. y Kay, A. R. (2023). The physical basis of osmosis. <i>Journal of General Physiology</i>, <i>155</i>(10), e202313332.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1039/c8cs00420j",
+    "cita": "Marbach, S. y Bocquet, L. (2019). Osmosis, from molecular insights to large-scale applications. <i>Chemical Society Reviews</i>, <i>48</i>(11), 3102–3144.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/s41559-024-02461-1",
+    "cita": "Moody, E. R. R., Álvarez-Carretero, S., Mahendrarajah, T. A., Clark, J. W., Betts, H. C., Dombrowski, N., Szánthó, L. L., Boyle, R. A., Daines, S., Chen, X., Lane, N., Yang, Z., Shields, G. A., Szöllősi, G. J., Spang, A., Pisani, D., Williams, T. A., Lenton, T. M. y Donoghue, P. C. J. (2024). The nature of the last universal common ancestor and its impact on the early Earth system. <i>Nature Ecology &amp; Evolution</i>, <i>8</i>(9), 1654–1666.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.3390/tropicalmed7030050",
+    "cita": "Nalin, D. R. (2022). The History of Intravenous and Oral Rehydration and Maintenance Therapy of Cholera and Non-Cholera Dehydrating Diarrheas: A Deconstruction of Translational Medicine: From Bench to Bedside? <i>Tropical Medicine and Infectious Disease</i>, <i>7</i>(3), 50.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.15190/d.2013.3",
+    "cita": "Nicolson, G. (2013). Update of the 1972 Singer-Nicolson Fluid-Mosaic Model of Membrane Structure. <i>Discoveries</i>, <i>1</i>(1), e3.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1242/jeb.204.11.1831",
+    "cita": "Ortiz, R. M. (2001). Osmoregulation in Marine Mammals. <i>Journal of Experimental Biology</i>, <i>204</i>(11), 1831–1844.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.256.5055.385",
+    "cita": "Preston, G. M., Carroll, T. P., Guggino, W. B. y Agre, P. (1992). Appearance of Water Channels in <i>Xenopus</i> Oocytes Expressing Red Cell CHIP28 Protein. <i>Science</i>, <i>256</i>(5055), 385–387.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1152/physrev.1997.77.3.731",
+    "cita": "Rolfe, D. F. y Brown, G. C. (1997). Cellular energy utilization and molecular origin of standard metabolic rate in mammals. <i>Physiological Reviews</i>, <i>77</i>(3), 731–758.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.71.2.522",
+    "cita": "Sinensky, M. (1974). Homeoviscous Adaptation—A Homeostatic Process that Regulates the Viscosity of Membrane Lipids in <i>Escherichia coli</i>. <i>Proceedings of the National Academy of Sciences</i>, <i>71</i>(2), 522–525.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.175.4023.720",
+    "cita": "Singer, S. J. y Nicolson, G. L. (1972). The Fluid Mosaic Model of the Structure of Cell Membranes. <i>Science</i>, <i>175</i>(4023), 720–731.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.3390/foods13101483",
+    "cita": "Skarlovnik, T., Lamut, A., Hostnik, G., Gole, B. y Bren, U. (2024). Osmolality and Tonicity of Isotonic Beverages. <i>Foods</i>, <i>13</i>(10), 1483.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/j.jbc.2021.100859",
+    "cita": "Sohlenkamp, C. (2021). Crossing the lipid divide. <i>Journal of Biological Chemistry</i>, <i>297</i>(1), 100859.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1085/jgp.100.1.69",
+    "cita": "Subczynski, W. K., Hopwood, L. E. y Hyde, J. S. (1992). Is the mammalian cell plasma membrane a barrier to oxygen transport? <i>Journal of General Physiology</i>, <i>100</i>(1), 69–87.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.1067778",
+    "cita": "Tajkhorshid, E., Nollert, P., Jensen, M. Ø., Miercke, L. J. W., O’Connell, J., Stroud, R. M. y Schulten, K. (2002). Control of the Selectivity of the Aquaporin Water Channel Family by Global Orientational Tuning. <i>Science</i>, <i>296</i>(5567), 525–530.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1021/acs.langmuir.2c02118",
+    "cita": "Todd, Z. R., Cohen, Z. R., Catling, D. C., Keller, S. L. y Black, R. A. (2022). Growth of Prebiotically Plausible Fatty Acid Vesicles Proceeds in the Presence of Prebiotic Amino Acids, Dipeptides, Sugars, and Nucleic Acid Components. <i>Langmuir</i>, <i>38</i>(49), 15106–15112.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1042/bst20221066",
+    "cita": "van Gerwen, J., Shun-Shion, A. S. y Fazakerley, D. J. (2023). Insulin signalling and GLUT4 trafficking in insulin resistance. <i>Biochemical Society Transactions</i>, <i>51</i>(3), 1057–1069.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1007/bf01870127",
+    "cita": "Walter, A. y Gutknecht, J. (1986). Permeability of small nonelectrolytes through lipid bilayer membranes. <i>The Journal of Membrane Biology</i>, <i>90</i>(3), 207–217.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41598-018-22412-8",
+    "cita": "Wang, X., Huang, J., Hu, Y., Liu, X., Peteya, J. y Clarke, J. A. (2018). The earliest evidence for a supraorbital salt gland in dinosaurs in new Early Cretaceous ornithurines. <i>Scientific Reports</i>, <i>8</i>(1), 3969.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.3389/fmicb.2021.712007",
+    "cita": "Wong, F., Wilson, S., Helbig, R., Hegde, S., Aftenieva, O., Zheng, H., Liu, C., Pilizota, T., Garner, E. C., Amir, A. y Renner, L. D. (2021). Understanding Beta-Lactam-Induced Lysis at the Single-Cell Level. <i>Frontiers in Microbiology</i>, <i>12</i>, 712007.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1152/physrev.00055.2009",
+    "cita": "Wright, E. M., Loo, D. D. F. y Hirayama, B. A. (2011). Biology of Human Sodium Glucose Transporters. <i>Physiological Reviews</i>, <i>91</i>(2), 733–794.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1083/jcb.201008135",
+    "cita": "Xu, Y., Rubin, B. R., Orme, C. M., Karpikov, A., Yu, C., Bogan, J. S. y Toomre, D. K. (2011). Dual-mode of insulin action controls GLUT4 vesicle exocytosis. <i>Journal of Cell Biology</i>, <i>193</i>(4), 643–653.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.7112124",
+    "cita": "Yancey, P. H., Clark, M. E., Hand, S. C., Bowlus, R. D. y Somero, G. N. (1982). Living with Water Stress: Evolution of Osmolyte Systems. <i>Science</i>, <i>217</i>(4566), 1214–1222.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.molcel.2012.09.016",
+    "cita": "Yao, Z., Kahne, D. y Kishony, R. (2012). Distinct Single-Cell Morphological Dynamics under Beta-Lactam Antibiotics. <i>Molecular Cell</i>, <i>48</i>(5), 705–712.",
+    "leido": "resumen"
+   }
+  ],
+  "trabajo": [
+   [
+    {
+     "es": "Guion",
+     "ca": "Guió",
+     "gl": "Guión",
+     "eu": "Gidoia",
+     "en": "Script"
+    },
+    {
+     "es": "Claude Opus 5.6, revisado por Claude Fable 5.2",
+     "ca": "Claude Opus 5.6, revisat per Claude Fable 5.2",
+     "gl": "Claude Opus 5.6, revisado por Claude Fable 5.2",
+     "eu": "Claude Opus 5.6, Claude Fable 5.2k berrikusia",
+     "en": "Claude Opus 5.6, reviewed by Claude Fable 5.2"
+    }
+   ],
+   [
+    {
+     "es": "Dibujos y animación",
+     "ca": "Dibuixos i animació",
+     "gl": "Debuxos e animación",
+     "eu": "Marrazkiak eta animazioa",
+     "en": "Drawings and animation"
+    },
+    "Claude Opus 5.6"
+   ],
+   [
+    {
+     "es": "Revisión de las imágenes",
+     "ca": "Revisió de les imatges",
+     "gl": "Revisión das imaxes",
+     "eu": "Irudien berrikuspena",
+     "en": "Image review"
+    },
+    {
+     "es": "Otros agentes de Claude Opus 5.6, distintos de los que dibujaron",
+     "ca": "Altres agents de Claude Opus 5.6, diferents dels que van dibuixar",
+     "gl": "Outros axentes de Claude Opus 5.6, distintos dos que debuxaron",
+     "eu": "Claude Opus 5.6ren beste agente batzuk, marraztu zutenez bestelakoak",
+     "en": "Other Claude Opus 5.6 agents, not the ones that did the drawing"
+    }
+   ],
+   [
+    {
+     "es": "Música, compuesta por programa",
+     "ca": "Música, composta per programa",
+     "gl": "Música, composta por programa",
+     "eu": "Musika, programa bidez konposatua",
+     "en": "Music, composed by a program"
+    },
+    "Claude Opus 5.6"
+   ],
+   [
+    {
+     "es": "Voz",
+     "ca": "Veu",
+     "gl": "Voz",
+     "eu": "Ahotsa",
+     "en": "Voice"
+    },
+    "Gemini 3.8 Flash TTS"
+   ],
+   [
+    {
+     "es": "Traducción al catalán, automática y sin revisión profesional",
+     "ca": "Traducció al català, automàtica i sense revisió professional",
+     "gl": "Tradución ao catalán, automática e sen revisión profesional",
+     "eu": "Katalanerako itzulpena, automatikoa eta berrikuspen profesionalik gabea",
+     "en": "Automated translation into Catalan, without professional review"
+    },
+    {
+     "es": "Claude Opus 5.6, con una segunda lectura de GPT-6.2 Sol",
+     "ca": "Claude Opus 5.6, amb una segona lectura de GPT-6.2 Sol",
+     "gl": "Claude Opus 5.6, cunha segunda lectura de GPT-6.2 Sol",
+     "eu": "Claude Opus 5.6, GPT-6.2 Solen bigarren irakurketa batekin",
+     "en": "Claude Opus 5.6, with a second reading by GPT-6.2 Sol"
+    }
+   ]
+  ],
+  "detalles": [
+   {
+    "es": "En la música, la membrana es una nota que está en todos los acordes: lo que suena por encima está fuera de la célula y lo que suena por debajo, dentro. La bomba de sodio y potasio son cinco notas, tres que salen y dos que entran, como sus iones, y es lo último que se oye.",
+    "ca": "En la música, la membrana és una nota que és a tots els acords: el que sona per sobre és fora de la cèl·lula i el que sona per sota, a dins. La bomba de sodi i potassi són cinc notes, tres que surten i dues que entren, com els seus ions, i és l’últim que se sent.",
+    "gl": "Na música, a membrana é unha nota que está en todos os acordes: o que soa por riba está fóra da célula e o que soa por debaixo, dentro. A bomba de sodio e potasio son cinco notas, tres que saen e dúas que entran, como os seus ións, e é o último que se oe.",
+    "eu": "Musikan, mintza akorde guztietan dagoen nota bat da: haren gainetik entzuten dena zelulatik kanpo dago, eta azpitik entzuten dena, barruan. Sodio-potasio ponpa bost nota dira, hiru irteten direnak eta bi sartzen direnak, haren ioiak bezala, eta hori da entzuten den azken gauza.",
+    "en": "In the music, the membrane is one note that is present in every chord: what sounds above it is outside the cell, and what sounds below it is inside. The sodium-potassium pump is five notes, three going out and two coming in, like its ions, and it is the last thing you hear."
+   },
+   {
+    "es": "Los canales, las permeasas y las bombas tienen la forma de proteínas reales, tomada del Protein Data Bank. La bomba de sodio y potasio es la humana, con las dos formas entre las que cambia al trabajar.",
+    "ca": "Els canals, les permeases i les bombes tenen la forma de proteïnes reals, treta del Protein Data Bank. La bomba de sodi i potassi és la humana, amb les dues formes entre les quals canvia quan treballa.",
+    "gl": "As canles, as permeases e as bombas teñen a forma de proteínas reais, tomada do Protein Data Bank. A bomba de sodio e potasio é a humana, coas dúas formas entre as que cambia ao traballar.",
+    "eu": "Kanalek, permeasek eta ponpek benetako proteinen forma dute, Protein Data Bank-etik hartua. Sodio-potasio ponpa gizakiarena da, lanean ari dela hartzen dituen bi formekin.",
+    "en": "The channels, permeases and pumps have the shape of real proteins, taken from the Protein Data Bank. The sodium-potassium pump is the human one, in the two shapes it switches between as it works."
+   },
+   {
+    "es": "En la difusión, nada dirige las partículas: cada una se mueve al azar, y los números que salen a cada lado se cuentan de las que hay dibujadas. Cuando se igualan, siguen cruzando en los dos sentidos.",
+    "ca": "En la difusió, res no dirigeix les partícules: cadascuna es mou a l’atzar, i els nombres que surten a cada costat es compten de les que hi ha dibuixades. Quan s’igualen, continuen creuant en tots dos sentits.",
+    "gl": "Na difusión, nada dirixe as partículas: cada unha móvese ao chou, e os números que saen a cada lado cóntanse das que hai debuxadas. Cando se igualan, seguen cruzando nos dous sentidos.",
+    "eu": "Difusioan, ezerk ez ditu partikulak gidatzen: bakoitza zoriz mugitzen da, eta alde bakoitzean agertzen diren zenbakiak marraztuta daudenetatik zenbatzen dira. Berdintzen direnean, bi noranzkoetan gurutzatzen jarraitzen dute.",
+    "en": "In diffusion, nothing steers the particles: each one moves at random, and the numbers shown on each side are counted from the ones drawn. Once they even out, they keep crossing in both directions."
+   },
+   {
+    "es": "Las cifras de los botes salvavidas salen de 163 viajes, y en el dibujo hay 163 embarcaciones: 134 en las que nadie bebió agua de mar y 29 en las que alguien la bebió.",
+    "ca": "Les xifres dels bots salvavides surten de 163 viatges, i al dibuix hi ha 163 embarcacions: 134 on ningú no va beure aigua de mar i 29 on algú en va beure.",
+    "gl": "As cifras dos botes salvavidas saen de 163 viaxes, e no debuxo hai 163 embarcacións: 134 nas que ninguén bebeu auga de mar e 29 nas que alguén a bebeu.",
+    "eu": "Salbamendu-ontzien datuak 163 bidaiatatik datoz, eta marrazkian 163 ontzi daude: 134tan inork ez zuen itsasoko urik edan, eta 29tan norbaitek edan zuen.",
+    "en": "The lifeboat figures come from 163 voyages, and the drawing shows 163 craft: 134 in which nobody drank sea water and 29 in which someone did."
+   }
+  ]
  }
 }

@@ -1822,5 +1822,173 @@
     ]
    ]
   }
+ },
+ "membrana": {
+  "ca": {
+   "yt": "5RiWh6f8SPk",
+   "titulo": "La membrana i el transport: per què l'aigua de mar no treu la set",
+   "segundos": 1194,
+   "capitulos": [
+    [
+     0,
+     "Per què l'aigua de mar no treu la set"
+    ],
+    [
+     56,
+     "La bicapa lipídica"
+    ],
+    [
+     141,
+     "El mosaic fluid"
+    ],
+    [
+     229,
+     "La fluïdesa"
+    ],
+    [
+     286,
+     "La difusió"
+    ],
+    [
+     351,
+     "L'osmosi"
+    ],
+    [
+     426,
+     "La cèl·lula animal"
+    ],
+    [
+     473,
+     "La paret cel·lular"
+    ],
+    [
+     526,
+     "Els canals"
+    ],
+    [
+     606,
+     "Les permeases"
+    ],
+    [
+     649,
+     "La bomba de sodi i potassi"
+    ],
+    [
+     734,
+     "El transport actiu secundari"
+    ],
+    [
+     798,
+     "Transport en vesícules"
+    ],
+    [
+     868,
+     "Comparació dels transports"
+    ],
+    [
+     930,
+     "L'aigua de mar"
+    ],
+    [
+     997,
+     "Viure amb la sal"
+    ],
+    [
+     1056,
+     "L'origen de la membrana"
+    ],
+    [
+     1123,
+     "El que et manté viu"
+    ],
+    [
+     1148,
+     "Fonts i crèdits"
+    ]
+   ]
+  },
+  "es": {
+   "yt": "SqCBKy9PQhU",
+   "titulo": "La membrana y el transporte: por qué el agua de mar no quita la sed",
+   "segundos": 1221,
+   "capitulos": [
+    [
+     0,
+     "Por qué el agua de mar no quita la sed"
+    ],
+    [
+     62,
+     "La bicapa lipídica"
+    ],
+    [
+     148,
+     "El mosaico fluido"
+    ],
+    [
+     239,
+     "La fluidez"
+    ],
+    [
+     298,
+     "La difusión"
+    ],
+    [
+     373,
+     "La ósmosis"
+    ],
+    [
+     455,
+     "La célula animal"
+    ],
+    [
+     505,
+     "La pared celular"
+    ],
+    [
+     561,
+     "Los canales"
+    ],
+    [
+     640,
+     "Las permeasas"
+    ],
+    [
+     686,
+     "La bomba de sodio y potasio"
+    ],
+    [
+     775,
+     "El transporte activo secundario"
+    ],
+    [
+     841,
+     "Transporte en vesículas"
+    ],
+    [
+     913,
+     "Comparación de los transportes"
+    ],
+    [
+     974,
+     "El agua de mar"
+    ],
+    [
+     1037,
+     "Vivir con la sal"
+    ],
+    [
+     1092,
+     "El origen de la membrana"
+    ],
+    [
+     1149,
+     "Lo que te mantiene vivo"
+    ],
+    [
+     1175,
+     "Fuentes y créditos"
+    ]
+   ]
+  }
  }
 }
