@@ -182,6 +182,31 @@ function serie(string $tipo, array $dias, array $anios, DateTimeImmutable $hoy):
     return $puntos;
 }
 
+/** Las sumas del ADR 44 entre dos días de Madrid: visitas, las que abren algo, las que buscan y las que no encuentran nada. */
+function uso(DateTimeImmutable $desde, DateTimeImmutable $hasta): array {
+    global $UTC;
+    $d1 = max($desde->format('Y-m-d'), DESDE_ADR44);
+    $d2 = $hasta->format('Y-m-d');
+    $x = ['visitas' => 0, 'abren' => 0, 'buscan' => 0, 'sin' => 0, 'desde' => $d1];
+    $fin = $hasta->setTimezone($UTC)->modify('+1 day');
+    for ($u = (new DateTimeImmutable($d1, $UTC))->modify('-1 day'); $u <= $fin; $u = $u->modify('+1 day')) {
+        $fecha = $u->format('Y-m-d');
+        if (!is_file(archivo_dia($fecha))) {
+            continue;
+        }
+        $d = leer_dia($fecha);
+        foreach (['visitas' => $d['v'], 'abren' => $d['a'], 'buscan' => $d['p']['/buscar'] ?? [], 'sin' => $d['s']] as $k => $horas) {
+            foreach ($horas as $hora => $n) {
+                $dm = en_madrid($fecha, sprintf('%02d', (int) $hora))->format('Y-m-d');
+                if ($dm >= $d1 && $dm <= $d2) {
+                    $x[$k] += $n;
+                }
+            }
+        }
+    }
+    return $x;
+}
+
 if (isset($_GET['datos'])) {
     header('Content-Type: application/json; charset=utf-8');
     if (!$yo) {
@@ -231,7 +256,7 @@ if (isset($_GET['datos'])) {
     echo json_encode([
         'hoy' => $suma(1), 'semana' => $suma(7), 'mes' => $suma(30),
         'total' => ['visitas' => $tv, 'paginas' => $tp],
-        'periodo' => $periodo, 'top' => $top, 'recursos' => $topr, 'aperturas' => array_sum($recursos),
+        'periodo' => $periodo, 'top' => $top, 'recursos' => $topr, 'aperturas' => array_sum($recursos), 'uso' => uso($desde, $hoy),
         'tipo' => $tipo, 'serie' => serie($tipo, $dias, $anios, $hoy),
         'actualizado' => (new DateTimeImmutable('now', $MADRID))->format('H:i'),
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
@@ -353,6 +378,7 @@ form.entrar button { margin-top:1rem; font:inherit; font-weight:600; padding:.55
   <div class="periodos" id="periodos" role="group" aria-label="Periodo">
     <button type="button" data-p="hoy">Hoy</button><button type="button" data-p="7">7 días</button><button type="button" data-p="30">30 días</button><button type="button" data-p="90">90 días</button><button type="button" data-p="todo">Todo</button>
   </div>
+  <p class="aviso" id="uso" style="margin-top:.6rem">&nbsp;</p>
   <h2>Páginas</h2>
   <div class="caja"><table><tbody id="top"></tbody></table></div>
   <h2>Recursos abiertos</h2>
@@ -467,6 +493,9 @@ form.entrar button { margin-top:1rem; font:inherit; font-weight:600; padding:.55
     if(datos && datos.tipo!==d.tipo) elegida=null;
     datos=d;
     grafica();
+    // Cuántas visitas abren algo y cuántas búsquedas se quedan sin resultado (ADR 44)
+    var u=d.uso, dia=fDiaMes.format(mediodia(u.desde));
+    el('uso').textContent = u.visitas ? 'Desde el '+dia+': '+fmt.format(u.abren)+' de '+cuantas(u.visitas,'visita abre','visitas abren')+' algo ('+Math.min(100, Math.round(100*u.abren/u.visitas))+' %). Buscan '+fmt.format(u.buscan)+', y en '+fmt.format(u.sin)+' hay alguna búsqueda sin resultado.' : 'Las visitas que abren algo y las búsquedas sin resultado se cuentan desde el '+dia+'.';
     // Cada página, con su enlace (la ruta es la dirección de la escuela sin el #; las de los buscadores, /es/mates, la suya), menos las búsquedas y las selecciones
     var WEB='https://jjdeharo.github.io/';
     el('top').innerHTML = d.top.length ? d.top.map(function(p){

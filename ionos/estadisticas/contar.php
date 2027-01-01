@@ -1,7 +1,8 @@
 <?php
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Recibe el aviso del navegador (ADR 13): n = 1 si empieza una visita; p = página y t = su título; r = recurso
-// abierto (su id del catálogo) y tr = su nombre. No guarda IP, navegador ni ningún identificador: solo suma.
+// abierto (su id del catálogo) y tr = su nombre; a = 1 la primera vez que la visita abre algo; s = 1 si una búsqueda no
+// ha dado nada, sin las palabras (ADR 44). No guarda IP, navegador ni ningún identificador: solo suma.
 
 declare(strict_types=1);
 require __DIR__ . '/comun.php';
@@ -30,8 +31,11 @@ if (!preg_match('/^[a-z0-9][a-z0-9\-]{0,79}$/', $recurso)) {
 }
 $nombre = trim(preg_replace('/\s+/u', ' ', mb_substr((string) ($_POST['tr'] ?? ''), 0, 160)) ?? '');
 
-if ($ruta !== '' || $visita || $recurso !== '') {
-    sumar($ruta, $visita, $titulo, $recurso, $nombre);
+$abre = ($_POST['a'] ?? '') === '1';
+$sin = ($_POST['s'] ?? '') === '1';
+
+if ($ruta !== '' || $visita || $recurso !== '' || $abre || $sin) {
+    sumar($ruta, $visita, $titulo, $recurso, $nombre, $abre, $sin);
 }
 http_response_code(204);
 

@@ -49,3 +49,4 @@ las alternativas descartadas y sus consecuencias. Para añadir una:
 | [41](0041-el-hormiguero-cuenta-que-hormiga-es.md) | El hormiguero cuenta qué hormiga es | aceptado |
 | [42](0042-el-cipres-y-el-pino-tienen-su-ficha.md) | El ciprés y el pino tienen su ficha | aceptado |
 | [43](0043-un-animal-en-cada-aula.md) | Un animal en cada aula | aceptado |
+| [44](0044-la-escuela-se-revisa-cada-mes.md) | La escuela se revisa cada mes, y el contador suma lo que no se encuentra | aceptado |

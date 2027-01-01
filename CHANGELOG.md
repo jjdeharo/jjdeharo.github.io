@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.87.0 · 2027-01-01
+
+- El contador de visitas suma también en cuántas se abre algo y en cuántas una búsqueda no da ningún resultado, sin las palabras buscadas ni datos de quien busca. Sirve para revisar la escuela cada mes y mejorar lo que no se encuentra. El apartado de privacidad lo dice, en los cinco idiomas.
+
 ## 1.86.0 · 2027-01-01
 
 - Vídeo nuevo en el salón de actos: «La meiosis», en castellano y en catalán, con su página de modelos y referencias en los cinco idiomas.

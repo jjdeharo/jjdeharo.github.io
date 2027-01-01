@@ -32,7 +32,8 @@ otro servidor. Se cambió ese párrafo, en los cinco idiomas; no hace falta avis
 - **Qué es una página**: su dirección sin el `#` (`/`, `/mates`, `/blog/artículo`), con un título en
   castellano. Desde el 20-12-2026, las aulas llevan también el idioma (`/es/mates`), como su dirección (ADR 26). El tablón, el Diario, «Todo el instituto», los últimos, al azar y los créditos, cada uno la
   suya; el Diario, una sola, sin cada noticia. **Las búsquedas suman todas juntas, sin las palabras**,
-  porque lo que se escribe podría ser personal; las selecciones (`#apps=`), igual.
+  porque lo que se escribe podría ser personal; las selecciones (`#apps=`), igual. Desde la 1.87.0 se suman además las visitas que
+  abren algo y las que tienen alguna búsqueda sin resultado ([ADR 44](0044-la-escuela-se-revisa-cada-mes.md)).
 - **El servidor** es el hosting de IONOS, como el del Diario: `ionos/estadisticas/` se copia a mano a
   `app/ies-bilateria/` (`https://bilateria.org/app/ies-bilateria/`). `config.php` solo está allí, con el
   usuario de Juanjo (el mismo hash que en el panel del Diario, para que entre con la contraseña que ya

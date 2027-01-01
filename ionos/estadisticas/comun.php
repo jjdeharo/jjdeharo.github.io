@@ -22,7 +22,8 @@ function config(): array {
     return $c;
 }
 
-const VACIO = ['v' => [], 'p' => [], 't' => [], 'r' => [], 'n' => []];
+const VACIO = ['v' => [], 'p' => [], 't' => [], 'r' => [], 'n' => [], 'a' => [], 's' => []];
+const DESDE_ADR44 = '2027-01-02';   // primer día entero con las sumas de las visitas que abren algo y de las búsquedas sin resultado
 
 function archivo_dia(string $fecha): string {
     return DATOS . '/' . $fecha . '.json';
@@ -30,7 +31,8 @@ function archivo_dia(string $fecha): string {
 
 /**
  * Lee el día (UTC) $fecha: ['v' => [hora => n], 'p' => [ruta => [hora => n]], 't' => [ruta => título],
- * 'r' => [recurso => [hora => n]], 'n' => [recurso => nombre]].
+ * 'r' => [recurso => [hora => n]], 'n' => [recurso => nombre], 'a' => [hora => visitas que abren algo],
+ * 's' => [hora => visitas con una búsqueda sin resultado]].
  */
 function leer_dia(string $fecha): array {
     $f = archivo_dia($fecha);
@@ -47,7 +49,7 @@ function leer_dia(string $fecha): array {
 }
 
 /** Suma una visita nueva, una página vista y/o un recurso abierto, leyendo y escribiendo dentro del mismo bloqueo. */
-function sumar(string $ruta, bool $visita, string $titulo, string $recurso = '', string $nombre = ''): void {
+function sumar(string $ruta, bool $visita, string $titulo, string $recurso = '', string $nombre = '', bool $abre = false, bool $sin = false): void {
     if (!is_dir(DATOS)) {
         mkdir(DATOS, 0755, true);
     }
@@ -79,6 +81,11 @@ function sumar(string $ruta, bool $visita, string $titulo, string $recurso = '',
         $d['r'][$recurso][$hora] = ($d['r'][$recurso][$hora] ?? 0) + 1;
         if ($nombre !== '') {
             $d['n'][$recurso] = $nombre;
+        }
+    }
+    foreach (['a' => $abre, 's' => $sin] as $k => $si) {
+        if ($si) {
+            $d[$k][$hora] = ($d[$k][$hora] ?? 0) + 1;
         }
     }
     rewind($fp);

@@ -818,6 +818,7 @@
     contenido.dataset.lengua = LANG;
     medir();
   }
+  let sinNada = 0;
   function verBusqueda(texto) {
     const { halladas, parecidas } = buscar(texto), hallados = buscarArticulos(texto), cercanas = parecidas.filter((f) => buscarEn[lugar(f)]);
     const leidosDentro = buscarDentro(texto), soloDentro = leidosDentro.filter((x) => !halladas.includes(x.d.f)).length, abiertosDentro = buscarEn.biblioteca ? leidosDentro : [];
@@ -849,6 +850,9 @@
       ...(abiertosDentro.length ? [titular(T('lec_dentro'), abiertosDentro.length), rejilla(abiertosDentro.map(tarjetaDocumento), 'hallados')] : []),
       ...(leidos.length ? [...(ambos ? [titular(T('articulos_blog'), leidos.length)] : []), rejilla(leidos.map(tarjeta), 'articulos')] : []), plano(CONSERJERIA, con));
     document.title = `${rotulo}. Escuela Bilateria`;
+    // Si no hay nada, ni siquiera parecido o en lo que no está marcado, y se deja de escribir, suma como búsqueda sin resultado (ADR 44)
+    clearTimeout(sinNada);
+    if (!n && !ocultos && !cercanas.length && texto.trim().length > 2) sinNada = setTimeout(() => { if (hecha.texto === texto && HASH().startsWith('#buscar=')) window.contarSinResultado(); }, 2000);
   }
 
   // Compartir: de una aplicación, su dirección; de una noticia, la del Diario, porque aquí solo está el número del día;
@@ -1786,6 +1790,7 @@
     if (e.defaultPrevented || (e.type === 'auxclick' && e.button !== 1)) return;
     const a = e.target.closest?.('a'), f = a?.matches('.abrir') ? a.closest('.app[data-id]') : a?.matches('#ficha .ficha-botones a[target=_blank]') && fichas.find((x) => x.dataset.id === ficha.dataset.id);
     if (f) window.contarRecurso(f.dataset.id, f.querySelector('strong')?.textContent || '');
+    else if (a && /^https?:$/.test(a.protocol) && a.host !== location.host) window.contarSalida(); // el blog, un grupo, Amazon… (ADR 44)
   };
   addEventListener('click', abrirRecurso);
   addEventListener('auxclick', abrirRecurso);
