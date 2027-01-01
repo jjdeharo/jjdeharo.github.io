@@ -1662,5 +1662,165 @@
     ]
    ]
   }
+ },
+ "meiosis": {
+  "es": {
+   "yt": "M3WmYcAXzos",
+   "titulo": "La meiosis: por qué dos hermanos no son iguales",
+   "segundos": 1033,
+   "capitulos": [
+    [
+     0,
+     "Por qué dos hermanos no son iguales"
+    ],
+    [
+     51,
+     "La mitad de los cromosomas"
+    ],
+    [
+     138,
+     "Cromosomas homólogos"
+    ],
+    [
+     199,
+     "Los homólogos se emparejan"
+    ],
+    [
+     261,
+     "El sobrecruzamiento"
+    ],
+    [
+     320,
+     "Metafase I: el reparto al azar"
+    ],
+    [
+     375,
+     "La primera división"
+    ],
+    [
+     419,
+     "La segunda división"
+    ],
+    [
+     461,
+     "Mitosis y meiosis"
+    ],
+    [
+     518,
+     "Óvulos y espermatozoides"
+    ],
+    [
+     575,
+     "Cuando el reparto falla"
+    ],
+    [
+     665,
+     "El plátano y la mula"
+    ],
+    [
+     724,
+     "Mendel y la meiosis"
+    ],
+    [
+     770,
+     "Dos hermanos"
+    ],
+    [
+     831,
+     "Para qué sirve el sexo"
+    ],
+    [
+     903,
+     "El origen de la meiosis"
+    ],
+    [
+     962,
+     "Una copia, dos repartos, cuatro células"
+    ],
+    [
+     988,
+     "Fuentes y créditos"
+    ]
+   ]
+  },
+  "ca": {
+   "yt": "rhzcCZGqhTg",
+   "titulo": "La meiosi: per què dos germans no són iguals",
+   "segundos": 1019,
+   "capitulos": [
+    [
+     0,
+     "Per què dos germans no són iguals"
+    ],
+    [
+     56,
+     "La meitat dels cromosomes"
+    ],
+    [
+     140,
+     "Cromosomes homòlegs"
+    ],
+    [
+     194,
+     "Els homòlegs s'aparellen"
+    ],
+    [
+     252,
+     "L'entrecreuament"
+    ],
+    [
+     312,
+     "Metafase I: el repartiment a l'atzar"
+    ],
+    [
+     365,
+     "La primera divisió"
+    ],
+    [
+     410,
+     "La segona divisió"
+    ],
+    [
+     452,
+     "Mitosi i meiosi"
+    ],
+    [
+     504,
+     "Òvuls i espermatozoides"
+    ],
+    [
+     563,
+     "Quan el repartiment falla"
+    ],
+    [
+     647,
+     "El plàtan i la mula"
+    ],
+    [
+     705,
+     "Mendel i la meiosi"
+    ],
+    [
+     751,
+     "Dos germans"
+    ],
+    [
+     814,
+     "Per a què serveix el sexe"
+    ],
+    [
+     886,
+     "L'origen de la meiosi"
+    ],
+    [
+     947,
+     "Una còpia, dos repartiments, quatre cèl·lules"
+    ],
+    [
+     975,
+     "Fonts i crèdits"
+    ]
+   ]
+  }
  }
 }

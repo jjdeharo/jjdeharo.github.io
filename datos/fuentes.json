@@ -6119,5 +6119,418 @@
     "en": "Bacterial FtsZ and tubulin are shown with their real structures, one on top of the other, which reveals that they descend from the same protein."
    }
   ]
+ },
+ "meiosis": {
+  "secciones": [
+   {
+    "titulo": {
+     "es": "Libro de texto en abierto",
+     "ca": "Llibre de text en obert",
+     "gl": "Libro de texto en aberto",
+     "eu": "Testuliburu irekia",
+     "en": "Open textbook"
+    },
+    "citas": [
+     {
+      "es": "OpenStax, <i>Biology 2e</i>. Secciones: <a href=\"https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis\">11.1</a>, <a href=\"https://openstax.org/books/biology-2e/pages/11-2-sexual-reproduction\">11.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/32-1-reproductive-development-and-structure\">32.1</a>.",
+      "ca": "OpenStax, <i>Biology 2e</i>. Seccions: <a href=\"https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis\">11.1</a>, <a href=\"https://openstax.org/books/biology-2e/pages/11-2-sexual-reproduction\">11.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/32-1-reproductive-development-and-structure\">32.1</a>.",
+      "gl": "OpenStax, <i>Biology 2e</i>. Seccións: <a href=\"https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis\">11.1</a>, <a href=\"https://openstax.org/books/biology-2e/pages/11-2-sexual-reproduction\">11.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/32-1-reproductive-development-and-structure\">32.1</a>.",
+      "eu": "OpenStax, <i>Biology 2e</i>. Atalak: <a href=\"https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis\">11.1</a>, <a href=\"https://openstax.org/books/biology-2e/pages/11-2-sexual-reproduction\">11.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/32-1-reproductive-development-and-structure\">32.1</a>.",
+      "en": "OpenStax, <i>Biology 2e</i>. Sections: <a href=\"https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis\">11.1</a>, <a href=\"https://openstax.org/books/biology-2e/pages/11-2-sexual-reproduction\">11.2</a>, <a href=\"https://openstax.org/books/biology-2e/pages/32-1-reproductive-development-and-structure\">32.1</a>."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "La historia",
+     "ca": "La història",
+     "gl": "A historia",
+     "eu": "Historia",
+     "en": "The history"
+    },
+    "citas": [
+     {
+      "es": "Weismann, A. (1887). <a href=\"https://www.gutenberg.org/files/48132/48132-h/48132-h.htm\">On the number of polar bodies and their significance in heredity</a>, ensayo VI de <i>Essays upon Heredity and Kindred Biological Problems</i>, en la traducción inglesa de 1889.",
+      "ca": "Weismann, A. (1887). <a href=\"https://www.gutenberg.org/files/48132/48132-h/48132-h.htm\">On the number of polar bodies and their significance in heredity</a>, assaig VI d’<i>Essays upon Heredity and Kindred Biological Problems</i>, en la traducció anglesa del 1889.",
+      "gl": "Weismann, A. (1887). <a href=\"https://www.gutenberg.org/files/48132/48132-h/48132-h.htm\">On the number of polar bodies and their significance in heredity</a>, ensaio VI de <i>Essays upon Heredity and Kindred Biological Problems</i>, na tradución inglesa de 1889.",
+      "eu": "Weismann, A. (1887). <a href=\"https://www.gutenberg.org/files/48132/48132-h/48132-h.htm\">On the number of polar bodies and their significance in heredity</a>, <i>Essays upon Heredity and Kindred Biological Problems</i> liburuko VI. saiakera, 1889ko ingelesezko itzulpenean.",
+      "en": "Weismann, A. (1887). <a href=\"https://www.gutenberg.org/files/48132/48132-h/48132-h.htm\">On the number of polar bodies and their significance in heredity</a>, essay VI of <i>Essays upon Heredity and Kindred Biological Problems</i>, in the English translation of 1889."
+     },
+     {
+      "es": "Wilson, E. B. (1900). <a href=\"https://archive.org/details/cellindevelopmen00wilsrich\">The Cell in Development and Inheritance</a>, 2.ª edición, capítulo V.",
+      "ca": "Wilson, E. B. (1900). <a href=\"https://archive.org/details/cellindevelopmen00wilsrich\">The Cell in Development and Inheritance</a>, 2a edició, capítol V.",
+      "gl": "Wilson, E. B. (1900). <a href=\"https://archive.org/details/cellindevelopmen00wilsrich\">The Cell in Development and Inheritance</a>, 2.ª edición, capítulo V.",
+      "eu": "Wilson, E. B. (1900). <a href=\"https://archive.org/details/cellindevelopmen00wilsrich\">The Cell in Development and Inheritance</a>, 2. argitalpena, V. kapitulua.",
+      "en": "Wilson, E. B. (1900). <a href=\"https://archive.org/details/cellindevelopmen00wilsrich\">The Cell in Development and Inheritance</a>, 2nd edition, chapter V."
+     },
+     "Sturtevant, A. H. (1913). <a href=\"https://www.nature.com/scitable/content/16655/Sturtevant_1913.pdf\">The linear arrangement of six sex-linked factors in Drosophila, as shown by their mode of association</a>. <i>Journal of Experimental Zoology</i>, <i>14</i>, 43–59.",
+     {
+      "es": "Hamoir, G. (1992). <a href=\"https://ijdb.ehu.eus/article/1627480\">The discovery of meiosis by E. Van Beneden, a breakthrough in the morphological phase of heredity</a>. <i>International Journal of Developmental Biology</i>, <i>36</i>, 9–15. De aquí sale lo que vio Van Beneden en 1883.",
+      "ca": "Hamoir, G. (1992). <a href=\"https://ijdb.ehu.eus/article/1627480\">The discovery of meiosis by E. Van Beneden, a breakthrough in the morphological phase of heredity</a>. <i>International Journal of Developmental Biology</i>, <i>36</i>, 9–15. D’aquí surt el que va veure Van Beneden el 1883.",
+      "gl": "Hamoir, G. (1992). <a href=\"https://ijdb.ehu.eus/article/1627480\">The discovery of meiosis by E. Van Beneden, a breakthrough in the morphological phase of heredity</a>. <i>International Journal of Developmental Biology</i>, <i>36</i>, 9–15. De aquí sae o que viu Van Beneden en 1883.",
+      "eu": "Hamoir, G. (1992). <a href=\"https://ijdb.ehu.eus/article/1627480\">The discovery of meiosis by E. Van Beneden, a breakthrough in the morphological phase of heredity</a>. <i>International Journal of Developmental Biology</i>, <i>36</i>, 9–15. Hortik dator Van Benedenek 1883an ikusi zuena.",
+      "en": "Hamoir, G. (1992). <a href=\"https://ijdb.ehu.eus/article/1627480\">The discovery of meiosis by E. Van Beneden, a breakthrough in the morphological phase of heredity</a>. <i>International Journal of Developmental Biology</i>, <i>36</i>, 9–15. The source for what Van Beneden saw in 1883."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Bases de datos",
+     "ca": "Bases de dades",
+     "gl": "Bases de datos",
+     "eu": "Datu-baseak",
+     "en": "Databases"
+    },
+    "citas": [
+     {
+      "es": "NCBI: el gen <a href=\"https://www.ncbi.nlm.nih.gov/gene/28\">ABO</a>, del grupo sanguíneo, y la letra que le falta al alelo 0 más frecuente (<a href=\"https://www.ncbi.nlm.nih.gov/snp/rs8176719\">rs8176719</a>).",
+      "ca": "NCBI: el gen <a href=\"https://www.ncbi.nlm.nih.gov/gene/28\">ABO</a>, del grup sanguini, i la lletra que li falta a l’al·lel 0 més freqüent (<a href=\"https://www.ncbi.nlm.nih.gov/snp/rs8176719\">rs8176719</a>).",
+      "gl": "NCBI: o xene <a href=\"https://www.ncbi.nlm.nih.gov/gene/28\">ABO</a>, do grupo sanguíneo, e a letra que lle falta ao alelo 0 máis frecuente (<a href=\"https://www.ncbi.nlm.nih.gov/snp/rs8176719\">rs8176719</a>).",
+      "eu": "NCBI: odol-taldearen <a href=\"https://www.ncbi.nlm.nih.gov/gene/28\">ABO</a> genea, eta 0 alelo ohikoenari falta zaion letra (<a href=\"https://www.ncbi.nlm.nih.gov/snp/rs8176719\">rs8176719</a>).",
+      "en": "NCBI: the <a href=\"https://www.ncbi.nlm.nih.gov/gene/28\">ABO</a> blood group gene and the letter missing from the most common O allele (<a href=\"https://www.ncbi.nlm.nih.gov/snp/rs8176719\">rs8176719</a>)."
+     },
+     {
+      "es": "UCSC: la longitud de los cromosomas humanos (<a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.chrom.sizes\">GRCh38</a>) y sus bandas (<a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/cytoBandIdeo.txt.gz\">cytoBandIdeo</a>). <a href=\"https://www.ncbi.nlm.nih.gov/grc/human\">Genome Reference Consortium</a>: las regiones comunes de la X y la Y.",
+      "ca": "UCSC: la longitud dels cromosomes humans (<a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.chrom.sizes\">GRCh38</a>) i les seves bandes (<a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/cytoBandIdeo.txt.gz\">cytoBandIdeo</a>). <a href=\"https://www.ncbi.nlm.nih.gov/grc/human\">Genome Reference Consortium</a>: les regions comunes de la X i la Y.",
+      "gl": "UCSC: a lonxitude dos cromosomas humanos (<a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.chrom.sizes\">GRCh38</a>) e as súas bandas (<a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/cytoBandIdeo.txt.gz\">cytoBandIdeo</a>). <a href=\"https://www.ncbi.nlm.nih.gov/grc/human\">Genome Reference Consortium</a>: as rexións comúns da X e a Y.",
+      "eu": "UCSC: giza kromosomen luzera (<a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.chrom.sizes\">GRCh38</a>) eta haien bandak (<a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/cytoBandIdeo.txt.gz\">cytoBandIdeo</a>). <a href=\"https://www.ncbi.nlm.nih.gov/grc/human\">Genome Reference Consortium</a>: X eta Y kromosomen eskualde komunak.",
+      "en": "UCSC: the lengths of the human chromosomes (<a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.chrom.sizes\">GRCh38</a>) and their bands (<a href=\"https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/cytoBandIdeo.txt.gz\">cytoBandIdeo</a>). <a href=\"https://www.ncbi.nlm.nih.gov/grc/human\">Genome Reference Consortium</a>: the regions shared by X and Y."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Estructuras dibujadas, del Protein Data Bank",
+     "ca": "Estructures dibuixades, del Protein Data Bank",
+     "gl": "Estruturas debuxadas, do Protein Data Bank",
+     "eu": "Marraztutako egiturak, Protein Data Bank-ekoak",
+     "en": "Protein Data Bank structures used in the drawings"
+    },
+    "citas": [
+     {
+      "es": "<a href=\"https://www.rcsb.org/structure/5H1B\">5H1B</a> (la RAD51 humana sobre ADN; Xu y otros, 2017); <a href=\"https://www.rcsb.org/structure/3CMW\">3CMW</a> (la RecA de una bacteria sobre ADN; Chen y otros, 2008); <a href=\"https://www.rcsb.org/structure/8URU\">8URU</a> (la Spo11 de la levadura, que corta el ADN; Yu y otros, 2025); <a href=\"https://www.rcsb.org/structure/1T4G\">1T4G</a> (la RadA de una arquea; Wu y otros, 2004); <a href=\"https://www.rcsb.org/structure/2Q2E\">2Q2E</a> (la topoisomerasa VI de una arquea, pariente de Spo11; Corbett y otros, 2007).",
+      "ca": "<a href=\"https://www.rcsb.org/structure/5H1B\">5H1B</a> (la RAD51 humana sobre DNA; Xu i altres, 2017); <a href=\"https://www.rcsb.org/structure/3CMW\">3CMW</a> (la RecA d’un bacteri sobre DNA; Chen i altres, 2008); <a href=\"https://www.rcsb.org/structure/8URU\">8URU</a> (la Spo11 del llevat, que talla el DNA; Yu i altres, 2025); <a href=\"https://www.rcsb.org/structure/1T4G\">1T4G</a> (la RadA d’un arqueu; Wu i altres, 2004); <a href=\"https://www.rcsb.org/structure/2Q2E\">2Q2E</a> (la topoisomerasa VI d’un arqueu, parenta de Spo11; Corbett i altres, 2007).",
+      "gl": "<a href=\"https://www.rcsb.org/structure/5H1B\">5H1B</a> (a RAD51 humana sobre ADN; Xu e outros, 2017); <a href=\"https://www.rcsb.org/structure/3CMW\">3CMW</a> (a RecA dunha bacteria sobre ADN; Chen e outros, 2008); <a href=\"https://www.rcsb.org/structure/8URU\">8URU</a> (a Spo11 do lévedo, que corta o ADN; Yu e outros, 2025); <a href=\"https://www.rcsb.org/structure/1T4G\">1T4G</a> (a RadA dunha arquea; Wu e outros, 2004); <a href=\"https://www.rcsb.org/structure/2Q2E\">2Q2E</a> (a topoisomerase VI dunha arquea, parente de Spo11; Corbett e outros, 2007).",
+      "eu": "<a href=\"https://www.rcsb.org/structure/5H1B\">5H1B</a> (giza RAD51, DNAren gainean; Xu eta beste batzuk, 2017); <a href=\"https://www.rcsb.org/structure/3CMW\">3CMW</a> (bakterio baten RecA, DNAren gainean; Chen eta beste batzuk, 2008); <a href=\"https://www.rcsb.org/structure/8URU\">8URU</a> (legamiaren Spo11, DNA mozten duena; Yu eta beste batzuk, 2025); <a href=\"https://www.rcsb.org/structure/1T4G\">1T4G</a> (arkeo baten RadA; Wu eta beste batzuk, 2004); <a href=\"https://www.rcsb.org/structure/2Q2E\">2Q2E</a> (arkeo baten VI topoisomerasa, Spo11ren ahaidea; Corbett eta beste batzuk, 2007).",
+      "en": "<a href=\"https://www.rcsb.org/structure/5H1B\">5H1B</a> (human RAD51 on DNA; Xu et al., 2017); <a href=\"https://www.rcsb.org/structure/3CMW\">3CMW</a> (RecA from a bacterium on DNA; Chen et al., 2008); <a href=\"https://www.rcsb.org/structure/8URU\">8URU</a> (yeast Spo11, which cuts DNA; Yu et al., 2025); <a href=\"https://www.rcsb.org/structure/1T4G\">1T4G</a> (RadA from an archaeon; Wu et al., 2004); <a href=\"https://www.rcsb.org/structure/2Q2E\">2Q2E</a> (topoisomerase VI from an archaeon, a relative of Spo11; Corbett et al., 2007)."
+     }
+    ]
+   }
+  ],
+  "articulos": [
+   {
+    "doi": "10.3390/biom15040478",
+    "cita": "Antinozzi, C., Di Luigi, L., Sireno, L., Caporossi, D., Dimauro, I. y Sgrò, P. (2025). Protective Role of Physical Activity and Antioxidant Systems During Spermatogenesis. <i>Biomolecules</i>, <i>15</i>(4), 478.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/s41572-019-0143-7",
+    "cita": "Antonarakis, S. E., Skotko, B. G., Rafii, M. S., Strydom, A., Pape, S. E., Bianchi, D. W., Sherman, S. L. y Reeves, R. H. (2020). Down syndrome. <i>Nature Reviews Disease Primers</i>, <i>6</i>(1), 9.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1093/humupd/dmr039",
+    "cita": "Baerwald, A. R., Adams, G. P. y Pierson, R. A. (2012). Ovarian antral folliculogenesis during the human menstrual cycle: a review. <i>Human Reproduction Update</i>, <i>18</i>(1), 73–91.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/s1097-2765(00)00098-8",
+    "cita": "Baudat, F., Manova, K., Yuen, J. P., Jasin, M. y Keeney, S. (2000). Chromosome Synapsis Defects and Sexually Dimorphic Meiotic Progression in Mice Lacking Spo11. <i>Molecular Cell</i>, <i>6</i>(5), 989–998.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/386414a0",
+    "cita": "Bergerat, A., de Massy, B., Gadelle, D., Varoutas, P.-C., Nicolas, A. y Forterre, P. (1997). An atypical topoisomerase II from archaea with implications for meiotic recombination. <i>Nature</i>, <i>386</i>(6623), 414–417.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.cub.2015.12.073",
+    "cita": "Burkhardt, S., Borsos, M., Szydlowska, A., Godwin, J., Williams, S. A., Cohen, P. E., Hirota, T., Saitou, M. y Tachibana-Konwalski, K. (2016). Chromosome Cohesion Established by Rec8-Cohesin in Fetal Oocytes Is Maintained without Detectable Turnover in Oocytes Arrested for Months in Mice. <i>Current Biology</i>, <i>26</i>(5), 678–685.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1086/350680",
+    "cita": "Churchill, F. B. (1970). Hertwig, Weismann, and the Meaning of Reduction Division circa 1890. <i>Isis</i>, <i>61</i>(4), 429–457.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/ng.3068",
+    "cita": "Cole, F., Baudat, F., Grey, C., Keeney, S., de Massy, B. y Jasin, M. (2014). Mouse tetrad analysis provides insights into recombination mechanisms and hotspot evolutionary dynamics. <i>Nature Genetics</i>, <i>46</i>(10), 1072–1080.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/s0092-8674(00)81481-6",
+    "cita": "Dernburg, A. F., McDonald, K., Moulder, G., Barstead, R., Dresser, M. y Villeneuve, A. M. (1998). Meiotic Recombination in C. elegans Initiates by a Conserved Mechanism and Is Dispensable for Homologous Chromosome Synapsis. <i>Cell</i>, <i>94</i>(3), 387–398.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1002/evl3.1",
+    "cita": "Gibson, A. K., Delph, L. F. y Lively, C. M. (2017). The two-fold cost of sex: Experimental evidence from a natural system. <i>Evolution Letters</i>, <i>1</i>(1), 6–15.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1083/jcb.118.1.23",
+    "cita": "Goday, C., González-García, J. M., Esteban, M. R., Giovinazzo, G. y Pimpinelli, S. (1992). Kinetochores and chromatin diminution in early embryos of Parascaris univalens. <i>The Journal of Cell Biology</i>, <i>118</i>(1), 23–32.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1371/journal.pone.0085075",
+    "cita": "Gruhn, J. R., Rubio, C., Broman, K. W., Hunt, P. A. y Hassold, T. (2013). Cytological Studies of Human Meiosis: Sex-Specific Differences in Recombination Originate at, or Prior to, Establishment of Double-Strand Breaks. <i>PLoS ONE</i>, <i>8</i>(12), e85075.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.aav7321",
+    "cita": "Gruhn, J. R., Zielinska, A. P., Shukla, V., Blanshard, R., Capalbo, A., Cimadomo, D., Nikiforov, D., Chan, A. C.-H., Newnham, L. J., Vogel, I., Scarica, C., Krapchev, M., Taylor, D., Kristensen, S. G., Cheng, J., Ernst, E., Bjørn, A.-M. B., Colmorn, L. B., Blayney, M., … Hoffmann, E. R. (2019). Chromosome errors in human eggs shape natural fertility over reproductive life span. <i>Science</i>, <i>365</i>(6460), 1466–1469.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1093/aob/mcm191",
+    "cita": "Heslop-Harrison, J. S. y Schwarzacher, T. (2007). Domestication, Genomics and the Future for Banana. <i>Annals of Botany</i>, <i>100</i>(5), 1073–1084.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1007/s00439-014-1420-x",
+    "cita": "Hook, E. B. y Warburton, D. (2014). Turner syndrome revisited: review of new data supports the hypothesis that all viable 45,X cases are cryptic mosaics with a rescue cell line, implying an origin by mitotic loss. <i>Human Genetics</i>, <i>133</i>(4), 417–424.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1111/gtc.12652",
+    "cita": "Ishiguro, K. (2019). The cohesin complex in mammalian meiosis. <i>Genes to Cells</i>, <i>24</i>(1), 6–30.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1046/j.1469-1809.1997.6160471.x",
+    "cita": "Jacobs, P., Dalton, P., James, R., Mosse, K., Power, M., Robinson, D. y Skuse, D. (1997). Turner syndrome: a cytogenetic and molecular study. <i>Annals of Human Genetics</i>, <i>61</i>(6), 471–483.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1095/biolreprod29.1.207",
+    "cita": "Johnson, L., Petty, C. S. y Neaves, W. B. (1983). Further Quantification of Human Spermatogenesis: Germ Cell Loss During Postprophase of Meiosis and its Relationship to Daily Sperm Production. <i>Biology of Reproduction</i>, <i>29</i>(1), 207–215.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41588-020-00755-1",
+    "cita": "Jonsson, H., Magnusdottir, E., Eggertsson, H. P., Stefansson, O. A., Arnadottir, G. A., Eiriksson, O., Zink, F., Helgason, E. A., Jonsdottir, I., Gylfason, A., Jonasdottir, A., Jonasdottir, A., Beyter, D., Steingrimsdottir, T., Norddahl, G. L., Magnusson, O. T., Masson, G., Halldorsson, B. V., Thorsteinsdottir, U., … Stefansson, K. (2021). Differences between germline genomes of monozygotic twins. <i>Nature Genetics</i>, <i>53</i>(1), 27–34.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.tree.2011.09.016",
+    "cita": "Lehtonen, J., Jennions, M. D. y Kokko, H. (2012). The many costs of sex. <i>Trends in Ecology &amp; Evolution</i>, <i>27</i>(3), 172–178.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.0604232103",
+    "cita": "Lin, Z., Kong, H., Nei, M. y Ma, H. (2006). Origins and evolution of the <i>recA</i> / <i>RAD51</i> gene family: Evidence for ancient gene duplication and endosymbiotic gene transfer. <i>Proceedings of the National Academy of Sciences</i>, <i>103</i>(27), 10328–10333.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1083/jcb.200604140",
+    "cita": "Madgwick, S., Hansen, D. V., Levasseur, M., Jackson, P. K. y Jones, K. T. (2006). Mouse Emi2 is required to enter meiosis II by reestablishing cyclin B1 during interkinesis. <i>The Journal of Cell Biology</i>, <i>174</i>(6), 791–801.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1371/journal.pone.0002879",
+    "cita": "Malik, S.-B., Pightling, A. W., Stefaniak, L. M., Schurko, A. M. y Logsdon, J. M. (2008). An Expanded Inventory of Conserved Meiotic Genes Provides Evidence for Sex in Trichomonas vaginalis. <i>PLoS ONE</i>, <i>3</i>(8), e2879.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.2174/138920207780368141",
+    "cita": "Mangs, A. H. y Morris, B. (2007). The Human Pseudoautosomal Region (PAR): Origin, Function and Future. <i>Current Genomics</i>, <i>8</i>(2), 129–136.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nature17143",
+    "cita": "McDonald, M. J., Rice, D. P. y Desai, M. M. (2016). Sex speeds adaptation by altering the dynamics of molecular evolution. <i>Nature</i>, <i>531</i>(7593), 233–236.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.279.5352.876",
+    "cita": "McKim, K. S., Green-Marroquin, B. L., Sekelsky, J. J., Chin, G., Steinberg, C., Khodosh, R. y Hawley, R. S. (1998). Meiotic Synapsis in the Absence of Recombination. <i>Science</i>, <i>279</i>(5352), 876–878.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.1206360",
+    "cita": "Morran, L. T., Schmidt, O. G., Gelarden, I. A., Parrish, R. C., II y Lively, C. M. (2011). Running with the Red Queen: Host-Parasite Coevolution Selects for Biparental Sex. <i>Science</i>, <i>333</i>(6039), 216–218.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1136/jms.9.1.2",
+    "cita": "Morris, J. K., Mutton, D. E. y Alberman, E. (2002). Revised estimates of the maternal age specific live birth prevalence of Down's syndrome. <i>Journal of Medical Screening</i>, <i>9</i>(1), 2–6.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nrg3245",
+    "cita": "Nagaoka, S. I., Hassold, T. J. y Hunt, P. A. (2012). Human aneuploidy: mechanisms and new insights into an age-old problem. <i>Nature Reviews Genetics</i>, <i>13</i>(7), 493–504.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1210/jcem-59-4-756",
+    "cita": "Neaves, W. B., Johnson, L., Porter, J. C., Parker, C. R., Jr. y Petty, C. S. (1984). Leydig Cell Numbers, Daily Sperm Production, and Serum Gonadotropin Levels in Aging Men. <i>The Journal of Clinical Endocrinology &amp; Metabolism</i>, <i>59</i>(4), 756–763.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/ng.3306",
+    "cita": "Ottolini, C. S., Newnham, L. J., Capalbo, A., Natesan, S. A., Joshi, H. A., Cimadomo, D., Griffin, D. K., Sage, K., Summers, M. C., Thornhill, A. R., Housworth, E., Herbert, A. D., Rienzi, L., Ubaldi, F. M., Handyside, A. H. y Hoffmann, E. R. (2015). Genome-wide maps of recombination and chromosome segregation in human oocytes and embryos show selection for maternal recombination rates. <i>Nature Genetics</i>, <i>47</i>(7), 727–735.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.1256442",
+    "cita": "Pratto, F., Brick, K., Khil, P., Smagulova, F., Petukhova, G. V. y Camerini-Otero, R. D. (2014). Recombination initiation maps of individual human genomes. <i>Science</i>, <i>346</i>(6211), 1256442.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1371/journal.pgen.1002790",
+    "cita": "Qiao, H., Chen, J. K., Reynolds, A., Höög, C., Paddy, M. y Hunter, N. (2012). Interplay between Synaptonemal Complex, Homologous Recombination, and Centromeres during Mammalian Meiosis. <i>PLoS Genetics</i>, <i>8</i>(6), e1002790.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1126/science.aad5309",
+    "cita": "Robert, T., Nore, A., Brun, C., Maffre, C., Crimi, B., Guichard, V., Bourbon, H. M. y de Massy, B. (2016). The TopoVIB-Like protein family is required for meiotic DNA double-strand break formation. <i>Science</i>, <i>351</i>(6276), 943–949.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/s1097-2765(00)00097-6",
+    "cita": "Romanienko, P. J. y Camerini-Otero, R. D. (2000). The Mouse Spo11 Gene Is Required for Meiotic Chromosome Synapsis. <i>Molecular Cell</i>, <i>6</i>(5), 975–987.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.1501725112",
+    "cita": "Speijer, D., Lukeš, J. y Eliáš, M. (2015). Sex is a ubiquitous, ancient, and inherent attribute of eukaryotic life. <i>Proceedings of the National Academy of Sciences</i>, <i>112</i>(29), 8827–8834.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1371/journal.pone.0115099",
+    "cita": "Srinivasan, D. G., Abdelhady, A. y Stern, D. L. (2014). Gene Expression Analysis of Parthenogenetic Embryonic Development of the Pea Aphid, Acyrthosiphon pisum, Suggests That Aphid Parthenogenesis Evolved from Meiotic Oogenesis. <i>PLoS ONE</i>, <i>9</i>(12), e115099.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1371/journal.pone.0061746",
+    "cita": "Steiner, C. C. y Ryder, O. A. (2013). Characterization of Prdm9 in Equids and Sterility in Mules. <i>PLoS ONE</i>, <i>8</i>(4), e61746.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/s41598-020-67116-0",
+    "cita": "Tanno, N., Kuninaka, S., Fujimura, S., Takemoto, K., Okamura, K., Takeda, N., Araki, K., Araki, M., Saya, H. y Ishiguro, K.-I. (2020). Phosphorylation of the Anaphase Promoting Complex activator FZR1/CDH1 is required for Meiosis II entry in mouse male germ cell. <i>Scientific Reports</i>, <i>10</i>(1), 10094.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1371/journal.pone.0096710",
+    "cita": "Tsutsumi, M., Fujiwara, R., Nishizawa, H., Ito, M., Kogo, H., Inagaki, H., Ohye, T., Kato, T., Fujii, T. y Kurahashi, H. (2014). Age-Related Decrease of Meiotic Cohesins in Human Oocytes. <i>PLoS ONE</i>, <i>9</i>(5), e96710.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1371/journal.pgen.0020041",
+    "cita": "Visscher, P. M., Medland, S. E., Ferreira, M. A. R., Morley, K. I., Zhu, G., Cornes, B. K., Montgomery, G. W. y Martin, N. G. (2006). Assumption-Free Estimation of Heritability from Genome-Wide Identity-by-Descent Sharing between Full Siblings. <i>PLoS Genetics</i>, <i>2</i>(3), e41.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.7554/elife.04637",
+    "cita": "Williams, A. L., Genovese, G., Dyer, T., Altemose, N., Truax, K., Jun, G., Patterson, N., Myers, S. R., Curran, J. E., Duggirala, R., Blangero, J., Reich, D., Przeworski, M. y T2D-GENES Consortium. (2015). Non-crossover gene conversions show strong GC bias and unexpected clustering in humans. <i>eLife</i>, <i>4</i>, e04637.",
+    "leido": "texto"
+   }
+  ],
+  "trabajo": [
+   [
+    {
+     "es": "Guion",
+     "ca": "Guió",
+     "gl": "Guión",
+     "eu": "Gidoia",
+     "en": "Script"
+    },
+    {
+     "es": "Claude Opus 5.6, revisado por Claude Fable 5.2",
+     "ca": "Claude Opus 5.6, revisat per Claude Fable 5.2",
+     "gl": "Claude Opus 5.6, revisado por Claude Fable 5.2",
+     "eu": "Claude Opus 5.6, Claude Fable 5.2k berrikusia",
+     "en": "Claude Opus 5.6, reviewed by Claude Fable 5.2"
+    }
+   ],
+   [
+    {
+     "es": "Dibujos y animación",
+     "ca": "Dibuixos i animació",
+     "gl": "Debuxos e animación",
+     "eu": "Marrazkiak eta animazioa",
+     "en": "Drawings and animation"
+    },
+    "Claude Opus 5.6"
+   ],
+   [
+    {
+     "es": "Revisión de las imágenes",
+     "ca": "Revisió de les imatges",
+     "gl": "Revisión das imaxes",
+     "eu": "Irudien berrikuspena",
+     "en": "Image review"
+    },
+    {
+     "es": "Otros agentes de Claude Opus 5.6, distintos de los que dibujaron",
+     "ca": "Altres agents de Claude Opus 5.6, diferents dels que van dibuixar",
+     "gl": "Outros axentes de Claude Opus 5.6, distintos dos que debuxaron",
+     "eu": "Claude Opus 5.6ren beste agente batzuk, marraztu zutenez bestelakoak",
+     "en": "Other Claude Opus 5.6 agents, not the ones that did the drawing"
+    }
+   ],
+   [
+    {
+     "es": "Música, compuesta por programa",
+     "ca": "Música, composta per programa",
+     "gl": "Música, composta por programa",
+     "eu": "Musika, programa bidez konposatua",
+     "en": "Music, composed by a program"
+    },
+    "Claude Opus 5.6"
+   ],
+   [
+    {
+     "es": "Voz",
+     "ca": "Veu",
+     "gl": "Voz",
+     "eu": "Ahotsa",
+     "en": "Voice"
+    },
+    "Gemini 3.8 Flash TTS"
+   ],
+   [
+    {
+     "es": "Traducción al catalán, automática y sin revisión profesional",
+     "ca": "Traducció al català, automàtica i sense revisió professional",
+     "gl": "Tradución ao catalán, automática e sen revisión profesional",
+     "eu": "Katalanerako itzulpena, automatikoa eta berrikuspen profesionalik gabea",
+     "en": "Automated translation into Catalan, without professional review"
+    },
+    {
+     "es": "Claude Opus 5.6, con una segunda lectura de GPT-6.2 Sol",
+     "ca": "Claude Opus 5.6, amb una segona lectura de GPT-6.2 Sol",
+     "gl": "Claude Opus 5.6, cunha segunda lectura de GPT-6.2 Sol",
+     "eu": "Claude Opus 5.6, GPT-6.2 Solen bigarren irakurketa batekin",
+     "en": "Claude Opus 5.6, with a second reading by GPT-6.2 Sol"
+    }
+   ]
+  ],
+  "detalles": [
+   {
+    "es": "En la música, cada cromosoma es una melodía en dos versiones: la de la madre la toca un bansuri, una flauta de bambú, y la del padre, un erhu, un violín chino. Cuando los cromosomas se cruzan, la melodía empieza con un instrumento y acaba con el otro.",
+    "ca": "En la música, cada cromosoma és una melodia en dues versions: la de la mare la toca un bansuri, una flauta de bambú, i la del pare, un erhu, un violí xinès. Quan els cromosomes s’encreuen, la melodia comença amb un instrument i acaba amb l’altre.",
+    "gl": "Na música, cada cromosoma é unha melodía en dúas versións: a da nai tócaa un bansuri, unha frauta de bambú, e a do pai, un erhu, un violín chinés. Cando os cromosomas se cruzan, a melodía comeza cun instrumento e acaba co outro.",
+    "eu": "Musikan, kromosoma bakoitza bi bertsiotako melodia bat da: amarena bansuri batek jotzen du, banbuzko flauta batek, eta aitarena erhu batek, txinatar biolin batek. Kromosomak gurutzatzen direnean, melodia musika-tresna batekin hasten da eta bestearekin amaitzen.",
+    "en": "In the music, each chromosome is a melody in two versions: the mother’s is played on a bansuri, a bamboo flute, and the father’s on an erhu, a Chinese fiddle. When the chromosomes cross over, the melody starts on one instrument and ends on the other."
+   },
+   {
+    "es": "La célula del dibujo tiene 6 cromosomas, y no 46, para que se puedan seguir uno a uno. Los trozos que se intercambian en el cruce son los mismos que llevan, al final, las cuatro células, todas distintas.",
+    "ca": "La cèl·lula del dibuix té 6 cromosomes, i no 46, perquè es puguin seguir un per un. Els trossos que s’intercanvien en l’encreuament són els mateixos que porten, al final, les quatre cèl·lules, totes diferents.",
+    "gl": "A célula do debuxo ten 6 cromosomas, e non 46, para que se poidan seguir un a un. Os anacos que se intercambian no cruzamento son os mesmos que levan, ao final, as catro células, todas distintas.",
+    "eu": "Marrazkiko zelulak 6 kromosoma ditu, eta ez 46, banan-banan jarraitu ahal izateko. Gurutzatzean trukatzen diren zatiak dira, amaieran, lau zelulek daramatzaten berberak, eta laurak desberdinak dira.",
+    "en": "The cell in the drawing has 6 chromosomes rather than 46, so that each one can be followed. The pieces swapped in the crossover are the same ones carried at the end by the four cells, all of them different."
+   },
+   {
+    "es": "La pregunta de los hermanos no es nueva: August Weismann ya usó en 1887 a los gemelos como argumento, en el ensayo en el que predijo que tenía que existir una división que redujera los cromosomas a la mitad.",
+    "ca": "La pregunta dels germans no és nova: August Weismann ja va fer servir els bessons com a argument el 1887, en l’assaig en què va predir que hi havia d’haver una divisió que reduís els cromosomes a la meitat.",
+    "gl": "A pregunta dos irmáns non é nova: August Weismann xa usou en 1887 os xemelgos como argumento, no ensaio en que predixo que tiña que existir unha división que reducise os cromosomas á metade.",
+    "eu": "Anai-arreben galdera ez da berria: August Weismannek 1887an jada bikiak erabili zituen argudio gisa, kromosomak erdira murriztuko zituen zatiketa bat egon behar zela iragarri zuen saiakeran.",
+    "en": "The question about siblings is not new: in 1887 August Weismann already used twins as an argument, in the essay where he predicted that there had to be a division that halved the chromosomes."
+   }
+  ]
  }
 }

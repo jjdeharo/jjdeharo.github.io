@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.86.0 · 2027-01-01
+
+- Vídeo nuevo en el salón de actos: «La meiosis», en castellano y en catalán, con su página de modelos y referencias en los cinco idiomas.
+
 ## 1.85.0 · 2027-01-01
 
 - Los animales de las aulas ya no están siempre: al entrar en una, sale el suyo una de cada tres veces. En la fachada no se ven. Con el enlace a la ficha de un animal, está en su aula.
