@@ -211,6 +211,8 @@ export function videosPaginas({ RAIZ, apps, temas, idiomas, version, astros }) {
     .replace(/(<span id="idioma-codigo"[^>]*>)ES/, `$1${l.toUpperCase()}`)
     .replace(/(<button type="button" id="tema" aria-label=")[^"]*/, `$1${esc(texto(l, 'ver_noche'))}`).replace('<span>Ver de noche</span>', `<span>${esc(texto(l, 'ver_noche'))}</span>`)
     .replace('<form role="search" id="buscador">', `<form role="search" id="buscador" action="/" data-lengua="${l}">`);
+  // Los temas y, dentro de cada uno, los vídeos, en el orden del libro de Biología (ADR 37)
+  const puesto = (id) => { const a = apps.find((x) => x.id === id); return a ? sala.apartados.findIndex(([x]) => `salon:${x}` === a.temas[0]) * 100 + a.lugar : 1e4; }, enOrden = Object.keys(datos).sort((a, b) => puesto(a) - puesto(b));
   const ruta = (id, l) => `videos/${id ? id + '/' : ''}${l === 'es' ? '' : l + '/'}`;
   const nombre = (id, l) => videos[id][deVideo(l)].titulo, enSuLengua = (l) => (l === deVideo(l) ? '' : ' lang="es"'), salon = (id, l) => `/?lang=${l}#salon/${apps.find((a) => a.id === id).temas[0].split(':')[1]}/${id}`;
   const marco = (id, l, titulo, descripcion, cuerpo, imagen) => `<!doctype html>
@@ -283,7 +285,7 @@ ${lista(v.articulos.map((a) => articulo(a, l)))}` : ''}`, `recursos/videos/${id}
   const general = (l) => marco('', l, T[l].como, { es: 'Qué modelos de IA intervienen en los vídeos de la Escuela Bilateria, cómo se hacen paso a paso y las fuentes de cada uno.', ca: 'Quins models d’IA intervenen en els vídeos de l’Escuela Bilateria, com es fan pas a pas i les fonts de cadascun.' , gl: 'Que modelos de IA interveñen nos vídeos da Escuela Bilateria, como se fan paso a paso e as fontes de cada un.', eu: 'Zer AA eredu erabiltzen diren Escuela Bilateriako bideoetan, nola egiten diren urratsez urrats eta bakoitzaren iturriak.', en: 'Which AI models are involved in the videos of Escuela Bilateria, how they are made step by step, and the sources for each one.' }[l],
     `${PROCESO[l](RECUENTO[l](c))}
 <ul class="fichas">
-${Object.keys(datos).reverse().map((id) => `<li><img src="/recursos/videos/${id}-${deVideo(l)}.webp" width="720" height="720" alt=""><a href="/${ruta(id, l)}"${enSuLengua(l)}>${esc(nombre(id, l))}</a><span>${T[l].min(videos[id][deVideo(l)].segundos)}</span></li>`).join('\n')}
+${enOrden.map((id) => `<li><img src="/recursos/videos/${id}-${deVideo(l)}.webp" width="720" height="720" alt=""><a href="/${ruta(id, l)}"${enSuLengua(l)}>${esc(nombre(id, l))}</a><span>${T[l].min(videos[id][deVideo(l)].segundos)}</span></li>`).join('\n')}
 </ul>`, 'recursos/og.png');
   const escribir = (f, html) => { const u = new URL(f + 'index.html', RAIZ); if (!fs.existsSync(u) || fs.readFileSync(u, 'utf8') !== html) { fs.mkdirSync(new URL('.', u), { recursive: true }); fs.writeFileSync(u, html); } };
   // Lo que falta por traducir: un texto con castellano y sin alguno de los otros idiomas

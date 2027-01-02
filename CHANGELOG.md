@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.89.1 · 2027-01-02
+
+- En el salón de actos, los temas y los vídeos van en el orden en que se estudian, no del más nuevo al más antiguo. También en la lista de «Cómo se hacen los vídeos».
+
 ## 1.89.0 · 2027-01-02
 
 - Vídeo nuevo en el salón de actos: «Bacterias y arqueas», en castellano y en catalán, con su página de modelos y referencias en los cinco idiomas.

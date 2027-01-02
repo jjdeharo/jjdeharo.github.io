@@ -255,6 +255,9 @@ for (const nav of (process.env.NAVEGADORES || 'chromium,firefox').split(',')) {
       await p.evaluate(() => va('salon')); await p.waitForTimeout(200);
       // por temas: todos los vídeos están en alguno, y la dirección de un tema abre solo ese
       const porTemas = await p.evaluate(async () => { const d = [...document.querySelectorAll('.temas-video .tema')], ultimo = d.at(-1); va('salon/' + ultimo.id.slice(9)); await new Promise((r) => setTimeout(r, 200)); return { suma: d.reduce((s, x) => s + parseInt(x.querySelector('small').textContent), 0), hay: document.querySelectorAll('.cartel-video').length, abiertos: d.filter((x) => x.open).length, el: ultimo.open }; });
+      // en el orden del libro de Biología (ADR 37), no por fecha
+      const orden = await p.evaluate(() => [...document.querySelectorAll('.cartel-video')].map((a) => a.getAttribute('href').split('/')[2])), debido = temas.find((t) => t.id === 'salon').apartados.flatMap(([x]) => JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos/catalogo.json'))).filter((a) => a.tipo === 'video' && a.temas[0] === `salon:${x}`).sort((a, b) => a.lugar - b.lugar).map((a) => a.id));
+      if (orden.join() !== debido.join()) mal(`salón: los vídeos no van en su orden: ${orden.join(', ')}`);
       const esperan = await p.evaluate((ya) => { const x = JSON.parse(document.querySelector('#aula-salon').dataset.proximos), d = document.querySelector('.temas-video .proximos'); return x.some((v) => ya.includes(v.id)) || (d?.querySelectorAll('li').length || 0) !== x.length || !!d?.querySelector('a'); }, Object.keys(videos));
       if (esperan) mal('salón: «Próximamente» no enseña los que faltan por publicar, o deja pulsarlos');
       if (porTemas.suma !== Object.keys(videos).length || porTemas.hay !== porTemas.suma || porTemas.abiertos !== 1 || !porTemas.el) mal(`salón: los temas no cuadran ${JSON.stringify(porTemas)}`);

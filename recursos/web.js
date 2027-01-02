@@ -461,8 +461,8 @@
       el('div', { class: 'escenario' }, letrero, pantalla, el('div', { class: 'bambalina', 'aria-hidden': 'true' }), el('div', { class: 'tarima', 'aria-hidden': 'true' })),
       programa, rincon);
     sala.insertAdjacentHTML('beforeend', '<svg class="publico" viewBox="0 0 1600 110" aria-hidden="true">' + [-1600, 0, 1600].map((x) => `<use href="#d-publico" x="${x}" width="1600" height="110"/>`).join('') + '</svg>');
-    // La cartelera, por temas (los apartados de datos/temas.json; el que no tiene vídeos no sale). Se abre uno y se ven los suyos, de lo
-    // último a lo primero, salvo los que llevan «lugar» en el catálogo (el orden en que conviene verlos). Al empezar está abierto el del vídeo que hay en la pantalla
+    // La cartelera, por temas (los apartados de datos/temas.json; el que no tiene vídeos no sale). Se abre uno y se ven los suyos, en el orden
+    // del libro de Biología («lugar» en el catálogo). Al entrar, en la pantalla está el último publicado, con su tema abierto
     todos.sort((a, b) => b.alta.localeCompare(a.alta));
     const grupos = t.apartados.map(([id, nombre]) => [id, nombre, todos.filter((v) => v.tema === id).sort((a, b) => a.lugar - b.lugar)]).filter((g) => g[2].length);
     // Los que se están haciendo (datos/proximos.json), al final y sin enlace. construir.mjs quita de aquí el que ya tiene su ficha

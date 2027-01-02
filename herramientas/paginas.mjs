@@ -66,6 +66,7 @@ export function paginas({ RAIZ, temas, idiomas, apps, imagen, version, sello }) 
     const { T, tema, frase } = enLengua(l), { nombre, frase: que, apartado } = tema(t);
     // Como en el aula: primero los que tienen este tema como principal
     const suyos = [true, false].flatMap((si) => apps.filter((a) => a.temas.some((x) => x.split(':')[0] === t.id) && (a.temas[0].split(':')[0] === t.id) === si));
+    if (t.id === 'salon') suyos.sort((a, b) => a.lugar - b.lugar); // los vídeos, en el orden del libro de Biología (ADR 37)
     const es = (a, id) => a.temas.includes(`${t.id}:${id}`);
     const grupos = t.apartados ? [...t.apartados.map((x) => [x[0], apartado(x), suyos.filter((a) => es(a, x[0]))]), ['otras', T('otras'), suyos.filter((a) => !t.apartados.some(([id]) => es(a, id)))]].filter((g) => g[2].length) : [[null, null, suyos]];
     const ficha = (a) => { const f = frase(a); return `<li><a href="${esc(a.url)}" target="_blank" rel="noopener"><span class="foto">${imagen(a).replace(/(src|href)="(capturas|recursos)\//g, '$1="/$2/')}</span><strong lang="es">${esc(a.nombre)}</strong></a><p${f || l === 'es' ? '' : ' lang="es"'}>${esc(f || a.frase)}</p>${a.pago ? `<b>${T('de_pago')}</b>` : ''}${a.cuaderno ? `<b>${T('cuaderno_google')}</b>` : ''}</li>`; };

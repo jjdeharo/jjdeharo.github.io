@@ -104,6 +104,8 @@ for (const a of apps) {
 }
 for (const a of apps) if (a.tipo === 'video' && !videos[a.id]?.es) throw new Error(`Faltan los datos del vídeo ${a.id}: node herramientas/videos.mjs ${a.id}`);
 for (const id of Object.keys(videos)) if (!apps.some((a) => a.id === id)) console.warn(`Vídeo sin ficha en el catálogo: ${id}`);
+// Cada vídeo, con su sitio dentro de su tema: el orden del libro de Biología (ADR 37)
+for (const a of apps.filter((x) => x.tipo === 'video')) if (!a.lugar || apps.some((b) => b !== a && b.tipo === 'video' && b.temas[0] === a.temas[0] && b.lugar === a.lugar)) throw new Error(`Al vídeo «${a.id}» le falta su «lugar» en el tema, o lo comparte con otro`);
 // Los vídeos que se están haciendo, para «Próximamente». El que ya tiene ficha en el catálogo deja de salir ahí
 const proximos = Object.entries(json('datos/proximos.json')).filter(([id]) => !apps.some((a) => a.id === id)).map(([id, x]) => ({ id, ...x, imagen: hay(`recursos/videos/${id}-es.webp`) }));
 const DIBUJADOS = { apuntes: libreta, bot: charla }; // los que no llevan captura
