@@ -6968,5 +6968,509 @@
     "en": "The lifeboat figures come from 163 voyages, and the drawing shows 163 craft: 134 in which nobody drank sea water and 29 in which someone did."
    }
   ]
+ },
+ "bacterias-arqueas": {
+  "secciones": [
+   {
+    "titulo": {
+     "es": "Páginas de organismos",
+     "ca": "Pàgines d’organismes",
+     "gl": "Páxinas de organismos",
+     "eu": "Erakundeen orriak",
+     "en": "Web pages of institutions"
+    },
+    "citas": [
+     "National Park Service. <a href=\"https://www.nps.gov/yell/learn/nature/life-in-extreme-heat.htm\">Life in Extreme Heat</a> (Yellowstone).",
+     {
+      "es": "Organización Mundial de la Salud (2026). <a href=\"https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance\">Antimicrobial resistance</a>.",
+      "ca": "Organització Mundial de la Salut (2026). <a href=\"https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance\">Antimicrobial resistance</a>.",
+      "gl": "Organización Mundial da Saúde (2026). <a href=\"https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance\">Antimicrobial resistance</a>.",
+      "eu": "Osasunaren Mundu Erakundea (2026). <a href=\"https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance\">Antimicrobial resistance</a>.",
+      "en": "World Health Organization (2026). <a href=\"https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance\">Antimicrobial resistance</a>."
+     },
+     "Harvard Medical School (2016). <a href=\"https://hms.harvard.edu/news/bugs-screen\">Bugs on Screen</a>."
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Estructuras dibujadas, del Protein Data Bank",
+     "ca": "Estructures dibuixades, del Protein Data Bank",
+     "gl": "Estruturas debuxadas, do Protein Data Bank",
+     "eu": "Marraztutako egiturak, Protein Data Bank-ekoak",
+     "en": "Protein Data Bank structures used in the drawings"
+    },
+    "citas": [
+     {
+      "es": "<a href=\"https://www.rcsb.org/structure/4YG2\">4YG2</a> (la ARN polimerasa de <i>Escherichia coli</i>; Murakami, 2013); <a href=\"https://www.rcsb.org/structure/4QIW\">4QIW</a> (la ARN polimerasa de la arquea <i>Thermococcus kodakarensis</i>; Jun y otros, 2014); <a href=\"https://www.rcsb.org/structure/5FLM\">5FLM</a> (la ARN polimerasa II, de vaca; Bernecky y otros, 2016); <a href=\"https://www.rcsb.org/structure/4V9D\">4V9D</a> (el ribosoma de <i>Escherichia coli</i>; Dunkle y otros, 2011); <a href=\"https://www.rcsb.org/structure/4V6U\">4V6U</a> (el ribosoma de la arquea <i>Pyrococcus furiosus</i>; Armache y otros, 2013); <a href=\"https://www.rcsb.org/structure/4V6X\">4V6X</a> (el ribosoma humano; Anger y otros, 2013); <a href=\"https://www.rcsb.org/structure/5T5K\">5T5K</a> (las histonas de la arquea <i>Methanothermus fervidus</i>, con su ADN; Mattiroli y otros, 2017); <a href=\"https://www.rcsb.org/structure/2CV5\">2CV5</a> (el nucleosoma humano; Tsunaka y otros, 2005); <a href=\"https://www.rcsb.org/structure/1MMI\">1MMI</a> (la pinza del ADN de <i>Escherichia coli</i>; Oakley y otros, 2003); <a href=\"https://www.rcsb.org/structure/1GE8\">1GE8</a> (la pinza del ADN de <i>Pyrococcus furiosus</i>; Matsumiya y otros, 2001); <a href=\"https://www.rcsb.org/structure/1AXC\">1AXC</a> (la pinza del ADN humana; Gulbis y otros, 1996); <a href=\"https://www.rcsb.org/structure/2AFK\">2AFK</a> (la nitrogenasa; hoy, sustituida por <a href=\"https://www.rcsb.org/structure/4WZB\">4WZB</a>; Tezcan y otros, 2005).",
+      "ca": "<a href=\"https://www.rcsb.org/structure/4YG2\">4YG2</a> (l’RNA-polimerasa d’<i>Escherichia coli</i>; Murakami, 2013); <a href=\"https://www.rcsb.org/structure/4QIW\">4QIW</a> (l’RNA-polimerasa de l’arqueu <i>Thermococcus kodakarensis</i>; Jun i altres, 2014); <a href=\"https://www.rcsb.org/structure/5FLM\">5FLM</a> (l’RNA-polimerasa II, de vaca; Bernecky i altres, 2016); <a href=\"https://www.rcsb.org/structure/4V9D\">4V9D</a> (el ribosoma d’<i>Escherichia coli</i>; Dunkle i altres, 2011); <a href=\"https://www.rcsb.org/structure/4V6U\">4V6U</a> (el ribosoma de l’arqueu <i>Pyrococcus furiosus</i>; Armache i altres, 2013); <a href=\"https://www.rcsb.org/structure/4V6X\">4V6X</a> (el ribosoma humà; Anger i altres, 2013); <a href=\"https://www.rcsb.org/structure/5T5K\">5T5K</a> (les histones de l’arqueu <i>Methanothermus fervidus</i>, amb el seu DNA; Mattiroli i altres, 2017); <a href=\"https://www.rcsb.org/structure/2CV5\">2CV5</a> (el nucleosoma humà; Tsunaka i altres, 2005); <a href=\"https://www.rcsb.org/structure/1MMI\">1MMI</a> (la pinça del DNA d’<i>Escherichia coli</i>; Oakley i altres, 2003); <a href=\"https://www.rcsb.org/structure/1GE8\">1GE8</a> (la pinça del DNA de <i>Pyrococcus furiosus</i>; Matsumiya i altres, 2001); <a href=\"https://www.rcsb.org/structure/1AXC\">1AXC</a> (la pinça del DNA humana; Gulbis i altres, 1996); <a href=\"https://www.rcsb.org/structure/2AFK\">2AFK</a> (la nitrogenasa; avui, substituïda per <a href=\"https://www.rcsb.org/structure/4WZB\">4WZB</a>; Tezcan i altres, 2005).",
+      "gl": "<a href=\"https://www.rcsb.org/structure/4YG2\">4YG2</a> (a ARN polimerase de <i>Escherichia coli</i>; Murakami, 2013); <a href=\"https://www.rcsb.org/structure/4QIW\">4QIW</a> (a ARN polimerase da arquea <i>Thermococcus kodakarensis</i>; Jun e outros, 2014); <a href=\"https://www.rcsb.org/structure/5FLM\">5FLM</a> (a ARN polimerase II, de vaca; Bernecky e outros, 2016); <a href=\"https://www.rcsb.org/structure/4V9D\">4V9D</a> (o ribosoma de <i>Escherichia coli</i>; Dunkle e outros, 2011); <a href=\"https://www.rcsb.org/structure/4V6U\">4V6U</a> (o ribosoma da arquea <i>Pyrococcus furiosus</i>; Armache e outros, 2013); <a href=\"https://www.rcsb.org/structure/4V6X\">4V6X</a> (o ribosoma humano; Anger e outros, 2013); <a href=\"https://www.rcsb.org/structure/5T5K\">5T5K</a> (as histonas da arquea <i>Methanothermus fervidus</i>, co seu ADN; Mattiroli e outros, 2017); <a href=\"https://www.rcsb.org/structure/2CV5\">2CV5</a> (o nucleosoma humano; Tsunaka e outros, 2005); <a href=\"https://www.rcsb.org/structure/1MMI\">1MMI</a> (a pinza do ADN de <i>Escherichia coli</i>; Oakley e outros, 2003); <a href=\"https://www.rcsb.org/structure/1GE8\">1GE8</a> (a pinza do ADN de <i>Pyrococcus furiosus</i>; Matsumiya e outros, 2001); <a href=\"https://www.rcsb.org/structure/1AXC\">1AXC</a> (a pinza do ADN humana; Gulbis e outros, 1996); <a href=\"https://www.rcsb.org/structure/2AFK\">2AFK</a> (a nitroxenase; hoxe, substituída por <a href=\"https://www.rcsb.org/structure/4WZB\">4WZB</a>; Tezcan e outros, 2005).",
+      "eu": "<a href=\"https://www.rcsb.org/structure/4YG2\">4YG2</a> (<i>Escherichia coli</i>ren RNA polimerasa; Murakami, 2013); <a href=\"https://www.rcsb.org/structure/4QIW\">4QIW</a> (<i>Thermococcus kodakarensis</i> arkeoaren RNA polimerasa; Jun eta beste batzuk, 2014); <a href=\"https://www.rcsb.org/structure/5FLM\">5FLM</a> (II. RNA polimerasa, behiarena; Bernecky eta beste batzuk, 2016); <a href=\"https://www.rcsb.org/structure/4V9D\">4V9D</a> (<i>Escherichia coli</i>ren erribosoma; Dunkle eta beste batzuk, 2011); <a href=\"https://www.rcsb.org/structure/4V6U\">4V6U</a> (<i>Pyrococcus furiosus</i> arkeoaren erribosoma; Armache eta beste batzuk, 2013); <a href=\"https://www.rcsb.org/structure/4V6X\">4V6X</a> (gizakiaren erribosoma; Anger eta beste batzuk, 2013); <a href=\"https://www.rcsb.org/structure/5T5K\">5T5K</a> (<i>Methanothermus fervidus</i> arkeoaren histonak, bere DNArekin; Mattiroli eta beste batzuk, 2017); <a href=\"https://www.rcsb.org/structure/2CV5\">2CV5</a> (gizakiaren nukleosoma; Tsunaka eta beste batzuk, 2005); <a href=\"https://www.rcsb.org/structure/1MMI\">1MMI</a> (<i>Escherichia coli</i>ren DNAren pintza; Oakley eta beste batzuk, 2003); <a href=\"https://www.rcsb.org/structure/1GE8\">1GE8</a> (<i>Pyrococcus furiosus</i>en DNAren pintza; Matsumiya eta beste batzuk, 2001); <a href=\"https://www.rcsb.org/structure/1AXC\">1AXC</a> (gizakiaren DNAren pintza; Gulbis eta beste batzuk, 1996); <a href=\"https://www.rcsb.org/structure/2AFK\">2AFK</a> (nitrogenasa; gaur egun, <a href=\"https://www.rcsb.org/structure/4WZB\">4WZB</a> egiturak ordezten du; Tezcan eta beste batzuk, 2005).",
+      "en": "<a href=\"https://www.rcsb.org/structure/4YG2\">4YG2</a> (the RNA polymerase of <i>Escherichia coli</i>; Murakami, 2013); <a href=\"https://www.rcsb.org/structure/4QIW\">4QIW</a> (the RNA polymerase of the archaeon <i>Thermococcus kodakarensis</i>; Jun et al., 2014); <a href=\"https://www.rcsb.org/structure/5FLM\">5FLM</a> (RNA polymerase II, from cattle; Bernecky et al., 2016); <a href=\"https://www.rcsb.org/structure/4V9D\">4V9D</a> (the ribosome of <i>Escherichia coli</i>; Dunkle et al., 2011); <a href=\"https://www.rcsb.org/structure/4V6U\">4V6U</a> (the ribosome of the archaeon <i>Pyrococcus furiosus</i>; Armache et al., 2013); <a href=\"https://www.rcsb.org/structure/4V6X\">4V6X</a> (the human ribosome; Anger et al., 2013); <a href=\"https://www.rcsb.org/structure/5T5K\">5T5K</a> (the histones of the archaeon <i>Methanothermus fervidus</i>, with their DNA; Mattiroli et al., 2017); <a href=\"https://www.rcsb.org/structure/2CV5\">2CV5</a> (the human nucleosome; Tsunaka et al., 2005); <a href=\"https://www.rcsb.org/structure/1MMI\">1MMI</a> (the DNA clamp of <i>Escherichia coli</i>; Oakley et al., 2003); <a href=\"https://www.rcsb.org/structure/1GE8\">1GE8</a> (the DNA clamp of <i>Pyrococcus furiosus</i>; Matsumiya et al., 2001); <a href=\"https://www.rcsb.org/structure/1AXC\">1AXC</a> (the human DNA clamp; Gulbis et al., 1996); <a href=\"https://www.rcsb.org/structure/2AFK\">2AFK</a> (nitrogenase; now replaced by <a href=\"https://www.rcsb.org/structure/4WZB\">4WZB</a>; Tezcan et al., 2005)."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Secuencias, de GenBank",
+     "ca": "Seqüències, de GenBank",
+     "gl": "Secuencias, de GenBank",
+     "eu": "Sekuentziak, GenBank-ekoak",
+     "en": "GenBank sequences"
+    },
+    "citas": [
+     {
+      "es": "<a href=\"https://www.ncbi.nlm.nih.gov/nuccore/J01859.1\">J01859.1</a> (<i>Escherichia coli</i>); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_074910.1\">NR_074910.1</a> (<i>Salmonella enterica</i>); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_102783.2\">NR_102783.2</a> (<i>Bacillus subtilis</i>); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_074235.1\">NR_074235.1</a> (<i>Methanobrevibacter smithii</i>); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_132213.1\">NR_132213.1</a> (levadura); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_003286.4\">NR_003286.4</a> (persona): el ARN del ribosoma que se compara en la parte de Woese.",
+      "ca": "<a href=\"https://www.ncbi.nlm.nih.gov/nuccore/J01859.1\">J01859.1</a> (<i>Escherichia coli</i>); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_074910.1\">NR_074910.1</a> (<i>Salmonella enterica</i>); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_102783.2\">NR_102783.2</a> (<i>Bacillus subtilis</i>); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_074235.1\">NR_074235.1</a> (<i>Methanobrevibacter smithii</i>); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_132213.1\">NR_132213.1</a> (llevat); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_003286.4\">NR_003286.4</a> (persona): l’RNA del ribosoma que es compara a la part de Woese.",
+      "gl": "<a href=\"https://www.ncbi.nlm.nih.gov/nuccore/J01859.1\">J01859.1</a> (<i>Escherichia coli</i>); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_074910.1\">NR_074910.1</a> (<i>Salmonella enterica</i>); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_102783.2\">NR_102783.2</a> (<i>Bacillus subtilis</i>); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_074235.1\">NR_074235.1</a> (<i>Methanobrevibacter smithii</i>); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_132213.1\">NR_132213.1</a> (lévedo); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_003286.4\">NR_003286.4</a> (persoa): o ARN do ribosoma que se compara na parte de Woese.",
+      "eu": "<a href=\"https://www.ncbi.nlm.nih.gov/nuccore/J01859.1\">J01859.1</a> (<i>Escherichia coli</i>); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_074910.1\">NR_074910.1</a> (<i>Salmonella enterica</i>); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_102783.2\">NR_102783.2</a> (<i>Bacillus subtilis</i>); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_074235.1\">NR_074235.1</a> (<i>Methanobrevibacter smithii</i>); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_132213.1\">NR_132213.1</a> (legamia); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_003286.4\">NR_003286.4</a> (gizakia): Woeseren zatian alderatzen den erribosomako RNA.",
+      "en": "<a href=\"https://www.ncbi.nlm.nih.gov/nuccore/J01859.1\">J01859.1</a> (<i>Escherichia coli</i>); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_074910.1\">NR_074910.1</a> (<i>Salmonella enterica</i>); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_102783.2\">NR_102783.2</a> (<i>Bacillus subtilis</i>); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_074235.1\">NR_074235.1</a> (<i>Methanobrevibacter smithii</i>); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_132213.1\">NR_132213.1</a> (yeast); <a href=\"https://www.ncbi.nlm.nih.gov/nuccore/NR_003286.4\">NR_003286.4</a> (human): the ribosomal RNA compared in the section on Woese."
+     }
+    ]
+   },
+   {
+    "titulo": {
+     "es": "Dibujos y mapas libres",
+     "ca": "Dibuixos i mapes lliures",
+     "gl": "Debuxos e mapas libres",
+     "eu": "Marrazki eta mapa libreak",
+     "en": "Free drawings and maps"
+    },
+    "citas": [
+     {
+      "es": "<a href=\"http://www.makehumancommunity.org/\">MakeHuman</a>: el cuerpo, la ropa y el pelo de las personas (CC0).",
+      "ca": "<a href=\"http://www.makehumancommunity.org/\">MakeHuman</a>: el cos, la roba i els cabells de les persones (CC0).",
+      "gl": "<a href=\"http://www.makehumancommunity.org/\">MakeHuman</a>: o corpo, a roupa e o pelo das persoas (CC0).",
+      "eu": "<a href=\"http://www.makehumancommunity.org/\">MakeHuman</a>: pertsonen gorputza, arropa eta ilea (CC0).",
+      "en": "<a href=\"http://www.makehumancommunity.org/\">MakeHuman</a>: the people’s bodies, clothes and hair (CC0)."
+     },
+     {
+      "es": "<a href=\"https://www.phylopic.org/\">PhyloPic</a>: las siluetas de la vaca, el zorro (Anthony Caravaggi) y la gamba (Elodie Jacob) (CC0).",
+      "ca": "<a href=\"https://www.phylopic.org/\">PhyloPic</a>: les siluetes de la vaca, la guineu (Anthony Caravaggi) i la gamba (Elodie Jacob) (CC0).",
+      "gl": "<a href=\"https://www.phylopic.org/\">PhyloPic</a>: as siluetas da vaca, o raposo (Anthony Caravaggi) e a gamba (Elodie Jacob) (CC0).",
+      "eu": "<a href=\"https://www.phylopic.org/\">PhyloPic</a>: behiaren, azeriaren (Anthony Caravaggi) eta ganbaren (Elodie Jacob) siluetak (CC0).",
+      "en": "<a href=\"https://www.phylopic.org/\">PhyloPic</a>: the silhouettes of the cow, the fox (Anthony Caravaggi) and the shrimp (Elodie Jacob) (CC0)."
+     },
+     {
+      "es": "<a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>: las costas de los mapas (dominio público).",
+      "ca": "<a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>: les costes dels mapes (domini públic).",
+      "gl": "<a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>: as costas dos mapas (dominio público).",
+      "eu": "<a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>: mapetako kostaldeak (domeinu publikoa).",
+      "en": "<a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>: the coastlines on the maps (public domain)."
+     }
+    ]
+   }
+  ],
+  "articulos": [
+   {
+    "doi": "10.1021/es2013227",
+    "cita": "Atlas, R. M. y Hazen, T. C. (2011). Oil Biodegradation and Bioremediation: A Tale of the Two Worst Spills in U.S. History. <i>Environmental Science &amp; Technology</i>, <i>45</i>(16), 6709–6715.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1099/mic.0.001269",
+    "cita": "Bartlett, A., Padfield, D., Lear, L., Bendall, R. y Vos, M. (2022). A comprehensive list of bacterial pathogens infecting humans. <i>Microbiology</i>, <i>168</i>(12).",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.aag0822",
+    "cita": "Baym, M., Lieberman, T. D., Kelsic, E. D., Chait, R., Gross, R., Yelin, I. y Kishony, R. (2016). Spatiotemporal microbial evolution on antibiotic landscapes. <i>Science</i>, <i>353</i>(6304), 1147–1151.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1128/jb.156.2.846-858.1983",
+    "cita": "Beveridge, T. J. y Davies, J. A. (1983). Cellular responses of Bacillus subtilis and Escherichia coli to the Gram stain. <i>Journal of Bacteriology</i>, <i>156</i>(2), 846–858.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/gbe/evaa047",
+    "cita": "Brueckner, J. y Martin, W. F. (2020). Bacterial Genes Outnumber Archaeal Genes in Eukaryotic Genomes. <i>Genome Biology and Evolution</i>, <i>12</i>(4), 282–292.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1002/j.1460-2075.1985.tb03702.x",
+    "cita": "Cammarano, P., Teichner, A., Londei, P., Acca, M., Nicolaus, B., Sanz, J. L. y Amils, R. (1985). Insensitivity of archaebacterial ribosomes to protein synthesis inhibitors. Evolutionary implications. <i>The EMBO Journal</i>, <i>4</i>(3), 811–816.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41467-019-11066-3",
+    "cita": "Chang, J., Peng, S., Ciais, P., Saunois, M., Dangal, S. R. S., Herrero, M., Havlík, P., Tian, H. y Bousquet, P. (2019). Revisiting enteric methane emissions from domestic ruminants and their δ<sup>13</sup>C<sub>CH4</sub> source signature. <i>Nature Communications</i>, <i>10</i>(1), 3420.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/s41564-021-01020-9",
+    "cita": "Chibani, C. M., Mahnert, A., Borrel, G., Almeida, A., Werner, A., Brugère, J.-F., Gribaldo, S., Finn, R. D., Schmitz, R. A. y Moissl-Eichinger, C. (2022). A catalogue of 1,167 genomes from the human gut archaeome. <i>Nature Microbiology</i>, <i>7</i>(1), 48–61.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/j.cell.2014.11.017",
+    "cita": "Cho, H., Uehara, T. y Bernhardt, T. G. (2014). Beta-Lactam Antibiotics Induce a Lethal Malfunctioning of the Bacterial Cell Wall Synthesis Machinery. <i>Cell</i>, <i>159</i>(6), 1300–1311.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.adk1075",
+    "cita": "Coale, T. H., Loconte, V., Turk-Kubo, K. A., Vanslembrouck, B., Mak, W. K. E., Cheung, S., Ekman, A., Chen, J.-H., Hagino, K., Takano, Y., Nishimura, T., Adachi, M., Le Gros, M., Larabell, C. y Zehr, J. P. (2024). Nitrogen-fixing organelle in a marine alga. <i>Science</i>, <i>384</i>(6692), 217–222.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nature16461",
+    "cita": "Daims, H., Lebedeva, E. V., Pjevac, P., Han, P., Herbold, C., Albertsen, M., Jehmlich, N., Palatinszky, M., Vierheilig, J., Bulaev, A., Kirkegaard, R. H., von Bergen, M., Rattei, T., Bendinger, B., Nielsen, P. H. y Wagner, M. (2015). Complete nitrification by Nitrospira bacteria. <i>Nature</i>, <i>528</i>(7583), 504–509.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1128/jb.156.2.837-845.1983",
+    "cita": "Davies, J. A., Anderson, G. K., Beveridge, T. J. y Clark, H. C. (1983). Chemical mechanism of the Gram stain and synthesis of a new electron-opaque marker for electron microscopy which replaces the iodine mordant of the stain. <i>Journal of Bacteriology</i>, <i>156</i>(2), 837–845.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1103/physrevlett.107.158101",
+    "cita": "Deng, Y., Sun, M. y Shaevitz, J. W. (2011). Direct Measurement of Cell Wall Stress Stiffening and Turgor Pressure in Live Bacterial Cells. <i>Physical Review Letters</i>, <i>107</i>(15), 158101.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1371/journal.pone.0007063",
+    "cita": "Dridi, B., Henry, M., El Khéchine, A., Raoult, D. y Drancourt, M. (2009). High Prevalence of Methanobrevibacter smithii and Methanosphaera stadtmanae Detected in the Human Gut Using an Improved DNA Detection Protocol. <i>PLoS ONE</i>, <i>4</i>(9), e7063.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.3201/eid3008.240181",
+    "cita": "Duller, S. y Moissl-Eichinger, C. (2024). Archaea in the Human Microbiome and Potential Effects on Human Infectious Disease. <i>Emerging Infectious Diseases</i>, <i>30</i>(8).",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1007/bf00527066",
+    "cita": "Ebersold, H. R., Cordier, J.-L. y Lüthy, P. (1981). Bacterial mesosomes: Method dependent artifacts. <i>Archives of Microbiology</i>, <i>130</i>(1), 19–22.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41586-023-06186-2",
+    "cita": "Eme, L., Tamarit, D., Caceres, E. F., Stairs, C. W., De Anda, V., Schön, M. E., Seitz, K. W., Dombrowski, N., Lewis, W. H., Homa, F., Saw, J. H., Lombard, J., Nunoura, T., Li, W.-J., Hua, Z.-S., Chen, L.-X., Banfield, J. F., St. John, E., Reysenbach, A.-L., … Ettema, T. J. G. (2023). Inference and reconstruction of the heimdallarchaeial ancestry of eukaryotes. <i>Nature</i>, <i>618</i>(7967), 992–999.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1042/etls20180014",
+    "cita": "Fouqueau, T., Blombach, F., Cackett, G., Carty, A. E., Matelska, D. M., Ofer, S., Pilotto, S., Phung, D. K. y Werner, F. (2018). The cutting edge of archaeal transcription. <i>Emerging Topics in Life Sciences</i>, <i>2</i>(4), 517–533.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1098/rstb.2013.0164",
+    "cita": "Fowler, D., Coyle, M., Skiba, U., Sutton, M. A., Cape, J. N., Reis, S., Sheppard, L. J., Jenkins, A., Grizzetti, B., Galloway, J. N., Vitousek, P., Leach, A., Bouwman, A. F., Butterbach-Bahl, K., Dentener, F., Stevenson, D., Amann, M. y Voss, M. (2013). The global nitrogen cycle in the twenty-first century. <i>Philosophical Transactions of the Royal Society B: Biological Sciences</i>, <i>368</i>(1621), 20130164.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.5194/acp-15-13849-2015",
+    "cita": "Fowler, D., Steadman, C. E., Stevenson, D., Coyle, M., Rees, R. M., Skiba, U. M., Sutton, M. A., Cape, J. N., Dore, A. J., Vieno, M., Simpson, D., Zaehle, S., Stocker, B. D., Rinaldi, M., Facchini, M. C., Flechard, C. R., Nemitz, E., Twigg, M., Erisman, J. W., … Galloway, J. N. (2015). Effects of global change during the 21st century on the nitrogen cycle. <i>Atmospheric Chemistry and Physics</i>, <i>15</i>(24), 13849–13893.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1093/femsre/fuag056",
+    "cita": "García-Domínguez, R. y Devos, D. P. (2026). Prokaryotes bridging the lipid divide. <i>FEMS Microbiology Reviews</i>, <i>50</i>, fuag056.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1073/pnas.2310842120",
+    "cita": "Goldlust, K., Ducret, A., Halte, M., Dedieu-Berne, A., Erhardt, M. y Lesterlin, C. (2023). The F pilus serves as a conduit for the DNA during conjugation between physically distant bacteria. <i>Proceedings of the National Academy of Sciences</i>, <i>120</i>(47), e2310842120.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.1195979",
+    "cita": "Hazen, T. C., Dubinsky, E. A., DeSantis, T. Z., Andersen, G. L., Piceno, Y. M., Singh, N., Jansson, J. K., Probst, A., Borglin, S. E., Fortney, J. L., Stringfellow, W. T., Bill, M., Conrad, M. E., Tom, L. M., Chavarria, K. L., Alusi, T. R., Lamendella, R., Joyner, D. C., Spier, C., … Mason, O. U. (2010). Deep-Sea Oil Plume Enriches Indigenous Oil-Degrading Bacteria. <i>Science</i>, <i>330</i>(6001), 204–208.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41564-023-01492-x",
+    "cita": "Hocher, A., Laursen, S. P., Radford, P., Tyson, J., Lambert, C., Stevens, K. M., Montoya, A., Shliaha, P. V., Picardeau, M., Sockett, R. E., Luger, K. y Warnecke, T. (2023). Histones with an unconventional DNA-binding mode in vitro are major chromatin constituents in the bacterium Bdellovibrio bacteriovorus. <i>Nature Microbiology</i>, <i>8</i>(11), 2006–2019.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/s41586-026-11170-7",
+    "cita": "Imachi, H., Nobu, M. K., Ishii, S., Hashiguchi, H., Hirakata, Y., Hosogi, N., Ikuta, T., Isaji, Y., Miyata, M., Miyazaki, M., Morono, Y., Murata, K., Nakagawa, S., Narita, A., Ogawara, M., Okada, S., Saito, Y., Sakai, S., Shimamura, S., … Takai, K. (2026). Eukaryotes’ closest relatives are internally simple syntrophic peptidotrophic archaea. <i>Nature</i>, <i>660</i>(8145), 765–775.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/s41586-019-1916-6",
+    "cita": "Imachi, H., Nobu, M. K., Nakahara, N., Morono, Y., Ogawara, M., Takaki, Y., Takano, Y., Uematsu, K., Ikuta, T., Ito, M., Matsui, Y., Miyazaki, M., Murata, K., Saito, Y., Sakai, S., Song, C., Tasumi, E., Yamanaka, Y., Yamaguchi, T., … Takai, K. (2020). Isolation of an archaeon at the prokaryote–eukaryote interface. <i>Nature</i>, <i>577</i>(7791), 519–525.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/35054051",
+    "cita": "Karner, M. B., DeLong, E. F. y Karl, D. M. (2001). Archaeal dominance in the mesopelagic zone of the Pacific Ocean. <i>Nature</i>, <i>409</i>(6819), 507–510.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1126/science.1086823",
+    "cita": "Kashefi, K. y Lovley, D. R. (2003). Extending the Upper Temperature Limit for Life. <i>Science</i>, <i>301</i>(5635), 934.",
+    "leido": "referencia"
+   },
+   {
+    "doi": "10.1038/s41586-025-09808-z",
+    "cita": "Kay, C. J., Spang, A., Szöllősi, G. J., Pisani, D., Williams, T. A. y Donoghue, P. C. J. (2026). Dated gene duplications elucidate the evolutionary assembly of eukaryotes. <i>Nature</i>, <i>650</i>(8100), 129–140.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1111/j.1469-0691.2012.03913.x",
+    "cita": "Khelaifia, S. y Drancourt, M. (2012). Susceptibility of archaea to antimicrobial agents: applications to clinical microbiology. <i>Clinical Microbiology and Infection</i>, <i>18</i>(9), 841–848.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1186/s40168-021-01130-w",
+    "cita": "Kumpitsch, C., Fischmeister, F. P. S., Mahnert, A., Lackner, S., Wilding, M., Sturm, C., Springer, A., Madl, T., Holasek, S., Högenauer, C., Berg, I. A., Schoepf, V. y Moissl-Eichinger, C. (2021). Reduced B12 uptake and increased gastrointestinal formate are associated with archaeome-mediated breath methane emission in humans. <i>Microbiome</i>, <i>9</i>(1), 193.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/s41467-026-71849-3",
+    "cita": "Laursen, S. P. y Luger, K. (2026). Histone diversity in the archaeal domain of life. <i>Nature Communications</i>, <i>17</i>(1), 5254.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1126/science.aaj1849",
+    "cita": "Mattiroli, F., Bhattacharyya, S., Dyer, P. N., White, A. E., Sandman, K., Burkhart, B. W., Byrne, K. R., Lee, T., Ahn, N. G., Santangelo, T. J., Reeve, J. N. y Luger, K. (2017). Structure of histone-based chromatin in Archaea. <i>Science</i>, <i>357</i>(6351), 609–612.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1128/aem.43.1.227-232.1982",
+    "cita": "Miller, T. L., Wolin, M. J., de Macario, E. C. y Macario, A. J. (1982). Isolation of Methanobrevibacter smithii from human feces. <i>Applied and Environmental Microbiology</i>, <i>43</i>(1), 227–232.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41559-024-02461-1",
+    "cita": "Moody, E. R. R., Álvarez-Carretero, S., Mahendrarajah, T. A., Clark, J. W., Betts, H. C., Dombrowski, N., Szánthó, L. L., Boyle, R. A., Daines, S., Chen, X., Lane, N., Yang, Z., Shields, G. A., Szöllősi, G. J., Spang, A., Pisani, D., Williams, T. A., Lenton, T. M. y Donoghue, P. C. J. (2024). The nature of the last universal common ancestor and its impact on the early Earth system. <i>Nature Ecology &amp; Evolution</i>, <i>8</i>(9), 1654–1666.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.3390/foods12081580",
+    "cita": "Munir, M. T., Mtimet, N., Guillier, L., Meurens, F., Fravalo, P., Federighi, M. y Kooh, P. (2023). Physical Treatments to Control Clostridium botulinum Hazards in Food. <i>Foods</i>, <i>12</i>(8), 1580.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/s0140-6736(21)02724-0",
+    "cita": "Murray, C. J. L., Ikuta, K. S., Sharara, F., Swetschinski, L., Robles Aguilar, G., Gray, A., Han, C., Bisignano, C., Rao, P., Wool, E., Johnson, S. C., Browne, A. J., Chipeta, M. G., Fell, F., Hackett, S., Haines-Woodhouse, G., Kashef Hamadani, B. H., Kumaran, E. A. P., McManigal, B., … Naghavi, M. (2022). Global burden of bacterial antimicrobial resistance in 2019: a systematic analysis. <i>The Lancet</i>, <i>399</i>(10325), 629–655.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/s0140-6736(24)01867-1",
+    "cita": "Naghavi, M., Vollset, S. E., Ikuta, K. S., Swetschinski, L. R., Gray, A. P., Wool, E. E., Robles Aguilar, G., Mestrovic, T., Smith, G., Han, C., Hsu, R. L., Chalek, J., Araki, D. T., Chung, E., Raggi, C., Gershberg Hayoon, A., Davis Weaver, N., Lindstedt, P. A., Smith, A. E., … Murray, C. J. L. (2024). Global burden of bacterial antimicrobial resistance 1990–2021: a systematic analysis with forecasts to 2050. <i>The Lancet</i>, <i>404</i>(10459), 1199–1226.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1128/mmbr.64.3.548-572.2000",
+    "cita": "Nicholson, W. L., Munakata, N., Horneck, G., Melosh, H. J. y Setlow, P. (2000). Resistance of <i>Bacillus</i> Endospores to Extreme Terrestrial and Extraterrestrial Environments. <i>Microbiology and Molecular Biology Reviews</i>, <i>64</i>(3), 548–572.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s44185-024-00050-w",
+    "cita": "Oren, A. (2024). Novel insights into the diversity of halophilic microorganisms and their functioning in hypersaline ecosystems. <i>npj Biodiversity</i>, <i>3</i>(1), 18.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/s41586-025-09201-w",
+    "cita": "Reis Ely, C. R., Perakis, S. S., Cleveland, C. C., Menge, D. N. L., Reed, S. C., Taylor, B. N., Batterman, S. A., Clark, C. M., Crews, T. E., Dynarski, K. A., Gei, M., Gundale, M. J., Herridge, D. F., Jovan, S. E., Kou-Giesbrecht, S., Peoples, M. B., Piipponen, J., Rodríguez-Caballero, E., Salmon, V. G., … Wurzburger, N. (2025). Global terrestrial nitrogen fixation and its modification by agriculture. <i>Nature</i>, <i>643</i>(8072), 705–711.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41586-022-05550-y",
+    "cita": "Rodrigues-Oliveira, T., Wollweber, F., Ponce-Toledo, R. I., Xu, J., Rittmann, S. K. M. R., Klingl, A., Pilhofer, M. y Schleper, C. (2023). Actin cytoskeleton and complex cell architecture in an Asgard archaeon. <i>Nature</i>, <i>613</i>(7943), 332–339.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/j.mib.2017.10.015",
+    "cita": "Rojas, E. R. y Huang, K. C. (2018). Regulation of microbial growth by turgor pressure. <i>Current Opinion in Microbiology</i>, <i>42</i>, 62–70.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1016/j.cels.2017.11.005",
+    "cita": "Rojas, E. R., Huang, K. C. y Theriot, J. A. (2017). Homeostatic Cell Growth Is Accomplished Mechanically through Membrane Tension Inhibition of Cell-Wall Synthesis. <i>Cell Systems</i>, <i>5</i>(6), 578–590.e6.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1128/jb.177.24.7050-7059.1995",
+    "cita": "Schleper, C., Puehler, G., Holz, I., Gambacorta, A., Janekovic, D., Santarius, U., Klenk, H. P. y Zillig, W. (1995). Picrophilus gen. nov., fam. nov.: a novel aerobic, heterotrophic, thermoacidophilic genus and family comprising archaea capable of growth around pH 0. <i>Journal of Bacteriology</i>, <i>177</i>(24), 7050–7059.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1371/journal.pbio.1002533",
+    "cita": "Sender, R., Fuchs, S. y Milo, R. (2016). Revised Estimates for the Number of Human and Bacteria Cells in the Body. <i>PLOS Biology</i>, <i>14</i>(8), e1002533.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1007/s00792-017-0939-x",
+    "cita": "Siliakus, M. F., van der Oost, J. y Kengen, S. W. M. (2017). Adaptations of archaeal and bacterial membranes to variations in temperature, pH and pressure. <i>Extremophiles</i>, <i>21</i>(4), 651–670.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1038/nature14447",
+    "cita": "Spang, A., Saw, J. H., Jørgensen, S. L., Zaremba-Niedzwiedzka, K., Martijn, J., Lind, A. E., van Eijk, R., Schleper, C., Guy, L. y Ettema, T. J. G. (2015). Complex archaea that bridge the gap between prokaryotes and eukaryotes. <i>Nature</i>, <i>521</i>(7551), 173–179.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1016/s1388-1981(99)00130-4",
+    "cita": "Sprott, G. D., Brisson, J.-R., Dicaire, C. J., Pelletier, A. K., Deschatelets, L. A., Krishnan, L. y Patel, G. B. (1999). A structural comparison of the total polar lipids from the human archaea Methanobrevibacter smithii and Methanosphaera stadtmanae and its relevance to the adjuvant activities of their liposomes. <i>Biochimica et Biophysica Acta (BBA) - Molecular and Cell Biology of Lipids</i>, <i>1440</i>(2-3), 275–288.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1093/femsmc/xtab012",
+    "cita": "Subedi, B. P., Martin, W. F., Carbone, V., Duin, E. C., Cronin, B., Sauter, J., Schofield, L. R., Sutherland-Smith, A. J. y Ronimus, R. S. (2021). Archaeal pseudomurein and bacterial murein cell wall biosynthesis share a common evolutionary ancestry. <i>FEMS Microbes</i>, <i>2</i>, xtab012.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1073/pnas.0712334105",
+    "cita": "Takai, K., Nakamura, K., Toki, T., Tsunogai, U., Miyazaki, M., Miyazaki, J., Hirayama, H., Nakagawa, S., Nunoura, T. y Horikoshi, K. (2008). Cell proliferation at 122 °C and isotopically heavy CH<sub>4</sub> production by a hyperthermophilic methanogen under high-pressure cultivation. <i>Proceedings of the National Academy of Sciences</i>, <i>105</i>(31), 10949–10954.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.1414873111",
+    "cita": "Valentine, D. L., Fisher, G. B., Bagby, S. C., Nelson, R. K., Reddy, C. M., Sylva, S. P. y Woo, M. A. (2014). Fallout plume of submerged oil from <i>Deepwater Horizon</i>. <i>Proceedings of the National Academy of Sciences</i>, <i>111</i>(45), 15906–15911.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41396-020-00772-2",
+    "cita": "Villanueva, L., Bastiaan von Meijenfeldt, F. A., Westbye, A. B., Yadav, S., Hopmans, E. C., Dutilh, B. E. y Sinninghe Damsté, J. S. (2021). Bridging the membrane lipid divide: bacteria of the FCB group superphylum have the potential to synthesize archaeal ether lipids. <i>The ISME Journal</i>, <i>15</i>(1), 168–182.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1111/j.1574-6976.2007.00094.x",
+    "cita": "Vollmer, W., Blanot, D. y De Pedro, M. A. (2008). Peptidoglycan structure and architecture. <i>FEMS Microbiology Reviews</i>, <i>32</i>(2), 149–167.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1111/j.1365-2958.2007.05876.x",
+    "cita": "Werner, F. (2007). Structure and function of archaeal RNA polymerases. <i>Molecular Microbiology</i>, <i>65</i>(6), 1395–1404.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/nrmicro2507",
+    "cita": "Werner, F. y Grohmann, D. (2011). Evolution of multisubunit RNA polymerases in the three domains of life. <i>Nature Reviews Microbiology</i>, <i>9</i>(2), 85–98.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1021/acschembio.5b00042",
+    "cita": "Wilhelm, M. J., Sheffield, J. B., Sharifian Gh., M., Wu, Y., Spahr, C., Gonella, G., Xu, B. y Dai, H.-L. (2015). Gram’s Stain Does Not Cross the Bacterial Cytoplasmic Membrane. <i>ACS Chemical Biology</i>, <i>10</i>(7), 1711–1717.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1073/pnas.74.11.5088",
+    "cita": "Woese, C. R. y Fox, G. E. (1977). Phylogenetic structure of the prokaryotic domain: The primary kingdoms. <i>Proceedings of the National Academy of Sciences</i>, <i>74</i>(11), 5088–5090.",
+    "leido": "texto"
+   },
+   {
+    "doi": "10.1073/pnas.87.12.4576",
+    "cita": "Woese, C. R., Kandler, O. y Wheelis, M. L. (1990). Towards a natural system of organisms: proposal for the domains Archaea, Bacteria, and Eucarya. <i>Proceedings of the National Academy of Sciences</i>, <i>87</i>(12), 4576–4579.",
+    "leido": "resumen"
+   },
+   {
+    "doi": "10.1038/s41586-025-08955-7",
+    "cita": "Zhang, J., Feng, X., Li, M., Liu, Y., Liu, M., Hou, L.-J. y Dong, H.-P. (2025). Deep origin of eukaryotes outside Heimdallarchaeia within Asgardarchaeota. <i>Nature</i>, <i>642</i>(8069), 990–998.",
+    "leido": "texto"
+   }
+  ],
+  "trabajo": [
+   [
+    {
+     "es": "Guion",
+     "ca": "Guió",
+     "gl": "Guión",
+     "eu": "Gidoia",
+     "en": "Script"
+    },
+    {
+     "es": "Claude Opus 5.6, revisado por Claude Fable 5.2",
+     "ca": "Claude Opus 5.6, revisat per Claude Fable 5.2",
+     "gl": "Claude Opus 5.6, revisado por Claude Fable 5.2",
+     "eu": "Claude Opus 5.6, Claude Fable 5.2k berrikusia",
+     "en": "Claude Opus 5.6, reviewed by Claude Fable 5.2"
+    }
+   ],
+   [
+    {
+     "es": "Dibujos y animación",
+     "ca": "Dibuixos i animació",
+     "gl": "Debuxos e animación",
+     "eu": "Marrazkiak eta animazioa",
+     "en": "Drawings and animation"
+    },
+    "Claude Opus 5.6"
+   ],
+   [
+    {
+     "es": "Revisión de las imágenes",
+     "ca": "Revisió de les imatges",
+     "gl": "Revisión das imaxes",
+     "eu": "Irudien berrikuspena",
+     "en": "Image review"
+    },
+    {
+     "es": "Otros agentes de Claude Opus 5.6, distintos de los que dibujaron",
+     "ca": "Altres agents de Claude Opus 5.6, diferents dels que van dibuixar",
+     "gl": "Outros axentes de Claude Opus 5.6, distintos dos que debuxaron",
+     "eu": "Claude Opus 5.6ren beste agente batzuk, marraztu zutenez bestelakoak",
+     "en": "Other Claude Opus 5.6 agents, not the ones that did the drawing"
+    }
+   ],
+   [
+    {
+     "es": "Música, compuesta por programa",
+     "ca": "Música, composta per programa",
+     "gl": "Música, composta por programa",
+     "eu": "Musika, programa bidez konposatua",
+     "en": "Music, composed by a program"
+    },
+    "Claude Opus 5.6"
+   ],
+   [
+    {
+     "es": "Voz",
+     "ca": "Veu",
+     "gl": "Voz",
+     "eu": "Ahotsa",
+     "en": "Voice"
+    },
+    "Gemini 3.8 Flash TTS"
+   ],
+   [
+    {
+     "es": "Traducción al catalán, automática y sin revisión profesional",
+     "ca": "Traducció al català, automàtica i sense revisió professional",
+     "gl": "Tradución ao catalán, automática e sen revisión profesional",
+     "eu": "Katalanerako itzulpena, automatikoa eta berrikuspen profesionalik gabea",
+     "en": "Automated translation into Catalan, without professional review"
+    },
+    {
+     "es": "Claude Opus 5.6, con una segunda lectura de GPT-6.2 Sol",
+     "ca": "Claude Opus 5.6, amb una segona lectura de GPT-6.2 Sol",
+     "gl": "Claude Opus 5.6, cunha segunda lectura de GPT-6.2 Sol",
+     "eu": "Claude Opus 5.6, GPT-6.2 Solen bigarren irakurketa batekin",
+     "en": "Claude Opus 5.6, with a second reading by GPT-6.2 Sol"
+    }
+   ]
+  ],
+  "detalles": [
+   {
+    "es": "En la música, la bacteria y la arquea tienen cada una cinco notas, y cuatro son las mismas. Nuestro tema usa las seis y está hecho con trozos de los otros dos. Al final se reparte entre los instrumentos de las dos, sin cambiar ni una nota.",
+    "ca": "En la música, el bacteri i l’arqueu tenen cinc notes cadascun, i quatre són les mateixes. El nostre tema fa servir les sis i està fet amb trossos dels altres dos. Al final es reparteix entre els instruments de tots dos, sense canviar ni una nota.",
+    "gl": "Na música, a bacteria e a arquea teñen cada unha cinco notas, e catro son as mesmas. O noso tema usa as seis e está feito con anacos dos outros dous. Ao final repártese entre os instrumentos das dúas, sen cambiar nin unha nota.",
+    "eu": "Musikan, bakterioak eta arkeoak bost nota dituzte bakoitzak, eta lau berdinak dira. Gure gaiak seiak erabiltzen ditu, eta beste bien zatiekin egina dago. Amaieran bien instrumentuen artean banatzen da, nota bakar bat ere aldatu gabe.",
+    "en": "In the music, the bacterium and the archaeon have five notes each, and four of them are the same. Our theme uses all six and is made from pieces of the other two. At the end it is shared out between the instruments of both, without changing a single note."
+   },
+   {
+    "es": "Las máquinas que leen y copian los genes son estructuras reales, dibujadas a la misma escala: la ARN polimerasa de la arquea tiene 11 piezas, la de la bacteria, 5, y la nuestra, 12. Las de arquea no son de la que vive en el intestino, sino de otras especies.",
+    "ca": "Les màquines que llegeixen i copien els gens són estructures reals, dibuixades a la mateixa escala: l’RNA-polimerasa de l’arqueu té 11 peces, la del bacteri, 5, i la nostra, 12. Les d’arqueu no són del que viu a l’intestí, sinó d’altres espècies.",
+    "gl": "As máquinas que len e copian os xenes son estruturas reais, debuxadas á mesma escala: a ARN polimerase da arquea ten 11 pezas, a da bacteria, 5, e a nosa, 12. As de arquea non son da que vive no intestino, senón doutras especies.",
+    "eu": "Geneak irakurtzen eta kopiatzen dituzten makinak benetako egiturak dira, eskala berean marraztuak: arkeoaren RNA polimerasak 11 pieza ditu, bakterioarenak 5 eta gureak 12. Arkeoenak ez dira hesteetan bizi denarenak, beste espezie batzuenak baizik.",
+    "en": "The machines that read and copy genes are real structures, drawn to the same scale: the archaeal RNA polymerase has 11 parts, the bacterial one 5 and ours 12. The archaeal ones do not come from the species that lives in the gut but from others."
+   },
+   {
+    "es": "Las manchas que compara Woese salen de secuencias reales, cortadas como él las cortaba. De los trozos de seis letras o más, <i>Escherichia coli</i> comparte 63 de 74 con <i>Salmonella</i>, y la arquea del intestino, solo 7 de 76 con <i>Escherichia coli</i>. El recuento es de este vídeo, no de su artículo.",
+    "ca": "Les taques que compara Woese surten de seqüències reals, tallades com ell les tallava. Dels trossos de sis lletres o més, <i>Escherichia coli</i> en comparteix 63 de 74 amb <i>Salmonella</i>, i l’arqueu de l’intestí, només 7 de 76 amb <i>Escherichia coli</i>. El recompte és d’aquest vídeo, no del seu article.",
+    "gl": "As manchas que compara Woese saen de secuencias reais, cortadas como el as cortaba. Dos anacos de seis letras ou máis, <i>Escherichia coli</i> comparte 63 de 74 con <i>Salmonella</i>, e a arquea do intestino, só 7 de 76 con <i>Escherichia coli</i>. O reconto é deste vídeo, non do seu artigo.",
+    "eu": "Woesek alderatzen dituen orbanak benetako sekuentzietatik ateratzen dira, hark mozten zituen bezala moztuta. Sei letra edo gehiagoko zatietatik, <i>Escherichia coli</i>k 74tik 63 ditu berdinak <i>Salmonella</i>rekin, eta hesteetako arkeoak 76tik 7 baino ez <i>Escherichia coli</i>rekin. Zenbaketa bideo honena da, ez haren artikuluarena.",
+    "en": "The spots Woese compares come from real sequences, cut the way he cut them. Of the pieces six letters or longer, <i>Escherichia coli</i> shares 63 out of 74 with <i>Salmonella</i>, and the gut archaeon only 7 out of 76 with <i>Escherichia coli</i>. The count was made for this video and is not from his paper."
+   },
+   {
+    "es": "Las luces de las muertes de 2021 por bacterias resistentes son 11 400, una por cada cien personas.",
+    "ca": "Els llums de les morts del 2021 per bacteris resistents són 11.400, un per cada cent persones.",
+    "gl": "As luces das mortes de 2021 por bacterias resistentes son 11 400, unha por cada cen persoas.",
+    "eu": "Bakterio erresistenteek 2021ean eragindako heriotzen argiak 11.400 dira, bat ehun pertsonako.",
+    "en": "The lights for the deaths caused by resistant bacteria in 2021 number 11,400, one for every hundred people."
+   }
+  ]
  }
 }

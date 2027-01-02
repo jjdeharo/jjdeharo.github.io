@@ -1990,5 +1990,173 @@
     ]
    ]
   }
+ },
+ "bacterias-arqueas": {
+  "ca": {
+   "yt": "FSbbIl9lGW8",
+   "titulo": "Bacteris i arqueus: per què un dels dos és més parent teu que de l'altre",
+   "segundos": 1092,
+   "capitulos": [
+    [
+     0,
+     "Dos microbis del teu intestí"
+    ],
+    [
+     46,
+     "La cèl·lula procariota"
+    ],
+    [
+     111,
+     "Formes i divisió"
+    ],
+    [
+     174,
+     "La paret bacteriana"
+    ],
+    [
+     224,
+     "La tinció de Gram"
+    ],
+    [
+     281,
+     "El tercer grup"
+    ],
+    [
+     347,
+     "L'embolcall dels arqueus"
+    ],
+    [
+     410,
+     "Com es llegeixen els gens"
+    ],
+    [
+     475,
+     "Comparació"
+    ],
+    [
+     531,
+     "Viure al límit"
+    ],
+    [
+     581,
+     "Quatre maneres d'alimentar-se"
+    ],
+    [
+     644,
+     "El cicle del nitrogen"
+    ],
+    [
+     712,
+     "La microbiota"
+    ],
+    [
+     773,
+     "La transferència de gens"
+    ],
+    [
+     820,
+     "La resistència als antibiòtics"
+    ],
+    [
+     892,
+     "Microbis útils"
+    ],
+    [
+     937,
+     "L'origen de la cèl·lula eucariota"
+    ],
+    [
+     1005,
+     "Estàs fet de tots dos"
+    ],
+    [
+     1047,
+     "Fonts i crèdits"
+    ]
+   ]
+  },
+  "es": {
+   "yt": "iv-MEgrmFO4",
+   "titulo": "Bacterias y arqueas: por qué una de las dos es más pariente tuya que de la otra",
+   "segundos": 1141,
+   "capitulos": [
+    [
+     0,
+     "Dos microbios de tu intestino"
+    ],
+    [
+     52,
+     "La célula procariota"
+    ],
+    [
+     118,
+     "Formas y división"
+    ],
+    [
+     185,
+     "La pared bacteriana"
+    ],
+    [
+     239,
+     "La tinción de Gram"
+    ],
+    [
+     296,
+     "El tercer grupo"
+    ],
+    [
+     365,
+     "La envoltura de las arqueas"
+    ],
+    [
+     434,
+     "Cómo se leen los genes"
+    ],
+    [
+     500,
+     "Comparación"
+    ],
+    [
+     553,
+     "Vivir en el límite"
+    ],
+    [
+     608,
+     "Cuatro maneras de alimentarse"
+    ],
+    [
+     674,
+     "El ciclo del nitrógeno"
+    ],
+    [
+     743,
+     "La microbiota"
+    ],
+    [
+     805,
+     "La transferencia de genes"
+    ],
+    [
+     856,
+     "La resistencia a los antibióticos"
+    ],
+    [
+     937,
+     "Microbios útiles"
+    ],
+    [
+     983,
+     "El origen de la célula eucariota"
+    ],
+    [
+     1051,
+     "Estás hecho de los dos"
+    ],
+    [
+     1096,
+     "Fuentes y créditos"
+    ]
+   ]
+  }
  }
 }

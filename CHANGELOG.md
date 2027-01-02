@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.89.0 · 2027-01-02
+
+- Vídeo nuevo en el salón de actos: «Bacterias y arqueas», en castellano y en catalán, con su página de modelos y referencias en los cinco idiomas.
+
 ## 1.88.0 · 2027-01-01
 
 - Vídeo nuevo en el salón de actos: «La membrana y el transporte», en castellano y en catalán, con su página de modelos y referencias en los cinco idiomas.
