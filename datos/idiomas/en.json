@@ -118,11 +118,13 @@
    "nombre": "Assembly hall",
    "frase": "Biology videos to watch right here.",
    "apartados": {
-    "celula": "The cell",
-    "metabolismo": "Metabolism",
-    "genetica": "Genetics",
+    "metodo": "How science works",
+    "metabolismo": "Biomolecules and metabolism",
+    "genetica": "Genetics and the cell cycle",
+    "evolucion": "Evolution",
+    "microorganismos": "Microorganisms and acellular forms",
     "inmunologia": "Immunology",
-    "metodo": "Scientific method"
+    "biotecnologia": "Biotechnology"
    }
   }
  },

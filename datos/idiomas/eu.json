@@ -118,11 +118,13 @@
    "nombre": "Ekitaldi-aretoa",
    "frase": "Biologiako bideoak, hementxe bertan ikusteko.",
    "apartados": {
-    "celula": "Zelula",
-    "metabolismo": "Metabolismoa",
-    "genetica": "Genetika",
+    "metodo": "Nola lan egiten duen zientziak",
+    "metabolismo": "Biomolekulak eta metabolismoa",
+    "genetica": "Genetika eta zelula-zikloa",
+    "evolucion": "Eboluzioa",
+    "microorganismos": "Mikroorganismoak eta forma azelularrak",
     "inmunologia": "Immunologia",
-    "metodo": "Metodo zientifikoa"
+    "biotecnologia": "Bioteknologia"
    }
   }
  },

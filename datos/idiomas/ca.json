@@ -118,11 +118,13 @@
    "nombre": "Sala d’actes",
    "frase": "Vídeos de biologia, per veure’ls aquí mateix.",
    "apartados": {
-    "celula": "La cèl·lula",
-    "metabolismo": "Metabolisme",
-    "genetica": "Genètica",
+    "metodo": "Com treballa la ciència",
+    "metabolismo": "Biomolècules i metabolisme",
+    "genetica": "Genètica i cicle cel·lular",
+    "evolucion": "Evolució",
+    "microorganismos": "Microorganismes i formes acel·lulars",
     "inmunologia": "Immunologia",
-    "metodo": "Mètode científic"
+    "biotecnologia": "Biotecnologia"
    }
   }
  },

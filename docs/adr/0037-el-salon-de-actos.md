@@ -25,9 +25,9 @@ castellano y en catalán, cuadrados (1080 × 1080) y de entre 4 y 13 minutos.
   Juanjo para el móvil (26-12-2026; antes empezaba por la pantalla). Con el enlace de un vídeo, la página baja sola hasta la pantalla.
 - La **cartelera va por temas**, que son los apartados de `datos/temas.json`, y se abre uno cada vez. El que no tiene vídeos no sale. Cada vídeo
   lleva el suyo en `temas` (`salon:genetica`).
-- **Los temas y los vídeos de cada tema van en el orden del libro de Biología para la PAU** (`llibre-pau-biologia/docs/index.md`), no por fecha: lo pidió Juanjo para todas las secciones (2-1-2027; antes, de lo último a lo primero, salvo en Genética).
-  El orden de los temas es el de `apartados` en `datos/temas.json`, y el de los vídeos, su `"lugar": 1, 2, 3…`; sin él, `construir.mjs` se para. Si el índice del libro cambia, se cambia aquí. La membrana no tiene tema propio en el libro: va la primera de «La célula»,
-  porque es la base de los demás. La ingeniería genética, que en el libro va al final, sigue en Genética. En la pantalla, al entrar sin elegir vídeo, está el último publicado.
+- **Los temas son los bloques del libro de Biología para la PAU** (`llibre-pau-biologia/docs/index.md`), con sus nombres, y los vídeos de cada tema van en el orden del libro, no por fecha: lo pidió Juanjo (2-1-2027; antes los temas eran otros, con uno de «La célula», y los vídeos iban de lo último a lo primero, salvo en Genética).
+  El orden de los temas es el de `apartados` en `datos/temas.json`, y el de los vídeos, su `"lugar": 1, 2, 3…`; sin él, `construir.mjs` se para. Si el índice del libro cambia, se cambia aquí. La membrana no tiene tema propio en el libro: va la primera de
+  «Biomoléculas y metabolismo», porque está hecha de lípidos y proteínas. Los enlaces antiguos (`#salon/celula/ciclo-celular`), que están en las redes, siguen abriendo su vídeo, porque se busca por su ID; el de una sección que ya no existe lleva al salón. En la pantalla, al entrar sin elegir vídeo, está el último publicado.
 - Al final de la cartelera, **«Próximamente»** anuncia los vídeos que se están haciendo (`datos/proximos.json`), sin enlace. Al publicar uno y darle su
   ficha, `construir.mjs` lo quita de ahí y sale en su tema.
 - Direcciones: `#salon`, `#salon/genetica` y `#salon/genetica/adn-proteina`. La de un vídeo lo deja listo, sin empezar solo si se llega de fuera.

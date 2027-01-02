@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.90.0 · 2027-01-02
+
+- Las secciones del salón de actos son los bloques del temario de Biología: cómo trabaja la ciencia, biomoléculas y metabolismo, genética y ciclo celular, evolución, microorganismos, inmunología y biotecnología. Los enlaces a un vídeo siguen funcionando.
+
 ## 1.89.1 · 2027-01-02
 
 - En el salón de actos, los temas y los vídeos van en el orden en que se estudian, no del más nuevo al más antiguo. También en la lista de «Cómo se hacen los vídeos».

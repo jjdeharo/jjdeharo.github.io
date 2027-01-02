@@ -118,11 +118,13 @@
    "nombre": "Salón de actos",
    "frase": "Vídeos de bioloxía, para velos aquí mesmo.",
    "apartados": {
-    "celula": "A célula",
-    "metabolismo": "Metabolismo",
-    "genetica": "Xenética",
+    "metodo": "Como traballa a ciencia",
+    "metabolismo": "Biomoléculas e metabolismo",
+    "genetica": "Xenética e ciclo celular",
+    "evolucion": "Evolución",
+    "microorganismos": "Microorganismos e formas acelulares",
     "inmunologia": "Inmunoloxía",
-    "metodo": "Método científico"
+    "biotecnologia": "Biotecnoloxía"
    }
   }
  },
